@@ -1,0 +1,67 @@
+\nodehead{d-plateau}{The plateau channel in diamond norm: leading mixture of pinchings}{accepted}{\nref{d-four-site}, \nref{d-structure}}
+\units{physical units, $h=J/\sigma$}
+\provenance{REPORT17 \S4 (statement, displays (3), (4)) steps $\langle1\rangle7$ to $\langle1\rangle9$; \S9 item 4 for $D(h)\le h/100$; summary item 1}{REVIEW17 summary table item 1: ``CORRECT''; \S3 ``Steps 4.7 to 4.9'' and the paragraph on $D(h)$; first accepted statement (\S8 item 3)}{exact $3\times3$ patch algebra of the leading edge map and its trace norm $8$ at the central site (author script and referee script, REVIEW17 \S7: ``81 matrix units, 12 edges, center trace norm 8''); the closed-form coefficient $\sqrt\pi/2$; the arithmetic for $D(h)\le h/100$ (REPORT17 \S9 item 4, confirmed in REVIEW17 \S3)}
+\begin{statement}
+Let $0<h\le2^{-64}$ and $p=(\sqrt\pi/2)h$. Let $\ell=\log(1/h)$ and let $K_\ast,B_\ast,\beta_\ast$ be the constants (1) of \nref{d-four-site}. Put
+\begin{equation*}
+ D(h)=4\cdot81^6\,\beta_\ast+4\sqrt{B_\ast}\sum_{n\ge40}(2n+1)^6h^{n/8}. \tag{1}
+\end{equation*}
+The series is explicit (a geometric series with a polynomial weight), and $D(h)=o(h)$ as $h\downarrow0$; moreover $D(h)\le h/100$ for $0<h\le2^{-512}$. For an edge $e=\{i,j\}$ of the graph put $I_e=\mathcal P_i+\mathcal P_j$, $X_e=E_{ij}+E_{ji}$, $Z_e=\mathcal P_i-\mathcal P_j$, $S_e=[X_e,X_e]_{\mathrm{lr}}-[Z_e,Z_e]_{\mathrm{lr}}$, where $[V,W]_{\mathrm{lr}}$ is the superoperator $\varrho\mapsto V\varrho W^\ast$ and $\Delta$, $\id$ as in \nref{d-structure}. Let $\Phi_\infty=\Psi$ be the plateau channel of \nref{d-structure} (a), (b) (a channel here since $h\le1/11.85$). The statements hold on the lattice $\Z^2$ and, with the same constants, on every finite induced Dirichlet patch (all edge sums and site shifts restricted to existing sites and edges).
+\begin{enumerate}
+\item[(a)] (Expansion.) $\bigl\lVert\Phi_\infty-\Delta-p\sum_eS_e\bigr\rVert_\diamond\le D(h)$.
+\item[(b)] (Offset majorants.) Write $\Phi_\infty-\Delta-p\sum_eS_e$ as the sum, over offset triples, of the offset maps of \nref{d-structure} (e) with coefficients $m(i,j,k,l)$ minus the leading ones (anchor $i$, the other three sites translates of it). The suprema over anchors of the absolute values of these coefficients are at most $\beta_\ast$ for non-all-equal triples of diameter below $40$ (at most $81^6$ triples) and at most $\sqrt{B_\ast}h^{n/8}$ for triples of diameter $n\ge40$ (at most $(2n+1)^6$ triples of each diameter); the all-equal coefficient at an anchor equals minus the sum of its other population errors. The sum of these offset suprema is at most $D(h)$, also when each kernel is taken from a different patch, provided each all-equal coefficient uses the correct local degree and each surviving leading edge is present.
+\item[(c)] (Distance and tests.) $\bigl\lvert\norm{\Phi_\infty-\Delta}_\diamond-4\sqrt\pi\,h\bigr\rvert\le D(h)$ on the lattice, and $\bigl\lvert\norm{\Phi_\infty-\Delta}_\diamond-\sqrt\pi\,h\max_i\deg(i)\bigr\rvert\le D(h)$ on a patch. The two positive maps $\sum_e[X_e,X_e]_{\mathrm{lr}}$ and $\sum_e[Z_e,Z_e]_{\mathrm{lr}}$ each have diamond norm $\max_i\deg(i)$ and $\norm{p\sum_eS_e}_\diamond=2p\max_i\deg(i)$. A site input $\mathcal P_i$ with $\deg(i)=\max\deg$ (on the lattice every site) attains the leading norm without a reference: the leading output has trace norm $2p\deg(i)$ and $\norm{(\Phi_\infty-\Delta)(\mathcal P_i)}_1$ is within $D(h)$ of it.
+\item[(d)] (Coherence law.) For an ordered neighbouring pair $i\sim j$, $\norm{\Phi_\infty(E_{ij})-p(E_{ij}+E_{ji})}_1\le D(h)$. For $i\ne j$ not neighbouring, $\norm{\Phi_\infty(E_{ij})}_1\le D(h)$. The leading map keeps only the Hermitian real coherence of a bond; the imaginary antisymmetric part $E_{ij}-E_{ji}$ is killed exactly by $\Phi_\infty$ (\nref{d-structure} step $\langle1\rangle8$).
+\item[(e)] (Entanglement-breaking mixture.) Partition the horizontal bonds by the parity of the smaller horizontal coordinate and the vertical bonds by the parity of the smaller vertical coordinate into four matchings $M_1,\dots,M_4$. For $M_j$ let $\mathcal B_j$ be the complete pinching in the two vectors $(\lvert i\rangle\pm\lvert k\rangle)/\sqrt2$ on each matched pair $\{i,k\}$, together with the singleton vectors $\lvert i\rangle$ for sites unmatched in a patch. Then exactly
+\begin{equation*}
+ \Delta+p\sum_eS_e=(1-8p)\Delta+2p\sum_{j=1}^4\mathcal B_j, \tag{2}
+\end{equation*}
+a convex combination of five trace-preserving, entanglement-breaking channels for $h\le1/(4\sqrt\pi)$, in particular on the whole range $h\le2^{-64}$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The coefficients of the remainder and their majorants (REPORT17 step 4.7).
+\step{2}{1} The leading coefficients.
+\pf For exactly two equal pairs on an edge, every ordering of the four indices has coefficient $\Pi_{ji}$ (full symmetry, \nref{d-structure} (c)). The superoperator $p([X_e,X_e]_{\mathrm{lr}}-[Z_e,Z_e]_{\mathrm{lr}})$ has coefficient $p$ in each of the three two-pair partitions on the edge (both endpoint orderings) and coefficient $-p$ on each all-equal endpoint; all other entries vanish. So, apart from the all-equal entries, the remainder entries are $m(i,j,k,l)-p\one\{\text{two-pair on an edge}\}$.
+\step{2}{2} The all-equal entries.
+\pf By trace preservation the diagonal entry of the remainder at $\mathcal P_i\mapsto\mathcal P_i$ is minus the sum of its other population entries.
+\step{2}{3} Entries of diameter below $40$.
+\pf For non-all-equal entries of diameter below $40$ the uniform bound is $\beta_\ast$ (\nref{d-four-site} (b), (c), (d)) and there are at most $81^6$ offset triples (each of the three other indices lies in the square of radius $40$ about the anchor).
+\step{2}{4} Entries of diameter $n\ge40$.
+\pf At most $(2n+1)^6$ triples, each bounded by $\sqrt{B_\ast}h^{n/8}$ (\nref{d-four-site} (a)); the leading entries vanish there.
+\step{2}{5} The all-equal error is covered.
+\pf Bounding the all-equal error by the sum of the same majorants (step $\langle2\rangle2$) covers it as well. By \nref{d-structure} (e) each offset map has diamond norm at most its supremum, so the sum of the offset suprema bounds the diamond norm of the remainder. This proves (1), with slack ($D(h)$ contains the factor $4$ and the sums over triples), and (a) and (b). The same individual majorants hold independently of the patch, which gives the statement about kernels taken from different patches (each all-equal coefficient using the correct local degree and each surviving leading edge present).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{2} Size of $D(h)$.
+\pf (REPORT17 \S9 item 4; REVIEW17 \S3, last paragraph of ``Steps 4.7 to 4.9''.) The head of $D(h)$ is $O((1+\sqrt\ell)h^{5/4})$ and the tail starts at $h^5$ with successive ratios at most $(83/81)^6h^{1/8}<1/2$; hence $D(h)=o(h)$. For $0<h\le2^{-512}$, $1+K_\ast\le h^{-1/32}$ (true at the endpoint, and the exponential in $\ell$ grows faster by logarithmic differentiation). The contribution of the term proportional to $10^8$ in $D(h)/h$ is at most $2^{67}h^{7/32}$. Since $B_\ast<2^{90}$, the other term from $\beta_\ast$ costs at most $2^{133}h^3$. The tail after division by $h$ costs at most $8\sqrt{B_\ast}\,81^6h^4$. These three bounds sum to less than $1/100$.
+\step{1}{3} The norms (REPORT17 step 4.8): (c) and (d).
+\step{2}{1} The two positive maps.
+\pf The column Stinespring operators of $\sum_e[X_e,X_e]_{\mathrm{lr}}$ and $\sum_e[Z_e,Z_e]_{\mathrm{lr}}$ have squared modulus $\sum_e X_e^\ast X_e=\sum_eZ_e^\ast Z_e=\sum_e I_e=\sum_i\deg(i)\mathcal P_i$, so each has diamond norm $\max_i\deg(i)$ (at most that, and equal by the site input below). The sums converge strongly on vectors in the Stinespring representation and in trace norm on positive inputs.
+\step{2}{2} The site input.
+\pf For a site $i$, $S_e$ summed over the edges gives $\sum_eS_e(\mathcal P_i)=\sum_{j\sim i}\mathcal P_j-\deg(i)\mathcal P_i$, a difference of two positive outputs with disjoint supports and trace norm $2\deg(i)$. A site of maximal degree thus gives $\norm{p\sum_eS_e}_\diamond\ge2p\max\deg$; the upper bound is that of the difference of two positive maps, each of norm at most $\max\deg$. So $\norm{p\sum_eS_e}_\diamond=2p\max\deg$: on the lattice $8p=4\sqrt\pi h$, on a patch $\sqrt\pi h\max_i\deg(i)$. A reference cannot improve the leading norm. By (a), $\Phi_\infty-\Delta$ is within $D(h)$ of $p\sum_eS_e$ in diamond norm and, on the input $\mathcal P_i$, in trace norm; this proves (c).
+\step{2}{3} The coherence law.
+\pf Applying $S_e$ to $E_{ij}$: on an ordered bond $e=\{i,j\}$, $X_eE_{ij}X_e=E_{ji}$ and $Z_eE_{ij}Z_e=-E_{ij}$, so $S_e(E_{ij})=E_{ij}+E_{ji}$; for edges not equal to $\{i,j\}$ and for $E_{ij}$ with $i,j$ not neighbours the result is zero. Hence $p\sum_eS_e(E_{ij})=p(E_{ij}+E_{ji})$ for neighbours and $0$ otherwise (for $i\ne j$); with $\Delta(E_{ij})=0$ and $\norm{E_{ij}}_1=1$, (a) gives (d). Only the Hermitian real coherence on a bond survives at this order; the imaginary antisymmetric part is killed exactly by (1) of \nref{d-structure}.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The entanglement-breaking implementation (REPORT17 step 4.9): (e).
+\step{2}{1} One bond.
+\pf On one bond, the pinching in $(\lvert i\rangle\pm\lvert k\rangle)/\sqrt2$ is $([I_e,I_e]_{\mathrm{lr}}+[X_e,X_e]_{\mathrm{lr}})/2$, and the two site projections give $([I_e,I_e]_{\mathrm{lr}}+[Z_e,Z_e]_{\mathrm{lr}})/2$. Both kill cross-block coherences.
+\step{2}{2} The identity (2).
+\pf Each bond lies in exactly one matching and each site in $\deg(i)$ of them, so on a patch a site is unmatched in $4-\deg(i)$ of the four matchings (on the lattice every site is matched in all four). Hence $\sum_j\mathcal B_j=\tfrac12\sum_e([I_e,I_e]_{\mathrm{lr}}+[X_e,X_e]_{\mathrm{lr}})+\sum_i(4-\deg(i))[\mathcal P_i,\mathcal P_i]_{\mathrm{lr}}$. Using $[I_e,I_e]_{\mathrm{lr}}+[Z_e,Z_e]_{\mathrm{lr}}=2([\mathcal P_i,\mathcal P_i]_{\mathrm{lr}}+[\mathcal P_j,\mathcal P_j]_{\mathrm{lr}})$ and $\sum_e([\mathcal P_i,\mathcal P_i]_{\mathrm{lr}}+[\mathcal P_j,\mathcal P_j]_{\mathrm{lr}})=\sum_i\deg(i)[\mathcal P_i,\mathcal P_i]_{\mathrm{lr}}$ we get $2p\sum_j\mathcal B_j=8p\Delta+p\sum_eS_e$, which is (2).
+\step{2}{3} Weights.
+\pf $1-8p\ge0$ for $h\le1/(4\sqrt\pi)$ and $2p\ge0$; the five weights add to one. Each $\mathcal B_j$ is a pinching in rank-one projections, hence a trace-preserving entanglement-breaking channel, and so is $\Delta$. This realises the requested correction by simultaneous disjoint bond pinchings and avoids a nonexistent uniform probability measure over the individual bonds of the infinite lattice.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (a) to (e) and the bounds on $D(h)$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is for $0<h\le2^{-64}$; the final bound $D(h)\le h/100$ only for $0<h\le2^{-512}$. The constants are deliberately weak; REVIEW17 \S3 says that (1) ``has slack''. The distance $4\sqrt\pi h$ is for the infinite lattice; on a patch it is $\sqrt\pi h\max\deg$. The idempotence defect of the plateau is in \nref{d-composition}. This node says nothing about the second plateau term of order $h^2\ell$ (REPORT17 \S11 item 2, a conjectural remark of the author with subjective odds $55\%$, not refereed).
+\end{remark}
+\begin{remark}
+\emph{Reading.} In step $\langle2\rangle2$ of $\langle1\rangle4$ the identity for $\sum_j\mathcal B_j$ on a patch with singleton vectors for unmatched sites, and the count $4-\deg(i)$ of matchings in which a site is unmatched, are the transcriber's way of verifying the report's sentence ``Consequently the leading approximation is exactly (2)''. The unmatched-singleton count is a transcriber's reading of ``singleton vectors for unmatched sites in a patch''. In (b) the counts of offset triples are those of the report and referee; the transcriber does not recount them.
+\end{remark}
+\begin{remark}
+\emph{Check.} The exact $3\times3$ patch computation of the report and the referee confirms the leading edge map, its zero trace, the plateau formula at unit weight and the trace norm $8$ at the central launch site (identities for the leading map only); no estimate of the disorder average is inferred from it. The closed-form normalisation $\sqrt\pi/2$ is in \nref{d-four-site}.
+\end{remark}

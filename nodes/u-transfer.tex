@@ -1,0 +1,116 @@
+\nodehead{u-transfer}{Uniform transfer bound for the absolute correlator on a finite chain}{accepted}{\nref{g-path}}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$ on an interval of the chain, energies divided by $\sigma$}
+\provenance{REPORT16 \S3 (steps $\langle1\rangle1$ to $\langle1\rangle5$), displays (3) to (6), and the identification of $\Gamma$ used in \S4.5}{REVIEW16 \S1, paragraphs ``\S3, steps 1--2'', ``\S3, steps 3--5'' ($\langle1\rangle1$ to $\langle1\rangle6$): summary table item 1 ``CORRECT AFTER REPAIR''; eligible statement 1 (REVIEW16 \S6)}{identities only: endpoint cofactor, Jacobian and last-site cancellation in exact rational arithmetic on a deterministic matrix with two nonempty exteriors (REPORT16 \S9 item 5; REVIEW16 \S5, \texttt{referee\_exact.py}); the closed-form check of REPORT16 \S9 item 1; the inequalities are analytic}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Let $h>0$ be fixed, $M=(2\pi)^{-1/2}$, $\rho(v)=M\ee^{-v^2/2}$, and let $\widetilde H_I=\diag(v)-hA_I$ act on $\ell^2(I)$ for a finite interval $I\subset\Z$ (induced adjacency), the $v_x$ being independent standard Gaussians. Eigenpairs $(E_j,u_j)$ are real and normalised; $0$ and $n\ge1$ are sites of $I$. Put $\zeta=h^2$, $Z_h=K_0(\zeta)$ ($K_\nu$ the modified Bessel function of the second kind, $K_{-\nu}=K_\nu$) and define the chain objects used by all nodes with prefix \texttt{u}:
+\begin{equation*}
+ \Gamma_{ij}=\frac{\zeta^{\,i+j}K_{i-j}(\zeta)}{\sqrt{(2i)!\,(2j)!}},\quad i,j\ge0,\qquad
+ \Lambda=\lambda_{\max}(\Gamma),\qquad \mathsf b=2Mh\Lambda,\qquad r=-\log\mathsf b. \tag{1}
+\end{equation*}
+On $L^2(\R,\dd x)$ let $\mathcal C$ be convolution with $h\rho(hx)$, $\mathcal N$ convolution with the centred Gaussian of variance $1/(2h^2)$ (so $\mathcal C=\mathcal N^2$), $(\mathcal If)(x)=f(1/x)/\abs x$, $(\mathcal R_Ef)(x)=f(-E/h-x)$ for $E\in\R$, and
+\[
+ B=\mathcal N\mathcal I\mathcal N,\qquad K_E=\mathcal I\mathcal R_E\mathcal C .
+\]
+
+\smallskip\noindent(a) (\emph{The operator $B$.}) $\mathcal I$ is a self-adjoint unitary and $\mathcal N$ commutes with every $\mathcal R_E$. The operator $B$ is self-adjoint and Hilbert--Schmidt with integral kernel positive almost everywhere. Its norm $\norm B$ is a simple eigenvalue with a positive even eigenfunction $\varphi$, dominant in modulus, with a gap to the rest of the spectrum, and $\norm B<1$.
+
+\smallskip\noindent(b) (\emph{The matrix $\Gamma$.}) With $a_m=\zeta^{2m}/(2m)!$ and $c_k=2^{k-1}(k-1)!/\sqrt{(2k)!}$ ($\sum_{k\ge1}c_k^2=\pi^2/8$): $\Gamma$ is real symmetric with strictly positive entries, $\Gamma_{mm}=Z_ha_m$, $\Gamma_{m+k,m}\le c_ka_m$ for $k\ge1$, and
+\[
+ \norm\Gamma_{\mathrm{HS}}^2\le(Z_h^2+\pi^2/4)\sum_{m\ge0}a_m^2<\infty .
+\]
+Its top eigenvalue $\Lambda=\norm\Gamma$ is simple, positive and dominant in modulus, with a positive eigenvector $\phi$ and a gap in modulus. $\Gamma$ preserves the positive cone but is not positive semidefinite.
+
+\smallskip\noindent(c) (\emph{The base.}) $\norm B=\mathsf b=2Mh\Lambda$, hence $0<2Mh\Lambda<1$ and $r>0$.
+
+\smallskip\noindent(d) (\emph{Marked formula and conditional density.}) Fix all potentials outside $[0,n]$ (the two exterior subintervals, possibly empty) and an energy $E$ outside the spectra of the exteriors. On each exterior interval put $w=h(\widetilde H_{\mathrm{ext}}-E)^{-1}\delta_{\mathrm{near}}$ and $a=hw(\mathrm{near})$ (zero for an empty interval), with subscripts $l,r$ for the two sides. For real $x_1,\dots,x_n$ put $s_i=\sum_{j\le i}\log\abs{x_j}$, $s_0=0$, and
+\begin{equation*}
+ W=\frac{\ee^{s_n}}{\sum_{i=0}^n\ee^{2s_i}+\norm{w_l}^2+\ee^{2s_n}\norm{w_r}^2}. \tag{2}
+\end{equation*}
+For $\kappa\in\{1,2\}$ and every Borel set $\mathcal B\subset\R$, the expectation over $v_0,\dots,v_n$ at fixed exterior potentials of $\sum_{j:E_j\in\mathcal B}\abs{u_j(0)u_j(n)}^\kappa$ equals $\int_{\mathcal B}\dd E\int_{\R^n}h^n\prod_{i=1}^n\frac{\dd x_i}{\abs{x_i}}\,\rho(E+a_l+hx_1)\prod_{i=1}^{n-1}\rho\bigl(E+h/x_i+hx_{i+1}\bigr)\,\rho(E+a_r+h/x_n)\,W^{\kappa-1}$. For $\kappa=1$, with $\alpha_j(x)=\rho(E+a_j+hx)$ ($j=l,r$), the inner integral equals
+\begin{equation*}
+ h\langle\alpha_l,K_E^{\,n-1}\mathcal I\alpha_r\rangle,\qquad
+ \norm{\alpha_l}^2=\norm{\alpha_r}^2=M/(h\sqrt2), \tag{3}
+\end{equation*}
+and it is at most $M\mathsf b^{(n-2)_+}$ at every $E$, conditional on both exterior subintervals; here $K_E^k=\mathcal I\mathcal R_E\mathcal N(B\mathcal R_E)^{k-1}\mathcal N$ for $k\ge1$ and $\norm{K_E^k}\le\mathsf b^{k-1}$.
+
+\smallskip\noindent(e) (\emph{Uniform bound.}) Let $Y_n=\E\sum_j\abs{u_j(0)u_j(n)}$ for the interval $I$, any finite interval containing $0$ and $n$. Then
+\begin{equation*}
+ Y_n\le\bigl[2M\mathsf b^{-2}(4h+\sqrt{2rn})+2\bigr]\mathsf b^{\,n}\le D_h\ee^{-rn/2},\qquad D_h=2+2M\mathsf b^{-2}(4h+1). \tag{4}
+\end{equation*}
+The bound is uniform in $I$, and translation and reflection of $I$ preserve it.
+
+\smallskip\noindent(f) (\emph{Angular form.}) On the real projective circle of length $\pi$, $e_\theta=(\sin\theta,\cos\theta)$, $x=\tan\theta$, the isometry $L^2(\R,\dd x)\to L^2(\dd\theta)$ multiplies $f(x)$ by $\sqrt{1+x^2}$. The transform of $K_E$ acts as the value at $\vartheta=0$ of
+\begin{equation*}
+ \mathcal K_E(\vartheta)f(\theta)=\E_v\bigl[\mathsf L^{-1+\vartheta}f(\mathsf A_v\cdot\theta)\bigr],\qquad
+ \mathsf A_v=\begin{pmatrix}(v-E)/h&-1\\1&0\end{pmatrix},\quad \mathsf L=\norm{\mathsf A_ve_\theta}, \tag{5}
+\end{equation*}
+where $v$ is a standard Gaussian and $\mathsf A_v\cdot\theta$ is the angle of $\mathsf A_ve_\theta$. The new slope is $y=(v-E)/h-1/x$ and $\mathsf L=\abs x\sqrt{1+y^2}/\sqrt{1+x^2}$; each realisation with exponent $-1$ acts unitarily since the angular Jacobian is $\mathsf L^{-2}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The marked formula (d), for $\kappa=1,2$ and conditional on the exteriors.
+\step{2}{1} Rank-one averaging at fixed energy.
+\pf At fixed $E$ delete site $n$; write $H^{(n)}$ for the remaining matrix and $c$ for its vector of links to $n$. Away from poles the mark solves $v_n=E+c^t(H^{(n)}-E)^{-1}c$, and $\dd v_n/\dd E=1+\norm{(H^{(n)}-E)^{-1}c}^2=\abs{u_j(n)}^{-2}$ for the normalised eigenvector (REVIEW16 \S1 $\langle1\rangle1$). This change of variables applies on the intervals separated by the poles. For fixed $E$ the excluded minors are nonzero polynomials in the unintegrated Gaussian variables, so the exceptional zeros have measure zero in the corresponding finite set of potentials; eigenstates with a zero endpoint contribute zero.
+\step{2}{2} Reconstruction of the potentials.
+\pf With the unnormalised $u_0=1$ and $x_i=u_i/u_{i-1}$ the reconstructed onsite variables on the path are
+\[
+ E+a_l+hx_1,\quad E+h/x_i+hx_{i+1}\ (1\le i<n),\quad E+a_r+h/x_n,
+\]
+and the exterior vectors are $w_l$ and $u_nw_r$. The reconstruction solves the equation at the last site uniquely outside the poles of the deleted resolvent. Changing the first $n$ potentials to $x_1,\dots,x_n$ has a triangular Jacobian $h^n$ in ordinary Lebesgue coordinates; the shifts $a_l,a_r$ enter only at the two ends.
+\step{2}{3} The observable after averaging.
+\pf With unnormalised $u_0=1$, $u_n=\prod_ix_i$. The averaging of $v_n$ against the energy of the mark costs $1/\abs{u_j(n)}^2$ for the normalised eigenvector. The cancelled absolute mark is $1/\abs{u_n}=\prod_i\abs{x_i}^{-1}$; the cancelled squared mark is $1/\norm u^2=W/\abs{u_n}$ with $\norm u^2=\sum_{i=0}^n\ee^{2s_i}+\norm{w_l}^2+\ee^{2s_n}\norm{w_r}^2$, and $W$ of (2) is the absolute product of the normalised endpoint amplitudes. Together with step $\langle2\rangle2$ this is the displayed integral of (d). The row identity of \nref{g-marked} (a) is valid with these real normalised states and all $h$; its separate two-endpoint formula has a different coordinate chart (REVIEW16).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Factorisation at arbitrary energy: (3) and the formula for $K_E^k$.
+\pf Inversion is a self-adjoint unitary by substitution, $\mathcal N$ commutes with every $\mathcal R_E$, and $\mathcal C=\mathcal N^2$ is convolution with $h\rho(hx)$. The kernel of $K_E$ is $h\rho(E+h/x+hy)/\abs x$, which accounts for the first $n-1$ Jacobian factors; the last reciprocal factor sits in $\mathcal I\alpha_r$. Thus the integral of step $\langle1\rangle1$ with $\kappa=1$ is $h\langle\alpha_l,K_E^{n-1}\mathcal I\alpha_r\rangle$. Since $\int\rho^2=M/\sqrt2$, $\norm{\alpha_l}^2=\norm{\alpha_r}^2=M/(h\sqrt2)$, so that the product of the two norms times $h$ is $M/\sqrt2$. For $k\ge1$, $K_E^k=\mathcal I\mathcal R_E\mathcal N(B\mathcal R_E)^{k-1}\mathcal N$, and all outside factors are contractions.
+\step{1}{3} The operator $B$ (part (a)).
+\step{2}{1} Compactness.
+\pf With $\mathcal P=\one_{\abs x\le1}$ one has $\mathcal I=\mathcal P\mathcal I+\mathcal I\mathcal P$ up to null sets. Both $\mathcal N\mathcal P$ and $\mathcal P\mathcal N$ are Hilbert--Schmidt because the Gaussian convolution kernel is square integrable. Hence $B=\mathcal N\mathcal I\mathcal N$ is self-adjoint Hilbert--Schmidt.
+\step{2}{2} Positivity of the kernel and simplicity.
+\pf The integral kernel of $B$ is positive almost everywhere, being an integral of a product of strictly positive Gaussians and $1/\abs u$. For any extremising real eigenvector $f$, $\langle\abs f,B\abs f\rangle\ge\abs{\langle f,Bf\rangle}$; equality for a sign-changing eigenvector is excluded by strict positivity of the kernel on both the equal-sign and the opposite-sign regions, and a constant-sign vector cannot have eigenvalue $-\norm B$. Compactness, strict positivity and orthogonality give a simple eigenvalue $\norm B>0$ with a positive eigenfunction $\varphi$ and a gap in modulus. A nonnegative maximiser is strictly positive by the kernel formula. The eigenfunction is even by reflection and simplicity (REVIEW16 \S1 $\langle1\rangle3$).
+\step{2}{3} $\norm B<1$.
+\pf For every nonzero $f$, $\norm{\mathcal Nf}<\norm f$ by the Fourier multiplier of the Gaussian, which is strictly below one away from one null point. Compactness gives norm attainment, hence $\norm B<1$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The matrix $\Gamma$ (part (b)).
+\step{2}{1} Entry bounds.
+\pf The entries of $\Gamma$ are real, symmetric and strictly positive. For $k\ge1$ the Bessel integral gives $\zeta^kK_k(\zeta)\le2^{k-1}(k-1)!$ and the factorial inequality gives $\Gamma_{m+k,m}\le a_mc_k$; the diagonal is $a_mZ_h$ (REVIEW16 \S1 $\langle1\rangle4$). The sum $\sum_kc_k^2=\pi^2/8$ follows from the power series for $2\arcsin^2u$ at $u=1$, as in \nref{g-path} (d), step 5.
+\step{2}{2} Hilbert--Schmidt bound and the top eigenvalue.
+\pf Consequently $\norm\Gamma_{\mathrm{HS}}^2\le(Z_h^2+\pi^2/4)\sum_ma_m^2<\infty$. The same sign argument as for $B$ gives a positive simple top eigenvalue $\Lambda=\norm\Gamma$ with positive eigenvector and a gap in modulus; $\Gamma$ preserves the positive cone.
+\step{2}{3} $\Gamma$ is not positive semidefinite.
+\pf The principal $2\times2$ determinant on indices $0,1$ is $\zeta^2(K_0(\zeta)^2-K_1(\zeta)^2)/2<0$, because the Bessel integral for $K_1$ inserts $\cosh t>1$ for $t>0$. This is a counterexample to reading entrywise positivity as positive semidefiniteness.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} The base: $\norm B=\mathsf b=2Mh\Lambda$ (part (c)).
+\step{2}{1} The energy-zero integral with empty exteriors.
+\pf At $E=0$ with empty exteriors, all boundary vectors in (3) are positive and even, and $\mathcal R_0$ commutes with $B$, whose positive normalised eigenvector $\varphi$ is even by simplicity. In the factorisation $K_0^{n-1}=\mathcal I\mathcal R_0\mathcal N(B\mathcal R_0)^{n-2}\mathcal N$, the operator $B\mathcal R_0$ is self-adjoint with the same top eigenvector $\varphi$, and its spectrum off that eigenvector has modulus at most $\norm B-g$, $g=\norm B-\norm{B-\norm B\,\lvert\varphi\rangle\langle\varphi\rvert}$. The two vectors flanking the power have strictly positive overlaps with $\varphi$. Hence the integral in (3) has $n$-th root limit $\norm B$ (REVIEW16 $\langle1\rangle5$; the assertion at the maximising energy concerns only the growth of the powers and needs no equality of $\norm{K_0}$ and $\norm B$).
+\step{2}{2} The same integral without its endpoint weight.
+\pf Independently, \nref{g-path} (b), (d) (proof, step 4.1) compute this integral without the endpoint weight $W$: the signs of adjacent amplitude ratios give independent sign products along an open path, the sum over signs gives $2^n$ times the product of $\exp[-h^2\cosh(2y_i)]$ and of the bond cosh factors, each cosh is expanded with two outer bond orders set to zero, and each $y_i$-integration gives the Bessel order equal to the difference of adjacent bond orders. By Tonelli the integral equals $M(2Mh)^n(\Gamma^n)_{00}$, and $\lim_n[(\Gamma^n)_{00}]^{1/n}=\Lambda$ by the gap and the positive zeroth coordinate of $\phi$. Its root limit is $2Mh\Lambda$.
+\step{2}{3} Comparison.
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ compute the root limit of the same integral (the integral of (d) with $\kappa=1$ carries no weight $W$), so $\norm B=2Mh\Lambda$. With $\norm B<1$ (step $\langle1\rangle3$) this proves (c).
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} The conditional bound $M\mathsf b^{(n-2)_+}$ of (d).
+\pf From (3) and $\norm{K_E^k}\le\norm{\mathcal I}\norm{\mathcal R_E}\norm{\mathcal N}^2\norm{B\mathcal R_E}^{k-1}\le\mathsf b^{k-1}$ (each outside factor is a contraction and $\norm B=\mathsf b$ by step $\langle1\rangle5$), $h\langle\alpha_l,K_E^{n-1}\mathcal I\alpha_r\rangle\le h\norm{\alpha_l}\norm{\alpha_r}\mathsf b^{n-2}=M\mathsf b^{n-2}/\sqrt2\le M\mathsf b^{n-2}$ for $n\ge2$, and for $n=1$ the value is at most $h\norm{\alpha_l}\norm{\alpha_r}=M/\sqrt2\le M$. The constants work also at $n=1,2$.
+\step{1}{7} The energy integration costs a polynomial: part (e).
+\step{2}{1} The Gaussian spectral tail on an interval.
+\pf This step is derived here in the chain setting and does not rest on the localisation regime of any earlier node (REVIEW16 $\langle1\rangle6$). For $u\in\R$ expand the diagonal matrix element of $\ee^{u\widetilde H}$ on the finite interval over walks with ordered hopping times. Absolute Gaussian averaging of each diagonal factor gives at most $\ee^{u^2/2}$, because the squared occupation times sum to at most $u^2$. Summing the unsigned walks with their simplex times costs at most $\ee^{4h\abs u}$ (degree at most two suffices on an interval). Chernoff's inequality gives that the expected root spectral mass outside $[-K,K]$ is at most $2\ee^{-(K-4h)^2/2}$ for $K>4h$, in every interval.
+\step{2}{2} The two-point tail.
+\pf Cauchy--Schwarz bounds the correlator outside the band by the geometric mean of the tail spectral masses of the two endpoints, first within the sample, then in expectation (Cauchy--Schwarz again). Hence the expected contribution of $\{\abs E>K\}$ is at most $2\ee^{-(K-4h)^2/2}$.
+\step{2}{3} Choice of $K$.
+\pf Take $K=4h+\sqrt{2rn}$. Then $2\ee^{-(K-4h)^2/2}=2\ee^{-rn}=2\mathsf b^n$. Inside the band, integrate the conditional density of step $\langle1\rangle6$ over $\abs E\le K$ and then over the exteriors: this contributes at most $2KM\mathsf b^{n-2}$. This is the first inequality of (4). The second uses $\sqrt{2x}\ee^{-x/2}\le\sqrt{2/\mathrm e}<1$ for $x\ge0$ with $x=rn$, which gives $\sqrt{2rn}\,\mathsf b^n\le\ee^{-rn/2}$, and $\mathsf b^n=\ee^{-rn}\le\ee^{-rn/2}$.
+\qedstep{7}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{8} The angular form (part (f)).
+\pf The isometry multiplies $f(x)$ by $\sqrt{1+x^2}$, and the angular map in (5) has Jacobian $\mathsf L^{-2}$ in the projective angle; the factor after conjugation is $\mathsf L^{-1}$. With the new slope $y=(v-E)/h-1/x$ one computes $\mathsf L=\abs x\sqrt{1+y^2}/\sqrt{1+x^2}$, which verifies (5) including its exponent. Each realisation with exponent $-1$ acts unitarily since the angular Jacobian is $\mathsf L^{-2}$ (REVIEW16 $\langle1\rangle2$). Formula (1) uses an averaged transfer eigenvalue at this exponent; the ordinary Lyapunov exponent averages a log stretch, and no first absolute moment of a real diagonal resolvent at its pole is taken.
+\qedstep{1}
+\pf Parts (a) to (f) are steps $\langle1\rangle3$, $\langle1\rangle4$, $\langle1\rangle5$, $\langle1\rangle1$ to $\langle1\rangle2$ and $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW16 required three changes, all applied. (i) The rank-one and Gaussian inputs at arbitrary $h$ (steps $\langle2\rangle1$ to $\langle2\rangle3$ of step $\langle1\rangle1$; step $\langle2\rangle1$ of step $\langle1\rangle7$) are derived in the chain setting; the report cites \nref{g-marked} and \texttt{b-inputs} (b) for the averaging and \texttt{s-remainder} (f) for the spectral tail, and the referee notes that the proof does not require the small-$h$ volume estimate of \texttt{b-inputs} and that the tail subestimate is proved here without the localisation hypothesis of \texttt{s-remainder}. These nodes are therefore not cited in the proof. (ii) The positivity of $\Gamma$ is specified as entrywise (and not positive semidefinite): step $\langle2\rangle3$ of step $\langle1\rangle4$. (iii) The statement (d) is the one stated for both the signed squared marks and the absolute correlator at arbitrary exteriors.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Everything here is on the chain with the Gaussian law at every fixed $h>0$; the constants $D_h$, $\mathsf b$, $r$ depend on $h$ and are not uniform as $h\to0$ except through the expansion of \nref{u-rate}. The bound (4) is for the expected absolute eigenfunction correlator on a finite interval; the infinite-line statement is in \nref{u-rate}. The earlier node \nref{g-path} supplies the zero-energy sign sum and the Bessel-matrix integral (steps $\langle2\rangle2$ of step $\langle1\rangle5$ only).
+\end{remark}
+\begin{remark}
+\emph{Reading.} In statement (d) the index $\kappa\in\{1,2\}$ is the transcriber's device to put the report's absolute-correlator density and its squared-mark density (``multiply the integrand by $W$'') into one display.
+\end{remark}

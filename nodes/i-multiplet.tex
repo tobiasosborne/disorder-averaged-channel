@@ -1,0 +1,159 @@
+\nodehead{i-multiplet}{Interacting particles at strong disorder: model, comparison lemma, one-sided plateau bound}{accepted}{dictionary}
+\units{both: the Hamiltonian $H$ and the times $t,T$ are physical; the estimates are written for $H/\sigma$ and the time $\sigma t$ ($\sigma$-units), as marked}
+\provenance{REPORT18 \S2 (notation), \S3 (Input (L), comparison lemma, displays (1)--(3)), \S4 (displays (4)--(7)), \S11 (the first step of the one-sided plateau bounds)}{REVIEW18 \S1 (localization input, sectors, order of limits) and \S2 (common estimates), and the summary table, items 1, 2, 3, 7: ``CORRECT AFTER REPAIR''; statement of REVIEW18 \S6, last paragraph: the comparison lemmas (1)--(7) and the one-sided spectral bound ``may be recorded with the explicit conditions in \S2''}{none for the inequalities of this node; the exact scripts of REPORT18 \S12 concern the chart counts and the commutator identities used in the later nodes of prefix \texttt{i}}
+\begin{statement}
+\emph{These nodes treat several interacting particles, not the one-particle model of the dictionary. This node fixes the model and its parameters for all nodes with prefix \texttt{i}; its results are lemmas (comparison, rank, quasimode and one-sided plateau bounds) and one hypothesis (L) taken from the literature.}
+
+\smallskip\noindent\textbf{Setting.} Fix the physical dimension $D\in\{1,2\}$ and the number of particles $N\ge1$. A \emph{patch} $\Lambda\subseteq\Z^D$ (finite, or $\Z^D$ itself) carries the induced nearest-neighbour adjacency and open boundary. A \emph{configuration} is $C=(C_x)_{x\in\Lambda}$, $C_x\in\{0,1,2,\dots\}$, $\sum_xC_x=N$, with normalised basis vector $\lvert C\rangle$. In the \emph{hard-core} case $C_x\in\{0,1\}$ (hard-core bosons, spinless fermions, and for $D=1$ the spin-$\tfrac12$ XXZ chain in a sector of fixed magnetisation, the particles being ordered by increasing coordinate); in the \emph{bosonic} case $C_x\in\{0,1,2,\dots\}$ (ordinary bosons). The Hamiltonian (physical units) is
+\[
+ H=\sigma\sum_xv_xn_x+U\,I-J\,\mathrm{Hop},\qquad I(C)=\sum_{\{x,y\}\text{ edge of }\Lambda}C_xC_y ,
+\]
+with $n_x$ the occupation number, $U\in\R$ the nearest-neighbour interaction, and $\mathrm{Hop}$ the sum over edges $\{i,j\}$ of the moves of one particle from $i$ to $j$ or back; the matrix element of $\mathrm{Hop}$ between two configurations that differ by one such move has modulus $1$ in the hard-core case and $\sqrt{C_i(C_j+1)}$ in the bosonic case ($C$ the configuration before the move $i\to j$), and its sign is fixed by the statistics. For the XXZ chain $\mathrm{Hop}=\sum_i(\mathsf s^+_i\mathsf s^-_{i+1}+\mathrm{h.c.})$ and $n_i=\mathsf s^+_i\mathsf s^-_i$. The fields $v_x$ are independent standard Gaussians (dictionary). The parameters are $h=J/\sigma$, $\ell=\log(1/h)$ (dictionary), the interaction in hopping units $\kappa=U/J$ and in disorder units $u=U/\sigma=\kappa h$. In the chain statements of \nref{i-memory} and \nref{i-channel} ($D=1$, no fixed particle number) $\nu\in(0,1)$ is the density of an independent product state $\diag(1-\nu,\nu)$ on the sites. In $\sigma$-units
+\[
+ H/\sigma=D_v+B,\qquad D_v=\diag(E_C),\quad E_C=\sum_xC_xv_x+uI(C),
+\]
+$B$ the hopping part, whose matrix elements have modulus $h$ (hard-core) or $h\sqrt{C_i(C_j+1)}$ (bosonic); $\norm{B}\le b:=2DNh$, also after compression to any set of configurations. Two configurations $X,Y$ are \emph{neighbours}, $Y\sim X$, if one is obtained from the other by one move; the \emph{hopping distance} is the least number of moves. Write $W=\ee^{-\ii tH}$, $\Delta=E_Y-E_X$ for the detuning of two configurations, and, for configurations $X,Y$ and $T>0$,
+\begin{gather*}
+ \pbar_T(Y\mid X)=T^{-1}\!\int_0^T\E\abs{\ip{Y}{WX}}^2\dd t,\\
+ \Pi_{YX}=\lim_{T\to\infty}\pbar_T(Y\mid X)=\E\sum_E\abs{\ip{Y}{\one_{\{E\}}(H)X}}^2 ,
+\end{gather*}
+which extend the dictionary's population and plateau (the existence of the limit and the second equality are part (g)). Further $f(c)=\ee^{-c^2/4}/(2\sqrt\pi)$, the density of $N(0,2)$, so $f(0)=1/(2\sqrt\pi)$, and $[x]_0^1=\min(1,\max(0,x))$. The window is $a=JT$ (time $T$), and $JT=h^{-\tau}$ defines $\tau$ as in the dictionary. A \emph{sample} is a fixed value of the field $v$; statements (b), (e), (f) are inequalities for each sample.
+
+\smallskip\noindent\textbf{(a) Hypothesis (L) (a hypothesis taken from the literature, not proved here).} It is read from Aizenman and Warzel (2009), Theorem 1.1, Lemma 5.1 and (6.2); the theorem and its hypotheses were consulted in full text, and the proof of the theorem (a fractional-moment multiscale induction) was not verified. For $N,D$ fixed, the nearest-neighbour model with ordinary bosons or spinless fermions (and, for $D=1$, the open hard-core chain) and a fixed bound $u_{\max}<\infty$ on $\abs{U}/\sigma$:
+
+\emph{(L) there are $A_\ast,\mu_\ast,h_\ast>0$ such that for $0<h<h_\ast$, every patch $\Lambda$, every $U$ with $\abs{U}/\sigma\le u_{\max}$ and all labelled basis vectors $C,C'$ of the product space of $N$ distinguishable particles,}
+\[
+ \E\sup_{g}\abs{\ip{C}{g(H)C'}}\le A_\ast\,\ee^{-\mu_\ast d_{\mathrm H}(C,C')},
+\]
+\emph{the supremum over Borel $g$ with $\abs g\le1$ (the eigenfunction correlator, which contains $\sup_t\abs{\ip{C}{\ee^{-\ii tH}C'}}$), $d_{\mathrm H}$ the Hausdorff distance, in the sup-norm of $\Z^D$, between the sets of occupied sites.} Consequently, for normalised configuration vectors of the symmetric (bosons), antisymmetric (fermions) or increasing-coordinate (hard-core chain) sector, $\E\sup_t\abs{\ip{C}{WC'}}\le N!\,A_\ast\ee^{-\mu_\ast d_{\mathrm H}(C,C')}$ (L$'$). (L) is not asserted for hard-core bosons in $D=2$, nor for the on-site model of \nref{i-boson}. Every statement of the nodes \texttt{i-\dots} that uses (L) says so.
+
+\smallskip\noindent\textbf{(b) Comparison lemma.} Let $\mathcal P$ be spanned by $m\ge2$ distinct configuration vectors, $\mathcal S$ the set of sites occupied in at least one of them, $\mathcal Q=1-\mathcal P$, $L\ge3$ an integer, $\mathcal B_L$ the union of the sup-norm balls of radius $L$ about the sites of $\mathcal S$, intersected with the patch, and $\mathcal C_L$ the set of configurations all of whose particles lie in $\mathcal B_L$. For a sample, suppose that $K$ is a real symmetric matrix on $\mathcal P$ (in $\sigma$-units, same energy origin as $D_v$) with real orthonormal eigenvectors $w_i$ and eigenvalues $\lambda_i$, $\abs{\lambda_i-\lambda_j}\ge G_\ast>0$ for $i\ne j$; that for each $i$ there is a unit vector $z_i$ supported in $\mathcal C_L$ with $\norm{z_i-w_i}\le\varepsilon$ and $\norm{(H/\sigma-\lambda_i)z_i}\le r$; and that $\abs{E_C-\lambda_i}\ge d_\ast>0$ for all $i$ and all $C\in\mathcal C_L\setminus\mathcal P$. Put
+\[
+ F_0=m(2\varepsilon+2r/G_\ast)^2+[\varepsilon+(b+r)/d_\ast]^2,\qquad
+ S_L=\sum_{C\in\mathcal P}\sup_t\norm{\one_{\mathcal C_L^{\,c}}\ee^{-\ii tH}\lvert C\rangle}^2 .
+\]
+If $\varepsilon\le1/8$ and $8r<G_\ast$, then for all basis configurations $X,Y$ of $\mathcal P$ and all $T\in(0,\infty]$ ($T=\infty$ the plateau of the sample), the ordinary-window transition probabilities of the full system $H$ and of $K$ (evolution $\ee^{-\ii\sigma tK}$) differ by at most
+\[
+ \min\{1,\ 100m^2(F_0+S_L+\varepsilon+r/G_\ast)\}. \tag{1}
+\]
+Under (L), for every $q>0$ (with $A_\ast,\mu_\ast$ of (L))
+\[
+ \Prob(S_L>q)\le q^{-1}\,m\,N!\,A_\ast\sum_{k=L}^{\infty}\bigl[\abs{\mathcal S}(2k+3)^D\bigr]^N\ee^{-\mu_\ast k}. \tag{2}
+\]
+Finite time without (L): let $H_{\mathcal C_L}$ be the Hamiltonian restricted to $\mathcal C_L$ (induced hopping), and suppose the hypotheses above hold with $H_{\mathcal C_L}$ in place of $H$ (so that $S_L=0$). If moreover $F_0\le1/4$, $\varepsilon\le1/8$, $8r<G_\ast$, $d_\ast>2r+b$, then for finite $T$ the full system and $K$ differ by at most (1) with $S_L=0$ plus
+\[
+ 2\sqrt m\,\bigl[4\sqrt{F_0}+\sigma T\,b\,(b/(d_\ast-2r))^{L}\bigr]. \tag{3}
+\]
+In (1)--(3) there is no hypothesis on the spectrum of $H$ outside $\mathcal C_L$, and a failed test permits the bound $1$.
+
+\smallskip\noindent\textbf{(c) Amplitude bounds.} For every sample, every configuration pair $X,Y$ and every real $t$ (also in infinite volume), with $\Delta=E_Y-E_X$,
+\[
+ \abs{W_{YX}}\le\min(1,2b/\abs\Delta). \tag{4}
+\]
+Let $X,Y$ have hopping distance two (hard-core amplitudes $h$). Form the list of the numbers $\zeta_i=E_C-E_X$ for the configurations $C\sim Y$ and $\zeta_i=E_C-E_Y$ for the configurations $C\sim X$, a common neighbour counted twice; let $k$ be its length, $m_i=\min(1,2b/\abs{\zeta_i})$, $\omega_i=m_i^2/\sum_jm_j^2$. Then
+\[
+ \omega_i\abs{W_{YX}}^2\le\min(1,\ k\,h^2m_i^2/\Delta^2). \tag{5}
+\]
+Both bounds hold for the time averages and for the plateau of the sample (square (4) first).
+
+\smallskip\noindent\textbf{(d) Rank bounds.} Let $a_1,\dots,a_{\mathsf r}$ be linearly independent integer rows (finitely supported integer vectors), and $\ip{a_j}{v}=\sum_xa_{j,x}v_x$. The joint density of $(\ip{a_1}{v},\dots,\ip{a_{\mathsf r}}{v})$ is at most $(2\pi)^{-\mathsf r/2}$. If $D_g$ is the Gram determinant of $a_1,\dots,a_{\mathsf r}$ and $a_{\mathsf r+1}$ is a further integer row independent of them, the conditional density of $\ip{a_{\mathsf r+1}}{v}$ given the first $\mathsf r$ forms is at most $\sqrt{D_g/(2\pi)}$. Deterministic shifts change neither bound.
+
+\smallskip\noindent\textbf{(e) A quasimode for two configurations at distance two.} Let $\mathcal P$ be spanned by $X,Y$ at hopping distance two, with $E_C\ne E_X$ for the configurations $C\notin\mathcal P$ at hopping distance at most two from $\mathcal P$. In $\sigma$-units and with $D_v-E_X$ in place of $D_v$, let $\mathcal R$ be the diagonal matrix with entries $(E_C-E_X)^{-1}$ for such $C$ and $0$ elsewhere, $\mathcal V=\mathcal QB\mathcal Q$, $B_1=\mathcal QB\mathcal P$, $\Delta_{\mathcal P}=\diag(0,\Delta)$ in the basis $(X,Y)$, and
+\[
+ K=\Delta_{\mathcal P}-B_1^\ast\mathcal RB_1,\qquad
+ Z=\mathcal P-\mathcal RB_1+\mathcal R\mathcal V\mathcal RB_1,\qquad g_0=\norm{\mathcal R},\quad c_0=bg_0+(bg_0)^2. \tag{6}
+\]
+For a unit eigenvector $w$ of $K$ (eigenvalue $\lambda$), $\norm{Zw}\ge1$, the vector $z=Zw/\norm{Zw}$ satisfies $\norm{z-w}\le\varepsilon:=2c_0$ and $\norm{(H/\sigma-E_X-\lambda)z}\le r$ with
+\[
+ r=2b^3g_0^2+c_0\bigl(\abs\Delta+b^2g_0\bigr). \tag{7}
+\]
+This holds for any surrounding volume, with no gap assumption beyond the two steps.
+
+\smallskip\noindent\textbf{(f) One-sided plateau bound (no localization input).} Let the hypotheses of (b) on $K,w_i,\lambda_i,G_\ast,z_i,\varepsilon,r$ hold for a sample, with $\varepsilon+3r/G_\ast$ finite (no hypothesis on $d_\ast$, $F_0$, $S_L$ and no restriction on $\varepsilon,r$). Let $\theta_j=\ip{Y}{w_j}\ip{w_j}{X}$ be the marks of the basis configurations $X,Y$ of $\mathcal P$ in $K$. Then the plateau of the sample in the full system satisfies
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T\abs{\ip{Y}{WX}}^2\dd t\ \le\ \sum_j\theta_j^2+4\sqrt m\,(\varepsilon+3r/G_\ast). \tag{8}
+\]
+
+\smallskip\noindent\textbf{(g) The plateau as an atomic sum.} For fixed $N$ and all configurations $X,Y$, $\lim_{T\to\infty}T^{-1}\int_0^T\abs{\ip{Y}{WX}}^2\dd t=\sum_E\abs{\ip{Y}{\one_{\{E\}}(H)X}}^2$ for each sample and, after $\E$, $\Pi_{YX}$ exists and equals $\E\sum_E\abs{\ip{Y}{\one_{\{E\}}(H)X}}^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Hypothesis (L) and its consequence (L$'$).
+\step{2}{1} The literature hypotheses hold in hopping units.
+\pf Use hopping units in Aizenman--Warzel, with disorder strength $\lambda_{\mathrm{AW}}=1/h$, range one, $p=2$, $U_{\{x,y\}}(n)=n_xn_y/N^2$ on nearest-neighbour edges and zero elsewhere, and $\alpha_2=N^2U/J$. This is a single bounded translation-invariant choice of local interaction terms for every particle number up to $N$. The Dirichlet compression of their lattice kinetic operator differs from the induced negative adjacency by the scalar $2D$ per particle, which changes no probabilities. Their assumption A1 applies; the required absolute exponential moment is $2\ee^{t^2/2}\Phi_{\mathrm N}(t)$ with $\Phi_{\mathrm N}$ the standard normal distribution function (the signed moment is $\ee^{t^2/2}$). Moreover, for $0\le s\le1$, $\rho(v-s\sgn v)\ge\ee^{-1/2}\rho(v)$, choosing either sign at zero; integrating along this half-interval gives $E_0=1$, $K=\ee^{1/2}$ in their (1.6).
+\step{2}{2} Uniformity over $\abs U/\sigma\le u_{\max}$.
+\pf Theorem 1.1(3a) alone gives inclusion at each fixed $\alpha_2$. To include moving couplings start the induction of their \S6.2 on a fixed open subcone $\abs{\alpha_2}<c\lambda_{\mathrm{AW}}$ with $c>N^2u_{\max}$. This is sub-conical in their Definition 3.2 and can be imposed from the start on the one-particle domain, since the one-particle operator does not depend on $\alpha_2$. Suppose the lower sector has a robust sub-conical uniform domain containing the high-$\lambda_{\mathrm{AW}}$ part of this subcone. Their Theorem 6.1 and (6.4) apply uniformly on that domain. Write their recurrence constants as $a_{\mathrm{AW}},A_{\mathrm{AW}},p_{\mathrm{AW}},s,\nu_{\mathrm{AW}}$ and $B^{(n)}_s(L_0)\le C_{\mathrm{AW}}n^2L_0^{2D(n-1)}\lambda_{\mathrm{AW}}^{-s}$. With $\widetilde L=L+2$, the additive term of their (6.6) is bounded by $b_{\mathrm{AW}}\widetilde L^{2p_{\mathrm{AW}}}\ee^{-2\nu_{\mathrm{AW}}\widetilde L}$, where $b_{\mathrm{AW}}=A_{\mathrm{AW}}2^{2p_{\mathrm{AW}}}\ee^{4\nu_{\mathrm{AW}}}$. Choose $L_0$ so large that $2^{p_{\mathrm{AW}}}\ee^{-\nu_{\mathrm{AW}}\widetilde L_0}\le1/8$, and put $\eta=2^{p_{\mathrm{AW}}+1}/\widetilde L_0^{p_{\mathrm{AW}}}$. For all sufficiently large $\lambda_{\mathrm{AW}}$,
+\[
+ a_{\mathrm{AW}}\lambda_{\mathrm{AW}}^{-s}b_{\mathrm{AW}}\le\eta^2/2,\qquad
+ a_{\mathrm{AW}}C_{\mathrm{AW}}n^2L_0^{2D(n-1)}\lambda_{\mathrm{AW}}^{-2s}\le1/4 .
+\]
+Then the other term on the right of their Lemma 6.2, first test, is at most $\eta^2/2$ and its second test has right-hand side at most $1/2$. Consequently $a_{\mathrm{AW}}\lambda_{\mathrm{AW}}^{-s}B^{(n)}_s(L_k)\le2^{-\widetilde L_k/\widetilde L_0}$ uniformly throughout the high-disorder region (6.15), before the optional restriction in (6.19). In the completion of their induction the clustered term in (6.21) uses exactly $\lambda_{\mathrm{AW}}^{-s}B^{(n)}_s(L_k)$, and the other terms use the lower-sector bound through their Theorem 5.3 and (6.22); so the completion applies throughout (6.15). For the next step retain (6.15) in the domain, taking its union with the robust sub-conical domain furnished by the same induction step. Both pieces share the lower-sector domain and the same sub-conical bound, so the union is robust, and the uniform exponential constants on it can be taken as the larger prefactor and the slower rate. Induction gives their (3.4), then Lemma 5.1 and (6.2) with common constants on the tail of the chosen subcone. This covers $u=\gamma h^\alpha$ for $0\le\alpha\le1$, including $\alpha=0$. Definition 3.2 alone would not have justified inclusion. This step is the referee's reading of the literature proof (REVIEW18 \S1 $\langle1\rangle1$); the induction itself was not verified.
+\step{2}{3} Sectors and the factor $N!$.
+\pf For a normalised orbit state the sum of the absolute coefficients in the labelled position basis is the square root of the orbit size, so the product at two endpoints is at most $N!$. All terms share the same Hausdorff distance of occupied sets. Hence the labelled estimate gives (L$'$) for ordinary bosons and spinless fermions, and for the 1D open hard-core chain through the increasing-coordinate order. A projected hard-core boson hopping matrix in $D=2$ has no such identification with the antisymmetric sector, and the on-site term $\sum_x\binom{n_x}2$ falls outside the literal distinct-site formula (1.2) of the theorem.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} The comparison lemma (1).
+\step{2}{1} Loss bound for $w_i$.
+\pf Write $W=\ee^{-\ii tH}$. For $i\ne j$, commuting $H$ through $W$ gives $\abs{\ip{z_j}{Wz_i}}\le2r/G_\ast$. Replacing both vectors by $w$'s costs $2\varepsilon$. On the local complement, $(D_v-\lambda_i)Wz_i=(H/\sigma-\lambda_i)Wz_i-BWz_i$ gives, after inversion, a restricted vector of norm at most $(r+b)/d_\ast$. On the exterior the squared norm for $Ww_i$ is at most $S_L$, by Cauchy--Schwarz. Orthogonally adding the three parts shows $1-\abs{\ip{w_i}{Ww_i}}^2\le F_0+S_L$.
+\pf (REVIEW18 \S2: the local complement bound is $(b+r)/d_\ast$ for $Wz_i$, then $\varepsilon$ is paid, as in $F_0$.)
+\step{2}{2} One atom carries the mass.
+\pf Write $F'=F_0+S_L$. If $F'\le1/4$ there is an atom of the spectral measure of $w_i$ of mass at least $1-F'$: the time mean of its squared Fourier transform equals the sum of the squared atom masses (integrate the bounded Ces\`aro kernel against the double measure), and this sum is at most the largest mass. The spectral projection of $z_i$ at this atom has norm at least $\sqrt{1-F'}-\varepsilon>1/2$, hence its energy $\lambda_i'$ differs from $\lambda_i$ by at most $2r$. The diagonal amplitude differs from its single exponential by at most $2F'$ at every time. With step $\langle2\rangle1$, the compression of $W$ in the $w$-basis differs from the diagonal phases by operator norm at most $m(2F'+2\varepsilon+2r/G_\ast)$. Squaring a matrix element costs at most twice this, since both compressed operators are contractions.
+\step{2}{3} Sinc terms.
+\pf The products of marks are real, so in the time average of the diagonal phase approximation only cosines occur and become sinc terms. The two gaps differ by at most $4r$ and $\abs{x\sinc'x}\le2$; the mean-value bound is $16r/G_\ast$ since the smaller absolute gap exceeds $G_\ast/2$. The sum of the absolute products of marks is at most one by Cauchy--Schwarz. This proves (1), including the trivial alternative if $F'>1/4$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The tail bound (2).
+\pf Group the configurations by the maximal sup-distance of any particle from $\mathcal S$; their Hausdorff distance from every basis state of $\mathcal P$ is at least that distance. Use $\abs{W_{ij}}^2\le\abs{W_{ij}}$, (L$'$) and the number $[\abs{\mathcal S}(2k+3)^D]^N$ of configurations up to shell $k+1$, sum over $k\ge L$ and over the $m$ basis states, and apply Markov's inequality. This gives (2) with the prefactor $mN!$ (REVIEW18 \S2).
+\step{1}{4} The finite-time bound (3).
+\step{2}{1} The box eigenvector.
+\pf In the box let $w_i'$ be the normalised projection of $w_i$ onto its dominant atom (step $\langle1\rangle2$, $\langle2\rangle2$ for $H_{\mathcal C_L}$). It is an exact eigenstate of $H_{\mathcal C_L}$ and $\norm{w_i-w_i'}\le2\sqrt{F_0}$.
+\step{2}{2} Decay across shells.
+\pf Beyond shell $j-1$, inversion of $D_v-\lambda_i'$ in the eigenvalue equation bounds the norm on the shells $\ge j$ by $b/(d_\ast-2r)$ times the norm on the shells $\ge j-1$, since a hop moves the shell index by at most one; the inversion starts at shell $1$, the original block lying in shell $0$. Iterate from $1$ to $L$ (the last eligible shell).
+\step{2}{3} Residual in the full lattice.
+\pf The residual of this box eigenvector in the full lattice is at most $b(b/(d_\ast-2r))^L$, since a cut hop starts at the boundary shell.
+\step{2}{4} Duhamel.
+\pf Duhamel and two replacements of $w_i$ cost the bracket in (3) for a column amplitude; summing the basis coefficients costs $\sqrt m$; passing from an amplitude to a probability costs the factor $2$ (REVIEW18 \S2). This proves (3).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} The amplitude bounds (4), (5).
+\pf The matrix element of $D_vW-WD_v=WB-BW$ proves (4): its left side has entry $\Delta W_{YX}$ and the right side has norm at most $2b$. In infinite volume $W$ preserves the domain of $H$, hence also the domain of $D_v$. For (5) keep the individual first-hop terms in that identity,
+$\Delta W_{YX}=\sum_C(W_{YC}B_{CX}-B_{YC}W_{CX})$, with $C\sim X$ resp.\ $C\sim Y$ and $\abs{B_{CX}}=\abs{B_{YC}}=h$, and apply (4) to each remaining matrix element: the bound is $m_i$ for the term of $\zeta_i$. Hence $\abs\Delta\abs{W_{YX}}\le h\sum_im_i$ and Cauchy--Schwarz gives $(\sum_im_i)^2\le k\sum_im_i^2$, so $\abs{W_{YX}}^2\le kh^2\sum_jm_j^2/\Delta^2$, and multiplying by $\omega_i$ gives (5); the bound by $1$ is trivial. The bounds are preserved by time averaging and, being uniform in $t$, by the limit $T\to\infty$.
+\step{1}{6} The rank bounds (d).
+\pf The joint covariance of the forms $\ip{a_j}{v}$ is their Gram matrix, whose determinant is a sum of squares of integer minors (Cauchy--Binet), at least one nonzero, hence at least one; so the density is at most $(2\pi)^{-\mathsf r/2}\det^{-1/2}\le(2\pi)^{-\mathsf r/2}$. Given $\mathsf r$ rows of Gram determinant $D_g$, the conditional variance of a further independent row is the quotient of the Gram determinants of $\mathsf r+1$ and $\mathsf r$ rows, at least $1/D_g$, so the conditional density is at most $\sqrt{D_g/(2\pi)}$. Deterministic shifts leave the bounds unchanged.
+\step{1}{7} The quasimode (6)--(7).
+\step{2}{1} Setup.
+\pf Subtract $E_X$ throughout. Since $\mathcal P$ contains no two configurations at distance one, $\mathcal PB\mathcal P=0$. For the unit eigenvector $w$ of $K$ with $Kw=\lambda w$ one has $\norm{\mathcal RB_1}\le bg_0$, $\norm{\mathcal R\mathcal V\mathcal RB_1}\le(bg_0)^2$, so $\norm{Z-\mathcal P}\le c_0$ and $\norm K\le\abs\Delta+b^2g_0$.
+\step{2}{2} $\norm{Zw}\ge1$ and $\varepsilon$.
+\pf The correction $(Z-\mathcal P)w$ lies in $\mathcal Q$, orthogonal to $w$, so $\norm{Zw}\ge1$; hence $\norm{Zw/\norm{Zw}-w}\le2\norm{Zw-w}\le2c_0$.
+\step{2}{3} The residual.
+\pf The centered diagonal times $\mathcal R$ is the identity on both source supports (those of $B_1$ and of $\mathcal V\mathcal RB_1$). Multiplication of $Zw$ by $D_v-E_X+B-\lambda$ therefore leaves $B_1^\ast\mathcal R\mathcal V\mathcal RB_1w$ in $\mathcal P$, $\mathcal V\mathcal R\mathcal V\mathcal RB_1w$ in $\mathcal Q$, and the negative of $(Z-\mathcal P)Kw$ in $\mathcal Q$. The norm of the three terms is at most $b^3g_0^2$, $b^3g_0^2$ and $c_0(\abs\Delta+b^2g_0)$, which with $\norm{Zw}\ge1$ proves (7).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{8} The one-sided bound (8).
+\step{2}{1} Spectral intervals.
+\pf Let $I_j$ be the disjoint intervals of radius $G_\ast/3$ about $\lambda_j$ and $P_j=\one_{I_j}(H/\sigma)$. Spectral calculus gives $\norm{(1-P_j)z_j}\le3r/G_\ast$, hence $\norm{(1-P_j)w_j}\le\varepsilon+3r/G_\ast$.
+\step{2}{2} Replacing the vectors.
+\pf Replace any unit $\xi\in\mathcal P$ by $\widehat\xi=\sum_j\ip{w_j}{\xi}P_jw_j$, of norm at most one by orthogonality and within $\sqrt m(\varepsilon+3r/G_\ast)$ of $\xi$. Do so for the launch and the readout configuration. For each time $\abs{\ip{Y}{WX}}^2$ changes by at most $4\sqrt m(\varepsilon+3r/G_\ast)$ (the amplitude changes by at most twice $\sqrt m(\varepsilon+3r/G_\ast)$, both amplitudes have modulus at most one), and so does the time average and its limit.
+\step{2}{3} The plateau of the replaced vectors.
+\pf By the Ces\`aro identity of step $\langle1\rangle2$, $\langle2\rangle2$ the plateau of the replaced vectors is $\sum_E\abs{\ip{\widehat Y}{\one_{\{E\}}(H/\sigma)\widehat X}}^2$. Different intervals $I_j$ have disjoint atoms, so this is $\sum_j\theta_j^2\sum_{E\in I_j}\norm{\one_{\{E\}}(H/\sigma)w_j'}^4$ with $w_j'=P_jw_j$, and the last sum is at most $\bigl(\sum_E\norm{\one_{\{E\}}w_j'}^2\bigr)^2\le1$. Together with step $\langle2\rangle2$ this proves (8). Only the support of the local quasimodes needs to be tested.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{9} The plateau as an atomic sum (g).
+\pf At fixed $N$, diagonal multiplication on its natural domain plus bounded hopping is self-adjoint. For two basis vectors the complex cross spectral measure has total variation at most one, by Cauchy--Schwarz on partitions. Integrating the exponential against the double measure and taking the window limit leaves precisely the sum over the equal-energy diagonal, which is the atomic sum for each sample, with every projection $\one_{\{E\}}(H)$ including degeneracies. Bounded convergence permits the average over the disorder. This proves existence of the plateau of a single landing even with continuous spectrum.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle9$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW18 requires the following changes to the report, all applied above. (i) The localization input is stated for the nearest-neighbour model at hopping-unit coupling \emph{and} for $\abs U/\sigma\le u_{\max}$ (moving couplings), by the argument of step $\langle2\rangle2$; the report's \emph{Input (L)} was stated at fixed hopping-unit coupling. The absolute exponential moment is $2\ee^{t^2/2}\Phi_{\mathrm N}(t)$, not $\ee^{t^2/2}$ (REVIEW18 \S1 $\langle1\rangle1$). (ii) The sectors of the literature theorem are ordinary bosons, spinless fermions and the 1D open hard-core chain; for the other statistics and for the on-site model the unbounded-volume two-sided plateau statements are conditional on (L) for that model (\S1 $\langle1\rangle2$). (iii) The sentence of the report that the last term of (3) vanishes faster than any power for fixed polynomial time needs $L\to\infty$, as with $L=\max(3,\lceil\ell^2\rceil)$; a fixed $L=3$ and ratio $h^\beta$ give only a fixed power in (3). When a patch is wholly contained in the box, (1) is applied with $S_L=0$ directly (\S2, step 4). The report's closing remark that (2) is needed ``to take the infinite-time limit before weakening the hopping'' is not used. (iv) The order of limits (\S1 $\langle1\rangle3$): at fixed $h$ the time $T\to\infty$ is taken in the full Hamiltonian first, then $h\to0$ with a uniform leading error over the stated volumes; no identification of the fixed-$h$ infinite-volume plateau with a limit of finite-volume plateaux is used or claimed, since fixed-time exhaustion does not give it.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} Chulaevsky and Suhov (2017) was read by the referee at full-text level for its Theorem 1.1, (V2) and Remark 1.1: the theorem has a bounded-support hypothesis and the remark leaves the unbounded-potential reduction as an adaptation. It is not a second Gaussian input here, and no constant is taken from it. The multiscale proof of the Aizenman--Warzel theorem was not verified by the author, the referee or the transcriber.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (L) is qualitative: no numerical triple $(A_\ast,\mu_\ast,h_\ast)$ is available. A two-sided plateau error at a specified $h$ in unbounded volume is therefore \emph{not proved}; the one-sided bound (8) and the nodes' unconditional upper limits do not use (L). In a model with a uniform chemical potential the potential cancels in fixed sectors; a boundary field arising from a different Ising convention must be included in the detuning. The model of this node is not the model of the one-particle nodes \nref{s-coefficient}, \nref{l-axial}, \nref{l-volume}, \nref{l-two}, \nref{c-log}; none of their configuration-site integrations is used. The unrefereed \nref{x-ic-xxz} motivated the one-bond kernel and the distinction between mean and typical behaviour and is used nowhere.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The following are the transcriber's readings where the report is silent or loose. (i) The correlator in (L) is written as $\E\sup_g\abs{\ip{C}{g(H)C'}}$ and the distance $d_{\mathrm H}$ is taken in the sup-norm; the report says ``eigenfunction-correlator bound'' and ``Hausdorff distance of the occupied sets'', and (2) counts configurations by sup-norm shells. Any equivalent norm changes only $\mu_\ast$ and $A_\ast$. (ii) In (3) ``its probability error'' is read as (1) with $S_L=0$ (box dynamics against $K$), the full lattice against the box dynamics being the bracket (3). (iii) In (f) the quantity ``the finite-matrix plateau'' is $\sum_j\theta_j^2$, with no restriction on $\varepsilon,r$. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} Nothing in this node was computed. The sums of squares and the commutator identity behind (4) are exact algebra; the referee checked the estimates (1)--(8) by hand against the report (REVIEW18 \S2); the one-sided bound (8) is checked there in the words of \S2, last items.
+\end{remark}

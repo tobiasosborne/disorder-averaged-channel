@@ -1,0 +1,33 @@
+\nodehead{i-memory}{Occupation memory of the random-field XXZ chain at any density}{accepted}{dictionary}
+\units{hopping units for the commutator estimates (time $a=J\abs t$), physical units for $H$; the disorder variable is $v_x$ with $\sigma$ as in the dictionary}
+\provenance{REPORT18 \S8, display (13), steps $\langle1\rangle1$, $\langle1\rangle2$; summary item 5 (first half)}{REVIEW18 summary table item 5 ``CORRECT''; \S4 $\langle1\rangle1$ (occupation bound, \S8 steps 1--2); accepted statement 5, first half (REVIEW18 \S6, item 5)}{exact script of REPORT18 \S12 item 4, re-run by the referee (REVIEW18 \S5): the signs and the spectator shifts of the local corrections on all $384$ oriented hopping transitions of a seven-site chain, with integer fields and interaction chosen to avoid zero denominators (identities at deterministic arguments, independent of the Gaussian probabilities)}
+\begin{statement}
+\emph{This is a model of many interacting particles (the random-field XXZ chain, in the notation of \nref{i-multiplet} with $D=1$ and no fixed particle number), not a one-particle model.} Let $\Lambda=\{1,\dots,n\}$ be an open chain of any length $n$, and
+\[
+ H=\sigma\sum_{i}v_in_i+U\sum_in_in_{i+1}-J\sum_i\bigl(\mathsf s^+_i\mathsf s^-_{i+1}+\mathrm{h.c.}\bigr),\qquad n_i=\mathsf s^+_i\mathsf s^-_i,
+\]
+on the full space $(\C^2)^{\otimes n}$, with $v_i$ independent standard Gaussians, $h=J/\sigma$, $U\in\R$ arbitrary, $f(c)=\ee^{-c^2/4}/(2\sqrt\pi)$. Let $\alpha_t(A)=\ee^{\ii tH}A\ee^{-\ii tH}$ and $a=J\abs t$. Then for every site $i$, every $U$, every $t$, every $\epsilon>0$ and every length,
+\[
+ \E\norm{\alpha_t(n_i)-n_i}\le\min\Bigl\{1,\ (4+20a)\,h/\epsilon+12f(0)\,\epsilon\Bigr\}, \tag{1}
+\]
+the norm being the operator norm. In particular, with $\epsilon=\sqrt{(4+20a)h/(12f(0))}$, the bound is $2\sqrt{12f(0)(4+20a)h}$ capped at one, and it tends to zero uniformly in the length and in $U$ for $0\le a\le h^{-\tau}$ and every fixed $\tau<1$. The bound holds for the magnetisation in any initial state, including a pattern with a fixed positive fraction of occupied sites; for normalised sums of such local observables the corresponding bound holds by the triangle inequality.
+\end{statement}
+\begin{proof}
+\step{1}{1} The commutator of the diagonal with a bond hopping.
+\pf Use hopping units and write $\mathcal D$ for the physical diagonal divided by $J$. On a bond $j=(l,r)$, $r=l+1$, put $\Gamma_j=\mathsf s^+_l\mathsf s^-_r$ and $\Xi_j=\Gamma_j+\Gamma_j^\ast$. Then $[\mathcal D,\Gamma_j]=\Omega_j\Gamma_j$ with $h\Omega_j=v_l-v_r+u(n_{l-1}-n_{r+1})$, absent spectator bits being zero, $u=U/\sigma$. The bond interaction $n_ln_r$ vanishes on the two exchanged states. The three shifted differences $v_l-v_r+\mu u$, $\mu\in\{-1,0,1\}$, on each of at most two bonds incident to $i$ avoid $[-\epsilon,\epsilon]$, except on an event of probability at most $12f(0)\epsilon$ (at most six differences, each with density at most $f(0)$, each excluded on an interval of length $2\epsilon$). On the good event $\abs{\Omega_j}>\epsilon/h$ for the incident bonds.
+\step{1}{2} The dressed observable.
+\pf On the good event add a local correction $L_i$ to $n_i$. For each incident edge its summand is $-\Xi_j/\Omega_j$ when $i=l$ and $+\Xi_j/\Omega_j$ when $i=r$. Indeed $[-\Xi_j,n_l]=\Gamma_j-\Gamma_j^\ast$, and $[\mathcal D,\Xi_j/\Omega_j]=\Gamma_j-\Gamma_j^\ast$. The other endpoint reverses sign by conservation of $n_l+n_r$. Thus the commutator of the diagonal part with $L_i$ cancels the commutator of the hopping bond with $n_i$, and $\norm{L_i}\le2h/\epsilon$; only commutators of hopping with $L_i$ remain. Each summand is supported on at most four consecutive sites, meeting at most five bonds. Bounding a commutator by twice the product of the norms gives $\norm{[H/J,n_i+L_i]}\le20h/\epsilon$.
+\step{1}{3} Conclusion.
+\pf Integrate the Heisenberg equation: $\norm{\alpha_t(n_i+L_i)-(n_i+L_i)}\le a\cdot20h/\epsilon$, and subtract the two corrections, each of norm at most $2h/\epsilon$: on the good event $\norm{\alpha_t(n_i)-n_i}\le(4+20a)h/\epsilon$. On the bad event, of probability at most $12f(0)\epsilon$, the difference of two projections has norm at most one (each lies between zero and the identity). Taking the expectation proves (1); the cap one is trivial. There is no condition on the spin sector, the initial state, or the couplings far from $i$, and the optimising $\epsilon$ and the uniform $o(1)$ for $0\le\tau<1$ follow.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The bound is a bound on the mean operator-norm change of $n_i$ in the Heisenberg picture; it is not an all-time statement: it is useful for $J\abs t\ll1/h$ and carries no localization input. At positive density the number of potential local configurations grows exponentially with the interval length, and the fixed-$N$ Hausdorff correlator of \nref{i-multiplet} gives no control uniform in density or length; to carry the dressed-observable proof to all times one would need conserved local approximants $L_i^{\mathrm{cons}}$ with $\E\norm{n_i-L_i^{\mathrm{cons}}}\to0$ uniformly in the length, which this node does not supply (REPORT18 \S13; a sufficient missing estimate for this route, not a necessity theorem). A uniform chemical potential cancels in fixed sectors; the convention of \nref{i-multiplet} (open boundary, no boundary field) is used.
+\end{remark}
+\begin{remark}
+\emph{Reading.} NODEMAP lists the bulk autocorrelation $1-\sqrt\pi h+o(h)$ with this row. REPORT18 proves it as a corollary of the \S9 channel estimates (17), so the statement and proof are in \nref{i-channel} (part (c)), which depends on this node for the dressed observable of step $\langle1\rangle2$; it is accepted statement 5, second half, of REVIEW18 \S6. The transcriber's $\Xi_j$ is the report's $T_j$ (renamed because $T$ is the window). The ``three shifted differences'' of the report are the differences with $\mu=-1,0,1$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact script (REPORT18 \S12 item 4; REVIEW18 \S5): the signs and spectator shifts of the correction $L_i$ were verified on all $384$ oriented hopping transitions of a seven-site chain, with deterministic integer inputs. The seven-site chain is a check of the identities, not evidence about the infinite chain: the estimate (1) is proved for every length.
+\end{remark}

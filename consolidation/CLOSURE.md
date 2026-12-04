@@ -8,8 +8,17 @@ proofs; citations in remarks do not count.
 
 | result | status | unproved results it rests on | literature inputs |
 |---|---|---|---|
+| x-ch-series | accepted | — | — |
+| x-ch-dilation | accepted | — | — |
+| x-ch-laplace | accepted | — | — |
+| x-ch-anylaw | accepted | — | — |
+| x-am-strong | accepted | — | in-ko |
+| x-pl-planb | accepted | — | in-fm, in-rage |
+| x-pl-ko | accepted | — | in-fm, in-ko, in-rage |
+| e-saddle | accepted | — | in-ko |
 | e-cone | accepted | — | — |
 | e-tree | accepted | — | — |
+| e-split | accepted | — | — |
 | s-cofactor | accepted | — | in-bhk, in-rage |
 | f-measure | accepted | — | in-bhk |
 | f-expansion | accepted | — | in-bhk, in-fm, in-minami, in-rage |
@@ -48,6 +57,9 @@ proofs; citations in remarks do not count.
 | k-plateau | accepted | — | in-averaging, in-fm, in-rage |
 | k-retention | accepted | — | in-averaging, in-fm, in-layercake, in-rage |
 | k-corner | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| e-square | accepted | — | — |
+| e-front | accepted | — | — |
+| e-gap | accepted | — | — |
 | s-cesaro | accepted | — | in-fm, in-minami, in-rage |
 | s-cone | accepted | — | in-fm, in-minami, in-rage |
 | f-gap | accepted | — | — |
@@ -58,6 +70,11 @@ proofs; citations in remarks do not count.
 | k-sumrules | accepted | — | in-rage |
 | k-moment | accepted | — | in-averaging, in-rage |
 | k-entropy | accepted | — | in-averaging, in-fm, in-layercake, in-rage |
+| p-gap-measure | accepted | — | — |
+| p-pointwise | accepted | — | — |
+| p-rate | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| p-window | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| p-moments | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-axial | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-volume | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-two | accepted | — | in-bhk, in-fm, in-minami, in-rage |
@@ -79,6 +96,12 @@ proofs; citations in remarks do not count.
 | w-retained | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | w-crossing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
 | w-correction | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| p-single-time | accepted | — | in-bhk, in-fm, in-minami, in-rage |
+| m-soft | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| m-geometry | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| m-marks | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| m-joint | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| m-criteria | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
 | g-bounds | accepted | — | in-fm, in-minami, in-rage |
 | w-brackets | accepted | — | in-fm, in-minami, in-rage |
 | w-gluing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
@@ -99,5 +122,48 @@ proofs; citations in remarks do not count.
 | t-chain | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | t-summation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | t-windows | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| a-slab | accepted | — | — |
+| a-abel-rate | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| a-width | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| a-bracket | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| a-obstruction | accepted | — | — |
+| y-upper | accepted | — | in-averaging, in-fm, in-rage |
+| y-abel-lower | accepted | — | — |
+| y-comparison | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| y-certified | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| y-order | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| y-isolation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| y-quadrature | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| m-fixed | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| m-width | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| u-transfer | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-rate | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-separation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-late | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-early | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-crossing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-riccati | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-strong | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| u-obstruction | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| d-structure | accepted | — | in-fm, in-rage |
+| d-four-site | accepted | — | in-fm, in-rage |
+| d-plateau | accepted | — | in-fm, in-rage |
+| d-windows | accepted | — | in-fm, in-rage |
+| d-hopping | accepted | — | — |
+| d-constants | accepted | — | in-fm, in-rage |
+| d-composition | accepted | — | in-fm, in-rage |
+| d-memory | accepted | — | — |
+| d-obstructions | accepted | — | in-fm, in-rage |
+| e-obstructions | accepted | — | in-ko |
+| x-ic-xxz | accepted | — | in-ko |
+| x-ct-continuum | accepted | — | — |
+| i-multiplet | accepted | — | — |
+| i-pair | accepted | — | — |
+| i-hop | accepted | — | — |
+| i-boson | accepted | — | — |
+| i-resonance | accepted | — | — |
+| i-memory | accepted | — | — |
+| i-channel | accepted | — | — |
+| i-disjoint | accepted | — | — |
 
-91 refereed results; 0 rest on at least one unproved result; 91 rest only on refereed results and literature inputs.
+157 refereed results; 0 rest on at least one unproved result; 157 rest only on refereed results and literature inputs.

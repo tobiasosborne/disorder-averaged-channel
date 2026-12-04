@@ -1,0 +1,43 @@
+\nodehead{a-obstruction}{Zero-width Abel rates do not force a plateau rate}{accepted}{none}
+\units{dimensionless: abstract time tails in the time variable $u\ge0$ (in the application $u=\sigma t$) and integer distances $d\ge1$; no lattice quantity is involved}
+\provenance{REPORT12 \S7, the paragraph ``REFUTED (abstract implication)'' and steps $\langle1\rangle1$, $\langle1\rangle2$; summary item 4}{REVIEW12 \S4 (lines 100-106), \S7 steps $\langle1\rangle1$--2, and summary table item 4: ``CORRECT. The implication is FALSE for monotone time tails, as shown by the construction''; accepted statement 4 (REVIEW12 \S6, line 154)}{none beyond the hand computation of the Abel integral, which the referee verified (REVIEW12 line 104)}
+\begin{statement}
+Put $N_0=0$ and $N_j=2^{2^j}$ for $j\ge1$. For every integer $n\in(N_{j-1},N_j]$ let $s(n)=1$ for odd $j$ and $s(n)=2$ for even $j$, and let $\mathsf p_d=\exp[-\sum_{n=1}^ds(n)]$, $d\ge1$. For $d\ge1$ and $u\ge0$ define the time tail
+\[
+ q_d(u)=\begin{cases}0,&u<d,\\ \ee^{-2d},&d\le u<\ee^d,\\ \mathsf p_d,&u\ge\ee^d,\end{cases}
+ \qquad
+ \mathsf a_d(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}\,q_d(u)\,\dd u\quad(\eta>0).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] $\mathsf p_d$ is decreasing in $d$ and $\ee^{-2d}\le\mathsf p_d\le\ee^{-d}$; the inverse spatial limits of the tails satisfy
+\[
+ \liminf_{d\to\infty}\bigl(-d^{-1}\log\mathsf p_d\bigr)=1,\qquad\limsup_{d\to\infty}\bigl(-d^{-1}\log\mathsf p_d\bigr)=2.
+\]
+\item[(b)] The tails $q_d$ are nonnegative, and for every fixed time $u$ the family is nonincreasing in $d$ (monotonicity in distance). For each fixed $d$, $q_d(u)=\mathsf p_d$ for all $u\ge\ee^d$, so the plateau of $q_d$ is $\mathsf p_d$.
+\item[(c)] For every $\eta>0$,
+\[
+ \mathsf a_d(\eta)=\ee^{-(2+2\eta)d}+(\mathsf p_d-\ee^{-2d})\,\ee^{-2\eta\ee^d},
+\]
+so that $\lim_{d\to\infty}-d^{-1}\log\mathsf a_d(\eta)=2+2\eta$ exists (fixed-width rate existence), $\inf_{\eta>0}(2+2\eta)=2$ is finite (the zero-width limit of the rates), and for each fixed $d$, $\lim_{\eta\downarrow0}\mathsf a_d(\eta)=\mathsf p_d$ (Abel recovery of each fixed-distance plateau).
+\end{enumerate}
+Consequently the four properties of (b) and (c) (fixed-width rate existence, a finite zero-width limit of the rates, monotonicity in distance, and Abel recovery of every fixed-distance plateau) do not imply the existence of the spatial rate of the plateaux: the plateau envelopes are $1$ and $2$ and the zero-width Abel rate is $2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf Each $s(n)\in\{1,2\}$, so $\sum_{n\le d}s(n)\in[d,2d]$, that is $\mathsf p_d\in[\ee^{-2d},\ee^{-d}]$, and $\mathsf p_d$ is decreasing since $\mathsf p_{d+1}/\mathsf p_d=\ee^{-s(d+1)}<1$. At $d=N_j$ the preceding blocks have relative length $N_{j-1}/N_j\to0$, so the cumulative average slope $d^{-1}\sum_{n\le d}s(n)$ differs from the slope of block $j$ by at most $N_{j-1}/N_j$ (REVIEW12 \S7 $\langle1\rangle1$); every average lies between $1$ and $2$. Hence along $d=N_j$ with $j$ odd the inverse rates tend to $1$ and along $d=N_j$ with $j$ even they tend to $2$, and the envelopes are exactly $1$ and $2$.
+\step{1}{2} Part (b).
+\pf Both switching times $d$ and $\ee^d$ increase with $d$, and both positive levels decrease in $d$ (and within each distance $0\le\ee^{-2d}\le\mathsf p_d$). Hence the tails decrease in distance at every time: reaching a later regime at a larger distance entails reaching at least that regime at every smaller distance, and the levels are ordered accordingly. For fixed $d$ the tail is constant at $\mathsf p_d$ for $u\ge\ee^d$, so its plateau (its limit, also its Ces\`aro limit, as $u\to\infty$) is $\mathsf p_d$.
+\step{1}{3} Part (c): the Abel integral.
+\pf Integrating the two positive regimes against $2\eta\ee^{-2\eta u}$: $\int_d^{\ee^d}\ee^{-2d}\,2\eta\ee^{-2\eta u}\dd u=\ee^{-2d}(\ee^{-2\eta d}-\ee^{-2\eta\ee^d})$ and $\int_{\ee^d}^\infty\mathsf p_d\,2\eta\ee^{-2\eta u}\dd u=\mathsf p_d\ee^{-2\eta\ee^d}$; the sum is $\ee^{-(2+2\eta)d}+(\mathsf p_d-\ee^{-2d})\ee^{-2\eta\ee^d}$.
+\step{1}{4} The rates and the zero-width limit.
+\pf The second term of step $\langle1\rangle3$ is nonnegative and at most $\ee^{-d-2\eta\ee^d}$, superexponentially small in $d$ at fixed $\eta>0$; the first term determines the rate $2+2\eta$. At fixed $d$ the Abel integral tends to $\ee^{-2d}+(\mathsf p_d-\ee^{-2d})=\mathsf p_d$ as $\eta\downarrow0$. This verifies all hypotheses of the proposed abstract implication, and gives $\inf_{\eta>0}(2+2\eta)=2$, equal to the upper plateau envelope of part (a), while the lower envelope is $1$ (REVIEW12 \S7 $\langle1\rangle2$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is a counterexample to a logical inference about limits. The tails $q_d(u)$ are prescribed functions of time and distance; they are not populations of the Gaussian lattice, and the example says nothing about whether the lattice plateau rate exists. What it shows is that taking the width limit of the Abel rate needs an additional lattice estimate to identify a plateau rate (\nref{a-conjecture} (b) is such a candidate estimate). REPORT12 notes that ``even equality at the upper end of (2) between $r_+$ and $r_{\rm A,0}$ could coexist with oscillation'': in the example $r_+=r^{\mathrm A}_0=2$ while $r_-=1$ (REVIEW12 \S4 $\langle1\rangle2$, line 104).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report does not name the time population at distance $d$; the node calls it $q_d(u)$ and writes $\mathsf p_d$ for the report's $p_d$ (the symbol $p_t$ is the population of the dictionary); the Abel integral of $q_d$ is written $\mathsf a_d(\eta)$ (the report writes it in words), since $A$ is the adjacency matrix of the dictionary. The report's ``time'' variable is the same $u$ as in the Abel transform $2\eta\int\ee^{-2\eta u}\dots\dd u$ of \nref{a-slab}; no unit is attached to the abstract tails. The report also notes that the earlier fixed-distance window obstruction of \nref{w-gluing} concerns detours whose number grows with $d$, while in \nref{a-slab} the disjoint slabs have full vertical extent and include all such detours; that remark is context and not part of the statement.
+\end{remark}

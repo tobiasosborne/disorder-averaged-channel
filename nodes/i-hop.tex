@@ -1,0 +1,65 @@
+\nodehead{i-hop}{A specified hop of hard-core particles: crossover and plateau coefficient}{accepted}{\nref{i-multiplet}, \nref{i-pair}}
+\units{$\sigma$-units for the estimates (times $\sigma t$); the windows are $JT=a$ or $JT=h^{-\tau}$}
+\provenance{REPORT18 \S6 (hard-core case: display (9), steps $\langle1\rangle1$ to $\langle1\rangle3$); \S11 (one-sided plateau bounds, step $\langle1\rangle2$, the displayed lower bound); summary item 2}{REVIEW18 summary table item 2 ``CORRECT AFTER REPAIR''; \S3 $\langle1\rangle3$ (one hard-core hop and boson clusters); \S2 (one-sided steps); accepted statement 2 (REVIEW18 \S6, item 2)}{closed form $\int2/(z^2+4)\,\dd z=\pi$; the geometry of the neighbours was checked by the exact script of REPORT18 \S12 item 1 (chart counts, identities only); no sampling}
+\begin{statement}
+\emph{This is a model of several interacting hard-core particles (the model, $U,\kappa,u,f$ of \nref{i-multiplet}), not a one-particle model.} Take the nearest-neighbour hard-core model of \nref{i-multiplet} with $N$ particles, $D\in\{1,2\}$ (XXZ chain for $D=1$, spinless fermions or hard-core bosons), and a fixed launch configuration $X$. Let $Y\sim X$ be an allowed hop of one particle to an empty neighbouring site, and $c=u[I(Y)-I(X)]$, the change of the interaction energy divided by $\sigma$; assume $c\to c_0$ finite as $h\downarrow0$ (for example $u=\kappa h$, $c_0=0$; or $u$ fixed).
+\begin{enumerate}
+\item[(a)] (Windows, no localization input.) Uniformly over all patches containing $X$, $Y$ and their neighbourhood (including $\Z^D$), at $JT=a>0$ fixed,
+\[
+ \lim_{h\to0}\frac{\pbar_T(Y\mid X)}{h}
+  =f(c_0)\int_{\R}\frac{2\,[1-\sinc(a\sqrt{z^2+4})]}{z^2+4}\,\dd z . \tag{1}
+\]
+At $JT=h^{-\tau}$ the limit is $0$ for $\tau<0$, equals the right side of (1) with $a=1$ for $\tau=0$, and is $\pi f(c_0)$ for $\tau>0$.
+\item[(b)] (Plateau.) $\lim_{h\to0}\Pi_{YX}/h=\pi f(c_0)=(\sqrt\pi/2)\,\ee^{-c_0^2/4}$: with no localization input, uniformly over the patches contained in the box of radius $L=\max(3,\lceil\ell^2\rceil)$ about the sites of $X$ and $Y$ (for a finite patch the comparison is effective directly, including at the plateau); and under hypothesis (L) of \nref{i-multiplet} (spinless fermions and the open hard-core chain, $\abs u\le u_{\max}$), uniformly over all patches including $\Z^D$, the plateau being taken at fixed $h$ in the full Hamiltonian before $h\to0$. For hard-core bosons in $D=2$ the infinite-volume plateau is not asserted.
+\item[(c)] (Unconditional bounds.) For all these models and all patches including $\Z^D$: $\limsup_{h\downarrow0}\sup_\Lambda\Pi_{YX}/h\le\pi f(c_0)$. Moreover, if all $c_Y=u[I(Y)-I(X)]$ ($Y\sim X$, the actual neighbours of $X$, $d_X$ of them) converge to $c_{Y,0}$, then $\liminf_{h\downarrow0}(1-\Pi_{XX})/h\ge\sum_{Y\sim X}\pi f(c_{Y,0})$, where $1-\Pi_{XX}$ is the return loss, $\Pi_{XX}=\E\sum_E\abs{\ip{X}{\one_{\{E\}}(H)X}}^2$. The finite-parameter form of the latter: for $K'>0$, $\delta=h^{1/3}$, $h(K'+1)\le\delta/2$, and every patch,
+\begin{multline}
+ 1-\Pi_{XX}\ \ge\ \sum_{Y\sim X}h\int_{-K'}^{K'}f(hz-c_Y)\frac{2}{z^2+4}\,\dd z\\
+ -d_X\Bigl[\frac{2K'h}{\pi}\bigl((d_X-1)K'h+(4DN+2)\delta\bigr)
+ +2f(0)K'h\,4\sqrt2\,\bigl(4b/\delta+3b^2/(h\delta)\bigr)\Bigr]. \tag{2}
+\end{multline}
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Conditioning on the detuning.
+\pf Condition on $E_Y-E_X=hz$ (in $\sigma$-units; $v_{y'}-v_{x'}=hz-c$ for the hopped particle moving from $x'$ to $y'$). The parallel disorder rows from $X$ consist only of $X$ and $Y$, since a hard-core configuration whose energy difference from $E_X$ is a multiple of the row $e_{y'}-e_{x'}$ is one of the two. The conditioning row has squared norm $2$.
+\step{1}{2} Cost of the other configurations and the block.
+\pf By \nref{i-multiplet} (d) with Gram determinant $2$, in the box $\mathcal C_L$ of \nref{i-multiplet}, except with conditional probability at most $2[\abs{\mathcal S}(2L+1)^D]^N h^{1/3}/\sqrt\pi$, every nonparallel diagonal has $\abs{E_C-E_X}\ge h^{1/3}$. Use $K=\mathcal P(D_v+B)\mathcal P$ on $\mathcal P=\mathrm{span}\{X,Y\}$ and its actual eigenvalues: after removal of $E_X$ it is the matrix with diagonal $(0,hz)$ and off-diagonal of modulus $h$. At each fixed $z$ the eigenvalues lie within $h(\abs z+1)$ of $E_X$, their gap is $h\sqrt{z^2+4}$, and they are simple.
+\step{1}{3} Quasimodes and convergence at each $z$.
+\step{2}{1} First-order correction.
+\pf Let $d_\ast$ be the actual local separation of \nref{i-multiplet} (b). Correct each eigenvector $w_i$ of $K$ by adding $-(D_v-\lambda_i)^{-1}\mathcal QB\mathcal Pw_i$ on its one-hop source, zero elsewhere, and normalise. Then $\varepsilon=2b/d_\ast$ and $r=b^2/d_\ast$ work: the correction cancels the entire first-order residual, and only hopping acts on it in the new residual (norm at most $b\cdot b/d_\ast$); the correction has norm at most $b/d_\ast$ and is orthogonal to $w_i$.
+\step{2}{2} Convergence.
+\pf Thus \nref{i-multiplet} (1)--(3) give convergence to the two-level prediction at each fixed $z$, with the same exceptional-event convention as in \nref{i-pair}, step $\langle1\rangle5$. The density of $E_Y-E_X$ at $hz$, after dividing the integral by $h$, tends to $f(c_0)$: it is $f(hz-c)\to f(c_0)$ locally uniformly.
+\step{2}{3} Majorant.
+\pf By \nref{i-multiplet} (4) the probability is at most $\min(1,4(b/h)^2/z^2)$, integrable in $z$. With the density maximum $f(0)$ and the conditional finite-box comparison this gives a deterministic half-line tail bound and a finite-parameter error prescription exactly as in \nref{i-pair}, Remark \emph{Effective prescription}, with one integration variable and no chart weights.
+\step{2}{4} Dominated convergence.
+\pf By dominated convergence the left side of (1) divided by $h$ tends to $f(c_0)\int$ of the two-level transfer $2[1-\sinc(a\sqrt{z^2+4})]/(z^2+4)$, which is (1) (the two-level transfer is that of \nref{i-pair}, step $\langle1\rangle6$, with $d'=hz$, $j'=h$, $\Gamma=h\sqrt{z^2+4}$). The limit as $a\to0$ is zero by continuity of the matrix exponential; as $a\to\infty$ the sinc term vanishes and $\int2/(z^2+4)\,\dd z=\pi$ gives $\pi f(c_0)$. For $\tau<0$, $\tau=0$, $\tau>0$ one has $a=h^{-\tau}\to0,\,1,\,\infty$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} The plateau (b).
+\pf The plateau of the two-level block is the time factor one; the plateau in a box or in a patch contained in the box follows as in step $\langle1\rangle3$ with \nref{i-multiplet} (1) and $S_L=0$. In unbounded volume remove the event $S_L>h^4$ before conditioning by \nref{i-multiplet} (2) and clip the integrand as in \nref{i-pair}, step $\langle1\rangle5$ $\langle2\rangle2$, so that no conditional localization estimate is used; the cost divided by $h$ tends to zero.
+\step{1}{5} The unconditional upper limit in (c).
+\pf Replace \nref{i-multiplet} (1) by \nref{i-multiplet} (8), with the quasimodes of step $\langle1\rangle3$ $\langle2\rangle1$, and combine with \nref{i-multiplet} (4), (5) and the integration of step $\langle1\rangle3$: the plateau of the sample is at most the block plateau plus $4\sqrt m(\varepsilon+3r/G_\ast)$, which tends to zero at each $z$; the envelope is that of step $\langle1\rangle3$ $\langle2\rangle3$. No tail estimate (2) of \nref{i-multiplet} is used.
+\step{1}{6} The return-loss bound (2).
+\step{2}{1} Selection of events.
+\pf Choose $K'>0$, $\delta=h^{1/3}$ with $h(K'+1)\le\delta/2$ and write $d_X$ for the degree of $X$ (number of neighbours). For each incident $Y$ restrict to $\abs{\Delta_Y}\le K'h$; discard any other incident detuning at most $K'h$ and any third configuration within one step of $\{X,Y\}$ whose gap from $X$ is at most $\delta$. There are at most $4DN$ third neighbours to test (enlarging the bound to $4DN+2$ is harmless). All discarded rows are independent of the selected row by the hard-core argument of step $\langle1\rangle1$ (a nonzero coordinate of the difference is $\pm1$ and any proportional valid row must be the same row). By \nref{i-multiplet} (d) (joint density at most $1/(2\pi)$) the union cost per selected bond is at most $(2/\pi)K'h\,[(d_X-1)K'h+(4DN+2)\delta]$.
+\step{2}{2} The retained event.
+\pf On the retained event take $\varepsilon=4b/\delta$, $r=2b^2/\delta$ (step $\langle1\rangle3$ $\langle2\rangle1$ with $d_\ast\ge\delta/2$) and $G_\ast\ge2h$ (since $h(K'+1)\le\delta/2$). By \nref{i-multiplet} (8) applied to the return at $X$, with the block for the one incident hop and $\Delta=hz$, the return plateau is at most the plateau of the block plus $4\sqrt2(\varepsilon+3r/G_\ast)$ (here $m=2$), so the return loss is bounded below by the block's transfer plateau $2/(z^2+4)$ minus $4\sqrt2(4b/\delta+3b^2/(h\delta))$.
+\step{2}{3} Summation.
+\pf The events for different $Y$ are disjoint, since the selection of $Y$ discards every other incident detuning at most $K'h$, and the return loss on all other samples is nonnegative. The probability of $\abs{\Delta_Y}\le K'h$ is at most $2f(0)K'h$ and the density of $\Delta_Y=hz$ is $f(hz-c_Y)\,h$. Summing over the incident $Y$ and subtracting the union costs gives (2). For fixed $K'$ divide (2) by $h$ and let $h\downarrow0$ ($\delta=h^{1/3}$, $b/\delta=2DNh^{2/3}$, $b^2/(h\delta)=4D^2N^2h^{2/3}$ all tend to $0$), then increase $K'$ to infinity; this gives $\liminf(1-\Pi_{XX})/h\ge\sum_{Y\sim X}f(c_{Y,0})\int2/(z^2+4)\,\dd z=\sum\pi f(c_{Y,0})$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ (the statement (a) is steps $\langle1\rangle1$ to $\langle1\rangle3$, (b) is step $\langle1\rangle4$, (c) is steps $\langle1\rangle5$ and $\langle1\rangle6$).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW18 item 2: ``The qualification on the plateau is a restriction on the particle sector and localization input.'' The plateau statement (b) is therefore split as above: no input for the patches in the box and for fixed finite patches; hypothesis (L) of \nref{i-multiplet} in unbounded volume, in the sectors of the literature theorem. The report's summary sentence ``For a finite patch the comparison is effective directly, including at the plateau'' is kept in (b). Hard-core bosons in $D=2$: only (a), the box part of (b), and (c). The unconditional part (c) is REVIEW18 \S6 item 7 (its last two sentences) applied to one hop and to the return loss.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The coefficient of $h$ depends on the interaction only through $c_0$, via the density $f(c_0)$; at fixed $U/J$ it is $\pi f(0)=\sqrt\pi/2$. The statement is for a specified hop $X\to Y$, not for the sum over all displacements (for that see \nref{i-disjoint}). The order of limits is that of \nref{i-multiplet} (Repair, item iv). The numerical triple of (L) is not available, so no finite-$h$ two-sided plateau error is given in unbounded volume. The inequality (2) is a finite-parameter statement valid in any volume; the report calls it ``an effective one-sided counterpart to the all-time use of (L)''.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes ``$c=u(I(Y)-I(X))$, with finite limit $c_0$ in this paragraph only''; the transcriber reads this as the hypothesis $c\to c_0$ of the statement. In (a) the claim of uniformity over patches is that of REVIEW18 \S6 (``a finite-window assertion is uniform over patches with the specified local geometry and holds directly in infinite volume''); the patches are taken to contain $X$, $Y$ and the neighbourhood used by the comparison box. The display (2) is copied from REPORT18 \S11 step $\langle1\rangle2$; the two terms of the bracket are the union cost per selected bond and the error of the quasimode block.
+\end{remark}
+\begin{remark}
+\emph{Check.} $\int_{\R}2/(z^2+4)\,\dd z=\pi$ is a closed form. $\pi f(c_0)=(\sqrt\pi/2)\ee^{-c_0^2/4}$ was recomputed by the referee (REVIEW18 \S3 $\langle1\rangle3$). No sampling.
+\end{remark}

@@ -1,0 +1,180 @@
+\nodehead{u-late}{Late-time plateau fraction on the chain at fixed disorder}{accepted}{\nref{u-transfer}, \nref{u-rate}, \nref{g-path}, \nref{g-clt}, \nref{g-marked}}
+\units{both: the dynamics is in physical time ($J$, $\sigma$ as in $H=-JA+\sigma\diag(v)$); the transfer operators and constants are in $\sigma$-units; $S=\sigma T$, $JT=hS$}
+\provenance{REPORT16 \S5 (steps $\langle1\rangle1$, $\langle1\rangle2$), \S6 (steps $\langle1\rangle1$ to $\langle1\rangle5$) and \S6.1 (steps $\langle1\rangle1$ to $\langle1\rangle3$), displays (9) to (16); summary result 2, first part}{REVIEW16 \S2, paragraphs ``\S5, steps 1--2'', ``\S6, steps 1--3'', ``\S6, steps 4--5'', ``\S6.1, steps 1--3'' ($\langle1\rangle1$ to $\langle1\rangle8$): summary table item 2 ``CORRECT AFTER REPAIR''; eligible statement 2 (REVIEW16 \S6)}{identities only: the 28 suffix cofactors, the determinant-one frame product and the cyclic cut for 1,111 exact integer increment lists in exact rational arithmetic (REVIEW16 \S5, \texttt{referee\_exact.py}); the constants and the thresholds were checked analytically by the referee}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$. Use $M$, $\rho$, $\Gamma$, $\Lambda$, $\mathsf b$, $r$, $D_h$, $Z_h$ and the operators $\mathcal C,\mathcal N,\mathcal I,\mathcal R_E$, $B$, $K_E$, $\mathcal K_E(\vartheta)$ of \nref{u-transfer}, and $\Pi_{x0}$, $\Pi(O)$, $\Pi^{[L]}(O)$, $Q_d(\infty)$, $\mathcal E(N,S)$, $C_h$, $C'_h$ of \nref{u-rate}. Let $H=-J A+\sigma\diag(v)$ on $\ell^2(\Z)$, $p_t(x)=\E\abs{\langle\delta_x,\ee^{-\mathrm itH}\delta_0\rangle}^2$, $Q_d(t)=\sum_{x\ge d}p_t(x)$, $\bar Q_d(T)=T^{-1}\int_0^TQ_d(t)\dd t$, and define the \emph{plateau fraction} $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ and, for $0<f<1$, the \emph{first crossing} $T_f(d)=\inf\{T:f_d(T)=f\}$. The time window is $S=\sigma T$, $JT=hS$.
+
+\emph{Constants.} Let $\varphi$ be the positive even unit eigenfunction of $B$ and $\mathsf b=\norm B$ (\nref{u-transfer} (a), (c)). Let $R_0$ be the first positive integer with $\norm{\one_{\abs x>R_0}B}_{\mathrm{HS}}\le\mathsf b/8$ and $E_*=1+2hR_0$. Put $g=\mathsf b-\norm{B-\mathsf b\lvert\varphi\rangle\langle\varphi\rvert}>0$ and
+\[
+ \Delta=\tfrac18\min(\mathsf b,g),\quad R_\flat=\frac{4(1+1/\Delta)}{\mathsf b},\quad \alpha=\min\Bigl(1,\frac1{8R_\flat}\Bigr),\quad V'=\E\bigl[(2+(\abs v+1)/h)^2\bigr],
+\]
+\[
+ \vartheta_0=\min\Bigl(1,\frac1{8R_\flat V'}\Bigr),\quad \mathcal A=\frac4{\vartheta_0^2},\quad C_0=2R_\flat(\mathsf b+\Delta)+1,\quad K_h=20\sqrt{\mathcal A},
+\]
+\[
+ q=\max\Bigl\{\frac{\mathsf b}2,\ \max_{\alpha\le\abs E\le E_*}\norm{B\mathcal R_EB}^{1/2}\Bigr\},\qquad m_q=\log(\mathsf b/q),
+\]
+\[
+ \mathsf K_0=4h+3,\quad l_0=\Bigl\lceil\frac2r\log\frac{16D_h}{1-\ee^{-r/2}}\Bigr\rceil,\quad \omega=\frac1{4(2l_0+1)},\quad B_0=1+\frac{\mathsf K_0+\sqrt{2/\pi}}h ,
+\]
+and, for the polynomial floor, $\phi$ the positive unit top eigenvector of $\Gamma$ and $\phi_0$ its zeroth entry, $\Gamma(1/4)$ the matrix $\Gamma_{ij}(\vartheta)=\zeta^{i+j}K_{i-j+\vartheta/2}(\zeta)/\sqrt{(2i)!(2j)!}$ at $\vartheta=1/4$ (\nref{g-clt} (1); $\zeta=h^2$), and
+\begin{gather*}
+ \mu=\phi_0^2\min(1,Z_h/\Lambda),\quad D_0'=4\log\frac{4(1+\norm{\Gamma(1/4)}/\Lambda)}{\mu},\quad \mathsf a_0=32h^2,\\
+ c_h=\frac{M\mu^2\,\ee^{-7/2-2\mathsf a_0(1+h\ee^2)-\mathsf a_0^2}}{4\cosh(h^2\ee^3)} .
+\end{gather*}
+
+\smallskip\noindent(a) (\emph{Tilted powers and the off-centre bound.}) For $\abs E\le\alpha$, real $\abs\vartheta\le\vartheta_0/2$ and $j\ge0$,
+\begin{equation*}
+ \norm{\mathcal K_E(\vartheta)^j}\le C_0\,\mathsf b^{\,j}\ee^{\mathcal A\vartheta^2j}. \tag{1}
+\end{equation*}
+Moreover $q<\mathsf b$; for $\abs E>\alpha$ and $j\ge2$, $\norm{K_E^{\,j}}\le\mathsf b^{\,j-1}(q/\mathsf b)^{j-2}$ (and $\norm{K_E^{\,j}}\le\mathsf b^{\,j-1}2^{-(j-2)}$ for $\abs E>E_*$); consequently for $n\ge3$ the conditional density of \nref{u-transfer} (3) is at most
+\begin{equation*}
+ M\mathsf b^{\,n-2}(q/\mathsf b)^{n-3}\quad\text{for every }\abs E>\alpha,\qquad M\mathsf b^{\,n-2}2^{-(n-3)}\quad\text{for }\abs E>E_*. \tag{2}
+\end{equation*}
+
+\smallskip\noindent(b) (\emph{Polynomial floor.}) For $n=2m$ with $m\ge1$, $L\ge n$ and $N=2L+1$,
+\begin{equation*}
+ \Pi^{[L]}(\{n\})\ \ge\ \frac{c_h\,\mathsf b^{\,n}}{n(n+1)^{3/2}(2D_0'm+3)\,[1+2(100Nh)^2]} . \tag{3}
+\end{equation*}
+
+\smallskip\noindent(c) (\emph{Crude floor, early time and box comparison.}) For every $d\ge1$, $Q_d(\infty)\ge\omega^3B_0^{-2d}/8$, and $f_d(T)\le8\cdot4^{-d}/\omega^3$ for $JT\le d/(2\mathrm eB_0)$. For $S\ge1$ and $L\ge1$,
+\begin{equation*}
+ \lvert\bar Q_d(T)-Q_d(\infty)\rvert\le4hSD_h\ee^{-rL/2}+\mathcal E(2L+1,S)+C'_h\ee^{-rL/16}. \tag{4}
+\end{equation*}
+
+\smallskip\noindent(d) (\emph{Late-time convergence, with an effective onset.}) Put $\mathsf x=d+1$, $N_0=5+64/r$,
+\[
+ B_\ast=\frac{\mathsf b\,c_h}{8(2D_0'+3)[1+2(100hN_0)^2]},\quad K'=4h+2\sqrt{r+1}+1,\quad \mathsf U_1=2M\mathsf b^{-2}K'+2,
+\]
+\[
+ D'=1000\bigl(1+N_0+\mathsf U_1+E_*M\mathsf b^{-2}(1+2MN_0+C_0)+K'M\mathsf b^{-2}(\mathsf b/q)^3\bigr)\bigl[1+(1-\mathsf b)^{-2}\bigr],
+\]
+\begin{gather*}
+ V''=2+(2+E_*)/h,\quad J'=100(3+h)(1+2V'')(1+3/h),\\
+ C''=C'_h+4hD_h+20(2+4h)(3+192/r)^2 .
+\end{gather*}
+Let $\epsilon\in(0,1)$ and let $d\ge3$ be an integer such that
+\begin{enumerate}
+\item[(i)] $d\ge\max\bigl\{3,\ 4(r+1),\ (200/\min(1,r,m_q))^2,\ (200/K_h)^4,\ (2K_h/(\mathcal A\vartheta_0))^4\bigr\}$;
+\item[(ii)] each of $(D'/B_\ast)\mathsf x^{-77}$, $N_0\sqrt{D'/B_\ast}\,\mathsf x^{-36}$, $J'\mathsf x^5\ee^{-6K_h\sqrt{d\log\mathsf x}}$ and $(C'_h+4hD_h)B_\ast^{-1}\mathsf x^8\ee^{-2d^2+rd}$ is at most $\epsilon/10$;
+\item[(iii)] $8C''\omega^{-3}B_0^{2d}(1+d^2)^3\ee^{-d^2/2}\le\epsilon$ and $d\ge10+4\log B_0$.
+\end{enumerate}
+Then for every $T$ with
+\begin{equation*}
+ \log S\ \ge\ 30K_h\sqrt{d\log(d+1)},\qquad\text{that is}\quad \log(JT)\ge\log h+30K_h\sqrt{d\log(d+1)}, \tag{9}
+\end{equation*}
+one has $\abs{f_d(T)-1}\le\epsilon$. Conditions (i) to (iii) hold for all sufficiently large $d$ and persist as $d$ increases. In particular $f_d(T)\to1$ as $d\to\infty$, uniformly on the range (9).
+\end{statement}
+\begin{proof}
+\step{1}{1} The kernel bounds (a): (1) and the off-centre bound.
+\step{2}{1} High energies.
+\pf Let $\abs E>E_*=1+2hR_0$. The projection $\mathcal P_0=\one_{[-R_0,R_0]}$ and its reflection $\mathcal R_E\mathcal P_0\mathcal R_E$ have disjoint supports, so $\mathcal P_0\mathcal R_E\mathcal P_0=0$. Subtract $B\mathcal P_0\mathcal R_E\mathcal P_0B=0$ by telescoping the left and right projections; each of the two tail errors costs at most $\mathsf b\cdot\mathsf b/8$ by the choice of $R_0$ (an explicit Gaussian kernel tail integral, finite by \nref{u-transfer} (a)). Hence $\norm{B\mathcal R_EB}\le\mathsf b^2/4$. Pairing the $n-2$ factors $B\mathcal R_E$ of \nref{u-transfer} (d) and allowing one unpaired factor, the density (3) of \nref{u-transfer} for $n\ge3$ is at most $M\mathsf b^{n-2}2^{-(n-3)}$.
+\step{2}{2} Contours at the untwisted centre.
+\pf Put $\mathcal K_0(0)=XY$ with $X=\mathcal I\mathcal R_0\mathcal N$ and $Y=\mathcal N$. Then $YX=B\mathcal R_0$ is self-adjoint ($B$ and $\mathcal R_0$ commute), it has the top eigenvector $\varphi$ with eigenvalue $\mathsf b$, and the rest of its spectrum has modulus at most $\mathsf b-g$. For $z$ on $\abs{z-\mathsf b}=\Delta$ and on $\abs z=\mathsf b-3\Delta$, $\abs z\ge5\mathsf b/8$ and the distance to the spectrum of $YX$ is at least $\Delta$; the identity $(z-XY)^{-1}=z^{-1}[I+X(z-YX)^{-1}Y]$ gives resolvent norm at most $R_\flat$ on both contours.
+\step{2}{3} Perturbation in $E$ and $\vartheta$.
+\pf On the angular circle $\norm{\mathcal K_E(0)-\mathcal K_0(0)}\le\abs E\int\abs{\rho'}\le\abs E$, because each critical action is unitary and $\int\abs{\rho'}=2M<1$ (the shifted-density representation). With $V_v=2+(\abs v+1)/h$, the norm and the inverse norm of $\mathsf A_v$ are at most $V_v$ for $\abs E\le1$. For complex $\abs\vartheta\le\vartheta_0$, pointwise $\abs{\ee^{\vartheta\log\mathsf L}-1}\le\abs\vartheta(\log V_v)V_v\le\abs\vartheta V_v^2$, so the further change is at most $V'\abs\vartheta$. For $\abs E\le\alpha$, $\abs\vartheta\le\vartheta_0$ the joint perturbation costs at most $1/(4R_\flat)$. Hence both contours keep resolvent norm $\le2R_\flat$, with the same spectral decomposition by continuous deformation (no other spectrum crosses). The outer spectral subspace is one dimensional, with eigenvalue $\mu_E(\vartheta)$ analytic in the disk, of modulus $\le\mathsf b+\Delta$; at real $\vartheta$ it is positive and dominant. Norm analyticity follows by expanding the radial multiplier with the Gaussian moment majorant on a larger disk. The outer eigenprojection has norm $\le2R_\flat\Delta$.
+\step{2}{4} Parity and Cauchy's bound.
+\pf For real $\vartheta$, changing angular variables gives the adjoint of the action of $\mathsf A_v$ at tilt $\vartheta$ as the action of $\mathsf A_v^{-1}$ at tilt $-\vartheta$, since the Jacobian is $\mathsf L^{-2}$, and the coordinate swap conjugates each $\mathsf A_v$ to $\mathsf A_v^{-1}$. The spectral radii at $\vartheta$ and $-\vartheta$ coincide. Hence $\mu_E$ is even and, by analyticity, even on the complex disk; in particular its first derivative at zero vanishes. Cauchy's coefficient bound and $\mu_E(0)\le\mathsf b$ give $\mu_E(\vartheta)\le\mathsf b+2(\mathsf b+\Delta)\vartheta^2/\vartheta_0^2\le\mathsf b\ee^{\mathcal A\vartheta^2}$ on the real half-disk $\abs\vartheta\le\vartheta_0/2$.
+\step{2}{5} The power formula.
+\pf In the contour formula for $\mathcal K_E(\vartheta)^j$ the outer eigenprojection contributes at most $2R_\flat\Delta(\mathsf b\ee^{\mathcal A\vartheta^2})^j$ and the inner contour at most $2R_\flat\mathsf b(\mathsf b-3\Delta)^j$. Summing gives (1) with $C_0=2R_\flat(\mathsf b+\Delta)+1$.
+\step{2}{6} Intermediate energies.
+\pf For $\alpha\le\abs E\le E_*$, the sandwich $E\mapsto B\mathcal R_EB$ is norm continuous (translations are strongly continuous and $B$ is compact). Equality $\norm{B\mathcal R_EB}=\mathsf b^2$ would require $\mathcal R_E\varphi=\pm\varphi$ by norm attainment and the simple singular maximum of $B$; since $\varphi$ is positive and even this would make it periodic with nonzero period, impossible in $L^2(\R)$. Hence the maximum over the compact range is attained and below $\mathsf b^2$, so $q<\mathsf b$ ($q\ge\mathsf b/2$ by definition). Pairing the middle factors $B\mathcal R_EB$ of $K_E^j$ gains $(q/\mathsf b)^2$ per pair, which gives $\norm{K_E^{\,j}}\le\mathsf b^{j-1}(q/\mathsf b)^{j-2}$ for $j\ge2$ (the $j-1$ factors $B$ contain $\lfloor(j-1)/2\rfloor$ disjoint pairs) and hence the bound $M\mathsf b^{n-2}(q/\mathsf b)^{n-3}$ for $n\ge3$ throughout $\abs E>\alpha$ (for $\abs E>E_*$ it follows from step $\langle2\rangle1$ since $q/\mathsf b\ge1/2$).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{2} The polynomial floor (3), part (b).
+\step{2}{1} A lower bound for the open increment integral.
+\pf Let $n=2m$ and let $Z^{\mathrm{op}}_m$ be the open zero-energy increment integral of length $m$ (site and edge factors of step $\langle2\rangle3$ of step $\langle1\rangle5$ of \nref{u-rate}, without the weight $M(2Mh)^m$). Then $Z^{\mathrm{op}}_m\ge\mu\Lambda^m$: for even $m$ project onto the top mode of $\Gamma$ (spectral theorem and positivity), for odd $m$ retain the intermediate coordinate zero in $(\Gamma\Gamma^{m-1})_{00}$ and then use the even bound. Under its normalised measure, $\Prob(\abs{s_m}>D_0'm)\le1/2$: the integrals with $\ee^{\pm s_m/4}$ inserted are $(\Gamma(\pm1/4)^m)_{00}$ (\nref{g-clt} (a)) with equal norm bounds by transposition (the finite Hilbert--Schmidt norms at tilt $1/4$ are established in \nref{g-clt}); they cost at most $(\norm{\Gamma(1/4)}/\Lambda)^m/\mu$ relative to $Z^{\mathrm{op}}_m$, and Markov's inequality with the definition of $D_0'$ gives that each tail is at most $2\mu^{m-1}/4^m\le1/4$, valid already for $m=1$.
+\step{2}{2} The ring.
+\pf On the ring of $n$ increments use the same site and edge factors as for the open chain with one extra cosh from $n$ to $1$ (an auxiliary positive integration measure). On $\abs{s_n}\le1$ its mass is at least $\Lambda^n\mu^2/[4(2D_0'm+3)]$: discard the two joining coshes, split into two blocks of length $m$, divide $[-D_0'm,D_0'm]$ into at most $2D_0'm+3$ bins of width at most one and require the sum of the first block and the negative of the second to fall in the same bin. Those two sums have the same distribution by reversal and negation; the bin probabilities have squared sum at least $(1/2)^2/(2D_0'm+3)$ (Cauchy--Schwarz).
+\step{2}{3} Rotation.
+\pf Rotate the increments starting just after a largest preterminal partial sum among $s_0,\dots,s_{n-1}$. Every rotated partial sum is at most $1$ (use $\abs{s_n}\le1$ at wraparound), so $y_1\le1$ and $y_n\ge-2$. By cyclic invariance at least $1/n$ of the ring mass meets these three restrictions. On that set deleting the added cosh costs at most $\cosh(h^2\ee^3)$ and the bare endpoint weight is at least $\ee^{-3}/(n+1)$. These inequalities apply to the integral after sign summation (the unrotated worst-case value of that cosh has no finite upper bound). The rotation concerns only the auxiliary integral on $y$; the physical Gaussian chain keeps its two open exterior intervals.
+\step{2}{4} Common energy and the exteriors.
+\pf To include common energy pair each sign assignment with its global negative before summing; the Gaussian linear term in $E$ averages to a cosh at least one, at the common cost $\ee^{-(n+1)E^2/2}$. On $\abs E\le1/\sqrt{n+1}$ and the good exteriors of step $\langle2\rangle1$ of step $\langle1\rangle5$ of \nref{u-rate}, the endpoint arguments before the lead shifts have modulus at most $1+h\ee^2$ and the two additional Gaussian shifts cost at most $\ee^{-2\mathsf a_0(1+h\ee^2)-\mathsf a_0^2}$, pointwise in signs. The normalisation factor $1+2(100Nh)^2$ is unchanged. The energy length times the good-exterior probability is at least $1/\sqrt{n+1}$ (the integration over $\abs E\le1/\sqrt{n+1}$ at good-exterior probability $1/2$). Collecting factors gives (3) with $c_h$ as above, which is at base $\mathsf b$, a stronger input than a floor having only the correct root limit.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} The crude floor, the early bound and (4), part (c).
+\step{2}{1} The marked mass in a band.
+\pf In a finite volume containing $[-l_0,l_0]$ and $[0,d+1]$ let $m_j=\abs{u_j(0)}^2$ and $c_j=\sum_{\abs i\le l_0}\abs{u_j(i)}^2$. The root spectral tail outside $[-\mathsf K_0,\mathsf K_0]$ is at most $2\ee^{-9/2}$ (Gaussian tail of step $\langle2\rangle1$ of step $\langle1\rangle7$ of \nref{u-transfer} with $K=4h+3$). The spatial tail outside $[-l_0,l_0]$ is at most $2D_h\ee^{-r(l_0+1)/2}/(1-\ee^{-r/2})\le1/8$ by the choice of $l_0$ and \nref{u-transfer} (4). Hence the expected marked mass in the band $[-\mathsf K_0,\mathsf K_0]$ and landed inside $[-l_0,l_0]$ is at least $1-2\ee^{-9/2}-1/8>1/2$. Since $\sum_jc_j^2\le2l_0+1$, Cauchy--Schwarz and Jensen give $\E\sum_{\mathrm{band}}m_j^2\ge\omega$.
+\step{2}{2} One-sided substitution.
+\pf Solve the eigenvector equation at $i+1$ for the value at $i$, with coefficients bounded by $(\abs{v_{i+1}}+\mathsf K_0)/h$ and $1$ for the two forward values. Iterating until a site $\ge d$ is reached, the sum $\mathsf Z$ of coefficient products bounds $\abs{u_j(0)}/\norm{\one_{[d,\infty)}u_j}$. Explicitly $\mathsf Z_d=\mathsf Z_{d+1}=1$ and $\mathsf Z_i=\frac{\abs{v_{i+1}}+\mathsf K_0}h\mathsf Z_{i+1}+\mathsf Z_{i+2}$ for $i=d-1,\dots,0$; each product uses distinct sites, the coefficient at step $i$ is independent of the future $\mathsf Z$'s and by backward induction $\E\mathsf Z_i\le B_0^{d-i}$, since $\E(\abs v+\mathsf K_0)/h=B_0-1$. (One-sided substitution of the kind used in the project's \texttt{s-rate} (b); derived here.) Markov's inequality gives $\mathsf Z\le2B_0^d/\omega$ except on a set of probability $\omega/2$; the band sum of squared $m_j$ is at most one, so on the good set the expected band sum is at least $\omega/2$. There $m_j\norm{\one_{[d,\infty)}u_j}^2\ge m_j^2/\mathsf Z^2$. Taking expectations gives the finite-volume floor $\omega^3B_0^{-2d}/8$; letting the volume grow (\nref{u-rate} (4)) proves $Q_d(\infty)\ge\omega^3B_0^{-2d}/8$.
+\step{2}{3} Early propagation.
+\pf Duhamel inside each right half-line bounds its norm at time $t$ by $J\int_0^t$ of the preceding half-line norm; starting with one gives $\norm{\one_{[d,\infty)}\ee^{-\mathrm itH}\delta_0}\le(Jt)^d/d!$, for every disorder. (Derived here in the chain setting.) Squaring, $Q_d(t)\le(Jt)^{2d}/(d!)^2\le(\mathrm eJt/d)^{2d}$ by $d!\ge(d/\mathrm e)^d$; this is increasing in $t$ so the same bound holds for $\bar Q_d(T)$. For $JT\le d/(2\mathrm eB_0)$ it is at most $(2B_0)^{-2d}=4^{-d}B_0^{-2d}$; dividing by the floor gives $f_d(T)\le8\cdot4^{-d}/\omega^3$.
+\step{2}{4} The comparison (4).
+\pf By \nref{u-rate} (3), (4) and the dynamic error of \nref{u-rate} (e): the ordinary averages of the line and of the box $[-L,L]$ on $[d,\infty)$ differ by at most $4hSD_h\ee^{-rL/2}$; the box average differs from $\Pi^{[L]}([d,\infty))$ by at most $\mathcal E(2L+1,S)$; and $\Pi^{[L]}$ differs from $Q_d(\infty)$ by at most $C'_h\ee^{-rL/16}$. Adding the three gives (4), through the finite box at its actual observation time.
+\step{2}{5} Very late times.
+\pf For $y=\log S\ge d^2$ take $L=\lceil(32/r)\log(S+2)\rceil$ in (4). Then $2L+1\le(3+192/r)(1+y)$, and the three terms of (4) total at most $C''(1+y)^3\ee^{-y/2}$ with $C''=C'_h+4hD_h+20(2+4h)(3+192/r)^2$. This envelope decreases in $y$ for $y\ge d^2\ge9$. Division by the crude floor gives $\abs{f_d(T)-1}\le8C''\omega^{-3}B_0^{2d}(1+y)^3\ee^{-y/2}\le8C''\omega^{-3}B_0^{2d}(1+d^2)^3\ee^{-d^2/2}$, which decreases in $d\ge10+4\log B_0$ by logarithmic differentiation; this is at most $\epsilon$ under (iii).
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{4} The marked segment with its tilt: (5), (6).
+\step{2}{1} Insertion in a marked segment.
+\pf Represent \nref{u-transfer} (3) on the circle. Put $z_i=(u_i,u_{i-1})$ for $1\le i\le n$, using the actual normalised marked eigenvector. The factor $(\norm{z_i}/\norm{z_1})^{-\vartheta}$ replaces exactly the first $i-1$ transfers by $\mathcal K_E(-\vartheta)$, by telescoping the radial stretches; the boundary vectors have the norms of \nref{u-transfer} (3) even for arbitrarily large exterior shifts. For $\mathsf a>0$ and $0<\vartheta\le\vartheta_0/2$, (1) bounds the tilted power and $\norm{K_E^j}\le\mathsf b^{j-1}$ bounds the remaining steps. Markov's inequality in this positive integral, and a sum over $i$, bound the absolute-correlator density of the event $\min_{1\le i\le n}\norm{z_i}/\norm{z_1}<\ee^{-\mathsf an}$ by
+\begin{equation*}
+ MnC_0\,\mathsf b^{\,n-2}\ee^{-\mathsf a\vartheta n+\mathcal A\vartheta^2n},\qquad\abs E\le\alpha, \tag{5}
+\end{equation*}
+conditional on the exteriors (also for a zero-length remaining product since $1\le\mathsf b^{-1}$). This controls deep valleys of the radial norm; a bound just for the signed final displacement would miss them.
+\step{2}{2} Good marks.
+\pf Let $N=2L+1$, $3\le n\le L$, $K_n=4h+\sqrt{2(r+1)n}$. Call a squared mark \emph{good} if $\abs E\le\alpha$, $W\ge\ee^{-\mathsf an}$ (with $W$ of \nref{u-transfer} (2)), $\norm{z_i}/\norm{z_1}\ge\ee^{-\mathsf an}$ for all $i$, both exterior real resolvents have norm at most $\ee^{\mathsf an}$, and $\max_{[-L,L]}\abs{v_i}\le n$. With $\mathsf a>0$, $0<\vartheta\le\vartheta_0/2$ its complementary diagonal mass is at most
+\begin{equation*}
+ \begin{split}
+ D_{n,L}={}&2\mathsf b^n\ee^{-n}+2K_nM\mathsf b^{n-2}(q/\mathsf b)^{n-3}+2N\ee^{-n^2/2}\\
+   &+2E_*M\mathsf b^{n-2}\big[(1+2MN)\ee^{-\mathsf an}+nC_0\ee^{-\mathsf a\vartheta n+\mathcal A\vartheta^2n}\big].
+ \end{split} \tag{6}
+\end{equation*}
+\pf For energies above $K_n$ use the spectral tail of step $\langle2\rangle1$ of step $\langle1\rangle7$ of \nref{u-transfer} (giving $2\mathsf b^n\ee^{-n}$); for $\alpha<\abs E\le K_n$ use the off-centre bound (2) (giving the second term). Large potentials cost at most their event probability since the sum of squared marks is at most one ($2N\ee^{-n^2/2}$). Small $W$ supplies its own factor $\ee^{-\mathsf an}$ on top of the absolute-correlator bound. The two exterior spectra hit an interval of radius $\ee^{-\mathsf an}$ with probability at most $2MN\ee^{-\mathsf an}$ by site averaging at deterministic $E$; use the conditional bound \nref{u-transfer} (d) on that event. Equation (5) controls the remaining exception. Multiply by at most $2E_*$ (the central energy length) and use the conditional density bound in each case.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{5} Eigenvalue isolation on the good set.
+\step{2}{1} Product bound.
+\pf On a good mark $\abs{u_0},\abs{u_n}\ge\ee^{-\mathsf an}$ (since $W=\abs{u_0u_n}$ and both components have modulus at most one), hence $\ee^{-2\mathsf an}\le\norm{z_i}\le1$. Put $V_n=2+(n+E_*)/h$, $\Psi_n=4\ee^{4\mathsf an}(1+nV_n\ee^{4\mathsf an})$, $\Xi_n=\Psi_n[(n+1)/h+\ee^{\mathsf an}]$ and $J_n=(\sqrt{n+1}+2+(1+h)\ee^{\mathsf an})(1+2\Xi_n\ee^{\mathsf an})$. Every product taking $z_i$ to $z_j$, $1\le i\le j\le n$, has norm at most $\Psi_n$: in the determinant-one frame with columns $z_i$ and its counterclockwise quarter-turn divided by $\norm{z_i}^2$, the frame and its inverse have norm at most $2\ee^{2\mathsf an}$, and each single transfer is an upper triangular shear with off-diagonal entry bounded by $V_n/(\norm{z_i}\norm{z_{i+1}})\le V_n\ee^{4\mathsf an}$ (take the scalar component along $z_{i+1}$ of the transported second column); shears compose by adding their entries.
+\step{2}{2} The deleted resolvent.
+\pf Delete site $n$. The inverse of the remaining operator minus $E$ has norm at most $J_n$: solve the forced equation with right-hand side of norm one and boundary value $\psi_n=0$ on the left component. Eliminating the left exterior gives $\psi_1=(u_1/u_0)\psi_0+e_1$ with $\abs{e_1}\le1/h+\ee^{\mathsf an}$, since the extra forcing in that exterior passes through its resolvent. For $1\le i<n$ each further forcing adds modulus $\le1/h$ to the forward vector. The product bound gives $\abs{\psi_i-(u_i/u_0)\psi_0}\le\Xi_n$ through $i=n$, hence $\abs{\psi_0}\le\Xi_n\abs{u_0/u_n}$, and every segment component is bounded by $\Xi_n(1+\ee^{\mathsf an})$. These equations also construct the unique solution since $u_n/u_0\ne0$. The left exterior has norm $\le\ee^{\mathsf an}(1+h\abs{\psi_0})$ and the right exterior after deletion has norm $\le\ee^{\mathsf an}$. Adding the bounds gives $J_n$.
+\step{2}{3} Isolation and the row.
+\pf Interlacing puts a deleted eigenvalue between any two original ones. Consequently the gap from this mark to every other level is at least $1/J_n$ (in $\sigma$-units). By \nref{g-marked} (a), $\sum_k\abs{u_k(0)u_k(n)}\le1$ and $\abs{\sinc v}\le1/\abs v$, the deviation of the normalised ordinary row from one is at most $\ee^{\mathsf an}J_n/S$.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} Relative error, including the omitted rows: (7), (8).
+\step{2}{1} The omitted mass.
+\pf For $\log S\le d^2$ take $L=\lceil(1+32/r)d^2\rceil$, $d\ge3$; write $\Pi_{\mathrm{box}}=\Pi^{[L]}([d,L])$. For fixed $\mathsf a$, the total omitted diagonal mass is at most
+\begin{equation*}
+ D_{\mathrm{bad}}=\sum_{n=d}^{2d}D_{n,L}+\sum_{n=2d+1}^L\bigl[2M\mathsf b^{-2}(4h+\sqrt{2rn})+2\bigr]\mathsf b^{\,n}. \tag{7}
+\end{equation*}
+\step{2}{2} The omitted rows.
+\pf For omitted rows the absolute ordinary contribution is at most $N\sqrt{D_{\mathrm{bad}}\Pi_{\mathrm{box}}}$. Indeed for each landing truncate its spectral amplitude sum to those rows in the first factor of the time inner product. The expected squared norm of this first factor is at most $N$ times the omitted diagonal mass by Cauchy--Schwarz in the time and disorder measure; the full factor costs at most $N$ times its plateau. Sum the resulting bounds by Cauchy--Schwarz over landings. Subtract also the omitted diagonal mass.
+\step{2}{3} The boxed relative error.
+\pf With $\Pi_{\mathrm{low}}=\mathcal L$ any lower bound for $\Pi_{\mathrm{box}}$ (for instance (3) at $n=2\lceil d/2\rceil$), the boxed relative error is at most
+\begin{equation*}
+ \max_{d\le n\le2d}\ee^{\mathsf an}J_n/S+D_{\mathrm{bad}}/\Pi_{\mathrm{low}}+N\sqrt{D_{\mathrm{bad}}/\Pi_{\mathrm{low}}} . \tag{8}
+\end{equation*}
+\step{2}{4} The unboxed fraction.
+\pf Multiply (8) by $1/(1-u)$ and add $(4hSD_h\ee^{-rL/2}/\Pi_{\mathrm{low}}+u)/(1-u)$, where $u=C'_h\ee^{-rL/16}/\Pi_{\mathrm{low}}<1$, by \nref{u-rate} (4): $Q_d(\infty)\ge(1-u)\Pi_{\mathrm{low}}$ and $\Pi_{\mathrm{box}}/Q_d(\infty)\le1/(1-u)$. This controls the signed off-diagonal terms as well as the omitted diagonal mass.
+\qedstep{6}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{7} Sharpening to $\sqrt{d\log d}$: the choice of $\mathsf a$ and $\vartheta$.
+\pf In (6) to (8) take $\mathsf a=K_h\sqrt{\log\mathsf x/d}$ and $\vartheta=\mathsf a/(2\mathcal A)$, when $\mathsf a\le\mathcal A\vartheta_0$ (which holds once $d\ge(2K_h/(\mathcal A\vartheta_0))^4$ and persists). The exponential in (5) becomes $\ee^{-\mathsf a^2n/(4\mathcal A)}=\ee^{-400\mathcal A\cdot n\log\mathsf x/(4\mathcal Ad)}\le\mathsf x^{-100}$ for $n\ge d$ (the last Gaussian-in-height factor is at most $(d+1)^{-100}$). Use (3) for $\Pi_{\mathrm{low}}$: for fixed $h$ the floor loses at most a power of order $d^{15/2}$ relative to $\mathsf b^d$, since $N=O_h(d^2)$. The remaining polynomial factors in (6) to (8), including the row factor $N$, cost less than this $100$-power saving (the term with the saving has at most $2dC_0$ per landing and at most $d+1$ landings). The good-row numerator grows at most polynomially times $\ee^{24\mathsf ad}$ whereas (9) supplies $S\ge\ee^{30\mathsf ad}$, since $\mathsf ad=K_h\sqrt{d\log\mathsf x}$. For $\log S>d^2$ use (4) independently (step $\langle1\rangle3$).
+\step{1}{8} The explicit onset.
+\step{2}{1} The floor.
+\pf Set $\mathsf x=d+1$, $L=\lceil(1+32/r)d^2\rceil$, $N_0=5+64/r$, so $N\le N_0\mathsf x^2$, and the even site $n=2\lceil d/2\rceil\le\mathsf x$ is at most $L$. From (3) and $\mathsf b^n\ge\mathsf b^{d+1}$ the floor is at least $B_\ast\mathsf b^d\mathsf x^{-8}$, with $B_\ast=\mathsf bc_h/[8(2D_0'+3)(1+2(100hN_0)^2)]$ (the actual distance degree in (3) is at most $15/2$).
+\step{2}{2} The omitted mass.
+\pf Under (i), $K_n\le K'\mathsf x$ for $d\le n\le2d$ with $K'=4h+2\sqrt{r+1}+1$; for the farther sum write $n=2d+j$, $K_n\le K'\mathsf x(1+j)$, bound the prefactor in \nref{u-transfer} (4) by $\mathsf U_1\mathsf x(1+j)$, $\mathsf U_1=2M\mathsf b^{-2}K'+2$, and sum the geometric progression using $\sum_{j\ge1}(1+j)\mathsf b^j\le(1-\mathsf b)^{-2}$. Using that each of $\ee^{-d}$, $\ee^{-rd}$, $\ee^{-m_qd}$, $\ee^{-\mathsf ad}$, $\ee^{-d^2/2+rd}$ is at most $\mathsf x^{-90}$ (these five elementary tests hold under (i), and each persists since $d/\log(d+1)$ increases and $\ee^{-\mathsf ad}=\exp[-K_h\sqrt{d\log\mathsf x}]$), the four groups of terms of (6) summed over $d\le n\le2d$ and divided by $\mathsf b^d$ are bounded by
+\[
+ 2\mathsf x^{-89},\quad 2K'M\mathsf b^{-2}(\mathsf b/q)^3\mathsf x^{-88},\quad 2N_0\mathsf x^{-87},\quad 2E_\ast M\mathsf b^{-2}\bigl[(1+2MN_0)\mathsf x^{-87}+2C_0\mathsf x^{-98}\bigr],
+\]
+and the remaining landing term of (7) costs at most $\mathsf U_1\mathsf x\ee^{-rd}/(1-\mathsf b)^2$ in the same units. Thus $D_{\mathrm{bad}}\le D'\mathsf b^d\mathsf x^{-85}$ with the printed $D'$, and the two omitted-row errors in (8) are bounded by $(D'/B_\ast)\mathsf x^{-77}$ and $N_0\sqrt{D'/B_\ast}\,\mathsf x^{-36}$.
+\step{2}{3} The good rows and the box errors.
+\pf For the good rows $V_n\le V''\mathsf x$ with $V''=2+(2+E_\ast)/h$, so $\Psi_n\le4(1+2V'')\mathsf x^2\ee^{8\mathsf an}$ and $\Xi_n\le4(1+2V'')(1+2/h)\mathsf x^3\ee^{9\mathsf an}$. The first factor of $J_n$ is at most $(4+h)\mathsf x\ee^{\mathsf an}$ and its second factor at most $9(1+2V'')(1+2/h)\mathsf x^3\ee^{10\mathsf an}$. These imply $\ee^{\mathsf an}J_n\le J'\mathsf x^5\ee^{12\mathsf an}$ with $J'=100(3+h)(1+2V'')(1+3/h)$. Under (9), $\ee^{\mathsf an}J_n/S\le J'\mathsf x^5\ee^{-6K_h\sqrt{d\log\mathsf x}}$ for $n\le2d$. For $\log S\le d^2$ the finite-volume static and dynamic additive errors, in units of $\Pi_{\mathrm{low}}$, are at most $(C'_h+4hD_h)B_\ast^{-1}\mathsf x^8\ee^{-2d^2+rd}$ (use the choice of $L$; the numerator other than $\mathcal E$ is at most $(C'_h+4hD_h)\ee^{-2d^2}$). Taking each of the four normalised bounds at most $\epsilon/10$ controls the full error by $(4\epsilon/10)/(1-\epsilon/10)<\epsilon$.
+\step{2}{4} Persistence.
+\pf Each of the tests persists under increasing $d$ once $d$ exceeds the displayed onset: divide the square-root exponent by $\log\mathsf x$ (the ratios of the decay exponents to $\log\mathsf x$ increase), and use the monotonicity noted in step $\langle2\rangle5$ of step $\langle1\rangle3$.
+\qedstep{8}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle1$; (b) is step $\langle1\rangle2$; (c) is step $\langle1\rangle3$; (d) follows from steps $\langle1\rangle4$ to $\langle1\rangle8$ for $\log S\le d^2$ and from step $\langle2\rangle5$ of step $\langle1\rangle3$ for $\log S>d^2$. The conversion $\log(JT)=\log h+\log S$ is $JT=hS$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW16 required that the proof supply the details of the cyclic floor (step $\langle1\rangle2$: the bin argument, the rotation and the common-energy pairing), the gap argument (step $\langle1\rangle5$), the relative error bounds (step $\langle1\rangle6$) and their distance tests (step $\langle1\rangle8$). The proof follows the referee's versions; in particular the early propagation and the one-sided substitution (steps $\langle2\rangle2$ and $\langle2\rangle3$ of step $\langle1\rangle3$) are derived here in the chain setting, as the referee notes, in place of citations of \texttt{l-propagation} and of \texttt{s-rate} (b), which are not dependencies. The thresholds and the time threshold (9) are those of the report and are kept.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is at fixed $h>0$ and concerns only the late side; the threshold $\log S\ge30K_h\sqrt{d\log(d+1)}$ carries the logarithmic loss of the polynomial floor (REPORT16 \S10 item 2: removing it requires control under the normalised marked measure and is not proved). The constants $K_h,C_0,\mathcal A,\Delta,q,B_\ast,\dots$ are explicit functions of $h$ and of the displayed kernels; the report does not evaluate them numerically, and its \S9 item 4 describes how they can be enclosed constructively (finite-rank Hilbert--Schmidt approximation, no sampled eigenvalue). The time threshold in the report is stated as $\log S\ge30K_h\sqrt{d\log(d+1)}$ and, as the report notes, the use of $S$ rather than $T$ shifts the physical log time by $\log h$. The early side is \nref{u-early}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report's $K_0=4h+3$ of \S5 is written $\mathsf K_0$ (the Bessel function is $K_0$). The statement (d)(i) to (iii) assembles, under one display of constants, the report's ``explicit sufficient onset'' (REPORT16 \S6.1 step 3) and the very-late-time condition (REPORT16 \S6.1 step 3, last paragraph; REVIEW16 \S2 $\langle1\rangle8$); the form ``$\abs{f_d(T)-1}\le\epsilon$'' is the transcriber's reading of the report's ``accuracy $\epsilon$'' for the relative error of the fraction, which is what (8) and the step $\langle2\rangle5$ of step $\langle1\rangle3$ bound. The exponent in step $\langle1\rangle7$, $\ee^{-\mathsf a^2n/(4\mathcal A)}\le\mathsf x^{-100}$, is the report's ``at most $(d+1)^{-100}$''; the arithmetic with $K_h=20\sqrt{\mathcal A}$ is the transcriber's.
+\end{remark}

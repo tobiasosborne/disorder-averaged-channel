@@ -1,0 +1,98 @@
+\nodehead{m-fixed}{Fixed-disorder suppression of the early plateau fraction and half-time bounds}{accepted}{\nref{t-rate}, \nref{t-kernel}, \nref{t-chain}, \nref{t-summation}, \nref{t-windows}, \nref{b-bracket}, \nref{b-shell}, \nref{b-walk}, \nref{b-lower}, \nref{b-inputs}, \nref{m-marks}, \nref{l-propagation}, \nref{s-cesaro}, \nref{s-rate}, dictionary}
+\units{both: energies, widths $\eta$ and $\ell$ in $\sigma$-units; the time $T$ is physical, $JT$ and $\mathsf S=\sigma T$ dimensionless}
+\provenance{REPORT13 summary item 3, \S7 steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle2\rangle1$, displays (7), (7a)}{REVIEW13 \S4 (paragraphs ``\S7 step 1'' and ``\S7 step 2 and substep 2.1''), summary table row 3: ``CORRECT''; accepted statement 3 (REVIEW13 \S6), which fixes the onset $0<h\le\exp[-\exp(10^{5000})]$}{none by computation; the referee's script checked the fixed-$h$ threshold inequalities and evaluated the closed-form constants (REVIEW13 \S5)}
+\begin{statement}
+Notation: $h=J/\sigma$, $\ell=\log(1/h)$, $L=\log\ell$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$; $Q_d$, $\bar Q_d(T)$, $f_d(T)=\bar Q_d(T)/Q_d(\infty)$, $T_f(d)$ and $Q^{\mathrm A}_d(\eta)$ are those of the dictionary for the infinite Gaussian square lattice; $\lambda(\tau)$ is the top eigenvalue of the height kernel of \nref{t-kernel}. Put $x=L^{1/1000}$ and $u=x/1000$, and hold $h$, hence $x$ and $u$, \emph{fixed} while $d\to\infty$. Assume the onset
+\[
+ 0<h\le\exp\bigl[-\exp(10^{5000})\bigr] ,\quad\text{that is } x\ge10^5 .
+\]
+
+\smallskip\noindent\textbf{(a) Suppression and half-time bounds.} For every such fixed $h$,
+\[
+ \limsup_{d\to\infty}\frac1d\log\sup_{0<JT\le d\,\ee^{u\ell}}f_d(T)\le-\frac{1}{20(1+u)^2},\qquad
+ \liminf_{d\to\infty}\frac{JT_{1/2}(d)}d\ge\ee^{u\ell},
+\]
+\[
+ \limsup_{d\to\infty}\frac{\log(JT_{1/2}(d))}d\le-\log(4Mh\ell)+10\,\ell^{-1/4}.
+\]
+
+\smallskip\noindent\textbf{(b) A finite test for the early fraction.} Put $\eta'=h\,\ee^{-u\ell}/\ell^2$, $\tau'=\log(h/\eta')/\ell$ ($=u+2L/\ell$), $B=22+2u$, $\alpha=\ell^{1/32}$, $s=1+\alpha/\ell$, $m=\lfloor\ell^{1/8}\rfloor$ and
+\[
+ \theta=-\log\bigl[4Mh\ell\,(\lambda(\tau')+1000B^4/\alpha)\bigr]-20B\alpha/(m+2),
+\]
+\[
+ A_+=\frac{4d\,(\eta')^{s-1}(2m+3)^2\,\ee^{2B\alpha+\theta(m+1)-\theta d}}{\pi}+\frac{2d\,(20/\sqrt d)^{2d}}{\pi\eta'} .
+\]
+For a plateau floor define $p_*=\ell^{1/8}$, $R_*=\lceil100p_*\rceil$, $\alpha_0=\ee^{-\sqrt\ell}$, $\omega_*=p_*\ell$, $\eta_*=\ee^{-10\omega_*}$, $\zeta_*=\eta_*+16h^2/\alpha_0$, $\delta_*=\ee^{-\sqrt\ell/2}$, $g_*=32\ee^{-6\omega_*}/h$, $n=d+1$, $\varkappa_*=100(d+R_*+1)$ and
+\begin{multline}
+ D_-=(1-2M\alpha_0)^{4R_*d+8R_*^2+4R_*}(1+\zeta_*/\alpha_0)^{-2(2d+4R_*)}\ee^{-\omega_*}(1-\delta_*)^d\\
+ \cdot\bigl[4Mh(\ell-4\sqrt\ell)\,\ee^{-5\ee^{-8\sqrt\ell}}(1-p_*^{-2})\bigr]^n
+ h^{-2}\ee^{-2\omega_*}(1-\delta_*)^{2d}\ee^{-2n(\delta_*+\pi\sqrt{g_*})}\,
+ \frac{\eta_*^2}{(2\varkappa_*+1)^2}-h^{2d}. \tag{1}
+\end{multline}
+Then $D_-\le Q_d(\infty)$, and for every integer $d\ge1$ with $D_->0$,
+\begin{equation*}
+ \sup_{0<JT\le d\,\ee^{u\ell}}f_d(T)\le
+ \max\Bigl\{(\ee h/10)^{2d},\ \frac{10\,\ee^{u\ell}}h\,\ee^{2d/\ell^2}\,\frac{A_+}{2d/\ell^2}\Bigr\}\Big/D_- . \tag{2}
+\end{equation*}
+In particular any $d$ for which the right side of (2) is below $1/2$ has $JT_{1/2}(d)>d\,\ee^{u\ell}$.
+
+\smallskip\noindent\textbf{(c) A finite upper test for the crossing.} Given $\mathsf S=\sigma T\ge2$ set $\varkappa=\varkappa_*+\lceil100\log(2+\mathsf S)/\ell\rceil$, $N_\varkappa=(2\varkappa+1)^2$ and $K_\varkappa=4h+\sqrt{4\log(N_\varkappa\mathsf S)}$. Then the absolute ordinary-to-plateau error satisfies
+\begin{equation*}
+ \bigl|\bar Q_d(T)-Q_d(\infty)\bigr|\le10^6(1+\varkappa\ell)^2(1+h\mathsf S)\,8^\varkappa h^{\varkappa/4}
+ +\frac{\sqrt{N_\varkappa}}{\mathsf S}\Bigl[1+\frac2{\mathsf S}+10N_\varkappa^2(K_\varkappa+2)\log\mathsf S\Bigr] . \tag{3}
+\end{equation*}
+When the right side of (3) is less than $(1-f)D_-$, the first crossing satisfies $T_f(d)\le T$. Together (2) and (3) provide tests using just the displayed finite parameters, including for $f=1/2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Uniform early fraction (part (a)).
+\step{2}{1} Parameters. Fix $h$ first. In \nref{t-rate} use the compact interval $[\tau_-,\tau_+]=[1,u]$ for this $h$; its onset (1) there, $\ell\ge\exp[(100B)^{1000}]$ with $B=22+2u$, holds since $100(22+2u)\le x$ (that is, $x\ge2200+x/5$, true for $x\ge10^5$). Let $JT_d=d\,\ee^{u\ell}$ and $\lambda=\lambda(u)$ of \nref{t-kernel}.
+\pf The proof uses the \emph{ordinary} rate of \nref{t-rate} (a) at $JT_d=d\,\ee^{u\ell}$, that is $\tau=u$. The plateau threshold of \nref{b-bracket} and the admissible strong-disorder range of \nref{s-cesaro} follow from the same onset.
+\step{2}{2} $-\log\lambda(u)\ge1/[10(1+u)^2]$.
+\pf On $[0,\vartheta_*]$, $\vartheta_*=\min(u,(u+1)/2)$, dominate the positive kernel by the free step acting on $\phi(y)=\cos(\pi(y-\vartheta_*/2)/(\vartheta_*+2))$. This function is positive on the interval and nonnegative on its one-step enlargement $[-1,\vartheta_*+1]$, so $K_u\phi\le\sinc(\pi/(\vartheta_*+2))\phi$ (free convolution on the enlarged interval gives its $\sinc$ multiplier). Pair with the positive top eigenfunction: $\lambda(u)\le\sinc(\pi/(\vartheta_*+2))$. The Taylor bound $\sinc(\varsigma)\le1-\varsigma^2/8$ for $0\le\varsigma\le\pi/2$ gives $-\log\lambda\ge\pi^2/(8(\vartheta_*+2)^2)\ge\pi^2/(32(1+u)^2)>1/[10(1+u)^2]$.
+\step{2}{3} $\limsup_dd^{-1}\log f_d(T_d)\le-1/[20(1+u)^2]$.
+\pf Subtract the plateau upper inverse rate of \nref{b-bracket} (1) ($r_+\le-\log\base+10\ell^{-1/4}$) from the ordinary lower inverse rate of \nref{t-rate} (a) ($\ge-\log\base-\log\lambda(u)-\ell^{-1/64}$). The two allowances $\ell^{-1/64}+10\ell^{-1/4}$ sum to less than $1/[20(1+u)^2]$, using $x=(\log\ell)^{.001}$ and $x\ge10^5$ (REVIEW13: they sum to at most $11\ee^{-L/64}\le704/L<1/[20(1+u)^2]$, since $L=x^{1000}$ and $1+u\le x$).
+\step{2}{4} For $hd/10\le JT\le JT_d$: $\bar Q_d(T)\le(10\ee^{u\ell}/h)\bar Q_d(T_d)$.
+\pf Positivity of the unaveraged probability: $T\bar Q_d(T)=\int_0^TQ_d$ is nondecreasing in $T$, and $T_d/T\le JT_d/(hd/10)=10\ee^{u\ell}/h$. The multiplier is fixed in the spatial limit.
+\step{2}{5} For earlier times $JT<hd/10$, \nref{l-propagation} step 1 gives $\bar Q_d(T)\le(\ee h/10)^{2d}$ by $d!\ge(d/\ee)^d$. Its inverse rate exceeds $-\log(4Mh\ell)+10\ell^{-1/4}+1$.
+\pf As stated. Dividing by the plateau bound of \nref{b-bracket} this too fits the supremum estimate. This proves the claimed $\limsup$ for the supremum, at this fixed disorder. Since the supremum tends to zero, the half crossing is eventually after $T_d$: $\liminf JT_{1/2}/d\ge\ee^{u\ell}$.
+\step{2}{6} The upper half-time bound.
+\pf Put $r=\ell-\log(4M\ell)+10\ell^{-1/4}=-\log(4Mh\ell)+10\ell^{-1/4}$ and $\mathsf S=\sigma T=\ee^{d(r+\epsilon)}$. The plateau rate bound of \nref{b-bracket} gives $Q_d(\infty)\ge\ee^{-d(r+\epsilon/2)}$ for large $d$. Dividing the uniform absolute error of \nref{s-cesaro} by this floor makes it tend to zero, for every fixed $\epsilon>0$. Continuity and $JT=h\mathsf S$ give an earlier crossing, hence the stated upper half-time rate after $\epsilon\downarrow0$. This use of spatial rate bounds requires no spatial rate limit.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{2} Finite-parameter early bound (part (b)).
+\step{2}{1} The Abel population at width $\eta'$ is at most $A_+$.
+\pf By \nref{t-summation} (a, b) with $\tau'=u+2L/\ell\in[1/2,u+1]$ at the same fixed $h$. The first term integrates the weighted susceptibility over $[-d,d]$ with the factor $(\eta')^{s-1}/\pi$ (using $\abs G^2\le(\eta')^{s-2}\abs G^s$ and the Abel factor $\eta'/\pi$); the second term is \nref{t-summation} (b).
+\step{2}{2} $D_-\le Q_d(\infty)$.
+\pf $D_-$ is the product of \nref{b-lower} step 2 using \nref{b-shell} and \nref{b-walk} (3), (4), and the static error of \nref{b-inputs} (c) at $\varkappa_*$, which is at most $h^{2d}$ by the boundary estimate of \nref{m-marks} step $\langle1\rangle4$; the strip, deletion, confined segment, squared resolvent and Cauchy--Schwarz factors of \nref{b-shell}, \nref{b-walk}, \nref{b-lower} produce $D_-+h^{2d}$ (REVIEW13 \S4; the volume loss is less than $h^{2d}$ on the specified patch).
+\step{2}{3} Display (2).
+\pf For $D_->0$: at $T_d$, $2\eta'\mathsf S=2d/\ell^2$; the upper comparison of \nref{t-windows} (a) bounds $\bar Q_d(T_d)\le\ee^{2d/\ell^2}A_+/(2d/\ell^2)$; with the positivity argument of step $\langle1\rangle1$ ($\langle2\rangle4$ and $\langle2\rangle5$) and division by the plateau floor $D_-$ this gives (2). In particular any $d$ for which (2) is below $1/2$ has $JT_{1/2}>d\,\ee^{u\ell}$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} A finite upper test for the crossing (part (c)).
+\step{2}{1} The patch radius and the energy range.
+\pf Given $\mathsf S\ge2$ set $\varkappa=\varkappa_*+\lceil100\log(2+\mathsf S)/\ell\rceil$, $N_\varkappa=(2\varkappa+1)^2$, $K_\varkappa=4h+\sqrt{4\log(N_\varkappa\mathsf S)}$.
+\step{2}{2} The boundary comparisons.
+\pf The first term of (3), $10^6(1+\varkappa\ell)^2(1+h\mathsf S)8^\varkappa h^{\varkappa/4}$, includes both boundary comparisons of \nref{m-marks} step $\langle1\rangle4$, using $8JT=8h\mathsf S$ in the dynamical one (the boundary estimates of \nref{b-inputs} (c) and \nref{s-rate} (1) at $\varkappa$).
+\step{2}{3} The patch with smallest eigenvalue spacing $g_{\min}$.
+\pf The absolute off-diagonal coefficient sum for a site projection is at most $\sqrt{N_\varkappa}$ by Hilbert--Schmidt Cauchy--Schwarz against the matrix of root eigenvector products, as in \nref{s-cesaro} step 3. For real eigenvectors the ordinary window is the real $\sinc$, so its bound is $\min(1,1/(\mathsf Sg_{\min}))$. Thus the loss is at most $\sqrt{N_\varkappa}\,\E\min(1,1/(\mathsf Sg_{\min}))$. The probability that the spectrum escapes $[-K_\varkappa,K_\varkappa]$ is at most $2/\mathsf S^2$ by the Gaussian maximum bound.
+\step{2}{4} For an interval $I'$ the expected number of ordered distinct eigenvalue pairs in it is at most $(N_\varkappa M\abs{I'})^2$.
+\pf Interlacing gives $n_{I'}-1\le n^{(i)}_{I'}$ on $n_{I'}\ge1$ for deletion of site $i$. Sum the diagonal entries of the spectral projection times $n_{I'}-1$, average each in its own site variable at cost $M\abs{I'}$ and bound $\E n^{(i)}_{I'}$ by the sum of the same one-site bounds on the deleted graph.
+\step{2}{5} At $0<r\le1$ the probability of a spacing below $r$ on the energy event is at most $10N_\varkappa^2(K_\varkappa+2)r$.
+\pf Cover the energy range by overlapping intervals of length $2r$ starting one $r$ apart; there are at most $2K_\varkappa/r+3$ of them (REVIEW13).
+\step{2}{6} Display (3).
+\pf Integrate the tail of $\min(1,1/(\mathsf Sg_{\min}))$ on $[0,1]$, splitting at $1/\mathsf S$, to obtain the log factor and the terms $1+2/\mathsf S$ in (3).
+\step{2}{7} The crossing.
+\pf When (3) is less than $(1-f)D_-$, $\bar Q_d(T)\ge Q_d(\infty)-(3)>fQ_d(\infty)$ since $Q_d(\infty)\ge D_-$ ($\langle1\rangle2$ $\langle2\rangle2$); hence $f_d(T)>f$ and the first crossing is below $T$. Together (2) and (3) provide tests using just the displayed finite parameters, including for $f=1/2$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} These are bounds at fixed $h$, valid for $0<h\le\exp[-\exp(10^{5000})]$ and for $d\to\infty$ at that $h$: they leave room between logarithmic and linear growth of $\log(JT_{1/2})$ in $d$ and identify no fixed-$h$ limiting exponent (\nref{m-open}). The fixed-$h$ early-time bound applies on a linear physical-time scale $JT\le d\,\ee^{u\ell}$ with a large disorder-dependent coefficient; in particular no vanishing-fraction estimate at $\log(JT)=c(h)\sqrt d$ follows from (2). The upper half-time bound is a crossing consequence of existing plateau and absolute Ces\`aro bounds (REVIEW13 \S5); it requires no spatial rate limit. Parts (b) and (c) are explicit finite parameter tests, not limits.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report calls the supremum in (2) ``the supremum'' over $0<JT\le d\,\ee^{u\ell}$ (it is the supremum of part (a)); the transcriber takes the right side of (3) to be an absolute bound for $\abs{\bar Q_d(T)-Q_d(\infty)}$, as the referee describes it (``the absolute ordinary-to-plateau error''), and reads ``$D_-\le Q_d(\infty)$'' off ``This is the product in \nref{b-lower} step 2\ldots'' of the report. The statement ``(2) applies for integer $d\ge1$ with $D_->0$'' is that of REVIEW13 \S6 item 4.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's independent script verified the fixed-$h$ threshold inequalities of step $\langle1\rangle1$ and evaluated the closed-form constants (REVIEW13 \S5). Nothing numerical is claimed for particular $h$ or $d$.
+\end{remark}

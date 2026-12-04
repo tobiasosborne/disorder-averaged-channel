@@ -1,0 +1,51 @@
+\nodehead{p-moments}{Moments determine the escape gap measure; conditional late-time law}{accepted}{\nref{p-gap-measure}, \nref{p-pointwise}, \nref{p-single-time}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT15 \S7 (statement, displays (13) to (15), steps $\langle1\rangle1$ to $\langle1\rangle3$) and \S1 item 5, in the conditional form of the referee}{REVIEW15 verdict row 5: ``NOT PROVED'' for the lattice hypothesis, but ``The scalar implication (13) $\Rightarrow$ (14) and the moment prescription (15) are CORRECT''; \S7 audit steps 1 to 3; \S9 accepted statement 5}{exact rational computation of the escape gap moments at $R=0$ of orders two and four on a radius-two diamond: $-8h^2$ and $-16h^2-168h^4$ (referee's script, identities only); the scalar transforms of step $\langle1\rangle2$ are closed forms}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder, for every $h>0$ and every fixed finite $R\ge0$, in $\sigma$-units, with $s=\sigma t$ or $s=\sigma T$ as specified. Let $\mathcal E_R=\delta_0-\sum_{x\in B_R}\mathcal D_{xo}$ be the signed escape gap measure ($\mathcal D_{xo}$ as in \nref{p-gap-measure}); its atom at zero is $P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}$ and its off-zero part has the density $\psi_{h,R}=-\sum_{x\in B_R}\psi_{xo}$, which is real, even and integrable.
+
+\textbf{(a)} \emph{The moment prescription.} For every integer $k\ge0$ the $k$-th moment of $\mathcal E_R$ is
+\[
+ \int g^k\,\dd\mathcal E_R(g)=\mathbf1_{k=0}-\sum_{x\in B_R}\sum_{l=0}^k(-1)^l\binom kl\,\E\bigl[(\widetilde H^l)_{xo}(\widetilde H^{k-l})_{xo}\bigr],\tag{1}
+\]
+the odd moments vanish, and for $k\ge1$ the absolute $k$-th gap moment of a return measure is at most $[2(4h+\sqrt{2k})]^k$, the same bound holding for one landing. The measure $\mathcal E_R$ is uniquely determined by the moments (1) among finite signed measures with all exponential absolute moments, and it belongs to this class.
+
+\textbf{(b)} \emph{The conditional late-time law.} Suppose (hypothesis) that for some real $c$ and some $w\in W^{1,1}(\R)$ (taken in its continuous representative)
+\[
+ \psi_{h,R}(g)=c\,\ee^{-\abs g}\log(1/\abs g)+w(g).\tag{2}
+\]
+Then, with $s=\sigma t$ for the first line and $s=\sigma T$ for the second ($\bar P_R$ the ordinary window average),
+\[
+ \begin{split}
+ P_R(t)-P_R(\infty)&=\pi c/s+o(1/s),\\
+ \bar P_R(T)-P_R(\infty)&=\bigl[\pi c\log s+\pi(c\gamma_{\mathrm E}+w(0))+o(1)\bigr]/s .
+ \end{split}\tag{3}
+\]
+Under (2) the coefficient is also $c=\lim_{r\downarrow0}\int_{-r}^r\psi_{h,R}(g)\,\dd g\big/[2r\log(1/r)]$. The hypothesis (2), including the existence of $c$ and $w$ for the lattice, is \emph{not} proved here; it is a hypothesis of this node, and the nonexistence of other singularities is likewise not claimed. Other singularities or a different zero-frequency asymptotic would require a different leading term.
+\end{statement}
+\begin{proof}
+\step{1}{1} (Specify the one-dimensional inverse problem from lattice data.) Part (a) holds.
+\pf The $k$-th moment of $\mathcal D_{xo}$ is $\E\iint(E'-E)^k\,\omega_{xo}(\dd E)\omega_{xo}(\dd E')$ with $\int E^l\,\dd\omega_{xo}=(\widetilde H^l)_{xo}$; expanding $(E'-E)^k$ in the two spectral variables gives (1), with the $(-1)^l$ on the powers of the first energy, and $\delta_0$ contributes $\mathbf 1_{k=0}$. The expectations are finite Gaussian operations, as in \nref{p-single-time} step $\langle1\rangle3$. The odd moments vanish under the interchange of $E,E'$. For the order zero, $\E[\omega_{xo}(\R)^2]=\delta_{xo}$ so the order-zero moment is $1-\sum_{x\in B_R}\delta_{xo}=0$.
+
+\emph{Absolute moments.} For a return measure the absolute $k$-th gap moment, $k\ge1$, is at most $2^k\E\bigl\|\abs{\widetilde H}^k\delta_o\bigr\|\le[2(4h+\sqrt{2k})]^k$, by $\abs{E'-E}^k\le2^{k-1}(\abs{E'}^k+\abs E^k)$, spectral Cauchy--Schwarz and the norm estimate $\norm{\widetilde H^k\delta_o}\le(4h+\sqrt{2k})^k$ of \nref{p-single-time} step $\langle1\rangle3$. The constant is the same at each launch. Variation domination, $\abs{\mathcal D_{xo}}\le(\mathcal R_o+\mathcal R_x)/2$ (\nref{p-gap-measure} (c)), gives the same bound for one landing; for $\mathcal E_R$ use the sum over the $\abs{B_R}$ sites (the atom $\delta_0$ has no absolute moment of order $k\ge1$). Since $k!\ge(k/e)^k$, the series $\sum_k\kappa^k m_k/k!$ with $m_k$ the absolute moments converges for every $\kappa>0$: all exponential absolute moments are finite, so the factorially divided series of the moments, after multiplication by any fixed exponential-series parameter, converges to the corresponding Taylor series of the Fourier transform, by absolute convergence.
+
+\emph{Uniqueness.} The Fourier transform of $\mathcal E_R$ is therefore an entire function whose Taylor coefficients are given by (1); it is determined on the whole real axis. A finite signed measure is determined by its Fourier transform: convolve with Gaussians, invert the integrable Gaussian-damped Fourier transforms, and let the variance decrease to zero on compact continuous test functions. This supplies a scalar moment prescription independent of any proposed asymptotic. If (2) holds, $w$ is bounded near zero and $\int_0^r\ee^{-g}\log(1/g)\,\dd g=r\log(1/r)+O(r)$ (direct integration of the logarithm gives $r\log(1/r)+r$), which gives the stated formula for $c$.
+\step{1}{2} (Transform the singular term exactly.) With $L_s=\tfrac12\log(1+s^2)$ and $a_s=\arctan s$,
+\[
+ \int_\R\cos(sg)\,\ee^{-\abs g}\log(1/\abs g)\,\dd g=\frac{2[\gamma_{\mathrm E}+L_s+sa_s]}{1+s^2}=\frac\pi s+o(1/s),
+\]
+and $\int_0^s$ of this transform equals $2(\gamma_{\mathrm E}+L_s)a_s=\pi(\gamma_{\mathrm E}+\log s)+o(1)$ as $s\to\infty$.
+\pf For real $u>0$, integration against $g^{u-1}\ee^{-(1-\ii s)g}$ on $g>0$ gives $\Gamma(u)(1-\ii s)^{-u}$ (analytic continuation in the Laplace parameter from positive real part on the positive real axis). Negative differentiation in $u$ at $u=1$ gives $(\gamma_{\mathrm E}+\log(1-\ii s))/(1-\ii s)$; taking twice the real part (the integrand is even) gives $2\operatorname{Re}[(\gamma_{\mathrm E}+\log(1-\ii s))/(1-\ii s)]=2[\gamma_{\mathrm E}+L_s+sa_s]/(1+s^2)$. This is $\pi/s+o(1/s)$. Integrating it in $s$ from zero gives $2(\gamma_{\mathrm E}+L_s)a_s$, as is verified by differentiation and the zero initial value. Its large-$s$ expansion is $\pi(\gamma_{\mathrm E}+\log s)+o(1)$.
+\step{1}{3} (Transform the remainder.) $\int\cos(sg)w(g)\,\dd g=o(1/s)$, and $\int_0^s\bigl[\int\cos(ug)w(g)\,\dd g\bigr]\dd u\to\pi w(0)$, with absolute error at most $2\int_0^\infty\abs{w'(y)}\min(6,2/(sy))\,\dd y$.
+\pf The function $w$ is real and even (the density is real and even), and absolutely continuous; since $w,w'\in L^1$ the boundary values of $w$ at both infinities vanish. Integrating by parts on the line, the transform of $w$ is $1/(\ii s)$ times the transform of $w'$, up to the Fourier sign convention. The translation bound of \nref{p-pointwise} step $\langle1\rangle3$ applied to $w'$ gives the explicit remainder $\norm{w'(\cdot+\pi/s)-w'}_1/(2s)=o(1/s)$.
+
+For the integrated cosine, $\int_0^s\int\cos(ug)w(g)\,\dd g\,\dd u=2\int_0^\infty w(g)\sin(sg)/g\,\dd g$. Substitute $w(g)=-\int_g^\infty w'(y)\,\dd y$ on the positive half-line. To justify the substitution first truncate the outer $g$-integral at $B$, insert it and apply Fubini on the truncated range; the kernel primitive is $\operatorname{Si}(s\min(y,B))$ with $\operatorname{Si}(v)=\int_0^v\sin x\,\dd x/x$, bounded by $4$ (split at one and integrate by parts above one). Dominated convergence removes the truncation. The result is $-2\int_0^\infty w'(y)\operatorname{Si}(sy)\,\dd y$. The limit of the primitive is $\pi/2$: exponential damping gives $\int_0^\infty\ee^{-bx}\sin(x)\,\dd x/x=\arctan(1/b)$ by differentiating in the sine frequency, and the tails above $v\ge1$ are bounded by $2/v$ uniformly for $b\ge0$ by integration by parts. Since $-2\int_0^\infty w'(y)\,\dd y\cdot(\pi/2)=\pi w(0)$, the integrated remainder tends to $\pi w(0)$, with absolute error at most $2\int_0^\infty\abs{w'(y)}\min(6,2/(sy))\,\dd y$ by the same primitive and tail bounds; this tends to zero by dominated convergence.
+\qedstep{1}
+\pf By \nref{p-pointwise}, $P_R(t)-P_R(\infty)=\int\cos(sg)\psi_{h,R}(g)\,\dd g$ and $\bar P_R(T)-P_R(\infty)=s^{-1}\int_0^s\int\cos(ug)\psi_{h,R}(g)\,\dd g\,\dd u$. Insert (2): the singular term contributes $c[\pi/s+o(1/s)]$ and $c[\pi(\gamma_{\mathrm E}+\log s)+o(1)]/s$ by step $\langle1\rangle2$, and the remainder contributes $o(1/s)$ and $[\pi w(0)+o(1)]/s$ by step $\langle1\rangle3$. This is (3); part (a) is step $\langle1\rangle1$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The node is a criterion: the moment prescription (1) and the scalar implication (2) $\Rightarrow$ (3) are proved; the hypothesis (2) for the lattice, its coefficient $c$ and any sharp late-time equivalent are not (REVIEW15 verdict row 5: ``NOT PROVED''; they are recorded in \nref{p-open}). A small-gap exponent alone does not determine (3); the condition includes control of the density at nonzero frequencies. At fixed $d,h$ the bound \nref{p-rate} excludes inverse-logarithmic late relaxation in the certified range. Neither \nref{p-single-time} (1), whose limit varies $h$, nor the spatial transfer eigenvalue of \nref{t-next} fixes the singularity in (2) at one nonzero $h$. The Fourier sign convention is immaterial since $\psi_{h,R}$ and $w$ are even.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's exact script (REVIEW15 \S8) computed the escape gap moments at $R=0$ of orders two and four on a radius-two diamond: $-8h^2$ and $-16h^2-168h^4$; the second moment is $-2\E[(\widetilde H^2)_{oo}-v_o^2]=-8h^2$ on the lattice, so that the cosine transform of $\mathcal E_0$ starts as $4h^2s^2$ (the leakage into the four nearest neighbours) and the signed escape measure can have a negative second moment (REPORT15 \S8 item 3). The value $2\gamma_{\mathrm E}$ of the transform of step $\langle1\rangle2$ at $s=0$ equals $2\int_0^\infty\ee^{-x}\log(1/x)\,\dd x$ (REPORT15 \S8 item 4). These are checks of identities; no disorder sampling was used. The radius-two diamond is a finite patch used only to check the moment formula, not evidence about the lattice.
+\end{remark}

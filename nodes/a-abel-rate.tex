@@ -1,0 +1,122 @@
+\nodehead{a-abel-rate}{Existence of the fixed-width Abel spatial rate}{accepted}{\nref{a-slab}, \nref{t-rate}, \nref{t-kernel}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT12 \S3, steps $\langle1\rangle4$ to $\langle1\rangle8$ (with $\langle1\rangle1$--3 through \nref{a-slab}), displays (1), (8), (9), (9a); \S6 item 3 for display (2); summary item 1}{REVIEW12 \S1, paragraphs on \S3 $\langle1\rangle4$--8 and summary table item 1: ``CORRECT''; accepted statement 1 (REVIEW12 \S6, lines 125-134)}{identities only: lead-attachment algebra and transfer reconstruction in exact arithmetic on small rectangles (REVIEW12 \S5); the inequalities and limits are analytic}
+\begin{statement}
+Let $h>0$ and $\eta>0$, $\widetilde H$, $a=\log(1+\eta/(8h))$, $\Theta_n$, $\phi_n$, $\nu$, $Z_n$, $\varpi_n$ and $D$ as in \nref{a-slab}, and $Q^{\mathrm A}_d(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}Q_d(u/\sigma)\,\dd u$ for the full Gaussian lattice, $Q_d$ the half-plane population $\sum_{x_1\ge d}p_t(x)$ and $t=u/\sigma$. Put
+\begin{gather*}
+ q=h^{-1}\sqrt{1+(2h+\eta)^2+\eta^2},\qquad K=\tfrac12\bigl(q+\sqrt{q^2+4}\bigr),\\
+ c_0=\min\{1,\sqrt{2/\pi}\,\eta/h\},\qquad B=1+(h/\eta)^2 .
+\end{gather*}
+\begin{enumerate}
+\item[(a)] (Floor.) For every $n\ge1$, $\sqrt{\varpi_n}\ge c_0K^{-n}$.
+\item[(b)] (Comparison of norms.) Put $s_n=n\log K+\log(1/c_0)+1$, $Y_n=\lceil s_n/a\rceil$, $N_n=2Y_n+1$ and
+\[
+ L^{\mathrm{cmp}}_n=\bigl(1+\sqrt{s_n/2}\bigr)\sqrt{N_n}+N_n+4/(1-\ee^{-a}).
+\]
+Then $\sqrt{\varpi_n}\le Z_n\le L^{\mathrm{cmp}}_n\sqrt{\varpi_n}$, and $n^{-1}\log L^{\mathrm{cmp}}_n\to0$.
+\item[(c)] (Exterior.) For all $d\ge1$,
+\begin{equation*}
+ B^{-4}\varpi_{d+1}\ \le\ Q^{\mathrm A}_d(\eta)\ \le\ B^{5}\varpi_{d+1}. \tag{1}
+\end{equation*}
+Consequently, for $i,j\ge1$,
+\begin{equation*}
+ Q^{\mathrm A}_{i+j+1}(\eta)\le B^{13}D^2\bigl(L^{\mathrm{cmp}}_{i+1}L^{\mathrm{cmp}}_{j+1}\bigr)^2\,Q^{\mathrm A}_i(\eta)\,Q^{\mathrm A}_j(\eta). \tag{2}
+\end{equation*}
+\item[(d)] (Existence.) The positive numbers $DZ_n$ are submultiplicative, $DZ_{i+j}\le(DZ_i)(DZ_j)$, and the spatial rate of the full-lattice Abel probability exists:
+\begin{equation*}
+ r^{\mathrm A}(h,\eta)=\lim_{d\to\infty}-d^{-1}\log Q^{\mathrm A}_d(\eta)=\sup_{n\ge1}\Bigl(-\frac2n\log(DZ_n)\Bigr). \tag{3}
+\end{equation*}
+Moreover $2a\le r^{\mathrm A}(h,\eta)\le2\log K=2\operatorname{arsinh}(q/2)$.
+\item[(e)] (Minimizing energy.) For $E\in\R$ let $W_n(E)=\sum_y\phi_n(y,E)$ and $\gamma_\eta(E)=\sup_{n\ge1}\bigl(-\tfrac2n\log[DW_n(E)]\bigr)$. Then $\gamma_\eta$ is lower semicontinuous, finite at every real energy and tends to $\infty$ at $\pm\infty$; its minimum is attained, and
+\begin{equation*}
+ r^{\mathrm A}(h,\eta)=\min_{E\in\R}\gamma_\eta(E),\qquad
+ \gamma_\eta(E)=\lim_{d\to\infty}-\frac1d\log\Bigl[\eta^2\,\E\sum_{x_1\ge d}\abs{G_{xo}(E+\ii\eta)}^2\Bigr]. \tag{4}
+\end{equation*}
+\item[(f)] (Compact log-time regime.) Let $0<\tau_-\le\tau\le\tau_+$, $B_\tau=20+2\tau_++2/\tau_-$, $\ell=\log(1/h)\ge\exp[(100B_\tau)^{1000}]$ and $\base=4Mh\ell$. Then at the width $\eta=h\ee^{-\tau\ell}$, with $\lambda(\tau)$ the top eigenvalue of the height kernel of \nref{t-kernel},
+\begin{equation*}
+ \bigl\lvert r^{\mathrm A}(h,h\ee^{-\tau\ell})+\log\base+\log\lambda(\tau)\bigr\rvert\le\ell^{-1/64}. \tag{5}
+\end{equation*}
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the floor $\sqrt{\varpi_n}\ge c_0K^{-n}$.
+\step{2}{1} Transfer vectors and their size.
+\pf For $\abs E\le\eta$ start with column vectors $u_0=0$, $u_1=\delta_0$ and generate $u_{j+1}=h^{-1}(V_j-hA_{\mathrm{vert}}-z)u_j-u_{j-1}$ through column $n$, where $V_j$ is the diagonal block of the potential in column $j$ and $A_{\mathrm{vert}}$ the vertical adjacency. Each vector is finitely supported. The input $u_j$ is independent of $V_j$ at step $j$, since it uses columns strictly to the left. The conditional expectation of the squared norm of $(V_j-hA_{\mathrm{vert}}-z)u_j$ is $\norm{u_j}^2+\norm{(hA_{\mathrm{vert}}+z)u_j}^2\le h^2q^2\norm{u_j}^2$, by zero mean, unit variance and $\norm{A_{\mathrm{vert}}}\le2$ (REVIEW12: the vertical operator has norm at most two and is self-adjoint, hence $\norm{(hA_{\mathrm{vert}}+z)u_j}^2\le[(2h+\abs E)^2+\eta^2]\norm{u_j}^2$, with the exact contribution of the imaginary part; for $\abs E\le\eta$ this is the stated $q$). Minkowski and $K^2=qK+1$ give $\norm{u_{j+1}}_{L^2(\Prob;\ell^2)}\le K^j$ inductively.
+\step{2}{2} The source equation.
+\pf Applying the slab Hamiltonian minus $z$ to $(u_1,\ldots,u_n)$ gives a source only on the last column, equal to $hu_{n+1}$. Hence $1=\sum_yG^{S_n}_{1,n}(0,y)\,hu_{n+1}(y)$ (also for $n=1$).
+\step{2}{3} The lower bound.
+\pf The operator is real symmetric, so the Green kernel is transpose symmetric; Cauchy--Schwarz in space and disorder gives $\sum_y\E\abs{\Theta_n(y,0)}^2\ge h^{-2}K^{-2n}$. Integrating just $[-\eta,\eta]$ in the definition of $\varpi_n$ multiplies the normalized squared bound by $2/\pi$, which proves the floor with $c_0=\min\{1,\sqrt{2/\pi}\,\eta/h\}$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} (b): the norms $\sqrt{\varpi_n}$ and $Z_n$ differ by a factor polynomial in $n$.
+\step{2}{1} The first inequality.
+\pf The sequence $1$-norm dominates its $2$-norm: $Z_n=\sum_y\beta_n(y)\ge(\sum_y\norm{\phi_n(y,\cdot)}_2^2)^{1/2}=\sqrt{\varpi_n}$.
+\step{2}{2} Short-time and long-time parts.
+\pf Split the Laplace transform of (3) of \nref{a-slab} at $u=s_n/\eta$. Cauchy--Schwarz on the first piece (an interval of length $s_n/\eta$), followed by (3) of \nref{a-slab}, bounds its normalized disorder $2$-norm by $\sqrt{s_n/2}\,\norm{\phi_n(y,\cdot)}_2$, uniformly in $E$ (REVIEW12: the cost is $\eta\sqrt{s_n/\eta}/\sqrt{2\eta}=\sqrt{s_n/2}$). On the second piece use unitarity to bound it by $\ee^{-s_n}$.
+\step{2}{3} The sum over $\abs y\le Y_n$.
+\pf On $\abs y\le Y_n$, $\beta_n(y)\le(1+\sqrt{s_n/2})\norm{\phi_n(y,\cdot)}_2+\ee^{-s_n}$. Sum over these $N_n$ sites with Cauchy--Schwarz. Both $\ee^{-s_n}$ and $\ee^{-aY_n}$ are at most $\sqrt{\varpi_n}$ by part (a), since $\ee^{-s_n}\le c_0K^{-n}$ (REVIEW12: this gives the first two terms of $L^{\mathrm{cmp}}_n$ times $\sqrt{\varpi_n}$).
+\step{2}{4} The sum over $\abs y>Y_n$.
+\pf Use the geometric tail $\beta_n(y)\le2\ee^{-a\abs y}$ of \nref{a-slab} (b): the remaining sum is at most $4\ee^{-a(Y_n+1)}/(1-\ee^{-a})\le4\sqrt{\varpi_n}/(1-\ee^{-a})$ (REVIEW12).
+\step{2}{5} $n^{-1}\log L^{\mathrm{cmp}}_n\to0$.
+\pf $s_n$, $Y_n$ and $N_n$ grow linearly in $n$ at fixed $h,\eta$, so $L^{\mathrm{cmp}}_n=O_{h,\eta}(n+1)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{3} (c): restoring the exterior on both sides preserves the mass up to $B^{-4}$, $B^5$.
+\step{2}{1} The left lead.
+\pf Use columns $0,\ldots,d$. First attach the independent left lead. If $U$ is the old diagonal block at column zero, $U'$ the new one and $g$ the detached lead's surface block, the new transmission from zero to $d$ is the old transmission times $I+h^2gU'$ on the right. The inverse factor is $I-h^2gU$. Indeed the resolvent identity from each side gives $U'=U+Uh^2gU'=U+U'h^2gU$; multiplication in both orders verifies the inverse. The same first resolvent identity with the output at $d$ gives the transmission formula. Both factor and inverse have norm at most $B$ (REVIEW12: surface and diagonal resolvent blocks have norm at most $1/\eta$, so $\norm{h^2g}\le h^2/\eta$ and $\norm{U},\norm{U'}\le1/\eta$).
+\step{2}{2} The right lead.
+\pf Attach the right lead at $d$ with the left lead already installed. Transposing the preceding calculation at the right boundary gives left multiplication with the same two norm bounds.
+\step{2}{3} Covariant operators.
+\pf For a vertically covariant random column operator $X$ at fixed $E$, set $j(X)^2=\E\sum_y\abs{X(y,0)}^2$. Stationarity gives $j(X^\ast)=j(X)$, since the mean of $\abs{X(0,y)}^2$ equals that of $\abs{X(-y,0)}^2$. Multiplication on either side by a covariant operator of uniform norm $B$ costs at most $B$ in $j$, even with dependence: left multiplication uses the sample norm inequality and right multiplication uses adjoints.
+\step{2}{4} Two-sided factors.
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$ the two attachments give two-sided factors $B^{\pm4}$ for squared norms.
+\step{2}{5} The part to the right of $d$.
+\pf The part of the full resolvent column to the right of $d$ is the detached right-lead resolvent times $h$ times the column at $d$, by the resolvent equation in the lead. Adding its squared norm costs at most another factor $B$ (the mass on column $d$ and to its right is at most $B$ times the mass on column $d$).
+\step{2}{6} Integration.
+\pf Integrate by (3) of \nref{a-slab}: the comparison holds at each energy, and integration gives (1) with $n=d+1$.
+\step{2}{7} The bound (2).
+\pf By (1) with $d=i+j+1$, $\sqrt{\varpi_n}\le Z_n$, the joining inequality $Z_{i+j+2}\le DZ_{i+1}Z_{j+1}$ of \nref{a-slab} (c), the upper comparison $Z_n\le L^{\mathrm{cmp}}_n\sqrt{\varpi_n}$ of part (b), and the lower bound (1) for $Q^{\mathrm A}_i,Q^{\mathrm A}_j$ (each of the last two costs $B^4$): $Q^{\mathrm A}_{i+j+1}\le B^5\varpi_{i+j+2}\le B^5Z_{i+j+2}^2\le B^5D^2Z_{i+1}^2Z_{j+1}^2\le B^{5}D^2(L^{\mathrm{cmp}}_{i+1}L^{\mathrm{cmp}}_{j+1})^2\varpi_{i+1}\varpi_{j+1}\le B^{5+4+4}D^2(\cdots)^2Q^{\mathrm A}_iQ^{\mathrm A}_j$ (REVIEW12 \S1, \S3 $\langle1\rangle6$, ``As a check on \S6.3''). The shift counts the single joining edge.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$.
+\step{1}{4} (d): submultiplicativity, existence and the bounds.
+\step{2}{1} Submultiplicativity.
+\pf The numbers $DZ_n$ are finite and positive and $DZ_{i+j}\le(DZ_i)(DZ_j)$ by \nref{a-slab} (c).
+\step{2}{2} Fekete.
+\pf For any $k$, write $n=jk+r$, $0\le r<k$. Then $DZ_n\le(DZ_k)^j\max\bigl(1,\max_{1\le s<k}DZ_s\bigr)$, with the last maximum taken as one for $k=1$ if empty. Dividing logs by $n$ and taking the infimum over $k$ proves $\lim_nn^{-1}\log(DZ_n)=\inf_nn^{-1}\log(DZ_n)$. By part (a) and $Z_n\ge\sqrt{\varpi_n}$ this limit is at least $-\log K$ (REVIEW12: positivity and the floor imply $\inf_nn^{-1}\log(DZ_n)>-\infty$, while the $\liminf$ is at least that infimum, and the quotient-remainder bound gives the opposite inequality for the $\limsup$).
+\step{2}{3} The formula (3).
+\pf By (1) and part (b), $-d^{-1}\log Q^{\mathrm A}_d(\eta)$ and $-(2/(d+1))\log Z_{d+1}$ differ by $O(d^{-1})$ (the factors $B^{\pm5}$, $L^{\mathrm{cmp}}_{d+1}$ and the shift of one column have vanishing log cost per site); since $-(2/n)\log(DZ_n)$ differs from $-(2/n)\log Z_n$ by $-(2/n)\log D\to0$, step $\langle2\rangle2$ gives that the limit exists and equals $\sup_n[-(2/n)\log(DZ_n)]$.
+\step{2}{4} The bounds on the rate.
+\pf The horizontal bound $Q^{\mathrm A}_d\le2\ee^{-2ad}$ of \nref{a-slab} (b) gives $r^{\mathrm A}\ge2a$. The floor of part (a) gives $r^{\mathrm A}\le2\log K=2\operatorname{arsinh}(q/2)$, since $K=\ee^{\operatorname{arsinh}(q/2)}$. All constants are at fixed $h,\eta>0$ as $d$ grows.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} (e): the minimizing real energy.
+\step{2}{1} The pointwise statements.
+\pf The pointwise convolution of \nref{a-slab} (c) gives $W_{i+j}(E)\le DW_i(E)W_j(E)$. The column transfer argument of step $\langle1\rangle1$ at an arbitrary fixed $E$ gives $\norm{\phi_n(\cdot,E)}_{\ell^2}\ge(\eta/h)K_E^{-n}$ with $K_E=(q_E+\sqrt{q_E^2+4})/2$, $q_E=h^{-1}\sqrt{1+(2h+\abs E)^2+\eta^2}$; these follow by making just this replacement in the conditional expectation. For $Y=\lceil[n\log K_E+\max(0,\log(h/\eta))+1]/a\rceil$, truncate the sum for $W_n(E)$ at $\abs y\le Y$. Cauchy--Schwarz there and the geometric tail of \nref{a-slab} (b) give
+\[
+ \norm{\phi_n(\cdot,E)}_{\ell^2}\le W_n(E)\le\bigl[\sqrt{2Y+1}+4/(1-\ee^{-a})\bigr]\norm{\phi_n(\cdot,E)}_{\ell^2}.
+\]
+Thus Fekete's calculation of step $\langle1\rangle4$ applies at that energy. The comparison of step $\langle1\rangle3$ holds pointwise before energy integration, which proves the second equality in (4).
+\step{2}{2} Continuity and vanishing; the minimum is attained.
+\pf Each $W_n(E)$ is continuous and vanishes at both infinities. For continuity use the resolvent identity with the uniform norm bound $1/\eta$ and the uniform summable tail from \nref{a-slab} (b) (REVIEW12: $\norm{G(E+\ii\eta)-G(E'+\ii\eta)}\le\abs{E-E'}/\eta^2$). For vanishing, for each sample $\norm{G(E+\ii\eta)e}^2=\int\abs{v-E-\ii\eta}^{-2}\dd\mu_e(v)\to0$ by domination with $1/\eta^2$ against the probability spectral measure $\mu_e$ of the unit source; this also dominates after disorder integration. Truncation by the same uniform transverse tail gives the claim. Consequently $\gamma_\eta$ is lower semicontinuous as a supremum of continuous functions, it is finite at each real energy by step $\langle2\rangle1$, and its $n=1$ term implies $\gamma_\eta(E)\to\infty$ at infinity. Its minimum is attained.
+\step{2}{3} $r^{\mathrm A}(h,\eta)=\min_E\gamma_\eta(E)$.
+\pf Since $W_n(E)\le Z_n$ (the $L^\infty$ norm in $\beta_n$), (3) gives $r^{\mathrm A}\le\inf_E\gamma_\eta(E)$. For the converse fix $\theta'<\min_E\gamma_\eta(E)$. Around each point of the compactified energy line (one point at infinity) there is a neighbourhood and an integer $m'$ on which $DW_{m'}(E)<\ee^{-m'\theta'/2}$: at a finite energy this follows from the strict inequality and continuity, and at infinity take $m'=1$. Choose finitely many such neighbourhoods and let $k$ be the product of their integer lengths; at each $E$, $k$ is a multiple of an applicable length. Pointwise submultiplication gives $DW_k(E)\le\ee^{-k\theta'/2}$ on the whole line. Write $n=jk+r$, $1\le r\le k$. Then $W_n(E)\le\ee^{-jk\theta'/2}W_r(E)$. The latter remainder is integrable in squared norm because $\norm{W_r}_{L^2(\nu)}\le Z_r$ by Minkowski and (1) of \nref{a-slab}. In particular
+\[
+ \sqrt{\varpi_n}\le\norm{W_n}_{L^2(\nu)}\le\ee^{-jk\theta'/2}\max_{1\le r\le k}Z_r .
+\]
+Using (1) gives $r^{\mathrm A}\ge\theta'$. Taking $\theta'$ up to the minimum proves the first equality of (4). This compact-cover step avoids exchanging a pointwise spatial limit with an unbounded energy integral.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} (f): the compact log-time regime.
+\pf By \nref{t-rate} (a), at the Abel width $\eta=h\ee^{-\tau\ell}$ (mean physical time $1/(2\sigma\eta)$), both the lower and the upper limits of $-d^{-1}\log Q^{\mathrm A}_d(\eta)$ lie within $\ell^{-1/64}$ of $-\log\base-\log\lambda(\tau)$, under the hypotheses $0<\tau_-\le\tau\le\tau_+$, $B_\tau=20+2\tau_++2/\tau_-$, $\ell\ge\exp[(100B_\tau)^{1000}]$. By part (d) the two limits coincide with $r^{\mathrm A}(h,\eta)$. The height-kernel notation $\lambda(\tau)$ is that of \nref{t-kernel}.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Existence is for each fixed pair $h,\eta>0$ and for the actual full-lattice Abel probability. Nothing is said here about the limit $\eta\downarrow0$ or about the plateau; see \nref{a-width}, \nref{a-obstruction} and \nref{a-conjecture}. The use of \nref{t-rate} in part (f) concerns only the Abel half of that node; REVIEW12 notes that it ``leaves the ordinary-window assertion of t-rate at the level of its two envelopes''. The constants $B$, $D$, $K$, $c_0$ and $L^{\mathrm{cmp}}_n$ are at fixed $h,\eta$; $D$ and the lead cost diverge as $\eta\downarrow0$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} In the report, display (8) is written for $d\ge1$ with the slab of columns $0,\ldots,d$ (that is, $d+1$ columns), the source in column $0$; the transcriber reads the left lead as attached at the column of the source and the right lead at column $d$. The step $\langle2\rangle7$ chain is the referee's check (REVIEW12 \S1, \S3 $\langle1\rangle6$), recorded in the report in \S6.3 without the intermediate inequalities. In part (f) the report's constants $u_0,v_0,B_0$ are written $\tau_-,\tau_+,B_\tau$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact-arithmetic checks over the Gaussian rationals (REPORT12 \S6, item 1; REVIEW12 \S5): the two orders of multiplication of the inverse attachment factors, the transmission identity of step $\langle2\rangle1$ of part (c) at both ends, and the reconstruction of the far-column source in step $\langle2\rangle2$ of part (a) at all six lengths on an open $6\times3$ rectangle; and, independently, both lead attachments with a shared column, including right-lead reconstruction, on a five-column cylinder with three transverse sites. These are checks of identities. The normalization $\int\eta^2\abs{e-E-\ii\eta}^{-2}\dd E/(\pi\eta)=1$ for a scalar eigenvalue $e$ and $2\eta\int_0^\infty\ee^{-2\eta u}\dd u=1$ were verified by hand (REPORT12 \S6, item 2).
+\end{remark}

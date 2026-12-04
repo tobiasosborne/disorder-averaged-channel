@@ -1,6 +1,6 @@
-\nodehead{e-saddle}{Exact shifted saddle of the bridge field}{draft}{\nref{in-ko}, \nref{x-pl-ko}, \nref{x-am-strong}, \nref{e-cone}}
+\nodehead{e-saddle}{Exact shifted saddle of the bridge field}{accepted}{\nref{in-ko}, \nref{e-cone}}
 \units{physical units, with $\mathsf b=\sigma^2t^2$ dimensionless}
-\provenance{REPORT sec.\ 1, items 1--3}{not refereed (REVIEW does not discuss sec.\ 1)}{one numerical check of the truncation law (sec.\ 1, item 3), see the remark}
+\provenance{REPORT sec.\ 1, items 1--3; repairs of \texttt{theory/large\_t/REVIEW\_D3.md}, section e-saddle}{\texttt{REVIEW\_D3.md}: accept after repair (repairs transcribed; not refereed again; the earlier REVIEW does not discuss sec.\ 1)}{one numerical check of the truncation law (sec.\ 1, item 3), see the remark}
 \begin{statement}
 Let $H=-JA+V$ with $V_x=\sigma v_x$ Gaussian, $t>0$, and $\mathsf b=\sigma^2t^2$. After the hopping insertions on the forward (ket) and backward (bra) branches have been resolved, a pair of histories is given by two site-valued functions $X(s)$, $Y(s)$ of the fractional time $0<s<1$. Put $\chi(s)=e_{X(s)}-e_{Y(s)}$, where $e_x$ is the unit vector of the site $x$. Use the orthonormal temporal functions $1$ and $\sqrt2\cos(n\pi s)$, $n\ge1$, write $\chi_n$ for the vector coefficients of $\chi$ in this basis, and put $u=\chi_0$. Let $\varphi_n$, $n\ge1$, be independent standard normal bridge amplitudes.
 
@@ -9,13 +9,18 @@ Let $H=-JA+V$ with $V_x=\sigma v_x$ Gaussian, $t>0$, and $\mathsf b=\sigma^2t^2$
 \tfrac12\sum_{n\ge1}\abs{\varphi_n}^2-\sqrt{\mathsf b}\sum_{n\ge1}\varphi_n\cdot\chi_n+
 \tfrac{\mathsf b}2\int\abs{\chi}^2 .\tag{1}
 \]
-In a finite projection (finitely many modes) it has a unique minimum at $\varphi_n^\ast=\sqrt{\mathsf b}\,\chi_n$, with positive Hessian $I$. Integration around this minimum gives exactly $\ee^{-\mathsf b\abs{u}^2/2}$ in the limit of all modes. The Cameron--Martin translation is legitimate because $\sum_n\abs{\chi_n}^2<\infty$. The shift of the bridge itself is
+Expression (1) is to be read as the action in finite projections: the sum of squared standard normal coordinates diverges almost surely in the full bridge. For fixed step histories the Brownian bridge integral is the increment functional
+\[
+\int\chi\,\dd z=\sum_{n\ge1}\varphi_n\cdot\chi_n,\qquad
+\E\bigl[(\textstyle\int\chi\,\dd z)^2\bigr]=\int_0^1\abs{\chi}^2\dd s-\abs{u}^2 .
+\]
+In a finite projection (finitely many modes) the action (1) has a unique minimum at $\varphi_n^\ast=\sqrt{\mathsf b}\,\chi_n$, with positive Hessian $I$. Integration around this minimum gives exactly $\ee^{-\mathsf b\abs{u}^2/2}$ in the limit of all modes. The limit also equals the expectation of the full exponential, by the centred Gaussian moment formula for $\int\chi\,\dd z$. The Cameron--Martin translation is legitimate because $\sum_n\abs{\chi_n}^2<\infty$. The shift of the bridge itself is
 \[
 z^\ast(s)=\sqrt{\mathsf b}\int_0^s\bigl(\chi(v)-u\bigr)\dd v ,\tag{2}
 \]
-pinned at both ends. The Gaussian fluctuations about this minimum have no higher correction: the normalised fluctuation determinant is one.
+pinned at both ends. The translation of bridge paths has derivative $\sqrt{\mathsf b}(\chi-u)$, is pinned at zero and one, and has finite Cameron--Martin norm squared $\mathsf b\int\abs{\chi-u}^2$. The Gaussian fluctuations about this minimum have no higher correction: the normalised fluctuation determinant is one.
 
-\medskip\noindent(b) Different histories have different backgrounds, and a synchronous pair ($X=Y$ for all $s$) can have zero shift. Non-commutativity survives in the allowed hops and their phases; no small commutator parameter follows.
+\medskip\noindent(b) The shift depends only on the centred indicator difference $\chi-u$. It vanishes for every synchronous pair ($X=Y$ for all $s$). Real Gaussian completion affects the weight of an already resolved word. Non-commutativity survives in the allowed hops and their phases: for the diagonal site projector $P_x=\lvert x\rangle\langle x\rvert$ one has $[A,P_x]\lvert x\rangle=A\lvert x\rangle\ne0$ on the lattice. Completing the square supplies no estimate that makes these hopping commutators small relative to the evolution scales; no small commutator parameter follows.
 
 \medskip\noindent(c) Truncation. Keeping the modes with $n\le N$ multiplies the exact path factor by
 \[
@@ -26,36 +31,58 @@ For fixed distinct interior jump times $s_j$ of $\chi$, with jumps $\zeta_j=\chi
 \chi_n=-\sqrt2\sum_j\zeta_j\,\frac{\sin(n\pi s_j)}{n\pi},\qquad
 \sum_{n>N}\abs{\chi_n}^2=\frac{1}{\pi^2N}\sum_j\abs{\zeta_j}^2+O_\chi(N^{-2}).\tag{4}
 \]
-For separate unit hops $\abs{\zeta_j}^2=2$; this reproduces the per-hop factor of the register entry PL-13 (\nref{x-pl-ko}). The remainder depends on the inverse separations of the jump times and on their distances from the endpoints. Close encounters of jump times invalidate a uniform hopping renormalisation. A low mode has real-time frequency $n\pi/t$, but after the real shift its field in fractional time is of order $\mathsf b$; there is no uniform adiabatic gap for the gain/loss evolution.
+One isolated unit hop changes two orthogonal coordinates by $\pm1$, hence $\abs{\zeta_j}^2=2$. For a specified history with $h$ such jumps the relative factor (3) is $\exp[-h\mathsf b/(\pi^2N)+O_\chi(\mathsf b/N^2)]$. This is the leading fixed-history factor; it does not justify an unqualified replacement of each hop by a per-hop factor. For example, take the same single hop on the two branches with interior times separated by $N^{-2}$. Then $\int\abs{\chi}^2=2N^{-2}$, so even the entire mode mass is at most $2N^{-2}$, although the separate-jump formula predicts $4/(\pi^2N)$ in the tail. These are allowed paths on the square lattice. The remainder in (4) depends on the inverse separations of the jump times and on their distances from the endpoints. Close encounters of jump times invalidate a uniform hopping renormalisation.
 
-\medskip\noindent(d) The population formula obtained from this saddle alone is the signed series of \nref{e-cone}.
+A mode has real-time frequency $n\pi/t$. Its shifted coefficient in the fractional-time coupling is $\mathsf b\chi_n$. These facts do not establish an adiabatic estimate. In particular there is no spectral gap isolating zero in the full frozen generator on lattice Hilbert--Schmidt operators, already for a synchronous history with $\mathsf b>0$. This statement concerns isolation of the stationary spectral point; no gap theorem for a separately specified spectral band is supplied.
+
+\medskip\noindent(d) Reinserting the factor $\exp[-\mathsf b\abs{u}^2/2]$ into the word expansion: a ket word of length $m$ and a bra word of length $n$ have phase $\ii^m(-\ii)^n=(-1)^{(m-n)/2}$, since the landing fixes both parities; the time-simplex volumes are $1/m!$ and $1/n!$, and the absolute sum including landings is bounded by $\ee^{8a}$ ($a=Jt$) from four choices per hop on each branch. This recovers the signed residence-time series of \nref{e-cone} before extension beyond the physical simplex.
 \end{statement}
 \begin{proof}
 \step{1}{1} The minimum, the exactness of $\ee^{-\mathsf b\abs{u}^2/2}$ and the shift (2).
-\pf The report states: resolve the hopping insertions on both branches; their site indicators differ by $\chi(s)$; use the orthonormal temporal basis and the vector coefficients $\chi_n$; the independent standard normal bridge amplitudes $\varphi_n$ have the action (1). In a finite projection the unique minimum is $\varphi_n^\ast=\sqrt{\mathsf b}\,\chi_n$ with positive Hessian $I$. Integration around it gives exactly $\ee^{-\mathsf b\abs{u}^2/2}$ in the limit. The Cameron--Martin translation is legitimate since $\sum\abs{\chi_n}^2<\infty$. The shift of the bridge is (2). The report cites as inputs Ku\v{r}e\v{c}i\'c--Osborne (\nref{in-ko}), AM-1 (\nref{x-am-strong}) and PL-7 to PL-13 (\nref{x-pl-ko}).
-\step{1}{2} No higher correction; backgrounds.
-\pf The report states that the Gaussian fluctuations have no higher correction, that different histories have different backgrounds, that a synchronous pair can have zero shift, that non-commutativity survives in the allowed hops and their phases, and that no small commutator parameter follows.
-\step{1}{3} The truncation factor (3).
-\pf Keeping modes through $N$ multiplies the exact path factor by (3), the Gaussian weight of the discarded modes.
-\step{2}{1} The coefficients $\chi_n$ of (4).
-\pf For fixed, distinct interior jump times $s_j$ and jumps $\zeta_j$, integration by parts gives $\chi_n=-\sqrt2\sum_j\zeta_j\sin(n\pi s_j)/(n\pi)$.
-\step{2}{2} The tail sum in (4).
-\pf Summation by parts gives $\sum_{n>N}\abs{\chi_n}^2=\sum_j\abs{\zeta_j}^2/(\pi^2N)+O_\chi(N^{-2})$.
-\step{2}{3} Unit hops, remainder, absence of a gap.
-\pf For separate unit hops $\abs{\zeta_j}^2=2$, reproducing the per-hop factor in PL-13. The remainder depends on the inverse separations of the jump times and their distances from the endpoints; close encounters invalidate a uniform hopping renormalisation. A low mode has real-time frequency $n\pi/t$, but after the real shift its field in fractional time is of order $\mathsf b$, so there is no uniform adiabatic gap for the gain/loss evolution.
-\qedstep{2}
-\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give (c).
-\step{1}{4} The population formula.
-\pf The population formula from this saddle alone is the signed series of \nref{e-cone}.
+\pf The report states: resolve the hopping insertions on both branches; their site indicators differ by $\chi(s)$; use the orthonormal temporal basis and the vector coefficients $\chi_n$; the independent standard normal bridge amplitudes $\varphi_n$ have the action (1), read in finite projections. The referee supplies the following.
+\step{2}{1} The bridge integral.
+\pf Since $z(s)=W(s)-sW(1)$, integration against the step function $\chi$ is the white-noise integral of $\chi-u$; hence $\int\chi\,\dd z=\sum_{n\ge1}\varphi_n\cdot\chi_n$ and $\E[(\int\chi\,\dd z)^2]=\int_0^1\abs{\chi}^2\dd s-\abs{u}^2$. The bridge has modes $\sqrt2\sin(n\pi s)/(n\pi)$, the primitives of the stated cosine modes. The diagonal term of the Ku\v{r}e\v{c}i\'c--Osborne hopping expansion (\nref{in-ko}) supplies $-\mathsf b\int\abs{\chi}^2/2$, the factor $1/2$ multiplying the square of the ket--bra site-indicator difference. The sign of the linear real bridge term fixes the bridge convention and can also be chosen by reflecting all bridge coordinates.
+\step{2}{2} The finite-projection integral.
+\pf For $n\le N$ complete the square as $\tfrac12\abs{\varphi_n-\sqrt{\mathsf b}\,\chi_n}^2-\tfrac{\mathsf b}2\abs{\chi_n}^2$. Each mode has Hessian $I$ and Gaussian integral one after normalising by its unshifted integral. The remaining factor is $\exp[-\tfrac{\mathsf b}2(\int\abs{\chi}^2-\sum_{n\le N}\abs{\chi_n}^2)]$. Parseval gives (3) and its limit $\ee^{-\mathsf b\abs{u}^2/2}$. The limit also equals the expectation of the full exponential by the centred Gaussian moment formula for $\int\chi\,\dd z$.
+\step{2}{3} The shift.
+\pf The translation of bridge paths has derivative $\sqrt{\mathsf b}(\chi-u)$, is pinned at zero and one, and has finite Cameron--Martin norm squared $\mathsf b\int\abs{\chi-u}^2$. This gives (2) and the absence of fluctuation corrections.
 \qedstep{1}
-\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a) to (d).
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} The shift depends only on $\chi-u$; non-commutativity.
+\pf By (2) the shift is determined by $\chi-u$, and it vanishes for every synchronous pair, since then $\chi=0$. All synchronous histories are therefore a counterexample to injectivity of history $\mapsto$ shift. Real Gaussian completion affects the weight of an already resolved word. For the diagonal site projector $P_x=\lvert x\rangle\langle x\rvert$, $[A,P_x]\lvert x\rangle=A\lvert x\rangle\ne0$ on the lattice, and completing the square supplies no estimate that makes these hopping commutators small relative to the evolution scales.
+\step{1}{3} The truncation factor (3).
+\pf Keeping modes through $N$ multiplies the exact path factor by (3), the Gaussian weight of the discarded modes (step $\langle1\rangle1$, sub-step $\langle2\rangle2$).
+\step{1}{4} Fixed-history tail and its consequences.
+\step{2}{1} The coefficients $\chi_n$ of (4).
+\pf For fixed, distinct interior jump times $s_j$ and jumps $\zeta_j$, integration by parts with the sine primitive gives $\chi_n=-\sqrt2\sum_j\zeta_j\sin(n\pi s_j)/(n\pi)$, with the sign and factor $-\sqrt2/(n\pi)$.
+\step{2}{2} The tail sum in (4).
+\pf In the squared norm, $2\sin(n\pi s_j)\sin(n\pi s_l)=\cos(n\pi(s_j-s_l))-\cos(n\pi(s_j+s_l))$. The $j=l$ constant term gives $\sum_j\abs{\zeta_j}^2\pi^{-2}\sum_{n>N}n^{-2}$, where the last sum differs from $1/N$ by at most $1/[N(N+1)]$. For any $\theta$ outside $2\pi\Z$, summation by parts and the finite geometric sum bound the oscillating tail by $(N+1)^{-2}/\abs{\sin(\theta/2)}$. Use $\theta=\pi(s_j\pm s_l)$, including the diagonal $2\pi s_j$. This supplies the stated $O_\chi(N^{-2})$ and explains its separation and endpoint dependence.
+\step{2}{3} Unit hops and the fixed-history factor.
+\pf One isolated unit hop changes two orthogonal coordinates by $\pm1$, hence $\abs{\zeta_j}^2=2$. For a specified history with $h$ such jumps the relative factor is $\exp[-h\mathsf b/(\pi^2N)+O_\chi(\mathsf b/N^2)]$. This gives the leading fixed-history factor associated with PL-13 (see the remark). It does not justify PL-13's unqualified hopping replacement: take the same single hop on the two branches with interior times separated by $N^{-2}$; then $\int\abs{\chi}^2=2N^{-2}$, so even the entire mode mass is at most $2N^{-2}$, although the separate-jump formula predicts $4/(\pi^2N)$ in the tail. These are allowed paths on the square lattice.
+\step{2}{4} No adiabatic estimate.
+\pf A mode has real-time frequency $n\pi/t$ and its shifted coefficient in the fractional-time coupling is $\mathsf b\chi_n$. These facts do not establish an adiabatic estimate. It remains to show that there is no spectral gap isolating zero in the full frozen generator on lattice Hilbert--Schmidt operators, already for a synchronous history with $\mathsf b>0$; this is step $\langle1\rangle5$.
+\qedstep{1}
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle3$ give (3) and (4) with the fixed-history factor; $\langle2\rangle4$ with step $\langle1\rangle5$ gives the last assertion of (c).
+\step{1}{5} No gap isolating zero for a synchronous history.
+\step{2}{1} The generator and its fibres.
+\pf At a synchronous history the generator is $G=\ii a(A_{\rm L}-A_{\rm R})-\mathsf bQ$, with $Q$ the projection away from the position diagonal. Fourier transform simultaneous translations of the two sites, using relative coordinate $r=x-y$ and base coordinate $y$. On the fibre of momentum $p$, $Q=I-\lvert\delta_0\rangle\langle\delta_0\rvert$ in $r$, and $A_{\rm L}-A_{\rm R}=C(p)$ is a self-adjoint sum of shifts in $r$ with coefficients $1-\ee^{\pm\ii p_j}$ up to the Fourier sign convention. Thus $C(0)=0$, $C(p)\delta_0\ne0$ for $p\ne0$ near zero, and $C(p)$ is norm continuous.
+\step{2}{2} The continued eigenvalue.
+\pf The isolated simple eigenvalue zero at $p=0$ continues to an eigenvalue $\lambda(p)$ near zero by the Riesz projection on the circle of radius $\mathsf b/2$, for sufficiently small $p$. If its real part were zero, then $\re\langle f,G(p)f\rangle=-\mathsf b\norm{Qf}^2$ would force $f\parallel\delta_0$, which is impossible for $p\ne0$. So $\re\lambda(p)\ne0$ for $p\ne0$ small.
+\step{2}{3} Membership in the spectrum.
+\pf These eigenvalues belong to the full spectrum, by taking normalised test functions supported in momentum neighbourhoods shrinking to each $p$, with a fixed fibre eigenvector at the central momentum. They tend to zero as $p\to0$. This is the statement that there is no spectral gap isolating zero.
+\qedstep{1}
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} The population formula.
+\pf Reinsert the factor $\exp[-\mathsf b\abs{u}^2/2]$ into the word expansion. A ket word of length $m$ and a bra word of length $n$ have phase $\ii^m(-\ii)^n=(-1)^{(m-n)/2}$, since the landing fixes both parities. The time-simplex volumes are $1/m!$ and $1/n!$, and the absolute sum including landings is bounded by $\ee^{8a}$ from four choices per hop on each branch. This recovers the signed residence-time series of \nref{e-cone} before extension beyond the physical simplex.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ give (a) to (d).
 \end{proof}
 \begin{remark}
-\emph{Not refereed.} The referee report does not discuss sec.\ 1 of the report. The report labels item 1 ``P/D'' (Ku\v{r}e\v{c}i\'c--Osborne (20)--(31) and supplement (44), (69)--(72), \nref{in-ko}; AM-1 and PL-7 to PL-13 as inputs), item 2 ``D'' and item 3 ``N''. The proof above transcribes the report's two paragraphs; the report gives no further detail for the Cameron--Martin step or for the summation by parts.
+\emph{Repair.} Referee report \texttt{theory/large\_t/REVIEW\_D3.md}, section e-saddle: verdict ACCEPT AFTER REPAIR. Applied: (1) is read as the action in finite projections and the bridge integral is stated as the increment functional (statement (a), step $\langle1\rangle1$); the background assertion of (b) is replaced by ``the shift depends only on the centred indicator difference $\chi-u$ and vanishes for every synchronous pair'' (step $\langle1\rangle2$); the fixed-history factor and the counterexample to an unqualified hopping replacement are added (statement (c), steps $\langle1\rangle4$); the adiabatic assertion of (c) is replaced by the statement that there is no spectral gap isolating zero in the frozen generator, with proof (step $\langle1\rangle5$); the phase and the bound $\ee^{8a}$ are added to (d) (step $\langle1\rangle6$). Not stated by the referee, kept from the source: the report labels item 1 ``P/D'' (Ku\v{r}e\v{c}i\'c--Osborne (20)--(31) and supplement (44), (69)--(72), \nref{in-ko}), item 2 ``D'' and item 3 ``N''. Attribution only (not proof inputs, by the referee's instruction): the report's inputs AM-1 (\nref{x-am-strong}) and PL-7 to PL-13 (\nref{x-pl-ko}); PL-13 is the register entry whose per-hop factor step $\langle2\rangle3$ of step $\langle1\rangle4$ qualifies. The walk expansion and bridge modes are supplied directly by the referee's argument.
 \end{remark}
 \begin{remark}
-\emph{Check.} Two different nine-site routes on an open $13^2$ lattice gave $N\pi^2\sum_{n>N}\abs{\chi_n}^2=31.992,\ 32.014,\ 31.9995$ for $N=1024,\ 8192,\ 131072$, against the predicted $32$ (deterministic evaluation, not sampled; file \texttt{theory/large\_t/scratch/geometry.out}). This checks the single conditional saddle of (4) and nothing else.
+\emph{Check.} Two different nine-site routes on an open $13^2$ lattice gave $N\pi^2\sum_{n>N}\abs{\chi_n}^2=31.992,\ 32.014,\ 31.9995$ for $N=1024,\ 8192,\ 131072$, against the predicted $32$ (deterministic evaluation, not sampled; file \texttt{theory/large\_t/scratch/geometry.out}). This checks the single conditional saddle of (4) and nothing else. The referee reran the mode sum and Parseval subtraction and obtained $31.991582,\ 32.014205,\ 31.999460$ at $N=1024,8192,131072$; the stored pair has $16$ distinct jumps of squared norm two, giving $32$. This is arithmetic on one fixed, originally pseudorandomly chosen schedule.
 \end{remark}
 \begin{remark}
-\emph{Scope.} The statement is for one pair of histories at a time; it makes no claim about the sum over pairs beyond (d). The report states that no uniform adiabatic gap and no small commutator parameter follow (see (b) and (c)).
+\emph{Scope.} The statement is for one pair of histories at a time; it makes no claim about the sum over pairs beyond (d). No small commutator parameter follows (see (b)). The statement on the gap concerns isolation of the stationary spectral point of the frozen generator at a synchronous history; the node supplies no gap theorem for a separately specified spectral band. The (b) and (c) arguments are for a fixed history; the fixed-history factor gives no uniform hopping renormalisation.
 \end{remark}

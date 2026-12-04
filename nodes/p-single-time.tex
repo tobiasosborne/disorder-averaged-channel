@@ -1,0 +1,53 @@
+\nodehead{p-single-time}{Fixed-distance single-time law and a finite-moment enclosure}{accepted}{\nref{l-axial}, \nref{l-volume}, dictionary}
+\units{both: the law (1) is in physical time $t=h^{-\tau}/J$; the finite sum (2) uses $\sigma$-units for energies with the scaled time $s=\sigma t=h^{-1-\tau}$}
+\provenance{REPORT15 \S6 (statement, displays (11), (12), steps $\langle1\rangle1$ to $\langle1\rangle3$) and \S1 item 4}{REVIEW15 verdict row 4: ``CORRECT''; \S6 audit steps 1 to 3; \S9 accepted statement 4}{none: the enclosure is proved analytically; the normalization $2\pi\int\rho^3=1/\sqrt3$ is a closed-form identity (REPORT15 \S8 item 3)}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder, with $d\ge2$ fixed, $0<h<1$, $\ell=\log(1/h)$, $\tau$ fixed and real, and $t=h^{-\tau}/J$ (that is $Jt=h^{-\tau}$ and $s=\sigma t=h^{-1-\tau}$). Let $V_d(\tau)$ be the excursion volume and $k_d=2^{d-1}\pi/[(2\pi)^{d/2}\sqrt{d+1}]$ of the dictionary.
+
+\textbf{(a)} As $h\downarrow0$,
+\[
+ P_{d-1}(t)=4h^d\ell^{d-1}\bigl[k_dV_d(\tau)+O_{d,\tau}(\ell^{-1/8})\bigr].\tag{1}
+\]
+The instantaneous escape divided by $4h^d\ell^{d-1}$ thus equals $k_dV_d(\tau)+O_{d,\tau}(\ell^{-1/8})$. The error constant of the $O$ is that of \nref{l-axial} and is not specified.
+
+\textbf{(b)} For $d=2$: $V_2(\tau)=\max(0,\min(1,\tau))$ and $k_2=1/\sqrt3$, so the distance-two coefficient in unnormalized units is $4h^2\ell\max(0,\min(1,\tau))/\sqrt3$.
+
+\textbf{(c)} (\emph{An effective additive error for each input.}) Put $\Lambda_d=4h^d\ell^{d-1}$,
+\[
+ k=\Bigl\lceil1+16ehs+32e^2s^2+(d+2)\ell/\log2\Bigr\rceil,\qquad
+ Y_k=\sum_{j=0}^{k-1}\frac{(-\ii s)^j}{j!}\,\widetilde H^j\delta_o,
+\]
+and $\mathcal B_k=\E\sum_{x\notin B_{d-1}}\abs{Y_k(x)}^2$, a finite sum computed as follows: start at $\delta_o$ and multiply each polynomial vector successively by the diagonal indeterminates $v_i$ and add the four translated vectors times $-h$ in each application of $\widetilde H$ (only sites within $k-1$ steps occur); in the squared polynomial replace each product of powers of the $v_i$ by the product of the one-site Gaussian moments, the moment of degree $2l$ being $(2l)!/(2^ll!)$ and the odd moments zero. Then
+\[
+ \Bigl\lvert\frac{P_{d-1}(t)}{\Lambda_d}-k_dV_d(\tau)\Bigr\rvert
+ \le\Bigl\lvert\frac{\mathcal B_k}{\Lambda_d}-k_dV_d(\tau)\Bigr\rvert+\frac{3\cdot2^{-k}}{\Lambda_d},\tag{2}
+\]
+and conversely $\bigl\lvert P_{d-1}(t)/\Lambda_d-k_dV_d(\tau)\bigr\rvert\ge\bigl\lvert\mathcal B_k/\Lambda_d-k_dV_d(\tau)\bigr\rvert-3\cdot2^{-k}/\Lambda_d$; the right side of (2) exceeds the actual normalized error by at most $6\cdot2^{-k}/\Lambda_d\le6h^{d+2}/\Lambda_d$. There are no unevaluated random averages on the right of (2).
+\end{statement}
+\begin{proof}
+\step{1}{1} (Apply the instantaneous clause of \nref{l-axial}.) Part (a) holds.
+\pf \nref{l-axial} (a) is (1) verbatim for this choice of time, including at a knot or a zero of the coefficient (the error is additive). Its proof marks a level with $b_j^2=u_j(o)^2u_j(x)^2$; the surviving companion contributes $1-\cos(\sigma t\,g_{\mathrm{eff}}z(r))$ to its normalized row, with the \emph{true} root $z(r)$ near $r+1/r$. On the slow side this factor vanishes in the limit. On the fast side the second derivative in the signed endpoint ratio has modulus bounded below on the retained intervals, and oscillatory integration in that ratio kills the cosine (steps 5 and 6 of \nref{l-axial}). This argument cannot be replaced by substituting the approximate root into a rapidly varying exponential. The repaired square summation in \nref{l-axial} includes all landings at Manhattan distance at least $d+1$, including those farther along the axes.
+\step{1}{2} (Evaluate the cut.) Part (b) holds, and $V_d(\tau)$ in (1) is the volume of \nref{l-volume}.
+\pf By \nref{l-volume} (a), (b), $V_d(\tau)$ is the Euclidean $(d-1)$-volume of $\{y_0=y_d=0,\ y_i\ge0,\ \abs{y_i-y_{i-1}}\le1,\ y_i+y_{i-1}\le\tau\text{ on every edge}\}$; it reaches its full value at $\tau=d-1$ (\nref{l-volume} (a)). For $d=2$ the one free height $y_1$ satisfies $0\le y_1\le1$ and $y_1\le\tau$, so its interval has length $\max(0,\min(1,\tau))$, which is the $d=2$ row of the table of \nref{l-volume} (d); and $k_2=1/\sqrt3=2\pi\int\rho^3$, with $\rho$ the Gaussian density (normalization check: $2\pi\int\rho(E)^3\,\dd E=1/\sqrt3$). Hence the coefficient $4h^2\ell\max(0,\min(1,\tau))/\sqrt3$ for the escape from the square at the precision of (1).
+\step{1}{3} (An effective additive error.) Part (c) holds.
+\pf \emph{The norm estimate.} $\widetilde H^k\delta_o$ is a polynomial vector supported within $k$ hops in each realization. Expand it into lazy walks: a word with $j$ diagonal steps and $k-j$ hops; there are $\binom kj4^{k-j}$ such words, each of weight $h^{k-j}$ times a product of $j$ site variables. Hölder bounds the $L^2$ norm (in disorder and position) of the product of these $j$ site variables by $(2k)^{j/2}$, including revisits (via $(\E\abs v^{2j})^{1/2}\le(2k)^{j/2}$). By the triangle inequality
+\[
+ \norm{\widetilde H^k\delta_o}\le(4h+\sqrt{2k})^k .
+\]
+\emph{Taylor remainder.} The integral Taylor remainder on a real scalar energy has modulus at most $\abs{sE}^k/k!$, and by spectral calculus the norm error of $Y_k$ against $\ee^{-\ii s\widetilde H}\delta_o$ in the $L^2$ norm of disorder and position is at most $s^k(4h+\sqrt{2k})^k/k!$. Since $k!\ge(k/e)^k$ this is at most $[es(4h+\sqrt{2k})/k]^k$. The specified $k$ makes $4ehs/k\le1/4$ and $es\sqrt{2/k}\le1/4$, so the norm error is at most $2^{-k}$.
+
+\emph{Squared projection norms.} For any projection $Q$ the averaged squared norm $\E\norm{Q\psi}^2$ of the evolved wave $\psi$ (of norm one) changes by at most $2\cdot2^{-k}+2^{-2k}\le3\cdot2^{-k}$ when $\psi$ is replaced by $Y_k$ (Cauchy--Schwarz). Take $Q$ the projection onto the sites outside $B_{d-1}$: $\abs{P_{d-1}(t)-\mathcal B_k}\le3\cdot2^{-k}$.
+
+\emph{The finite sum.} The Gaussian moments evaluate $\mathcal B_k$ exactly as a finite polynomial in $h$ and $s$; no unevaluated random averages remain. Dividing by $\Lambda_d$ and applying the triangle inequality twice gives (2) and its converse; the excess of the right side of (2) over the actual normalized error is at most $6\cdot2^{-k}/\Lambda_d$, and $2^{-k}\le\ee^{-(d+2)\ell}=h^{d+2}$ since $k\ge(d+2)\ell/\log2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$ give (a), (b) and (c).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The finite-sum bound (2) is a per-input certificate, not a closed-form prefactor for the inherited big-oh estimate: the rate assertion in (1) still rests on \nref{l-axial}. It tends to zero with the order in (1): at fixed $d,\tau$ the excess $6h^{d+2}/\Lambda_d$ is $o(\ell^{-1/8})$ (REVIEW15 \S6 step 3). (ii) The normalization in (1) only resolves the leading resonant volume as $h\downarrow0$: for instance all $\tau\ge d-1$ give the same coefficient even though $\sigma t$ can differ by arbitrarily large powers of $1/h$ (REPORT15 \S9). At fixed $h$ the bound of \nref{p-rate} allows both a correction of order $1/t$ and much faster decay; no first nonzero lattice coefficient follows from (1).
+\end{remark}
+\begin{remark}
+\emph{Inherited results, not part of the statement.} The report (\S6 step 2) and the referee (REVIEW15 \S6) list further results of earlier accepted nodes, which are reused and not re-proved here: for $Jt\to\infty$, $Jt\le h^{-\varphi}$ with $\varphi>0$ fixed, \nref{l-two} (c) gives $P_1(t)\sim(4/\sqrt3)h^2\log\min(Jt,1/h)$ even when $\log(Jt)/\ell\to0$, with a single-time error that is relatively little-oh; the arbitrary-width result of \nref{c-log} concerns Abel and ordinary windows in the joint strong-disorder limit. The nearest-neighbour crossover (distance $d=1$) is \nref{l-axial} (c): one axial site's order-$h$ coefficient at fixed $a=Jt$ is $\sqrt\pi\,a\int_0^1\mathcal J_0(2a\sqrt{v(1-v)})^2\,\dd v$, equal to $\sqrt\pi/2$ at fixed $\tau>0$ and zero at fixed $\tau<0$; at $\tau=0$ take $a=1$. The four nearest sites give four times the one-site coefficient in the escape from $B_0$; the fixed-patch reduction in \nref{l-axial} step 1 and the static higher-distance bound \nref{s-distance} (2) put every more distant site in the lower-order remainder. The conjecture \nref{t-next} (b) instead lets the distance grow with $Jt=dh^{-\tau}$; (1) does not give its lower bound.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The sentence of the report ``the instantaneous escape \ldots\ divided by $4h^d\ell^{d-1}$'' is read as the quantity $P_{d-1}(t)/(4h^d\ell^{d-1})$. The report's $B_k$ is written $\mathcal B_k$ here and its $D$ is written $\Lambda_d$ (see \texttt{consolidation/rename/p.md}). This reading is the transcriber's and does not strengthen the statement.
+\end{remark}

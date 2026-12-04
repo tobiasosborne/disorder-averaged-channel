@@ -1,12 +1,12 @@
-\nodehead{e-front}{Weak-disorder error bound, velocity law and Airy front}{draft}{dictionary}
+\nodehead{e-front}{Weak-disorder error bound, velocity law and Airy front}{accepted}{dictionary}
 \units{physical units (the report sets $J=1$ in the estimates and writes $c_J$ for constants depending on $J$)}
-\provenance{REPORT sec.\ 6, items 1--5 and eqs.\ (6), (7); summary line 10, table line 198}{not refereed (derivation labelled D, numerics N in the report)}{sampled finite-patch numerics, see the remark}
+\provenance{REPORT sec.\ 6, items 1--5 and eqs.\ (6), (7); summary line 10, table line 198; repairs of \texttt{theory/large\_t/REVIEW\_D3.md}, section e-front}{\texttt{REVIEW\_D3.md}: accept after repair (repairs transcribed; not refereed again)}{sampled finite-patch numerics; deterministic Bessel sums and Airy constants recomputed by the referee; see the remark}
 \begin{statement}
 Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$ independent Gaussian, $\mathcal U(s)=\ee^{-\ii sH}$, $\mathcal U_0(s)=\ee^{\ii sJA}$ (the clean propagator), $D_s=\mathcal U(s)-\mathcal U_0(s)$, and
 \[
 \epsilon(s)=\sup_{\norm\phi=1}\bigl(\E\norm{D_s\phi}^2\bigr)^{1/2},\qquad\Theta(s)=\norm{\E D_s},
 \]
-the supremum over deterministic vectors $\phi$. Let $\upsilon_1(s)=-\ii\int_0^s\mathcal U_0(s-u)V\,\mathcal U_0(u)\phi\,\dd u$ be the first Born vector and $\mathcal K(u)=\mathcal J_0(2Ju)^2$, $\mathcal J_0$ the Bessel function. Constants $c_J$ depend on $J$ only and are not calibrated; $C$ denotes a constant (the report does not say on what it depends). In (c) and (d) $t\to\infty$ and $\sigma=t^{-\alpha}$ with $\alpha<1$.
+the supremum over deterministic vectors $\phi$. Let $\upsilon_1(s)=-\ii\int_0^s\mathcal U_0(s-u)V\,\mathcal U_0(u)\phi\,\dd u$ be the first Born vector and $\mathcal K(u)=\mathcal J_0(2Ju)^2$, $\mathcal J_0$ the Bessel function. Constants $c_J$ depend on $J$ only and are not calibrated; $C$ denotes a constant (the report does not say on what it depends). The referee gives, for example, $B_J=2(1+8/J)$ with $\lvert\mathcal K(u)\rvert\le(1+8/J)/(1+u)$, $C_B=2\sqrt{B_J}$ in the bound (1) for $\epsilon$, and $C=\sqrt3/2$ in the short-time mean bound. In (c) and (d) $t\to\infty$ and $\sigma=t^{-\alpha}$ with $\alpha<1$.
 
 \medskip\noindent(a) \emph{Block error.} $\E[V\,\mathcal U_0(u)V]=\sigma^2\mathcal K(u)\,I$ and, for $s>0$,
 \begin{multline*}
@@ -15,7 +15,7 @@ the supremum over deterministic vectors $\phi$. Let $\upsilon_1(s)=-\ii\int_0^s\
 \end{multline*}
 For $s\le1$: $\epsilon(s)\le\sigma s$ and $\Theta(s)\le C\sigma^2s^2$.
 
-\medskip\noindent(b) \emph{Coherent accumulation.} $\Theta(2s)\le2\Theta(s)+\epsilon(s)^2$; for $1\le L\le1/\sigma$, $\Theta(L)\le c_J\sigma^2L\log^2(2+L)$; and, in the weak-disorder large-time regime,
+\medskip\noindent(b) \emph{Coherent accumulation.} $\Theta(2s)\le2\Theta(s)+\epsilon(s)^2$; for $0<L\le1/\sigma$, $\Theta(L)\le c_J\sigma^2L\log^2(2+L)$ (with $c_J=2C_1$, $C_1=4C_B^2$); and, for $t>0$ and $\sigma\ge0$ (the claim being read at $\sigma=0$ with $D=0$),
 \[
 \Theta(t)\le c_J\bigl[\sigma^2t\log^2(2+t)+\sigma^3t^2\log(2+t)\bigr].\tag{2}
 \]
@@ -27,53 +27,63 @@ Moreover $\E\norm{D_t\phi}^2\le2\Theta(t)$ for unit $\phi$, and the absolute err
 \[
 P_R=4a^{-1/3}I(z)+a^{-2/3}\bigl[2\,\mathrm{Ai}(z)^2-4I(z)^2\bigr]+o(a^{-2/3}).\tag{3}
 \]
-For the disordered process, (2) proves (3) for $8/9<\alpha<1$, and the leading term alone for $\alpha>7/9$.
+For the disordered process, (2) proves (3) for $8/9<\alpha<1$, and the leading term alone for $\alpha>7/9$. The summation is carried out with the uniform estimate $\lvert\mathcal J_n(2a)-a^{-1/3}\mathrm{Ai}(z_n)\rvert\le C''a^{-1}\ee^{-z_n}$, $z_n=(n-2a)/a^{1/3}$, $n\ge d$, and $\lvert\mathrm{Ai}(z_n)\rvert\le C\ee^{-z_n}$, when the lower value $z=z_d$ is bounded.
 \end{statement}
 \begin{proof}
 \step{1}{1} Block error from one shared momentum kick (a).
 \step{2}{1} The contracted pair.
-\pf The contracted pair satisfies $\E[V\mathcal U_0(u)V]=\sigma^2\mathcal K(u)I$, where $\mathcal K(u)=\mathcal J_0(2Ju)^2$ by square-lattice Fourier integration. Translation invariance of the averaged second moment suffices for comparison with the clean process; the independent Gaussian kicks at different vertices of an unpaired momentum history cannot be assumed independent in real time.
+\pf With $F=\mathcal U_0$, $\E[VF(u)V]$ keeps the diagonal of $F(u)$ and multiplies by $\sigma^2$. The Fourier kernel of each coordinate gives $\mathcal K(u)=\mathcal J_0(2Ju)^2$, so $\E[V\mathcal U_0(u)V]=\sigma^2\mathcal K(u)I$ by square-lattice Fourier integration.
 \step{2}{2} The first Born vector.
-\pf The first inequality in (1) uses $\lvert\langle\phi,\mathcal U_0(u)\phi\rangle\rvert\le1$ (one-site launch actually gives $\lvert\mathcal K\rvert^2$ inside the integral). The second uses the elementary quadratic saddle bound $\lvert\mathcal J_0(x)\rvert\le C(1+\lvert x\rvert)^{-1/2}$.
-\step{2}{3} The remainder.
-\pf The exact remainder after $\mathcal U_0\phi+\upsilon_1$ has norm bounded in disorder $L^2$ by $\int_0^s(\E\norm{V\upsilon_1(u)}^2)^{1/2}\dd u$. Since each $\upsilon_1(x)$ is linear Gaussian, Wick contraction gives $\E\norm{V\upsilon_1}^2\le3\sigma^2\E\norm{\upsilon_1}^2$. Thus $\epsilon(s)\le c_J\sigma\sqrt{s\log(2+s)}(1+\sigma s)$.
-\step{2}{4} Short blocks.
-\pf For $s\le1$ the elementary bounds are $\epsilon(s)\le\sigma s$ and $\Theta(s)\le C\sigma^2s^2$, using one Duhamel step and the mean-zero first term.
-\step{2}{5} Justification.
-\pf One can justify the expansions by finite spatial restrictions and then pass to the lattice on finitely supported vectors for fixed times, using strong convergence and bounded finite Gaussian moments. The dispersive estimate is used on the infinite lattice.
+\pf Expanding the norm squared of the first Born term yields a double time integral. With $u$ the time difference, its relative clean matrix element has modulus at most one, giving $2\sigma^2\int_0^s(s-u)\lvert\mathcal K(u)\rvert\dd u$. The extra factor for a site launch is $\mathcal K(u)$.
+\step{2}{3} The Bessel bound.
+\pf To prove $\lvert\mathcal J_0(x)\rvert\le4/\sqrt x$ for $x\ge1$, remove arcs in the Fourier integral of radius $x^{-1/2}$ around the stationary points $0,\pi$ (total length $4x^{-1/2}$) and integrate by parts on the two remaining arcs. Their endpoint and variation terms total at most $8/[x\sin(x^{-1/2})]$. Division by $2\pi$ and $\sin l\ge2l/\pi$ give the bound. Together with $\lvert\mathcal J_0\rvert\le1$ this gives $\lvert\mathcal K(u)\rvert\le(1+8/J)/(1+u)$. One may take $B_J=2(1+8/J)$ in the first Born variance estimate.
+\step{2}{4} The remainder.
+\pf Duhamel with $\mathcal U$ as the propagator on the left gives $\epsilon(s)\le\sigma s$ since $\E\norm{V\mathcal U_0(u)\phi}^2=\sigma^2$. Subtracting the clean and first Born vectors gives the exact forced remainder $-\ii\int_0^s\mathcal U(s-u)V\upsilon_1(u)\dd u$. For any complex linear Gaussian functional $Y$ of the real Gaussian potential, Wick gives $\E\lvert V_xY\rvert^2=\sigma^2\E\lvert Y\rvert^2+2\lvert\E V_xY\rvert^2\le3\sigma^2\E\lvert Y\rvert^2$. Use this at each site and Minkowski in disorder $L^2$. Integrating the first Born bound uses $\int_0^s\sqrt{u\log(2+u)}\dd u\le\tfrac23s^{3/2}\sqrt{\log(2+s)}$. Thus (1) holds, for example with $C_B=2\sqrt{B_J}$ in the bound for $\epsilon$.
+\step{2}{5} Short blocks.
+\pf For $s\le1$: $\epsilon(s)\le\sigma s$ as above. For the short-time mean bound, $\E\upsilon_1=0$ and $(\E\norm{\upsilon_1(u)}^2)^{1/2}\le\sigma u$, giving $C=\sqrt3/2$ in $\Theta(s)\le C\sigma^2s^2$.
+\step{2}{6} Justification on the lattice.
+\pf Restrict to increasing finite boxes first. Extend their operators by zero on the exterior. The finite operators converge on the finitely supported core of $V-JA$, hence their unitaries converge strongly by strong resolvent convergence. For any deterministic $f$, $Vf$ is in disorder $L^2$ with norm $\sigma\norm f$. It follows by dominated convergence applied to the clean factors and the Duhamel integrals that the first Born vectors converge in disorder $L^2$. More explicitly, $\upsilon_1(u)$ and its finite-volume versions are linear Gaussian site by site with square-summable coefficients in the joint site/disorder norm. Wick bounds $V$ on differences of such vectors by $\sqrt3\,\sigma$ in that norm, so the forcing terms converge as well. The exact Duhamel identities pass to the limit, and the dispersive estimate above applies to the infinite-lattice clean kernel.
 \qedstep{2}
-\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle6$.
 \step{1}{2} Coherent accumulation without independent blocks (b).
 \step{2}{1} Doubling.
-\pf Exact multiplication at a doubled time gives $\Theta(2s)\le2\Theta(s)+\epsilon(s)^2$; Cauchy--Schwarz bounds the last term using the same $\epsilon(s)$ for backwards time by complex conjugation. Dyadic iteration for $1\le L\le1/\sigma$ gives $\Theta(L)\le c_J\sigma^2L\log^2(2+L)$.
-\step{2}{2} Equal blocks.
-\pf For $n$ equal blocks, expand $\mathcal U^n-\mathcal U_0^n$ with the one-error terms between free factors and all terms with two exposed errors in the form $\mathcal U_0^iD_L\mathcal U^jD_L\mathcal U_0^k$. The unitary middle factor has norm one even at common disorder. Hence $\Theta(t)\le n\Theta(L)+\binom n2\epsilon(L)^2$, $L=t/n$. With $n=\max(1,\lceil\sigma t\rceil)$, in the weak-disorder large-time regime, this is (2).
-\step{2}{3} Population.
-\pf Unitarity gives $\E\norm{D_t\phi}^2\le2\Theta(t)$. Expanding the quadratic observation against any projector bounds the absolute population error by $4\Theta(t)$. These are sufficient exponents, with no calibrated numerical constant.
+\pf At a doubled time expand $\mathcal U^2-F^2=FD+DF+D^2$, with $D=D_s$. In a matrix element of the last term, Cauchy--Schwarz bounds the mean by $\epsilon(s)^2$, since $D_s^{\ast}=\overline{D_s}$ for the real Hamiltonians and the supremum is over deterministic unit vectors. This gives $\Theta(2s)\le2\Theta(s)+\epsilon(s)^2$.
+\step{2}{2} Dyadic iteration.
+\pf When $L\le1/\sigma$ use $\epsilon(u)^2\le C_1\sigma^2u\log(2+u)$ for $u\le L$, with $C_1=4C_B^2$. For $L\ge1$, divide the doubling recurrence by the doubled time and iterate $m=\lceil\log_2L\rceil$ times. The final short block contributes at most $\sqrt3\sigma^2/2$ to $\Theta(L)/L$, and the scale terms contribute at most $(C_1/2)\sigma^2m\log(2+L)$. Since $m\le1+\log_2L$, $2C_1\sigma^2L\log^2(2+L)$ bounds $\Theta(L)$. This bound also holds when $L<1$ by the short-time estimate.
+\step{2}{3} Equal blocks.
+\pf Telescope $\mathcal U^n-F^n=\sum_{i=0}^{n-1}F^{n-1-i}D\,\mathcal U^i$, then expand $\mathcal U^i=F^i+\sum_{j=0}^{i-1}\mathcal U^{i-1-j}DF^j$. There are $n$ one-error terms and $\binom n2$ terms with two exposed errors. The middle $\mathcal U$ factor is unitary per realisation, so Cauchy--Schwarz again costs $\epsilon(L)^2$ per term. With $n=\max(1,\lceil\sigma t\rceil)$, $L=t/n$ has $\sigma L\le1$ and $n-1\le\sigma t$. Thus $n\Theta(L)\le2C_1\sigma^2t\log^2(2+t)$ and $\binom n2\epsilon(L)^2\le(C_1/2)\sigma^3t^2\log(2+t)$, which gives (2) for $t>0$, $\sigma\ge0$ (at $\sigma=0$ by $D=0$). The proof includes $L<1$.
+\step{2}{4} Population.
+\pf For unit $\phi$, unitarity gives $\E\norm{D_t\phi}^2=-2\re\langle F(t)\phi,\E D_t\phi\rangle\le2\Theta(t)$. Expanding a projector expectation yields two linear terms bounded in total by $2\Theta(t)$ and a quadratic term bounded by $2\Theta(t)$, giving $4\Theta(t)$. These are sufficient exponents, with no calibrated numerical constant.
 \qedstep{2}
-\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle4$.
 \step{1}{3} Momentum saddle and the velocity law (c).
-\pf The clean kernel is $\prod_{j=1}^2\mathcal J_{x_j}(2Jt)^2$. The amplitude phase is $\theta\cdot x+2Jt(\cos\theta_1+\cos\theta_2)$; stationarity requires $x_j/t=2J\sin\theta_j$. Interior saddles have curvature $-2J\cos\theta_j$ in each direction and the ordinary signed stationary-phase determinant. The weak velocity distribution is the pushforward of uniform momenta (this also follows by expanding the exact characteristic function of position at frequencies of order $1/t$). For $R/t\to\mathfrak v\in(0,2J)$, $P_R\to1-[2\arcsin(\mathfrak v/(2J))/\pi]^2$ when $\alpha>2/3$, by (2). Its finite-$t$ clean correction retains lattice oscillations; the exact Bessel sum plus (2) provides a uniform absolute comparison.
+\pf For a site launch the clean probability factorises into the two one-dimensional Bessel laws; the clean kernel is $\prod_{j=1}^2\mathcal J_{x_j}(2Jt)^2$. The stated momentum phase per unit time has critical points at $x_j/t=2J\sin\theta_j$, and diagonal second derivatives $-2J\cos\theta_j$. The interior contribution per saddle has factor $(2\pi t)^{-1}\ee^{\ii\pi\operatorname{sgn}/4}/\sqrt{\lvert\det\partial^2\phi\rvert}$, with $\phi$ the phase per unit time and normalised momentum measure. For the weak limit, the characteristic function of $X_j/t$ can be written as the momentum integral of a clean phase difference at arguments separated by $\nu/t$. The integral equals $\mathcal J_0(4Jt\sin(\nu/(2t)))$. It tends to the characteristic function of $2J\sin\theta_j$ with uniform momentum. Both coordinates are independent for the clean process. The boundary of the limiting square is a null event and the one-dimensional retained mass tends to $2\arcsin(\mathfrak v/(2J))/\pi$. This proves the clean law. Under $\sigma=t^{-\alpha}$, the two terms in (2) scale as $t^{1-2\alpha}\log^2t$ and $t^{2-3\alpha}\log t$. They go to zero for $\alpha>2/3$, giving (c). The exact Bessel sum with (2) gives the claimed absolute comparison before taking the limit; the finite-$t$ clean correction retains lattice oscillations.
 \step{1}{4} Resolve the first front correction (d).
 \step{2}{1} The Airy scaling.
 \pf At $d=R+1=2Jt+z(Jt)^{1/3}$, bounded $z$, one curvature vanishes. The scaled phase through its double saddle is $q^3/3+zq$; cubic fluctuation gives $\mathrm{Ai}(z)$ in place of a Gaussian.
-\step{2}{2} The one-sided clean tail.
-\pf This follows by the turning-point expansion $\mathcal J_d(2a)=a^{-1/3}[\mathrm{Ai}(z)+O(a^{-2/3})]$ and the endpoint term of Euler--Maclaurin, which give $a^{-1/3}I(z)+\tfrac12a^{-2/3}\mathrm{Ai}(z)^2+O(a^{-1})$. For tail summation one uses the integrable positive-$z$ error of the uniform Bessel expansion: equivalently shift the Fourier contour above the real axis on the $a^{-1/3}$ scale, which supplies exponential damping in $z$; the quintic phase remainder is then integrable.
-\step{2}{3} The square.
-\pf Taking the square of the one-dimensional retained mass gives (3).
-\step{2}{4} Disorder.
-\pf Equation (2) proves this for $8/9<\alpha<1$. The integer rounding is absorbed in $z$. The leading term alone follows for $\alpha>7/9$. The disorder changes with $t$; this calculation does not address the kinetic time $t\sim\sigma^{-2}$ or fixed-disorder diffusion.
+\step{2}{2} The uniform Bessel estimate.
+\pf For $n\ge d$ let $z_n=(n-2a)/a^{1/3}$. Use the normalised Bessel integral with phase $n\theta-2a\sin\theta$. Shift the contour by $\ii a^{-1/3}$ using periodicity for integer $n$, and write $\theta=a^{-1/3}(q+\ii)$. The resulting phase is $z_n(q+\ii)+(q+\ii)^3/3+O(a^{-2/3}\lvert q+\ii\rvert^5)$ for $\lvert q\rvert\le\pi a^{1/3}$. In the exact exponent the real part is
+\[
+-na^{-1/3}+2a\cos(a^{-1/3}q)\sinh(a^{-1/3})\le-z_n+C-cq^2
+\]
+for fixed $c>0$ and $a\ge1$, by $1-\cos x\ge2x^2/\pi^2$ on $[-\pi,\pi]$. The cubic exponent has real part $-z_n+1/3-q^2$. Interpolation between the two exponents bounds the integral of their difference by $C'a^{-2/3}\ee^{-z_n}$ after integrating the polynomial error against a Gaussian in $q$. The excess cubic integral beyond $\pi a^{1/3}$ is exponentially small. The full cubic integral on the shifted line is the Airy integral, with scale $a^{-1/3}$. This proves $\lvert\mathcal J_n(2a)-a^{-1/3}\mathrm{Ai}(z_n)\rvert\le C''a^{-1}\ee^{-z_n}$. The same shifted cubic line bounds $\lvert\mathrm{Ai}(z_n)\rvert\le C\ee^{-z_n}$. Thus the squared tails differ in sum by $O(a^{-1})$ when the lower $z=z_d$ is bounded.
+\step{2}{3} The one-sided clean tail.
+\pf With mesh $l=a^{-1/3}$, the Euler--Maclaurin or trapezoidal estimate for $f=\mathrm{Ai}^2$ gives $\sum_{j\ge0}f(z+jl)=l^{-1}\int_z^\infty f+\tfrac12f(z)+O(l)$. The error bound follows from the integrable second derivative, also seen from the shifted Airy line. Multiply by $a^{-2/3}$: the one-sided clean tail is $a^{-1/3}I(z)+\tfrac12a^{-2/3}\mathrm{Ai}(z)^2+O(a^{-1})$. The value $z=z_d$ absorbs all endpoint rounding.
+\step{2}{4} The square.
+\pf For a clean one-sided tail $Q$, independence and symmetry give square escape $1-(1-2Q)^2=4Q-4Q^2$. This gives $4I(z)$ and $2\mathrm{Ai}(z)^2-4I(z)^2$ as the two coefficients, that is (3) for the clean process.
+\step{2}{5} Disorder.
+\pf Requiring $1-2\alpha$ and $2-3\alpha$ below $-1/3$ for the leading term gives the stricter condition $\alpha>7/9$. Requiring both below $-2/3$ for two terms gives $\alpha>8/9$. The stated upper restriction $\alpha<1$ makes $b=\sigma^2t^2\to\infty$ and is consistent with the source. At $t\sim\sigma^{-2}$ the bound fails to be small, so this is not a kinetic-time estimate; the disorder changes with $t$, and fixed-disorder diffusion is not addressed.
 \qedstep{2}
-\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle5$.
 \qedstep{1}
 \pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a) to (d).
 \end{proof}
 \begin{remark}
-\emph{Not refereed.} The whole section was not reviewed. The report cites the register entries CH-2 and CH-3 (\nref{x-ch-dilation}, \nref{x-ch-series}) as context and uses standard Bessel and Airy turning-point asymptotics without a literature reference.
+\emph{Repair.} Referee report \texttt{theory/large\_t/REVIEW\_D3.md}, section e-front: verdict ACCEPT AFTER REPAIR; ``the bounds and all three sufficient exponents hold; the Airy error needs a summable estimate, and the large-time regime and fixed-disorder scope need clarification''. Applied: ``in the weak-disorder large-time regime'' is replaced by ``for $t>0$, $\sigma\ge0$'' (statement (b), sub-step $\langle2\rangle3$ of step $\langle1\rangle2$); the Scope sentence about the fixed-$\sigma$ block error is replaced (next remark); the explicit constants and the Bessel bound are supplied (step $\langle1\rangle1$); the lattice justification and the Duhamel remainder are made explicit (sub-steps $\langle2\rangle4$ and $\langle2\rangle6$ of step $\langle1\rangle1$); the uniform summation detail for the Airy front is supplied (sub-steps $\langle2\rangle2$ to $\langle2\rangle5$ of step $\langle1\rangle4$). The referee notes that the explicit projector inequality and the one-sided Bessel sum are the node's readings of the source prose and both are correct, and that the source leaves ``weak-disorder large-time regime'' undefined. The report cites the register entries CH-2 and CH-3 (\nref{x-ch-dilation}, \nref{x-ch-series}) as context, and uses standard Bessel and Airy turning-point asymptotics without a literature reference.
 \end{remark}
 \begin{remark}
-\emph{Scope.} The constants $c_J$ are not calibrated: the exponents are sufficient, with no numerical constant. The disorder $\sigma=t^{-\alpha}$ varies with $t$. The bound does not address the kinetic time $t\sim\sigma^{-2}$ or fixed-disorder diffusion; the block error grows at fixed $\sigma$ (REPORT table, line 198). The report does not display the one-sided tail as a sum; its ``one-sided clean one-dimensional tail'' is read here as $\sum_{y\ge d}\mathcal J_y(2a)^2$ (the transcriber's reading, consistent with the Euler--Maclaurin endpoint term $\tfrac12a^{-2/3}\mathrm{Ai}(z)^2$ and with the square in (3)); likewise the report does not define ``weak-disorder, large-time regime'' in (b), which is transcribed as written. The velocity law needs $\alpha>2/3$, the leading Airy term $\alpha>7/9$ and the second Airy coefficient $\alpha>8/9$.
+\emph{Scope.} The constants $c_J$ are not calibrated: the exponents are sufficient, with no numerical constant. The disorder $\sigma=t^{-\alpha}$ varies with $t$. The bound does not address the kinetic time $t\sim\sigma^{-2}$ or fixed-disorder diffusion. At fixed positive $\sigma$ the right side of (2) grows, so the estimate gives no vanishing comparison; the actual propagator differences are bounded by two (the referee's replacement of the report's ``block error grows''). The report does not display the one-sided tail as a sum; its ``one-sided clean one-dimensional tail'' is read here as $\sum_{y\ge d}\mathcal J_y(2a)^2$ (the transcriber's reading, consistent with the Euler--Maclaurin endpoint term $\tfrac12a^{-2/3}\mathrm{Ai}(z)^2$ and with the square in (3)); the report's phrase ``weak-disorder, large-time regime'' in (b) is undefined and is replaced by ``for $t>0$, $\sigma\ge0$'' as the referee wrote. The velocity law needs $\alpha>2/3$, the leading Airy term $\alpha>7/9$ and the second Airy coefficient $\alpha>8/9$.
 \end{remark}
 \begin{remark}
-\emph{Check.} The clean scaled second coefficient at $d=2t$ (that is $z=0$), for $t=32,256,8192$, was $0.23663$, $0.23598$, $0.23484$ against $2\,\mathrm{Ai}(0)^2-4I(0)^2=0.23414$ (deterministic evaluation). Open squares of side $69,109,185$ with $\sigma=t^{-0.97}$ and $24$ sampled Gaussian draws each gave escapes $0.18168(19)$, $0.13825(5)$, $0.10551(1)$ at $t=8,16,32$ (one sample standard error), differing from the clean values by $-0.01123$, $-0.00532$, $-0.00236$ (files \texttt{scratch/front.py}, \texttt{scratch/front.out}). This tests the direction and size of the convergence over this range, not the sharpness of the sufficient exponent in (2).
+\emph{Check.} The clean scaled second coefficient at $d=2t$ (that is $z=0$), for $t=32,256,8192$, was $0.23663$, $0.23598$, $0.23484$ against $2\,\mathrm{Ai}(0)^2-4I(0)^2=0.23414$ (deterministic evaluation). Open squares of side $69,109,185$ with $\sigma=t^{-0.97}$ and $24$ sampled Gaussian draws each gave escapes $0.18168(19)$, $0.13825(5)$, $0.10551(1)$ at $t=8,16,32$ (one sample standard error), differing from the clean values by $-0.01123$, $-0.00532$, $-0.00236$ (files \texttt{scratch/front.py}, \texttt{scratch/front.out}). This tests the direction and size of the convergence over this range, not the sharpness of the sufficient exponent in (2). The referee recomputed, from $\mathrm{Ai}''=z\mathrm{Ai}$, $I(z)=\mathrm{Ai}'(z)^2-z\mathrm{Ai}(z)^2$, and with the gamma values of $\mathrm{Ai}(0),\mathrm{Ai}'(0)$: $I(0)=0.06698748378$ and the second coefficient $0.23414054616$; the clean deterministic Bessel sums reproduce $0.2366331,\,0.2359758,\,0.2348408$ at $J=1$, $t=32,256,8192$. The three sampled diagnostics use $24$ Gaussian draws each, and the reported sizes, standard errors and clean differences agree with the archived output; they do not measure the sufficient exponent or control the infinite-volume error of the sampled runs.
 \end{remark}

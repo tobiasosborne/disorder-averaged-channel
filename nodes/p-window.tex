@@ -1,0 +1,74 @@
+\nodehead{p-window}{Uniform window rate, absolute small-gap weight and an integrability exponent}{accepted}{\nref{p-gap-measure}, \nref{h-certificate}, \nref{h-spatial}, \nref{f-cut}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT15 \S4 (statement, displays (4), (5), steps $\langle1\rangle1$ to $\langle1\rangle5$) and \S1 item 3}{REVIEW15 verdict row 3: ``CORRECT'' (\S4 audit, steps 1 to 5); \S9 accepted statement 3}{constant $\nu(1/11.85)=0.99988616785039920452\ldots$ evaluated independently by the referee; the dyadic factor $\sum_{j\ge0}(j+1)^2/2^j=12$ checked exactly (REVIEW15 \S8); the bound itself is not sampled}
+\begin{statement}
+Work with Gaussian disorder and $0<h\le1/11.85$, in $\sigma$-units, with $s=\sigma T$ the scaled window. The constants use the last row of \nref{h-certificate} (the certified value $a_h$ at $s_0=6/7$). Put
+\[
+ \begin{split}
+ s_0&=6/7,\quad c=2^{-s_0/2}\Gamma((1-s_0)/2)/\sqrt\pi,\quad
+ a_h=ch^{s_0}[1-(1-.5464)(11.85h)^{2(1-s_0)}],\\
+ \nu&=2.693851\,a_h,\quad \theta=-\log\nu,\quad S_h=4\cdot3^{51}/(1-\nu),\\
+ U_h&=4M(ch^{s_0}/a_h)S_h(4h+1)+4.
+ \end{split}\tag{1}
+\]
+For $s\ge1$ put
+\[
+ \begin{split}
+ \mathfrak b(s)&=1+\log(2s),\quad D_h=(3+16/\theta)^2,\\
+ W_m&=12\bigl[8h\sqrt{U_h}+2Mm^{3/4}D_h\bigr],\quad D_0=2+4W_1.
+ \end{split}\tag{2}
+\]
+Let $\mathcal F$ be a set of $m\ge1$ sites and $Q=\one_{\mathcal F}$ or $Q=1-\one_{\mathcal F}$. The \emph{ordinary window} of the launch $a$ is $\bar p_T(Q)=T^{-1}\int_0^T\E\ip{\delta_a}{\ee^{\ii t H}Q\,\ee^{-\ii tH}\delta_a}\,\dd t$, and $\Pi(Q)$ is its limit as $T\to\infty$ (the plateau).
+
+\textbf{(a)} \emph{Window rate.} For every launch $a$, on the lattice and on every finite open box (centered on $a$ or not), with $\Pi(Q)$ the plateau of the same ambient volume,
+\[
+ \abs{\bar p_T(Q)-\Pi(Q)}\le\min\bigl(1,\,W_m\,\mathfrak b(s)^2/s\bigr)\qquad(s\ge1).
+\]
+
+\textbf{(b)} \emph{Absolute small-gap weight.} For $0<r\le1$, on every finite open box with eigenpairs $(e_i,u_i)$ of $\widetilde H$,
+\[
+ \E\sum_{0<\abs{e_i-e_j}\le r}\bigl\lvert u_i(a)u_j(a)\ip{u_i}{Qu_j}\bigr\rvert\le mD_0\,r\,\mathfrak b(1/r)^2,
+\]
+and on the lattice $\sum_{x\in\mathcal F}\abs{\mathcal D_{xa}}\bigl(\{0<\abs g\le r\}\bigr)\le mD_0\,r\,\mathfrak b(1/r)^2$ (total variation of the gap measures of \nref{p-gap-measure} on the punctured interval). In physical units, on a finite box, for $0<\delta<J$ the absolute weight of the pairs with $0<\abs{E_i-E_j}\le\delta$ is at most $C_B(\delta/J)^\alpha$ with $\alpha=1/2$ and $C_B=16mD_0\sqrt h$.
+
+\textbf{(c)} \emph{An integrability exponent.} Let $n_0=\max(4,4h,1/h)$, $A_*,C_*$ as in \nref{p-gap-measure} (1), $\beta=1/(4A_*+8)$,
+\[
+ \mathcal B_0=\sqrt{n_0}+16D_0+2C_*+1872M^2/h^2,\quad q=1/(1-\beta),\quad p=(1+q)/2 .\tag{3}
+\]
+For every site $x$ the off-zero density $\psi_x=\psi_{xa}$ of $\mathcal D_{xa}$ on the lattice satisfies $\int_I\abs{\psi_x}\le\mathcal B_0\abs I^\beta$ for every Borel $I$, and
+\[
+ \norm{\psi_x}_p^p\le\frac p{p-1}+\frac{p\,\mathcal B_0^q}{q-p}.
+\]
+For the density of a projection onto $m$ sites, or of the escape (the sum of the $m$ densities with a minus sign), the $L^p$ norm is at most $m$ times this one-landing bound.
+\end{statement}
+\begin{proof}
+\step{1}{1} (Compare two windows on the same small patch.) Cut the ambient volume at the boundary of the centered square of radius $L=\lceil(8/\theta)\log(2s)\rceil$ about the launch. The inner patch has $N\le D_h\mathfrak b(s)^2$ sites, and each window comparison costs at most $4h\sqrt{U_h}/s$ in the difference of the corresponding projection probabilities.
+\pf The checked contraction in \nref{h-certificate} gives $\nu<1$: the last row gives $a_h$ at $s_0=6/7$, $h_0=1/11.85$, and $\nu\le\nu(h_0)<.999887$. The specific input is \nref{h-spatial} (c), (2): the averaged squared norm outside radius $L-1$ is at most $U_h\ee^{-\theta L/2}$ on any finite patch, for any time and any launch, with $S_h$ and the first-hop factor $\Gamma_h=ch^{s_0}/a_h$ the two constants of (1). The patch is the intersection of the ambient domain with the launch-centered square $B_L$. In Duhamel's identity put the cut propagator on the launched side. The hopping across the boundary from the inner patch acts on the cut-side wave on its outermost layer and has norm at most $4h$, and the rest of the propagator has norm one. Jensen's inequality for the averaged boundary norm, followed by the time integral, bounds the expected norm difference at scaled time $v\le2s$ by $4hv\sqrt{U_h}\ee^{-\theta L/4}$. With $\ee^{-\theta L/4}\le(2s)^{-2}$ even the maximum at $v=2s$ is at most $2h\sqrt{U_h}/s$. The difference of any two corresponding projection probabilities for unit vectors is at most twice the norm difference, hence at most $4h\sqrt{U_h}/s$. A boundary already missing in the ambient volume contributes no bond. If the projection is not wholly in the inner patch, its compression there has rank at most $m$. The size: $2L+1\le3+(16/\theta)\log(2s)\le(3+16/\theta)\mathfrak b(s)$, so $N\le(2L+1)^2\le D_h\mathfrak b(s)^2$.
+\step{1}{2} (Telescope and identify the correct plateau.) Part (a) holds.
+\pf By \nref{f-cut} (4), the small patch's window error at the window $v=\sigma T$ is at most $M(N'-1)m'^{3/4}/v$ for an $m'$-site observation on an $N'$-site finite patch; it applies also to the complementary projection by conservation (the estimate for the expectation of the absolute sample error implies the ensemble estimate used here). If the intersection of the observation set with the patch is empty the patch error is zero; otherwise $m'\le m$. Compare the windows of sizes $s$ and $2s$ with the \emph{same} patch plateau. The sum of the patch-window errors is at most $2Mm^{3/4}D_h\mathfrak b(s)^2/s$. Adding the two Duhamel errors of step $\langle1\rangle1$, $2\cdot4h\sqrt{U_h}/s$, the difference of the ambient windows at $s$ and $2s$ is at most $[8h\sqrt{U_h}+2Mm^{3/4}D_h]\mathfrak b(s)^2/s$. Iterate at $2^js$, where $\mathfrak b(2^js)=\mathfrak b(s)+j\log2\le(j+1)\mathfrak b(s)$ for $s\ge1$, and sum with $\sum_{j\ge0}(j+1)^2/2^j=12$. The limit of the dyadic windows is the spectral diagonal, by bounded convergence of the sinc kernel on the product spectral measure, site by site (finite complements use conservation). This proves the bound in each volume, and the bound $1$ is trivial. It avoids any assumption about a static boundary comparison for an unevenly cut box, and it requires neither a uniform finite-box static comparison nor convergence of patch plateaus.
+\step{1}{3} (A positive Fourier kernel detects all local return pairs.) For $s\ge1$, $\mathcal R_a(\{0<\abs g\le1/s\})\le D_0\,\mathfrak b(s)^2/s$, on the lattice and on every finite box.
+\pf Time integration against $2(1-v/s)/s$ on $0\le v\le s$ replaces the cosine by $2(1-\cos sg)/(sg)^2=\sinc^2(sg/2)$, which is one at $g=0$. The return pair measure $\mathcal R_a$ is positive; its diagonal mass contributes exactly the return plateau. Writing the triangular average as $2s^{-2}\int_0^sv\,\bar p_{v/\sigma}(a)\,\dd v$ (interchange of the two finite time integrals), the excess above the plateau is nonnegative; use the trivial bound one for $v\le1$ and (a) with $m=1$ for larger $v$: it is at most
+\[
+ s^{-2}+2W_1\mathfrak b(s)^2/s\le(1+2W_1)\mathfrak b(s)^2/s .
+\]
+On $0<\abs g\le1/s$ the kernel is at least $1/2$, since $\sin w/w\ge1-w^2/6\ge23/24$ for $\abs w\le1/2$ and the kernel is its square with $w=sg/2$. Thus the nonzero local return mass is at most $2(1+2W_1)\mathfrak b(s)^2/s=D_0\mathfrak b(s)^2/s$.
+\step{1}{4} (Transfer to absolute weights.) Part (b) holds.
+\pf On a finite box the site-$x$ absolute pair weight of the pair $(i,j)$ is $\sqrt{m_i(a)m_j(a)m_i(x)m_j(x)}$, where $m_i(y)=u_i(y)^2$. Sum over the selected pairs and the disorder and apply Cauchy--Schwarz: the weight is at most the geometric mean of the two return weights at $a$ and at $x$; both obey step $\langle1\rangle3$ about their own launch with $r=1/s$, giving the same upper bound $D_0r\,\mathfrak b(1/r)^2$ for a landing. Expand an $m$-site projection in sites and use the triangle inequality before averaging: this gives $mD_0\,r\,\mathfrak b(1/r)^2$. For the complementary projection each off-diagonal matrix element $\ip{u_i}{Qu_j}$, $i\ne j$, changes sign, by orthogonality. On the lattice the infinite-volume variation bound follows from \nref{p-gap-measure} (c): $\abs{\mathcal D_{xa}}\le(\mathcal R_a+\mathcal R_x)/2$ together with the two return bounds of step $\langle1\rangle3$ directly on the lattice (no passage term by term in the absolute eigenvector weights). With $r=\delta/\sigma=h(\delta/J)$ and $0<\delta<J$ one has $r<1$ and $r\,\mathfrak b(1/r)^2\le16\sqrt r$: indeed, with $y=\log(1/r)$, $(1+\log2+y)^2\ee^{-y/2}$ is maximized on $y\ge0$ at $y=3-\log2$, with value $16\exp[-(3-\log 2)/2]<16$. Hence the weight is at most $16mD_0\sqrt{h}\sqrt{\delta/J}$, which is the stated power estimate with $\alpha=1/2$, $C_B=16mD_0\sqrt h$, on the whole energy spectrum of a finite box.
+\step{1}{5} (An integrability exponent for the density itself.) Part (c) holds.
+\pf Since $n\ge4h$ one has $4n+8h\le6n$ and $1/k(n)\le36h^{-2}n^{2A_*+2}$. For a set $I$ of length $v\in(0,1]$ take $n=v^{-1/(2A_*+4)}$.
+
+\emph{Case $n\ge n_0$.} Then $vn^{2A_*+3}=1/n$ and, by \nref{p-gap-measure} (3) above frequency $1/n$ and $52\cdot36=1872$, the two terms of (3) of \nref{p-gap-measure} together are at most $(2C_*+1872M^2/h^2)/n$ (for the lattice first apply the open-set argument of \nref{p-gap-measure} step $\langle1\rangle8$ to compact subsets of $\{\abs g>1/n\}$, then regularity; the two boundary points $\pm1/n$ have zero mass). Below frequency $1/n$ the punctured near-zero term is bounded by $16D_0/\sqrt n$ by step $\langle1\rangle4$ with $r=1/n$. Apply this to both return measures and use domination of $\mathcal D_{xa}$ by their mean. Thus $\int_I\abs{\psi_x}\le(16D_0+2C_*+1872M^2/h^2)n^{-1/2}\le\mathcal B_0v^\beta$, because $n^{-1/2}=v^\beta$ ($(2A_*+4)\beta=1/2$) and $n^{-1}\le n^{-1/2}$.
+
+\emph{Case $n<n_0$.} The bound follows from total variation at most one and $\sqrt{n_0}\,v^\beta\ge1$. Lengths $v>1$ also use the total variation bound, and null sets use absolute continuity.
+
+Consequently, for $y>0$ and $E_y=\{\abs{\psi_x}>y\}$: integrating $\abs{\psi_x}$ on this very set, $y\abs{E_y}\le\int_{E_y}\abs{\psi_x}\le\min(1,\mathcal B_0\abs{E_y}^\beta)$, hence $\abs{E_y}\le\min(1/y,(\mathcal B_0/y)^q)$. Integrate $py^{p-1}$ against the first bound on $y\le1$ and the second on $y\ge1$:
+\[
+ \norm{\psi_x}_p^p\le\int_0^1py^{p-2}\,\dd y+\int_1^\infty py^{p-1}(\mathcal B_0/y)^q\,\dd y=\frac p{p-1}+\frac{p\,\mathcal B_0^q}{q-p}.
+\]
+For a projection onto $m$ sites, or for the escape, sum the $m$ densities (with a minus sign for the escape): the $L^p$ norm is at most $m$ times the one-landing bound. The exponents and constants hold uniformly in the surrounding volume.
+\qedstep{1}
+\pf Steps $\langle1\rangle2$, $\langle1\rangle4$ and $\langle1\rangle5$ give (a), (b) and (c).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The range is $\sigma/J\ge11.85$, the one certified in \nref{h-certificate}. The window order $\log^2s/s$ is already in \nref{h-time} (c) for the lattice and a fixed retention square; the dyadic comparison here gives a volume-uniform statement for noncentered patches and finite site sets (or complements). The bound (c) is an integral regularity estimate: it bounds the integral of the density near zero (together with (b)) but gives no pointwise bound on the density, and the benchmark estimate \nref{f-target} at $\sigma=2.309J$ stays open. The statement (b) is the literal absolute-weight version of the strong-disorder analogue of \nref{f-target}, in the form with $\alpha=1/2$, $C_B=16mD_0\sqrt h$ on a finite box and $0<\delta<J$. The step $\langle1\rangle4$ transfer by Cauchy--Schwarz and the absolute weights are in the ensemble average.
+\end{remark}

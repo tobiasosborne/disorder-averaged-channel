@@ -20,6 +20,8 @@ GROUPS = [
     ("D", "Approach to the plateau in time"),
     ("E", "The logarithmic time law at strong disorder"),
     ("F", "Fixed disorder: the spatial rate and its dependence on time"),
+    ("K", "The chain at fixed disorder"),
+    ("H", "The channel in diamond norm"),
     ("G", "Numerical evidence and the benchmark"),
     ("O", "Other models"),
     ("I", "Inputs from the literature"),
@@ -97,7 +99,8 @@ def assemble():
             continue
         # inside a group: in the order in which the sources were written (first session, then reports 1 to 11,
         # then the experiment and the literature), keeping the order of NODEMAP within one source
-        chron = ["x", "e", "s", "f", "h", "l", "c", "g", "k", "w", "b", "t", "n", "in"]
+        chron = ["x", "e", "s", "f", "h", "l", "c", "g", "k", "w", "b", "t",
+                 "a", "p", "y", "m", "u", "v", "q", "d", "i", "z", "n", "in"]  # a..y: campaign 3 (REPORT12 to 19)
         ids.sort(key=lambda i: chron.index(i.split("-")[0]) if i.split("-")[0] in chron else len(chron))
         L.append(f"| **{g}. {name}** | | | | | | | |")
         for i in ids:

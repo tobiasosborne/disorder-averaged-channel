@@ -1,0 +1,98 @@
+\nodehead{i-channel}{One-site reduced channel of the random-field XXZ chain}{accepted}{\nref{i-memory}}
+\units{hopping units for the commutator estimates (time $a=J\abs t$); the dephasing factor is in physical units ($\sigma t$, $Ut$)}
+\provenance{REPORT18 \S9, displays (14) to (19) and the corollary with display (19a), steps $\langle1\rangle1$ to $\langle1\rangle6$ and the corollary steps; summary items 5 (second half) and 6}{REVIEW18 summary table items 5 and 6 ``CORRECT''; \S4 $\langle1\rangle2$ (populations), $\langle1\rangle3$ (locality), $\langle1\rangle4$ (coherences and diamond error), $\langle1\rangle5$ (autocorrelation); accepted statements 5 (second half) and 6 (REVIEW18 \S6)}{exact script of REPORT18 \S12 items 4 and 5, re-run by the referee (REVIEW18 \S5): signs and spectator shifts of the local corrections on all $384$ oriented transitions of a seven-site chain (identities at deterministic arguments); the checks of item 5 (identity at $t=0$, preservation of the product state, $U=0$ reduction) are algebraic; no disorder sampling}
+\begin{statement}
+\emph{This is a model of many interacting particles (the random-field XXZ chain of \nref{i-memory}, in the notation of \nref{i-multiplet} with $D=1$), not a one-particle model.} Let the chain be open of any length $n\ge1$, with $H$, $v_i$, $h$, $f$, $\alpha_t$, $a=J\abs t$, $u=U/\sigma$ as in \nref{i-memory}, $U\in\R$ arbitrary, and fix a site $i$. Initialise the complement of $i$ independently of the fields in the product state $\bigotimes\diag(1-\nu,\nu)$, $0<\nu<1$; the input site may be entangled with an untouched reference. The \emph{exact one-site channel} is $\mathcal E_t(\varrho)=\E\,\Tr_{\mathrm{rest}}\bigl[\ee^{-\ii tH}(\varrho\otimes\varrho_{\mathrm{bath}})\ee^{\ii tH}\bigr]$ on states of the site (and the reference). Let $z_i\in\{1,2\}$ be the physical coordination of $i$ (the number of neighbours of $i$ in the chain). Put
+\[
+ d_i(t)=\ee^{-(\sigma t)^2/2}\bigl(1-\nu+\nu\,\ee^{-\ii Ut}\bigr)^{z_i}, \tag{1}
+\]
+the factor on the $10$ matrix entry. For a bond $j=(l,r)$ define the transfer kernel
+\[
+ k_a(x)=\frac{4h^2}{x^2+4h^2}\sin^2\!\Bigl[\frac a{2h}\sqrt{x^2+4h^2}\Bigr], \tag{2}
+\]
+use independent Bernoulli($\nu$) spectator bits $n_{l-1},n_{r+1}$ on present sites (zero for missing sites) and put
+\[
+ S(a)=\sum_{j\ni i}\E_{\mathrm{bits}}\int_{\R}f(v)\,k_a\bigl(v+u(n_{l-1}-n_{r+1})\bigr)\,\dd v . \tag{3}
+\]
+\begin{enumerate}
+\item[(a)] (The approximating channel.) For $4\pi f(0)h\le1$ one has $0\le S(a)\le\min(2a^2,4\pi f(0)h)$, and $\mathcal G_t$ is the CPTP map that first applies the dephasing (1) and then the generalised amplitude damping of strength $S(a)$ toward occupation $\nu$: its $00\to11$ and $11\to00$ probabilities are $\nu S$ and $(1-\nu)S$ and its coherence multiplier is $d_i(t)\sqrt{1-S}$. (It is the mixture, with weights $\nu$ and $1-\nu$, of the upward and downward amplitude-damping channels; each has no-jump diagonal entry $\sqrt{1-S}$ on the decaying level and jump amplitude $\sqrt S$.)
+\item[(b)] (Bit flips.) For $0<h\le1/4$, $w=h^{2/3}$, $\delta=h^{3/8}$, either conditional bit-flip probability of $\mathcal E_t$ differs from $\nu S(a)$, respectively $(1-\nu)S(a)$, by at most
+\[
+ E_p=12f(0)\bigl[(4+20a)^2+8\bigr]\frac{h^2}{w}+\frac{288}{\pi}\,w\delta
+ +12f(0)\,w\Bigl[\frac{(16+112a)h}{\delta}+\frac{4h^2}{\delta^2}\Bigr]. \tag{4}
+\]
+\item[(c)] (Diamond error.) Let $L_c=\lceil1000(1+a+\ell)\rceil$, $n_c$ the number of chain sites within $L_c$ of $i$, $k_c=\lfloor(L_c-4)/4\rfloor$ and $\eta_c=\min\bigl(2,\,96\sum_{m\ge k_c}(32a)^m/m!\bigr)$. Then
+\[
+ \norm{\mathcal E_t-\mathcal G_t}_\diamond\le4E_p+2E_o,\qquad
+ E_o=\eta_c+4h^2+\max\bigl\{2n_c^2h^{4/3},\ 2\exp[-h^{-2/3}/(2n_c)]\bigr\}. \tag{5}
+\]
+\item[(d)] (Order $o(h)$.) For every fixed $\tau$ with $0\le\tau<1/6$ the right side of (5) is $o(h)$ as $h\downarrow0$, uniformly on $0\le a\le h^{-\tau}$, uniformly in the chain length and in $U$:
+\[
+ 0\le a\le h^{-\tau},\qquad 0\le\tau<1/6\ (\tau\text{ fixed}). \tag{6}
+\]
+For fixed $a>0$ and bounded shifts $S(a)$ is of order $h$.
+\item[(e)] (Autocorrelation.) In the stationary product state $\varrho_\nu=\bigotimes\diag(1-\nu,\nu)$ of density $\nu$ (a function of the total particle number, hence invariant) let
+\[
+ C_i(t)=\frac{\E\,\Tr\varrho_\nu\bigl(\alpha_t(n_i)-\nu\bigr)(n_i-\nu)}{\nu(1-\nu)} .
+\]
+Then $\abs{C_i(t)-(1-S(a))}\le2E_p$ for $0<h\le1/4$. For $a=h^{-\tau}$ with $0<\tau<1/6$ and $u\to u_0$ finite,
+\[
+ \lim_{h\downarrow0}\frac{1-C_i(t)}{h}=\pi\sum_{j\ni i}\E_{\mathrm{bits}}f\bigl(u_0(n_{l-1}-n_{r+1})\bigr). \tag{7}
+\]
+In the bulk ($z_i=2$) at fixed $U/J$ ($u_0=0$) the coefficient is $2\pi f(0)=\sqrt\pi$, independent of $\nu$ for this normalised autocorrelation: $C_i(t)=1-\sqrt\pi\,h+o(h)$.
+\end{enumerate}
+The bounds work for arbitrary $U$, including a fixed nonzero $U/\sigma$; (3) retains the full Gaussian density and applies near chain ends.
+\end{statement}
+\begin{proof}
+\step{1}{1} The damping strength (a).
+\pf By (2), $k_a(x)\le a^2$ ($\abs{\sin y}\le\abs y$) and $\int k_a\,\dd x\le4h^2\cdot\pi/(2h)=2\pi h$ per bond with $\int f=1$, $\sup f=f(0)$; at most two bonds are incident to $i$, so $0\le S\le\min(2a^2,4\pi f(0)h)$. For $4\pi f(0)h\le1$ the damping probability is in $[0,1]$ and the mixture of the two amplitude-damping channels is CPTP with the stated entries.
+\step{1}{2} Locality: the coherence comparison costs at most $\eta_c$ per one-site matrix element.
+\step{2}{1} The commutator recursion.
+\pf These are details that keep the velocity independent of $U,\sigma$. Cut the two boundary bonds of the interval about $i$, including their diagonal interactions. In the interaction picture of each model's full diagonal a hopping term has norm at most one in hopping units and support in $[l-1,r+1]$; the two spectator phases follow from the commutator of \nref{i-memory}, step $\langle1\rangle1$. The diagonal evolution of a one-site matrix unit before the hopping evolution is the same in both models and supported on $[i-1,i+1]$. At most six time-dependent hopping terms change, each by norm at most two, with supports at distance at least $L_c-3$ from $i$. For a fixed test operator $D'$ on a defect support, let $\beta_{t,t_0}$ be the Heisenberg propagator of the time-dependent hopping generators $B_j(t)$ and $A$ a fixed operator on a support $A'$. Then $\partial_t\beta_{t,t_0}(A)=\ii\sum_{S_j\cap A'\ne\varnothing}[\beta_{t,t_0}(B_j(t)),\beta_{t,t_0}(A)]$. Commute with $D'$. The supremum $C(A',s)$ of the commutator norm with evolved unit observables on a support $A'$ satisfies an integral recursion with initial term $2\norm{D'}\one_{A'\cap\supp D'\ne\varnothing}$ and source $2\sum_{j:\,S_j\cap A'\ne\varnothing}\int C(S_j,s)\,\dd s$, $S_j=[j-1,j+2]$: Jacobi's identity gives a commutator with the sum of those evolved generators acting on the current commutator (a time-dependent unitary conjugation, which preserves the norm) and terms with $[D',\alpha(B_j)]$ acting on the evolved observable, of norm at most $2C(S_j,s)$ for unit hopping. Integrating gives the recursion, valid on every time subinterval and in either time ordering (reversing a time ordering changes the parametrised generators and preserves their norms and supports). Iteration counts ordered paths of overlapping supports: after the first term there are at most seven choices at each step, and at most six at the first. The remainder tends to zero, being bounded by $2\norm{D'}(14a)^m/m!$ with the first factor rounded up to seven.
+\step{2}{2} The Duhamel comparison.
+\pf Duhamel comparing the two evolutions inserts one of the at most six defects as $D'$ at a prescribed time. A nonzero path must bridge from the central three sites to that support; with the defect insertion included its length is at least $k_c$, since one support extends at most three sites: with $m-1$ ordinary terms it reaches at most distance $1+3(m-1)$ and must reach $L_c-3$. Ordered integration of $m$ times gives $a^m/m!$. The bounds $6$ for defects, $2$ for the initial commutator, $2$ for the defect norm and $14$ for each regular step are dominated by the series defining $\eta_c$, which is $96(32a)^m/m!$ (REVIEW18 \S4 $\langle1\rangle3$: $6\cdot2\cdot2$ and $14$ per ordinary step lie within $96(32a)^m/m!$); the trivial operator-difference bound is two. Restriction to one side or to a physical end can only remove terms. This gives $\eta_c$, also for disorder-dependent terminal diagonal conjugations since their norms are at most one. Taking increasing intervals proves the existence of the local thermodynamic dynamics for each fixed $a$ by the same factorial bound (the diagonal part is defined locally).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$.
+\step{1}{3} Populations away from resonance.
+\pf For each physical bond $j=(l,r)$ put $g_j=\min_{\mu=-1,0,1}\abs{v_l-v_r+\mu u}$, and let $g$ be the minimum over the bonds incident to $i$ (an empty minimum is infinity). For fixed fields and an initial eigenstate of $n_i$ the probability to change this bit is bounded by $\norm{[W,n_i]}^2$, where $W=\ee^{-\ii tH}$. The dressed-observable computation of \nref{i-memory}, step $\langle1\rangle2$, bounds this by $[(4+20a)h/g]^2$. The sum of the incident isolated-bond flip probabilities for a fixed bath configuration is at most $8h^2/g^2$ by (2). On $g>w$ integrate these bounds: there are at most six shifted differences, each of density at most $f(0)$, and $\int_{\abs x>w}\dd x/x^2=2/w$. This gives the first term of (4).
+\step{1}{4} Populations near resonance.
+\step{2}{1} The exceptional event.
+\pf On $g\le w$ designate an incident active bond $j$ with $g_j\le w$, choosing the leftmost if needed. Let $\mathfrak B$ contain all other hopping bonds meeting the at most four consecutive sites consisting of the endpoints of $j$ and its exterior spectator bits; at most four such bonds exist. If any $k\in\mathfrak B$ has $g_k\le\delta$, charge an exceptional event. Two distinct physical bond rows have Gram determinant at least one, also when they share a site. Summing the rectangle probabilities $(2/\pi)w\delta$ over at most $2\cdot4\cdot3^2$ choices, and paying two for the difference between a probability and a sum in $[0,2]$, gives the second term of (4). Otherwise every cut bond is nonresonant simultaneously for all spectator occupations.
+\step{2}{2} The deleted hopping.
+\pf Delete just the hopping $\mathcal V=-\sum_{k\in\mathfrak B}\Xi_k$, in units of $J$, leaving all diagonal interactions. Write $H/J=H'+\mathcal V$, $H'=\mathcal D+B'$. With $\Omega_k$ as in \nref{i-memory}, step $\langle1\rangle1$, put $\mathcal F=-\sum_{k\in\mathfrak B}(\Gamma_k-\Gamma_k^\ast)/\Omega_k$. Then $[\mathcal D,\mathcal F]=\mathcal V$ and $\norm{\mathcal F}\le4h/\delta$. Each summand meets at most five hopping bonds, so $\norm{[B',\mathcal F]}\le40h/\delta$ and $\norm{\mathcal V\mathcal F}\le16h/\delta$. The derivative of $\ee^{-\ii(a-s)H/J}\mathcal F\ee^{-\ii sH'}$ inserts $\ii(\mathcal V+[B',\mathcal F]+\mathcal V\mathcal F)$. Integrating in the Duhamel expression with insertion $\mathcal V$, the two endpoint terms and the two commutators/products give
+\[
+ \norm{\ee^{-\ii aH/J}-\ee^{-\ii aH'}}\le(8+56a)h/\delta .
+\]
+No term in this bound scales with the chain length or with $\norm{\mathcal D}$.
+\step{2}{3} The isolated bond.
+\pf In $H'$ both spectator occupations are conserved. Conditional on them the bond is an isolated hopping block with its shifted energy difference; couplings of a spectator to the remaining chain act only on that chain once its bit is fixed. For an occupation input the conditional probability of flipping bit $i$ is exactly the allowed transfer (2) on $j$, including zero for equal endpoint bits. The other incident bond, if present, contributes at most $4h^2/\delta^2$ to the sum of bond predictions. Squaring the unitary comparison costs at most twice its norm and the active event has probability at most $12f(0)w$. This proves the last term of (4). The proof applies directly at full length. Averaging the diagonal bath configurations gives the two flip probabilities of the proposed channel within $E_p$: the active neighbour has initial probability $\nu$ for an upward flip and $1-\nu$ for a downward flip, independent of the two spectators; reversal negates the same detuning and (2) is even. This holds also at a physical end where some tests are absent.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$; together with step $\langle1\rangle3$ they prove (b).
+\step{1}{5} Gauge covariance and the charge-one coefficient.
+\pf Gauge covariance of the exact one-site map follows from conservation of the total particle number and invariance of the bath under global phase rotations. The $10$ input matrix unit therefore has only a $10$ output coefficient. In a finite interval the mean of its $n_c$ Gaussian fields is independent of their centred differences and has variance $1/n_c$. Its Hamiltonian term is the mean times the conserved number (in disorder units). The charge-one coefficient consequently has modulus at most $\exp[-a^2/(2n_ch^2)]$ after averaging (the centred evolution is a channel with coefficient of modulus at most one). The diagonal Hamiltonian alone gives exactly (1), by averaging the site's Gaussian phase and the independent neighbour phases.
+\step{1}{6} The coherence error.
+\pf For $a\le h^{2/3}$ the finite-interval coherence differs from (1) by at most $2n_c^2a^2$: the linear Duhamel term in hopping vanishes on tracing a diagonal bath, since a single hop changes at least one bath bit between the bra and the ket and diagonal phases preserve that difference; the ordered second remainder in the interaction picture is bounded in trace norm by $(2n_c)^2a^2/2$, each hopping commutator having induced norm at most $2n_c$ and the remaining unitary channel preserving the trace norm, also with an ancilla. For $a\ge h^{2/3}$ use step $\langle1\rangle5$ and $\abs{d_i(t)}\le\ee^{-a^2/(2h^2)}$; both coherent contributions are bounded in sum by $2\ee^{-h^{-2/3}/(2n_c)}$. Replacing $d_i(t)$ by $d_i(t)\sqrt{1-S}$ costs at most $2a^2\ee^{-a^2/(2h^2)}\le4h^2$. Adding the locality comparison of step $\langle1\rangle2$ gives the coherence error $E_o$. On a reference-assisted input of trace norm one each of its four qubit blocks has trace norm at most one by compression. Each of the two diagonal inputs has output error of trace norm at most $2E_p$ by trace preservation; each off-diagonal input has trace norm error at most $E_o$. The triangle inequality proves (5).
+\step{1}{7} The asymptotics (d).
+\pf With this choice of $L_c$, $k_c\ge200(1+a+\ell)$ and $n_c\le2003+2000(a+\ell)$. By $m!\ge(m/\ee)^m$ and the successive-term ratio at most $1/2$, $\eta_c\le192(32\ee a/k_c)^{k_c}\le192h^{100}$. Under (6) the terms of (4) have powers at least $4/3-2\tau$, $25/24$, $31/24-\tau$, $23/12$ respectively, all greater than one. In (5), $2n_c^2h^{4/3}=o(h)$ on the same window (up to a polylogarithmic factor) and $h^{-2/3}/(2n_c)$ grows faster than $\ell$ (also at $\tau=0$). Thus the result is uniform in time on (6) and in volume. This argument proves neither an all-time reduced channel nor a positive-density plateau. That $S$ is of order $h$ for fixed $a>0$ and bounded shifts follows from step $\langle1\rangle1$.
+\step{1}{8} The autocorrelation (e).
+\step{2}{1} The error bound.
+\pf Conditioning on the initial bit shows that the normalised covariance is the difference of the two conditional final occupations, i.e. one minus the upward and downward flip probabilities (and shows that the trace in the definition is real). By (b) these are $\nu S$ and $(1-\nu)S$ up to $E_p$ each, hence $\abs{C_i(t)-(1-S(a))}\le2E_p$.
+\step{2}{2} The limit (7).
+\pf In (3) set the shifted difference to $hz$. The Gaussian density converges under the integrable majorant $4f(0)/(z^2+4)$, uniformly with respect to the bounded sine factor, in the sense that the integral of the absolute density-replacement error tends to zero. Expand $\sin^2$ into its constant and cosine parts. On each half-line the substitution $x=\sqrt{z^2+4}$ takes the remaining integrable weight into an $L^1$ density on $[2,\infty)$, with endpoint singularity proportional to $(x-2)^{-1/2}$ and an integrable tail. The Riemann--Lebesgue lemma makes the cosine part vanish as $a\to\infty$; the constant part is $\int2/(z^2+4)\,\dd z=\pi$ per bond. By (d), $E_p=o(h)$ on this window, which gives (7). In the bulk with $u_0=0$ there are two bonds, each contributing $\pi f(0)=\sqrt\pi/2$, so the coefficient is $\sqrt\pi$, independent of $\nu$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ (a), $\langle1\rangle2$ to $\langle1\rangle4$ (b), $\langle1\rangle5$, $\langle1\rangle6$ (c), $\langle1\rangle7$ (d), $\langle1\rangle8$ (e).
+\end{proof}
+\begin{remark}
+\emph{Repair.} None required: items 5 and 6 are ``CORRECT'' in REVIEW18. The item-5 corollary (e) is placed in this node and not in \nref{i-memory} (as NODEMAP lists it) because its proof uses (3) and (4); \nref{i-memory} supplies the dressed observable used in steps $\langle1\rangle3$ and $\langle1\rangle4$, so the dependency runs from this node to \nref{i-memory}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The proof deletes the off-resonant hopping around a resonant physical bond; no many-body localization input and no argument about many-body energy spacings inside or outside the truncation enters (items 5, 6 of the report). The radius and the population error grow with $a$, and the estimates give a finite window $a\le h^{-\tau}$, $\tau<1/6$; the argument proves neither an all-time reduced channel nor a positive-density infinite-time magnetisation plateau. The limit (7) is an instantaneous autocorrelation on the growing time window. REVIEW18 \S5 notes that the earlier draft \nref{x-am-strong} and \nref{x-ic-xxz} give a longer time range for the shared bounded-$U/J$ bulk observable and the same $\sqrt\pi$; those drafts are precursors, are not used here, and their estimates are not premises. The report's third item for the next step (persistence of the order-$h$ population part through $Jt=h^{-1/3}$) is open and not claimed.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The transcriber's $\Xi_j$, $\mathfrak B$, $\mathcal F$, $\mathcal V$ are the report's $T_j$, $\mathcal B$, $F$, $V$, renamed because $T$ is the window, $B$ is the hopping part and $F$, $V_d$ are reserved. The constant $n$ of the report (the number of chain sites within $L_c$ of $i$) is written $n_c$ to keep $n$ for the chain length. The report's sentence ``this is $o(h)$ uniformly on (19)'' is (d). In (e) the report's $E_p$ at $\nu$-dependent flips: the transcriber reads $C_i$ as the loss $1-C_i=$ upward plus downward flip probability up to $2E_p$ (REVIEW18 \S4 $\langle1\rangle5$).
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact script (REPORT18 \S12 items 4, 5): signs and shifts of the corrections on $384$ oriented transitions of a seven-site chain; at $t=0$ the channel is the identity; the approximation and the exact channel preserve the one-site state of density $\nu$ (the product state is proportional to a function of the total number in each finite volume); at $U=0$ the factor (1) reduces to Gaussian dephasing and each incident bond sees the unshifted $N(0,2)$ density. The seven-site chain is a check of identities only. No disorder sampling was used.
+\end{remark}

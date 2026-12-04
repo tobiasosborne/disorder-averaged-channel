@@ -1,0 +1,61 @@
+\nodehead{m-width}{Column-resolvent identity for the Abel population and positive-width reduction}{accepted}{\nref{g-marked}, \nref{m-joint}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths $\eta$ divided by $\sigma$; the time $T_d$ is physical, the Abel width $\eta$ has mean time $1/(2\sigma\eta)$}
+\provenance{REPORT13 \S7, steps $\langle1\rangle3$ and $\langle1\rangle4$, displays of the column recursion and (8)}{REVIEW13 \S4 (paragraph ``\S7 steps 3--4''), summary table row 3 (fixed disorder: ``CORRECT'', the positive-width object); accepted statement 4 of the referee's list, numbered 5 in REVIEW13 \S6 (``Positive-width reduction'')}{none by computation; the author's script verified the column recursion and flux identity at three cuts of an open $7\times3$ patch in exact complex rational arithmetic (identities only, REVIEW13 \S5 and REPORT13 \S8)}
+\begin{statement}
+Notation. Columns are indexed by the first coordinate $x_1\in\Z$ (or $\{0,1,\dots\}$ on a half-space; on a finite open square or rectangle the columns are the finite ones and the resolvents beyond the boundary are zero), $o$ is the launch site in column $0$, $h>0$, $\eta>0$ and $z=E+\ii\eta$. For a column $i$ let $V_i$ be the column Hamiltonian, the Gaussian diagonal $\diag(v_{(i,\cdot)})$ with the vertical links $-h$; the horizontal links are $-h$. $\mathcal R_i(z)$ is the resolvent of the columns $i,i+1,\dots$ compressed to column $i$, and $G(z)=(\widetilde H-z)^{-1}$. $Q_d(t)=\sum_{x_1\ge d}p_t(x)$, $Q_d(\infty)$ its plateau, and $Q^{\mathrm A}_d(\eta)=2\sigma\eta\int_0^\infty\ee^{-2\sigma\eta t}Q_d(t)\,\dd t$ is the Abel population at width $\eta$, mean time $1/(2\sigma\eta)$ (dictionary).
+
+\smallskip\noindent\textbf{(a) Column identities.} From right to left, with zero beyond the boundary,
+\begin{equation*}
+ \mathcal R_i=(V_i-z-h^2\mathcal R_{i+1})^{-1} . \tag{1}
+\end{equation*}
+With $a_0$ the column-zero part of the full root resolvent vector $G(z)\delta_o$ (obtained by subtracting both the left and the right self-energies from $V_0-z$ and applying the inverse to the root), $a_i=h\mathcal R_ia_{i-1}$ for $i>0$ ($a_i$ the column-$i$ part of $G(z)\delta_o$). For $d\ge1$ the norm squared of the entire tail of $G(z)\delta_o$ starting at column $d$ is $(h^2/\eta)\langle a_{d-1},\Im\mathcal R_d\,a_{d-1}\rangle$, with $\Im X=(X-X^\ast)/(2\ii)$. For the infinite lattice the identities hold with the half-space resolvents.
+
+\smallskip\noindent\textbf{(b) Positive weight.} The exact Abel population is the integral, against $\dd E\,\dd\Prob$, of the positive weight
+\begin{equation*}
+ \frac{h^2}\pi\,\langle a_{d-1},\Im\mathcal R_d\,a_{d-1}\rangle ,\qquad
+ Q^{\mathrm A}_d(\eta)=\int\!\!\int\frac{h^2}\pi\,\langle a_{d-1},\Im\mathcal R_d\,a_{d-1}\rangle\,\dd E\,\dd\Prob . \tag{2}
+\end{equation*}
+
+\smallskip\noindent\textbf{(c) Positive-width reduction.} Fix $h>0$ and $d\ge1$ ($d$ a cut inside the volume, in a finite square) with $Q_d(\infty)>0$. Let $z_0\ge0$ and let $T_d$ satisfy $JT_d=\exp(a_dz_0)$ for a scale $a_d\to\infty$ (fixed disorder), and put $P_d=Q_d(\infty)$. If the normalised integrals (2), $Q^{\mathrm A}_d(\eta_k)/P_d$ with $\eta_k=(k+1)/(2\sigma T_d)$, converge to one value $\Omega(z_0)$ for all integers $k\ge0$, then the ordinary fraction converges: $f_d(T_d)\to\Omega(z_0)$. If this holds along arbitrary varying scaled $z_d\to z\ge0$ (with $JT_d=\exp(a_dz_d)$), with a continuous, strictly increasing limiting fraction $\Omega$ on its positive support and $\Omega(0)=0$, and if $\sup_{JT\le1}f_d(T)\to0$, then for every $f$ in the interior of the range of $\Omega$ the first crossings satisfy $\log(JT_f(d))/a_d\to\Omega^{-1}(f)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Column identities (part (a)).
+\step{2}{1} Equation (1) and the propagation $a_i=h\mathcal R_ia_{i-1}$.
+\pf Right elimination for $\widetilde H-z$, that is, solving the block row equations $(V_i-z)a_i-ha_{i-1}-ha_{i+1}=0$ from the right: $a_{i+1}=h\mathcal R_{i+1}a_i$, hence $a_i=(V_i-z-h^2\mathcal R_{i+1})^{-1}ha_{i-1}$. The column-zero part $a_0$ is obtained by subtracting both the left and the right self-energies from $V_0-z$ and applying the inverse to the root. These identities follow by solving the block row equations. Use zero beyond the boundary.
+\step{2}{2} Tail norm identity.
+\pf On the half-lattice from $d$ onwards the resolvent source is $ha_{d-1}$ on the first column. At $z=E+\ii\eta$, $\Im G=\eta G^\ast G$; taking the imaginary part of the inner product of the source with the half-lattice resolvent gives $\eta$ times the tail squared norm: the norm squared of the entire tail starting at $d$ is $(h^2/\eta)\langle a_{d-1},\Im\mathcal R_da_{d-1}\rangle$.
+\step{2}{3} The infinite lattice.
+\pf Use the half-space resolvents directly. Column hopping is bounded, the diagonal plus vertical hopping on each column is self-adjoint on its diagonal domain, and the Schur inverse is the compressed resolvent by solving the complementary equation at imaginary part $\eta>0$. The tail norm identity then holds for the whole column Hilbert space.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Positive weight (part (b)).
+\pf Plancherel for the damped time amplitude gives the same energy integral as \nref{g-marked} (c): $Q^{\mathrm A}_d(\eta)=\sum_{x_1\ge d}(\eta/\pi)\int\E\abs{G_{xo}(E+\ii\eta)}^2\dd E$. Insert the tail identity of step $\langle1\rangle1$: $(\eta/\pi)(h^2/\eta)=h^2/\pi$. The weight is positive since $\Im\mathcal R_d\ge0$ at $\eta>0$. The formulation retains transverse paths, common energy and their interference. The future resolvent in each multiplier $h\mathcal R_i$ shares the disorder used in later multipliers. The coefficient $h^2/\pi$ agrees with \nref{g-marked} (c) or damped Plancherel (REVIEW13 \S4). Its normalised integrand is an explicit width-dependent tilted law of column disorder, energy and propagated direction.
+\step{1}{3} One-dimensional analytic reduction of a profile test (part (c)).
+\step{2}{1} The measure $\mu_d$.
+\pf The function $x\mapsto Q_d(-T_d\log x)/P_d$ on $[0,1]$ is the density of a finite positive measure $\mu_d$ (positivity of $Q_d$ and $P_d>0$).
+\step{2}{2} Its $k$th moment is the normalised Abel population at width $\eta_k=(k+1)/(2\sigma T_d)$ divided by $k+1$.
+\pf Substituting $x=\ee^{-t/T_d}$,
+\[
+ \int_0^1x^k\,Q_d(-T_d\log x)\,\frac{\dd x}{P_d}=\frac1{P_dT_d}\int_0^\infty\ee^{-(k+1)t/T_d}Q_d(t)\dd t=\frac{Q^{\mathrm A}_d(\eta_k)}{(k+1)P_d},
+\]
+since $2\sigma\eta_k=(k+1)/T_d$.
+\step{2}{3} Under the hypothesis of (c) the measures $\mu_d$ converge weakly to $\Omega(z_0)\,\dd x$.
+\pf The zeroth moment, $Q^{\mathrm A}_d(\eta_0)/P_d$, stays bounded (it converges to $\Omega(z_0)$), and the limiting moments are $\Omega(z_0)/(k+1)$, those of $\Omega(z_0)\dd x$. Polynomial approximation on $[0,1]$ gives weak convergence.
+\step{2}{4} The ordinary fraction.
+\pf Testing with $x^{-1}\mathbf 1_{[\ee^{-1},1]}(x)$ is valid since the limiting measure gives its only interior discontinuity, $x=\ee^{-1}$, zero mass. By the change of variables $x=\ee^{-t/T_d}$, $\int x^{-1}\mathbf 1_{[\ee^{-1},1]}\dd\mu_d=P_d^{-1}T_d^{-1}\int_0^{T_d}Q_d(t)\dd t=f_d(T_d)$, and the limit is $\Omega(z_0)\int_{\ee^{-1}}^1\dd x/x=\Omega(z_0)$.
+\step{2}{5} Varying scaled times and first crossings.
+\pf The argument applies along arbitrary varying scaled $z_d\to z\ge0$ if the hypothesis holds along such sequences. With $\Omega$ continuous and strictly increasing on its positive support, $\Omega(0)=0$ and the supremum of $f_d$ at $JT\le1$ vanishing, first crossings have scale $a_d\,\Omega^{-1}(f)$ in log time for $f$ in the interior of the range, by the sequential compactness bracketing argument of \nref{m-joint} step $\langle1\rangle4$ (any two positive scaled times bracketing the limiting quantile; all earlier times have fraction below $f$ for large $d$, the second has fraction above $f$). This test permits a multi-level spectral row. (REVIEW13 \S4: with the early-time supremum it follows by compactness of the interval of earlier scaled log times.)
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf Parts (a), (b), (c) are steps $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is a criterion, not a limit theorem: the hypothesis of (c) (convergence of the positive matrix-product integrals (2) at shrinking widths $\eta_k$) is \emph{not} proved; it is the missing estimate (\nref{m-open}), as is a vanishing-fraction estimate at $\log(JT)=c(h)\sqrt d$. The reduction is stated at fixed $h>0$. ``A cut inside the volume in a finite square'' is the report's restriction for the column recursion on a finite square; for the infinite lattice use the half-space resolvents (part (a)). The proof of the identities uses no earlier node besides \nref{g-marked} (c) for the Plancherel normalisation.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $a_0$ as ``the column-zero part of the full root resolvent vector'' and uses $a_i$ for later columns without naming them; the transcriber reads $a_i$ as the column-$i$ part of $G(z)\delta_o$, which is what the recursion $a_i=h\mathcal R_ia_{i-1}$ and the tail identity require. The mean time and the factor $2\sigma\eta$ in $Q^{\mathrm A}_d$ follow the dictionary (the report's units are $\sigma$-units with physical $T_d$).
+\end{remark}
+\begin{remark}
+\emph{Check.} Identities only: the author's script verified the column recursion and the flux identity at three cuts of an open $7\times3$ patch, in exact complex rational arithmetic at a specified nonreal energy (REPORT13 \S8; REVIEW13 \S5). No inequality was tested.
+\end{remark}

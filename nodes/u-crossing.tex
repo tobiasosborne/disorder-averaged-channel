@@ -1,0 +1,32 @@
+\nodehead{u-crossing}{Crossing time exponent one half on the chain at fixed disorder}{accepted}{\nref{u-late}, \nref{u-early}}
+\units{physical units: $JT$ is the dimensionless time $Jt$ at $t=T$ ($JT=hS$, $S=\sigma T$)}
+\provenance{REPORT16 \S6.2 last paragraph and summary result 2 (the exponent), \S6.1 statement; displays (15) and the early range of \S6.2}{REVIEW16 \S2, paragraph ``\S6.2'' last paragraph ($\langle1\rangle15$, second part): summary table item 2 ``CORRECT AFTER REPAIR''; eligible statement 2 (REVIEW16 \S6), last sentence of its first part}{none beyond those of \nref{u-late} and \nref{u-early}}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$. With $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ the plateau fraction of the right half-line $[d,\infty)$ and $T_f(d)=\inf\{T>0:f_d(T)=f\}$ the first crossing of the fraction $f$, as defined in \nref{u-late}, and with $K_h$ of \nref{u-late} and $c'_h$ of \nref{u-early}, for every fixed $0<f<1$ and every sufficiently large $d$ the first crossing exists and
+\begin{equation*}
+ c'_h\sqrt{\frac d{\log(d+1)}}\ \le\ \log(JT_f(d))\ \le\ \log h+30K_h\sqrt{d\log(d+1)} . \tag{1}
+\end{equation*}
+Consequently
+\[
+ \lim_{d\to\infty}\frac{\log\log(JT_f(d))}{\log d}=\frac12,\qquad\text{that is}\qquad \log(JT_f(d))=d^{1/2+o(1)} .
+\]
+This distinguishes the three proposed powers of $d$ for the scale of a fractional crossing. It determines the power of $d$ but permits slowly varying corrections to $\sqrt d$ (a factor between $1/\log(d+1)$ and $\log(d+1)$ is not excluded).
+\end{statement}
+\begin{proof}
+\step{1}{1} At fixed $h$ and integer $d\ge1$, $f_d$ is continuous on $T>0$, extends by zero to $T=0$, and tends to one as $T\to\infty$.
+\pf $\bar Q_d(T)=T^{-1}\int_0^TQ_d(t)\dd t$ is continuous on $T>0$ and bounded by $1$, and tends to $0$ as $T\to0$ because $Q_d(t)\le(Jt)^{2d}/(d!)^2$ (\nref{u-late} step $\langle2\rangle3$ of step $\langle1\rangle3$). Its limit as $T\to\infty$ is the plateau $Q_d(\infty)>0$ (\nref{u-rate} (a), (e); $Q_d(\infty)>0$ by the floor of \nref{u-late} (c)). Hence $f_d(T)\to1$.
+\step{1}{2} The first crossing exists, and lies above the early range.
+\pf Fix $0<f<1$ and take $\epsilon<\min(f,1-f)$ in both \nref{u-early} (c) and \nref{u-late} (d). By step $\langle1\rangle1$ and the intermediate value theorem $f_d(T)=f$ has a solution for every $d$, so $T_f(d)$ exists. Take $d$ larger than both onsets of \nref{u-early} (c) and \nref{u-late} (d) for this $\epsilon$. For $\log(JT)\le c'_h\sqrt{d/\log(d+1)}$ one has $f_d(T)\le\epsilon<f$, so no crossing occurs there, and $\log(JT_f(d))>c'_h\sqrt{d/\log(d+1)}$ (\nref{u-early} (c)).
+\step{1}{3} The crossing occurs before the late threshold.
+\pf At $\log(JT)=\log h+30K_h\sqrt{d\log(d+1)}$ one has $\log S=30K_h\sqrt{d\log(d+1)}$ and, by \nref{u-late} (d), $f_d(T)\ge1-\epsilon>f$. By step $\langle1\rangle1$ and continuity from $f_d(0)=0$, the first $T$ with $f_d(T)=f$ is at most this value (the use of continuity avoids any assumption of monotonicity in time and allows later recrossings). Hence $\log(JT_f(d))\le\log h+30K_h\sqrt{d\log(d+1)}$. Steps $\langle1\rangle2$ and $\langle1\rangle3$ give (1).
+\step{1}{4} The exponent.
+\pf Taking logarithms in (1), $\tfrac12\log d-\tfrac12\log\log(d+1)+\log c'_h\le\log\log(JT_f(d))\le\log\bigl(30K_h\sqrt{d\log(d+1)}+\log h\bigr)=\tfrac12\log d+\tfrac12\log\log(d+1)+O(1)$, and dividing by $\log d$ gives the limit $1/2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle2$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Fixed disorder $h>0$ and fixed fraction $f\in(0,1)$; $T_f(d)$ is the first crossing, and later recrossings are not excluded. The statement does not say whether $\log(JT_f(d))=\Theta_h(\sqrt d)$, nor that a limiting profile of $f_d$ on the scale $\sqrt d$ exists (see \nref{u-profile}); the sampled crossings of \nref{u-numerics} enter no part of the proof. The strong-disorder crossing $\log(JT_f(d))/(\ell\sqrt d)\to(2/\sqrt3)F^{-1}(f)$ is a statement in a different (joint) limit and is in \nref{u-strong}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The inequality (1) is the combination of the two refereed time bounds; the right-hand side is written with $\log h$ because the threshold of \nref{u-late} (d) is on $\log S$ with $S=\sigma T$ and $JT=hS$. The constants $c'_h$ and $K_h$ are those of \nref{u-early} and \nref{u-late}; the lower constant in the report's summary is stated as ``$\log(JT)\le c'_h\sqrt{d/\log(d+1)}$'' (\emph{early}, \S1 item 2).
+\end{remark}

@@ -1,0 +1,88 @@
+\nodehead{u-strong}{Strong-disorder window on the chain}{accepted}{\nref{u-rate}, \nref{u-transfer}, \nref{g-marked}, \nref{s-distance}, \nref{s-remainder}, \nref{w-volume}, \nref{w-congruence}, \nref{w-upper}, \nref{w-retained}, \nref{s-coefficient}, \nref{l-sqrt}}
+\units{$\sigma$-units for the marks and energies ($\widetilde H=\diag(v)-hA$ on the chain); the window variable is $\tau=\log(JT)/\ell$ in physical time}
+\provenance{REPORT16 \S8 (steps $\langle1\rangle1$ to $\langle1\rangle4$), display (23); summary result 4}{REVIEW16 \S4 ``Strong-disorder window, \S8 steps 1--4'' ($\langle1\rangle1$ to $\langle1\rangle4$): summary table item 4 ``CORRECT AFTER REPAIR''; eligible statement 4 (REVIEW16 \S6)}{analytic; threshold arithmetic (explicit onset $\log\ell\ge10000$) verified by the referee by hand; the exact-arithmetic scripts concern identities of \nref{u-transfer} and \nref{u-early}, not this node}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary; the squared-lattice result of \nref{w-window} is not used as a conclusion. Let $h=J/\sigma$, $\ell=\log(1/h)$, $h_\ast=\exp[-\exp(10000)]$ (so $\log\ell\ge10000$), $M=(2\pi)^{-1/2}$, $F(z)=\sum_{j\in\Z}(1-4j^2z^2)\ee^{-2j^2z^2}$ the distribution function of the range of a standard Brownian bridge, and let $V_d(\tau)$, $k_d=2^{d-1}\pi(2\pi)^{-d/2}(d+1)^{-1/2}$ and $U_d=h^d\ell^{d-1}k_dV_d(\infty)$ be those of the dictionary. On the chain, $Q_d(t)=\sum_{x\ge d}p_t(x)$, $\bar Q_d(T)$ its ordinary average, $Q_d(\infty)$, $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ and $T_f(d)$ as in \nref{u-late}; $\tau=\log(JT)/\ell$.
+
+\smallskip\noindent(a) (\emph{The window.}) Uniformly for $0<h\le h_\ast$, $2\le d\le\ell^{1/1000}$ and $0\le\tau\le d$,
+\begin{equation*}
+ \left\lvert\frac{Q_d(\infty)}{U_d}-1\right\rvert+\left\lvert\frac{\bar Q_d(T)}{U_d}-\frac{V_d(\tau)}{V_d(\infty)}\right\rvert\le\ell^{-1/20}. \tag{1}
+\end{equation*}
+
+\smallskip\noindent(b) (\emph{Prefactor and profile.}) Let $d\to\infty$ inside this window (which forces $h\downarrow0$). Then
+\[
+ Q_d(\infty)\sim\frac{\sqrt{3\pi/8}}{\ell d^2}\,(4Mh\ell)^d,\qquad 4Mh\ell=\sqrt{8/\pi}\,h\ell,
+\]
+the ratio of the two sides tending to $1$; the escape plateau of either direction is twice this value, $P_{d-1}=2Q_d$ in expectation at every time and at the plateau (reflection of the Gaussian law); and if $\tau/\sqrt d\to\xi>0$ then $f_d(T)\to F(\sqrt3\,\xi/2)$.
+
+\smallskip\noindent(c) (\emph{First crossing.}) In the same joint window with $d\to\infty$, for every fixed $0<f<1$,
+\[
+ \frac{\log(JT_f(d))}{\ell\sqrt d}\longrightarrow\frac2{\sqrt3}F^{-1}(f).
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Volume and truncation on the chain.
+\step{2}{1} Parameters and expansion bounds.
+\pf Use $L=32(d+1)$, $N=2L+1\le10^4d^2$, $K=\ell^{1/100}$, $\upsilon=\ee^{-\ell^{1/4}}$ (chain truncation derived here directly, avoiding the import of the square-lattice conclusion of \nref{w-congruence} (a); REVIEW16 $\langle1\rangle1$). By \nref{u-rate} (2), $h\le\mathsf b\le3\ell h$, hence $.99\ell\le r\le\ell$ for $\ell\ge\ee^{10000}$. Also $D_h\le4h^{-2}$, and $C'_h\le h^{-2}$: the formula for $C'_h$ with $1-\ee^{-r/16}\ge1/2$ bounds it by $10^7(2+\sqrt\ell)(1+4/h)$, at most $h^{-2}$ in this range.
+\step{2}{2} Static and dynamic errors.
+\pf The static error is bounded by $h^{1.98(d+1)-2}<h^{d+1}$ via \nref{u-rate} (4). For $JT\le h^{-d}$ the dynamic error is bounded by $16h^{15.84(d+1)-d-2}<h^{d+1}$ by Duhamel (the dynamic error of \nref{u-rate} (e) with $S=JT/h\le h^{-d-1}$). In particular these bounds cover $JT\le1$. Each is thus below $h^{d+1}$, which is the bound used for the static and ordinary errors in \nref{w-congruence} (a) and \nref{w-window}.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The discarded diagonal mass.
+\step{2}{1} The path estimate.
+\pf The inputs of \nref{s-distance} (b)--(c) needed for the exclusion in \nref{w-congruence} (b) are the two-endpoint density bound $\min(1,\abs{g_{\mathrm{eff}}})$, also for a Gaussian of variance two, and the conditional path estimate. On the chain there is a unique path of length $n$ to $n$; its exact endpoint coupling uses only the intervening deleted-endpoint resolvent. Successive elimination along the path (or \nref{s-remainder} (a) applied to that interval, which concerns bounds on arbitrary induced graphs) gives the conditional bound $h^{sn}c_s^{n-1}$ with $s=1-1/\ell$, $h^s=\mathrm eh$ and $c_s\le2\ell$, uniformly in the off-path potentials: condition one diagonal pivot at a time and use $\sup_z\E\abs{v-z}^{-s}\le1+2M/(1-s)$. The graph count is majorised by $4^n$ as in \nref{w-congruence} (b).
+\step{2}{2} The energy and potential restrictions.
+\pf At $\abs E\le K$ the off-axis restriction at the axial landing (that the sea detunings $\abs{v_j-E}$ exceed $\upsilon$ off the segment) costs $2MN\upsilon$ by conditioning; each farther landing starts at length at least $d+1$. On the complementary energy band, or on the bad event that an on-segment potential exceeds $K$, widen every Gaussian to variance two in the full marked density: the ratio is at most $2^{N/2}\ee^{-K^2/16}\ee^{-(\abs E-4h)_+^2/8}$, because $\sum v_i^2\ge(\abs E-4h)_+^2$ by the eigenvector equation at a maximal component, and on this exception $\sum v_i^2\ge K^2/2$. The energy envelope integrates to $8h+\sqrt{8\pi}<10$.
+\step{2}{3} The bound.
+\pf All four inequalities of \nref{w-congruence} (b) hold on this interval, with the count of landings at most $N$. In particular the discarded diagonal mass, including all landings beyond $d$, divided by $h^d\ell^{d-1}$, is at most
+\begin{equation*}
+ 100^dN\bigl[10\cdot2^{N/2}\ee^{-K^2/16}+2K(8\mathrm eh\ell+2N\upsilon)\bigr]. \tag{2}
+\end{equation*}
+By \nref{w-volume} (b), $U_d\ge h^d\ell^{d-1}/[100(d+1)^2]$, so with $u=\log\ell\ge10000$ the positive logarithms in (2), including the factor $100(d+1)^2\ell^2$, are at most $10^6(\ee^{.002u}+u+1)<\ee^{.02u}/64$, and the three suppressions from $K$, $h$ and $\upsilon$ have logarithms at most $-\ee^{.02u}/16$ if their harmless prefactors are counted with the positive logarithms. These inequalities hold at $u=10000$ and persist by growth of $\ee^{.02u}$ relative to each other power. The discarded mass is therefore at most $U_d\ell^{-2}$; reducing $N$ decreases the majorant. The retained physical restrictions are $\abs E,\abs{v_i}\le K$ on the segment (the energy bound is common) and $\abs{v_j-E}>\upsilon$ off it.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Comparison to the marked path, including the pencil.
+\step{2}{1} The exteriors.
+\pf On the retained restrictions each exterior resolvent has norm at most $(\upsilon-2h)^{-1}\le2/\upsilon$ by a diagonal Neumann expansion, on the good sea. The unit triangular block congruence with lower block $-D^{-1}C^t$ eliminates both exteriors: the only onsite changes are $w_0=v_0-a_l$, $w_d=v_d-a_r$ with $\abs{a_j}\le2h^2/\upsilon<h$; all links are already $-h$ and the interior diagonals are intact. Here $w_i$ denotes a scalar onsite coordinate as in \nref{w-congruence} only in this node. The endpoint rows on extended segment vectors are unchanged, and the congruence matrix differs from the identity in norm by at most $4h/\upsilon\le h^{1/2}$.
+\step{2}{2} The density.
+\pf At fixed exteriors and energy the onsite Jacobian is one; the image of the $K/2$ cube contains it and lies inside the $2K$ cube. Under last-site spectral averaging the remaining observable changes by the inverse squared norm of the transformed normalised path state. The endpoint density log-ratios cost at most $4(2K+1)h^2/\upsilon$ (the report writes $2(2K+1)2h^2/\upsilon$), and the norm distortion is bounded by $(1\pm4h/\upsilon)^2$ with log cost at most $3h^{1/2}$; together the density ratio is in $1\pm h^{1/3}$, since the total log cost is at most $h^{1/3}/2$ over the claimed window. This verifies on the chain each quantitative hypothesis of \nref{w-congruence} (c) used downstream. This comparison treats energy as a fixed coordinate after spectral averaging.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} What transfers from the square-lattice path nodes, and the error budget.
+\step{2}{1} The bare path.
+\pf The isolated-path upper bound of \nref{w-upper}, with the preceding exclusions and the density ratio of step $\langle1\rangle3$, gives $(1+2\ell^{-1/2})U_d$. The bare pivot strips, their volume loss $12(d+1)^{7/2}\ell^{-1/4}$ (strip $\delta=\ell^{-1/4}$), the two endpoint vectors and their companion splitting are pure tridiagonal calculations of \nref{w-retained} (a), (b), (d), whose hypotheses are met with exactly the same $K,\ell,d,\delta$ and pivots.
+\step{2}{2} The retained mass.
+\pf The mass estimate of \nref{w-retained} (c) uses only the cube inclusion, the density ratio of step $\langle1\rangle3$ and the lower probability $1-2MN\upsilon$ of the nonresonant exterior at deterministic energy, which follows here by the Gaussian union bound. The relative omitted axial mass is at most $\ell^{-1/6}$.
+\step{2}{3} The time test.
+\pf The time test of \nref{w-retained} (e), (f) uses the block congruence at the marked energy with $\norm{L_E-I}\le h^{1/2}$ and unchanged endpoint rows on segment vectors. For the bare companion with gap $\Delta_{\mathrm{gap}}$ the residual is $\norm{(\widetilde H-E-\Delta_{\mathrm{gap}})L_Ev'}=\abs{\Delta_{\mathrm{gap}}}\norm{(L_E^{-t}-L_E)v'}\le4h^{1/2}\abs{\Delta_{\mathrm{gap}}}$, exactly as in \nref{w-retained} (e), because the bare vector is extended by zero to the sea. The spectral projection argument at relative gap resolution then applies, with the same endpoint directions and unchanged endpoint rows; the large-gap $\sinc$ bound and small-gap cancellation of \nref{w-retained} (f) apply with their constants, including when the companion interval contains several eigenvalues. It gives the same indicator $q<\tau$ off the discarded strips; here $q$ is the pivot height of the dictionary. At $\tau=0$ all retained marks are on the slow side, and decreasing $JT$ below $1$ preserves the slow-side $\sinc$ bound, so the same upper error holds for all earlier times: this is the additional uniformity needed for a first crossing.
+\step{2}{4} Omitted rows and the error budget.
+\pf For the omitted rows use $N\sqrt{D_{\mathrm{bad}}P}$ as in \nref{u-late} step $\langle2\rangle2$ of step $\langle1\rangle6$ (far-site time weight is at most $N$ times its diagonal weight). The error budget for the sum in (1) is therefore at most
+\[
+ 5\ell^{-1/6}+2N\ell^{-1/12}+(N+1)\ell^{-2}+2h^{d+1}/U_d .
+\]
+With $N\le10^4d^2$, $d^2\le\ell^{1/500}$, $U_d\ge h^d\ell^{d-1}/[100(d+1)^2]$ and $\log\ell\ge10000$: the second term after division by $\ell^{-1/20}$ is at most $2\cdot10^4\ee^{-(1/12-.002-1/20)10000}$ and the other terms are bounded using $U_d$ and the same onset. Thus the sum is at most $\ell^{-1/20}$, which is (1).
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ and step $\langle1\rangle1$.
+\step{1}{5} Constants of the limit; part (b) and (c).
+\step{2}{1} The prefactor.
+\pf By \nref{w-volume} (a) and \nref{s-coefficient}, $V_d(\infty)=2^df^{\mathrm{step}}_d(0)/d$ with $f^{\mathrm{step}}_d(0)\sim\sqrt{3/(2\pi d)}$. Inserting $k_d=2^{d-1}\pi M^d/\sqrt{d+1}$ in $U_d=h^d\ell^{d-1}k_dV_d(\infty)$ gives $U_d\sim\sqrt{3\pi/8}\,(4Mh\ell)^d/(\ell d^2)$. With (1), $Q_d(\infty)/U_d\to1$ in the window with $d\to\infty$.
+\step{2}{2} The profile.
+\pf The uniform bridge rotated at its minimum has maximum adjacent height sum between $2H-1$ and $2H$ for an excursion of maximum height $H$ with steps bounded by one. Hence for $\tau/\sqrt d\to\xi>0$ the ratio of volumes $V_d(\tau)/V_d(\infty)$ tends to $F(\sqrt3\,\xi/2)$ by \nref{l-sqrt} (which proves the bridge-range distribution as well as the walk limit; REVIEW16: the project's in-range input is unnecessary as a dependency). With (1), $f_d(T)\to F(\sqrt3\xi/2)$.
+\step{2}{3} Reflection.
+\pf Reflection $x\mapsto-x$ of the Gaussian law gives $P_{d-1}(t)=2Q_d(t)$ in expectation at every time and at the plateau, where $P_{d-1}$ is the escape probability from $\{\abs x\le d-1\}$.
+\step{2}{4} The first crossing.
+\pf The distribution function $F$ is strictly increasing on $(0,\infty)$, since the bridge has positive mass in every uniform tube about a polygonal path with endpoints zero: take a neighbourhood of its finitely many vertex values under their nondegenerate Gaussian law, and bounded bridge fluctuations on each subinterval. By monotonicity of the volume cut $\tau\mapsto V_d(\tau)$, the uniform approximation (1) and the slow-side estimate at $JT\le1$ (step $\langle2\rangle3$ of step $\langle1\rangle4$) squeeze the first crossing $T_f(d)$ on either side of the quantile: the scaled log time $\log(JT_f(d))/(\ell\sqrt d)$ tends to $\xi_f$ with $F(\sqrt3\xi_f/2)=f$, that is $\xi_f=(2/\sqrt3)F^{-1}(f)$. All these limit statements take $d\to\infty$ inside the specified joint window, which forces $h\downarrow0$.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Part (a) is steps $\langle1\rangle1$ to $\langle1\rangle4$; (b) and (c) are step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW16 required that the chain proof and constants be given directly, including the truncation and the full range of times needed for the first crossing: (i) step $\langle1\rangle1$ replaces the square-lattice truncation bound $100(1+L\ell)^26^Lh^{L/4-d}$ quoted in the report by the direct chain bounds through \nref{u-rate} (4) and the dynamic error; (ii) steps $\langle1\rangle2$ and $\langle1\rangle3$ verify on the chain the hypotheses of the exclusion of \nref{w-congruence} (b) and of its congruence part (c); (iii) the uniformity for all $JT\le1$ (step $\langle2\rangle3$ of step $\langle1\rangle4$) is the additional uniformity needed for a first crossing. The error combination and the crossing argument of \texttt{w-window} and \texttt{w-crossing} are used in the chain version proved here; those two nodes are not cited.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is the strong-disorder joint window on the chain: $h\le h_\ast$, $2\le d\le\ell^{1/1000}$. It is not a fixed-$h$ statement (see \nref{u-rate}, \nref{u-late}, \nref{u-early}, \nref{u-crossing}) and does not hold on the square lattice by this proof; for the lattice see \nref{u-obstruction}. The slow-side use of $\tau=0$ for earlier times is part of step $\langle2\rangle3$ of step $\langle1\rangle4$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The statement is as in the report's (23) and in the referee's eligible statement 4; the use of $\log\ell\ge10000$ is the hypothesis $h\le\exp[-\exp(10000)]$. The comparisons in step $\langle1\rangle3$ are quoted from the report and the review as written; in particular the report's ``$2(2K+1)2h^2/\upsilon$'' and the review's ``$4(2K+1)h^2/\upsilon$'' are the same quantity. \texttt{g-joint} concerns the same path quantities on the isolated path and is a comparison only. REVIEW16 (\S4, step $\langle1\rangle1$) uses the expansion bounds ``$h\le\mathsf b\le3\ell h$'', which follow from \nref{u-rate} (2) at $\ell\ge\ee^{10000}$.
+\end{remark}

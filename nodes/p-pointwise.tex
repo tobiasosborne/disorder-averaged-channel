@@ -1,0 +1,30 @@
+\nodehead{p-pointwise}{Pointwise convergence of site populations at every disorder}{accepted}{\nref{p-gap-measure}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT15 \S3 step 8, last paragraph (from ``Its atom at zero'' to the end), and \S1 item 1}{REVIEW15 verdict row 1: ``CORRECT AFTER REPAIR''; \S3 (lines 64 and 66, the paragraphs on the atom with the Riemann--Lebesgue limit and on the escape event and arbitrary site sets); \S9 accepted statement 1 (second part)}{none beyond the checks recorded in \nref{p-gap-measure}}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder, for every $J,\sigma>0$, $h=J/\sigma$, in $\sigma$-units, with $s=\sigma t$. Let $\psi_{xo}$ be the density of \nref{p-gap-measure} (c), so that $\mathcal D_{xo}=\Pi_{xo}\delta_0+\psi_{xo}\,\dd g$. Then for every site $x$ and every $t>0$
+\[
+ p_t(x)-\Pi_{xo}=\int_\R\cos(sg)\,\psi_{xo}(g)\,\dd g,\qquad
+ \abs{p_t(x)-\Pi_{xo}}\le\tfrac12\norm{\psi_{xo}(\cdot+\pi/s)-\psi_{xo}}_1,\tag{1}
+\]
+and the right side tends to $0$ as $t\to\infty$. Consequently, for every fixed finite $R$, as $t\to\infty$,
+\[
+ p_t(x)\to\Pi_{xo}\ \ (x\in B_R),\qquad P_R(t)\to P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo},
+\]
+and $\abs{P_R(t)-P_R(\infty)}\le\tfrac12\norm{\psi_R(\cdot+\pi/s)-\psi_R}_1$ with $\psi_R=\sum_{x\in B_R}\psi_{xo}$. The statement concerns a fixed finite set of landing sites and its complement: no spectral-type assumption and no assumption on the spatial localization of $\widetilde H$ is made.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every $x$ and $t$, $p_t(x)=\Pi_{xo}+\int\cos(sg)\psi_{xo}(g)\,\dd g$.
+\pf By the definition of $\mathcal D_{xo}$ in \nref{p-gap-measure}, $p_t(x)=\E\abs{\ip{\delta_x}{\ee^{-\ii t\sigma\widetilde H}\delta_o}}^2=\int\cos(sg)\,\dd\mathcal D_{xo}(g)$. The part (c) of \nref{p-gap-measure} gives $\mathcal D_{xo}=\Pi_{xo}\delta_0+\psi_{xo}\,\dd g$, with $\psi_{xo}\in L^1$ real; the atom contributes $\Pi_{xo}\cos 0=\Pi_{xo}$.
+\step{1}{2} For $\psi\in L^1(\R)$, $\int\cos(sg)\psi(g)\,\dd g\to0$ as $s\to\infty$.
+\pf Approximate $\psi$ in $L^1$ by finite step functions and integrate each exponential explicitly: the transform of an interval indicator is bounded by $2/s$.
+\step{1}{3} The qualitative modulus: $\abs{\int\cos(sg)\psi\,\dd g}\le\tfrac12\norm{\psi(\cdot+\pi/s)-\psi}_1$.
+\pf Translation by $\pi/s$ reverses the sign of the Fourier transform at $s$: $\int\cos(sg)\psi(g+\pi/s)\,\dd g=\int\cos(s(g-\pi/s))\psi(g)\,\dd g=-\int\cos(sg)\psi(g)\,\dd g$. Hence $\int\cos(sg)\psi\,\dd g=\tfrac12\int\cos(sg)[\psi(g)-\psi(g+\pi/s)]\,\dd g$, bounded in modulus by $\tfrac12\norm{\psi(\cdot+\pi/s)-\psi}_1$. This modulus vanishes as $s\to\infty$ by $L^1$ continuity of translation.
+\step{1}{4} The statement for $P_R$.
+\pf The retained square $B_R$ is finite and $R$ is held fixed, and $P_R(t)=1-\sum_{x\in B_R}p_t(x)$ by conservation of probability. Summing the finitely many landings of $B_R$ and applying steps $\langle1\rangle1$ to $\langle1\rangle3$ to the density $\psi_R=\sum_{x\in B_R}\psi_{xo}$ gives the claim, without any interchange with an infinite sum. In particular, if the launch has continuous spectral mass, it is included in this escape limit.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The unconditional result is for finite or cofinite site observations and for a fixed landing. For a general infinite and co-infinite set of sites the implication from fixed-site limits is false without further input (REVIEW15 \S3, last paragraph but one): on $\ell^2(\Z)$ take the operator equivalent by Fourier series to multiplication by $E\in[-\pi,\pi]$ on $L^2(\dd E/(2\pi))$, with the Fourier convention taking $\delta_x$ to $\ee^{-\ii xE}$. Every scalar site spectral matrix element has an $L^1$ energy density, hence so does its gap pushforward, but at integer times the evolved $\delta_0$ is $\delta_n$, and the projection on even sites alternates between one and zero. This is outside the Anderson model; it only shows that the restriction to finite or cofinite sets is necessary for this argument. The bound (1) is density-dependent: it gives no rate. A rate for $\sigma/J\ge11.85$ is \nref{p-rate}. The report's half-plane statement is in \nref{p-rate}, where tightness is supplied.
+\end{remark}

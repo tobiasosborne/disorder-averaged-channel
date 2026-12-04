@@ -2,23 +2,37 @@
 
 ## Verdict
 
-Not refereed. Register rows PL-7 to PL-13 (REGISTER section 6a); source `theory/plans/PLAN_A_claude.md` (R6), `theory/plans/PLAN_C_resummation_astra.md` (sections 1 and 2), the check scripts of `plans/scratch_A`, `scratch_C`, `scratch_D`. Grades: PL-7 and PL-13 are D with N; PL-8 is N; PL-9, PL-10, PL-11, PL-12 are D with N where checks are named (PL-9 contains an uncomputed conjecture). The register states: "Nothing in this register has been re-derived or re-computed independently yet".
+PARTIAL (`theory/large_t/REVIEW_D2.md`, table row `x-pl-ko`, and section `x-pl-ko`): "Parts (a), (b), (d), the finite-volume population statement of (c), the perturbative coefficient of (e), the resolvent statements of (f), and (g)(i)-(iii), (v) with the qualifications below. The unqualified claims in (c), (e), (f) and (g)(iv) are not established." The referee checked Register section 6a PL-7 to PL-13, Plan A R6, Plan C sections 1 and 2 and its finite-volume inner argument in section 3, the supplied Kurecic-Osborne input and the named check scripts. The status column is not changed by this record.
+
+## Split
+
+By the owner's instruction the original node is split. `nodes/x-pl-ko.tex` now holds exactly the parts the referee judged proved, with the referee's qualifications and replacement statements: (a) interpolation, Zeno limit and termwise limits; (b) non-commutation in finite volume; the finite-volume population statement of (c) (formula (3) on a finite graph, outer and middle regions, scale counting); (d) renewal and cutoff flow; the perturbative coefficient of (e) (finite zero-frequency limit, numerical value I(0) = 6 - 8/pi); the resolvent statements of (f) with the plateau repair; and (g)(i), (ii), (iii), (v), together with the qualified fixed-parameter form (iv') of (g)(iv) that the referee proves. `nodes/x-pl-ko-open.tex` (status draft, no proof) holds the claims the referee judged not established, each as in the original node, with the referee's reasons: the inner limit (3) as a limit of the channel on a general graph and in infinite volume; the unrestricted statement that the static diffusion constant has no logarithm in two dimensions; the unqualified plateau formula in arbitrary volume (an unqualified claim of (f), added to the three named in the owner's instruction); the uniform hopping rescaling of (g)(iv). The record of the new node is `reviews/x-pl-ko-open.md`.
 
 ## Repairs
 
-None. There is no referee report, so no repair was required or applied.
+All applied in `nodes/x-pl-ko.tex`:
+
+1. (a)-(b), replacement for (2) and the coefficient claim: the statement "On the population subspace the limit is e^{2h^2 Delta_gr/(1 - mu)}. As a map on all Hilbert-Schmidt kernels the limit is that map preceded by pinching and followed by the diagonal embedding. Convergence of the timed-path analytic extensions is locally uniform in a complex neighbourhood of 0, so every fixed Taylor coefficient converges to the corresponding coefficient of this pinched limit", with the supporting proof (steps <1>1 to <1>3 of the proof of (a), (b): the timed-word identity, the entire extension, the word bound and the limit, coherent endpoints, essential singularity, root loss 8 h^2 + O(h^4)).
+2. (a)-(b), the two-site formula check, the exact plateau 0.25012, and non-commutation of the limits in finite volume (step <1>4); the dimer-only claim of the original is replaced.
+3. (a)-(b), check record: "10" and "19" are the first retained highest orders; largest finite-t absolute partial sums about 0.498 and 0.542 on the tested range, not a bound for untested times; five-site Zeno loop only runs mu = 0 as printed.
+4. (c): "1 - mu bounded away from zero" replaces "1 - mu = O(1)"; middle region as site-dephasing at rate kappa with static variance mu sigma^2; the finite-volume repair of (3) with proof (step <1>2 of the proof of (c)); the full finite-volume Hilbert-Schmidt channel limit E[D_V e^{-nu D_V Q D_V} D_V]; the breakdown near 1 - mu about 1/(sigma t) demoted to scale counting (kappa much larger than max(J, sqrt(mu) sigma)); the logarithm conjecture superseded.
+5. (c), check record: the layer script does not give four-decimal outer agreement for all 1 - mu >= 0.03; the numbers 0.45887 versus 0.45899, 0.45547 versus 0.45573, 0.49269 versus 0.49279, 0.49976 versus 0.49980; 1.49 standard errors at the first site for nu = 8. The original claim of four-digit agreement is corrected.
+6. (d): the proof of (4), the flow, and the infinite-volume statement under bounded degree.
+7. (e), scope repair: "This bond-fluctuation coefficient of the outer expansion has a finite zero-frequency limit in two dimensions" in place of "Hence the static diffusion constant has no logarithm in two dimensions"; the proof of the rate moments, the symbol, I(0) = 6 - 8/pi = 3.4535209105..., the logarithm coefficient 12/(8 pi), the static perturbative diffusivity 1 - 2q + (12 - I(0)) q^2, and the relative kappa^{-2} coefficient; the Plan C weak-localisation assertion is omitted from the statement (the qualification is in the remark).
+8. (f): "large-dephasing region" in place of "solvable region"; the plateau repair (Pi_V = s-lim T = P 1_{0}(ad H) P always; invertible almost surely in finite volume, then K_V = Pi_V^{-1} - I); the clarification that the "share" counts the sum of absolute off-diagonal entries and that the wrong-sign share counts positive off-diagonal entries of M_V; the effective-medium parameter 2.670 (root of E[(1 + c' g^2)^{-1}] = 1/2), c = 0.501, return 0.384 versus sampled 0.1005, and that these model values do not identify the original plateau.
+9. (g): cosine basis and Euclidean norms in the factorisation (8); (i) "stochastic integral" has zero mean, with the martingale argument; (ii) "need not preserve Hermiticity" in place of "is not a positive map" (the unqualified original claim is withdrawn); (iii) the channel statement with its proof; (iv') the qualified fixed-parameter form; (v) the path logarithmic derivative.
 
 ## Gaps
 
-- No referee; no manuscript.
-- Most numerical checks are on a dimer, a five-site chain or a two-site system; these check formulas and code, not the lattice (the owner withdrew small-system work).
-- PL-9: the conjecture on second-order logarithms is superseded by PL-11 (the doubt is resolved in the register).
-- PL-10 to PL-12: the disorder average does not close on the mean; the kappa-equation alone does not reach the static long-time problem.
+- Not established (held in `x-pl-ko-open`): the inner limit on a general graph and in infinite volume; the unrestricted static-diffusivity statement (no uniform remainder near the hydrodynamic pole, no all-order microscopic diffusivity, no zero-dephasing asymptotic for the Anderson model; the Plan C weak-localisation expression is a separate weak-scattering effective-theory integral whose interference cutoff is a hypothesis there); the plateau formula in arbitrary volume or at a singular deterministic sample; the exact rescaling and any joint bound for growing b and N in (g)(iv).
+- The referee did not rerun the bridge Monte Carlo (archive samples, 40,000 paths, 4,096 slices).
+- The examples in (f) show failure of a local conductance representation in the tested samples, without a general lattice theorem about its frequency dependence.
+- Rows PL-9 to PL-13 are sketches in plans; the paper's lattice statements are not obtained from the two-site, dimer or five-site numbers.
 
 ## Checked
 
-- PL-11: lattice quadrature, log slope 0.4774699 and 0.4774580 against 12/(8 pi) = 0.4774648; the register states that it reran this script with the same output. For the other rows the register records the checks listed in the node; none was rerun for the node.
+The referee reran `ko_mu_check.py` (dimer t = 400: 0.26388, 0.38849, 0.49972; coefficients to five decimals; five-site t = 200: 0.0391, 0.1903, 0.5411, 0.1903, 0.0391 at mu = 0, and, after enabling mu = 0.5 in the loop, 0.0934, 0.2224, 0.3683, 0.2224, 0.0934 with 400 Gaussian samples for the quantum means), `ko_direct_check.py` (six-decimal agreement for the first coefficient on its five listed times; sampled bridge comparison 0.33874 +- 0.00013 versus 0.33877 at t = 0.8), `ko_layer_check.py` (see repair 5), `outer_symbol.py` (0.4774699 at 32,768 nodes, 0.4774580 at 65,536; -12.168177, -12.529955, -12.624491 versus -12.656386), `memkernel_check.py` (3 x 3 identity 4.88e-15; 13 x 13 torus values and the Jensen and return values reproduce), and recomputed the dimer bridge references with `review_d2_scratch/bridge_quadrature.py` (b = 11.99583225 and 47.983329; exact transfer integrals 0.401504 and 0.136298; reduced-hopping references 0.378024, 0.393735, 0.398760 and 0.168482, 0.126741, 0.121149, 0.125666). The dimer, five-site and two-site numbers are checks of formulas and code, not lattice evidence.
 
 ## Scope of this record
 
-The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+The referee read the node file and its source; the repairs were transcribed into the node file by an agent and the repaired node file has not been refereed again.

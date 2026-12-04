@@ -1,0 +1,113 @@
+\nodehead{u-rate}{Fixed-disorder spatial rate of the plateau on the chain}{accepted}{\nref{u-transfer}, \nref{g-path}, \nref{b-chain}}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$ on $\Z$, energies divided by $\sigma$, $S=\sigma T$, $JT=hS$}
+\provenance{REPORT16 \S4 (steps $\langle1\rangle1$ to $\langle1\rangle5$), displays (1), (2), (7), (8); summary result 1}{REVIEW16 \S1, paragraphs ``\S4, step 1'' and ``\S4, steps 2--5'' ($\langle1\rangle7$ to $\langle1\rangle12$): summary table item 1 ``CORRECT AFTER REPAIR''; eligible statement 1 (REVIEW16 \S6)}{identities only (see \nref{u-transfer}); the closed-form check $\Gamma_{00}$ of REPORT16 \S9 item 1; the volume comparison, the lower bound and the expansion were checked analytically by the referee (REVIEW16 \S5)}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Let $h>0$ be fixed and use $M$, $\rho$, $\Gamma$, $\Lambda$, $\mathsf b=2Mh\Lambda$, $r=-\log\mathsf b$, $D_h=2+2M\mathsf b^{-2}(4h+1)$ and $Z_h=K_0(h^2)$ as in \nref{u-transfer}. Let $\widetilde H=\diag(v)-hA$ on $\ell^2(\Z)$ and, for a box $[-L,L]$, $N=2L+1$, the same operator restricted to the box with open boundary. Let $\Pi_{x0}=\E\sum_{E}\abs{\langle\delta_x,\Sp_{\{E\}}\delta_0\rangle}^2$ (sum over the eigenvalues of $\widetilde H$) be the site plateau, $\Pi(O)=\sum_{x\in O}\Pi_{x0}$ for a set $O\subset\Z$, $Q_d(\infty)=\Pi([d,\infty))$ for the half-line plateau, and $\Pi^{[L]}(O)$ the expected plateau on $O\cap[-L,L]$ of the box. Let $\mu_{0n}$ be the complex spectral measure $\langle\delta_0,\one_{(\cdot)}(\widetilde H)\delta_n\rangle$ and $Y^\infty_n=\E\,\abs{\mu_{0n}}(\R)$ the expected total variation, the expected absolute eigenfunction correlator. Put $\mathcal E(N,S)=\{2N+8(1+4h+\sqrt{2\log S})N^2+\sqrt N\}/\sqrt S$, $C_h=1000(1+4h+\sqrt r)(1+hD_h)$ and $C'_h=6C_h/(1-\ee^{-r/16})^4$.
+
+\smallskip\noindent(a) (\emph{Pure point and normalisation.}) Almost surely $\widetilde H$ has pure point spectrum with simple eigenvalues; $\sum_{n\in\Z}\Pi_{n0}=1$; $Y^\infty_n\ge\Pi_{n0}$.
+
+\smallskip\noindent(b) (\emph{Rate.}) For $n\ge1$,
+\begin{gather*}
+ \Pi_{n0}\le Y^\infty_n\le\bigl[2M\mathsf b^{-2}(4h+\sqrt{2rn})+2\bigr]\mathsf b^{\,n},\\
+ \lim_{n\to\infty}\frac{-\log\Pi_{n0}}n=\lim_{n\to\infty}\frac{-\log Y^\infty_n}n=\lim_{d\to\infty}\frac{-\log Q_d(\infty)}d=r. \tag{1}
+\end{gather*}
+In particular the right half-line plateau, the site plateau and the absolute eigenfunction correlator have the same spatial rate $r$, at every $h>0$.
+
+\smallskip\noindent(c) (\emph{Expansion.}) For $\ell=\log(1/h)\ge2$ (that is $h\le\ee^{-2}$), with $\gamma$ Euler's constant,
+\begin{equation*}
+ \bigl\lvert r-\ell+\log\ell+\log(4M)+(\log2-\gamma)/(2\ell)\bigr\rvert\le2/\ell^2,\qquad
+ Z_h\le\Lambda\le Z_h+\frac{\pi^2}{4Z_h},\quad Z_h\ge2\ell, \tag{2}
+\end{equation*}
+and $Z_h(\Lambda-Z_h)\to\pi^2/8$ as $h\downarrow0$. In particular the chain and the square-lattice bracket have the same leading base $4Mh\ell$: $\mathsf b=4Mh\ell\,(1+O(1/\ell))$.
+
+\smallskip\noindent(d) (\emph{Finite-box ordinary average.}) For $S\ge1$ and every projection onto a set of sites $O$ of the box, the absolute difference between the ordinary average over $[0,T]$, $S=\sigma T$, of the box population on $O$ and its plateau $\Pi^{[L]}(O)$ is at most $\mathcal E(N,S)$, uniformly in $O$:
+\begin{equation*}
+ \Bigl\lvert\bar p^{\,[L]}_T(O)-\Pi^{[L]}(O)\Bigr\rvert\le\mathcal E(N,S). \tag{3}
+\end{equation*}
+
+\smallskip\noindent(e) (\emph{Box against line.}) For $S\ge1$ and $L\ge1$, the ordinary averages over $[0,T]$ of the populations of the box $[-L,L]$ and of the line differ on any site set by at most $4hSD_h\ee^{-rL/2}$, and for every site set $O\subset\Z$ (including a half-line $[d,\infty)$ with $d$ depending on $L$)
+\begin{equation*}
+ \bigl\lvert\Pi^{[L]}(O)-\Pi(O)\bigr\rvert\le C'_h\,\ee^{-rL/16}. \tag{4}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} The finite-box gap estimate (3).
+\step{2}{1} Counting levels in an interval.
+\pf This step uses the rank-one proof recorded under \texttt{s-cesaro} but is derived here (REVIEW16 $\langle1\rangle7$). For an interval $I$ of energy let $N_I=\Tr\one_I(\widetilde H)$. Scalar spectral averaging gives $\E_{v_i}\langle\delta_i,\one_I(\widetilde H)\delta_i\rangle\le M\abs I$, by the same rank-one substitution as in step $\langle2\rangle1$ of step $\langle1\rangle1$ of \nref{u-transfer}, applied to the spectral measure at the varied site. If $N_I^{(i)}$ is the count after deleting $i$, interlacing gives $N_I-1\le N_I^{(i)}$. Multiply by the local spectral mass, sum over $i$ and integrate $v_i$ first; a sum of local one-site bounds on the deleted matrix then gives $\E[N_I(N_I-1)]\le M^2N(N-1)\abs I^2$.
+\step{2}{2} A mesh on the band.
+\pf Put $K=4h+\sqrt{2\log S}$ and $g=S^{-1/2}$. By the Gaussian spectral tail of step $\langle2\rangle1$ of step $\langle1\rangle7$ of \nref{u-transfer} and a union bound, all energies have modulus at most $K$ except with probability $2N/S$. On this interval cover adjacent gaps of size below $g$ by intervals of length $2g$ at mesh $g$: at most $2K/g+3$ intervals. The two-level count of step $\langle2\rangle1$ gives, with $M^2<1/6$ and a division by two for a pair, the probability of an adjacent gap below $g$ at most $(2K/g+3)(2MNg)^2/2\le8(1+K)N^2/\sqrt S$.
+\step{2}{3} The good event and the exception.
+\pf On the good event the sum of absolute coefficients of the off-diagonal rows is at most $\sqrt N$ by Hilbert--Schmidt Cauchy--Schwarz, and each $\sinc$ factor is bounded by $1/(Sg)=1/\sqrt S$. On the exception, of probability at most $2N/S+8(1+K)N^2/\sqrt S$, both the finite average and the plateau (populations) belong to $[0,1]$. This gives $\mathcal E(N,S)$, uniformly in the projection and in $S\ge1$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Box against line: the dynamic error and (4).
+\step{2}{1} Duhamel across the boundary bonds.
+\pf Couple the box and a larger box, or the line, by the same potential. Duhamel across the two crossing bonds and $\abs{\langle O\rangle_\psi-\langle O\rangle_\chi}\le2\norm{\psi-\chi}$ for unit vectors give, uniformly over all site projections, the error $4hSD_h\ee^{-rL/2}$: the expected absolute amplitude at either boundary site of the smaller box is at most $Y_L\le D_h\ee^{-rL/2}$ by \nref{u-transfer} (4). This holds also for the infinite exterior, since the boundary perturbation is bounded (REVIEW16 $\langle1\rangle8$).
+\step{2}{2} The constants.
+\pf Take $S_L=\ee^{rL/4}$ to compare the plateaux at $L$ and $2L$ (by (3) at $L$ and $2L$ and the dynamic error). Each $N$ is at most $5(1+L)$ and $\sqrt{2\log S_L}=\sqrt{rL/2}$. Substituting in the two $\mathcal E$'s gives that the sum of the two $\mathcal E$'s and the dynamic error is at most $C_h(1+L)^3\ee^{-rL/8}$ with $C_h=1000(1+4h+\sqrt r)(1+hD_h)$.
+\step{2}{3} Summation over dyadic radii.
+\pf For radii $j=2^kL$ use $\ee^{-rj/8}\le\ee^{-rL/16}\ee^{-rj/16}$, $(1+j)^3\le6\binom{j+3}3$, distinct dyadic radii being distinct integers, and $\sum_{j\ge0}(1+j)^3z^j\le6/(1-z)^4$. This gives $\abs{\Pi^{[L]}(O)-\Pi^{[\infty]}(O)}\le C'_h\ee^{-rL/16}$ for the limit $\Pi^{[\infty]}(O)$ along the dyadic sequence, with $C'_h=6C_h/(1-\ee^{-r/16})^4$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$, once $\Pi^{[\infty]}=\Pi$ is shown in step $\langle1\rangle3$.
+\step{1}{3} Identification of the limit, pure point spectrum and absolute correlator: (a) and the identification in (4).
+\step{2}{1} Fixed-time convergence.
+\pf The diagonal Gaussian operator is self-adjoint on its multiplication domain with finitely supported core and the hopping is bounded. Finite intervals extended by decoupled exteriors agree eventually on each core vector. At fixed time the Duhamel bound of step $\langle1\rangle2$ gives convergence of the populations, uniformly over site projections (REVIEW16 $\langle1\rangle9$).
+\step{2}{2} Tails.
+\pf From \nref{u-transfer} (4), the instantaneous expected tail outside $[-m,m]$, in finite or infinite volume, is at most $2D_h\ee^{-r(m+1)/2}/(1-\ee^{-r/2})$.
+\step{2}{3} The plateaux.
+\pf For each $n$, integrating the time kernel against the finite off-diagonal spectral measure and its conjugate gives its diagonal atomic sum by dominated convergence (Wiener's time-average identity for the scalar spectral measure on each landing). The uniform tail of step $\langle2\rangle2$ proves that the site plateaux sum to one and gives the ordinary limit on every site set. Taking the boxes along the dyadic sequence and comparing at $S_L$ identifies their plateau limit with the infinite-volume plateau $\Pi(O)$. This proves (4) for all site sets, including a half-line with $d$ depending on $L$.
+\step{2}{4} Pure point spectrum and the eigenfunction correlator.
+\pf Summing the diagonal atomic formula over $n$ gives $\E\sum_E\norm{\Sp_{\{E\}}\delta_0}^2=1$. Translation and a countable intersection prove almost-sure pure point spectrum. A full-line eigenvalue has multiplicity one: the constant Wronskian of two square-summable solutions tends to zero at infinity and the two-step recurrence has determinant one. The total variation of the off-diagonal spectral measure is therefore the absolute eigenfunction sum $Y^\infty_n=\E\sum_E\abs{u_E(0)u_E(n)}$. The site plateau is a lower bound since each endpoint product has modulus at most one: $\Pi_{n0}\le Y^\infty_n$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} The upper bound in (1).
+\pf By \nref{u-transfer} (4) on finite intervals, (4) above and $L\to\infty$: $\Pi_{n0}\le[2M\mathsf b^{-2}(4h+\sqrt{2rn})+2]\mathsf b^n$. For the absolute correlator on the line, the finite-volume bound passes by lower semicontinuity of the total variation norm of the off-diagonal spectral measure under vague convergence (test with continuous compactly supported functions and use Fatou); strong resolvent convergence follows on the finitely supported core. Its atomic part dominates the site plateau.
+\step{1}{5} A lower comparison that retains the exterior intervals.
+\step{2}{1} Good exteriors.
+\pf Take $L\ge n$, $N=2L+1$, and integrate the marked formula of \nref{u-transfer} (d) with $\kappa=2$ over $\abs E\le1/n$. At each such energy, with probability at least $1/2$, both exteriors have resolvent norm $\le100N$ and $\abs{a_l},\abs{a_r}\le\mathsf a_0=32h^2$. The former failures together cost at most $2M/100$ by spectral averaging at each exterior site and summing the expected eigenvalue counts in $[E-1/(100N),E+1/(100N)]$ (REVIEW16 $\langle1\rangle10$: the exterior spectra lie farther than $1/(100N)$ from $E$ except with probability at most $2M/100$). For each boundary diagonal resolvent the probability of modulus above $32h^2$ is at most $2M/32$, since, conditional on all other sites, it is the reciprocal of a shifted Gaussian. Empty leads satisfy both restrictions.
+\step{2}{2} The cost of the shifts.
+\pf Restrict to $\abs{\log\abs{x_i}}\le\mathcal H$, $\mathcal H>0$. Relative to the isolated zero-energy path density, the product of onsite Gaussians is bounded below by $\ee^{-D_*}$, $D_*=4h\ee^{\mathcal H}+1+2\mathsf a_0(1+h\ee^{\mathcal H})+\mathsf a_0^2$: the common shift costs at most $(n+1)/(2n^2)+2nh\ee^{\mathcal H}/n$ in the negative log (the sum of absolute unshifted arguments is at most $2nh\ee^{\mathcal H}$) and the two extra shifts cost at most the last two terms. The denominator in (2) of \nref{u-transfer} increases over the bare one by a factor at most $1+2(100Nh)^2$.
+\step{2}{3} Bounded blocks recover the full base.
+\pf Set $x_i=\pm\ee^{y_i}$. At zero energy the sign sum of \nref{g-path} (b) yields the factor $M(2Mh)^n$ times the product of $\ee^{-h^2\cosh(2y_i)}\dd y_i$ and of the edge factors $\cosh(h^2\ee^{y_{i+1}-y_i})$. Let $Z_{m,\mathcal H}$ be the integral of the $m$ site factors and $m-1$ edge factors on $[-\mathcal H,\mathcal H]^m$, without $M(2Mh)^m$ and without the endpoint weight; $Z_{0,\mathcal H}=1$. Write $n=km+j$, $0\le j<m$, and discard the interblock coshes, each at least one. The normalised blocks are independent; their displacement sums are centred by $(y_1,\dots,y_m)\mapsto(-y_m,\dots,-y_1)$ and have modulus at most $m\mathcal H$ (variance at most $m^2\mathcal H^2$). Kolmogorov's maximal inequality for the $k$ full block sums at $2m\mathcal H\sqrt k$ and the deterministic within-block bound ($m\mathcal H$ for the incomplete block) give $\max_i\abs{s_i}\le m\mathcal H(2\sqrt k+1)$ with probability at least $3/4$, also for $k=0$. The bare endpoint weight there is at least $\ee^{-3m\mathcal H(2\sqrt k+1)}/(n+1)$. Integration over the $2/n$ energy window with good-exterior probability $1/2$ gives, for $L\ge n$, $N=2L+1$, the box plateau of the site $n$ bounded below by
+\begin{equation*}
+ \Pi^{[L]}(\{n\})\ \ge\ \frac{3M\,\ee^{-D_*-3m\mathcal H(2\sqrt k+1)}}{4n(n+1)\,[1+2(100Nh)^2]}\,(2Mh)^nZ_{m,\mathcal H}^{\,k}Z_{j,\mathcal H}. \tag{5}
+\end{equation*}
+This keeps explicit every cost of embedding the marked segment.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} Order of limits: the lower root and (1).
+\step{2}{1} The lower root.
+\pf Take $L=n^2$; the error (4) is then $O_h(\ee^{-rn^2/16})$, negligible relative to the lower bound (5) (positive exponential base, polynomial costs and $\ee^{-O_{m,\mathcal H}(\sqrt n)}$). For fixed $m,\mathcal H$ the lower root bound is $2MhZ_{m,\mathcal H}^{1/m}$. Let first $n\to\infty$, then $\mathcal H\uparrow\infty$ by monotone convergence, then $m\to\infty$ with $Z_{m,\infty}=(\Gamma^m)_{00}$ by \nref{g-path} (d) and $[(\Gamma^m)_{00}]^{1/m}\to\Lambda$. This gives $\liminf\Pi_{n0}^{1/n}\ge2Mh\Lambda=\mathsf b$, by \nref{u-transfer} (c).
+\step{2}{2} The three rates.
+\pf The upper root from step $\langle1\rangle4$ holds on the full line, for the site plateau and for the absolute correlator. For the half-line, summing the upper bound over $n\ge d$ uses $\sqrt{d+j}\le\sqrt d+\sqrt j$ and a geometric sum, and leaves the same upper root $\mathsf b$; the site $d$ gives the lower bound $Q_d(\infty)\ge\Pi_{d0}$. This proves the three limits in (1) at fixed $h$, with no small-disorder or large-disorder limit in the identification (REVIEW16 $\langle1\rangle11$).
+\qedstep{6}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{7} The expansion (2).
+\step{2}{1} The soft width.
+\pf Write $\zeta=h^2$, $a=\zeta/2$. Splitting the Bessel integral $Z_h=\int_{\R}\ee^{-\zeta\cosh2y}\dd y$ symmetrically and substituting $t=a\ee^{2y}$ in the positive half gives $Z_h=\int_a^\infty\ee^{-t-a^2/t}\dd t/t$. Its difference from $E_1(a)$ lies in $[-a,0]$ ($a^2\int_a^\infty\dd t/t^2=a$ and $1-\ee^{-u}\le u$), and $0\le E_1(a)+\log a+\gamma=\int_0^a(1-\ee^{-t})\dd t/t\le a$. Thus $\abs{Z_h-2\ell-\log2+\gamma}\le a$. With $c=\log2-\gamma\in(0.1,0.2)$, $\ell\ge2$ gives $a<0.01$ and $Z_h\ge2\ell$.
+\step{2}{2} The lower-right block.
+\pf By \nref{u-transfer} (b), $\Gamma_{m+k,m}\le c_k\zeta^{2m}/(2m)!$ for $k\ge1$ with $\sum c_k^2=\pi^2/8$, and the diagonal equals $Z_h\zeta^{2m}/(2m)!$. For $\zeta\le\ee^{-4}$ the squared sum of $a_m=\zeta^{2m}/(2m)!$ over $m\ge1$ is at most $\zeta^4$ (geometric estimate from $a_1=\zeta^2/2$, $a_{m+1}/a_m\le\zeta^2/12$ for $m\ge1$). Hence the lower-right block $\Gamma_+$ ($m,i\ge1$) has $\norm{\Gamma_+}\le\zeta^2\sqrt{Z_h^2+\pi^2/4}\le\zeta^2(Z_h+2)\le Z_h/2$, and its coupling vector to index zero has squared norm at most $\pi^2/8$.
+\step{2}{3} The Schur equation.
+\pf The scalar Schur equation (with equality at the lower end also allowed) brackets the top eigenvalue: $Z_h\le\Lambda\le Z_h+\pi^2/(4Z_h)$.
+\step{2}{4} The logarithm.
+\pf With $z=(\Lambda-2\ell)/(2\ell)\ge0$ one has $z\le(0.21+\pi^2/16)/(2\ell)<1/(2\ell)$, and $\log\mathsf b=\log(4Mh\ell)+\log(1+z)$. Using $0\le z-\log(1+z)\le z^2/2$ for $z\ge0$ and $\ell a\le1$,
+\[
+ \lvert\log(1+z)-c/(2\ell)\rvert\le z^2/2+a/(2\ell)+\pi^2/(16\ell^2)<2/\ell^2 ,
+\]
+which gives the first inequality in (2) with its printed sign, since $r=-\log\mathsf b=\ell-\log\ell-\log(4M)-\log(1+z)$.
+\step{2}{5} The sharper limit.
+\pf The matrix $\Gamma$ is the matrix $T$ of \nref{b-chain} (1) (Bessel orders $i-j$), whose top eigenvalue satisfies $Z_h(\Lambda_h-Z_h)\to\pi^2/8$ as $h\downarrow0$ by \nref{b-chain}. This is the same Bessel-matrix asymptotic; the gain here is that it applies directly to the base of the full chain.
+\qedstep{7}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$, and $\mathsf b=2Mh\Lambda=4Mh\ell(1+z)$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle3$; (b) is steps $\langle1\rangle3$ to $\langle1\rangle6$; (c) is step $\langle1\rangle7$; (d) is step $\langle1\rangle1$; (e) is steps $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW16 required that the proof supply, at arbitrary $h$, the rank-one, gap and energy-tail inputs (steps $\langle1\rangle1$ and $\langle1\rangle3$ here are derived in the chain setting, from the review's $\langle1\rangle7$ and $\langle1\rangle9$, in place of the report's citations of \texttt{s-cesaro} and of the root spectral tail of \texttt{s-remainder}); that the full-line eigenfunction correlator be identified with the absolute eigenfunction sum (step $\langle2\rangle4$ of step $\langle1\rangle3$); and that the positivity of $\Gamma$ be stated as entrywise (see \nref{u-transfer} (b)).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The rate is the exponential rate of the plateau at fixed disorder; the statement is not an iterated or joint limit. It says nothing about the time law (see \nref{u-late} and \nref{u-early}) or about the square lattice. The comparison with the square-lattice bracket \texttt{b-bracket} is a comparison of leading bases only: that bracket on the square lattice retains a nonzero width at each fixed $h$ (REVIEW16 \S5); it is not a dependency. The rank-one count in step $\langle1\rangle1$ is the same argument as the one recorded in the referee's proof for the project node \texttt{s-cesaro}, which is not cited.
+\end{remark}
+\begin{remark}
+\emph{Check.} The closed-form value $2M^2hK_0(h^2)$ of the absolute-correlator density at $n=1$, $E=0$, no exterior, both from (3) of \nref{u-transfer} and from the matrix entry $\Gamma_{00}$ (REPORT16 \S9 item 1), checks the angular norm and the sign multiplicity only. The inequalities (1) to (4) are analytic.
+\end{remark}

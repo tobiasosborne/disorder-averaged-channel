@@ -1,0 +1,115 @@
+\nodehead{y-quadrature}{Positive quadrature for the box Abel mass: a conditional reduction}{accepted}{\nref{y-comparison}, \nref{y-certified}, \nref{h-spatial}, \nref{h-time}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT19 \S7, steps $\langle1\rangle1$ to $\langle1\rangle4$, displays (15), (16), (17), (18); \S9 items 1 and 2; summary item 4}{REVIEW19 \S5 (lines 115-127), summary table item 4: ``CORRECT as a conditional reduction. NOT PROVED for the full comparison. The positive quadrature, logarithmic bound, sufficient implication of (17) and equivalent expectation test are proved. The lower bound in (17) at arbitrarily small $b$ remains open''; accepted statement 5 (REVIEW19 \S7, line 163)}{exact rational arithmetic on deterministic patches: the author's script (open $4\times3$ rectangle, $h=1/2$, $\eta=2/3$, twelve poles, quadrature minus spectral time-kernel sum exactly zero, numerators and denominators of 156 and 160 digits) and the referee's independent scripts (quadrature against the directly inverted Liouville equation on a rational $3\times2$ rectangle, exactly zero; conjugate Wronskian on a rational $5\times3$ rectangle); identities on deterministic patches, no disorder sampling}
+\begin{statement}
+\textbf{Setting.} Let $h>0$, $\eta>0$, $L\ge d\ge1$ integers, the open square $[-L,L]^2$ with $N=(2L+1)^2$ sites, and $\widetilde H$ its restricted Hamiltonian. For a landing $y$ in the square with $y_1\ge d$ write the entry $(z-\widetilde H)^{-1}_{yo}$ as $\mathsf p(z)/\mathsf q(z)$ in reduced form, with $\mathsf q$ monic; omit an identically zero entry. Let $n$ be the degree of $\mathsf q$. Almost surely the box spectrum is simple (the discriminant polynomial is nonzero at widely spaced diagonals). Denote the real poles by $e_1<\cdots<e_n$, their nonzero residues by $b_j=\mathsf p(e_j)/\mathsf q'(e_j)$ (these are the marks $u_j(o)u_j(y)$ of the dictionary), and the complex numerator zeros by $a_i$, repeated by multiplicity. These are sample quantities for this landing. Let $\omega_1<\cdots<\omega_n$ be the real roots of $\Re\mathsf q(\omega+\ii\eta)=0$ and $S(\omega)=\sum_k[(\omega-e_k)^2+\eta^2]^{-1}$. Put
+\begin{gather*}
+ D_j(\eta)=\frac{\abs{\mathsf p(\omega_j+\ii\eta)}^2\,\abs{\mathsf q'(e_j)}^2}{\abs{\mathsf p(e_j)}^2\,\abs{\mathsf q(\omega_j+\ii\eta)}^2\,S(\omega_j)},\\
+ B_j(\eta)=\sum_{k\ne j}\log\Bigl(1+\frac{4\eta^2}{(e_k-e_j)^2}\Bigr)
+ -\sum_i\log\frac{(e_j-\Re a_i)^2+(\eta+\abs{\eta-\Im a_i})^2}{\abs{e_j-a_i}^2}. \tag{1}
+\end{gather*}
+Let $Q^L_d(\infty)=\E\sum_{y_1\ge d}\sum_jb_j^2$ be the plateau of the half-plane $x_1\ge d$ in the square and $Q^{\mathrm A,L}_d(\eta)$ its Abel mass (in the square). Let $\nu_L$ be the positive joint probability measure on (disorder, landing, pole) that gives weight $b_j^2$ and is normalized by $Q^L_d(\infty)$, so that $\E_{\nu_L}X=Q^L_d(\infty)^{-1}\,\E\sum_{y_1\ge d}\sum_jb_j^2X$.
+
+\textbf{(a) (Positive quadrature, every $h,\eta>0$.)} In a square containing the axial landing $(d,0)$ one has $Q^L_d(\infty)>0$, and
+\begin{equation*}
+ \frac{Q^{\mathrm A,L}_d(\eta)}{Q^L_d(\infty)}=\E_{\nu_L}D_j(\eta)\ \ge\ \frac1{4N}\,\E_{\nu_L}\ee^{-B_j(\eta)}. \tag{2}
+\end{equation*}
+The weights $1/S(\omega_j)$ of the quadrature are positive, and each zero credit in $B_j$ is nonnegative: $\eta+\abs{\eta-\Im a_i}\ge\abs{\Im a_i}$.
+
+\textbf{(b) (Transfer from the box to the lattice, $0<h\le20/237$.)} With the constants of \nref{y-certified} (with $\upsilon=1$), put $f=\hat c/128$ where $\hat c$ is $c_\upsilon$ at $\upsilon=1$, $k=2\log K_\upsilon|_{\upsilon=1}+2$, and, with $s_0$, $c$, $\alpha$, $\Gamma_h$, $\theta_0$, $S_0$, $\mathcal U$ of \nref{y-certified},
+\begin{gather*}
+ C_h=3M+2hM\ee^{-1/2},\quad
+ C_0=W_0+4h\sqrt{\mathcal U}/\eta ,\\
+ W_0=4+2(4h+2)C_hh^{s_0/2}S_0\sqrt{2\Gamma_hc}\,\bigl(2+\sqrt{32/\theta_0}\bigr).
+\end{gather*}
+Then $Q_d(\infty)\ge fe^{-kd}$ for all $d\ge1$, and for $L\ge d$,
+\[
+ \bigl\lvert Q^L_d(\infty)-Q_d(\infty)\bigr\rvert\le W_0\ee^{-\theta_0L/4},\qquad
+ \bigl\lvert Q^{\mathrm A,L}_d(\eta)-Q^{\mathrm A}_d(\eta)\bigr\rvert+\bigl\lvert Q^L_d(\infty)-Q_d(\infty)\bigr\rvert\le C_0\ee^{-\theta_0L/4}.
+\]
+Consequently for $L=d^2$ and
+\begin{equation*}
+ d\ \ge\ d_{\mathrm{box}}=\Bigl\lceil\max\Bigl\{1,\ \frac{8(k+2)}{\theta_0},\ \sqrt{\frac{8\log^{+}(16C_0/f)}{\theta_0}}\Bigr\}\Bigr\rceil, \tag{3}
+\end{equation*}
+the sum of the two absolute errors is at most $\ee^{-2d}Q_d(\infty)/16$; in particular $Q^{d^2}_d(\infty)\ge Q_d(\infty)/2$.
+
+\textbf{(c) (Conditional reduction, $0<h\le20/237$, $\eta>0$ fixed, $0<b\le1/8$.)} Let $\nu=\nu_{d^2}$ and $d_{\mathrm{box}}$ be as in (3) for this $\eta$. Call (H$_b$) the following \emph{hypothesis} (it is not asserted here): there is $d_b$ such that
+\begin{equation*}
+ \nu_{d^2}\bigl\{B_j(\eta)\le bd\bigr\}\ \ge\ \ee^{-bd}\qquad\text{for all integers }d\ge d_b, \tag{4}
+\end{equation*}
+and (H$'_b$) the following hypothesis: there is $d_b$ such that $\E_{\nu_{d^2}}D_j(\eta)\ge\ee^{-bd}$ for all $d\ge d_b$. Then, in the notation of \nref{y-comparison} (1):
+\begin{enumerate}
+\item[(c1)] if (H$_b$) holds, then $Q_d(\infty)\le\ee^{4bd}Q^{\mathrm A}_d(\eta)$ for all integers $d\ge\max\{d_b,d_{\mathrm{box}},(8/b)^2,2\log(36)/b,\log(4)/b\}$;
+\item[(c2)] if (H$'_b$) holds, then $Q_d(\infty)\le4\ee^{bd}Q^{\mathrm A}_d(\eta)\le\ee^{2bd}Q^{\mathrm A}_d(\eta)$ for all $d\ge\max\{d_b,d_{\mathrm{box}},\log(4)/b\}$;
+\item[(c3)] conversely, if $Q_d(\infty)\le\ee^{bd/2}Q^{\mathrm A}_d(\eta)$ for all $d\ge d_0$ (the comparison at tolerance $b/2$ at width $\eta$), then $\E_{\nu_{d^2}}D_j(\eta)\ge\ee^{-bd}$ for all $d\ge\max\{d_0,d_{\mathrm{box}},2\log(2)/b\}$.
+\end{enumerate}
+Hence, at each fixed $0<h\le20/237$: the property $(\ast)$ of \nref{y-comparison} (the comparison at every tolerance) is equivalent to the statement that for every $0<b\le1/8$ there exist a fixed $\eta>0$ and $d_b$ with $\E_{\nu_{d^2}}D_j(\eta)\ge\ee^{-bd}$ for all $d\ge d_b$; and $(\ast)$ follows if for every such $b$ the hypothesis (H$_b$) holds for some fixed $\eta$. This node does not show that any of these hypotheses holds.
+\end{statement}
+\begin{proof}
+\step{1}{1} The quadrature nodes and weights: the identity in (2) holds.
+\step{2}{1} The nodes.
+\pf The continuous argument of $\mathsf q(\omega+\ii\eta)=\prod_k(\omega-e_k+\ii\eta)$ decreases from $n\pi$ to zero with derivative $-\eta S(\omega)<0$. The real part therefore has exactly $n$ simple real roots, found by monotone scalar inversion. Write $\Lambda_0(\omega)=\Re\mathsf q(\omega+\ii\eta)$ on the real axis and extend it as a real polynomial.
+\step{2}{2} The contour integral.
+\pf The rational function
+\[
+ F_0(\omega)=\frac{\mathsf p(\omega+\ii\eta)\,\mathsf p(\omega-\ii\eta)}{\Lambda_0(\omega)\,\mathsf q(\omega+\ii\eta)}
+\]
+has only these real poles in the closed upper half-plane, with removable poles allowed. It decays at least quadratically at infinity. Its real part on the real line off the roots equals $\abs{\mathsf p(\omega+\ii\eta)/\mathsf q(\omega+\ii\eta)}^2$. At a root, if $\mathsf q(\omega_j+\ii\eta)=\ii s_j$, argument differentiation gives $\Lambda_0'(\omega_j)=s_j\eta S(\omega_j)$. Thus the residue is $-\ii\abs{\mathsf p(\omega_j+\ii\eta)/\mathsf q(\omega_j+\ii\eta)}^2/(\eta S(\omega_j))$. Close the contour in the upper half-plane, indenting clockwise above each real root. Each indent contributes $-\ii\pi$ times its residue; the large semicircle tends to zero. The real part of the principal value consequently gives
+\[
+ \frac\eta\pi\int_{\R}\abs{\mathsf p(\omega+\ii\eta)/\mathsf q(\omega+\ii\eta)}^2\,\dd\omega
+ =\sum_j\frac{\abs{\mathsf p(\omega_j+\ii\eta)/\mathsf q(\omega_j+\ii\eta)}^2}{S(\omega_j)} .
+\]
+(REVIEW19: the denominator zeros of $F_0$ other than the indentation nodes are strictly below the axis; the residue is zero at a removable pole.)
+\step{2}{3} The left side is the sample Abel mass.
+\pf The left side is the sample Abel mass at the landing by Plancherel for the one-sided transform of $\ee^{-\eta u}\ee^{-\ii u\widetilde H}\delta_o$: the factor from time integration is $2\pi$, hence the normalized time density is $2\eta\ee^{-2\eta u}$. The summands on the right are $b_j^2D_j$. The sample plateau is $\sum_jb_j^2$, by time averaging the finite spectral sum. Sum over landings and average to obtain the equality in (2).
+\step{2}{4} Positivity of the normalization.
+\pf In a square containing the axial landing the normalization is positive: the $d$-th hopping moment to that site is $(-h)^d$, so the corresponding rational function cannot vanish identically.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} A localized log average charges poles and credits zeros: the inequality in (2) holds.
+\step{2}{1} Jensen.
+\pf Write $\mathcal K_c(\omega)=c/[\pi(\omega^2+c^2)]$. Since $\mathcal K_\eta\le1/(\pi\eta)$, the sample Abel mass at a landing dominates $\eta^2\int\mathcal K_\eta(\omega-e_j)\abs{\mathsf p(\omega+\ii\eta)/\mathsf q(\omega+\ii\eta)}^2\,\dd\omega$ at every pole. Jensen bounds this integral from below by the exponential of its logarithmic average, times $\eta^2$. (REVIEW19: Jensen applies because the logarithmic zeros are locally integrable and the tails grow at most logarithmically against a Cauchy density.)
+\step{2}{2} The log identity.
+\pf For a real $z_0$ and $w\ge0$, the identity needed to compute the logarithmic average is
+\[
+ \int\mathcal K_\eta(\omega-e_j)\log[(\omega-z_0)^2+w^2]\,\dd\omega=\log[(e_j-z_0)^2+(w+\eta)^2].
+\]
+Indeed differentiation in $w>0$ gives $2\pi(\mathcal K_\eta*\mathcal K_w)(e_j-z_0)=2\pi\mathcal K_{w+\eta}(e_j-z_0)$, using the Fourier transform $\ee^{-c\abs k}$ of $\mathcal K_c$ (integrate by residues at $\pm\ii c$). The integration constant is zero by subtracting $2\log w$ and sending $w\to\infty$, dominated for $w\ge1$ by the integrable logarithm against $\mathcal K_\eta$. The logarithmic singularity at $w=0$ is locally integrable and the tails have the same integrable envelope, giving the endpoint by passage to the limit.
+\step{2}{3} Assembly.
+\pf Apply the identity with $w=\abs{\eta-\Im a_i}$ to a numerator zero and $w=\eta$ to each pole. The factor at pole $j$ costs $(2\eta)^2$. All the other factors relative to the residue give precisely $\ee^{-B_j}$. Thus the sample Abel mass at the landing is at least $b_j^2\ee^{-B_j}/4$, individually for each pole. Averaging this bound over the at most $N$ pole indices, then summing over landings and disorder, proves the inequality in (2). Each zero credit is nonnegative since $\eta+\abs{\eta-\Im a_i}\ge\abs{\Im a_i}$. (REVIEW19: the pole at $e_k$ contributes $w=\eta$, so $k=j$ costs $(2\eta)^2$ and the other pole factors give the first sum of $B_j$; each numerator zero contributes $w=\abs{\eta-\Im a_i}$, giving the second sum with the stated sign; a real spectator factor at a distinct energy contributes the same logarithm to each sum and cancels.)
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} (b): the square of radius $d^2$ gives relative precision at both widths.
+\step{2}{1} The plateau floor.
+\pf Take $\upsilon=1$ in \nref{y-certified} (1) and (3) and set $f=\hat c/128$, $k=2\log K_\upsilon|_{\upsilon=1}+2$. Equations (1) and (3) of \nref{y-certified} give $Q_d(\infty)\ge fe^{-kd}$, since $D_d\le128d^2\le128\ee^{2d}$.
+\step{2}{2} The static error of a site projection.
+\pf By \nref{h-spatial} (b) and \nref{h-time} (b), the static error for a site projection is bounded by $W_0\ee^{-\theta_0L/4}$: choose the cutoff $4h+\sqrt{\theta_0L}$ in the former and absorb the two square roots as in the latter. (REVIEW19: with the cutoff $4h+\sqrt{\theta_0L}$ and the absorptions of \nref{h-time} (b) one has the reported $W_0$; the half-plane projection is covered by \nref{h-spatial} (b).)
+\step{2}{3} The Abel error.
+\pf For the Abel error detach the exterior, apply Duhamel to the state and project. The hopping across the boundary has norm at most $4h$, the detached state's inner boundary norm has rms at most $\sqrt{\mathcal U}\ee^{-\theta_0L/4}$ by \nref{h-spatial} (c), and the squared projection norm difference costs at most twice the state difference. Integrating $8hu\sqrt{\mathcal U}\ee^{-\theta_0L/4}$ against the Abel time density gives $(4h/\eta)\sqrt{\mathcal U}\ee^{-\theta_0L/4}$, for the same half-plane projection. (REVIEW19: the finite-patch version of \nref{h-spatial} (c) with escape radius $L-1$; the Abel mean of $u$ is $1/(2\eta)$.)
+\step{2}{4} The threshold (3).
+\pf Hence for $L=d^2$ the sum of absolute errors is at most $C_0\ee^{-\theta_0d^2/4}$, which is at most $\ee^{-2d}Q_d(\infty)/16$ if (3) holds: by (3), $\theta_0d^2/8\ge(k+2)d$ and $\theta_0d^2/8\ge\log^{+}(16C_0/f)$, so $C_0\ee^{-\theta_0d^2/4}\le(f/16)\ee^{-(k+2)d}\le\ee^{-2d}Q_d(\infty)/16$ by the floor of step $\langle2\rangle1$. In particular $Q^{d^2}_d(\infty)\ge Q_d(\infty)/2$ in those boxes.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} (c): quantifiers in the criterion.
+\step{2}{1} (c1).
+\pf Under (4), $\E_\nu\ee^{-B_j}\ge\ee^{-bd}\,\nu\{B_j\le bd\}\ge\ee^{-2bd}$, so (2) gives $Q^{\mathrm A,L}_d/Q^L_d\ge\ee^{-2bd}/(4N)$. With $L=d^2$, $4N\le36d^4\le\ee^{bd}$ for $d\ge\max\{(8/b)^2,2\log(36)/b\}$. Apply (3); then $Q^{\mathrm A}_d/Q_d\ge\ee^{-3bd}/2-\ee^{-2d}/16\ge\ee^{-4bd}$ for $d\ge\log(4)/b$. (REVIEW19: $\log(4N)\le bd$ for those $d$; the last inequality uses $0<b\le1/8$.) Thus $Q_d(\infty)\le\ee^{4bd}Q^{\mathrm A}_d(\eta)$ for $d$ at least the maximum of these thresholds with $d_b$, $d_{\mathrm{box}}$. Taking $b=\min(\varepsilon/4,1/8)$ gives the comparison at tolerance $\varepsilon$ for every $\varepsilon>0$.
+\step{2}{2} (c2).
+\pf For the equivalent test, its lower bound $\ee^{-bd}$ in the box transfers by the same subtraction, losing at most a factor $4$: $Q^{\mathrm A}_d/Q_d\ge\ee^{-bd}/4$ for $d\ge d_{\mathrm{box}}$. The same $b$ and $d\ge\log(4)/b$ suffice.
+\step{2}{3} (c3).
+\pf In reverse, the comparison at tolerance $b/2$ and (3) give the box ratio at least $(\ee^{-bd/2}-\ee^{-2d}/16)/(1+\ee^{-2d}/16)\ge\ee^{-bd}$ for $d\ge2\log(2)/b$. (REVIEW19: the ratio is at least $(15/17)\ee^{-bd/2}$ and $\ee^{-bd/2}\le1/2$.)
+\step{2}{4} The equivalence.
+\pf Given $\varepsilon>0$ take $b=\min(\varepsilon/2,1/8)$ in (c2): $(\ast)$ follows from the expectation test. Conversely, $(\ast)$ at tolerance $b/2$ gives the expectation test by (c3). The probability test (H$_b$) implies the expectation test by (c1). This proves the claimed equivalence, including possible vanishing residues at individual sites (zero entries are omitted, and a zero residue is not a pole of the reduced entry).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Conditional.} This node proves the exact positive identity and the lower bound (2), the transfer (b), and the \emph{implications} and the equivalence (c). It does \emph{not} prove (4), nor $\E_{\nu_{d^2}}D_j(\eta)\ge\ee^{-bd}$, nor $(\ast)$ for every tolerance; REVIEW19 states that a lower bound for either test at all the indicated tolerances ``would constitute new input'', and that it does not show that either marked-law lower bound holds. The hypothesis (4) is the report's estimate (17), stated there as sufficient for $(\ast)$; it is open, and it is recorded, with the author's subjective odds, only in \nref{y-conjecture}. Neither test assumes positivity of individual cross terms in the spectral sum. The restriction $h\le20/237$ is that of the transfer (b).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (1) The measure $\nu_L$ is the report's ``positive joint probability measure on disorder, landing and pole weighted by $b_j^2$, normalized by the total box half-plane plateau''; the explicit formula for $\E_{\nu_L}$ is the transcriber's. (2) The report writes the box plateau $P_d^{*,L}$ and the box Abel mass $A^L_d(\eta)$; here $Q^L_d(\infty)$ and $Q^{\mathrm A,L}_d(\eta)$. (3) The report's ``at most $N$ pole indices'' per landing is the bound $n\le N$ on the number of poles. (4) $\Lambda_0$, $\omega$, $\omega_j$, $s_j$, $\mathsf p$, $\mathsf q$, $\mathcal K_c$, $z_0$ are written $L_0$, $t$, $t_j$, $v_j'$, $p$, $q$, $P_v$, $c'$ in the report. (5) In (c2) and (c3), the report's ``same $b$'' and ``tolerance $b/2$'' are transcribed; the factor $4$ and the threshold $\log(4)/b$ are those of REVIEW19 \S5 $\langle1\rangle4$. (6) The report's remark that $P^{*,L}_d\ge P^*_d/2$ is used ``to interpret (14)'': the node \texttt{y-isolation} (d) uses part (b) for this purpose. (7) The step $\langle1\rangle3$ of the report writes ``$f=c_1/128$'': $c_1$ is $c_\upsilon$ at $\upsilon=1$ of \nref{y-certified}.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact check of (2) on one deterministic patch (REPORT19 \S9 item 1): on an open $4\times3$ lattice rectangle with $h=1/2$, $\eta=2/3$, twelve rational onsite values, launch at $(0,0)$, landing $(3,1)$; both sides of the identity before disorder averaging were computed in rational arithmetic (quadrature by polynomial inversion modulo $\Lambda_0$; time side by integrated spectral phases), twelve poles, the two positive rational masses had difference exactly zero, the common reduced numerator and denominator having 156 and 160 decimal digits. For a monic $l$ with simple roots, $\sum_{l(t)=0}f(t)/l'(t)$ is the degree-$(n-1)$ coefficient of the interpolation remainder of $f$ modulo $l$. This checks an identity on one deterministic patch; no disorder sampling was used. Scalar checks (REPORT19 \S9 item 2): as $\eta\downarrow0$ at fixed finite sample the roots of $\Lambda_0$ continue those of $\mathsf q$ in order; $(\omega_j-e_j)/\eta\to0$, $\eta^2S(\omega_j)\to1$, $D_j\to1$ for each nonzero mark; inserting the same real factor $z-z_0$ in numerator and denominator at a distinct non-marked energy adds $\log(1+4\eta^2/(z_0-e_j)^2)$ to both sums of (1) and cancels. For the Poisson kernel convention the referee read the full text of the cited textbook section (Poisson's integral formula, Theorem 10.3.1); its boundary theorem assumes bounded data, so the logarithmic application is the direct derivation of step $\langle1\rangle2$. The referee's independent scripts are listed in the head of this node.
+\end{remark}

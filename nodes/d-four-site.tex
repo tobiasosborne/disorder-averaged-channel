@@ -1,0 +1,67 @@
+\nodehead{d-four-site}{Uniform four-site estimate for the plateau moments}{accepted}{\nref{d-structure}, \nref{h-spatial}, \nref{h-certificate}, \nref{s-remainder}, \nref{s-distance}}
+\units{$\sigma$-units for the spectral estimates (energies divided by $\sigma$); $h=J/\sigma$}
+\provenance{REPORT17 \S4 steps $\langle1\rangle1$ to $\langle1\rangle6$, display (3) (the constants $K_\ast,B_\ast,b_\ast$)}{REVIEW17 \S3, ``Step 4.1'' to ``Steps 4.4 to 4.6'' (summary table item 1: ``CORRECT''), first accepted statement (\S8 item 3)}{the closed-form value $\sqrt\pi/2$ of $\pi\int\rho^2$ (REVIEW17 \S3, last paragraph of ``Steps 4.4 to 4.6''); the arithmetic of the constants by hand}
+\begin{statement}
+Let $0<h\le2^{-64}$, $\ell=\log(1/h)$ and
+\begin{equation*}
+ K_\ast=4h+\sqrt{8\ell},\qquad B_\ast=200\cdot3^{51},\qquad \beta_\ast=10^8(1+K_\ast)h^{5/4}+4B_\ast h^4. \tag{1}
+\end{equation*}
+For a finite induced Dirichlet patch or for $\Z^2$ and real normalised eigenvectors $\psi_\lambda$ of the sample $H$ put $m(i,j,k,l)=\E\sum_\lambda\psi_\lambda(i)\psi_\lambda(j)\psi_\lambda(k)\psi_\lambda(l)$ (\nref{d-structure} (c)), and $\Pi_{ji}=\E\sum_\lambda\psi_\lambda(j)^2\psi_\lambda(i)^2$ the plateau of the dictionary. The following hold on the lattice and on every finite induced patch, with the same constants.
+\begin{enumerate}
+\item[(a)] (Constants.) $\nu\le h^{1/2}$ and $\mathcal U\le B_\ast$, where $\nu,\theta,\mathcal U$ are those of \nref{d-structure} (c). The time-uniform probability outside radius $n-1$ is at most $B_\ast h^{n/4}$, and for $n=\operatorname{diam}_\infty\{i,j,k,l\}>0$, $\E\sum_\lambda\abs{\psi_\lambda(i)\psi_\lambda(j)\psi_\lambda(k)\psi_\lambda(l)}\le\sqrt{B_\ast}\,h^{n/8}$.
+\item[(b)] (Three or more sites, or two nonadjacent sites.) If $\{i,j,k,l\}$ contains at least three distinct sites, or exactly two distinct sites which are not neighbours (in any multiplicities), then $\abs{m(i,j,k,l)}\le\beta_\ast$.
+\item[(c)] (Two neighbours, multiplicities three and one.) If $\{i,j,k,l\}$ consists of two neighbouring sites, one repeated three times, then $m(i,j,k,l)=0$.
+\item[(d)] (Neighbouring pair.) For a neighbouring pair $i\sim j$, $\bigl\lvert\Pi_{ji}-(\sqrt\pi/2)\,h\bigr\rvert\le\beta_\ast$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the constants and the diameter bound.
+\pf On $0<h\le2^{-64}$: $c_{6/7}\le1+14M<7$, $2.693851\cdot7\,h^{6/7-1/2}<1$, $\Gamma_h<2$ and $1/(1-\nu)<2$ (REVIEW17: $2.693851\cdot7\,h^{5/14}<1$). Substituting into $\mathcal U=4M\Gamma_h[4\cdot3^{51}/(1-\nu)](4h+1)+4$ gives $\mathcal U\le B_\ast$ and $\nu\le h^{1/2}$. Thus the time-uniform probability outside radius $n-1$ is at most $B_\ast h^{n/4}$ (\nref{h-spatial} (c)), and the bound (2) of \nref{d-structure} on the expected sum of absolute four-products is at most $\sqrt{B_\ast}h^{n/8}$ at diameter $n>0$. The exponents are deliberately weakened.
+\step{1}{2} Reduction to a centre of maximal modulus.
+\step{2}{1} Energies outside $[-K_\ast,K_\ast]$.
+\pf Hölder with four equal exponents bounds the absolute contribution of levels with energy outside $[-K_\ast,K_\ast]$ by $2h^4$: each $\E\sum_{\lambda\text{ outside}}\abs{\psi_i}^4$ is at most the root spectral tail of \nref{s-remainder} (f), which is at most $2h^4$ for $K_\ast=4h+\sqrt{8\ell}$.
+\step{2}{2} A centre $r$.
+\pf Assign each eigenvector to a site $r$ of maximal modulus, breaking ties by a fixed enumeration; such a maximum exists for an $\ell^2$ vector. At each level, by the arithmetic--geometric mean inequality after dividing by $\abs{\psi_r}$,
+\[
+ \abs{\psi_i\psi_j\psi_k\psi_l}\le\abs{\psi_r}^2\bigl(\abs{\psi_i}^2+\abs{\psi_j}^2+\abs{\psi_k}^2+\abs{\psi_l}^2\bigr)/4 .
+\]
+\step{2}{3} Far centres.
+\pf If $r$ is at distance at least $40$ from every displayed site, summing over $r$ costs at most $B_\ast h^{10}$ by the escape bound for the plateau of step $\langle1\rangle1$, applied after summing the centre sites and then averaging (positivity; independent of the patch volume).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} (b) and (c): near centres.
+\step{2}{1} At most $4\cdot81^2$ centres remain.
+\pf Fix such a centre $r$ and an energy $E$ in $[-K_\ast,K_\ast]$. Write $\omega_i=\abs{\psi_i/\psi_r}\le1$. The site equation gives $\omega_i\le\min(1,4h/\abs{v_i-E})$. In the integrand with spectral weight $\abs{\psi_r}^2$ the residual four-product is at most the product of the four $\omega_i$, since the extra factor $\abs{\psi_r}^2\le1$.
+\step{2}{2} At least two distinct displayed indices differ from $r$.
+\pf Keep one factor $\omega$ for each of two distinct displayed indices different from $r$. By the spectral averaging at $r$ of \nref{d-structure} step $\langle1\rangle2$, their expected contribution per unit energy is at most $M(4h)^{2s}c_s^2$ with $s=3/4$ and $c_s\le1+8M<5$: the envelope after discarding the restriction to the centre is independent of $v_r$, and the two remaining potentials are independent, with $\sup_E\E\abs{v_i-E}^{-s}\le c_s$ by symmetry and unimodality.
+\step{2}{3} Two sites, one of them equal to $r$ (the other $i$ not a neighbour of $r$).
+\pf The site equation at $i$ and its neighbours gives $\omega_i\le\sum_{j\sim i}h^s\abs{v_i-E}^{-s}(4h)^s\abs{v_j-E}^{-s}$: bound $\omega_i$ by one and by the unpowered sum, then use subadditivity of the $s$-power. All $j\sim i$ differ from $r$ and from $i$ (as $i\not\sim r$ and $i\ne r$). The averaged integrand is at most $4M\,4^sc_s^2h^{2s}$.
+\step{2}{4} Summation.
+\pf Integrate over the energy interval of length $2K_\ast$ and sum the centres; REVIEW17 \S3 bounds the larger numerical constant by $10^7K_\ast h^{3/2}$ using $c_{3/4}<5$. Together with step $\langle1\rangle2$ these costs fit $\beta_\ast=10^8(1+K_\ast)h^{5/4}+4B_\ast h^4$ (REVIEW17 \S3: ``Both tails and this bound fit $b_\ast$''). This proves (b).
+\step{2}{5} Multiplicities three and one on an edge.
+\pf For two neighbouring sites with multiplicities three and one the total checkerboard parity is odd, so the moment vanishes (\nref{d-structure} (c)). This is the only multiplicity pattern where a single non-root amplitude at an adjacent site would defeat the argument of step $\langle2\rangle3$. This proves (c).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{4} (d), first part: restriction of $\Pi_{ji}$ to a box of at most $81^2$ sites.
+\pf Restrict to the patch intersected with the radius-$40$ square around $i$, of size $N\le81^2$. The scalar plateau comparison of \nref{s-remainder} (5), (6) applies with $s=3/4$, $X\le2$, $D_{40}\le2h^{20}$: at length $m$ the count is at most $4^m$, and $4c_sh^s\le h^{1/2}$. Its proof counts only the cut edges on the boundary of the square, at most $324$, each internal boundary site counted at most twice. It works verbatim for an intersection: deleted sites remove paths and cut edges, and the exterior resolvent is on the original patch; for an infinite exterior take increasing finite exteriors at positive resolvent width, then zero width, as in the node (REVIEW17 \S3). The comparison costs at most $4h^4+1000K_\ast h^{10}$, using $C_h=3M+2h\norm{\rho'}_\infty<3$ and $2C_h\sqrt{2\cdot2\cdot324\cdot5\cdot2}<1000$. This is a comparison of one population element only.
+\step{1}{5} (d), second part: the two-endpoint integral and the bad event.
+\pf In this fixed box use the two-endpoint integral \nref{s-distance} (b). In its notation $G=(H^{(i,j)}/\sigma-E)^{-1}$, $b_i=h\one_{\{k\sim i\}}$ on the sea, $w_i=Gb_i$, $a_i=b_i^{T}Gb_i$, $g=h+b_i^{T}Gb_j$, and
+\begin{align*}
+ I(E)&=\int\frac{\abs g\,\rho(E+a_i+gr)\rho(E+a_j+g/r)}{1+r^2+\norm{w_i+rw_j}^2}\,\dd r\\
+ &\le\min(M,\pi M^2\abs g).
+\end{align*}
+The comparison integrand is $\pi h\rho(E)^2$. If some sea potential is within $\delta=h^{1/4}$ of $E$, the event has probability at most $2MN\delta$. There $I(E)\le\pi M^2h+\abs{g-h}^{3/4}$ by the two upper bounds and $M,\pi M^2\le1$. The unconditional expectation of the last power is at most $160h^{3/2}$, by subadditivity over the at most $16$ matrix elements and \nref{s-remainder} (a), $c_sX\le10$ (finite-volume real-energy boundary values by Fatou). Hence the bad part of the absolute comparison costs at most $4Nh^{5/4}+160h^{3/2}$ per unit energy.
+\step{1}{6} (d), third part: the good event and the value $\sqrt\pi/2$.
+\pf On the good event $4h/\delta<1/2$, the diagonal inverse Neumann series gives $\norm G\le2/\delta$, hence $\abs{a_i},\abs{a_j},\abs{g-h}\le8h^2/\delta$, $\norm{w_i},\norm{w_j}\le4h/\delta$, $\abs g\le2h$. Outside $h^{1/4}\le\abs r\le h^{-1/4}$ the mass of $\dd r/(1+r^2)$ is at most $4h^{1/4}$, costing at most $12h^{5/4}$ for the two integrands. Inside, both density arguments move by at most $8h^{7/4}+2h^{3/4}$ and $\norm{w_i+rw_j}^2/(1+r^2)\le32h^{3/2}$. Using $\rho,\abs{\rho'}\le1$ and integrating $\dd r/(1+r^2)$ costs at most $\pi(8h^{7/4}+40h^{7/4}+64h^{5/2})$. The energy tails $\abs E>K_\ast$ cost $2h^4$ for the patch by the root spectral tail and $2\pi h^5$ for the comparison by the Gaussian tail. Integrating the interior errors and adding steps $\langle1\rangle4$ and $\langle1\rangle5$ gives $\abs{\Pi_{ji}-\pi h\int\rho^2}\le\beta_\ast$ with $\pi\int\rho^2=\sqrt\pi/2$; this is an effective version of the neighbour equivalent of \nref{s-distance} (e) (REVIEW17 \S3: total fits $\beta_\ast$ for all $h\le2^{-64}$, using only the cardinality $N$ of the box, the degree bound and the cited scalar estimates; no finite-patch spacing assumption is involved).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} The report writes $b_\ast$ for the constant $\beta_\ast$ of (1); the node renames it because $\base=b_\ast=4Mh\ell$ is reserved (\texttt{consolidation/rename/d.md}). The report's ratio $d_i$ is written $\omega_i$. The report's statement of REPORT17 \S4 is the single block ``(3), (4)''; display (4), the remainder $D(h)$, is in \nref{d-plateau}. In step $\langle2\rangle4$ the assembly of the terms of $\beta_\ast$ is stated as the report states it (``These costs fit (3)''); no further arithmetic is supplied.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Estimates (b) to (d) are for $0<h\le2^{-64}$ with the stated explicit constants, uniform in the size of the patch. They concern the real moments of the Gaussian model on the lattice or a finite induced Dirichlet patch; the all-equal moment $m(i,i,i,i)$ is not covered (it is determined by trace preservation, see \nref{d-plateau}).
+\end{remark}
+\begin{remark}
+\emph{Check.} The value $\sqrt\pi/2$ of $\pi\int\rho^2$ was verified independently by the referee: for the bare edge detuning $g_0=v_i-v_j$ with density $\ee^{-g_0^2/4}/(2\sqrt\pi)$ the averaged two-level transfer factor $2h^2/(g_0^2+4h^2)$ gives, after division by $h$, the limit $\int\dd u/(2\sqrt\pi(1+u^2))=\sqrt\pi/2$ (REVIEW17 \S3). This checks the leading constant, not the error terms.
+\end{remark}

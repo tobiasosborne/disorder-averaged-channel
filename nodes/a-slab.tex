@@ -1,0 +1,76 @@
+\nodehead{a-slab}{Slab norms, weighted resolvent bound and slab joining}{accepted}{dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT12 \S3, steps $\langle1\rangle1$ to $\langle1\rangle3$, displays (4) to (7)}{REVIEW12 \S1, paragraphs on \S3 $\langle1\rangle1$--2 and $\langle1\rangle3$: no repair; the statements are the part of accepted statement 1 (REVIEW12 \S6) that concerns the definitions, the weighted bound and $Z_{i+j}\le DZ_iZ_j$}{exact-arithmetic check of the interface identity (7) on an open $6\times3$ rectangle over the Gaussian rationals (author's script \texttt{theory/large\_t/scratch12/check\_slab.py}, rerun by the referee); an identity, not an inequality}
+\begin{statement}
+Let $h>0$ and $\eta>0$, $\widetilde H=\diag(v)-hA$ on $\Z^2$ with $v$ independent standard Gaussians, $G(z)=(\widetilde H-z)^{-1}$, $z=E+\ii\eta$, $E\in\R$, and put
+\[
+ a=\log\bigl(1+\eta/(8h)\bigr).
+\]
+Restrictions to a subset of $\Z^2$ have open boundary; $G^{S}$ denotes the resolvent of the restriction to $S$. For $n\ge1$ let $S_n=[1,n]\times\Z$ with the horizontal interval restricted to integers, and identify every column with $\ell^2(\Z)$. Write $G_{j,k}$ for the column blocks of the resolvent and set $\Theta_n=G^{S_n}_{n,1}$ (the boundary-to-boundary block of the slab). A slab of $n$ columns spans distance $n-1$. Put $\dd\nu=\dd E/(\pi\eta)$, and for $y\in\Z$
+\begin{gather*}
+ \phi_n(y,E)=\eta\bigl(\E\abs{\Theta_n(y,0)}^2\bigr)^{1/2},\qquad Z_n=\sum_y\beta_n(y),\\
+ \beta_n(y)=\max\{\norm{\phi_n(y,\cdot)}_{L^\infty},\norm{\phi_n(y,\cdot)}_{L^2(\nu)}\}, \tag{1}
+\end{gather*}
+and $\varpi_n=\sum_y\norm{\phi_n(y,\cdot)}_{L^2(\nu)}^2$ (the Abel mass of the slab on its last column; every energy $2$-norm uses $\nu$). Put
+\begin{equation*}
+ D=\frac h\eta\Bigl(1+\frac{2h}\eta\,\frac{1+\ee^{-a}}{1-\ee^{-a}}\Bigr). \tag{2}
+\end{equation*}
+\begin{enumerate}
+\item[(a)] (Plancherel.) For every orthogonal projection $\mathcal P$ onto a set of sites and every unit vector $e$,
+\begin{equation*}
+ \int\norm{\eta\,\mathcal P\,G(E+\ii\eta)e}^2\,\dd\nu=2\eta\int_0^\infty\ee^{-2\eta u}\,\norm{\mathcal P\,\ee^{-\ii u\widetilde H}e}^2\,\dd u. \tag{3}
+\end{equation*}
+After the disorder average, $\varpi_n\le1$.
+\item[(b)] (Weighted bound.) Let $\Omega$ be any induced subgraph of $\Z^2$ and let $w$ be a bounded real function on $\Omega$ that vanishes at the source and changes by at most $a$ across any edge. Then, uniformly in the realization of $v$ and in $E$, the evolution of the restriction $\widetilde H_\Omega$ satisfies $\norm{\ee^{w}\ee^{-\ii u\widetilde H_\Omega}\ee^{-w}}\le\ee^{\eta u/2}$, and the weighted resolvent applied to the source (a unit vector) has norm at most $2/\eta$ and normalized energy $2$-norm $\bigl(\int\norm{\eta\,\ee^wG_\Omega(E+\ii\eta)\,\cdot\,}^2\dd\nu\bigr)^{1/2}$ at most $\sqrt2$. Consequently
+\[
+ \beta_n(y)\le2\ee^{-a\abs y}\quad(n\ge1,\ y\in\Z),\qquad Q^{\mathrm A}_d(\eta)\le2\ee^{-2ad}\quad(d\ge1),
+\]
+where $Q^{\mathrm A}_d(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}Q_d(u/\sigma)\,\dd u$ is the Abel average at width $\eta$ of the half-plane population of the full lattice; in particular $Z_n<\infty$.
+\item[(c)] (Slab joining.) For all $i,j\ge1$,
+\[
+ Z_{i+j}\le D\,Z_i\,Z_j .
+\]
+More precisely, with $T_L,T_R$ the boundary-to-boundary blocks of the left slab $S_i$ and the right slab (neighbouring boundary columns $c=i$ and $c+1$),
+\begin{equation*}
+ \Theta_{i+j}=hT_R\,(I+hG_{c,c+1})\,T_L, \tag{4}
+\end{equation*}
+and the pointwise inequality $\phi_{i+j}(y,E)\le\sum_{r,r'}\phi_j(y-r,E)\,k(r-r')\,\phi_i(r',E)$ holds at every fixed $E$, with the deterministic kernel $k(r)=(h/\eta)\bigl[\one_{r=0}+(2h/\eta)\ee^{-a\abs r}\bigr]$, $\sum_rk(r)=D$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the Plancherel identity (3) and $\varpi_n\le1$.
+\pf For a unit source $e$ the one-sided transform $G(z)e=\ii\int_0^\infty\ee^{\ii zu}\ee^{-\ii u\widetilde H}e\,\dd u$ holds, and Plancherel for it gives (3) for any orthogonal site projection $\mathcal P$ (REVIEW12: ``integration of $\ee^{-\ii u(\widetilde H-z)}$ gives the sign $+\ii$''; with the Fourier convention $\ee^{\ii Eu}$ the time $L^2$ norm is the energy $L^2(\dd E/2\pi)$ norm; multiplying by $\eta$ and replacing $\dd E/2\pi$ by $\dd\nu=\dd E/(\pi\eta)$ gives the time weight $2\eta\ee^{-2\eta u}$). Tonelli passes through the disorder expectation. Since $\norm{\mathcal P\ee^{-\ii u\widetilde H}e}\le1$ and $2\eta\int_0^\infty\ee^{-2\eta u}\dd u=1$, $\varpi_n\le1$.
+\step{1}{2} (b): the weighted bound.
+\step{2}{1} Conjugation by $\ee^w$ changes the Hamiltonian by an operator of norm at most $\eta/2$.
+\pf If $w$ is bounded, real, zero at the source and changes by at most $a=\log(1+\eta/(8h))$ across any edge, the conjugated hopping differs from the original by an operator whose absolute row sums and absolute column sums are at most $4h(\ee^a-1)=\eta/2$. The diagonal commutes with the weight.
+\step{2}{2} $\norm{\ee^w\ee^{-\ii u\widetilde H}\ee^{-w}}\le\ee^{\eta u/2}$.
+\pf By step $\langle2\rangle1$ and the interaction-picture integral inequality for the perturbed evolution; iteration bounds the term of order $j$ by $(\eta u/2)^j/j!$.
+\step{2}{3} The weighted resolvent applied to the source has norm at most $2/\eta$ and normalized energy $2$-norm at most $\sqrt2$.
+\pf By integration of step $\langle2\rangle2$ against $\ee^{-\eta u}$ for the resolvent norm, and by (3) with the weight included for the energy $2$-norm.
+\step{2}{4} Truncation and the two consequences.
+\pf Truncate a distance weight at any integer and increase that integer, using monotone convergence for squared norms. The vertical distance $\abs y$ gives $\beta_n(y)\le2\ee^{-a\abs y}$; the distance $\abs x_\infty$ from the origin gives $Q^{\mathrm A}_d(\eta)\le2\ee^{-2ad}$. These arguments hold on arbitrary induced graphs. (REVIEW12: the normalized weighted pointwise bound is $\eta\int_0^\infty\ee^{-\eta u/2}\dd u=2$, the integrated squared bound is $2\eta\int_0^\infty\ee^{-\eta u}\dd u=2$, and both hold uniformly in the realization and in the energy, including at the interface.)
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} (c): joining slabs costs one summable interface.
+\step{2}{1} The identity (4).
+\pf Cut the joined slab into left and right slabs with neighbouring boundary columns $c,c+1$, $c=i$; denote their boundary-to-boundary blocks by $T_L,T_R$ in left-to-right transmission order. Expanding the resolvent of the joined slab against the disconnected one on the left gives $\Theta_{i+j}=hT_RG_{c,1}$. Expanding on the right in the latter block gives $G_{c,1}=(I+hG_{c,c+1})T_L$, hence (4). (REVIEW12: the resolvent identity is used with the disconnected resolvent first on the output side and then on the input side; both signs are positive for hopping $-h$ in the Hamiltonian.)
+\step{2}{2} The middle kernel is bounded by $k$.
+\pf For the normalized factors $\eta T_R,\eta T_L$, the middle kernel $I+hG_{c,c+1}$ is bounded in absolute value by the deterministic convolution kernel $k(r)=(h/\eta)[\one_{r=0}+(2h/\eta)\ee^{-a\abs r}]$, by part (b) (step $\langle1\rangle2$); absolute convergence of the two transverse sums follows from the same estimates.
+\step{2}{3} The pointwise convolution inequality.
+\pf At fixed $E$, Minkowski in the disorder gives $\phi_{i+j}(y,E)\le\sum_{r,r'}\phi_j(y-r,E)\,k(r-r')\,\phi_i(r',E)$. Here the two squared moments factor because the outer blocks are in disjoint slabs (independence of the columns), and vertical translation invariance centres the right block (the source of $T_R$ is shifted to $0$). The random middle block has already been bounded pointwise.
+\step{2}{4} $Z_{i+j}\le DZ_iZ_j$.
+\pf For each product of the two remaining functions, both its energy sup norm and its energy $2$-norm are bounded by the product of their mixed norms (use one sup norm in the $2$-norm estimate). The triangle inequality and summation over $y$ give the assertion, since $\sum_rk(r)=(h/\eta)\bigl[1+(2h/\eta)(1+\ee^{-a})/(1-\ee^{-a})\bigr]=D$, using $\sum_{y\in\Z}\ee^{-a\abs y}=(1+\ee^{-a})/(1-\ee^{-a})$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is at every fixed $h>0$ and $\eta>0$ and uses no earlier node. The constant $D$ deteriorates as $\eta\downarrow0$: since $\ee^{-a}=8h/(8h+\eta)$, $D=h/\eta+2(h/\eta)^2+32(h/\eta)^3$ exactly (REPORT12 \S7; REVIEW12 \S1 on \S3 $\langle1\rangle3$). The subscript $n$ of $Z_n$ counts columns and is unrelated to the soft step width $Z_h$ of the dictionary.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes ``distance from the origin'' for the second weight in part (b); the transcriber reads it as $\abs x_\infty$, the weight the report itself uses in \nref{a-width} step $\langle1\rangle2$ and which changes by at most $1$ across an edge, so that the weight changes by at most $a$ across an edge. This does not strengthen the statement: the half-plane $x_1\ge d$ lies in $\abs x_\infty\ge d$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Author and referee verified, over the Gaussian rationals on an open $6\times3$ rectangle with $h=1/3$, $z=2/7+3\ii/5$, the identity (4) at all five vertical cuts, including one-column slabs; REVIEW12 \S5 reran this and checked independently the lead-attachment identities used in \nref{a-abel-rate}. These are identities of finite matrices. The inequalities of (b) and (c) are analytic.
+\end{remark}

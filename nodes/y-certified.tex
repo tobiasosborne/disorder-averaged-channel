@@ -1,0 +1,107 @@
+\nodehead{y-certified}{Abel floor, coarse comparison and window conversions at certified disorder}{accepted}{\nref{y-comparison}, \nref{h-certificate}, \nref{h-spatial}, \nref{h-floor}, \nref{a-abel-rate}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$, horizon $S=\sigma T$ (so that $\bar Q_d(S/\sigma)$ is the ordinary average over $u\in[0,S]$)}
+\provenance{REPORT19 \S5, steps $\langle1\rangle1$ to $\langle1\rangle4$ (steps $\langle1\rangle5$ and $\langle1\rangle6$ are in \nref{y-order}), displays (11), (12); summary item 2}{REVIEW19 \S3 (lines 69-86), summary table item 2: ``CORRECT. The explicit coarse comparison uses $0<h\le20/237$ and $\varepsilon>2\log K_0-\theta_0/2$. The all-tolerance equivalence is a conditional statement at each such fixed $h$''; accepted statement 2 (REVIEW19 \S7, line 157)}{referee: the endpoint enclosure $.999886<2.693851\,\alpha(h_0)<.999887$ of \nref{a-width} reran (REVIEW12 script, REVIEW19 \S6); threshold arithmetic ($D_d\le128d^2$, $4u\le\ee^u$ for $u\ge4$); the Wronskian identity of step $\langle1\rangle1$ checked in exact rational arithmetic on a $5\times3$ rectangle (identity only); no sampling}
+\begin{statement}
+Let $h>0$, $\ell=\log(1/h)$, $\sigma$-units, $d\ge1$ an integer, and for $\upsilon>0$ put
+\begin{equation*}
+ q_\upsilon=h^{-1}\sqrt{1+4h^2+\upsilon^2},\quad K_\upsilon=\tfrac12\bigl(q_\upsilon+\sqrt{q_\upsilon^2+4}\bigr),\quad
+ c_\upsilon=\frac{\upsilon^4}{(1+4h^2+\upsilon^2)^2(1+K_\upsilon^{-2})}.
+\end{equation*}
+Let $K_0=\tfrac12(q_0+\sqrt{q_0^2+4})$, $q_0=h^{-1}\sqrt{1+4h^2}$ (the same formula at $\upsilon=0$); thus $\log K_\upsilon=\operatorname{arsinh}(q_\upsilon/2)$. \textbf{(a) (Floor, every $h>0$).} For all $\upsilon>0$,
+\begin{equation*}
+ Q^{\mathrm A}_d(\upsilon/2)\ \ge\ c_\upsilon\,K_\upsilon^{-2d}. \tag{1}
+\end{equation*}
+Now suppose $0<h\le h_0=20/237$ (that is $\sigma/J\ge11.85$) and put (the last row of the table of \nref{h-certificate} (b), with $h_0=1/11.85$, $\Lambda=.5464$, $\mu=2.693851$)
+\begin{gather*}
+ s_0=\tfrac67,\quad c=2^{-s_0/2}\Gamma((1-s_0)/2)/\sqrt\pi,\quad
+ \alpha=ch^{s_0}\bigl[1-(1-.5464)(h/h_0)^{2(1-s_0)}\bigr],\\
+ \Gamma_h=ch^{s_0}/\alpha,\quad\theta_0=-\log(2.693851\,\alpha)>0,
+\end{gather*}
+\[
+ S_0=\frac{4\cdot3^{51}}{1-\ee^{-\theta_0}},\qquad\mathcal U=4M\Gamma_hS_0(4h+1)+4 .
+\]
+\textbf{(b) (Plateau-to-Abel ratio and coarse comparison).} For all $\upsilon>0$ and integers $d\ge1$,
+\begin{equation*}
+ Q_d(\infty)\le\mathcal U\,\ee^{-\theta_0d/2},\qquad
+ \frac{Q_d(\infty)}{Q^{\mathrm A}_d(\upsilon/2)}\ \le\ \frac{\mathcal U}{c_\upsilon}\exp\bigl[(2\log K_\upsilon-\theta_0/2)\,d\bigr]. \tag{2}
+\end{equation*}
+In particular, for every $\varepsilon>2\log K_0-\theta_0/2$ $\bigl(=2\operatorname{arsinh}(\sqrt{1+4h^2}/(2h))-\theta_0/2\bigr)$, put
+\[
+ \upsilon=\tfrac12\sqrt{4h^2\sinh^2[(\varepsilon+\theta_0/2)/2]-1-4h^2},\qquad
+ d_0=\Bigl\lceil\max\Bigl(1,\frac{\log^{+}(\mathcal U/c_\upsilon)}{\varepsilon+\theta_0/2-2\log K_\upsilon}\Bigr)\Bigr\rceil ;
+\]
+the radicand and the denominator are strictly positive, and the comparison (1) of \nref{y-comparison} at tolerance $\varepsilon$ holds at $h$, with width $\upsilon/2$ and from $d_0$.
+
+\textbf{(c) (All times, and windows).} Let $D_d=4\bigl((2d-1)^{2/3}+1\bigr)^3$. For $0<h\le h_0$ and every time $t\ge0$, $Q_d(t)\le D_d\,Q_d(\infty)$, and for all $S,\eta>0$
+\begin{equation*}
+ \frac{Q^{\mathrm A}_d(\eta)-D_d\,Q_d(\infty)\,\ee^{-2\eta S}}{2\eta S}\ \le\ \bar Q_d(S/\sigma)\ \le\ \frac{\ee^{2\eta S}}{2\eta S}\,Q^{\mathrm A}_d(\eta). \tag{3}
+\end{equation*}
+The right inequality of (3) holds for every $h>0$. For $0<h\le h_0$, also $Q_d(\infty)\ge Q^{\mathrm A}_d(\eta)/D_d>0$.
+
+\textbf{(d) (Conversions).} Let $0<h\le h_0$. Using $D_d\le128d^2$:
+\begin{enumerate}
+\item[(d1)] If $b,\eta>0$ and $Q^{\mathrm A}_d(\eta)\ge\ee^{-bd}Q_d(\infty)$ for $d\ge d_b$ (the comparison (1) of \nref{y-comparison} with $Q_d(\infty)\le\ee^{bd}Q^{\mathrm A}_d(\eta)$), then with $S=bd/\eta$ (physical time per step $b/(\eta\sigma)$),
+\[
+ \bar Q_d(S/\sigma)\ge\ee^{-2bd}\,Q_d(\infty)\qquad\text{for }d\ge\max\{d_b,1,16/b^2,2\log(256)/b,4/b\},
+\]
+and for any $\varepsilon>b$, $\bar Q_d(S/\sigma)\ge\ee^{-\varepsilon d}Q_d(\infty)$ whenever $d\ge\max\{d_b,1,16/b^2,2\log(256)/b\}$ and $4bd\le\ee^{(\varepsilon-b)d}$ (for example $d\ge\max\{1,4/(\varepsilon-b)^2,2\log^{+}(4b)/(\varepsilon-b)\}$ suffices for the last inequality).
+\item[(d2)] If $b,c>0$ and $\bar Q_d(cd/\sigma)\ge\ee^{-bd}Q_d(\infty)$ for $d\ge d_b'$, then with $\eta=b/(2c)$,
+\begin{gather*}
+ Q^{\mathrm A}_d(\eta)\ge bd\,\ee^{-2bd}\,Q_d(\infty)\quad\bigl(d\ge d_b'\bigr),\\
+ \text{hence}\quad Q^{\mathrm A}_d(\eta)\ge\ee^{-2bd}Q_d(\infty)\quad\bigl(d\ge\max\{d_b',1/b\}\bigr).
+\end{gather*}
+\item[(d3)] $r_-\le r_+\le r^{\mathrm A}(h,\eta)$ for every $\eta>0$, hence $r_-\le r_+\le r^{\mathrm A}_0$; all these numbers are finite.
+\item[(d4)] The following three properties are equivalent at each fixed $h\in(0,h_0]$: (i) for every $\varepsilon>0$ there are $\eta>0$ and $d_0$ with $Q_d(\infty)\le\ee^{\varepsilon d}Q^{\mathrm A}_d(\eta)$ for $d\ge d_0$ [the property $(\ast)$ of \nref{y-comparison}]; (ii) for every $\varepsilon>0$ there are $c>0$ and $d_0$ with $\bar Q_d(cd/\sigma)\ge\ee^{-\varepsilon d}Q_d(\infty)$ for all integers $d\ge d_0$ (an ordinary window of length linear in $d$); (iii) $r_-=r_+=r^{\mathrm A}_0$. The implication (iii)$\Rightarrow$(i) gives no effective modulus.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the Abel floor (1).
+\step{2}{1} A finite-source transfer bounds an infinite-volume resolvent.
+\pf Write $g_j$ for column $j$ of $G(\ii\upsilon)\delta_o$, viewed as a vector over vertical coordinates $y_2$. The equation is homogeneous at columns $j\ge1$. Set $u_0=0$, $u_1=\delta_{y_2=0}$, and recurse $u_{j+1}=[(V_j-hA_{\mathrm{vert}}+\ii\upsilon)/h]u_j-u_{j-1}$, where $V_j$ is the independent diagonal on that column. The vectors have finite support. Pairing against the homogeneous equation, with inner product conjugate-linear on the first input, makes $\langle u_{j+1},g_j\rangle-\langle u_j,g_{j+1}\rangle$ independent of $j$ from $j=0$ onward, equal to $G_{oo}(\ii\upsilon)$. (REVIEW19: for $j\ge1$ the two recurrences give $\langle u_{j+1},g_j\rangle-\langle u_j,g_{j+1}\rangle=\langle u_j,g_{j-1}\rangle-\langle u_{j-1},g_j\rangle=G_{oo}(\ii\upsilon)$; the recurrence for $u_j$ is the conjugate column recurrence.)
+\step{2}{2} The rms envelope $K_\upsilon^j$.
+\pf Each $u_j$ is finitely supported and independent of $V_j$. Conditional centering and unit variance give $\E\norm{(V_j-hA_{\mathrm{vert}}+\ii\upsilon)u_j}^2\le h^2q_\upsilon^2\,\E\norm{u_j}^2$. Minkowski and $K_\upsilon^2=q_\upsilon K_\upsilon+1$ imply $(\E\norm{u_{j+1}}^2)^{1/2}\le K_\upsilon^j$ by induction. (REVIEW19: after conditioning on $u_j$ the cross terms with $V_j$ vanish, and the squared deterministic part is $h^2\norm{A_{\mathrm{vert}}u_j}^2+\upsilon^2\norm{u_j}^2\le(4h^2+\upsilon^2)\norm{u_j}^2$; this gives exactly $q_\upsilon^2h^2=1+4h^2+\upsilon^2$.)
+\step{2}{3} The lower bound on the half-plane response.
+\pf At $j=d$ apply Cauchy--Schwarz to the pair of column inner products and then in disorder: $\E\abs{G_{oo}(\ii\upsilon)}\le K_\upsilon^d\sqrt{1+K_\upsilon^{-2}}\,(\E\norm{\one_{x_1\ge d}G(\ii\upsilon)\delta_o}^2)^{1/2}$. Jensen for $t\mapsto1/(t+\upsilon^2)$ and the root second moment $1+4h^2$ give $\E\,\Im G_{oo}(\ii\upsilon)\ge\upsilon/(1+4h^2+\upsilon^2)$. Consequently
+\[
+ \E\norm{\one_{x_1\ge d}G(\ii\upsilon)\delta_o}^2\ \ge\ \frac{\upsilon^2K_\upsilon^{-2d}}{(1+4h^2+\upsilon^2)^2(1+K_\upsilon^{-2})}.
+\]
+\step{2}{4} The Abel floor.
+\pf Cauchy--Schwarz against the probability density $\upsilon\ee^{-\upsilon u}$ in the time representation of the resolvent, as in step $\langle1\rangle4$ of \texttt{y-abel-lower}, gives $Q^{\mathrm A}_d(\upsilon/2)\ge\upsilon^2\,\E\norm{\one_{x_1\ge d}G(\ii\upsilon)\delta_o}^2$, which is (1). This holds for all $h,\upsilon>0$ and integers $d\ge1$ (REVIEW19).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} (b): the ratio (2) and the coarse comparison.
+\pf The upper plateau bound in (2) is \nref{h-spatial} (c) applied to the enclosing square-escape observable: $Q_d(\infty)\le P_{d-1}(\infty)\le\sup_tP_{d-1}(t)\le\mathcal U\ee^{-\theta_0d/2}$ with $R=d-1$, the constants $\alpha$, $\Gamma_h$, $\theta_0$, $\mathcal U$ being those of \nref{h-spatial} built from the last row of \nref{h-certificate} (b) (REVIEW19: $\alpha=ch^{s_0}[1-.4536(h/h_0)^{2/7}]$ is increasing in $h$, $2.693851\,\alpha(h_0)<.999887$, and $S_0$, $\Gamma_h$, $\mathcal U$ match \nref{h-spatial}). Dividing by (1) gives the ratio in (2). For the coarse comparison take $\varepsilon>2\log K_0-\theta_0/2$ and $\upsilon$ as stated. Strict positivity of both the radicand and the denominator follows from $\log K_\upsilon=\operatorname{arsinh}(q_\upsilon/2)$: the radicand is positive exactly when $\varepsilon+\theta_0/2>2\operatorname{arsinh}(\sqrt{1+4h^2}/(2h))=2\log K_0$, and $\upsilon$ lies strictly between $0$ and the positive width that solves $2\log K_\upsilon=\varepsilon+\theta_0/2$, so that $2\log K_\upsilon<\varepsilon+\theta_0/2$. Then (2) gives $Q_d(\infty)/Q^{\mathrm A}_d(\upsilon/2)\le\ee^{\varepsilon d}$ as soon as $\log(\mathcal U/c_\upsilon)\le(\varepsilon+\theta_0/2-2\log K_\upsilon)d$, which holds for $d\ge d_0$. (REVIEW19: ``Its distance threshold follows by absorbing $\mathcal U/c_\upsilon$.'')
+\step{1}{3} (c): the tail of the Abel time integral costs only a polynomial times the plateau.
+\step{2}{1} The all-time bound.
+\pf By \nref{h-floor} (c), $Q_d(t)\le P_{d-1}(t)\le((2d-1)^{2/3}+1)^3P_{d-1}(\infty)$. Square escape is the union of four half-planes of equal averaged probability by lattice symmetry. Time averaging and pure point type from \nref{h-spatial} (c) give $P_{d-1}(\infty)\le4\,Q_d(\infty)$; the pure-point orbit can be approximated uniformly in time in norm by its finite spectral sums. Hence $Q_d(t)\le D_dQ_d(\infty)$ for all $t$, with $D_d=4((2d-1)^{2/3}+1)^3$ (REVIEW19: \nref{h-floor} (c) with $\abs{B_{d-1}}=(2d-1)^2$).
+\step{2}{2} The window inequalities (3).
+\pf Split the Abel integral at $S$, using the all-time estimate of step $\langle2\rangle1$ in the tail. On $[0,S]$ the exponential weight lies between $\ee^{-2\eta S}$ and $1$: $Q^{\mathrm A}_d(\eta)\le2\eta S\,\bar Q_d(S/\sigma)+D_dQ_d(\infty)\ee^{-2\eta S}$ and $Q^{\mathrm A}_d(\eta)\ge2\eta S\,\ee^{-2\eta S}\bar Q_d(S/\sigma)$. This gives both sides of (3). The right inequality uses only the positivity of $Q_d$ and holds for all $h>0$. Finally $Q^{\mathrm A}_d(\eta)\le D_dQ_d(\infty)$ since $Q_d(t)\le D_dQ_d(\infty)$ for all $t$ and the Abel weight has total mass one; with (1) this gives $Q_d(\infty)\ge Q^{\mathrm A}_d(\eta)/D_d>0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} (d1): a fixed Abel width gives a linear ordinary window, at exponential precision.
+\pf Suppose $Q^{\mathrm A}_d(\eta)\ge\ee^{-bd}Q_d(\infty)$ for $d\ge d_b$, $b>0$. Set $S=bd/\eta$. Then by (3), $\bar Q_d(S/\sigma)\ge\ee^{-bd}Q_d(\infty)/(4bd)$ whenever $2D_d\le\ee^{bd}$, and $\bar Q_d(S/\sigma)\ge\ee^{-2bd}Q_d(\infty)$ once $2D_d\le\ee^{bd}$ and $4bd\le\ee^{bd}$. For explicit sufficient thresholds use $D_d\le128d^2$, $\log d\le\sqrt d$ for $d\ge1$, and take $d\ge\max\{d_b,16/b^2,2\log(256)/b,4/b\}$. (REVIEW19: the threshold $\max\{d_b,1,16/b^2,2\log(256)/b,4/b\}$ ensures both $2D_d\le\ee^{bd}$ and $4bd\le\ee^{bd}$, using $\log d\le\sqrt d$ and $4u\le\ee^u$ for $u\ge4$.) The same inequality also gives an ordinary-window estimate for any $\varepsilon>b$ by imposing $4bd\le\ee^{(\varepsilon-b)d}$; for example $d\ge\max\{1,4/(\varepsilon-b)^2,2\log^{+}(4b)/(\varepsilon-b)\}$ suffices for this last inequality (REVIEW19). Physical time per step in this conversion is $b/(\eta\sigma)$. A lower bound on the mass at the final instant does not follow.
+\step{1}{5} (d2): the converse conversion.
+\pf If $\bar Q_d(cd/\sigma)\ge\ee^{-bd}Q_d(\infty)$ at some $c>0$, then the right inequality of (3) at $S=cd$, $\eta=b/(2c)$ (so $2\eta S=bd$) gives $Q^{\mathrm A}_d(\eta)\ge bd\,\ee^{-bd}\bar Q_d(cd/\sigma)\ge bd\,\ee^{-2bd}Q_d(\infty)$. Taking $d\ge1/b$ absorbs the prefactor $bd\ge1$ (REVIEW19: ``Taking $d\ge1/b$ absorbs the prefactor for the reverse conversion'').
+\step{1}{6} (d3): the rate consequence.
+\pf The all-time bound gives $Q^{\mathrm A}_d(\eta)\le D_dQ_d(\infty)$ (step $\langle1\rangle3$). With $-d^{-1}\log D_d\to0$ this gives $r_+\le r^{\mathrm A}(h,\eta)$ for every fixed $\eta>0$, the rate $r^{\mathrm A}(h,\eta)$ existing by \nref{a-abel-rate} (d); infimizing over $\eta$ gives $r_+\le r^{\mathrm A}_0$ (\nref{a-width} (a)), without an Abel-to-plateau patch comparison (the same inequality is \nref{a-width} (d)). All quantities are finite in the confinement range, since $Q_d(\infty)\ge Q^{\mathrm A}_d(\eta)/D_d>0$ and (1) gives an exponential floor, and $Q_d(\infty)\le\mathcal U\ee^{-\theta_0d/2}$ by (2).
+\step{1}{7} (d4): the equivalence.
+\step{2}{1} (i)$\Rightarrow$(ii) and (ii)$\Rightarrow$(i).
+\pf Given $\varepsilon>0$, take $b=\varepsilon/2$. If (i) holds, (d1) gives (ii) with $c=b/\eta$ (and $d_0$ the maximum of the thresholds). If (ii) holds, (d2) gives (i) at tolerance $\varepsilon$ with $\eta=b/(2c)$. This gives both directions for every tolerance at any one fixed $h$ in the confinement range.
+\step{2}{2} (i)$\Rightarrow$(iii).
+\pf If $Q_d(\infty)\le\ee^{\varepsilon d}Q^{\mathrm A}_d(\eta)$ for $d\ge d_0$, then taking the spatial lower limit gives $r_-\ge r^{\mathrm A}(h,\eta)-\varepsilon\ge r^{\mathrm A}_0-\varepsilon$ for each $\varepsilon>0$. With (d3), $r^{\mathrm A}_0\ge r_+\ge r_-\ge r^{\mathrm A}_0$, so all three coincide.
+\step{2}{3} (iii)$\Rightarrow$(i).
+\pf Let $\varepsilon>0$. Since $r^{\mathrm A}(h,\cdot)$ is nondecreasing with limit $r^{\mathrm A}_0$ as $\eta\downarrow0$ (\nref{a-width} (a)), choose $\eta$ with $r^{\mathrm A}(h,\eta)<r_-+\varepsilon/3$. By the definition of the lower limit, $-d^{-1}\log Q_d(\infty)\ge r_--\varepsilon/3$ eventually; by the existence of the limit (\nref{a-abel-rate} (d)), $-d^{-1}\log Q^{\mathrm A}_d(\eta)\le r^{\mathrm A}(h,\eta)+\varepsilon/3$ eventually. Dividing gives (i) at tolerance $\varepsilon$ for $d$ sufficiently large. This last implication alone gives no effective modulus.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Part (a) and the right inequality of (3) hold at every $h>0$. Part (b), the all-time bound, the left inequality of (3) and (d) are for $0<h\le20/237$. The comparison of (b) is the coarse one: its tolerance $\varepsilon$ must exceed $2\log K_0-\theta_0/2$; at strong disorder the sharper range $\varepsilon>E(h)$ of \nref{y-comparison} applies. The equivalence (d4) is a statement at each fixed $h$ about the three properties: it does not say that any of them holds. At strong disorder one may take any $b>E(h)$ and $d$ as in \nref{y-comparison} (4) in (d1) (the report's remark ``for (9) one can instead take any $b>E(h)$ with (10)''). Nothing here bounds the mass at the final instant of the window.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $h\le h_0=1/11.85$ and ``throughout $0<h\le1/11.85$''; this is $h\le20/237$ (since $237/20=11.85$), the range of \nref{a-width} (c). The report's Abel floor is stated for the Abel width $\upsilon/2$; the floor of \nref{a-abel-rate} (a) is a different (slab) floor. In (d1), (d2) the report's $O_d(S)$ is written $\bar Q_d(S/\sigma)$. The inequality $D_d\le128d^2$ is the report's (used in step $\langle1\rangle4$); the referee uses it unchanged. The step $\langle1\rangle5$ and $\langle1\rangle6$ of the report (the necessary time signature of a strict gap and the double limit) are in \nref{y-order}. The report's \S8 (the positive-width limit and the slab formula) is not transcribed: the referee identifies it with \nref{a-slab} and \nref{a-abel-rate}, which are cited. In step $\langle2\rangle2$ the displayed lower and upper inequalities (the report gives only the two-sided result (12)) are the elementary estimates of the report's step $\langle1\rangle2$: they are written out by the transcriber.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW19 \S6: an independent script verified the conjugate Wronskian of step $\langle2\rangle1$ on a rational $5\times3$ rectangle (an identity of finite matrices); REVIEW12's deterministic script was rerun, including the certified endpoint bound $.999886<2.693851\,\alpha(h_0)<.999887$. No sampled test enters the verdicts.
+\end{remark}

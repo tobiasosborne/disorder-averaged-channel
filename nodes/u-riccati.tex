@@ -1,0 +1,62 @@
+\nodehead{u-riccati}{Exact positive Riccati identity for the half-line population on the chain}{accepted}{\nref{u-rate}, \nref{g-marked}, \nref{g-clt}}
+\units{$\sigma$-units: $z=E+\mathrm i\eta$, energies and widths divided by $\sigma$; times in physical units where $T_d$ is written}
+\provenance{REPORT16 \S7 (steps $\langle1\rangle1$ to $\langle1\rangle3$), displays (20), (21), (22); summary result 3, first sentence}{REVIEW16 \S3 ``Scalar profile reduction, \S7 steps 1--4'' ($\langle1\rangle1$, $\langle1\rangle2$): summary table item 3, first row ``CORRECT''; eligible statement 3 (REVIEW16 \S6)}{identities only: the half-line Ward identity of (21) and the cofactor identities in exact complex rational arithmetic on a 13-site interval with two nonempty exteriors (REPORT16 \S9 item 5; REVIEW16 \S5); the sufficiency argument is analytic}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$ and $\eta>0$, put $z=E+\mathrm i\eta$ ($E\in\R$, $\sigma$-units), $\widetilde H=\diag(v)-hA$ on $\ell^2(\Z)$, $G(z)=(\widetilde H-z)^{-1}$, and let $Q_d(t)=\sum_{x\ge d}p_t(x)$, $\bar Q_d(T)$, $Q_d(\infty)$ be as in \nref{u-late}. The Abel average of $Q_d$ at width $\eta$ (mean time $1/(2\sigma\eta)$) is $Q^{\mathrm A}_d(\eta)=2\sigma\eta\int_0^\infty\ee^{-2\sigma\eta t}Q_d(t)\dd t=(\eta/\pi)\sum_{x\ge d}\int\E\abs{G_{x0}(z)}^2\dd E$ (\nref{g-marked} (c)). Let $m$ be the boundary diagonal resolvent $\langle\delta_i,(\widetilde H_{[i,\infty)}-z)^{-1}\delta_i\rangle$ of a fresh right half-line $[i,\infty)$ and $\nu_z$ its law.
+
+\smallskip\noindent(a) (\emph{The half-line law.}) $\nu_z$ is supported in the upper half-plane with $\abs m\le1/\eta$, and is the law obtained as the Dirichlet limit of the backward iteration from zero, $m'=(v-z-h^2m)^{-1}$ with $v$ independent standard Gaussian; it is the law of the boundary resolvent of the infinite half-line (the finite half-line resolvents converge strongly at nonreal energy), without a choice among distributional fixed points. Moreover $\im m'=\abs{m'}^2(\eta+h^2\im m)$.
+
+\smallskip\noindent(b) (\emph{The exact identity.}) With $\rho$ the standard Gaussian density, define
+\begin{gather*}
+ (\mathcal P_zf)(m)=\int\rho(v)\,\abs{hm'}^2f(m')\dd v,\quad m'=(v-z-h^2m)^{-1},\\
+ R_z(m)=\int\nu_z(\dd u)\int\rho(v)\,\abs{v-z-h^2u-h^2m}^{-2}\dd v. \tag{1}
+\end{gather*}
+Then for every $d\ge1$ ($\mathcal P_z^0=\mathrm{id}$)
+\begin{equation*}
+ Q^{\mathrm A}_d(\eta)=\frac{h^2}\pi\int_{\R}\dd E\int\nu_z(\dd m)\,(\im m)\,\bigl(\mathcal P_z^{\,d-1}R_z\bigr)(m). \tag{2}
+\end{equation*}
+There is no terminal-site or long-path approximation in (2).
+
+\smallskip\noindent(c) (\emph{Sufficiency of a moving-width limit.}) Let $\Lambda(\vartheta)$ be the top eigenvalue of the tilted Bessel matrix $\Gamma(\vartheta)$ of \nref{g-clt}, $s_h=2\sqrt{(\log\Lambda(\vartheta))''|_{\vartheta=0}}>0$ (\nref{g-clt} (c)), $\xi>0$ and $\mathfrak d\in\R$. Then $\lim_{\eta\downarrow0}Q^{\mathrm A}_d(\eta)=Q_d(\infty)$ for each $d$, and if for every $u>0$
+\begin{equation*}
+ \frac{Q^{\mathrm A}_d\bigl(u\,h\,\ee^{-\xi s_h\sqrt d}/2\bigr)}{\lim_{\eta\downarrow0}Q^{\mathrm A}_d(\eta)}\longrightarrow\mathfrak d\qquad(d\to\infty), \tag{3}
+\end{equation*}
+then with $T_d=\ee^{\xi s_h\sqrt d}/J$ the ordinary-window fraction satisfies $f_d(T_d)\to\mathfrak d$. (More generally any diverging scale may replace $\xi s_h\sqrt d$ in (3) and in $T_d$.) The implication needs no time monotonicity and no uniform bound on the instantaneous normalised fractions.
+\end{statement}
+\begin{proof}
+\step{1}{1} The half-line law (a).
+\pf The Schur identity for a half-line gives $m_i=(v_i-z-h^2m_{i+1})^{-1}$, the independent variable $v_i$ and $m_{i+1}$ being independent; $\im m_i=\abs{m_i}^2(\eta+h^2\im m_{i+1})>0$ and $\abs{m_i}\le1/\eta$ since $\norm{(\widetilde H-z)^{-1}}\le1/\eta$. The finite half-line resolvents (intervals extended by a decoupled exterior) agree with the infinite operator on each vector of its finitely supported core eventually, hence converge strongly at nonreal energy; this identifies the law as the Dirichlet limit of the backward iteration from zero (REVIEW16 \S3 $\langle1\rangle1$).
+\step{1}{2} The positive formula for an entire half-line.
+\step{2}{1} The product formula.
+\pf Write $m_i$ for the diagonal resolvent at the left endpoint of $[i,\infty)$. Successive Schur identities give $G_{0,d-1}=G_{00}\prod_{i=1}^{d-1}hm_i$ (up to a sign), with $G_{00}=(v_0-z-h^2u-h^2m_1)^{-1}$, $u$ an independent copy of the left half-line variable. The full-line model uses two independent leads and an independent $v_0$.
+\step{2}{2} The tail vector.
+\pf Across the last bond the entire tail vector $\one_{[d,\infty)}G\delta_0$ equals $hG_{0,d-1}(\widetilde H_{[d,\infty)}-z)^{-1}\delta_d$. Its squared norm is $h^2\abs{G_{0,d-1}}^2\,\im m_d/\eta$, by the spectral theorem applied to the last resolvent. The sitewise Abel--Plancherel identity of \nref{g-marked} (c), summed over landings $x\ge d$ by Tonelli, supplies the factor $\eta/\pi$; the factor $1/\eta$ cancels.
+\step{2}{3} The conditional Gaussian integration.
+\pf Hence $Q^{\mathrm A}_d(\eta)=(h^2/\pi)\int\dd E\,\E[\abs{G_{00}}^2\prod_{i=1}^{d-1}\abs{hm_i}^2\,\im m_d]$. Condition on $m_d$, which has law $\nu_z$ and is independent of $v_0,\dots,v_{d-1}$ and of $u$. Integrating outwards from $m_d$ in the order $v_{d-1},\dots,v_1$, each step multiplies by $\abs{hm_i}^2$ and replaces $m_{i+1}$ by $m_i=(v_i-z-h^2m_{i+1})^{-1}$, which is $\mathcal P_z$; the final integration over $v_0$ and $u$ gives $R_z(m_1)=\E[\abs{G_{00}}^2\mid m_1]$. So the conditional expectation given $m_d$ is $(\mathcal P_z^{d-1}R_z)(m_d)$, which proves (2). At $d=1$ the iteration is the identity. (Plancherel as in \nref{g-marked} (c); REVIEW16 \S3 $\langle1\rangle1$.)
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The denominator in (3).
+\pf At fixed $d$ and $h$, $\bar Q_d(T)\to Q_d(\infty)$ (\nref{u-rate} (e)), and integration by parts of the bounded ordinary means gives the Abel average as $Q^{\mathrm A}_d(\eta)=\int_0^\infty y\,\ee^{-y}\,\bar Q_d\bigl(y/(2\sigma\eta)\bigr)\dd y$. By dominated convergence ($0\le\bar Q_d\le1$) $\lim_{\eta\downarrow0}Q^{\mathrm A}_d(\eta)=Q_d(\infty)$, the ordinary plateau (REVIEW16 \S3 $\langle1\rangle2$).
+\step{1}{4} The Laplace transform.
+\pf Let $T_d=\ee^{\xi s_h\sqrt d}/J$ and $\mu_d(\dd x)=Q_d(T_dx)\dd x/Q_d(\infty)$, a nonnegative measure on $x\ge0$ with finite mass on bounded sets ($Q_d\le1$). At the width $\eta_u=uh\ee^{-\xi s_h\sqrt d}/2$ one has $2\sigma\eta_u=u/T_d$ (since $\sigma h=J$), so $Q^{\mathrm A}_d(\eta_u)=(u/T_d)\int_0^\infty\ee^{-ut/T_d}Q_d(t)\dd t=u\int_0^\infty\ee^{-ux}Q_d(T_dx)\dd x$. Therefore by step $\langle1\rangle3$ and (3) the Laplace transform of $\mu_d$ at $u$ tends to $\mathfrak d/u$, for every $u>0$.
+\step{1}{5} Passage to the ordinary window.
+\step{2}{1} The measures on $[0,1]$.
+\pf Multiply $\mu_d$ by $\ee^{-x}$ and push the result forward by $y=\ee^{-x}$ onto $(0,1]$; call it $\tilde\mu_d$. For every integer $k\ge0$, $\int y^k\dd\tilde\mu_d=\int\ee^{-(k+1)x}\dd\mu_d\to\mathfrak d/(k+1)$ by step $\langle1\rangle4$ at $u=k+1$; for $k=0$ this is the convergence of the total mass.
+\step{2}{2} Weak convergence.
+\pf The moments $\mathfrak d/(k+1)$ are those of $\mathfrak d\,\dd y$ on $[0,1]$. The total masses are bounded and polynomials approximate all continuous functions on $[0,1]$ uniformly, so $\tilde\mu_d\to\mathfrak d\,\dd y$ weakly.
+\step{2}{3} The ordinary fraction.
+\pf $f_d(T_d)=\bar Q_d(T_d)/Q_d(\infty)=\mu_d([0,1])=\int\one_{[\ee^{-1},1]}(y)\,y^{-1}\dd\tilde\mu_d(y)$. The bounded function $\one_{[\ee^{-1},1]}(y)/y$ has a single interior jump, at $y=\ee^{-1}$, which has zero limiting measure; by the portmanteau theorem $f_d(T_d)\to\int_{\ee^{-1}}^1\mathfrak d\,y^{-1}\dd y=\mathfrak d$.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle1$; (b) is step $\langle1\rangle2$; (c) is steps $\langle1\rangle3$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Nothing is asserted about whether (3) holds. The statement (c) is a conditional implication: (3) is the \emph{unproved} moving-width limit that the project records as the conjecture \nref{u-profile}. REVIEW16 \S3 $\langle1\rangle3$: neither the real tilted curvature nor the tail estimates identify the moving-width expression (3); the Gaussian limit in \nref{g-clt} concerns only the unweighted final displacement at marked energy zero, and a proposed fixed-$h$ bridge law additionally requires control of the cumulative imaginary-part update and of the normalised plateau. The argument proves the same conditional implication on any diverging scale when the corresponding Laplace limit is imposed. In particular the statement does not assert the Brownian-bridge range law, and no accepted statement depends on it.
+\end{remark}
+\begin{remark}
+\emph{What the tilt does and does not determine.} (REPORT16 \S7 $\langle1\rangle4$.) The adjoint symmetry of \nref{u-transfer} (5) makes the first derivative of the dominant log eigenvalue at the critical tilt zero; this applies before imposing the endpoint weight and measuring frequency. The cyclic lower bound \nref{u-late} (3) and the radial-drop upper estimate \nref{u-late} (5) apply to different measures; neither identifies the distribution of the lowest excursion point under the normalised physical plateau. In (2), $\im m'=\abs{m'}^2(\eta+h^2\im m)$: the imaginary floor accumulates at each step, and an invariance principle for a real final displacement gives no estimate on that floor at the moving width in (3).
+\end{remark}
+\begin{remark}
+\emph{Reading.} In (b) the normalisation $\eta/\pi$ and the Abel mean time $1/(2\sigma\eta)$ are those of the dictionary; the report's ``factor $1/\pi$ uses the dictionary Abel mean time''. The transcriber's reading: the constant $\mathfrak d$ replaces the report's value $D(\xi)$ of a proposed profile at the single point $\xi$ (the proof of sufficiency never uses continuity of the profile in $\xi$). The identification of $m'$ with the boundary resolvent in step $\langle1\rangle2$ ($\im m'=\abs{m'}^2(\eta+h^2\im m)$) is the Schur identity of the report. The sign convention of the product formula is immaterial: only moduli enter.
+\end{remark}

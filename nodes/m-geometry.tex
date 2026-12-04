@@ -1,0 +1,88 @@
+\nodehead{m-geometry}{Two near extrema and the single-companion geometry}{accepted}{\nref{m-soft}, \nref{g-path}, \nref{w-congruence}, \nref{b-criteria}, dictionary}
+\units{$\sigma$-units: energies divided by $\sigma$, hopping $h$; no time occurs. Index $0$ denotes the site $o$}
+\provenance{REPORT13 \S4, steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (4), (5)}{REVIEW13 \S1 (paragraph ``\S4 steps 1--3'') and \S2 (paragraphs ``\S4 steps 4--5'', ``precision about the spectral step''); summary table rows 1 and 2: correct after repair of the neighbouring \S5 step 6, not of this section}{none by computation}
+\begin{statement}
+Notation as in \nref{m-soft}: $\ell=\log(1/h)$, $L=\log\ell$, $\psi$, $\varsigma_i$, $\upsilon=\varsigma_d$, $\mathcal W$, $I$, $\mathsf g$; $Z=Z_h$. Let $L\ge10^{10}$, $\ell^{.001}\le d\le\ell^{3/2}$ and $b=10^4L$. A \emph{bond midpoint} is the arithmetic mean of the two log-heights $\varsigma_{i-1},\varsigma_i$ on a bond. A \emph{cut} is a cyclic rotation of the increments $y_1,\dots,y_d$ of independent $\psi$-steps; $\upsilon$ is unchanged by rotation, and the relative heights of any two vertices (and of any two bond midpoints) change under rotation by at most $\abs\upsilon$. A cut has \emph{good geometry} when $\abs\upsilon\le20L$, $\max_i\abs{y_i}\le2\ell$, every interior height is below $-500L$, and the gap between the two lowest bond midpoints exceeds $500L$.
+
+\smallskip\noindent\textbf{(a) Killed density and free runs.} For an independent $\psi$-walk below a constant upper barrier, its $n$-step density between points within $10\ell$ of the barrier is at most $10^{85}/[\ell(1+n)^{3/2}]$ for $n\ge1$. The expected number of vertices within distance $b'\le\ell$ of the maximum of any unconditioned free run (of any length $n$) is at most $10^{66}$.
+
+\smallskip\noindent\textbf{(b) Two close rivals.} Condition by density at $\upsilon$, $\abs\upsilon\le20L$, without dividing by $\psi^{*d}(\upsilon)$. Discard the event $\max_i\abs{y_i}>2\ell$ (probability at most $d\exp(-\ee^{2\ell}/4)$). Among the $d$ vertices before the terminal copy, the expected number of ordered distinct pairs both within $b$ of the maximum, as a density at $\upsilon$, is at most
+\begin{equation*}
+ 10^{177}\,b/(\ell^2\sqrt d). \tag{1}
+\end{equation*}
+The same bound holds for ordered pairs of bond midpoints within $b$ of the minimum.
+
+\smallskip\noindent\textbf{(c) Which cuts carry the mass.} The soft product measure with factor $\mathcal W$ has total mass $\int\mathcal W\prod_i\psi(y_i)\dd y_i$ within $10^{200}L/\ell$ relative to $I$. Except for a relative mass (with respect to $I$) at most $10^{200}L/\ell$, the cut starts at an isolated maximum, $\abs\upsilon\le20L$, and on the cut path there is an isolated least bond midpoint. For the measure of a range cut (the event that the range of $\varsigma_0,\dots,\varsigma_d$ lies in a given interval) the same arguments give an upper and a lower comparison by the reference $I\,\mathsf H_d$, where $\mathsf H_d$ is the distribution function of twice the range of the heights $\varsigma_0,\dots,\varsigma_d$ under independent $\psi$ steps reweighted by $1/(2\cosh\upsilon)$ and normalised; the argument of the range cut is shifted by at most $2\abs\upsilon$ under rotation, and every comparison for a subset uses absolute error on the scale $I$.
+
+\smallskip\noindent\textbf{(d) The path spectral test uses the edge minimum.} Let the bare eigenvector be normalised to have coordinate $1$ at the origin with signed coordinates $u_i$, $\abs{u_i}=\ee^{\varsigma_i}$, and put $A_i=\sum_{j=1}^i(hu_{j-1}u_j)^{-1}$, $R_m=\max_j\abs{(hu_{j-1}u_j)^{-1}}$. On good geometry $R_m(1-d\ell^{-1000})\le\abs{A_d}\le R_m(1+d\ell^{-1000})$; the endpoint coupling has $\abs{g_0}=1/\abs{u_dA_d}$ and
+\[
+ \bigl|\log(h/\abs{g_0})-[\upsilon-\min_j(\varsigma_{j-1}+\varsigma_j)]\bigr|\le1 ,
+\]
+where the quantity in square brackets differs from twice the height range by at most $2\ell+3\abs\upsilon$. The interior Dirichlet inverse has entries $u_iu_jA_{\min(i,j)}(A_d-A_{\max(i,j)})/A_d$ and the two endpoint responses in the interior are $u_i(1-A_i/A_d)$ and $(u_i/u_d)A_i/A_d$; the response norm is at most $10d\ell^{-480}$ and $\abs{g_0}\norm{G_{\rm int}}\le10d\ell^{-980}$.
+
+\smallskip\noindent\textbf{(e) Single companion (conditional on a congruence).} Suppose that the physical operator at the mark is congruent to the bare path plus a sea block with smallest singular value $\ge h^{1/4}/2$, through a matrix within $h^{1/2}$ of the identity, with the endpoint rows of \nref{w-congruence}. Then on good geometry there is a single physical companion with gap modulus in $[\abs{g_0(r+1/r)}/2,\,2\abs{g_0(r+1/r)}]$, $r=u_d$; it is the minimiser $k_\ast$ of \nref{b-criteria} (b), and its defect satisfies $e_j\le\ell^{-850}$. For its log-gap $Y=\log(h/\abs{E_j-E_{k_\ast}})$,
+\begin{equation*}
+ \bigl|Y-2\,\mathrm{range}(\varsigma)\bigr|\le3\ell . \tag{2}
+\end{equation*}
+The bare path uses the same argument with the sea omitted.
+\end{statement}
+\begin{proof}
+\step{1}{1} A killed density estimate (part (a)).
+\pf Let $a_n$ be the probability that an independent $\psi$-walk stays nonpositive for $n$ steps from zero. The unique maximum time of a continuous-increment walk gives $\sum_{j=0}^na_ja_{n-j}=1$ by independence, reversal and symmetry. Thus the generating series is $(1-\vartheta)^{-1/2}$, so $a_n=\binom{2n}{n}/4^n\le1/\sqrt{n+1}$ by its product recursion. Starting up to $10\ell$ below the barrier costs at most $20^{24}/\sqrt{1+n}$ for survival, since $24$ initial downward increments in $[-.9\ell,-.5\ell]$ have probability at least $20^{-24}$ and can put the walk that far down. Split $n\ge3$ into two end pieces of length $\lfloor n/3\rfloor$ and a free middle; multiply their survival bounds, reversing the last piece, and the sup-density bound of \nref{m-soft} (a). For $n=1,2$ use the free density. This gives the killed bound. For the expected number of vertices within distance $b'\le\ell$ of the maximum of any unconditioned free run: at vertex $j$ the two independent half-walks must stay under an allowance $b'$, and $\sum_{j=0}^n[(j+1)(n-j+1)]^{-1/2}\le5$ by splitting at the middle (REVIEW13 \S1: $5\cdot20^{48}<10^{66}$).
+\step{1}{2} Counting close rivals in a nearly closed walk: (1).
+\step{2}{1} Reduction. The event $\max\abs{y_i}>2\ell$ is discarded at cost at most $d\exp(-\ee^{2\ell}/4)$ in probability (integrate the edge tail). Rotating a specified first index to zero preserves the increment product and the displacement; the relative heights of any two vertices change by at most $\abs\upsilon$, and the same holds for midpoints by wrapping whole bonds.
+\pf As stated.
+\step{2}{2} Vertex pairs. For a vertex pair at separation $j$ the two walks must stay below $3b$ and the middle height is in $[-2b,2b]$.
+\pf Integrate the two killed densities over this interval, summing over $d$ choices of the first vertex. Use $\sum_{j=1}^{d-1}[(1+j)(1+d-j)]^{-3/2}\le20d^{-3/2}$ by splitting at the middle.
+\step{2}{3} Midpoint pairs. For midpoints change sign and count maxima. Rotate the first selected bond to the start. Fix its increment $u_1$ and the other selected increment $u_2$, both of modulus at most $2\ell$. The starting height of the second bond lies in an interval of length $4b$ centred at $(u_1-u_2)/2$. All vertices lie below $4\ell$ since each is within $\ell$ of an adjacent midpoint. The two remaining free arcs have starting and ending points within $10\ell$ of this barrier.
+\pf For positive arc lengths integrate the killed densities over the indicated interval and integrate the two free bond densities. The same split-sum bound with lengths $j-1$, $d-j-1$ costs at most $80d^{-3/2}$ for $d\ge4$. For an empty arc rotate so the two bonds are consecutive; now $\abs{u_1+u_2}\le4b$ after the possible wrapping allowance. This costs at most $8b/Z$, and the other arc gives the killed bound for $d-2$ (REVIEW13: at most $2d$ placements, integrate $u_2$ on an interval of length $8b$ with density $1/Z$).
+\qedstep{1}
+\pf These calculations fit (1). All applications to circular unions of failures below use tolerances at most $b$ \emph{after} wrapping. No bridge independence after rotation of a selected random extremum is assumed.
+\step{1}{3} Which cuts carry the mass (part (c)).
+\step{2}{1} Consider an arbitrary initial orientation, before choosing a cut. If its two highest vertices are separated by more than $2000L$ and the lowest two midpoints by more than $2000L$, cutting at the highest vertex gives good geometry; its $\pi_i$ is at least $1-d\ee^{-4000L}$, so its weight differs from $1/(2\cosh\upsilon)$ by at most $\ell^{-100}$, by \nref{m-soft} step $\langle1\rangle2$.
+\pf By the definition of good geometry and \nref{m-soft} (1).
+\step{2}{2} All other cuts together have weight at most $\ee^{\abs\upsilon}d\,\ee^{-4000L}$.
+\pf $\mathcal W_i\le\ee^{\abs\upsilon}\pi_i$ (\nref{m-soft} (1)).
+\step{2}{3} Where either separation fails, use (1) and $\sum_i\mathcal W_i\le\mathsf g(\upsilon)$. For $\abs\upsilon>20L$ use the density bound and the integral tail of $\mathsf g$. Divide the rotational estimates by $dI$ and use \nref{m-soft} step $\langle1\rangle1$.
+\pf The pair densities integrate against $\mathsf g$ with total integral below $10$, the large-$\abs\upsilon$ tail is $O((1+20L)\ee^{-20L})$ after normalisation (REVIEW13). The contribution from very large increments can also be estimated directly by $\mathcal W\le1$ before rotating; these errors cost at most $10^{200}L/\ell$ relative to $I$.
+\step{2}{4} Range cuts. For the measure of a range cut the same arguments give an upper and a lower comparison by the reference $I\,\mathsf H_d$, shifting the argument by at most $2\abs\upsilon$ under rotation (pairwise height differences change by at most $\abs\upsilon$, allowing one terminal copy). Every comparison for a subset uses absolute error on the scale $I$.
+\pf As stated; REVIEW13 \S1: ``Rotation changes the range by at most $2\abs\upsilon$ including the terminal copy. The report's allowance $6\abs\upsilon$ for twice the range is sufficient. For a test and its complement the omitted mass is measured on the full $I$ scale.''
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$. This proves the claim of \S4, including the mass bound (2) of \nref{m-soft} after adding the errors there.
+\step{1}{4} The path spectral test uses the edge minimum (part (d)).
+\step{2}{1} On good geometry $R_m(1-d\ell^{-1000})\le\abs{A_d}\le R_m(1+d\ell^{-1000})$, and $\abs{g_0}=1/\abs{u_dA_d}$.
+\pf The series formula for the coupling in \nref{g-path} (a). (REVIEW13: the isolated least midpoint gives one resistance of modulus $R_m$, with total absolute modulus of all others at most $d\ell^{-1000}R_m$.)
+\step{2}{2} $\abs{\log(h/\abs{g_0})-[\upsilon-\min_j(\varsigma_{j-1}+\varsigma_j)]}\le1$, and the bracket differs from twice the height range by at most $2\ell+3\abs\upsilon$.
+\pf By $\langle2\rangle1$. A step has modulus at most $2\ell$ and the maximum is an endpoint. (REVIEW13: if $\varsigma_{\min}$ is the minimum height and $m_{\rm edge}$ the minimum adjacent sum, then $0\le m_{\rm edge}-2\varsigma_{\min}\le2\ell$; since the maximum height is $\max(0,\upsilon)$, $\upsilon-m_{\rm edge}$ differs from twice the range by at most $2\ell+\abs\upsilon$.)
+\step{2}{3} The two endpoint responses in the interior are $u_i(1-A_i/A_d)$ and $(u_i/u_d)A_i/A_d$; the interior Dirichlet inverse has entries $u_iu_jA_{\min(i,j)}(A_d-A_{\max(i,j)})/A_d$.
+\pf After conjugation by the diagonal of the $u_i$, an affine function of $A_i$ carries constant current, and the displayed kernel has unit current jump at its source before undoing the diagonal factors. This calculation is insensitive to the signs of the other bonds.
+\step{2}{4} The response norm is at most $10d\ell^{-480}$ and $\abs{g_0}\norm{G_{\rm int}}\le10d\ell^{-980}$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle3$; including the endpoint factors bounded by $\ell^{20}$ (REVIEW13 \S2).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} Relative gap and row estimates after a congruence (part (e)).
+\step{2}{1} The congruence and the blocks. Eliminate the path interior by the unit triangular congruence of its two response columns. The resulting blocks are $g_0\mathsf M(r)$ up to an overall sign, the interior inverse of $G_{\rm int}$, and the sea. The total congruence differs from the identity by at most $30d\ell^{-480}$.
+\pf Hypothesis of (e), $\langle1\rangle4$ step $\langle2\rangle4$.
+\step{2}{2} The first block has singular values $0$ and $s_\ast=\abs{g_0(r+1/r)}$; the other blocks have singular values exceeding $10s_\ast$.
+\pf For the interior use $\langle1\rangle4$, for the sea use $\abs{g_0}\le2h\ell^{20}$ since at least one bond has a nonpositive midpoint up to $\abs\upsilon$ (in this range there are interior-interior bonds). (REVIEW13: $s_\ast\le4h\ell^{40}\ll h^{1/4}/2$.)
+\step{2}{3} There is exactly one nonzero physical gap of modulus in $[s_\ast/2,2s_\ast]$.
+\pf Multiplication by invertible matrices changes each singular value by factors between the products of their least and their greatest singular values, by the variational characterization (REVIEW13: with $\beta=\norm{C_0-I}\le30d\ell^{-480}$ the factors lie in $[(1-\beta)^2,(1+\beta)^2]$ or their reciprocals).
+\step{2}{4} Residuals. The image of the endpoint direction $(r,-1)/\sqrt{1+r^2}$ has residual at the \emph{signed} companion eigenvalue of the endpoint block bounded by $100d\ell^{-480}s_\ast$. Projection away from the single companion then has norm at most $200d\ell^{-480}$.
+\pf By the spectral theorem. (REVIEW13: with $C_0^t(H-E)C_0=D_0$ and $\phi$ the endpoint companion direction, $(H-E-\lambda_\ast)C_0\phi=\lambda_\ast(C_0^{-t}-C_0)\phi$, and the mark itself is separated from $\lambda_\ast$ by $s_\ast$.)
+\step{2}{5} The actual mark is the normalised image of $(1,r)/\sqrt{1+r^2}$. Both endpoints have residual projections outside the two levels of norms below $\ell^{-450}$, and Cauchy--Schwarz bounds the sum of absolute remaining endpoint products by $\ell^{-900}$.
+\pf By $\langle2\rangle4$.
+\step{2}{6} The companion is the minimiser $k_\ast$ of \nref{b-criteria} (b), and $e_j\le\ell^{-850}$.
+\pf The marked product has modulus at least $\ell^{-21}$ and $\sum_kb_k=0$ (orthogonality), so the companion minimises the signed ratio; REVIEW13 gives defect at most $2\ell^{-879}<\ell^{-850}$.
+\step{2}{7} Display (2).
+\pf By $\langle1\rangle4$ step $\langle2\rangle2$ and $\langle2\rangle3$ above. (REVIEW13: the resistance error contributes at most $1$ in log units, and the factor $\abs{r+1/r}$ and the gap tolerance add at most $\abs\upsilon+\log4$; with $\abs\upsilon\le20L$ this is within $3\ell$.) The bare path uses the same argument with the sea omitted.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$.
+\qedstep{1}
+\pf Parts (a) to (e) are steps $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle3$, $\langle1\rangle4$, $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} In part (c) the report writes that the soft product measure with factor $\mathcal W$ ``has mass within $10^{200}L/\ell$ relative to $I$''; the transcriber reads this as $\bigl|\int\mathcal W\prod\psi(y_i)\dd y_i/I-1\bigr|\le10^{200}L/\ell$ (compare the two bounds of \nref{m-soft} (1), which give the lower bound $I$ by rotation invariance of the product measure). In part (e) the hypothesis ``the physical operator at the mark is congruent to'' is the report's and is not verified in this node; it is verified on the patch of radius $100(d+1)$ in \nref{m-marks}, which cites this node. ``Isolated'' maximum and ``isolated'' least midpoint are used as in the report's step $\langle1\rangle3$: the two highest vertices (the two lowest midpoints) are separated by more than $2000L$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statements are about independent $\psi$-steps (the soft reference) and about the bare path with its endpoint coupling; the sea enters only through the congruence hypothesis of (e). The onset $L\ge10^{10}$ is that of REPORT13 \S2 for the estimates (1) and (3) there.
+\end{remark}

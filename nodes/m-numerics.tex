@@ -1,0 +1,61 @@
+\nodehead{m-numerics}{Why small errors are unavailable at moderate disorder: diagnostics and sampled cells}{numerics}{dictionary}
+\units{$\sigma$-units for the diagnostics ($h=J/\sigma$, $\ell=\log(1/h)$); the sampled cells use $\sigma/J$ as stated}
+\provenance{REPORT13 summary item 4 and \S8 (``Closed-form checks'', ``Exact algebra'', ``Why the small errors are unavailable at moderate disorder'')}{REVIEW13 \S5 and summary table row 4: ``CORRECT. The analytic diagnostics agree with their formulas. The finite-square observations retain their sampled status''}{(i) closed forms evaluated exactly, reproduced by the referee's independent script; (ii) sampled, from EXP1 (open Gaussian squares, float64 diagonalisation); the exact algebra is identities on a rational patch}
+\begin{statement}
+\emph{Status: numerics. Nothing in this node is a proof, a certificate or a bound on the lattice.}
+
+\medskip\noindent\textbf{(i) Analytic diagnostics (exact evaluations of closed forms; not sampled, except the last column of the table, which is marked).} With $\ell=\log(\sigma/J)$, $h=J/\sigma$, $M=1/\sqrt{2\pi}$:
+\begin{itemize}
+\item the \emph{hard-layer fraction} $\min(1,1/\ell)$: the part of the uniform step interval (of width $2\ell$ in log units) lying within one log unit of either edge;
+\item the \emph{walk ratio} $8\sqrt h$: the geometric series used to discard sea bypasses requires $8\sqrt h<1$;
+\item the \emph{base} $4Mh\ell=\sqrt{8/\pi}\,h\ell$;
+\item the \emph{edge weight} $\exp[-(1+h^4)/2]$: the soft density relative to its unnormalised flat interior value at the edge;
+\item the \emph{two-layer probability} $\bigl(\min(1,\ell)/(2\ell)\bigr)^2$: the probability that two independent hard steps lie respectively in the lower and the upper one-unit edge layer (layers of width at most $\ell$); on such layers the adjacent sign-sum factor has argument $h^2\ee^{y_{i+1}-y_i}$ and can reach $\cosh1=1.54308\ldots$ at opposite hard edges.
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+$\sigma/J$ & $\ell$ & hard layer & $8\sqrt h$ & $4Mh\ell$ & edge weight & dom.\ pair/plateau (\emph{sampled}) \\
+6 & 1.7918 & .5581 & 3.2660 & .4765 & .6063 & .67 \\
+4 & 1.3863 & .7213 & 4.0000 & .5531 & .6053 & .51 \\
+3 & 1.0986 & .9102 & 4.6188 & .5844 & .6028 & .24 \\
+2.309 & .8368 & 1 & 5.2648 & .5783 & .5960 & .075 \\
+\end{tabular}
+\end{center}
+Referee's values to more digits (REVIEW13 \S5): at $\sigma/J=6$, hard-layer fraction $.5581106$, walk ratio $3.2659863$, edge weight $.6062967$, two-layer probability $.0778719$ (the report: at least $.077$); at $2.309$ these are $1$, $5.2647532$, $.5959549$, $.25$ (the report: at least $.25$). The two other rows reproduce. Consequences, as read by the report: the geometric series needs $8\sqrt h<1$ and fails in all four cells; the region within one natural log-unit of a step edge occupies more than half of the hard step interval at $\sigma/J=6$ (and all of it at $2.309$); smoothing a layer of this size changes the local weight by order one, even though its relative area vanishes in the theorem; thus there is no small exceptional-set parameter at these disorders and replacing the step width alone addresses neither the multi-level row nor off-axis paths there. The two-layer probability concerns the reference hard steps and is not an estimate of actual marked lattice frequencies.
+
+\emph{Further closed-form evaluations} (all exact, none sampled):
+\begin{itemize}
+\item the leading reference factor $\dfrac{(2MhZ)^d}{\sqrt{d+1}}\cdot\dfrac1d\cdot\dfrac{\pi/2}{\ell\sqrt d}\sqrt{\dfrac3{2\pi}}$, whose normalisation reproduces the prefactor $\sqrt{3\pi/8}=1.085401881837401$ and the soft bulk factor $(2MhZ)^d$ separately;
+\item the half-crossing coefficient $2F^{-1}(1/2)/\sqrt3=1.41276227507677$, with $F^{-1}(1/2)=1.223488\ldots$ (the quartile locations of $F$ are $1.054930$, $1.223488$, $1.420467$);
+\item at $d=\lfloor\ell/100\rfloor$ the excess over the hard-step expression, $\exp[(\log2-\gamma)/200]=1.0005798256\ldots$ ($\simeq1.000580$), which exceeds the truncated-step lower factor $\exp[(\log2-\gamma-E_1(8))/200]=1.000579637174918$ of \texttt{w-correction} by $\exp[E_1(8)/200]$;
+\item the upper cyclic envelope $\mathsf g(\upsilon)=\upsilon/\sinh\upsilon$ integrates to $\pi^2/2$ (expand $1/\sinh\upsilon=2\sum_{n\ge0}\ee^{-(2n+1)\upsilon}$ for $\upsilon>0$ and sum the inverse odd squares); the localisation of the cut at the unique maximum recovers the smaller integral $\pi/2$.
+\end{itemize}
+\emph{Exact algebra} (identities, not inequalities): the author's script \texttt{theory/large\_t/scratch13/check.py} verified the cyclic formula for both signs of terminal displacement, both endpoint responses and every entry of the signed Dirichlet inverse on a prescribed path, and the column recursion and flux identity at three cuts of an open $7\times3$ patch, in exact complex rational arithmetic at a specified nonreal energy; the referee's script \texttt{theory/large\_t/review13\_scratch/check\_exact.py} checked the triangular slopes and endpoint rows with symbolic segment potentials on a deterministic rational open patch and the fixed-$h$ threshold inequalities, and evaluated the constants above. The patch computations check algebraic identities only.
+
+\medskip\noindent\textbf{(ii) Sampled cells (sampled evidence, from EXP1, \texttt{theory/large\_t/EXP1.md}).} EXP1 diagonalised $H=-A+\sigma\,\diag(g)$ in float64 on odd-sided open squares with the launch site at the centre and independent standard Gaussian site variables, averaged the four half-planes at distance $d$ for each field, estimated $f_d(T)$ as the sample mean Ces\`aro population over the sample mean diagonal-ensemble population, and used $2400$ bootstrap resamples (bootstrap floor $1/2401$), resampling blocks of four fields at $\sigma/J=6,4,3$ and single fields at $2.309$.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+$\sigma/J$ & side & fields & last precise $d$ (SE $\le10\%$) \\
+6 & 33 & 1024 & 10 \\
+4 & 43 & 512 & 16 \\
+3 & 53 & 240 & 19 \\
+2.309 & 81 & 40 & 26 \\
+\end{tabular}
+\end{center}
+The sampled quantities of REPORT13 \S8 are:
+\begin{itemize}
+\item the mean magnitude of the dominant pair divided by the ensemble plateau at the last precise distance, $.67$, $.51$, $.24$, $.075$ in descending disorder order (last column of the table in (i)): the dominant pair is that of the Gram matrix of the site vectors $(u_i(o)u_i(x))_i$ for the half-plane, weighted by the plateau of each field;
+\item the quartile-width tests reject the median-fitted Brownian-bridge curve at the bootstrap floor $1/2401$ in each of the four cells;
+\item at $\sigma/J=6$, the median-only fits over $d=4$--$10$ could not distinguish the four candidate laws (logarithm, cube root, square root, linear);
+\item at $2.309$, on the $40$ matched fields, changing the side from $65$ to $81$ changed the $d=26$ plateau by $61.3\pm5.0$ percent of the side-$65$ mean (and the $d=20$ plateau by $24.0\pm2.3$ percent, EXP1).
+\end{itemize}
+\emph{What the data do not show.} These are findings on finite open squares with one sample per cell. The dominant-pair statistic is for the half-plane Gram sum and is not identical to the single-landing, marked defect $e_j$ of \texttt{b-criteria}; neither statistic by itself separates the effects of soft edges, transverse routes and the finite boundary in the sampled curve. They are no evidence about the lattice asymptotics and give no certificate; sampling errors are conditional on the fields observed and the specified patch.
+\end{statement}
+\begin{remark}
+\emph{Check.} Separate (i) from (ii): every number in the table of (i) except the last column is an exact evaluation of the displayed formula, reproduced by the referee (all four rows; REVIEW13 \S5); the last column is sampled and agrees with EXP1 as the referee confirmed. The transcriber re-evaluated the formulas of the first five columns and the constants $1.0005798256\ldots$, $1.000579637\ldots$, $1.41276227507677$ and $\int\mathsf g=\pi^2/2$ independently and obtained the stated values (to the digits printed).
+\end{remark}
+\begin{remark}
+\emph{Scope.} Two-site or three-site systems do not occur. The diagnostics explain why the proof estimates of \nref{m-marks} (small exceptional-set parameter, sea bypass series) are unavailable at $\sigma/J\le6$; they do not say anything about the true behaviour of the lattice at those disorders.
+\end{remark}

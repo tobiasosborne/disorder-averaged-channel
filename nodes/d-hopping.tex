@@ -1,0 +1,101 @@
+\nodehead{d-hopping}{Channel expansions at fixed hopping time with coherences}{accepted}{dictionary}
+\units{physical units; $a=Jt$ or $a=JT$ (the hopping time), $u=\sigma t$ and $x=\sigma T$ (the disorder times), $h=J/\sigma$, so that $a=hu$ or $a=hx$}
+\provenance{REPORT17 \S6 statement and displays (10), (11), (12), (13) (definition of $A_z$), steps $\langle1\rangle1$ to $\langle1\rangle5$, the first half of $\langle1\rangle6$, and $\langle1\rangle10$; summary item 3}{REVIEW17 summary table item 3: ``CORRECT''; \S4 ``Steps 6.9--6.10 and 6.6'' (shrinking windows), \S5 ``Steps 6.1--6.3'', ``Steps 6.4--6.5''; third accepted statement (\S8 item 5)}{exact $3\times3$ patch algebra of the edge formula for $C=-2$, $P=5$, $H_1=3$ and the falling-factorial coefficients through degree $9$ (author script and referee script); the power-series proof of the Fourier identity of step $\langle1\rangle4$ in REVIEW17 \S5; identities only, no estimate of a disorder average}
+\begin{statement}
+Let $h=J/\sigma>0$ and let $\mathcal J_0,\mathcal J_1$ be the Bessel functions of the first kind. For $a>0$ put
+\[
+ \mathfrak p(a)=\sqrt\pi\int_0^a\mathcal J_0(2z)\,\dd z,\qquad\mathfrak c(a)=-\tfrac{\sqrt\pi}{2}\mathcal J_1(2a),\qquad\mathfrak g(a)=\tfrac{\sqrt\pi}{2}\mathcal J_0(2a).
+\]
+With $I_e,X_e,Z_e$ and $[V,W]_{\mathrm{lr}}$ as in \nref{d-plateau}, $\Delta$ and $\id$ as in \nref{d-structure}, define the signed edge map
+\begin{equation*}
+ L_a=\sum_e\bigl\{\mathfrak c(a)[I_e,I_e]_{\mathrm{lr}}-(\mathfrak c(a)+\mathfrak p(a))[Z_e,Z_e]_{\mathrm{lr}}+\mathfrak p(a)[X_e,X_e]_{\mathrm{lr}}+\ii\mathfrak g(a)\bigl([X_e,I_e]_{\mathrm{lr}}-[I_e,X_e]_{\mathrm{lr}}\bigr)\bigr\}. \tag{1}
+\end{equation*}
+Put $w=\operatorname{erfc}(a/h)$ and
+\begin{equation*}
+\begin{split}
+ B_2(a)&=20\sum_{k\ge2}(k+1)^5\,8^ka^{k-2}/k!,\\
+ r(a,h)&=h^2B_2(a)+40a\,\ee^{-a^2/(4h^2)}\\
+ &\quad+8h\sqrt\pi\Bigl[a\bigl(h^2/8+w/2\bigr)+\bigl(ah^2/2+h/\sqrt\pi\bigr)+\bigl(h^2/2+w\bigr)/2\Bigr],
+\end{split} \tag{2}
+\end{equation*}
+\begin{equation*}
+ A_a=8\bigl(\abs{\mathfrak c(a)}+\mathfrak p(a)+\abs{\mathfrak g(a)}\bigr). \tag{3}
+\end{equation*}
+The statements hold on the lattice and, with the same constants and $\Delta$, $\id$ restricted, on every finite induced Dirichlet patch (all edge sums and shifts restricted to existing sites and edges).
+\begin{enumerate}
+\item[(a)] (Instantaneous expansion.) With $a=Jt$,
+\begin{equation*}
+ \Phi_t=\Delta+\ee^{-(a/h)^2}(\id-\Delta)+hL_a+R_a,\qquad\norm{R_a}_\diamond\le r(a,h). \tag{4}
+\end{equation*}
+\item[(b)] (Window expansion.) With $a=JT$,
+\begin{equation*}
+ \bar\Phi_T=\Delta+hW_a+\bar R_a',\qquad W_a=\tfrac{\sqrt\pi}{2a}(\id-\Delta)+a^{-1}\!\int_0^aL_z\,\dd z, \tag{5}
+\end{equation*}
+\[
+ \norm{\bar R_a'}_\diamond\le a^{-1}\!\int_0^ar(z,h)\,\dd z+\frac2a\int_a^\infty\ee^{-(z/h)^2}\,\dd z .
+\]
+For a matrix unit $E_{ij}$ with $i\ne j$ non-neighbouring only the scalar multiple $\frac{\sqrt\pi}{2a}E_{ij}$ contributes to $W_a$. For neighbouring $i,j$, $L_z(E_{ij})=(2\mathfrak c+\mathfrak p)E_{ij}+\mathfrak pE_{ji}+\ii\mathfrak g(\mathcal P_j-\mathcal P_i)$ with the functions evaluated at $z$; in particular a finite window can convert a coherence into populations.
+\item[(c)] (Orders.) At each fixed $a>0$, $\norm{R_a}_\diamond$ and $\norm{\bar R_a'}_\diamond$ are $o(h)$ as $h\downarrow0$; in particular the window integral of the term $40z\ee^{-z^2/(4h^2)}$ is at most $80h^2/a$. The expansions are uniform in the size of the patch.
+\item[(d)] (Norm of the edge map.) $\norm{L_a}_\diamond\le A_a$, and $\mathfrak p(a)\ge0$.
+\item[(e)] (Microscopic windows.) With $\Phi^{J=0}_t$ the channel at $J=0$ ($\Phi^{J=0}_t=\Delta+\ee^{-(\sigma t)^2}(\id-\Delta)$), $\norm{\Phi_t-\Phi^{J=0}_t}_\diamond\le8Jt$. For $x=\sigma T$ fixed, $\norm{\bar\Phi_T-\Delta-q_x(\id-\Delta)}_\diamond\le4hx$, with $q_x=x^{-1}\int_0^x\ee^{-s^2}\dd s$, and on the lattice $\norm{\id-\Delta}_\diamond=2$ (on a patch of $N$ sites $2(1-1/N)$). Hence on the lattice, $\bigl\lvert\norm{\bar\Phi_T-\Delta}_\diamond-\sqrt\pi\operatorname{erf}(x)/x\bigr\rvert\le4hx$, the value at $x=0$ being $2$ by continuity; this supremum is approached without a reference.
+\item[(f)] (Shrinking hopping windows.) As $h\downarrow0$ with $a=JT\to0$, put $x=a/h$. Then $\norm{\bar\Phi_T-\Delta-q_x(\id-\Delta)}_\diamond$ is at most the smaller of $4a$ and $h\,a^{-1}\!\int_0^aA_z\,\dd z+a^{-1}\!\int_0^ar(z,h)\,\dd z$, and on the lattice $\norm{\bar\Phi_T-\Delta}_\diamond\sim2q_x$ throughout $JT\to0$ (that is, the ratio tends to $1$). Diffuse unassisted pure states approach the norm $2q_x$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The Dyson expansion around the diagonal group and the phase average (REPORT17 step 6.1).
+\pf Expand the unitary in ordered hopping times around the diagonal group. For each pair of walk shapes of lengths $n,m$ at total length $k=n+m$, the phases average to $\exp[-u^2\norm{l-l'}_2^2/2]$, where the residence times $l,l'$ are fractions with each branch summing to one and $u=a/h$. The signs are $\ii^n(-\ii)^m$; the magnitude coefficient is $a^k$ times integration over the two ordered unit simplices, of volume $1/(n!m!)$. The strong Dyson expansion holds by bounded hopping, also for the unbounded diagonal multiplication operator; the integrated terms converge by the bound $(8a)^k/k!$ for the two operator series before taking expectation, which also allows all regroupings on finite time intervals. Zero hops give exactly $\Delta+\ee^{-u^2}(\id-\Delta)$.
+\step{1}{2} Pairs with a connected union of at least three sites, and disjoint pairs (REPORT17 step 6.2).
+\step{2}{1} Intersecting visited sets with at least three sites in the union.
+\pf For a fixed pair of shapes there are at most $(k+1)^2$ relative starting offsets for which the visited sets meet. For each intersecting offset with at least three sites in the union, the jump-time derivatives of $l-l'$ are signed differences of adjacent unit vectors and span dimension at least two (the union is connected); choose two columns and two site rows with a nonzero integer determinant. For fixed other times integrate these two times over the full real plane, bounding the Gaussian integral by $2\pi/u^2$, even with a nonzero affine shift. The remaining ordered-simplex volume is at most $k^2/(n!m!)$, since at most two ordered variables were removed. The offset multiplier has diamond norm one or less. Valid shapes in a patch impose additional independent input-site masks on each branch, which cost at most one.
+\step{2}{2} Disjoint visited sets.
+\pf The phase integral is independent of the offset, and $\norm{l-l'}^2\ge1/(k+1)$ by Cauchy--Schwarz (the signed masses have total absolute mass two on at most $k+2$ sites). This multiplier costs at most $1+(k+1)^2$ (all offsets minus the intersecting ones). Bound its Gaussian by $2(k+1)/u^2$ for $k\ge2$, and for $k=1$ by $\ee^{-u^2/4}$.
+\step{2}{3} Summation.
+\pf Summing $4^k/(n!m!)$ over $n+m=k$ gives $8^k/k!$. The combined costs fit $h^2B_2(a)+40a\,\ee^{-u^2/4}$, with $B_2$ as in (2) (at $k\ge2$, $20(k+1)^5$ after taking out $1/u^2$; at $k=1$ the disjoint estimate costs $40a\,\ee^{-a^2/(4h^2)}$). The scope here is bounded hopping times; this is not an all-time absolute bound on animals.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The one-edge pairs and the norm of the edge map (REPORT17 step 6.3).
+\step{2}{1} Exactness of the grouping on one edge.
+\pf The remaining positive-length pairs have intersecting supports whose union is one edge. Summing the exact two-site conjugation minus its zero-hop conjugation on that edge includes also disjoint pairs within the edge with positive hop count only if a hopping path avoids the other branch; this is impossible, since a hopping path confined to the edge visits both endpoints. Thus the grouping is exact on the full lattice.
+\step{2}{2} The two-dimensional edge block.
+\pf Strip the common scalar potential. With $z=(v_i-v_j)/(2h)$ the propagator is $cI_e+\ii dX_e-\ii zdZ_e$ with $c=\cos(a\sqrt{1+z^2})$, $d=\sin(a\sqrt{1+z^2})/\sqrt{1+z^2}$. The density of $z$ is $(h/\sqrt\pi)\ee^{-h^2z^2}$. Odd terms vanish. The edge map has the form (1) with coefficients $\E(c^2-\cos^2(az))$, $\E d^2$, $\E cd$ in place of $h\mathfrak c$, $h\mathfrak p$, $h\mathfrak g$; the coefficient of $[Z_e,Z_e]_{\mathrm{lr}}$ follows by trace preservation (minus the sum of the first two).
+\step{2}{3} Norms.
+\pf Each sum over edges of left--right maps involving $I_e,X_e,Z_e$ has diamond norm at most four by Stinespring Cauchy--Schwarz, since each family has column norm at most two ($\sum_eI_e^\ast I_e$ etc. have norm at most $4$). Hence $\norm{L_a}_\diamond\le4\abs{\mathfrak c}+4\abs{\mathfrak c+\mathfrak p}+4\mathfrak p+8\abs{\mathfrak g}\le A_a$, and coefficient errors propagate with a factor at most eight times their absolute sum. Also $\mathfrak p(a)\ge0$ (step $\langle1\rangle5$ below).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The Fourier identity for the regulated integrals (REPORT17 step 6.4).
+\step{2}{1} The identity.
+\pf Let $Y\sim N(0,2h^2)$ and $v=2a$ in this step only. Fourier transformation in the space variable gives
+\[
+ \frac1h\,\E_z\frac{\sin(v\sqrt{1+z^2})}{\sqrt{1+z^2}}=\sqrt\pi\,\E_Y\,\one_{\abs Y<v}\,\mathcal J_0\bigl(\sqrt{v^2-Y^2}\bigr).
+\]
+\step{2}{2} Verification.
+\pf The function $\tfrac12\one_{\abs y<v}\mathcal J_0(\sqrt{v^2-y^2})$ has Fourier transform $\sin(v\sqrt{1+z^2})/\sqrt{1+z^2}$, with forward transform $\int\ee^{-\ii zy}\,\dd y$. In characteristic coordinates $v\pm y$ the Bessel series has terms $(-1)^j[(v+y)(v-y)/4]^j/(j!)^2$; applying $4\partial_{v+y}\partial_{v-y}+1$ cancels consecutive terms in the cone, and all positive powers vanish on its sides with zero tangential derivative there. The constant term gives the wave initial data, value zero and initial derivative $\delta_0$ (test the interval of width $2v$). Fourier transformation hence solves the scalar oscillator with those data. Pairing with the normalised Gaussian in $y$ proves the identity. Differentiating the difference with the mass-zero formula cancels the boundary deltas and leaves $-v\mathcal J_1(\sqrt{v^2-Y^2})/\sqrt{v^2-Y^2}$ in the cone.
+\step{2}{3} Independent check by series.
+\pf (REVIEW17 \S5.) Multiplying the series for $\cos(zy)$ and $\mathcal J_0(\sqrt{v^2-y^2})$, the coefficient of $(-1)^{j+m}v^{2(j+m)+1}z^{2m}$ in the half-integral over $[-v,v]$ is $\binom{j+m}{j}/(2(j+m)+1)!$, by $\int_0^1(1-u^2)^ju^{2m}\dd u=2^jj!/\prod_{k=0}^j(2m+2k+1)$ and integration by parts; the series converge absolutely on bounded ranges, and their sum is $\sin(v\sqrt{1+z^2})/\sqrt{1+z^2}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} The interior kernels, the coefficients $\mathfrak c,\mathfrak p,\mathfrak g$ and the errors (REPORT17 step 6.5).
+\step{2}{1} The coefficients.
+\pf The interior kernels at $Y=0$, multiplied by $\sqrt\pi/2$ with the indicated sign, give $\mathfrak g$ and $\mathfrak c$. The $a$-derivative of $\E d^2$ is $2\E cd$, yielding $\mathfrak p$; the positive integral $\mathfrak p(z)=\pi^{-1/2}\int_{\R}\sin^2(z\sqrt{1+y^2})/(1+y^2)\,\dd y>0$ for $z>0$ by dominated convergence in the regulated formula.
+\step{2}{2} Errors in the coefficients.
+\pf After division by $h$ the errors are bounded, for $\mathfrak g$, $\mathfrak c$, $\mathfrak p$ respectively, by $\sqrt\pi(h^2/2+w)/2$, $\sqrt\pi a(h^2/8+w/2)$ and $\sqrt\pi(ah^2/2+h/\sqrt\pi)$. Indeed $\abs{\mathcal J_0}\le1$ by the circle integral and $\mathcal J_1(z)/z=\int_0^1t\mathcal J_0(tz)\,\dd t$ by the Bessel series; thus $\abs{\dd\mathcal J_0/\dd(z^2)}\le1/4$ and $\abs{\dd(\mathcal J_1(z)/z)/\dd(z^2)}\le1/16$ by differentiation under that integral. Use $\E Y^2=2h^2$, $\Prob(\abs Y\ge2a)=w$ and $\int_0^\infty\operatorname{erfc}(a/h)\,\dd a=h/\sqrt\pi$.
+\step{2}{3} Assembly.
+\pf Step $\langle1\rangle3$ bounds the combined norm by eight times the sum of the coefficient errors. Integrating gives (4), (5) and (2), including the correction for extending the zero-hop Gaussian integral to infinity, of norm at most $(2/a)\int_a^\infty\ee^{-(z/h)^2}\dd z$. Applying the resulting edge map to a bond coherence gives the two coherence terms and $\ii\mathfrak g(\mathcal P_j-\mathcal P_i)$ with the stated sign; for other off-diagonal entries only the bare identity coefficient contributes at this order in the window. All bounds hold uniformly over induced patches and are $o(h)$ at each fixed $a>0$ (the window integral of the term $40z\ee^{-z^2/(4h^2)}$ is at most $80h^2/a$).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove (a), (b), (c) and the first part of (d); (d) is step $\langle1\rangle3$ combined with $\mathfrak p\ge0$.
+\step{1}{6} Microscopic windows (first half of REPORT17 step 6.6).
+\pf At fixed $x=\sigma T$, Duhamel gives $\norm{\Phi_t-\Phi^{J=0}_t}_\diamond\le8Jt$, hence $4hx$ after averaging. On the lattice $\norm{\id-\Delta}_\diamond=2$: contractivity gives the upper bound and a uniform pure vector on $n$ sites gives $2(1-1/n)$ (for a patch of $N$ sites the same pure-state test gives $2(1-1/N)$; REVIEW17 \S4: pinching dominates $\varrho/N$ by averaging $N$ diagonal phase conjugations). Thus the finite-window leading constant is $2x^{-1}\int_0^x\ee^{-z^2}\dd z=\sqrt\pi\operatorname{erf}(x)/x$. This supremum is approached without a reference.
+\step{1}{7} Shrinking hopping windows (REPORT17 step 6.10).
+\pf For $a=JT\to0$ keep the exact time-averaged zero-hop coefficient $q_x$ with $x=a/h$. The error in $\bar\Phi_T-\Delta-q_x(\id-\Delta)$ is bounded by the smaller of $4a$ and $h\,a^{-1}\int_0^aA_z\,\dd z+a^{-1}\int_0^ar(z,h)\,\dd z$, by steps $\langle1\rangle5$ and $\langle1\rangle3$ (steps 5 to 7 of the report, of which the part on $A_z$ is (d)). If $x\le1$ the leading norm is $2q_x\ge2/\ee$ and $4a\to0$. If $x\ge1$ then $q_x\ge1/(\ee x)$, while the second bound divided by $q_x$ tends to zero: $\mathfrak p,\mathfrak c,\mathfrak g$ are bounded on $[0,1]$, $hx=a$, the $40z$ term costs at most $80h^2/a$, and all the remaining terms follow immediately from (2) with $w\le1$ and $B_2(z)\le B_2(1)$. Thus $\norm{\bar\Phi_T-\Delta}_\diamond\sim2q_x$ throughout $JT\to0$; diffuse unassisted pure states approach this leading norm (step $\langle1\rangle6$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The expansions are for bounded hopping times: the Dyson bound $(8a)^k/k!$ is used, and the report notes that this is not an all-time absolute bound on animals. At fixed positive $a$ both errors are $o(h)$. The growing-window range $JT\to\infty$ is in \nref{d-windows}; the composition of two channels in \nref{d-composition}. The coefficient $2$ in (e), (f) is specific to the infinite lattice. The norm $\norm{W_a}_\diamond$ is not computed here; it is the variational constant of \nref{d-constants}, in which this node's $W_a$ is the map $\mathcal D=W_a$. Part (f) is stated for $h\downarrow0$ together with $a\to0$ (the statement of REPORT17 \S6 step 10 is written for $a=JT\to0$ in the same sense).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The node writes $\mathfrak p,\mathfrak c,\mathfrak g$ for the report's $P,C,H_1$ and $\mathcal J_0,\mathcal J_1$ for its Bessel functions $J_0,J_1$ (\texttt{consolidation/rename/d.md}). Two of the statements are assembled from sentences of the report and the referee rather than displayed there: (d) is the bound $\norm{L_a}_\diamond\le A_a$ used in REPORT17 step 6.7 (the definition of $A_z$ is display (13) of the report) and verified in REVIEW17 \S5 (``Every fixed sum over edges \dots has diamond norm at most four \dots factor at most eight''); the positivity $\mathfrak p\ge0$ is the report's ``$P(z)\ge0$ by the positive integral limit'' in step 6.7. The assignment of the three error terms in step $\langle2\rangle2$ of $\langle1\rangle5$ to $\mathfrak g,\mathfrak c,\mathfrak p$ follows REVIEW17 \S5 (``errors in $C,H_1$ \dots of $\sqrt\pi a(h^2/8+w/2)$ and $\sqrt\pi(h^2/2+w)/2$''; the third for $P$). In (f) the statement ``second bound divided by $q_x$ tends to zero'' requires $h\to0$ as well; this is the transcriber's reading of the report's ``$JT\to0$'' (it holds as $h\downarrow0$ and $a\to0$ together; the report does not say how the two limits are taken).
+\end{remark}
+\begin{remark}
+\emph{Check.} Identities only. The exact $3\times3$ patch computation (81 matrix units, 12 edges) checks the full edge formula for $\mathfrak c=-2$, $\mathfrak p=5$, $\mathfrak g=3$ against its separate population, coherence and current actions and the zero trace of each correction; the same script checks the falling-factorial coefficients $b_j=(1,31,90,65,15,1)$ through degree $9$ of $(k+1)^5$ (used in \nref{d-windows}). The Fourier identity of step $\langle1\rangle4$ was checked by the referee through a power-series computation and against the Klein--Gordon kernel formula of Aimi et al.; no estimate of a disorder average is inferred from any of these.
+\end{remark}

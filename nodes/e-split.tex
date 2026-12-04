@@ -1,45 +1,53 @@
-\nodehead{e-split}{Fixed-b bound on the variance-split bridge series}{draft}{\nref{e-front}, \nref{x-pl-ko}}
+\nodehead{e-split}{Fixed-b bound on the variance-split bridge series}{accepted}{\nref{e-front}}
 \units{physical units; $\mathsf b=\sigma^2t^2$ dimensionless}
-\provenance{REPORT sec.\ 8, item 1 and summary line 11}{not refereed}{none specific}
+\provenance{REPORT sec.\ 8, item 1 and summary line 11; repairs of \texttt{theory/large\_t/REVIEW\_D3.md}, section e-split}{\texttt{REVIEW\_D3.md}: accept after repair (repairs transcribed; not refereed again)}{none specific; the referee's derivation is an analytic estimate}
 \begin{statement}
 Let $\mathsf b=\sigma^2t^2$ be held fixed (for example $\mathsf b=3$) while $t\to\infty$, $\sigma=\sqrt{\mathsf b}/t$.
 
-\medskip\noindent(a) \emph{Weak-disorder block bound at fixed $\mathsf b$.} The error bound \nref{e-front}~(2) is $O_{\mathsf b}(t^{-1}\log^2t)$, hence small compared with the first correction, of order $a^{-2/3}$, in the Airy expansion \nref{e-front}~(3).
+\medskip\noindent(a) \emph{Weak-disorder block bound at fixed $\mathsf b$.} The error bound \nref{e-front}~(2), which holds for all $t>0$ and $\sigma\ge0$, with $\sigma=\sqrt{\mathsf b}/t$ has the two terms $\mathsf b\log^2(2+t)/t$ and $\mathsf b^{3/2}\log(2+t)/t$ (up to the constant $c_J$). For fixed $J,\mathsf b$ the sum is $o((Jt)^{-2/3})$. The comparison is with the scale of the second coefficient in the Airy expansion \nref{e-front}~(3), which may depend on $z$.
 
-\medskip\noindent(b) \emph{Variance-split series.} Consider the Ku\v{r}e\v{c}i\'c--Osborne variance-split family with parameter $\mu$ of \nref{x-pl-ko} (the register entry PL-7), expanded as follows: the site measurements of PL-10 are expanded with dimensionless rate $(1-\mu)\mathsf b$, and the static potential of variance $\mu\sigma^2$ is expanded by Wick contraction inside the ordered flights. Then, at fixed $\mathsf b$ and independently of the hopping time:
+\medskip\noindent(b) \emph{Variance-split series.} Consider the Ku\v{r}e\v{c}i\'c--Osborne variance-split family with parameter $\mu$ (the register entry PL-7 of the project record), expanded as follows: in fractional time let $P$ be site pinching, $Q=I-P$ and $\eta=(1-\mu)\mathsf b$; for real $0\le\mu\le1$ put
+\[
+\mathcal F(\mu,t)=\E\exp\!\bigl[-\ii t\operatorname{ad}(H_0+\sqrt\mu\,V)-\eta Q\bigr],\qquad H_0=-JA,\tag{1}
+\]
+the site measurements being expanded with dimensionless rate $(1-\mu)\mathsf b$, and the static potential of variance $\mu\sigma^2$ by Wick contraction inside the ordered flights. The absolute sums and the Taylor tail are bounded in the operator norm on trace class induced by the trace norm, uniformly in volume. Then, at fixed $\mathsf b$ and independently of the hopping time:
 \begin{itemize}
-\item the absolute static sum is at most $\exp(2\lvert\mu\rvert\mathsf b)$;
+\item the absolute static sum is at most $\exp(2\lvert\mu\rvert\mathsf b)$ (degree $n$ at most $(2\lvert\mu\rvert\mathsf b)^n/n!$, odd degrees vanishing);
 \item the measurement sum adds at most the factor $\exp[(\lvert1-\mu\rvert-1+\re\mu)\mathsf b]$, including its scalar attenuation;
 \item the sums are entire functions of $\mu$, and on $\lvert\mu\rvert=r>1$ their product is bounded by $\ee^{4r\mathsf b}$;
-\item by Cauchy's estimate, the Taylor tail after order $K$, evaluated at $\mu=1$, is bounded by $\ee^{4r\mathsf b}\,r^{-K}/(r-1)$ for every $r>1$.
+\item by Cauchy's estimate, the Taylor tail after order $K$, evaluated at $\mu=1$, is bounded by $\ee^{4r\mathsf b}\,r^{-K}/(r-1)$ for every $r>1$; for fixed $\mathsf b,r$ and $K\ge(2/3+\varepsilon)\log t/\log r$ it is $o(t^{-2/3})$.
 \end{itemize}
-The report does not name the norm of these bounds; its argument uses trace-norm contractions for the clean propagators and the site pinchings and norm-one left and right unitary shifts.
+The series has the factor $\exp[-(1-\mu)\mathsf b\int\abs{\chi}^2/2-\mu\mathsf b\abs{u}^2/2]$ on a finite pair of words, agrees word by word with the bridge Gaussian expectation with coupling $\sqrt{\mu\mathsf b}$ and the full diagonal attenuation, and so its Taylor coefficients are those of that bridge expansion; at $\mu=1$ it is the actual Gaussian channel. The entire object is the operator-valued series; the absolute-sum bounds are real-valued majorants. This places no requirement on a hopping series in $Jt$.
 \end{statement}
 \begin{proof}
 \step{1}{1} The block bound at fixed $\mathsf b$ (a).
-\pf Insert $\sigma=\sqrt{\mathsf b}/t$ in the bound \nref{e-front}~(2) (the weak-disorder large-time regime of \nref{e-front}); this gives $O_{\mathsf b}(t^{-1}\log^2t)$, which is small compared with the second term of \nref{e-front}~(3), of order $a^{-2/3}$.
-\step{1}{2} The expansion of the variance-split family.
-\step{2}{1} Insertions.
-\pf Each paired momentum insertion has a normalised momentum integral, two choices of branch per vertex, and norm-one left and right unitary shifts. Each intervening clean propagator and each site pinching is a trace-norm contraction.
+\pf The block argument of \nref{e-front} (b) holds for all positive $t,\sigma$, including $\sigma=\sqrt{\mathsf b}/t$. Its two terms become $\mathsf b\log^2(2+t)/t$ and $\mathsf b^{3/2}\log(2+t)/t$. For fixed $J,\mathsf b$ the sum is $o((Jt)^{-2/3})$.
+\step{1}{2} The expansion of the variance-split family (1).
+\step{2}{1} Measurement vertices.
+\pf The term $-\eta I$ gives the common scalar $\ee^{-\eta}$, and the remaining measurement vertices insert $\eta P$ at ordered times.
 \step{2}{2} Static vertices.
-\pf For a prescribed set of measurement times, inserting $2n$ disorder vertices over the entire time interval gives a total time-simplex volume $1/(2n)!$, with $(2n-1)!!$ contractions. Thus the absolute static sum is at most $\exp(2\lvert\mu\rvert\mathsf b)$.
-\step{2}{3} Measurement sum.
-\pf The measurement sum adds at most $\exp[(\lvert1-\mu\rvert-1+\re\mu)\mathsf b]$, including its scalar attenuation.
-\step{2}{4} Norm estimates.
-\pf These norm estimates can first be made on periodic squares, with constants independent of size, and then passed to fixed-time local observables (stated in the report as the route; not carried out in detail).
+\pf The flight potential is shared across all intervals. Expand it into left and right multiplications at static vertices. Wick pairing on a periodic square uses the normalised Fourier sum for $\delta_{xy}$, giving, for each pair, multipliers $W(k)$ and $W(-k)$, where $W(k)\lvert x\rangle=\ee^{\ii k\cdot x}\lvert x\rangle$. Both left and right unitary multiplications, the clean flights and $P$ have trace-norm operator bound one.
+\step{2}{3} Degree-$n$ bound.
+\pf For each fixed measurement schedule, the allocations of $2n$ ordered static vertices to its intervals partition the whole ordered $2n$-simplex. The absolute bound at degree $n$ is therefore
+\[
+2^{2n}\lvert\mu\mathsf b\rvert^n\,\frac{(2n-1)!!}{(2n)!}=\frac{(2\lvert\mu\rvert\mathsf b)^n}{n!}.
+\]
+Odd degrees vanish. Summing over $k$ measurement vertices supplies $\ee^{-\re\eta}\sum_{k\ge0}\lvert\eta\rvert^k/k!$, giving the stated measurement factor.
+\step{2}{4} Passage to $\Z^2$ and identification.
+\pf On $\Z^2$ use the normalised torus integral for the same covariance. The $W(k)$ are strongly continuous and act continuously on each trace-class input in trace norm; the order-wise integrals are thus defined on trace class and satisfy the same bounds. One can identify the infinite-lattice expansion directly on matrix elements of finitely supported inputs by expanding each clean hop in the terms just described; this extra expansion costs at most $\ee^{8a}$ ($a=Jt$) for the matrix-unit paths and is summable at fixed $t$. A finite pair of words has the factor $\exp[-(1-\mu)\mathsf b\int\abs{\chi}^2/2-\mu\mathsf b\abs{u}^2/2]$: the scalar $-\eta Q$ acts as $-\eta$ precisely off the diagonal, where $\abs{\chi}^2=2$, and the static Gaussian average gives the second term. Since the series is locally uniformly absolutely convergent in $\mu$, this factor also identifies the entire continuation. Equality for general trace-class inputs follows by density of finite matrices and the norm bound. It agrees word by word with the bridge Gaussian expectation with coupling $\sqrt{\mu\mathsf b}$ and the full diagonal attenuation, so its Taylor coefficients are those of that bridge expansion; at $\mu=1$ it is the actual Gaussian channel.
 \qedstep{2}
-\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ for the two sums; $\langle2\rangle4$ for the norm.
+\pf Sub-steps $\langle2\rangle1$ to $\langle2\rangle4$.
 \step{1}{3} Entire in $\mu$ and the Cauchy estimate.
-\pf The sums are entire in $\mu$. On $\lvert\mu\rvert=r>1$ their product is bounded by $\ee^{4r\mathsf b}$. Cauchy's estimate bounds the Taylor tail after order $K$, evaluated at $\mu=1$, by $\ee^{4r\mathsf b}r^{-K}/(r-1)$.
+\pf On $\lvert\mu\rvert=r>1$, $2\lvert\mu\rvert+\lvert1-\mu\rvert-1+\re\mu\le4r$. Cauchy's estimate for the coefficient of order $k$ is $\ee^{4r\mathsf b}r^{-k}$, and summing $k\ge K+1$ gives $\ee^{4r\mathsf b}r^{-K}/(r-1)$. For fixed $\mathsf b,r$, taking $K\ge(2/3+\varepsilon)\log t/\log r$ gives $o(t^{-2/3})$. This proves the matching statement for the fixed-$\mathsf b$ scaling and places no requirement on a hopping series in $Jt$.
 \qedstep{1}
 \pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
 \end{proof}
 \begin{remark}
-\emph{Not refereed.} The whole of REPORT sec.\ 8.1 was not reviewed. The report writes ``the error bound (6) is then $O_b(t^{-1}\log^2t)$'' without displaying the substitution, and does not state which norm the bounds of (b) are in beyond the contraction properties listed; this is transcribed as it is.
+\emph{Repair.} Referee report \texttt{theory/large\_t/REVIEW\_D3.md}, section e-split: verdict ACCEPT AFTER REPAIR; ``both majorants and the Cauchy tail hold in induced trace norm; the infinite-lattice construction and its relation to the bridge Taylor series need to be supplied''. Applied: the norm sentence is replaced as the referee wrote it (statement (b)); the construction of the series, the degree-$n$ bound, the passage to $\Z^2$ and the identification with the bridge expansion are supplied (steps $\langle1\rangle2$, sub-steps $\langle2\rangle1$ to $\langle2\rangle4$); the Cauchy estimate and the choice of $K$ are in step $\langle1\rangle3$; the substitution of (a) is in step $\langle1\rangle1$. The referee notes that the node's use of the front estimate requires it for a time-dependent $\sigma$ outside the front theorem's stated $\alpha<1$ regime; the estimate itself has the required scope (the referee's block argument holds for all positive $t,\sigma$). Attribution only (not proof inputs, by the referee's instruction): the register entries PL-7 and PL-10, held by \nref{x-pl-ko}, identify the provenance of the family and the measurements.
 \end{remark}
 \begin{remark}
-\emph{Scope.} The report calls this a deliberately loose majorant for the variance-split family, not a series in $Jt$. It provides a mathematical matching limit (a two-sided overlap with the weak-disorder front in the scaling $\sigma=\sqrt{\mathsf b}/t$) and allows a growing order $K$ if relative front accuracy is required. It does not give an overlap at fixed $\sigma$ (REPORT sec.\ 8.2).
+\emph{Scope.} The report calls this a deliberately loose majorant for the variance-split family, not a series in $Jt$. It provides a mathematical matching limit (a two-sided overlap with the weak-disorder front in the scaling $\sigma=\sqrt{\mathsf b}/t$) and allows a growing order $K$ if relative front accuracy is required. It does not give an overlap at fixed $\sigma$ (REPORT sec.\ 8.2). The comparison in (a) is with the scale of the second Airy coefficient, which may depend on $z$. The notation $H_0=-JA$ in (1) is the transcriber's reading of the referee's $H_0$ (the clean part of $H=-JA+V$).
 \end{remark}
 \begin{remark}
-\emph{Check.} None specific.
+\emph{Check.} None specific. The referee derived the estimates analytically; no computation is recorded for this node.
 \end{remark}
