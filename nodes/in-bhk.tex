@@ -1,0 +1,23 @@
+\nodehead{in-bhk}{Joint density of local times, cofactor form}{input}{none}
+\units{not applicable: Markov chains with a conservative generator and a deterministic time $T$}
+\provenance{D.~Brydges, R.~van der Hofstad and W.~K\"onig, \emph{Joint density for the local times of continuous-time Markov chains}, Ann.\ Probab.\ 35(4), 1307--1332 (2007), DOI 10.1214/009171906000001024, arXiv:math/0611525; extended version arXiv:math/0511169 (v2, 4 Sep 2006)}{not refereed here: an input}{extended version (math/0511169): full text read, Section 2 and Theorem 2.1 (LIT\_local\_times.md); published version: arXiv abstract page and a search result with the DOI. The referee of REPORT2 could not check the texts offline and relied on the local note (REVIEW2, section 5, line 110)}
+\begin{statement}
+\emph{Setting.} Let $A=(A_{x,y})$ be a conservative generator on a finite or countable set $\Lambda$, and let the chain start at $a$. The local times are $l_T(x)=\int_0^T\mathbf 1\{X_s=x\}\,ds$. Fix a deterministic time $T>0$; condition on the endpoint $X_T=b$ and on the range $R_T=R$, a finite set containing $a$ and $b$. Given $R_T=R$, the vector $(l_T(x))_{x\in R}$ lives on the open simplex $M_T^+(R)=\{l>0:\sum_xl(x)=T\}$, and $\sigma_T$ is the surface measure defined by $d^Rl=dT\,\sigma_T(dl)$.
+
+\emph{Theorem 2.1 (main formula, eqs.\ (2.4)--(2.5) of the extended version arXiv:math/0511169; the numbering in the published version was not checked).} 
+\[
+ \E_a\bigl[F(l_T)\mathbf 1\{X_T=b\}\mathbf 1\{R_T=R\}\bigr]=\int_{M_T^+(R)}F(l)\,\rho_{ab}^{(R)}(l)\,\sigma_T(dl), \tag{1}
+\]
+\[
+ \rho_{ab}^{(R)}(l)=\det\nolimits_{ab}^{(R)}\Bigl(-A+\frac{\partial}{\partial l}\Bigr)\int_{[0,2\pi]^R}\exp\Bigl(\sum_{x,y\in R}A_{x,y}\sqrt{l_xl_y}\,e^{i(\theta_x-\theta_y)}\Bigr)\prod_{x\in R}\frac{d\theta_x}{2\pi}, \tag{2}
+\]
+where $\det_{ab}^{(R)}(M)$ is the $(b,a)$ cofactor of the $R\times R$ submatrix of $M$, so that with $M=-A+\operatorname{diag}(\partial/\partial l_x)$ it is a linear differential operator of order $\abs R-2+\delta_{ab}$ acting on the torus integral as a function of $l$. The density does not depend on $T$ beyond the constraint $\sum l=T$, nor on $A$ outside $R$.
+
+\emph{Proposition 2.5 (equivalent forms).} (i) The diagonal of $A$ is pulled out as $\exp(\sum_xl_xA_{xx})$, with $B$ the off-diagonal part of $A$. (ii) The circles may be rescaled to radii $r_x$ (the note cites display (2.34) in connection with analyticity in $l$; that this display is the rescaling of (ii) is not recorded in the note). (iii) A derivative-free form (displays (2.35)--(2.36)): $\det_{ab}(-B+V_{\theta,l})$ with $V=\operatorname{diag}\bigl(\sum_zB_{xz}\sqrt{l_z/l_x}\,e^{i(\theta_x-\theta_z)}\bigr)$ inside the integral.
+\end{statement}
+\begin{remark}
+\emph{Used by.} \nref{s-cofactor} (Theorem 2.1 and Proposition 2.5(iii)), \nref{f-measure} (Theorem 2.1 and Proposition 2.5, for the Markov special case and the identification of faces), \nref{s-numerics}, \nref{f-target}. The statement above is taken from the note LIT\_local\_times.md, which read the extended version; the numbering of displays and of the proposition is that of the note.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The paper has no explicit sum over spanning trees or arborescences and no Euler-trail count; the cofactor is left as a determinant written as a differential operator. Modified Bessel functions appear only in its Ray--Knight theorem (Theorem 4.1) and not in Theorem 2.1. The paper says that the formula is quite hard to evaluate asymptotically and that non-negativity of the density is not visible from it. The continuation to imaginary hopping is not treated in the paper, whose Laplace-transform step needs $\operatorname{Re}\langle\phi,M\phi\rangle>0$. In the project the continuation is made in \nref{s-cofactor} (via a generator $z(A-D)$ with real $z>0$) and in \nref{f-measure} (resolvent argument by strict accretivity at large Laplace parameters, accepted by the referee, REVIEW3, section 5, lines 97--103); these are the project's own steps and are not part of this input.
+\end{remark}

@@ -1,0 +1,86 @@
+\nodehead{x-ch-laplace}{Erfcx cutoff formula and two-resolvent formula for the channel}{draft}{\nref{x-ch-anylaw}, \nref{x-ch-dilation}, \nref{x-ch-series}, dictionary}
+\units{physical units}
+\provenance{REGISTER \S2 rows CH-7, CH-9; session manuscript \texttt{channel/Anderson\_Channel\_2D\_3D\_full.md}, sections ``A single scaled error function suffices at each accuracy'' (Theorem E) and ``A two-resolvent formula in one-site special functions'' (Theorem R)}{not refereed}{none stated}
+\begin{statement}
+\emph{Setting (both parts).} Let $\mathsf d\in\{2,3\}$, $H=-JA+\sigma\sum_zv_z\lvert z\rangle\langle z\rvert$ on $\ell^2(\Z^{\mathsf d})$ with the $v_z$ independent standard Gaussians, $J$ real, $\sigma\ge0$; $D=2\mathsf d$, $\Phi_t$ and $K_{xy;uw}(t)=\langle x\rvert\Phi_t(\lvert u\rangle\langle w\rvert)\lvert y\rangle$ as in \nref{x-ch-series}. The diamond norm is that of \nref{x-ch-dilation}. The product $\Psi_{\alpha,\beta}(z,w)$ of site factors, built from the one-site Stieltjes transform $g$ of the Gaussian law, is the one of \nref{x-ch-anylaw}.
+
+\emph{(a) One erfcx value per cutoff.} Let $t>0$, $N$ an integer with $N>D\abs Jt$, $m_0\ge0$ an integer (total hopping cutoff), $z=\ii N/t$, $w=-\ii N/t$. Define
+\[
+K^{[N,m_0]}_{xy;uw}(t)=\frac{(N/t)^{2N}}{[(N-1)!]^2}\sum_{\substack{\alpha:u\leadsto x,\ \beta:y\leadsto w\\ \abs\alpha+\abs\beta\le m_0}}(-J)^{\abs\alpha+\abs\beta}
+\,\partial_z^{N-1}\partial_w^{N-1}\Psi_{\alpha,\beta}(z,w)\Big|_{z=\ii N/t,\ w=-\ii N/t}, \tag{1}
+\]
+each requested entry having only finitely many summands, and call $\Phi_t^{[N,m_0]}$ the associated map. Put $a=D\abs Jt$ and $C=(D\abs J)^2+2D\abs J\sigma+\sqrt3\,\sigma^2$. Then, for iid centred Gaussian onsite disorder,
+\[
+\norm{\Phi_t-\Phi_t^{[N,m_0]}}_\diamond\le\frac{t^2C}{N}+\sum_{q>m_0}\binom{2N+q-1}{q}\Bigl(\frac aN\Bigr)^q. \tag{2}
+\]
+For $N\ge4a$ the second term is at most $2^{-m_0-1}\ee^{8a}$. For $\sigma>0$, formula (1) uses rational arithmetic in $\ii,J,\sigma,N/t$, numerical constants, and the single scalar
+\[
+\operatorname{erfcx}\Bigl(\frac{N}{\sqrt2\,\sigma t}\Bigr)=\ee^{N^2/(2\sigma^2t^2)}\operatorname{erfc}\Bigl(\frac{N}{\sqrt2\,\sigma t}\Bigr). \tag{3}
+\]
+For instance, for an integer $N_0\ge\max(1,4a)$ put $N_l=2^lN_0$, $m_l=m_0+l$ and $A_l=\Phi_t^{[N_l,m_l]}$; then the single series
+\[
+\Phi_t=A_0+\sum_{l\ge1}(A_l-A_{l-1}) \tag{4}
+\]
+converges absolutely in diamond norm, with error at stage $l$ at most $2^{-l}[t^2C/N_0+2^{-m_0-1}\ee^{8a}]$. At $\sigma=0$ the Bessel expression of \nref{x-ch-series} (b) applies directly. [CH-7]
+
+\emph{(b) Two-resolvent formula.} For $a,b$ sites and $x,y$ sites put
+\[
+\mathcal R_{xy;ab}(z,w)=\E\bigl[(z+\ii H)^{-1}_{xa}(w-\ii H)^{-1}_{by}\bigr].
+\]
+Let $\omega:a\to x$ and $\eta:b\to y$ be the forward and conjugate nearest-neighbour walks, of lengths $\abs\omega,\abs\eta$, $S(\omega)$ the set of sites visited by $\omega$ and $m_{y'}(\omega)$ the number of its visits to $y'$. Real symmetric hopping is understood. For $r,s\ge1$ and $\sigma>0$ let
+\[
+\Upsilon_{r,s}(z,w)=\frac{(-\partial_z)^{r-1}(-\partial_w)^{s-1}}{(r-1)!\,(s-1)!}\,\frac{\mathcal G(z)+\mathcal G(w)}{z+w},\qquad
+\mathcal G(z)=\frac{\sqrt{\pi/2}}{\sigma}\exp\Bigl(\frac{z^2}{2\sigma^2}\Bigr)\operatorname{erfc}\Bigl(\frac{z}{\sqrt2\,\sigma}\Bigr). \tag{5}
+\]
+If $s=0$ use $(-\partial_z)^{r-1}\mathcal G(z)/(r-1)!$; if $r=0$ use the corresponding expression in $w$. At $\sigma=0$ take $\mathcal G(z)=1/z$. For $\re z,\re w>2\mathsf d\abs J$,
+\[
+\mathcal R_{xy;ab}(z,w)=\sum_{\omega:a\to x}\sum_{\eta:b\to y}(\ii J)^{\abs\omega}(-\ii J)^{\abs\eta}
+\prod_{y'\in S(\omega)\cup S(\eta)}\Upsilon_{m_{y'}(\omega),m_{y'}(\eta)}(z,w), \tag{6}
+\]
+an absolutely convergent walk sum. For $p>4\mathsf d\abs J$ the channel kernel $K_{xy;ab}(t)$ (an entry of the one-time channel, with input $\lvert a\rangle\langle b\rvert$) has Laplace transform
+\[
+\int_0^\infty\ee^{-pt}K_{xy;ab}(t)\,\dd t=\int_{\R}\mathcal R_{xy;ab}\Bigl(\frac p2+\ii\omega,\frac p2-\ii\omega\Bigr)\frac{\dd\omega}{2\pi}. \tag{7}
+\]
+It applies to population and coherence inputs alike. At a shared site the factor is $[\mathcal G(z)+\mathcal G(w)]/(z+w)$, generally different from $\mathcal G(z)\mathcal G(w)$. [CH-9]
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a), Theorem E.
+\step{2}{1} The gamma-characteristic-function approximation of the propagator.
+\pf Let $U=\ee^{-\ii tH}$ and $C_N=(1+\ii tH/N)^{-N}$. Both are contractions. For real $\lambda$, $(1+\ii t\lambda/N)^{-N}$ is the characteristic function at $t\lambda$ of a gamma random variable with shape $N$, rate $N$, mean $1$ and variance $1/N$. Taylor's inequality $\abs{\ee^{-\ii y}-1+\ii y}\le y^2/2$ about the mean implies $\abs{\ee^{-\ii t\lambda}-(1+\ii t\lambda/N)^{-N}}\le t^2\lambda^2/(2N)$.
+\step{3}{1} The norm of $(U-C_N)\psi$.
+\pf In $L^2(\Omega;\mathcal H)$ and for a deterministic finite-support unit vector $\psi$, expand $H^2\psi$ as the sum of hopping squared, the two ordered mixed products, and the squared random diagonal. The norms of these four terms are at most $(D\abs J)^2$, $D\abs J\sigma$, $D\abs J\sigma$, and $\sqrt3\sigma^2$, respectively, by independence from the deterministic input, $\E\vartheta_j^2=\sigma^2$, $\E\vartheta_j^4=3\sigma^4$ (with $\vartheta_j=\sigma v_j$), and $\norm A\le D$. Minkowski gives $(\E\norm{H^2\psi}^2)^{1/2}\le C$. The spectral theorem and the scalar inequality then give $(\E\norm{(U-C_N)\psi}^2)^{1/2}\le t^2C/(2N)$.
+\step{3}{2} The first term of (2).
+\pf Regard $V\psi(\omega)=U(\omega)\psi$ and $V_N\psi(\omega)=C_N(\omega)\psi$ as contractions from $\mathcal H$ to $L^2(\Omega;\mathcal H)$. Their norm difference is at most $t^2C/(2N)$ by density and the previous step. The two averaged maps are partial traces of $V\varrho V^*$ and $V_N\varrho V_N^*$. Their diamond distance is at most $2\norm{V-V_N}$, by the ideal inequality for trace norms also after adjoining any ancilla. This proves the first term of (2).
+\qedstep{3}
+\pf Steps $\langle3\rangle1$ and $\langle3\rangle2$.
+\step{2}{2} The kernel (1) is the averaged rational propagator.
+\pf As $C_N=z^NR(z)^N$ and $R(z)^N=(-1)^{N-1}\partial_z^{N-1}R(z)/(N-1)!$, the averaged rational-propagator kernel is (1) without its finite hop cutoff. Indeed the product of the opposite-branch derivative signs is $+1$ and $z^Nw^N=(N/t)^{2N}$. The independent-site factorisation of \nref{x-ch-anylaw} can be differentiated termwise: at the evaluation points the distances from the real axis strictly exceed $D\abs J$, so the Neumann series is uniformly convergent on a complex neighbourhood.
+\step{2}{3} The hopping-cutoff error.
+\step{3}{1} Binomial bound per hop number.
+\pf To bound the complete-map truncation error, expand each of the $N$ resolvent factors in $C_N$ in its convergent hopping Neumann series, keeping the diagonal resolvents exact. The coefficient operator containing a total of $m$ hops has norm at most $\binom{N+m-1}{m}(a/N)^m$ in every sample. The binomial coefficient counts distributions of the $m$ hopping events among the $N$ factors; the factor $\abs z^N$ exactly compensates the $N$ mandatory resolvent norms. The same bound holds on the other branch. For fixed $m,n$ the averaged two-sided multiplication therefore has diamond norm bounded by the product of the two bounds. The kernel of these operators is exactly the corresponding group in (1), since they are the same coefficients in the norm-convergent power series in hopping.
+\step{3}{2} Summation.
+\pf The convolution of the two binomial generating functions is $(1-s)^{-2N}$. Its tail gives the second term of (2). If $N\ge4a$, multiplying the summands in the tail by $2^{q-m_0-1}\ge1$ bounds it by $2^{-m_0-1}(1-2a/N)^{-2N}\le2^{-m_0-1}\ee^{8a}$, since $-\log(1-x)\le2x$ for $0\le x\le1/2$.
+\qedstep{3}
+\pf Steps $\langle3\rangle1$ and $\langle3\rangle2$.
+\step{2}{4} One scalar, and the dyadic series.
+\pf Gaussian integration by parts gives $\sigma^2g'(z)+zg(z)=1$. All derivatives are obtained recursively by differentiating this ordinary differential equation. The lower-half-plane value is the complex conjugate of the upper-half-plane value, and the latter is $-\ii\sqrt{\pi/2}\operatorname{erfcx}(N/(\sqrt2\sigma t))/\sigma$. Because $z\ne w$, the mixed quotient of \nref{x-ch-anylaw} entails only rational arithmetic and its derivatives at these points. For the dyadic sequence (2) gives the stated approximation error; $\norm{A_l-A_{l-1}}_\diamond$ is bounded by the sum of two successive errors, proving absolute convergence of (4).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} Part (b), Theorem R.
+\step{2}{1} The walk expansion.
+\pf Expand each resolvent in its bounded hopping, leaving every site diagonal in the denominators. A walk contributes a factor $(z+\ii\sigma v_{y'})^{-r}(w-\ii\sigma v_{y'})^{-s}$ at a site visited $r,s$ times. Symmetry of the right-hand resolvent permits reversing the second walk. Bound the total absolute walk sums by the two geometric series in $2\mathsf d\abs J/\re z$ and $2\mathsf d\abs J/\re w$, including the two initial inverse real parts. Independence factors the Gaussian average over sites.
+\step{2}{2} The site factors.
+\pf The one-site average of $(z+\ii\sigma v)^{-1}$ is $\int_0^\infty\ee^{-zt-\sigma^2t^2/2}\dd t=\mathcal G(z)$ by Gaussian integration; symmetry gives the same function for the second sign. For two first powers use the scalar partial-fraction identity $\dfrac1{(z+\ii\vartheta)(w-\ii\vartheta)}=\dfrac{(z+\ii\vartheta)^{-1}+(w-\ii\vartheta)^{-1}}{z+w}$. Differentiation under the average supplies all powers in (5), which proves (6).
+\step{2}{3} The Laplace transform.
+\pf Apply Fourier Plancherel, with the half-lines extended by zero, to the two scalar functions $\ee^{-pt/2}U_{xa}(t)$ and $\ee^{-pt/2}U_{yb}(t)$. Their transforms are resolvent matrix elements. Each squared $L^2$ norm is at most $1/p$, permitting interchange of expectation and the frequency integral by Cauchy--Schwarz. This gives (7). Ordinary Laplace uniqueness determines the continuous bounded kernel. This argument integrates the summed resolvent in (7); it does not require term-by-term absolute integration of its geometric walk majorant over $\omega$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Grade of the register (its own definition): P means a proof written out in a session manuscript (hierarchical steps), produced by AI agents in that session, not independently checked by the register's author unless also marked A or N. Rows CH-7 (part (a)) and CH-9 (part (b)) have grade P and no other check. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). Both parts concern the Gaussian law: the register's section 1 calls CH-9 ``any law in spirit'', but the manuscript's Theorem R is written with the Gaussian function $\mathcal G$ of (5). The proofs above are transcribed from the manuscript.
+\end{remark}
+\begin{remark}
+\emph{Limits of the two formulas, as the register records them.} Part (a): the error decays only like $1/N$ and the walk count explodes; the manuscript says the expressions ``can be expensive and ill-conditioned at high truncation orders''; it is the register's ``closest thing to a closed form'' but there is no finite special-function expression for generic $J,\sigma$ (manuscript). Part (b): the Laplace-domain representation holds only for $p>4\mathsf d\abs J$ ($p>8$ in 2D at $J=1$), far from $p\to0$, where the infinite-time value lives (the register's comment).
+\end{remark}

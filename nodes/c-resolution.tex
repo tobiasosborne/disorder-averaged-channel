@@ -1,0 +1,65 @@
+\nodehead{c-resolution}{Resolution bound with Gram determinant and commutator bound}{accepted}{\nref{c-endpoint}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT6 \S3, steps 4 and 5, displays (7), (7a) (lines 98 to 119); summary lines 7 to 11, 25}{REVIEW6, table rows ``\S3.4, (7)'' and ``\S3.5, (7a)'': ``Correct as written''; \S1, lines 44 and 46}{configuration checks: $3\times3$ transposed identity to absolute tolerance $10^{-12}$ (report); referee $7\times7$ check, 1,600 sampled configurations (see the remark \emph{Check})}
+\begin{statement}
+Use the setting of \nref{c-endpoint}: $\Gamma$ a finite patch or $\Z^2$, $o\ne x$, the sea $v_D$ \emph{arbitrary} (real, fixed), $E\in\R$, $\eta>0$, $z=E+\ii\eta$, and the quantities $g$, $a_i$, $w_i$, $\mathcal W=(w_o,w_x)$, $I_\eta(E)$ of \nref{c-endpoint}; $M=1/\sqrt{2\pi}$, so $\pi M^2=1/2$. Put
+\begin{gather*}
+ \alpha_0=1+\norm{w_o}^2,\quad \gamma_0=1+\norm{w_x}^2,\quad \beta_0=w_o^*w_x,\\
+ d_0=\alpha_0\gamma_0-\beta_0^2=\det(I+\mathcal W^*\mathcal W),\quad
+ \varkappa=\frac{\abs{g}}{\sqrt{d_0}} .
+\end{gather*}
+($\beta_0$ is real.) The disorder strength is arbitrary: $h>0$ is not assumed small.
+
+\emph{(a) Resolution bound.} For every such sea, every $E$ and every $\eta>0$, with the two endpoint potentials $v_o,v_x$ averaged,
+\[
+ I_\eta(E)\le\min\Bigl\{M,\ \pi M^2\frac{\varkappa^2}{\sqrt{\varkappa^2+\eta^2}}\Bigr\},\qquad \pi M^2=\tfrac12 . \tag{1}
+\]
+Moreover $d_0\ge1+\norm{w_x}^2$.
+
+\emph{(b) Intermediate form.} With $q=v_x-z-a_x$, the rational function that remains after bounding both densities by $M$ in \nref{c-endpoint} (4) is
+\[
+ \frac{\abs{g}^2}{\alpha_0\,\bigl|q+g\beta_0/\alpha_0\bigr|^2+\abs{g}^2d_0/\alpha_0}, \tag{2}
+\]
+and its integral over $v_x\in\R$ is $\pi\abs{g}^2/\sqrt{\eta^2d_0^2+\abs{g}^2d_0}=\pi\varkappa^2/\sqrt{\varkappa^2+\eta^2}$.
+
+\emph{(c) Coordinate commutator bound.} Let $d=\abs{x-o}_\infty>0$. For every sea, every real $E$ and every $\eta>0$,
+\[
+ \varkappa(E,\eta)\le\frac{2h}{d} . \tag{3}
+\]
+This holds on finite patches and directly on $\Z^2$ (bounded clipped multiplier). Consequently $I_\eta(E)\le h/d$ for every sea, $E$ and $\eta>0$.
+\end{statement}
+\begin{proof}
+\step{1}{1} $\beta_0\in\R$, $\im g=\eta\beta_0$ and $\im(z+a_x)=\eta\gamma_0$.
+\pf The depleted operator $\widetilde H_D$ is real symmetric, so $G^*G=[(\widetilde H_{D}-E)^2+\eta^2]^{-1}$ is real symmetric (REVIEW6, line 44). This gives the three relations.
+\step{1}{2} The rational function (2).
+\pf Bound both densities in \nref{c-endpoint} (4) by $M$ and put $q=v_x-z-a_x$; the remaining function is $\abs{r}^2/D(r)$ with $r=g/q$, which equals (2) (REPORT6 \S3.4).
+\step{1}{3} Its integral and the second bound in (1).
+\pf The scalar integral is a Lorentzian: the imaginary part of the shifted variable $q+g\beta_0/\alpha_0$ is, by step $\langle1\rangle1$, $-\eta d_0/\alpha_0$, so the integral is explicit and equals $\pi\abs{g}^2/\sqrt{\eta^2d_0^2+\abs{g}^2d_0}$ (REVIEW6, line 44). Multiplying by $M^2$ and using $\abs{g}^2=\varkappa^2d_0$ gives $\pi M^2\varkappa^2/\sqrt{\varkappa^2+\eta^2}$.
+\step{1}{4} The first bound in (1) and $d_0\ge\gamma_0$.
+\pf Use $\abs{r}^2/D(r)\le1$ in \nref{c-endpoint} (4), keeping the density of $v_x$ (REPORT6 \S3.4, last paragraph). The inequality $d_0\ge1+\norm{w_x}^2$ is Cauchy--Schwarz (REVIEW6, line 44). Both bounds hold configuration by configuration in the sea. This proves (a) and (b).
+\step{2}{1} The coordinate multiplier and its commutator.
+\pf Let $\mathcal F$ be multiplication by a lattice coordinate attaining the separation $d$, signed and clipped between its endpoint values. Only bonds along that axis contribute to $[\widetilde H,\mathcal F]$, so by the absolute row and column sums $\norm{[\widetilde H,\mathcal F]}\le2h$. $\mathcal F$ is bounded, commutes with the real potential and preserves the operator domain (REVIEW6, line 46).
+\step{2}{2} The induced columns.
+\pf Let $Y$ be the two full induced columns, with endpoint block $I_2$ and sea block $\mathcal W$. Then $(\widetilde H-z)Y$ has support at the endpoints, with endpoint block $S_z$ equal to the matrix (1) of \nref{c-endpoint}. The columns belong to the operator domain, on which the transpose bilinear form of $\widetilde H$ is symmetric.
+\step{2}{3} The exact identity
+\[
+ Y^T[\widetilde H,\mathcal F]Y=S_z^T\mathcal F_C-\mathcal F_CS_z,\qquad d\abs{g}=\abs{Y_o^T[\widetilde H,\mathcal F]Y_x}.
+\]
+\pf Use the ordinary transpose (this uses the reality of the hopping). Move $\widetilde H$ to $Y$ in the first term of $Y^T[\widetilde H,\mathcal F]Y$ and insert $\widetilde HY=zY+\iota_CS_z$ in both terms; the two terms containing the same complex $z$ cancel, and $Y_C=I_2$ gives $S_z^T\mathcal F_C-\mathcal F_CS_z$. Its $ox$ entry is $g(\mathcal F(o)-\mathcal F(x))$, of modulus $d\abs{g}$ (REVIEW6, line 46).
+\step{2}{4} $d\abs{g}\le2h\sqrt{\det(Y^*Y)}$.
+\pf The commutator is skew under transpose, so its bilinear form vanishes on $Y_o,Y_o$. Subtract from $Y_x$ its \emph{Hermitian} orthogonal projection onto $Y_o$; the bilinear form is unchanged. Cauchy--Schwarz, $\abs{a^TBb}\le\norm{a}\norm{B}\norm{b}$ with the Hermitian pairing using $\bar a$, bounds the right side of step $\langle2\rangle3$ by $2h$ times the product of the two column norms after subtraction, which is $\sqrt{\det(Y^*Y)}$ (REVIEW6, line 46).
+\step{2}{5} $\det(Y^*Y)=d_0$.
+\pf $Y^*Y=I_2+\mathcal W^*\mathcal W$ since the endpoint block is $I_2$ and the sea block is $\mathcal W$.
+\step{2}{6} Inequality (3), and the lattice.
+\pf Steps $\langle2\rangle4$ and $\langle2\rangle5$ give $d\abs{g}\le2h\sqrt{d_0}$, i.e. $\varkappa\le2h/d$. The calculation passes to the lattice directly, with bounded clipped $\mathcal F$; the induced columns belong to the operator domain and $\mathcal F$ preserves it.
+\step{2}{7} $I_\eta(E)\le h/d$.
+\pf By (1), $I_\eta(E)\le\pi M^2\varkappa^2/\sqrt{\varkappa^2+\eta^2}\le\tfrac12\varkappa$, and by (3) $\tfrac12\varkappa\le h/d$ (REPORT6 \S3.6: ``Equations (7) and (7a) give $I_\eta(E)\le h/d$'').
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a) and (b); steps $\langle2\rangle1$ to $\langle2\rangle7$ give (c).
+\end{proof}
+\begin{remark}
+\emph{Check.} (Sampled configurations: evidence, not proof.) On the $3\times3$ configuration of \nref{c-endpoint}, the report checked the transposed commutator identity of step $\langle2\rangle3$ to absolute tolerance $10^{-12}$; the right side of (1) there was $0.00225687777908$ (a bound, not a check of (1) itself). The referee's independent check used an open $7\times7$ lattice and $1{,}600$ sampled cases with varied endpoints, hopping, Gaussian potentials and positive widths, including $400$ cases at a depleted eigenenergy: the maximum of $d\varkappa/(2h)$ was $0.4999712515$, and the largest discrepancy of the transpose identity divided by $\max\{1,2h\sqrt{\det(Y^*Y)}\}$ was $4.39\times10^{-10}$. Both scripts ran on one pinned core. These sampled cases check the identity and the inequality in those cases only.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (1) and (3) are deterministic in the sea and hold at every disorder strength and in any volume; only $v_o,v_x$ are averaged. Taking $\eta$ of order $1/(\sigma T)$ resolves dimensionless splittings on that scale; no deterministic assertion about a sharp time cutoff of an individual unitary history is made.
+\end{remark}

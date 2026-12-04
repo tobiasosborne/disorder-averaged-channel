@@ -1,0 +1,42 @@
+\nodehead{s-cesaro}{Ces\`aro approach rate to the plateau}{accepted}{\nref{s-remainder}, \nref{s-rate}, \nref{in-minami}, dictionary}
+\units{$\sigma$-units; $T$ is dimensionless, that is $\sigma$ times the physical time}
+\provenance{REPORT2, section 6 steps 1--4 with display (15)}{REVIEW2, table row ``section 6 steps 1--4, (15) and growing boxes'': ``Correct as written''; REVIEW2 section 5 (lines 102--104)}{none numerical}
+\begin{statement}
+Let $h=J/\sigma>0$, and let $s\in(0,1)$, $\theta>0$ be admissible as in \nref{s-remainder} (b) and \nref{s-rate}, so that \nref{s-remainder} (6) and \nref{s-rate} (1) hold (``in the range of \nref{s-remainder} (6)''). Let $T\ge2$ be the dimensionless window and, for a set $\mathcal O$ of sites, $p_t(\mathcal O)$ the averaged population on $\mathcal O$ and $\Pi(\mathcal O)$ its plateau as in \nref{s-remainder} (g).
+
+\emph{(a) Rate.} Uniformly over site projections $\mathcal O$ (an arbitrary site set is approximated by finite subsets using \nref{s-rate} (1)),
+\[
+\Bigl\lvert T^{-1}\int_0^Tp_t(\mathcal O)\,\dd t-\Pi(\mathcal O)\Bigr\rvert
+ =O_h\Bigl(\frac{(1+\log T)^{13/2}}{T}\Bigr),\qquad T\ge2. \tag{1}
+\]
+In particular the same estimate holds in total variation of the populations.
+
+\emph{(b) Growing boxes.} For a square of radius $R(T)=o(\log T)$ held fixed during each averaging window, \nref{s-rate} (2) and (1) give relative convergence of the Ces\`aro escape to $P_{R(T)}(\infty)$. For a moving square observed instantaneously, \nref{s-rate} (1) gives the upper bound.
+\end{statement}
+\begin{proof}
+\step{1}{1} Statement (1) and its derivation.
+\pf In the range of \nref{s-remainder} (6), if $T$ is dimensionless, then, uniformly over site projections $\mathcal O$ (approximate an arbitrary site set by finite subsets using \nref{s-rate} (1)), (1) holds. In particular the same estimate holds in total variation of the populations. The derivation, including the dependence on near degeneracies, is steps $\langle1\rangle2$ and $\langle1\rangle3$.
+\step{1}{2} Cutting the lattice at radius $L$.
+\pf Cut at radius $L=\lceil(8/\theta)\log(T+2)\rceil$. Duhamel applied to the deleted bonds gives a bound for the mean difference of wavefunctions through time $T$ by $4hT\sqrt{\sup_{t\le T}\E\norm{\mathbf 1_{\partial B_L}U_L(t)\delta_o}^2}$. The hopping across the boundary has norm at most $4h$. Equation \nref{s-rate} (1) for the finite patch bounds this by $O_h(T(1+L)^{1/4}\ee^{-\theta L/2})$. Twice the wavefunction norm error bounds the error for every probability. The plateau truncation is bounded by \nref{s-remainder} (6) at the same $L$. Both errors are smaller than the right side of (1).
+\step{1}{3} The finite patch.
+\step{2}{1} Reduction to the minimal gap.
+\pf There are $N=(2L+1)^2$ eigenvalues on the patch. Put $g_{\min}$ equal to the smallest spacing. The absolute off-diagonal coefficient sum is at most $\sqrt N$, by Cauchy--Schwarz on the matrix of $\mathcal O$ in the eigenbasis and $\sum_{jk}\abs{u_j(o)u_k(o)}^2=1$. Thus the finite-volume deviation is bounded by $\sqrt N\min(1,2/(Tg_{\min}))$.
+\step{2}{2} The spectrum lies in $[-K,K]$.
+\pf With probability at least $1-2N\ee^{-(K-4h)^2/2}$ the spectrum lies in $[-K,K]$.
+\step{2}{3} The gap probability.
+\pf Cover that interval by overlapping intervals of length $2r$ on mesh $r$. A pair within $r$ lies in one of them. The finite-volume Minami estimate for independent bounded-density potentials (\nref{in-minami}) gives $\Prob(g_{\min}<r,\norm H\le K)\le C(K+1)N^2r$ for $0<r\le1$. Integrating this bound for the truncated reciprocal yields $O((K+1)N^2(1+\log T)/T)$, plus the bad-spectrum probability.
+\step{2}{4} Choice of $K$.
+\pf Set $K=4h+\sqrt{8\log(T+2)}$ and multiply by $\sqrt N$. This gives (1). The bound is purposely insensitive to the detailed gap law.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} Growing boxes.
+\pf For a square of radius $R(T)=o(\log T)$ held fixed during each averaging window, \nref{s-rate} (2) and (1) give relative convergence of the Ces\`aro escape to $P_{R(T)}(\infty)$. For a moving square observed instantaneously, \nref{s-rate} (1) gives the upper bound. These statements require neither a pointwise convergence law at fixed $R$ nor a universal oscillation frequency.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The referee verified the needed Minami-type bound directly, without a level-statistics theorem: for $N_I=\Tr\,\Sp_I(H)$ and an interval $I$, changing the potential at one site to an independent copy and using rank-one interlacing gives $N_I-1\le N'_I$; multiplying by $\ip{i}{\Sp_I(H)i}$, summing and averaging with scalar spectral averaging gives $\E[N_I(N_I-1)]\le(\norm\rho_\infty N\abs I)^2$; the unbounded support of the Gaussian causes no problem. The exponent $13/2$ comes from $N^{5/2}$ contributing $5$, $K+1$ contributing $1/2$ and the reciprocal integral contributing $1$ (with $N=O((1+\log T)^2)$); at the chosen $K$ the bad-spectrum probability is $O(N(T+2)^{-4})$. The Hilbert--Schmidt norm of a projection is at most $\sqrt N$ (REVIEW2 lines 102--104). For $R(T)=o(\log T)$ the lower bound \nref{s-rate} (2) is $T^{-o(1)}$, which gives the relative convergence. No computation is attached to this node.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The rate (1) holds in the range of \nref{s-remainder} (6) (for instance $\sigma/J\ge17.40$ by \nref{s-threshold}) and with constants depending on $h$. It is uniform over site projections but not a statement about a fixed disorder-resolved population at a fixed time.
+\end{remark}

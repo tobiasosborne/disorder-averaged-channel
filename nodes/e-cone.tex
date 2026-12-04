@@ -1,0 +1,148 @@
+\nodehead{e-cone}{Residence-time disintegration, cone expansion and Euler-trail count}{accepted}{dictionary}
+\units{physical units, $a=Jt$ and $\mathsf b=\sigma^2t^2$ dimensionless}
+\provenance{REPORT sec.\ 2, items 1--3, 5, 6 and eqs.\ (1), (2); items 4 and 7 only in the remarks}{REVIEW sec.\ ``Section 2'': ``Step 1, word expansion --- correct as written''; ``Step 2, disintegration --- correct as written''; ``Step 3, power and first correction --- correct as written''; ``Step 5, edge multiplicities --- correct as written''; ``Step 6, cone quadrature --- correct as written''. The examples of step 4 are not reviewed}{enumeration and sampled integrations of REPORT sec.\ 2.7 and the referee's recomputations, see the remarks}
+\begin{statement}
+Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$ independent Gaussian, $J,\sigma,t>0$, $a=Jt$, $\mathsf b=\sigma^2t^2$. Fix a landing site $x$. A \emph{word} of length $m$ from $o$ to $x$ is a nearest-neighbour path $o=x_0,x_1,\dots,x_m=x$. It has $m+1$ \emph{dwell intervals}: before the first hop, between consecutive hops, after the last hop. Write $\alpha_i$ for the number of dwell intervals spent at the site $i$ (the visit number) and $S_{\mathfrak p}$ for the support of the word $\mathfrak p$. For a ket word $\mathfrak p$ (length $m$, visit numbers $\alpha_i$) and a bra word $\mathfrak q$ (length $n$, visit numbers $\alpha'_i$) with the same landing site, $m-n$ is even ($\Z^2$ is bipartite). Residence fractions are $l=(l_i)_{i\in S_{\mathfrak p}}$ and $l'=(l'_i)_{i\in S_{\mathfrak q}}$ on the unit simplices $\sum l_i=1$, $\sum l'_i=1$, with Lebesgue measure on all coordinates but one; extend them by zero outside the supports. Put
+\begin{multline*}
+I_{\mathfrak p\mathfrak q}=\iint\prod_{i\in S_{\mathfrak p}}\frac{l_i^{\alpha_i-1}}{(\alpha_i-1)!}
+\prod_{i\in S_{\mathfrak q}}\frac{l_i'^{\,\alpha'_i-1}}{(\alpha'_i-1)!}\,
+\ee^{-\mathsf b\abs{l-l'}^2/2}\,\dd l\,\dd l' ,\\
+T_{\mathfrak p\mathfrak q}=(\ii Jt)^m(-\ii Jt)^n I_{\mathfrak p\mathfrak q}=(-1)^{(m-n)/2}a^{m+n}I_{\mathfrak p\mathfrak q}.\tag{1}
+\end{multline*}
+
+\medskip\noindent(a) \emph{Word expansion.} The ket weight $\prod l_i^{\alpha_i-1}/(\alpha_i-1)!$ has total mass $1/m!$ on its simplex. The population is the sum over ordered pairs of words with common landing,
+\[
+p_t(x)=\sum_{(\mathfrak p,\mathfrak q)}T_{\mathfrak p\mathfrak q},\qquad
+\sum_x\sum_{(\mathfrak p,\mathfrak q)}\lvert T_{\mathfrak p\mathfrak q}\rvert\le\sum_{m,n}\frac{(4a)^m(4a)^n}{m!\,n!}=\ee^{8a},
+\]
+the second sum including the sum over landing sites.
+
+\medskip\noindent(b) \emph{Disintegration.} Put $S=S_{\mathfrak p}\cup S_{\mathfrak q}$, $k=\abs S=r+1$, $C=S_{\mathfrak p}\cap S_{\mathfrak q}$, $c=\abs C\ge1$, $\mathcal X=S\setminus C$ (exclusive sites). Let $u=l-l'$ (so $\sum_iu_i=0$), $u_i^{\pm}=\max(\pm u_i,0)$, $s=\sum_iu_i^+=\sum_iu_i^-$. Let $K$ be the cone of zero-sum vectors $u$ with $u_i\ge0$ on the exclusive ket sites and $u_i\le0$ on the exclusive bra sites, and let $\dd u$ be Lebesgue measure on the $r$ coordinates left after dropping one coordinate $i_0\in C$. For $L>0$ let $y=(y_i)_{i\in C}$ run over the unit simplex $\sum y_i=1$ (Lebesgue measure on $c-1$ coordinates), $y_i=0$ for $i\notin C$, and
+\[
+B(u;L)=(L-s)^{c-1}\int_{\sum y=1}
+\prod_{i\in S_{\mathfrak p}}\frac{[(L-s)y_i+u_i^+]^{\alpha_i-1}}{(\alpha_i-1)!}
+\prod_{i\in S_{\mathfrak q}}\frac{[(L-s)y_i+u_i^-]^{\alpha'_i-1}}{(\alpha'_i-1)!}\,\dd y .\tag{2}
+\]
+For $c=1$ the integral is an evaluation, and powers of degree zero are one. On each orthant of $u$ this is a polynomial in $u$ of degree at most $m+n-r$; it defines the extension of $B(u;L)$ to $s>L$. Write $B_j$ for its piecewise homogeneous term of degree $j$ (with $B_j=0$ beyond the degree). Then, for $k\ge2$,
+\[
+I_{\mathfrak p\mathfrak q}=\int_K\ee^{-\mathsf b\abs u^2/2}\,\mathbf 1_{s\le1}\,B(u;1)\,\dd u ,\tag{3}
+\]
+and for every $L>0$ the unweighted positive slice integrates to $\int_{K\cap\{s\le L\}}B(u;L)\,\dd u=L^{m+n}/(m!\,n!)$. For $k=1$ (the zero-step pair at $x=o$) $I_{\mathfrak p\mathfrak q}=1$ (point mass).
+
+\medskip\noindent(c) \emph{Saddle expansion.} Let $r\ge1$, let $Z$ be a standard Gaussian vector on $\{\sum_iZ_i=0\}\subset\R^k$ (the vector of $k$ independent standard normals minus their mean), and put
+\[
+e=\sum_{i\in\mathcal X}\bigl(\max(\alpha_i,\alpha'_i)-1\bigr),\qquad\varpi=r+e=c-1+\sum_{i\in\mathcal X}\max(\alpha_i,\alpha'_i).
+\]
+The Hessian of $\abs u^2/2$ in the $r$ dropped coordinates is $I+\mathbf 1\mathbf 1^{\top}$ of determinant $k$. For fixed words, as $\sigma t\to\infty$,
+\[
+I_{\mathfrak p\mathfrak q}=\frac{(2\pi)^{r/2}}{\sqrt k}(\sigma t)^{-\varpi}
+\Bigl\{\E\bigl[\mathbf 1_KB_e(Z)\bigr]+\frac{\E[\mathbf 1_KB_{e+1}(Z)]}{\sigma t}+O_{\mathfrak p,\mathfrak q}\bigl((\sigma t)^{-2}\bigr)\Bigr\},\tag{4}
+\]
+and $\E[\mathbf 1_KB_e(Z)]>0$. A physical pair therefore starts at $J^{m+n}t^{m+n-\varpi}\sigma^{-\varpi}$ times its signed constant. Moreover, for fixed $\mathfrak p,\mathfrak q$ the error made by integrating every $B_j$ over $K$ against $\ee^{-\mathsf b\abs u^2/2}$, that is by deleting the indicator $\mathbf 1_{s\le1}$ in (3), is exponentially small in $\mathsf b$ (no explicit constant is given).
+
+\medskip\noindent(d) \emph{Leading polynomial.} $B_e(u)$ is the product
+\[
+\prod_{i\in\mathcal X}\frac{\lvert u_i\rvert^{\max(\alpha_i,\alpha'_i)-1}}{(\max(\alpha_i,\alpha'_i)-1)!}\ \times\
+\frac{\prod_{i\in C}\binom{\alpha_i+\alpha'_i-2}{\alpha_i-1}}{\bigl(c-1+\sum_{i\in C}(\alpha_i+\alpha'_i-2)\bigr)!}.\tag{5}
+\]
+
+\medskip\noindent(e) \emph{Edge-multiplicity count.} Let the support $S\ni o,x$ be finite and connected. Let $k_{ij}\ge0$ be integers on oriented nearest-neighbour edges $i\to j$ with connected used graph and outdegree minus indegree equal to $\delta_{io}-\delta_{ix}$ at every site $i$. Put $\omega_i=\sum_jk_{ij}$; the visit number of $i$ is $\omega_i+\delta_{ix}$. The number of words from $o$ to $x$ with these edge counts is
+\[
+\Omega(k)=\treepoly_x(k)\,\frac{\prod_i(\omega_i-1+\delta_{ix})!}{\prod_{i\to j}k_{ij}!},\tag{6}
+\]
+where $\treepoly_x(k)$ is the sum over directed spanning trees $\mathfrak t$ of the used graph, directed into $x$, of $\prod_{(i\to j)\in\mathfrak t}k_{ij}$. The zero-step word is treated separately. All pairs of words with the edge-count matrices $(k,k')$ have the same $T_{\mathfrak p\mathfrak q}$, so the population is the sum over ordered pairs of such matrices of $\Omega(k)\Omega(k')\,T_{\mathfrak p\mathfrak q}$, with $I_{\mathfrak p\mathfrak q}$ from (3) or its expansion (4). The simplex integrals in (2) use only $\int\prod_iy_i^{h_i}\dd y=\prod_ih_i!/(c-1+\sum_ih_i)!$.
+
+\medskip\noindent(f) \emph{Cone constants.} Let $k\ge2$. On an orthant write $u_i=\eta_ix_i$, $x_i>0$, $\eta_i=\pm1$, and let a monomial $\prod_ix_i^{h_i}$ have normal mass at unit scale
+\[
+\int_{(0,\infty)^k}\prod_ix_i^{h_i}\,\ee^{-\abs x^2/2}\,\delta\Bigl(\sum_i\eta_ix_i\Bigr)\dd x,
+\]
+that is, the integral over the orthant with the same dropped-coordinate measure as in (3). Then it equals
+\[
+\frac1\pi\int_0^\infty\re\prod_i\mu_{h_i}(\eta_iq)\,\dd q,\qquad
+\mu_n(q)=\int_0^\infty y^n\ee^{-y^2/2+\ii qy}\dd y,\tag{7}
+\]
+the integrand being absolutely integrable. With $\operatorname{erfc}$ the complementary error function, $\mu_0(q)=\sqrt{\pi/2}\,\ee^{-q^2/2}\operatorname{erfc}(-\ii q/\sqrt2)$, $\mu_1=1+\ii q\mu_0$ and $\mu_n=(n-1)\mu_{n-2}+\ii q\mu_{n-1}$. The contribution of the monomial to the cone count is the normal mass times $(\sigma t)^{-r-\sum_ih_i}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The word expansion (a).
+\step{2}{1} The hopping series.
+\pf In the interaction picture of $V$ the hopping perturbation is bounded in norm by $4J$. Its ordered series produces, for a word of length $m$, $m+1$ nonnegative dwell fractions with sum one, including the dwell before the first hop and after the last hop.
+\step{2}{2} Residence weights.
+\pf At each site, summing its $\alpha_i$ dwell fractions gives a simplex volume $l_i^{\alpha_i-1}/(\alpha_i-1)!$. The product density integrates to $1/m!$, the original ordered time volume.
+\step{2}{3} Bra branch and Gaussian average.
+\pf The conjugate branch has phase $(-\ii Jt)^n$ and the analogous weight. The Gaussian characteristic function applied to the difference of the residence vectors gives $\ee^{-\mathsf b\abs{l-l'}^2/2}$.
+\step{2}{4} Sign.
+\pf A common landing fixes both word lengths modulo two, which gives $(\ii)^{m}(-\ii)^{n}=(-1)^{(m-n)/2}$.
+\step{2}{5} Absolute bound.
+\pf The absolute bound including landings is $\sum_{m,n}(4a)^m(4a)^n/(m!\,n!)=\ee^{8a}$ (at most four choices per hop); it also justifies the Gaussian average of the expansion.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{2} The disintegration (b).
+\step{2}{1} Coordinates.
+\pf Drop the same pivot site in $C$ in each branch. At every other shared site the two-coordinate transformation is $(l_i,l'_i)\mapsto(l_i-l'_i,\min(l_i,l'_i))$, whose determinant has absolute value one on either sign region. At each exclusive site the retained difference coordinate is the occupation up to sign, again with unit absolute determinant. The dropped difference is fixed by $\sum_iu_i=0$. Hence $l=z+u^+$, $l'=z+u^-$ with $z_i\ge0$ on $C$, $z_i=0$ on $\mathcal X$, and the absolute Jacobian is one on each orthant.
+\step{2}{2} Feasibility.
+\pf The shared mass left on each branch is $1-s$ (that is, $\sum z=1-s$), so the shared pivot occupation is determined by the other shared coordinates, and feasibility is exactly $u\in K$, $s\le1$.
+\step{2}{3} The polynomial $B$.
+\pf Scaling the $c-1$ shared coordinates by $L-s$, $z=(L-s)y$, gives the prefactor $(L-s)^{c-1}$ and the integrand of (2); at $L=1$ this is (3).
+\step{2}{4} The positive slice.
+\pf The full physical mass at $L$ is the product $L^m/m!\cdot L^n/n!$, by scaling both original dwell simplices.
+\step{2}{5} Degenerate cases.
+\pf The point-mass conventions for $c=1$ in the shared integral and $k=1$ in the difference integral cover both zero-dimensional cases.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$ give (3), the slice mass, and the degree bound $c-1+(m+1-\abs{S_{\mathfrak p}})+(n+1-\abs{S_{\mathfrak q}})=m+n-r$ for the polynomial (2), the exponents of the factors being $\alpha_i-1$ and $\alpha'_i-1$.
+\step{1}{3} The saddle expansion (c).
+\step{2}{1} The Gaussian mass.
+\pf In the dropped coordinates the quadratic form $\abs u^2$ is $I+\mathbf 1\mathbf 1^{\top}$, with eigenvalue $1$ in the directions orthogonal to $\mathbf 1$ and eigenvalue $k$ along the all-ones vector when $r\ge1$. The Gaussian mass in this measure is $(2\pi)^{r/2}/\sqrt k$. The projected standard Gaussian gives the normalised law of $Z$.
+\step{2}{2} Minimal degree.
+\pf Each exclusive site supplies its entire visit power of $\abs{u_i}$, namely $\abs{u_i}^{\max(\alpha_i,\alpha'_i)-1}$. This gives the minimum degree $e$ of $B$ at the saddle $u=0$ (the minimum of $\abs u^2/2$; shared residence times and splittings among revisits are flat directions).
+\step{2}{3} Positivity.
+\pf At degree $e$ the remaining shared integral is strictly positive in the relative interior of $K$, which has positive Gaussian mass because the common coordinates can enforce the zero-sum constraint. Hence $\E[\mathbf 1_KB_e(Z)]>0$.
+\step{2}{4} Scaling.
+\pf Scaling $u$ by $1/(\sigma t)$ gives the volume power $r$ and the additional powers $e$ and $e+1$ for the first two terms, which is (4).
+\step{2}{5} Exterior error.
+\pf On $\{s\ge1\}$ Cauchy--Schwarz gives $4\le(\sum_i\abs{u_i})^2\le k\abs u^2$, so $\abs u^2\ge4/k$ there. With the Gaussian integrability of the polynomial, the exterior error for a fixed pair is exponentially small in $\mathsf b$.
+\step{2}{6} The exponent $\varpi$.
+\pf At matching occupations the exclusive dwells vanish and the $c-1$ shared matches are independent linear constraints. Their codimension, including the forced exclusive dwells, is $\varpi=c-1+\sum_{i\in\mathcal X}\max(\alpha_i,\alpha'_i)=r+e$. The matched set in the two original simplices has dimension $m+n-\varpi$, which gives the power $J^{m+n}t^{m+n-\varpi}\sigma^{-\varpi}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{4} The edge-multiplicity count (e).
+\step{2}{1} Last-exit tree.
+\pf In a labelled trail (parallel edges labelled) each non-root's last outgoing edge points along a last-exit tree into the root $x$. Following these edges away from any non-root, last departure times increase until the root.
+\step{2}{2} Exhaustion.
+\pf Conversely, build the ordered outgoing lists by putting each chosen tree edge last. Starting at $o$, list traversal can stop only at $x$ by the flow constraint. If it stops early there, the unused edges have zero divergence. Any vertex with an unused departure then has an unused last-exit edge, and following the tree forces an unused departure at the already exhausted root. This proves exhaustion for both $x=o$ and $x\ne o$.
+\step{2}{3} Counting.
+\pf The order counts are $(\omega_i-1)!$ off the root and $\omega_x!$ at the root; the root receives a final dwell in addition to its departure dwells. There are $\treepoly_x(k)$ ways to choose the labelled tree, and every unlabelled trail has $\prod k_{ij}!$ labellings. This gives (6).
+\step{2}{4} Use in the pair count.
+\pf Take an ordered pair of such matrices, multiply their $\Omega$'s, the hopping monomial and (3) or its expansion. The stated simplex monomial integral gives the shared polynomial.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} The leading polynomial (d) and the cone quadrature (f).
+\step{2}{1} Fourier representation.
+\pf Eliminating one coordinate in $\delta(\sum_i\eta_ix_i)$ has derivative of absolute value one; this gives the dropped-coordinate measure, so Fourier inversion of $\delta$ already includes its normalisation (the determinant of the Hessian is contained in the measure).
+\step{2}{2} Integrability and the real half-line.
+\pf Each half-line weight and its derivative in the open half-line are integrable, so integration by parts gives $\mu_n(q)=O(1/\abs q)$. The Fourier product is integrable for $k\ge2$, and conjugation symmetry gives the real half-line formula (7) with the factor $1/\pi$.
+\step{2}{3} The recurrences.
+\pf The integration-by-parts boundary contribution is $1$ for $\mu_1$ and zero for the higher recurrences; $\mu_0$ is the stated closed form.
+\step{2}{4} The leading coefficient.
+\pf The shared leading coefficient follows by taking each shared factor of (2) at $u=0$ and evaluating the Dirichlet integral; it has the binomial numerator and factorial denominator of (5). The exclusive factors are the stated monomial. The singleton uses its point mass directly.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$ prove (a) to (f).
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The examples of the report (sec.\ 2.4) are not part of the statement. The report states: for two self-avoiding words visiting precisely the same $k$ sites, $B=(1-s)^{k-1}/(k-1)!$ and the first relative correction is $-(k-1)\sqrt{k(k-1)/(2\pi\mathsf b)}$. For shortest paths from $o$ to $(j,l)$ in the positive quadrant, the identical-word contribution is $\binom{j+l}{j}a^{2(j+l)}I_{\mathfrak p\mathfrak p}$, and distinct shortest words can have exclusive sites. At $(1,1)$ the two crossing word pairs have $r=3$, $c=2$ and leading cone probability $1/4+\arcsin(1/3)/(2\pi)$ (opposite signs of two normals of correlation $-1/3$); the two identical pairs have $r=2$, $c=3$. A ket going $o,(1,0),o,(1,0),x$ against $o,(0,1),x$ has $r=3$, $\varpi=4$ and negative sign. A reversed closed loop shares all occupation data with the original after reversing its times; reversing an open word exchanges its endpoints; reorderings and encounters are accounted for by all legal words with the same counts, without a separate Cooperon multiplicity. The referee did not review these statements, but recomputed some of the numbers (see the next remark).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report notes that disjoint supports would give exponential suppression by compactness, while populations share both endpoints. The expansion (4) is for fixed words as $\sigma t\to\infty$; it is not uniform in the words. The formula (6) covers words with at least one step; the zero-step word is treated separately. The report presents the word expansion (a) as ``P/D'' with inputs AM-1 and AM-3 (\nref{x-am-strong}) and a sketch; the referee re-derived it (``Step 1, word expansion --- correct as written''). The steps $\langle2\rangle1$ to $\langle2\rangle5$ above are the referee's derivation (REVIEW.md, section 2, step 1), which starts from the interaction-picture series and does not use \nref{x-am-strong}; that result, which has not been refereed, is therefore not a dependency of this one. (The sentence naming AM-1 and AM-3 as inputs was moved here from step $\langle2\rangle5$ by the owner on 4 December 2026.)
+\end{remark}
+\begin{remark}
+\emph{Check.} Report: on an open $11^2$ patch with $x=(1,1)$, enumeration at lengths $2,4,6,8$ gave $2,24,300,3920$ words in $2,24,256,2692$ classes, and the maximum multiplicity discrepancy with (6) was zero (an exact identity check at these lengths, file \texttt{theory/large\_t/scratch/counts.out}). At $t=1$, $\mathsf b=9$, an analytic Gaussian influence with quasi-random (Sobol) residence-time integration gave $+0.29057J^4-0.50841J^6$ and independent Gaussian block propagation (16384 sampled draws) gave $+0.28902(194)$, $-0.50479(329)$, differing by $0.8$ and $1.1$ sample standard errors on common draws. The crossing cone probability was $0.30425$ against $0.30409$; removing the physical cutoff changed the normalised integral by $0.02022$ at $\mathsf b=3$ and by $3.4\cdot10^{-7}$ at $\mathsf b=20$ (small-tail quadrature diagnostic). A nine-site reordering gave a scaled first-correction slope $27.047$ at $\mathsf b=10^8$ against $27.081$ (file \texttt{scratch/geometry.out}). The cone-count script (quadrature (7); files \texttt{scratch/cone\_terms.py}, \texttt{scratch/cone\_terms.out}) gives, for the diagonal displacement, the coefficients of $a^4,a^6$, cone against an independent tangent Gaussian cubature that keeps the physical cutoff (the larger differences at $\mathsf b=9$ include a genuine clipping effect):
+\begin{center}\begin{tabular}{rrrrr}
+$\mathsf b$ & cone $a^4$ & clipped $a^4$ & cone $a^6$ & clipped $a^6$\\\hline
+9 & 0.290302 & 0.290451 & $-0.506141$ & $-0.507872$\\
+144 & 0.0237527 & 0.0237538 & $-0.0203225$ & $-0.0203142$\\
+441 & 0.00796596 & 0.00796620 & $-0.00515148$ & $-0.00514978$
+\end{tabular}\end{center}
+Referee recomputations (REVIEW, ``Numerical checks and scope''): for the plaquette words $o,(1,0),o,(1,0),(1,1)$ and $o,(0,1),(1,1)$ the slice is $B(u;L)=u_{(1,0)}[(L-s)^2/2+(L-s)u_o^+]$; at $s=17/16$ with $u=(s/4,3s/4,-s/2,-s/2)$ in the site order $o,(1,0),(1,1),(0,1)$, $B(u;1)=-0.0116729736$ and $B(u;5/4)=0.0536956787$; the positive first-shell integral is $0.01050194105$, below the full positive mass $0.07947285970=L^6/(4!\,2!)$; the next shell and the shell starting at $s=2$ also passed the mass check; the domination and norm bound held at all $49152$ sampled shell points over the four admissible sign patterns. On the open $5\times5$ square every edge class agreed with (6) at lengths $2,4,6,8$ for return to the centre and landing at $(1,1)$ relative to it (4644 return words and 3456 open words at length 8). For the two crossing shortest plaquette words the Fourier cone probability was $0.304086724$, agreeing with the bivariate Gaussian value; Fourier and projected-Gaussian integration of $B_1=-s$ gave unnormalised moments $-3.325298834$ and $-3.324607369$; at $\mathsf b=9$ direct jump-time and clipped difference-coordinate cubature gave $0.047717371$ and $0.047711337$ and the uncut Fourier integral gave $0.047636693$. These test low-order arithmetic and normalisation only (REVIEW). The cubature and block-propagation comparisons are sampled or quasi-random and are evidence, not proofs.
+\end{remark}

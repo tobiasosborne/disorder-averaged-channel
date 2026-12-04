@@ -1,0 +1,1620 @@
+{
+ "sector": "S10 — exactly solvable cases and exact results for disorder-averaged dynamics",
+ "entries": [
+  {
+   "id": "s10-lloyd-model",
+   "name": "Lloyd model (Cauchy on-site disorder): exact averaged Green's function",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For iid Cauchy (Lorentzian) on-site potentials the disorder average of any function analytic in the upper half plane in the potentials is obtained by replacing V_i by -i*gamma. Hence E[G(z)] = G_clean(z + i gamma) exactly (z in upper half plane), for any lattice/dimension. Fourier transform gives the exact averaged return amplitude E[<x|e^{-itH}|x>] = e^{-gamma|t|} times the clean amplitude. Also exact averaged DOS (clean DOS convolved with Lorentzian).",
+   "computes": "one-particle averaged Green's function / averaged propagator (amplitude, not probability); averaged DOS; Thouless/Lloyd formula for the localisation exponent in 1D",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson models on any graph/lattice, Cauchy disorder (also continuum Lloyd-type)",
+   "rigor": "theorem",
+   "error_control": "Exact (no error) for E[G_{xy}(z)] and E[e^{-itH}] matrix elements; NOT exact for E|G|^2 or averaged probabilities (two-particle quantities need genuine disorder-averaged products); Cauchy has no finite moments so the averaged quantity is dominated by rare huge potentials.",
+   "cost": "closed form, trivial",
+   "limitations": "Averaged amplitude decays as e^{-gamma t} regardless of dimension/localisation: it does not see localisation. Heavy-tailed potential is physically unrealistic; two-particle averages not covered.",
+   "refs": [
+    {
+     "authors": "P. Lloyd",
+     "title": "Wave propagation through an assembly of spheres: II. The density of single-particle eigenstates",
+     "venue": "J. Phys. C 2, 1717",
+     "year": 1969,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original exact result for Cauchy disorder"
+    },
+    {
+     "authors": "B. Simon",
+     "title": "Almost periodic Schrödinger operators IV: the Maryland model",
+     "venue": "Ann. Phys. 159, 157",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Rigorous Lloyd-type exactly solvable (tan potential) model"
+    },
+    {
+     "authors": "A. Kutlin, I. M. Khaymovich",
+     "title": "Anatomy of the eigenstates distribution: a quest for a genuine multifractality",
+     "venue": "SciPost Phys. 16, 008",
+     "year": 2024,
+     "arxiv": "2309.06468",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Cavity/graphical analysis incl. Lévy/heavy-tailed RP models; context for heavy-tailed diagonals"
+    }
+   ],
+   "relevance_to_escape_problem": "For Cauchy disorder on Z^2 the averaged amplitude is exact, but the averaged escape probability needs a two-particle (second-moment) object that is not given by the Lloyd trick.",
+   "related_ids": [
+    "s10-lloyd-thouless",
+    "s10-averaged-return-amplitude-dos",
+    "s10-maryland"
+   ],
+   "keywords": [
+    "Cauchy",
+    "Lorentzian",
+    "Lloyd",
+    "averaged Green function"
+   ]
+  },
+  {
+   "id": "s10-lloyd-thouless",
+   "name": "Thouless formula and Lloyd's exact localisation length in 1D",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "In 1D the inverse localisation length equals the Lyapunov exponent = integral of log|E-E'| against the DOS (Thouless 1972). For Cauchy disorder (Lloyd) the DOS is exact, so gamma(E) is exact in closed form: cosh-type formula depending on clean band + gamma. Generalised to quasi-1D / correlated Lloyd (Rodgers-De Dominicis).",
+   "computes": "localisation length / Lyapunov exponent (static, spectral)",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D Anderson, Cauchy disorder; strips",
+   "rigor": "theorem",
+   "error_control": "Exact formula; no dynamical error control.",
+   "cost": "closed form",
+   "limitations": "Static quantity; relation to dynamics (wave packet profile exp(-2|x|/xi)) is only heuristic/asymptotic in the averaged channel.",
+   "refs": [
+    {
+     "authors": "D. J. Thouless",
+     "title": "A relation between the density of states and range of localization for one dimensional random systems",
+     "venue": "J. Phys. C 5, 77",
+     "year": 1972,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Thouless formula"
+    },
+    {
+     "authors": "D. J. Thouless",
+     "title": "Electrons in disordered systems and the theory of localization",
+     "venue": "Phys. Rep. 13, 93",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review"
+    }
+   ],
+   "relevance_to_escape_problem": "Only gives localisation length scale in 1D; no 2D analogue.",
+   "related_ids": [
+    "s10-lloyd-model",
+    "s10-dyson-schmidt"
+   ],
+   "keywords": [
+    "Thouless formula",
+    "Lyapunov exponent"
+   ]
+  },
+  {
+   "id": "s10-averaged-return-amplitude-dos",
+   "name": "Averaged return amplitude = Fourier transform of the averaged DOS; Lifshitz tails and van Hove asymptotics",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a site-translation-invariant disorder distribution E[<x|e^{-itH}|x>] = integral rho(E) e^{-iEt} dE with rho the averaged (local) density of states. Hence long-time decay follows from singularities of rho: van Hove edges give power laws t^{-d/2}-type, Lifshitz tails give stretched-exponential decay of the Laplace transform / Green function for imaginary time; Wegner bounds and exact DOS (e.g. Landau-level white-noise) give closed forms. This yields the AVERAGED AMPLITUDE only; the return probability E|<x|e^{-itH}|x>|^2 >= |E[...]|^2 (Jensen) and the amplitude average can vanish while probability does not.",
+   "computes": "averaged return amplitude; lower bound on averaged return probability via Jensen",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice/continuum Anderson models",
+   "rigor": "theorem",
+   "error_control": "Jensen: E[P_return] >= |E[amplitude]|^2 (exact inequality, one-sided). No upper bound from the DOS alone.",
+   "cost": "needs DOS",
+   "limitations": "Gives only a one-sided bound for the return probability and nothing about the escape probability beyond that.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "Bounds on the density of states in disordered systems",
+     "venue": "Z. Phys. B 44, 9",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Wegner estimate"
+    },
+    {
+     "authors": "I. M. Lifshitz",
+     "title": "Energy spectrum structure and quantum states of disordered condensed systems",
+     "venue": "Sov. Phys. Usp. 7, 549",
+     "year": 1965,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Lifshitz tails"
+    },
+    {
+     "authors": "W. Kirsch",
+     "title": "An invitation to random Schrödinger operators",
+     "venue": "Panoramas et Synthèses 25",
+     "year": 2008,
+     "arxiv": "0709.3707",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review incl. Lifshitz tails, Wegner estimate; arXiv id from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Jensen gives a rigorous lower bound on the averaged return probability from the averaged amplitude; this bounds the survival-in-box only in a weak, indirect way.",
+   "related_ids": [
+    "s10-lloyd-model",
+    "s10-white-noise-averaged",
+    "s10-rmt-averaged-propagator"
+   ],
+   "keywords": [
+    "Jensen",
+    "DOS",
+    "Lifshitz tail",
+    "Wegner estimate"
+   ]
+  },
+  {
+   "id": "s10-berezinskii",
+   "name": "Berezinskii diagram technique for 1D weak disorder",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Exact summation of the dominant (maximally-crossed-like) diagram classes in 1D for weak white-noise disorder, with the electron treated near the Fermi points; gives the exact long-distance/long-time averaged two-particle Green functions including localisation. Yields frequency-dependent conductivity, density correlator and (via Gogolin and others) time-dependent quantities. Asymptotically exact in small parameter 1/(k_F l) for weak disorder.",
+   "computes": "averaged two-particle Green function (density response), conductivity sigma(omega) ~ omega^2 ln^2 omega, averaged transmission statistics",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D continuum/lattice, white-noise disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Controlled in 1/(k_F l) and the localisation-length hierarchy; no explicit error bound known.",
+   "cost": "analytic",
+   "limitations": "Strictly 1D; derivation is physicist-rigour, not a theorem; non-universal corrections in lattices near band centre/edge.",
+   "refs": [
+    {
+     "authors": "V. L. Berezinskii",
+     "title": "Kinetics of a quantum particle in a one-dimensional random potential",
+     "venue": "Sov. Phys. JETP 38, 620",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original technique"
+    },
+    {
+     "authors": "A. A. Gogolin, V. I. Mel'nikov, É. I. Rashba",
+     "title": "Conductivity in a disordered one-dimensional system induced by electron-phonon interaction",
+     "venue": "Sov. Phys. JETP 42, 168",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Applications"
+    },
+    {
+     "authors": "A. A. Gogolin",
+     "title": "Electron localization and hopping conductivity in one-dimensional disordered systems",
+     "venue": "Phys. Rep. 86, 1",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact in 1D only; no 2D analogue.",
+   "related_ids": [
+    "s10-gogolin-density-correlator",
+    "s10-boomerang-exact",
+    "s10-dyson-schmidt"
+   ],
+   "keywords": [
+    "Berezinskii",
+    "1D localisation",
+    "diagram"
+   ]
+  },
+  {
+   "id": "s10-gogolin-density-correlator",
+   "name": "Exact long-time density correlator / wave-packet profile in 1D weak disorder",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Using Berezinskii technique, the averaged probability density of a particle released at the origin is computed in the localised regime: the averaged profile at t->infty is P(x) ~ Gogolin-type function of |x|/xi (non-exponential, with exp(-|x|/(4 xi)) tails of the averaged density; averaged |psi|^2 decays as exp(-|x|/xi_eff) times prefactor), and the time-dependent spreading before saturation is subdiffusive-logarithmic (<x^2> ~ ln^2 t type). Related work by Gor'kov-Dorokhov-Prigara, Abrikosov-Ryzhkin, Nakhmedov-Prigodin-Firsov, Altshuler-Prigodin.",
+   "computes": "averaged density (two-particle propagator) in space-time for 1D; non-ergodic part (return probability saturation)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D weak disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Asymptotic in weak disorder and large |x|,t; no error bounds.",
+   "cost": "analytic",
+   "limitations": "Only 1D; exact numbers depend on correct treatment of non-diagonal contributions; later numerical checks exist.",
+   "refs": [
+    {
+     "authors": "L. P. Gor'kov, O. N. Dorokhov, F. V. Prigara",
+     "title": "Dynamics of a localized electron in a one-dimensional disordered system",
+     "venue": "Sov. Phys. JETP 57, 838",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Exact long-time averaged profile"
+    },
+    {
+     "authors": "A. A. Abrikosov, I. A. Ryzhkin",
+     "title": "Conductivity of quasi-one-dimensional metal systems",
+     "venue": "Adv. Phys. 27, 147",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "1D conductivity via Berezinskii"
+    },
+    {
+     "authors": "A. A. Gogolin",
+     "title": "Electron localization and hopping conductivity in one-dimensional disordered systems",
+     "venue": "Phys. Rep. 86, 1",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for what an exact averaged escape probability looks like in 1D; no 2D analogue exists.",
+   "related_ids": [
+    "s10-berezinskii",
+    "s10-boomerang-exact"
+   ],
+   "keywords": [
+    "density correlator",
+    "wave packet",
+    "1D localisation"
+   ]
+  },
+  {
+   "id": "s10-boomerang-exact",
+   "name": "Quantum boomerang effect: exact 1D centre-of-mass dynamics",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a wave packet launched with mean momentum k0 in a 1D Anderson system, the disorder-averaged centre of mass first moves ballistically then returns to the origin at long times (mean displacement -> 0), by time-reversal symmetry plus localisation. Derived via the Berezinskii-based/self-consistent theory of localisation and numerically; exact asymptotic law <x>(t) ~ ln t / t^? type for weak disorder. Experiments: Sajjad et al. with kicked rotor-type momentum lattice. Extensions to interacting, pseudo-random, and higher-dimensional systems.",
+   "computes": "first moment of averaged density (centre of mass) as function of time",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D (also numerics in 3D, kicked rotor, interacting)",
+   "rigor": "controlled-expansion",
+   "error_control": "Analytic treatment asymptotic in weak disorder; compared to numerics with statistical errors; no rigorous bound.",
+   "cost": "analytic + numerical sampling",
+   "limitations": "Rigorous proof of boomerang not known in general (dynamic localisation in expectation is a theorem for 1D but the quantitative return law is not).",
+   "refs": [
+    {
+     "authors": "T. Prat, D. Delande, N. Cherroret",
+     "title": "Quantum boomeranglike effect of wave packets in random media",
+     "venue": "Phys. Rev. A 99, 023629",
+     "year": 2019,
+     "arxiv": "1704.05241",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Original; exact 1D solution"
+    },
+    {
+     "authors": "L. Tessieri, Z. Akdeniz, N. Cherroret, D. Delande, P. Vignolo",
+     "title": "Quantum boomerang effect: beyond the standard Anderson model",
+     "venue": "Phys. Rev. A 103, 063316",
+     "year": 2021,
+     "arxiv": "2103.06744",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Pseudo-random and kicked rotor"
+    },
+    {
+     "authors": "J. Janarek, D. Delande, N. Cherroret, J. Zakrzewski",
+     "title": "Quantum boomerang effect for interacting particles",
+     "venue": "Phys. Rev. A 102, 013303",
+     "year": 2020,
+     "arxiv": "2003.09903",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Interacting"
+    },
+    {
+     "authors": "R. Sajjad et al.",
+     "title": "Observation of the quantum boomerang effect",
+     "venue": "Phys. Rev. X 12, 011035",
+     "year": 2022,
+     "arxiv": "2109.00696",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Experiment"
+    }
+   ],
+   "relevance_to_escape_problem": "A first-moment exact-type result for averaged channel in 1D; shows averaged observables can be non-monotone.",
+   "related_ids": [
+    "s10-gogolin-density-correlator",
+    "s10-kicked-rotor"
+   ],
+   "keywords": [
+    "boomerang",
+    "center of mass"
+   ]
+  },
+  {
+   "id": "s10-expanding-bec",
+   "name": "Anderson localisation of expanding BEC / matter-wave packets: analytic profile",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Self-consistent / spectral-function approach: averaged asymptotic density of an initially confined wave packet in 1D disorder obtained as an integral over momentum components with energy-dependent Lyapunov exponent gamma(k); gives exponentially localised (or algebraic for short correlation) density profiles. Piraud et al. include phase-space density and disorder-induced spectral broadening, giving a quantitative model for experiments.",
+   "computes": "long-time averaged density profile (asymptotic)",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D continuum with correlated (speckle) disorder, weak interactions",
+   "rigor": "controlled-expansion",
+   "error_control": "Perturbative Born-level Lyapunov exponent; agreement with numerics; no bound.",
+   "cost": "analytic",
+   "limitations": "Phenomenological in time dependence; assumes exponential localisation of each eigenmode; 1D.",
+   "refs": [
+    {
+     "authors": "L. Sanchez-Palencia et al.",
+     "title": "Anderson localization of expanding Bose-Einstein condensates in random potentials",
+     "venue": "Phys. Rev. Lett. 98, 210401",
+     "year": 2007,
+     "arxiv": "cond-mat/0612670",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Original"
+    },
+    {
+     "authors": "M. Piraud, P. Lugan, P. Bouyer, A. Aspect, L. Sanchez-Palencia",
+     "title": "Localization of a matter wave packet in a disordered potential",
+     "venue": "Phys. Rev. A 83, 031603(R)",
+     "year": 2011,
+     "arxiv": "1101.4467",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Analytic phase-space model"
+    }
+   ],
+   "relevance_to_escape_problem": "Profile approach not extendable to 2D (no energy-resolved exact exponent).",
+   "related_ids": [
+    "s10-gogolin-density-correlator",
+    "s10-dyson-schmidt"
+   ],
+   "keywords": [
+    "BEC",
+    "speckle",
+    "wave packet"
+   ]
+  },
+  {
+   "id": "s10-dyson-schmidt",
+   "name": "Exact 1D DOS and Lyapunov exponent: Frisch-Lloyd, Halperin, Dyson-Schmidt phase formalism",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For white-noise (delta-correlated) 1D potential the integrated DOS and Lyapunov exponent are given exactly via the Riccati/phase variable and its Fokker-Planck equation (Halperin 1965 Airy-function formula; Frisch-Lloyd; Dyson's chain of random oscillators). Lattice version: Schmidt/Dyson. Gives exact averaged Green function diagonal in a Lyapunov sense.",
+   "computes": "DOS, Lyapunov exponent, averaged Green function (diagonal limit)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D continuum/lattice with white-noise or special distributions",
+   "rigor": "theorem",
+   "error_control": "Exact closed forms for DOS and Lyapunov exponent; no dynamic bound.",
+   "cost": "closed form / ODE",
+   "limitations": "Not dynamic; two-particle averages not given.",
+   "refs": [
+    {
+     "authors": "B. I. Halperin",
+     "title": "Green's functions for a particle in a one-dimensional random potential",
+     "venue": "Phys. Rev. 139, A104",
+     "year": 1965,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Exact DOS"
+    },
+    {
+     "authors": "H. L. Frisch, S. P. Lloyd",
+     "title": "Electron levels in a one-dimensional random lattice",
+     "venue": "Phys. Rev. 120, 1175",
+     "year": 1960,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original"
+    },
+    {
+     "authors": "F. J. Dyson",
+     "title": "The dynamics of a disordered linear chain",
+     "venue": "Phys. Rev. 92, 1331",
+     "year": 1953,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Dyson singularity"
+    }
+   ],
+   "relevance_to_escape_problem": "1D only.",
+   "related_ids": [
+    "s10-lloyd-thouless",
+    "s10-dmpk"
+   ],
+   "keywords": [
+    "Halperin",
+    "Dyson-Schmidt",
+    "Riccati"
+   ]
+  },
+  {
+   "id": "s10-dmpk",
+   "name": "DMPK Fokker-Planck equation for quasi-1D transmission",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Evolution of the distribution of transmission eigenvalues of a quasi-1D wire of length L as a diffusion in the space of transfer matrices; exactly solvable via Calogero-Sutherland-type mapping (Beenakker-Rejaei; Caselle). Gives the full distribution of conductance, log-normal localised regime, crossover.",
+   "computes": "static (L-dependent) distribution of transmission eigenvalues; moments of conductance",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "quasi-1D wires, disordered, all symmetry classes",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact solution of the DMPK equation itself; DMPK is a derived model valid in (L >> l) with isotropic-scattering assumption; justified by sigma-model derivation.",
+   "cost": "exact",
+   "limitations": "Not a dynamical (time) channel; relates length rather than time.",
+   "refs": [
+    {
+     "authors": "C. W. J. Beenakker",
+     "title": "Random-matrix theory of quantum transport",
+     "venue": "Rev. Mod. Phys. 69, 731",
+     "year": 1997,
+     "arxiv": "cond-mat/9612179",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review; arXiv id from memory"
+    },
+    {
+     "authors": "O. N. Dorokhov",
+     "title": "On the coexistence of localized and extended electronic states in the metallic phase",
+     "venue": "Solid State Commun. 44, 915",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original"
+    },
+    {
+     "authors": "P. A. Mello, P. Pereyra, N. Kumar",
+     "title": "Macroscopic approach to multichannel disordered conductors",
+     "venue": "Ann. Phys. 181, 290",
+     "year": 1988,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original"
+    }
+   ],
+   "relevance_to_escape_problem": "Not for 2D time domain.",
+   "related_ids": [
+    "s10-supersymmetric-1d-strips",
+    "s10-dyson-schmidt"
+   ],
+   "keywords": [
+    "DMPK",
+    "transmission eigenvalues"
+   ]
+  },
+  {
+   "id": "s10-susy-strips",
+   "name": "Supersymmetric / nonlinear sigma-model transfer-matrix solutions for quasi-1D",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Efetov-Larkin / Zirnbauer: quasi-1D disordered wires map to 1D supersymmetric sigma model, solvable by transfer matrix (Laplacian on a symmetric superspace). Gives exactly the averaged density correlators and time/frequency-dependent response in the crossover between diffusion and localisation, including ensemble variants (orthogonal, unitary, symplectic).",
+   "computes": "averaged two-point diffusion propagator / return probability P(t) for quasi-1D, level statistics",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "quasi-1D wires; chaotic dots (zero-dimensional sigma-model)",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact within the sigma-model (valid at weak disorder, k_F l >> 1); corrections beyond sigma-model not controlled.",
+   "cost": "analytic",
+   "limitations": "Dimension d=2 sigma-model not exactly solvable.",
+   "refs": [
+    {
+     "authors": "K. B. Efetov",
+     "title": "Supersymmetry and theory of disordered metals",
+     "venue": "Adv. Phys. 32, 53",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original"
+    },
+    {
+     "authors": "K. B. Efetov, A. I. Larkin",
+     "title": "Kinetics of a quantum particle in a long metallic wire",
+     "venue": "Sov. Phys. JETP 58, 444",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Quasi-1D time-dependent"
+    }
+   ],
+   "relevance_to_escape_problem": "Time-dependent return probability exact for quasi-1D; shows the structure expected in 2D.",
+   "related_ids": [
+    "s10-dmpk",
+    "s10-berezinskii"
+   ],
+   "keywords": [
+    "supersymmetry",
+    "sigma model"
+   ]
+  },
+  {
+   "id": "s10-rmt-averaged-propagator",
+   "name": "GUE/GOE-averaged propagator and channel",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For H drawn from GUE, E[e^{-itH}] = (J_1(2 sigma t)/(sigma t)) times identity (semicircle Fourier transform); and E[U rho U^dagger] = a(t) rho + (1-a(t)) tr(rho) I/N-type with coefficients obtained from E|tr U|^2 and unitary invariance (Weingarten calculus): exact averaged channel is a depolarising channel with known coefficients (spectral form factor enters). Exact at finite N via orthogonal-polynomial / Brézin-Hikami formulas.",
+   "computes": "complete averaged channel for unitarily-invariant ensembles; averaged return amplitude; averaged survival probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "GUE, GOE, Haar-type invariant ensembles",
+   "rigor": "theorem",
+   "error_control": "Exact at finite N (Weingarten / determinantal kernel); no approximation.",
+   "cost": "closed form / one-dimensional integrals",
+   "limitations": "Applies only to unitarily invariant ensembles, which have no spatial structure; useless as a model of local lattice disorder.",
+   "refs": [
+    {
+     "authors": "E. Brézin, S. Hikami",
+     "title": "Spectral form factor in a random matrix theory",
+     "venue": "Phys. Rev. E 55, 4067",
+     "year": 1997,
+     "arxiv": "cond-mat/9608116",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Exact SFF"
+    },
+    {
+     "authors": "J. S. Cotler et al.",
+     "title": "Black holes and random matrices",
+     "venue": "J. High Energy Phys. 05, 118",
+     "year": 2017,
+     "arxiv": "1611.04650",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "SFF dip-ramp-plateau"
+    },
+    {
+     "authors": "T. Gorin, T. Prosen, T. H. Seligman, M. Žnidarič",
+     "title": "Dynamics of Loschmidt echoes and fidelity decay",
+     "venue": "Phys. Rep. 435, 33",
+     "year": 2006,
+     "arxiv": "quant-ph/0607050",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of RMT fidelity results"
+    }
+   ],
+   "relevance_to_escape_problem": "Benchmark case where the full channel is exactly known; shows what a closed averaged channel looks like.",
+   "related_ids": [
+    "s10-survival-correlation-hole",
+    "s10-haar-weingarten"
+   ],
+   "keywords": [
+    "GUE",
+    "Bessel",
+    "depolarising"
+   ]
+  },
+  {
+   "id": "s10-survival-correlation-hole",
+   "name": "Survival probability and correlation hole in random-matrix dynamics",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Survival probability of an initial state = |sum |c_n|^2 e^{-iE_n t}|^2 for chaotic systems follows the RMT form: decay, correlation hole (dip below saturation), then plateau, controlled by two-level form factor and the participation ratio; exact expression for GOE/GUE with spectral form factor and eigenvector overlaps (Alhassid-Levine).",
+   "computes": "averaged survival probability (return probability) of a state",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "GOE/GUE, many-body quantum chaotic Hamiltonians, ergodic MBL-crossover",
+   "rigor": "theorem",
+   "error_control": "Exact for GOE/GUE; for physical Hamiltonians comparisons numerical.",
+   "cost": "analytic",
+   "limitations": "Not applicable to localised/lattice with spatial structure.",
+   "refs": [
+    {
+     "authors": "E. J. Torres-Herrera, L. F. Santos",
+     "title": "Dynamical manifestations of quantum chaos: correlation hole and bulge",
+     "venue": "Phil. Trans. R. Soc. A 375, 20160434",
+     "year": 2017,
+     "arxiv": "1702.04363",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Survey with RMT results"
+    },
+    {
+     "authors": "Y. Alhassid, R. D. Levine",
+     "title": "Spectral autocorrelation function in the statistical theory of molecular dynamics",
+     "venue": "Phys. Rev. A 46, 4650",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Survival probability from RMT"
+    },
+    {
+     "authors": "T. Gorin, T. Prosen, T. H. Seligman, M. Žnidarič",
+     "title": "Dynamics of Loschmidt echoes and fidelity decay",
+     "venue": "Phys. Rep. 435, 33",
+     "year": 2006,
+     "arxiv": "quant-ph/0607050",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review"
+    }
+   ],
+   "relevance_to_escape_problem": "For escape problem only conceptual: time scale structure (Heisenberg time).",
+   "related_ids": [
+    "s10-rmt-averaged-propagator",
+    "s10-rosenzweig-porter-survival"
+   ],
+   "keywords": [
+    "correlation hole"
+   ]
+  },
+  {
+   "id": "s10-haar-weingarten",
+   "name": "Haar-averaged dynamics and Weingarten calculus",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Averages of polynomial functions of Haar unitaries (U^{(k)} tensor U*{(k)}) given by Weingarten function over permutations; for time evolution with Haar-random U on N dims, exact averaged channel for any moment order k. Used for random circuits (e.g. unitary 2-designs).",
+   "computes": "k-th moment of channel; exact averaged moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Haar ensembles; random circuits",
+   "rigor": "theorem",
+   "error_control": "Exact (finite-N formulas, asymptotic series in 1/N).",
+   "cost": "combinatorial in k",
+   "limitations": "Applies to random-unitary models, not to e^{-itH} with static H with local structure.",
+   "refs": [
+    {
+     "authors": "B. Collins, P. Śniady",
+     "title": "Integration with respect to the Haar measure on unitary, orthogonal and symplectic group",
+     "venue": "Commun. Math. Phys. 264, 773",
+     "year": 2006,
+     "arxiv": "math-ph/0402073",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Weingarten calculus; arXiv from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "None direct.",
+   "related_ids": [
+    "s10-rmt-averaged-propagator",
+    "s10-random-circuit-markov"
+   ],
+   "keywords": [
+    "Weingarten"
+   ]
+  },
+  {
+   "id": "s10-rosenzweig-porter-survival",
+   "name": "Rosenzweig-Porter / generalised RP: survival probability and non-ergodic phases",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Random matrix with GOE off-diagonal of variance N^{-gamma} and iid diagonal: exhibits localised (gamma>2), fractal/non-ergodic extended (1<gamma<2) and ergodic (gamma<1) phases. Return probability/survival R(t) analysed exactly in the large-N limit via LDOS (Breit-Wigner/Lorentzian cavity): exponential decay with rate set by fractal dimension and plateaus at multifractal dimensions. Rigorous work shows non-ergodic delocalisation in RP and ultrametric ensemble.",
+   "computes": "averaged return probability and LDOS; eigenvector statistics",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "RP model, generalised RP, Lévy-RP, ultrametric",
+   "rigor": "theorem",
+   "error_control": "Rigorous theorems for eigenvector statistics (von Soosten-Warzel); survival dynamics: analytic with numerical checks, large-N exact.",
+   "cost": "analytic",
+   "limitations": "Mean-field (no spatial structure); Lévy-RP genuine multifractality disputed (Kutlin-Khaymovich 2024).",
+   "refs": [
+    {
+     "authors": "V. E. Kravtsov, I. M. Khaymovich, E. Cuevas, M. Amini",
+     "title": "A random matrix model with localization and ergodic transitions",
+     "venue": "New J. Phys. 17, 122002",
+     "year": 2015,
+     "arxiv": "1508.01714",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Model"
+    },
+    {
+     "authors": "G. De Tomasi, M. Amini, S. Bera, I. M. Khaymovich, V. E. Kravtsov",
+     "title": "Survival probability in generalized Rosenzweig-Porter random matrix ensemble",
+     "venue": "SciPost Phys. 6, 014",
+     "year": 2019,
+     "arxiv": "1805.06472",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Survival probability"
+    },
+    {
+     "authors": "P. von Soosten, S. Warzel",
+     "title": "Non-ergodic delocalization in the Rosenzweig-Porter model",
+     "venue": "Lett. Math. Phys. 109, 905",
+     "year": 2019,
+     "arxiv": "1709.10313",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id seen in citation lists only"
+    },
+    {
+     "authors": "A. Kutlin, I. M. Khaymovich",
+     "title": "Anatomy of the eigenstates distribution: a quest for a genuine multifractality",
+     "venue": "SciPost Phys. 16, 008",
+     "year": 2024,
+     "arxiv": "2309.06468",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Critical re-examination"
+    }
+   ],
+   "relevance_to_escape_problem": "Pattern for return probability in mean-field model; not spatial.",
+   "related_ids": [
+    "s10-rmt-averaged-propagator",
+    "s10-ultrametric",
+    "s10-prbm-return"
+   ],
+   "keywords": [
+    "Rosenzweig-Porter",
+    "multifractal"
+   ]
+  },
+  {
+   "id": "s10-ultrametric",
+   "name": "Ultrametric random matrix ensemble: rigorous phase transition",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Hierarchical (tree-structured) random matrices with hierarchical variance decay (Fyodorov-Ossipov-Rodriguez); von Soosten-Warzel prove localisation/delocalisation transition and Poisson statistics via Dyson Brownian motion stability arguments.",
+   "computes": "eigenvector/eigenvalue statistics, LDOS",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "ultrametric ensemble",
+   "rigor": "theorem",
+   "error_control": "Rigorous theorems.",
+   "cost": "",
+   "limitations": "Mean-field/hierarchical, not a lattice.",
+   "refs": [
+    {
+     "authors": "P. von Soosten, S. Warzel",
+     "title": "The phase transition in the ultrametric ensemble and local stability of Dyson Brownian motion",
+     "venue": "Electron. J. Probab. 23, 70",
+     "year": 2018,
+     "arxiv": "1705.00923",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Theorem"
+    }
+   ],
+   "relevance_to_escape_problem": "None direct.",
+   "related_ids": [
+    "s10-rosenzweig-porter-survival"
+   ],
+   "keywords": [
+    "ultrametric"
+   ]
+  },
+  {
+   "id": "s10-prbm-return",
+   "name": "Power-law banded random matrices: return probability and virial expansion",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Critical PRBM ensemble |H_ij|^2 ~ (b/|i-j|)^2: return probability P(t) ~ t^{-mu}; Kravtsov-Ossipov-Yevtushenko give virial/perturbative expansions in 1/b (weak) and b (strong multifractal) for return probability scaling exponents, testing Chalker's ansatz mu = d2/d.",
+   "computes": "averaged return probability / dynamical scaling exponents",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "PRBM critical ensemble; Anderson transition models",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansions in b or 1/b to second order; compared to numerics. No error bound.",
+   "cost": "analytic",
+   "limitations": "Not exact; critical model; relation to d=2 Anderson unclear.",
+   "refs": [
+    {
+     "authors": "V. E. Kravtsov, A. Ossipov, O. M. Yevtushenko",
+     "title": "Return probability and scaling exponents in the critical random matrix ensemble",
+     "venue": "J. Phys. A 44, 305003",
+     "year": 2011,
+     "arxiv": "1104.3872",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Return probability"
+    },
+    {
+     "authors": "V. E. Kravtsov, A. Ossipov, O. M. Yevtushenko",
+     "title": "Dynamical scaling for critical states: is Chalker's ansatz valid for strong fractality?",
+     "venue": "Phys. Rev. B 82, 161102",
+     "year": 2010,
+     "arxiv": "1008.2694",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Chalker ansatz"
+    },
+    {
+     "authors": "A. D. Mirlin, Y. V. Fyodorov, F.-M. Dittes, J. Quezada, T. H. Seligman",
+     "title": "Transition from localized to extended eigenstates in the ensemble of power-law random banded matrices",
+     "venue": "Phys. Rev. E 54, 3221",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Model"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives return exponent relation at criticality; related to critical-state dynamics.",
+   "related_ids": [
+    "s10-rosenzweig-porter-survival",
+    "s10-random-band-diffusion"
+   ],
+   "keywords": [
+    "PRBM",
+    "critical"
+   ]
+  },
+  {
+   "id": "s10-random-band-diffusion",
+   "name": "Random band matrices: rigorous quantum diffusion profiles",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For random band matrices with width W and iid entries, Erdős-Knowles prove diffusion of the averaged |<x|e^{-itH}|y>|^2 (heat kernel profile) up to times t ~ W^{d/3} (in d dims, with sub-leading); recently extended to 1D via flow method, to W^{1+epsilon}.",
+   "computes": "averaged two-particle propagator (space-time density) for random band matrices",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "random band matrices (Gaussian, general distribution), d=1 and higher",
+   "rigor": "theorem",
+   "error_control": "Error bounds in the theorem: relative error controlled by W^{-c} in the diffusive regime up to explicit time scale (Erdős-Knowles).",
+   "cost": "",
+   "limitations": "Time scale restricted; band matrices not Anderson; no information at localisation scale.",
+   "refs": [
+    {
+     "authors": "L. Erdős, A. Knowles",
+     "title": "Quantum diffusion and delocalization for band matrices with general distribution",
+     "venue": "Ann. Henri Poincaré 12, 1227",
+     "year": 2011,
+     "arxiv": "1005.1838",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Theorem"
+    },
+    {
+     "authors": "L. Erdős, A. Knowles",
+     "title": "Quantum diffusion and eigenfunction delocalization in a random band matrix model",
+     "venue": "Commun. Math. Phys. 303, 509",
+     "year": 2011,
+     "arxiv": "1002.1695",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Earlier model"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Quantum diffusion and delocalization in one-dimensional band matrices via the flow method",
+     "venue": "",
+     "year": 2024,
+     "arxiv": "2412.15207",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Recent update; check authors"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Delocalization and quantum diffusion of random band matrices in high dimensions I: Self-energy renormalization",
+     "venue": "",
+     "year": 2021,
+     "arxiv": "2104.12048",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Yang-Yin-Yau etc.; authors to be confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous diffusive profile for averaged density with error bound but in band-matrix model only.",
+   "related_ids": [
+    "s10-prbm-return"
+   ],
+   "keywords": [
+    "band matrices",
+    "quantum diffusion"
+   ]
+  },
+  {
+   "id": "s10-bethe-recursions",
+   "name": "Anderson model on the Bethe lattice: exact recursions",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Self-energy of tree satisfies the exact distributional recursion Sigma_i = sum_j t^2 /(z - V_j - Sigma_j) (Abou-Chacra-Anderson-Thouless); gives exact local Green function distributions, mobility edge, critical disorder (heuristic population dynamics); Aizenman-Warzel rigorous extended states, Klein.",
+   "computes": "distribution of local Green function (static), LDOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Bethe lattice / random regular graph",
+   "rigor": "theorem",
+   "error_control": "Population dynamics numerics statistical; rigorous: existence of ac spectrum (Klein) and Aizenman-Warzel.",
+   "cost": "",
+   "limitations": "Tree is not Z^2; dynamical return probability only via spectral measures.",
+   "refs": [
+    {
+     "authors": "R. Abou-Chacra, P. W. Anderson, D. J. Thouless",
+     "title": "A selfconsistent theory of localization",
+     "venue": "J. Phys. C 6, 1734",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Return probability for the Anderson model on the random regular graph",
+     "venue": "",
+     "year": 2018,
+     "arxiv": "1805.12354",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Title seen in search results; authors unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Tree benchmark for return probability.",
+   "related_ids": [
+    "s10-hierarchical-anderson"
+   ],
+   "keywords": [
+    "Bethe lattice"
+   ]
+  },
+  {
+   "id": "s10-hierarchical-anderson",
+   "name": "Hierarchical Anderson model",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Dyson-type hierarchical hopping with random potentials: exact RG/recursion; Molchanov, Kritchevski, Bovier derive spectrum type (pure point to continuous) and Metz et al. extend. Exactly solvable mean-field-like toy for dynamics.",
+   "computes": "spectral type, eigenfunction decay",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "hierarchical Anderson",
+   "rigor": "theorem",
+   "error_control": "Rigorous.",
+   "cost": "",
+   "limitations": "Hierarchical geometry.",
+   "refs": [
+    {
+     "authors": "E. Kritchevski",
+     "title": "Hierarchical Anderson model",
+     "venue": "Contemp. Math 447",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "None.",
+   "related_ids": [
+    "s10-bethe-recursions"
+   ],
+   "keywords": [
+    "hierarchical"
+   ]
+  },
+  {
+   "id": "s10-kicked-rotor",
+   "name": "Quantum kicked rotor <-> 1D Anderson mapping, and exact results",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Fishman-Grempel-Prange mapping of the kicked rotor with rational/irrational kicking period to a 1D tight-binding with pseudo-random potential tan(...) : dynamical localisation. Exact/rigorous results by Bourgain on localisation for quasi-periodic Anderson-type operators; Maryland model (tan potential) is exactly solvable due to Lloyd-like property.",
+   "computes": "momentum-space averaged distribution; localisation length; rigorous exponential localisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "kicked rotor, quasi-periodic",
+   "rigor": "theorem",
+   "error_control": "Exact for Maryland; rigorous localisation for certain cases.",
+   "cost": "",
+   "limitations": "Deterministic quasi-periodic, not iid disorder.",
+   "refs": [
+    {
+     "authors": "S. Fishman, D. R. Grempel, R. E. Prange",
+     "title": "Chaos, quantum recurrences, and Anderson localization",
+     "venue": "Phys. Rev. Lett. 49, 509",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "D. R. Grempel, R. E. Prange, S. Fishman",
+     "title": "Quantum dynamics of a nonintegrable system",
+     "venue": "Phys. Rev. A 29, 1639",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. Simon",
+     "title": "Almost periodic Schrödinger operators IV: the Maryland model",
+     "venue": "Ann. Phys. 159, 157",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Dynamical localisation tests.",
+   "related_ids": [
+    "s10-boomerang-exact",
+    "s10-maryland"
+   ],
+   "keywords": [
+    "kicked rotor"
+   ]
+  },
+  {
+   "id": "s10-maryland",
+   "name": "Maryland model: exactly solvable quasi-periodic model with tangent potential",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Potential V_n = lambda tan(pi(n alpha + theta)): Cauchy-like distribution for random theta makes it Lloyd-like and exactly solvable; Green function in closed form; Grempel-Fishman-Prange derived exact localisation length; Simon rigorous.",
+   "computes": "localisation length, spectral type, Green function",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D quasi-periodic",
+   "rigor": "theorem",
+   "error_control": "Exact.",
+   "cost": "closed form",
+   "limitations": "Quasi-periodic, not random.",
+   "refs": [
+    {
+     "authors": "D. R. Grempel, S. Fishman, R. E. Prange",
+     "title": "Localization in an incommensurate potential: an exactly solvable model",
+     "venue": "Phys. Rev. Lett. 49, 833",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "None.",
+   "related_ids": [
+    "s10-lloyd-model"
+   ],
+   "keywords": [
+    "Maryland"
+   ]
+  },
+  {
+   "id": "s10-white-noise-averaged",
+   "name": "White-noise (time-dependent) potential: exact averaged dynamics (annealed contrast)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "If H(t) = H_0 + white-noise Gaussian potential, the averaged density matrix obeys an exact closed Lindblad (dephasing) master equation: d rho/dt = -i[H0,rho] - (g/2)[V,[V,rho]]. Fischer-Leschke-Müller show averaged dynamics is a quantum dynamical semigroup (mixing); in continuum/lattice with spatial white noise gives mean-square displacement t^3 (ballistic-enhanced; Hislop et al.). This is the contrast case: for dynamic disorder the average is closed; for static disorder no such closure exists.",
+   "computes": "complete averaged channel (exact Lindblad generator) for dynamic disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice/continuum with temporally white-noise potentials; Haken-Strobl",
+   "rigor": "theorem",
+   "error_control": "Exact; no approximation.",
+   "cost": "linear ODE on density matrix",
+   "limitations": "Applies only to temporally uncorrelated (annealed) noise; NOT to static disorder.",
+   "refs": [
+    {
+     "authors": "R. Fischer, H. Leschke, P. Müller",
+     "title": "Dynamics by white-noise Hamiltonians",
+     "venue": "Phys. Rev. Lett. 73, 1578",
+     "year": 1994,
+     "arxiv": "cond-mat/9404044",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Fischer, H. Leschke, P. Müller",
+     "title": "On the averaged quantum dynamics by white-noise Hamiltonians with and without dissipation",
+     "venue": "Ann. Phys. (Leipzig) 7, 59",
+     "year": 1998,
+     "arxiv": "quant-ph/9807065",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. D. Hislop, K. Kirkpatrick, S. Olla, J. Schenker",
+     "title": "A quantum particle in a time-dependent white-noise potential",
+     "venue": "",
+     "year": 2018,
+     "arxiv": "1807.08317",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "t^3 MSD"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast case only: annealed-noise averaged channel is exactly closed, the static-disorder one is not; gives no bound on the static escape probability.",
+   "related_ids": [
+    "s10-open-system-contrast"
+   ],
+   "keywords": [
+    "white noise",
+    "Haken-Strobl",
+    "Lindblad"
+   ]
+  },
+  {
+   "id": "s10-two-site",
+   "name": "Averaged few-site dynamics (Rabi oscillations)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For two-site system with random detuning delta ~ P: averaged Rabi oscillation is integral over delta; Gaussian gives dephasing envelope; Lorentzian gives exponential; uniform gives sinc/Bessel decays: closed forms at any t.",
+   "computes": "averaged population dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "two-level / few-site systems",
+   "rigor": "theorem",
+   "error_control": "Exact.",
+   "cost": "",
+   "limitations": "Few-site only.",
+   "refs": [
+    {
+     "authors": "(textbook)",
+     "title": "Inhomogeneous dephasing of Rabi oscillations",
+     "venue": "",
+     "year": 0,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "No specific reference; textbook"
+    }
+   ],
+   "relevance_to_escape_problem": "Toy.",
+   "related_ids": [
+    "s10-lloyd-model"
+   ],
+   "keywords": [
+    "Rabi",
+    "dephasing"
+   ]
+  },
+  {
+   "id": "s10-chiral-dyson",
+   "name": "1D random-hopping / random-dimer: Dyson singularity and chiral anomalies",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Off-diagonal disorder with sublattice symmetry: DOS Dyson singularity ~ 1/(|E| ln^3|E|), delocalised state at E=0 with anomalous diffusion in 1D; Balents-Fisher RG in chiral classes; exact solution via products of random 2x2 matrices.",
+   "computes": "DOS, localisation length near E=0, transport",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D chains with off-diagonal disorder",
+   "rigor": "theorem",
+   "error_control": "Exact asymptotics of DOS.",
+   "cost": "",
+   "limitations": "Static results; time-domain at E=0 anomalous only partially.",
+   "refs": [
+    {
+     "authors": "F. J. Dyson",
+     "title": "The dynamics of a disordered linear chain",
+     "venue": "Phys. Rev. 92, 1331",
+     "year": 1953,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "L. Balents, M. P. A. Fisher",
+     "title": "Delocalization transition via supersymmetry in one dimension",
+     "venue": "Phys. Rev. B 56, 12970",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant only for bipartite/off-diagonal.",
+   "related_ids": [
+    "s10-dyson-schmidt"
+   ],
+   "keywords": [
+    "chiral",
+    "Dyson singularity"
+   ]
+  },
+  {
+   "id": "s10-free-fermion-xx",
+   "name": "Random-field XX/XY chains by free-fermion mapping",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Jordan-Wigner maps XX/XY with random couplings/fields to non-interacting fermions: all single-particle results transfer; averaged spin-spin correlators require Pfaffians/determinants and non-trivial averaging.",
+   "computes": "correlation functions for given realisation, averaged numerically",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "XX/XY chains",
+   "rigor": "theorem",
+   "error_control": "Exact per realisation; Monte Carlo averaging.",
+   "cost": "poly(N)",
+   "limitations": "No closed averaged form.",
+   "refs": [
+    {
+     "authors": "E. Lieb, T. Schultz, D. Mattis",
+     "title": "Two soluble models of an antiferromagnetic chain",
+     "venue": "Ann. Phys. 16, 407",
+     "year": 1961,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Many-body toy.",
+   "related_ids": [
+    "s10-two-site"
+   ],
+   "keywords": [
+    "Jordan-Wigner"
+   ]
+  },
+  {
+   "id": "s10-random-circuit-markov",
+   "name": "Haar random circuits: averaged channel is a classical Markov process",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For random-unitary circuits with Haar gates, the second-moment average maps to a classical stochastic process (Ising-type statistical mechanics); first moment gives exactly depolarising averaged channel. Contrast: with static disorder time translation invariance correlates gates across times, no such mapping.",
+   "computes": "averaged 2nd-moment (purity, OTOC, entanglement) ",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random circuits",
+   "rigor": "theorem",
+   "error_control": "Exact.",
+   "cost": "",
+   "limitations": "Time-uncorrelated randomness only.",
+   "refs": [
+    {
+     "authors": "A. Nahum, S. Vijay, J. Haah",
+     "title": "Operator spreading in random unitary circuits",
+     "venue": "Phys. Rev. X 8, 021014",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "C. W. von Keyserlingk et al.",
+     "title": "Operator hydrodynamics, OTOCs, and entanglement growth in systems without conservation laws",
+     "venue": "Phys. Rev. X 8, 021013",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast.",
+   "related_ids": [
+    "s10-haar-weingarten",
+    "s10-white-noise-averaged"
+   ],
+   "keywords": [
+    "random circuits"
+   ]
+  },
+  {
+   "id": "s10-random-phase-floquet",
+   "name": "Floquet random-phase circuits and kicked Ising self-dual: exact SFF",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Chan-De Luca-Chalker: solvable Floquet random-phase model, SFF given exactly at large q via domain-wall mapping; kicked Ising at self-dual point: Bertini-Kos-Prosen prove SFF equals RMT for odd t, with disorder in longitudinal field averaged.",
+   "computes": "averaged spectral form factor",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Floquet circuits",
+   "rigor": "theorem",
+   "error_control": "Exact results (large q; odd t theorem).",
+   "cost": "",
+   "limitations": "SFF only, not general channel.",
+   "refs": [
+    {
+     "authors": "A. Chan, A. De Luca, J. T. Chalker",
+     "title": "Solution of a minimal model for many-body quantum chaos",
+     "venue": "Phys. Rev. X 8, 041019",
+     "year": 2018,
+     "arxiv": "1712.06836",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "B. Bertini, P. Kos, T. Prosen",
+     "title": "Exact spectral form factor in a minimal model of many-body quantum chaos",
+     "venue": "Phys. Rev. Lett. 121, 264101",
+     "year": 2018,
+     "arxiv": "1805.00931",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. Kos, M. Ljubotina, T. Prosen",
+     "title": "Many-body quantum chaos: analytic connection to random matrix theory",
+     "venue": "Phys. Rev. X 8, 021062",
+     "year": 2018,
+     "arxiv": "1712.02665",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Exact many-body benchmark.",
+   "related_ids": [
+    "s10-rmt-averaged-propagator"
+   ],
+   "keywords": [
+    "Floquet",
+    "SFF"
+   ]
+  },
+  {
+   "id": "s10-open-system-contrast",
+   "name": "No closure for static disorder: negative result entry",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For static disorder the averaged channel E[U rho U^dagger] is not generated by a time-local/semigroup master equation in general; any exact closed equation (Lindblad-type) holds only for temporally uncorrelated noise. Statements appear in the white-noise literature as contrast; no theorem found stating the impossibility in general.",
+   "computes": "statement",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "general",
+   "rigor": "heuristic",
+   "error_control": "none known",
+   "cost": "",
+   "limitations": "No general theorem found stating impossibility of closure.",
+   "refs": [],
+   "relevance_to_escape_problem": "Frames the whole sector.",
+   "related_ids": [
+    "s10-white-noise-averaged"
+   ],
+   "keywords": [
+    "non-Markovian"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s10-f1",
+   "statement": "No exact closed form is known for the disorder-averaged return or escape probability of the 2D Anderson model on Z^2; exactly solvable averaged two-particle quantities exist only in 1D/quasi-1D (Berezinskii, sigma model) or for annealed noise.",
+   "status": "open",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f2",
+   "statement": "Lloyd/Cauchy exactness holds only for averaged amplitudes (one-particle Green function); two-particle averages like E|G|^2 are not given by the Lloyd trick.",
+   "status": "folklore",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f3",
+   "statement": "Jensen's inequality gives only a one-sided bound E[P]>=|E[amplitude]|^2; no matching upper bound from DOS data.",
+   "status": "folklore",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f4",
+   "statement": "Rigorous quantum diffusion for random band matrices is proven only up to time scales ~W^{d/3} (and extended in 1D by flow method); not for Anderson-type iid on-site models.",
+   "status": "partially-solved",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f5",
+   "statement": "For static disorder there is no closed master-equation for the averaged channel; Lindblad closure is exact only for white-noise (annealed) disorder.",
+   "status": "folklore",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f6",
+   "statement": "The quantum boomerang effect is derived analytically in 1D only at weak disorder; no rigorous proof of the full time dependence.",
+   "status": "partially-solved",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f7",
+   "statement": "Genuine multifractality in Lévy-RP models is disputed (Kutlin-Khaymovich 2024).",
+   "status": "disputed",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s10-f8",
+   "statement": "Exact RMT channel (GUE/Haar) is known but irrelevant for spatially local disorder.",
+   "status": "folklore",
+   "evidence": "see entries in S10 file (refs where verified)",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: boomerang Prat; De Tomasi RP survival; Sanchez-Palencia expanding BEC; Gorin Loschmidt; Kravtsov RP; von Soosten Warzel; Fischer Leschke Müller; Cotler/Brézin-Hikami; Kutlin-Khaymovich; Sajjad boomerang; Chan-De Luca-Chalker; Torres-Herrera Santos; Erdős-Knowles; Kravtsov-Ossipov-Yevtushenko; Piraud; Bertini-Kos-Prosen",
+  "arXiv API rate-limited (429); pre-arXiv classics not verified"
+ ]
+}

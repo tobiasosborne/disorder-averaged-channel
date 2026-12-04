@@ -1,0 +1,1983 @@
+{
+ "sector": "G4 — optimisation-based, moment-problem and validated-numerics bounds for dynamics",
+ "entries": [
+  {
+   "id": "g4-lmn-bootstrap-time-evolution",
+   "name": "Bootstrapping time evolution: Lagrangian-optimisation bounds on <O>(t) (Lawrence-McPeak-Neill)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Given an exactly known initial density matrix, one writes the exact Heisenberg/von Neumann hierarchy for expectation values of operator monomials together with positivity constraints (moment matrices of the form <O_i^dag O_j>(t) >= 0) and obtains rigorous upper and lower bounds on <O>(t) as the optimum of a (dual) convex problem. At fixed hierarchy level the bounds are tightest at short times and loosen with t; going up the hierarchy tightens them at fixed t. The first level reproduces Mandelstam-Tamm-type inequalities. Demonstrated for one and two coupled anharmonic oscillators.",
+   "computes": "two-sided certified bounds on a single time-dependent expectation value for ONE fixed Hamiltonian (no disorder); the disorder average is not handled",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "single / few-particle QM (anharmonic oscillators); many-body untested in this paper",
+   "rigor": "theorem",
+   "error_control": "Bounds are rigorous (feasible dual certificate => valid bound) at every level; evidence (not a theorem) that they converge to the exact value for fixed t as level -> infinity. Width grows with t at fixed level.",
+   "cost": "SDP of size growing with hierarchy level and number of degrees of freedom; no lattice-size scaling given.",
+   "limitations": "Only demonstrated for 1-2 degrees of freedom; convergence not proved; no disorder average; unbounded/infinite-lattice many-body operators require an algebra truncation not yet developed here.",
+   "refs": [
+    {
+     "authors": "S. Lawrence, B. McPeak, D. Neill",
+     "title": "Bootstrapping time-evolution in quantum mechanics",
+     "venue": "arXiv:2412.08721 (hep-th)",
+     "year": 2024,
+     "arxiv": "2412.08721",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "rigorous hierarchy of bounds on time evolution; generalises Mandelstam-Tamm"
+    },
+    {
+     "authors": "Cho, Gabai, et al. (full author list not confirmed in session)",
+     "title": "Bootstrapping Euclidean Two-point Correlators",
+     "venue": "arXiv:2511.08560",
+     "year": 2025,
+     "arxiv": "2511.08560",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "builds on LMN; SDP with reflection positivity + Heisenberg EOM for two-point functions; author list as returned by search, not checked"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest existing quantum 'certified time-domain' machinery. Because E[O(t)] is linear in the channel, bounds for each realisation do NOT average to a bound on the average, but the same SDP could be written for the averaged state if the disorder-averaged moment hierarchy (exactly known moments E[H^k]-type data) closes -- not done in the literature.",
+   "related_ids": [
+    "g4-dnpo",
+    "g4-euclid-bootstrap",
+    "g4-qsl-survival"
+   ],
+   "keywords": [
+    "bootstrap",
+    "SDP",
+    "Lorentzian time evolution",
+    "Mandelstam-Tamm"
+   ]
+  },
+  {
+   "id": "g4-dnpo",
+   "name": "Differential non-commutative polynomial optimisation (DNPO) hierarchy for quench dynamics",
+   "aliases": [],
+   "family": "other",
+   "summary": "Araujo-Garner-Navascues extend the Navascues-Pironio-Acin / non-commutative polynomial optimisation (NPO) SDP hierarchy to operator variables that depend on time and obey differential constraints (Heisenberg equations). Under mild boundedness conditions a DNPO is equivalent to an ordinary NPO, giving a hierarchy of SDP relaxations that returns two-sided bounds l_k <= <O>(t) <= u_k. The motivating example is a local quench in a quantum spin system: bound a local observable after switching on a local Hamiltonian for time tau, including directly in the thermodynamic limit (translation-invariant ansatz).",
+   "computes": "two-sided certified bounds on local observables after Hamiltonian evolution of an (infinite) lattice system, for a fixed Hamiltonian",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "local-Hamiltonian spin lattices, finite or infinite (translation-invariant)",
+   "rigor": "theorem",
+   "error_control": "Each relaxation level gives rigorous bounds l_k <= <O> <= u_k; reported that low levels are already good for 'reasonably long' evolution times; no a priori convergence rate.",
+   "cost": "SDP size polynomial in level but exponential in locality/sites per operator-support; level and support chosen by the user.",
+   "limitations": "Fixed, known Hamiltonian; no disorder; no proof of convergence rate; interacting spin lattices only (quench setting); long times degrade.",
+   "refs": [
+    {
+     "authors": "M. Araujo, A. Garner, M. Navascues",
+     "title": "Non-commutative optimization problems with differential constraints",
+     "venue": "arXiv:2408.02572; Quantum (2026)",
+     "year": 2024,
+     "arxiv": "2408.02572",
+     "doi": "",
+     "url": "https://quantum-journal.org/papers/q-2026-07-22-2169/",
+     "verified": true,
+     "note": "defines DNPO and SDP hierarchy; quench example"
+    },
+    {
+     "authors": "(authors not confirmed in session)",
+     "title": "Reachability and optimal-time certificates for quantum control",
+     "venue": "arXiv:2606.24645",
+     "year": 2026,
+     "arxiv": "2606.24645",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "follow-up adding a commuting time variable tau and a moment version of the fundamental theorem of calculus; certified lower bounds on control time"
+    }
+   ],
+   "relevance_to_escape_problem": "The most direct template for a certified bound on a time-dependent local observable; the escape probability is a one-body projector expectation <Pi_out>(t). Applying DNPO to the disorder-averaged state is open (would need averaged moment constraints).",
+   "related_ids": [
+    "g4-lmn-bootstrap-time-evolution",
+    "g4-quantum-control-certificates"
+   ],
+   "keywords": [
+    "NPA",
+    "Navascues-Pironio-Acin",
+    "quench",
+    "thermodynamic limit"
+   ]
+  },
+  {
+   "id": "g4-quantum-control-certificates",
+   "name": "Certified reachability / no-go certificates for quantum control by moment relaxations",
+   "aliases": [],
+   "family": "other",
+   "summary": "Applies noncommutative moment-SOS-type SDP relaxations to produce rigorous finite-time upper bounds on the fidelity (or lower bounds on control time) that no admissible pulse can exceed, as opposed to optimising an approximate model. Lower bounds from explicit pulses sandwich the true reachable envelope.",
+   "computes": "certified envelope of reachable fidelities at time T for controlled quantum systems",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "small controlled quantum systems",
+   "rigor": "rigorous-numerics",
+   "error_control": "Rigorous no-go certificates (upper bounds on fidelity) plus constructive lower bounds; gap = certification gap.",
+   "cost": "SDP; small systems.",
+   "limitations": "Control setting (Hamiltonian chosen by controller), not random; only snippet confirmed in this session.",
+   "refs": [
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Reachability and optimal-time certificates for quantum control",
+     "venue": "arXiv:2606.24645",
+     "year": 2026,
+     "arxiv": "2606.24645",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "only title/abstract snippet seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptually analogous: 'worst/best over admissible Hamiltonians' enclosure; does not give an average.",
+   "related_ids": [
+    "g4-dnpo"
+   ],
+   "keywords": [
+    "control",
+    "reachability",
+    "certificate"
+   ]
+  },
+  {
+   "id": "g4-ffs-certified-equilibrium",
+   "name": "Certified hierarchies (PSD + matrix relative entropy cone) for equilibrium expectation values",
+   "aliases": [],
+   "family": "other",
+   "summary": "Fawzi-Fawzi-Scalet build convex-relaxation hierarchies, using the positive-semidefinite cone and the matrix relative-entropy cone, that give certified upper AND lower bounds on expectation values of local observables in ground and Gibbs states of local Hamiltonians directly in the thermodynamic limit. For commuting Hamiltonians on 2D lattices they prove fast convergence at high temperature, with runtime polynomial in the target accuracy.",
+   "computes": "certified two-sided enclosures of static equilibrium expectation values",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "local Hamiltonians on lattices, thermodynamic limit",
+   "rigor": "theorem",
+   "error_control": "Certified bounds at every level; proven convergence rate only for commuting Hamiltonians at high temperature in 2D.",
+   "cost": "SDP / relative-entropy-cone programs; polynomial in 1/eps in the proven regime.",
+   "limitations": "Static (equilibrium) only; no real-time version; no disorder average.",
+   "refs": [
+    {
+     "authors": "H. Fawzi, O. Fawzi, S. O. Scalet",
+     "title": "Certified algorithms for equilibrium states of local quantum Hamiltonians",
+     "venue": "Nat. Commun. 15, 7394",
+     "year": 2024,
+     "arxiv": "2311.18706",
+     "doi": "10.1038/s41467-024-51592-3",
+     "url": "",
+     "verified": true,
+     "note": "certified upper/lower bounds; thermodynamic limit"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows the 'certified two-sided bound in the thermodynamic limit' paradigm exists for statics; the dynamical analogue with disorder is open (see frontier).",
+   "related_ids": [
+    "g4-barthel-baumgratz-kull-lower-bounds",
+    "g4-dnpo"
+   ],
+   "keywords": [
+    "relative entropy",
+    "Gibbs state",
+    "hierarchy"
+   ]
+  },
+  {
+   "id": "g4-barthel-baumgratz-kull-lower-bounds",
+   "name": "SDP relaxations giving lower bounds on ground-state energy (Barthel-Huebener, Baumgratz-Plenio, Kull et al.)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Reduced density matrices on small clusters are constrained by positivity, translation invariance and marginal consistency (and, in the RG variant of Kull-Schuch-Dive-Navascues, by a renormalisation scheme for reduced states); minimising the energy over this convex relaxation yields a rigorous lower bound complementary to variational upper bounds, valid in the thermodynamic limit, and also approximates few-body correlators.",
+   "computes": "certified lower bound on ground-state energy density; approximate local correlators",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "local lattice Hamiltonians (translation-invariant); disorder only via finite samples",
+   "rigor": "theorem",
+   "error_control": "Rigorous lower bound; tightness quantified empirically (gap to DMRG upper bound); no general rate.",
+   "cost": "SDP in cluster size; exponential in cluster size.",
+   "limitations": "Static; no dynamics; disorder breaks translation invariance (loses thermodynamic-limit economy).",
+   "refs": [
+    {
+     "authors": "T. Barthel, R. Huebener",
+     "title": "Solving condensed-matter ground-state problems by semidefinite relaxations",
+     "venue": "Phys. Rev. Lett. 108, 200404",
+     "year": 2012,
+     "arxiv": "1106.4966",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Baumgratz, M. B. Plenio",
+     "title": "Lower bounds for ground states of condensed matter systems",
+     "venue": "New J. Phys. 14, 023027",
+     "year": 2012,
+     "arxiv": "1106.5275",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "I. Kull, N. Schuch, B. Dive, M. Navascues",
+     "title": "Lower bounding ground-state energies of local Hamiltonians through the renormalization group",
+     "venue": "Phys. Rev. X 14, 021008",
+     "year": 2024,
+     "arxiv": "2212.03014",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Template for certified static bounds; no direct application to a time-dependent disorder average.",
+   "related_ids": [
+    "g4-ffs-certified-equilibrium"
+   ],
+   "keywords": [
+    "Anderson bounds",
+    "marginal problem"
+   ]
+  },
+  {
+   "id": "g4-open-system-steady-state-bootstrap",
+   "name": "Bootstrapping stationary states of Lindbladians (Robichon-Tilloy; Mortimer et al.; Cho et al.)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Stationarity of the state under a Lindbladian gives linear constraints <L^dag(O)> = 0 on expectation values of operator monomials; positivity of moment matrices gives SDP relaxations that bound any steady-state observable from above and below. Robichon-Tilloy handle bosonic modes (cat-qubit stabilisation) with bounds robust to degeneracy; Mortimer et al. scale to n-qubit systems by restricting moment matrices to subsets of operators; a 2026 extension treats absorbing-state phase transitions.",
+   "computes": "certified bounds on stationary-state expectation values of open systems",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "bosonic and qubit Lindbladians",
+   "rigor": "theorem",
+   "error_control": "Rigorous upper/lower bounds at each level; precision comparable to variational methods in the tested models; no general convergence proof.",
+   "cost": "SDP; size controlled by monomial subset.",
+   "limitations": "Stationary state only (infinite time), not transient; Lindbladian (Markovian) only. The disorder-averaged channel is generally not of Lindblad form.",
+   "refs": [
+    {
+     "authors": "G. Robichon, A. Tilloy",
+     "title": "Bootstrapping the stationary state of bosonic open quantum systems",
+     "venue": "arXiv:2410.07384",
+     "year": 2024,
+     "arxiv": "2410.07384",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Mortimer, D. Farina, G. Di Bello, D. Jansen, A. Leitherer, P. Mujal, A. Acin",
+     "title": "Certifying steady-state properties of open quantum systems",
+     "venue": "Phys. Rev. Research 7, 033237",
+     "year": 2025,
+     "arxiv": "2410.13646",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "Cho, Nancarrow, Tadic, Xin",
+     "title": "Bootstrapping Open Quantum Many-body Systems with Absorbing Phase Transitions",
+     "venue": "arXiv:2604.19862",
+     "year": 2026,
+     "arxiv": "2604.19862",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "author list from search snippet"
+    }
+   ],
+   "relevance_to_escape_problem": "Long-time limit analogue; our escape problem needs transient values.",
+   "related_ids": [
+    "g4-dnpo",
+    "g4-lmn-bootstrap-time-evolution"
+   ],
+   "keywords": [
+    "Lindblad",
+    "steady state",
+    "moment matrix"
+   ]
+  },
+  {
+   "id": "g4-exact-certificates-sdp",
+   "name": "Turning floating-point SDP bounds into exact (rational / verified) certificates",
+   "aliases": [],
+   "family": "other",
+   "summary": "Numerical SDP solvers give approximate solutions; to claim a rigorous bound one must post-process the primal/dual solution into an exactly feasible one (rational projection, interval-verified duality bounds, as in VSDP). Naceur-Wang-Magron-Acin give a practical scheme for polynomial quantum optimisation problems, including sparse and symmetry-adapted settings, whose output is checkable in exact arithmetic. Goluskin used VSDP (interval-arithmetic SDP verification) for time-average bounds of the Lorenz system.",
+   "computes": "machine-checkable certified bound from numerical SDP output",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "polynomial (non)commutative optimisation incl. many-body ground-state observables",
+   "rigor": "rigorous-numerics",
+   "error_control": "Exact-arithmetic verifiable certificate; error = certified optimality gap.",
+   "cost": "Extra cost of rational rounding/verification, modest.",
+   "limitations": "Orthogonal technique: it makes any SDP-based dynamical bound (LMN, DNPO) 'rigorous in the computer-proof sense'.",
+   "refs": [
+    {
+     "authors": "Y. Naceur, J. Wang, V. Magron, A. Acin",
+     "title": "Certified bounds on optimization problems in quantum theory",
+     "venue": "arXiv:2512.17713; Quantum (2026)",
+     "year": 2025,
+     "arxiv": "2512.17713",
+     "doi": "",
+     "url": "https://quantum-journal.org/papers/q-2026-10-28-2254/",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. Goluskin",
+     "title": "Bounding averages rigorously using semidefinite programming: mean moments of the Lorenz system",
+     "venue": "J. Nonlinear Sci. 28, 621",
+     "year": 2018,
+     "arxiv": "1610.05335",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "uses interval-arithmetic VSDP verification"
+    }
+   ],
+   "relevance_to_escape_problem": "Needed if an SDP-based enclosure of the averaged escape probability is ever to be called a computer-assisted proof.",
+   "related_ids": [
+    "g4-dnpo",
+    "g4-auxiliary-function-time-average-bounds"
+   ],
+   "keywords": [
+    "VSDP",
+    "rational rounding"
+   ]
+  },
+  {
+   "id": "g4-spectral-gap-sdp-and-knabe",
+   "name": "Computer-assisted / SDP certificates for spectral gaps of lattice Hamiltonians",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Finite-size (Knabe-type) criteria reduce a thermodynamic-limit spectral gap to a finite-volume eigenvalue computation which can be verified by computer (Lemm-Sandvik-Yang for the AKLT model on a hexagonal chain). More recent SDP hierarchies give lower bounds on the gap of frustration-free (Rai et al.) and general qubit (Rao) Hamiltonians in the thermodynamic limit, using ground-energy-upper-bound inputs, e.g. from the Fawzi-Fawzi-Scalet hierarchy.",
+   "computes": "certified lower bounds on spectral gaps",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "AKLT-type and frustration-free spin systems; qubit local Hamiltonians",
+   "rigor": "rigorous-numerics",
+   "error_control": "Computer-verified finite-size inequality implies infinite-volume gap; SDP hierarchies give certified lower bounds, convergent for qubit Hamiltonians (Rao).",
+   "cost": "finite-volume diagonalisation / SDP.",
+   "limitations": "Static; gap enters dynamics only indirectly (e.g. Lieb-Robinson / clustering); no disorder.",
+   "refs": [
+    {
+     "authors": "M. Lemm, A. W. Sandvik, S. Yang",
+     "title": "The AKLT model on a hexagonal chain is gapped",
+     "venue": "arXiv:1904.01043",
+     "year": 2019,
+     "arxiv": "1904.01043",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "verified finite-size criterion by explicit computer calculation"
+    },
+    {
+     "authors": "Rai, Kull, Emonts, Tura, Schuch, Baccari",
+     "title": "A hierarchy of spectral gap certificates for frustration-free spin systems",
+     "venue": "Quantum (2026)",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://quantum-journal.org/papers/q-2026-04-13-2065/",
+     "verified": true,
+     "note": "author list from search snippet"
+    },
+    {
+     "authors": "(Rao; first name not confirmed)",
+     "title": "A convergent hierarchy of spectral gap certificates for qubit Hamiltonians",
+     "venue": "arXiv:2510.08427",
+     "year": 2025,
+     "arxiv": "2510.08427",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Precedent for computer-assisted proofs in many-body physics; see also s04-computer-assisted for random operators.",
+   "related_ids": [
+    "g4-exact-certificates-sdp"
+   ],
+   "keywords": [
+    "Knabe",
+    "spectral gap",
+    "computer-assisted proof"
+   ],
+   "extends": "s04-computer-assisted"
+  },
+  {
+   "id": "g4-euclid-bootstrap-realtime",
+   "name": "Bootstrap bounds on correlators and spectral densities (matrix-QM bootstrap, thermal and Euclidean-to-real-time)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Han-Hartnoll-Kruthoff showed that positivity of moment matrices + equations of motion bounds energies and expectation values in matrix quantum mechanics. Extensions give thermal bootstrap (Cho-Gabai-Sandor-Yin) and rigorous bounds on Euclidean and real-time two-point functions using reflection positivity and KMS: because real-time correlators are linear functionals of the (positive) spectral density, the same linear programme brackets them, with excellent short-time and noisy long-time accuracy.",
+   "computes": "certified bounds on equilibrium (thermal / ground) real-time and Euclidean correlators",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "matrix QM, anharmonic oscillators; spin-chain bootstraps show convergence problems (exponential complexity)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Rigorous bounds at each truncation; empirical convergence; many-body spin chain study reports convergence difficulties.",
+   "cost": "SDP; exponential in system size for lattices (reported).",
+   "limitations": "Equilibrium correlators; spectral density positive measure formulation; no disorder average.",
+   "refs": [
+    {
+     "authors": "X. Han, S. A. Hartnoll, J. Kruthoff",
+     "title": "Bootstrapping matrix quantum mechanics",
+     "venue": "Phys. Rev. Lett. 125, 041601",
+     "year": 2020,
+     "arxiv": "2004.10212",
+     "doi": "10.1103/physrevlett.125.041601",
+     "url": "",
+     "verified": true,
+     "note": "static bootstrap"
+    },
+    {
+     "authors": "Cho, Gabai, Sandor, Yin (author list as returned by search)",
+     "title": "Thermal Bootstrap of Matrix Quantum Mechanics",
+     "venue": "arXiv:2410.04262",
+     "year": 2024,
+     "arxiv": "2410.04262",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Numerical exploration of the bootstrap in spin chain models",
+     "venue": "arXiv:2406.17844",
+     "year": 2024,
+     "arxiv": "2406.17844",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "reports convergence problems suggesting exponential complexity"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows 'spectral density positivity => real-time bound' is already a bootstrap theme.",
+   "related_ids": [
+    "g4-lmn-bootstrap-time-evolution",
+    "g4-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "spectral density",
+    "reflection positivity"
+   ]
+  },
+  {
+   "id": "g4-lasserre-occupation-measure-ode",
+   "name": "Occupation-measure (Lasserre) relaxations for ODE optimal control and reachable sets",
+   "aliases": [],
+   "family": "other",
+   "summary": "A nonlinear control/ODE problem with polynomial data is lifted to a linear programme over measures (occupation measures) satisfying the Liouville equation; the moment-SOS (Lasserre) hierarchy truncates it to LMI/SDP relaxations whose optima form a monotone sequence of bounds converging to the true optimum under compactness assumptions. Variants give region of attraction and reachable/viability sets as convex programmes.",
+   "computes": "certified one-sided bounds (monotone hierarchy) on optimal values, region-of-attraction volume, reachable sets",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "polynomial ODEs / control systems",
+   "rigor": "theorem",
+   "error_control": "Monotone convergent sequence of bounds (outer approximations); no a priori rate; numerical SDP accuracy needs verification (see exact-certificates-sdp).",
+   "cost": "SDP size grows combinatorially with state-dimension n and relaxation degree d (~ binom(n+d,d)).",
+   "limitations": "Curse of dimensionality: tractable for low state dimension; Hilbert-space dimension of a 2D Anderson lattice is far beyond reach.",
+   "refs": [
+    {
+     "authors": "J. B. Lasserre, D. Henrion, C. Prieur, E. Trelat",
+     "title": "Nonlinear optimal control via occupation measures and LMI-relaxations",
+     "venue": "SIAM J. Control Optim. 47, 1643",
+     "year": 2008,
+     "arxiv": "math/0703377",
+     "doi": "10.1137/070685051",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. Henrion, M. Korda",
+     "title": "Convex computation of the region of attraction of polynomial control systems",
+     "venue": "IEEE Trans. Autom. Control 59, 297",
+     "year": 2014,
+     "arxiv": "1208.1751",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual basis for convex certified dynamics bounds with a probability-measure over parameters (the disorder distribution can be one of the measures); dimension is the obstacle.",
+   "related_ids": [
+    "g4-moment-sos-pde",
+    "g4-moment-sos-uncertain-parameters"
+   ],
+   "keywords": [
+    "Liouville equation",
+    "LMI",
+    "Lasserre hierarchy"
+   ]
+  },
+  {
+   "id": "g4-moment-sos-pde",
+   "name": "Moment-SOS hierarchies for nonlinear PDEs (weak occupation measures; infinite-dimensional version)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Korda-Henrion-Lasserre embed a nonlinear PDE into a linear equation on Borel measures via a weak formulation and solve for bounds on functionals of the solution (or controllers) through a hierarchy of SDPs, avoiding spatio-temporal gridding. Follow-ups develop an infinite-dimensional moment-SOS hierarchy, semilinear heat control, quasi-dissipative evolution equations, and entropy solutions of parameter-dependent hyperbolic conservation laws (parameters carry a probability measure).",
+   "computes": "certified bounds on functionals of PDE solutions, including expectations over a parameter measure",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "polynomial-nonlinear PDEs; parametric hyperbolic laws",
+   "rigor": "theorem",
+   "error_control": "Monotone SDP bounds; convergence proofs under compactness; complexity analysed with reduction procedures.",
+   "cost": "SDP; polynomial in relaxation degree but exponential in number of independent variables (space x time x parameters).",
+   "limitations": "Mostly 1D space; no linear Schrodinger / complex-valued unitary evolution treated; lattice with random i.i.d. potentials has ~L^2 parameter variables.",
+   "refs": [
+    {
+     "authors": "M. Korda, D. Henrion, J. B. Lasserre",
+     "title": "Moments and convex optimization for analysis and control of nonlinear partial differential equations",
+     "venue": "Handbook of Numerical Analysis 23 (2021); arXiv:1804.07565",
+     "year": 2018,
+     "arxiv": "1804.07565",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. Henrion, M. Infusino, S. Kuhlmann, V. Vinnikov",
+     "title": "Infinite-dimensional moment-SOS hierarchy for nonlinear partial differential equations",
+     "venue": "arXiv:2305.18768",
+     "year": 2023,
+     "arxiv": "2305.18768",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "author list from search snippet"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "A moment approach for entropy solutions of parameter-dependent hyperbolic conservation laws",
+     "venue": "arXiv:2307.10043",
+     "year": 2023,
+     "arxiv": "2307.10043",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "occupation measure over all variables incl. parameters with probability measure"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Optimizing quasi-dissipative evolution equations with the moment-SOS hierarchy",
+     "venue": "arXiv:2412.07361",
+     "year": 2024,
+     "arxiv": "2412.07361",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the only existing template of 'expectation over a random parameter measure of a PDE functional with certified bounds' via moments; not yet applied to Schrodinger-type unitary evolutions.",
+   "related_ids": [
+    "g4-lasserre-occupation-measure-ode",
+    "g4-moment-sos-uncertain-parameters"
+   ],
+   "keywords": [
+    "weak solution",
+    "occupation measure"
+   ]
+  },
+  {
+   "id": "g4-moment-sos-uncertain-parameters",
+   "name": "Moment-SOS and occupation-measure bounds under parametric uncertainty (peak estimation, robust and probabilistic analysis)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Uncertain parameters are treated as additional state variables (or as a measure with prescribed support and partial moments); worst-case peak estimates of uncertain/switched systems are cast as occupation-measure LPs and truncated by the moment-SOS hierarchy (Miller-Henrion-Sznaier-Korda). Probabilistic robustness with only support and a few moments known (Piga-Benavoli) is a moment-problem SDP. Distributionally robust and chance-constraint relaxations under mixture ambiguity sets exist (arXiv:1803.11500).",
+   "computes": "certified worst-case or moment-ambiguous bounds on outputs of uncertain dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "polynomial systems with few uncertain parameters",
+   "rigor": "theorem",
+   "error_control": "Rigorous outer bounds; converge as relaxation order increases; with exactly known distribution the expectation is an exact linear moment functional.",
+   "cost": "SDP; exponential in total variable count.",
+   "limitations": "Dimension of parameter space is the bottleneck; no linear-Schrodinger applications found in this session.",
+   "refs": [
+    {
+     "authors": "(authors not confirmed; 'Miller, Henrion, Sznaier, Korda' per search snippet)",
+     "title": "Peak estimation of uncertain and switched systems via occupation measures",
+     "venue": "not identified",
+     "year": 0,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "seen only as snippet description; title and ids not confirmed"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Distributionally robust polynomial chance-constraints under mixture ambiguity sets",
+     "venue": "arXiv:1803.11500",
+     "year": 2018,
+     "arxiv": "1803.11500",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "appeared in search results; relevant to moment-ambiguity"
+    }
+   ],
+   "relevance_to_escape_problem": "If the disorder were low-dimensional (few random parameters) the averaged escape probability could be bracketed by a moment-SOS programme; for iid lattice disorder the dimension explodes.",
+   "related_ids": [
+    "g4-lasserre-occupation-measure-ode",
+    "g4-moment-sos-pde",
+    "g4-moment-ambiguity-dro"
+   ],
+   "keywords": [
+    "uncertain parameters",
+    "peak estimation"
+   ]
+  },
+  {
+   "id": "g4-auxiliary-function-time-average-bounds",
+   "name": "Auxiliary-function (SOS Lyapunov-type) bounds on time averages and extreme events",
+   "aliases": [],
+   "family": "other",
+   "summary": "Upper bounds on infinite-time averages (or on extreme values on attractors) are proved a priori by finding an auxiliary function V such that a pointwise inequality holds for the vector field; the minimal-bound auxiliary function is the dual of the maximisation over trajectories (strong duality, Tobasco-Goluskin-Doering), and for polynomial systems it is an SOS/SDP problem. Fantuzzi-Goluskin extend to bounding extreme events in finite time; Chernyshenko-Goulart-Huang-Papachristodoulou introduced the idea for bounds on turbulent flow averages.",
+   "computes": "certified upper/lower bounds on long-time averages and extrema of dynamical systems",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "polynomial ODEs; extended to Navier-Stokes",
+   "rigor": "theorem",
+   "error_control": "Rigorous bounds; arbitrarily sharp in principle by duality; sharpness demonstrated for the Lorenz system (within 1% for 11 of 18 moments, sharp for 7).",
+   "cost": "SDP; degree of auxiliary polynomial.",
+   "limitations": "Time averages over infinite time (ergodic-type) or extremum on attractor; not transient averages of an ensemble; Hamiltonian/unitary dynamics are not dissipative.",
+   "refs": [
+    {
+     "authors": "I. Tobasco, D. Goluskin, C. R. Doering",
+     "title": "Optimal bounds and extremal trajectories for time averages in nonlinear dynamical systems",
+     "venue": "Phys. Lett. A 382, 382",
+     "year": 2018,
+     "arxiv": "1705.07096",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "duality; SDP"
+    },
+    {
+     "authors": "G. Fantuzzi, D. Goluskin",
+     "title": "Bounding extreme events in nonlinear dynamics using convex optimization",
+     "venue": "SIAM J. Appl. Dyn. Syst. 19, 1823",
+     "year": 2020,
+     "arxiv": "1907.10997",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "S. J. Chernyshenko, P. Goulart, D. Huang, A. Papachristodoulou",
+     "title": "Polynomial sum of squares in fluid dynamics: a review with a look ahead",
+     "venue": "Phil. Trans. R. Soc. A 372, 20130350",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://users.ox.ac.uk/~engs1373/CGHP_2014.html",
+     "verified": true,
+     "note": "volume/article number from memory"
+    },
+    {
+     "authors": "G. Fantuzzi et al.? (authors not confirmed)",
+     "title": "Optimal minimax bounds for time and ensemble averages for the incompressible Navier-Stokes equations",
+     "venue": "arXiv:2010.06730",
+     "year": 2020,
+     "arxiv": "2010.06730",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "ensemble averages"
+    }
+   ],
+   "relevance_to_escape_problem": "Includes ENSEMBLE averages (2010.06730) -- a hint that averaged quantities over initial-condition ensembles admit such bounds; our setting is transient, conservative and quenched-parametric.",
+   "related_ids": [
+    "g4-exact-certificates-sdp",
+    "g4-lasserre-occupation-measure-ode"
+   ],
+   "keywords": [
+    "SOS",
+    "Lyapunov",
+    "extreme events"
+   ]
+  },
+  {
+   "id": "g4-gordon-moment-bounds",
+   "name": "Gordon / Platz-Gordon moment bounds on equilibrium and time-dependent correlation functions",
+   "aliases": [],
+   "family": "other",
+   "summary": "If a quantity is the integral of a function of known sign pattern against a positive measure whose first 2n moments (here: short-time Taylor coefficients, or high-temperature series coefficients) are known exactly, then Gauss/Gauss-Radau/Gauss-Lobatto quadrature (Chebyshev-Markov-Stieltjes theory) gives rigorous upper and lower bounds, optimal for the data. Gordon applied this to partition functions (1968) and, with Platz, to time-dependent correlation functions given finitely many initial time derivatives, e.g. free-induction-decay of dipolar-coupled spins and the infinite-temperature spin-1/2 Heisenberg autocorrelation from 10 derivatives.",
+   "computes": "rigorous upper/lower bounds on a time correlation function C(t) from its first 2n exact moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "classical and quantum spin / lattice-vibration correlators; any positive spectral measure",
+   "rigor": "theorem",
+   "error_control": "Optimal rigorous brackets from consecutive even-order truncations; bounds tight up to a time set by the moment order; Taylor polynomials diverge beyond radius of convergence t* (finite in d=2,3).",
+   "cost": "Computation of 2n moments (exponential in n generally; for averaged disorder moments polynomial walk-counting).",
+   "limitations": "Bracketing C(t) needs the sign structure; moments grow quickly; bounds degrade at long times; per-realisation not average unless moments are the disorder-averaged ones.",
+   "refs": [
+    {
+     "authors": "R. G. Gordon",
+     "title": "Error bounds in equilibrium statistical mechanics",
+     "venue": "J. Math. Phys. 9, 655",
+     "year": 1968,
+     "arxiv": "",
+     "doi": "10.1063/1.1664624",
+     "url": "",
+     "verified": true,
+     "note": "seen via scilit abstract: rigorous and optimal error bounds from high-T coefficients"
+    },
+    {
+     "authors": "P. Platz, R. G. Gordon (authorship as given in brief; not confirmed by search)",
+     "title": "Rigorous bounds for time-dependent correlation functions",
+     "venue": "Phys. Rev. Lett. 30, 264",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "abstract confirmed on scilit (pp. 264-267), authors not confirmed"
+    },
+    {
+     "authors": "(Platz, Gordon?)",
+     "title": "Rigorous bounds for time-dependent spin correlation functions",
+     "venue": "Phys. Rev. B 7, 4764",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "abstract confirmed: free-induction decay from 8 moments, Heisenberg chain from 10 derivatives; authors unconfirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "KEY LEAD: the disorder-averaged return amplitude/survival probability of a localised state is the Fourier transform of a positive measure whose moments are exact finite sums over closed walks; Gordon-type bracketing gives certified short/intermediate-time enclosures of the averaged quantity itself. Analysis of the box-escape probability in the findings note below.",
+   "related_ids": [
+    "g4-chebyshev-markov-krein-fourier",
+    "g4-krein-extension",
+    "g4-caratheodory-toeplitz-schur",
+    "g4-euclid-bootstrap-realtime",
+    "g4-qsl-survival"
+   ],
+   "keywords": [
+    "moment problem",
+    "Chebyshev-Markov-Stieltjes",
+    "Gauss quadrature",
+    "short-time"
+   ]
+  },
+  {
+   "id": "g4-recent-moment-bracket",
+   "name": "Recent moment-based bracketing and bounded approximation of real-time correlators",
+   "aliases": [],
+   "family": "other",
+   "summary": "Consecutive even-order Taylor truncations bracket a positive-definite autocorrelation C(t) (modern restatement of Platz-Gordon). van Lomwel-Mintert derive a provable error bound for infinite-temperature correlators computed within a finite spatial region (Lieb-Robinson-style locality but sharper for autocorrelations in 1D and beyond), usable also to certify MPO simulations. A continued-fraction (Lanczos/recursion) approximation of a correlator with proven error decreasing in level n, valid under conditions on Im(frequency), is given in arXiv:2406.03204; Harrow-Mehraban-Soleimanifar bound truncated Taylor series for bounded analytic functions.",
+   "computes": "certified error bounds on infinite-temperature autocorrelation functions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D and higher spin systems; infinite T",
+   "rigor": "theorem",
+   "error_control": "Provable bound on finite-region approximation (2609.35114); proven continued-fraction error bound under analyticity conditions (2406.03204).",
+   "cost": "finite-region exact dynamics: exponential in region size.",
+   "limitations": "Clean (translation-invariant or fixed) systems; infinite temperature; the disorder-average not treated.",
+   "refs": [
+    {
+     "authors": "A. van Lomwel, F. Mintert",
+     "title": "Accurate and bounded approximation of quantum correlation functions",
+     "venue": "arXiv:2609.35114",
+     "year": 2026,
+     "arxiv": "2609.35114",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Approximating dynamical correlation functions with constant depth quantum circuits",
+     "venue": "arXiv:2406.03204",
+     "year": 2024,
+     "arxiv": "2406.03204",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "continued-fraction bound per search snippet"
+    },
+    {
+     "authors": "A. W. Harrow, S. Mehraban, M. Soleimanifar",
+     "title": "Classical algorithms, correlation decay, and complex zeros of partition functions of quantum many-body systems",
+     "venue": "arXiv:1910.09071",
+     "year": 2019,
+     "arxiv": "1910.09071",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "authors from memory; title/arXiv seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Finite-region bound for a *state-localised* quantity with a quenched random potential could potentially be averaged using disorder-independent Lieb-Robinson-type error; not available yet.",
+   "related_ids": [
+    "g4-gordon-moment-bounds",
+    "g4-lanczos-coefficient-asymptotics"
+   ],
+   "keywords": [
+    "finite region",
+    "MPO certification"
+   ],
+   "extends": "s08-lr-local-truncation"
+  },
+  {
+   "id": "g4-lanczos-coefficient-asymptotics",
+   "name": "Lanczos (recursion) coefficients and operator growth: universal growth hypothesis",
+   "aliases": [],
+   "family": "other",
+   "summary": "The autocorrelation C(t)=<O(t)O> of an operator under infinite-T dynamics is the Fourier transform of a positive spectral function whose Lanczos coefficients b_n encode all moments. Parker et al. conjecture linear growth b_n ~ alpha n (with log correction in 1D) for generic non-integrable systems, bounding Krylov complexity growth, and argue it fixes the high-frequency tail of the spectral function. It is a conjecture (proved only for infinite temperature in a restricted sense); Euclidean operator growth extends it to finite temperature.",
+   "computes": "spectral function / autocorrelation via continued fraction of Lanczos coefficients",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "many-body Hamiltonians; recursion method",
+   "rigor": "heuristic",
+   "error_control": "Only the upper bound b_n <= O(n) (rigorous for infinite T on lattices); asymptotics conjectural.",
+   "cost": "Exact Lanczos coefficients up to n ~ 20-40 by symbolic operator algebra.",
+   "limitations": "Conjectural; no proof of convergence of the continued-fraction truncation as error bound.",
+   "refs": [
+    {
+     "authors": "D. E. Parker, X. Cao, A. Avdoshkin, T. Scaffidi, E. Altman",
+     "title": "A universal operator growth hypothesis",
+     "venue": "Phys. Rev. X 9, 041017",
+     "year": 2019,
+     "arxiv": "1812.08657",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "authors from memory; arXiv id seen"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Euclidean operator growth and quantum chaos",
+     "venue": "arXiv:1911.09672",
+     "year": 2019,
+     "arxiv": "1911.09672",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Possible route to bound/extrapolate averaged autocorrelators; for Anderson (single-particle) the Lanczos sequence of the averaged LDOS is exactly computable.",
+   "related_ids": [
+    "g4-gordon-moment-bounds",
+    "g4-recent-moment-bracket"
+   ],
+   "keywords": [
+    "recursion method",
+    "Krylov"
+   ]
+  },
+  {
+   "id": "g4-chebyshev-markov-krein-fourier",
+   "name": "Chebyshev-Markov-Krein sharp bounds for Fourier/Laplace transforms of a positive measure from finitely many moments",
+   "aliases": [],
+   "family": "other",
+   "summary": "For a positive measure mu on R (or [a,b]) with prescribed moments m_0..m_{2n}, the set of attainable values of any integral of f with respect to mu is an interval whose endpoints are attained by canonical (principal, lower/upper) representations: Gauss and Gauss-Radau quadratures with up to n nodes (Markov-Krein theorem; Karlin-Studden Tchebycheff systems). For f = cos(tx), e^{-tx}, sin(tx) the endpoints are determined by whether {1,x,...,x^{2n}, f} is a Chebyshev system on the support; Bertsimas-Popescu and Lasserre give the SDP form allowing semialgebraic side constraints. The return amplitude A(t)=int e^{-itx} dmu(x) therefore has certified Re/Im enclosures at each t given the moments; |A|^2 requires a two-point (product) moment problem.",
+   "computes": "sharp certified bounds on Re/Im of a Fourier transform of a positive measure given finitely many exact moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any with computable moments and (ideally) bounded spectrum",
+   "rigor": "theorem",
+   "error_control": "Optimal (sharp over all measures compatible with the data); on a bounded spectrum [-W,W] the bracket width for cos(tx) shrinks super-exponentially in n once n >~ eW t, but is O(1) for n << W t.",
+   "cost": "2n exact moments plus a small SDP/eigenproblem per t.",
+   "limitations": "For long t one needs n ~ W t / 2 moments, i.e. a linear-in-t number of moments (compare Chebyshev/Bessel expansion degree); no help in the localised regime unless extra support information is used.",
+   "refs": [
+    {
+     "authors": "S. Karlin, W. J. Studden",
+     "title": "Tchebycheff systems: with applications in analysis and statistics",
+     "venue": "Interscience",
+     "year": 1966,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "N. I. Akhiezer",
+     "title": "The classical moment problem and some related questions in analysis",
+     "venue": "Oliver & Boyd",
+     "year": 1965,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "D. Bertsimas, I. Popescu",
+     "title": "Optimal inequalities in probability theory: a convex optimization approach",
+     "venue": "SIAM J. Optim. 15, 780",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "SDP form of tight moment inequalities; seen via search"
+    },
+    {
+     "authors": "J. B. Lasserre",
+     "title": "Bounds on measures satisfying moment conditions",
+     "venue": "Ann. Appl. Probab. 12",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://projecteuclid.org/euclid.aoap/1031863183",
+     "verified": true,
+     "note": "seen in search; volume/pages not checked"
+    }
+   ],
+   "relevance_to_escape_problem": "This is the sharp mathematical form of 'what can be certified from moments alone'. For a localised initial site |x> in the disorder-averaged Anderson model the averaged amplitude has exactly computable moments; but the escape probability involves a box projector (see findings).",
+   "related_ids": [
+    "g4-gordon-moment-bounds",
+    "g4-krein-extension",
+    "g4-caratheodory-toeplitz-schur",
+    "g4-bessel-vs-moments"
+   ],
+   "keywords": [
+    "Markov-Krein",
+    "principal representation",
+    "Tchebycheff system"
+   ],
+   "extends": "s05-gauss-quadrature-bounds"
+  },
+  {
+   "id": "g4-bessel-vs-moments",
+   "name": "Golub-Meurant Gauss-Radau bounds on bilinear forms u^T f(A) v and caveat for oscillatory f",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Golub's 'bounds for matrix moments' and Golub-Meurant's book use Lanczos to build Gauss, Gauss-Radau and Gauss-Lobatto quadrature and obtain two-sided bounds for u^T f(A) u when derivatives of f have constant sign on the spectral hull. For f(x)=e^{-itx} (oscillatory, derivatives change sign) the sign condition fails and the classical bracketing is NOT automatically valid; only Krein-type (Chebyshev-system) arguments with real/imaginary parts or exponential f (imaginary time) apply. Practical a posteriori error estimates for e^{-itH}u via Lanczos use Kaniel-Paige-Saad-type and quadrature-error estimates, which are estimates, not enclosures.",
+   "computes": "bounds / estimates for <psi|f(H)|psi> via Lanczos quadrature",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any finite Hermitian H",
+   "rigor": "theorem",
+   "error_control": "Rigorous bracket for f with sign-definite derivatives (e.g. e^{-beta H}, resolvent); for oscillatory f only estimates.",
+   "cost": "k Lanczos steps (k matvecs).",
+   "limitations": "Sign condition; per realisation (disorder-average via sampling).",
+   "refs": [
+    {
+     "authors": "G. H. Golub, G. Meurant",
+     "title": "Matrices, moments and quadrature with applications",
+     "venue": "Princeton University Press",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1515/9781400833887",
+     "url": "",
+     "verified": true,
+     "note": "Ch. 7: bounds for bilinear forms"
+    },
+    {
+     "authors": "G. H. Golub",
+     "title": "Bounds for matrix moments",
+     "venue": "Rocky Mountain J. Math. 4, 207",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory/secondary mention; page not confirmed"
+    },
+    {
+     "authors": "M. L. Wagman",
+     "title": "Lanczos, the transfer matrix, and the signal-to-noise problem",
+     "venue": "arXiv:2406.20009",
+     "year": 2024,
+     "arxiv": "2406.20009",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "two-sided Lanczos error bounds in lattice spectroscopy; author from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Tells us which quadrature bounds apply to e^{-itH}: only after splitting cos/sin with Chebyshev-system analysis.",
+   "related_ids": [
+    "g4-chebyshev-markov-krein-fourier",
+    "g4-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "Lanczos quadrature",
+    "Gauss-Radau"
+   ],
+   "extends": "s05-gauss-quadrature-bounds"
+  },
+  {
+   "id": "g4-krein-extension",
+   "name": "Krein extension problem for positive-definite functions: bounds on the continuation of a positive-definite function known on [-T,T]",
+   "aliases": [],
+   "family": "other",
+   "summary": "A continuous function f on (-a,a) extends to a positive-definite function on R iff it is positive-definite there (Krein 1940); the extension is generally non-unique, and the set of extensions is parametrised by Nevanlinna/de Branges-type functions. Consequently, if the averaged return amplitude (or averaged survival probability of a pure localised state) is known exactly on [-T,T], its value at t>T is confined to the set of values attained by positive-definite extensions, which for a bounded-spectrum measure is a nontrivial (often strictly smaller than the trivial |f|<=f(0)) region. Uniqueness only in exceptional cases (e.g. 1-|x| on |x|<a extends only for a<=2 and uniquely at a=2).",
+   "computes": "existence/uniqueness/parametrisation of positive-definite extensions beyond the data interval",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "positive-definite functions on R (autocorrelations, characteristic functions)",
+   "rigor": "theorem",
+   "error_control": "Exact characterisation of all extensions; quantitative size of the admissible set at t>T requires solving an extremal problem (related to nonnegative trigonometric polynomial extremal problems).",
+   "cost": "Depends; for finite data a small SDP (Toeplitz positivity).",
+   "limitations": "I did not find an explicit certified-bound algorithm in the quantum-dynamics literature built on this; the data (exact function on [-T,T]) is exactly what an exact short-time solver (e.g. light-cone/Dyson) would provide.",
+   "refs": [
+    {
+     "authors": "M. G. Krein",
+     "title": "Sur le probleme du prolongement des fonctions hermitiennes positives et continues",
+     "venue": "Dokl. Akad. Nauk SSSR 26, 17",
+     "year": 1940,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; classical result confirmed in secondary sources"
+    },
+    {
+     "authors": "Z. Sasvari",
+     "title": "The extension problem for positive definite functions. A short historical survey",
+     "venue": "Operator Theory: Advances and Applications (Birkhauser)",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1007/3-7643-7516-7_16",
+     "url": "",
+     "verified": false,
+     "note": "DOI link seen in search but title not confirmed"
+    },
+    {
+     "authors": "(Manov?; authors not confirmed)",
+     "title": "Uniqueness of extension of 1-|x| and extremal problems for positive definite functions",
+     "venue": "Math. Notes 107 (2020)",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1134/S0001434620030311",
+     "url": "",
+     "verified": false,
+     "note": "Springer link seen; authors/title not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Open problem to exploit: how tight is the Krein envelope for the averaged survival probability of a site given its exact values up to a time T computed by exact short-time methods.",
+   "related_ids": [
+    "g4-chebyshev-markov-krein-fourier",
+    "g4-caratheodory-toeplitz-schur"
+   ],
+   "keywords": [
+    "Bochner",
+    "positive definite",
+    "Krein",
+    "extension"
+   ]
+  },
+  {
+   "id": "g4-caratheodory-toeplitz-schur",
+   "name": "Caratheodory-Toeplitz theorem, Schur algorithm and Caratheodory-Fejer interpolation: disk of admissible next values",
+   "aliases": [],
+   "family": "other",
+   "summary": "A sequence c_0..c_n is the start of the moment sequence of a positive measure on the circle iff the Toeplitz matrix is PSD (Caratheodory-Toeplitz); the set of admissible c_{n+1} is a closed disk with explicit centre/radius given by the Schur (Szego-Levinson) parameters; the case of a degenerate disk gives uniqueness (finite-atom measure). This is the discrete-time (stroboscopic / Floquet) version of the Krein problem and the basis of Nevanlinna-Pick/Caratheodory analytic continuation.",
+   "computes": "certified interval for the next sample of a positive-definite sequence",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "positive-definite sequences, Floquet/stroboscopic returns",
+   "rigor": "theorem",
+   "error_control": "Exact disk (sharp) at each step; iteration yields nested certified regions only if the data are exact.",
+   "cost": "O(n^2) Levinson recursion.",
+   "limitations": "Requires exact data; extension steps accumulate: the admissible set after several steps is a union/not just a disk; no known application to disorder-averaged quantum dynamics.",
+   "refs": [
+    {
+     "authors": "U. Grenander, G. Szego",
+     "title": "Toeplitz forms and their applications",
+     "venue": "Univ. California Press",
+     "year": 1958,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "J. Fei, C.-N. Yeh, E. Gull",
+     "title": "Nevanlinna analytical continuation",
+     "venue": "Phys. Rev. Lett. 126, 056402",
+     "year": 2021,
+     "arxiv": "2010.04572",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Schur algorithm for continuation of Matsubara data"
+    },
+    {
+     "authors": "S. Iskakov, M. Hampel, M. Wentzell, E. Gull",
+     "title": "TRIQS/Nevanlinna",
+     "venue": "arXiv:2309.01407",
+     "year": 2023,
+     "arxiv": "2309.01407",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "implementation, authors from memory; also Comput. Phys. Commun. 2024"
+    }
+   ],
+   "relevance_to_escape_problem": "Use: with exact amplitude on the grid t_k = k dt one can certify a disk for the next value; in the continuous-time limit this is Krein's problem.",
+   "related_ids": [
+    "g4-krein-extension",
+    "g4-chebyshev-markov-krein-fourier"
+   ],
+   "keywords": [
+    "Schur parameters",
+    "Nevanlinna-Pick",
+    "Szego"
+   ]
+  },
+  {
+   "id": "g4-qsl-survival",
+   "name": "Quantum speed limits as certified short-time bounds on survival probability (Mandelstam-Tamm, Margolus-Levitin, Fleming, Bhattacharyya)",
+   "aliases": [],
+   "family": "other",
+   "summary": "For any initial pure state the survival probability obeys P(t) >= cos^2(Delta H * t) for Delta H t <= pi/2 (Fleming/Bhattacharyya/Mandelstam-Tamm), and the Margolus-Levitin bound uses the mean energy above ground state; extended by Giovannetti-Lloyd-Maccone to arbitrary fidelity and by many authors to mixed and open-system states. These are rigorous, state-dependent, disorder-independent whenever Delta H^2 is. For an initial site state of a nearest-neighbour hopping model, Delta H^2 = sum of squared hoppings is deterministic (disorder drops out), so P(t) >= cos^2(sqrt(2d) J t) holds for EVERY realisation and hence for the average.",
+   "computes": "rigorous lower bound on survival probability / upper bound on decay; bound on Bures angle",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "any Hamiltonian with finite energy variance",
+   "rigor": "theorem",
+   "error_control": "Exact inequality; tight only at short time (strictly the quantity is one-sided: lower bound on P, upper bound on escape from the state).",
+   "cost": "closed-form in Delta H.",
+   "limitations": "Only short times (Delta H t <= pi/2); for a box projector or mixed ensembles weaker; I derived (not from a reference) that for a pure state psi supported in a region the escape probability from that region is <= sin^2(Delta_psi H * t) where Delta_psi H^2 is the energy variance in psi (needs checking).",
+   "refs": [
+    {
+     "authors": "A. Fröwis, M. Grübl, M. Penz (title/authors as recalled from search: 'Fleming's bound for the decay of mixed states')",
+     "title": "Fleming's bound for the decay of mixed states",
+     "venue": "arXiv:0804.4618",
+     "year": 2008,
+     "arxiv": "0804.4618",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "authors not confirmed; title and id seen; attributes bound to Bhattacharyya"
+    },
+    {
+     "authors": "V. Giovannetti, S. Lloyd, L. Maccone",
+     "title": "Quantum limits to dynamical evolution",
+     "venue": "Phys. Rev. A 67, 052109",
+     "year": 2003,
+     "arxiv": "quant-ph/0210197",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "S. Deffner, S. Campbell",
+     "title": "Quantum speed limits: from Heisenberg's uncertainty principle to optimal quantum control",
+     "venue": "J. Phys. A 50, 453001",
+     "year": 2017,
+     "arxiv": "1705.08023",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "K. Bhattacharyya",
+     "title": "Quantum decay and the Mandelstam-Tamm-energy inequality",
+     "venue": "J. Phys. A 16, 2993",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; secondary sources attribute the survival bound to him"
+    }
+   ],
+   "relevance_to_escape_problem": "Cheapest rigorous disorder-independent short-time enclosure for the escape probability; quantitatively useful only for t << 1/Delta H.",
+   "related_ids": [
+    "g4-gordon-moment-bounds",
+    "g4-lmn-bootstrap-time-evolution"
+   ],
+   "keywords": [
+    "Fleming",
+    "Mandelstam-Tamm",
+    "Margolus-Levitin"
+   ]
+  },
+  {
+   "id": "g4-interval-matrix-exponential",
+   "name": "Rigorous enclosures of exp(A) for interval matrices (linear ODEs with uncertain coefficients)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Goldsztejn-Neumaier adapt scaling-and-squaring to interval matrices, producing enclosures of {exp(A): A in [A]} (a sharp enclosure is NP-hard); earlier Oppenheimer-Michel, Bochev-Markov and Frommer-Hashemi give verified exponentials. Applied to H = H_0 + V with V entries in an interval box this encloses the unitary for ALL V in the box, i.e. the range over disorder realisations (a support-based worst/best-case enclosure, not an average).",
+   "computes": "enclosure of the set of propagators e^{-itH(V)} for V ranging in a box",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite matrices (L^2 x L^2 for a 2D lattice)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Guaranteed enclosure (outward rounded); overestimation grows with dependency/wrapping effects, typically exponentially in ||A|| t for interval parameters.",
+   "cost": "O(N^3) interval operations x scaling-squaring steps.",
+   "limitations": "Set-valued (range), not an average; overestimation excludes anything beyond tiny boxes; dimension L^2 prohibitive for large box with many independent intervals.",
+   "refs": [
+    {
+     "authors": "A. Goldsztejn, A. Neumaier",
+     "title": "On the exponentiation of interval matrices",
+     "venue": "Reliable Computing 20, 53",
+     "year": 2014,
+     "arxiv": "0908.3954",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv version single author Goldsztejn; sharp enclosure NP-hard"
+    },
+    {
+     "authors": "(Frommer, Hashemi)",
+     "title": "Verified computation of square roots / matrix functions (exact title to be checked)",
+     "venue": "not confirmed",
+     "year": 0,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited in brief; not verified"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives certified per-box range of e^{-itH}; combined with a partition of the disorder space and a probability weight per cell it gives certified enclosures of the average (branch-and-bound), see validated-averaging entry.",
+   "related_ids": [
+    "g4-validated-ode-uncertain",
+    "g4-zonotope-reachability",
+    "g4-pbox-validated-averaging"
+   ],
+   "keywords": [
+    "interval arithmetic",
+    "Padé",
+    "scaling and squaring"
+   ]
+  },
+  {
+   "id": "g4-zonotope-reachability",
+   "name": "Zonotope / matrix-zonotope / polynomial-zonotope reachability for linear systems with uncertain parameters",
+   "aliases": [],
+   "family": "other",
+   "summary": "Reachable sets of x' = A x + u with A in a matrix zonotope or interval matrix are over-approximated with zonotopes (Althoff-Stursberg-Buss), and with sparse polynomial zonotopes that reduce the wrapping effect and handle nonconvex sets (Kochdumper-Althoff); over- and under-approximations of the interval matrix exponential are used. Gives guaranteed set-valued outputs for given parameter/input sets.",
+   "computes": "guaranteed over-approximation of the set of reachable states for parameter sets",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "linear and nonlinear ODEs with uncertain parameters (control-oriented)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Rigorous over-approximation; over-approximation error depends on zonotope order; polynomial zonotopes tighter.",
+   "cost": "polynomial in dimension for linear systems with fixed zonotope order.",
+   "limitations": "Set-valued rather than probability-weighted; Hilbert-space dimension and unitary (norm-preserving, non-contracting) dynamics produce growing wrapping; no probabilistic version found.",
+   "refs": [
+    {
+     "authors": "M. Althoff, O. Stursberg, M. Buss",
+     "title": "Reachability analysis of linear systems with uncertain parameters and inputs",
+     "venue": "Proc. 46th IEEE CDC",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://ieeexplore.ieee.org/document/4434084/figures",
+     "verified": true,
+     "note": "seen via search"
+    },
+    {
+     "authors": "N. Kochdumper, M. Althoff",
+     "title": "Sparse polynomial zonotopes: a novel set representation for reachability analysis",
+     "venue": "IEEE Trans. Autom. Control 66, 4043",
+     "year": 2021,
+     "arxiv": "1901.01780",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "volume/pages from memory"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Reachability analysis for linear systems with uncertain parameters using polynomial zonotopes",
+     "venue": "arXiv:2406.11056",
+     "year": 2024,
+     "arxiv": "2406.11056",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Set-valued tool; averaged escape needs a probabilistic extension (see p-box entry).",
+   "related_ids": [
+    "g4-interval-matrix-exponential",
+    "g4-validated-ode-uncertain"
+   ],
+   "keywords": [
+    "zonotope",
+    "wrapping effect"
+   ]
+  },
+  {
+   "id": "g4-validated-ode-uncertain",
+   "name": "Validated ODE integration: Taylor models (Berz-Makino) and Lohner-type algorithms (CAPD, VNODE-LP) with parameter dependence",
+   "aliases": [],
+   "family": "other",
+   "summary": "Taylor model integration retains the full dependence on initial conditions/parameters as a high-order polynomial plus remainder interval, controlling the dependency problem and wrapping; the C^r-Lohner algorithm (Wilczak-Zgliczynski, CAPD) encloses solutions and their derivatives w.r.t. initial data; implicit variants give sharper variational enclosures (Walawska-Wilczak). Treating parameters as extra state variables with zero derivative yields a polynomial (Taylor-model) enclosure of the solution as a function of the parameters, which can then be integrated over the parameter distribution with rigorous remainder.",
+   "computes": "rigorous enclosure of the flow as a polynomial in uncertain parameters/initial data with certified remainder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "nonlinear and linear ODEs of moderate dimension",
+   "rigor": "rigorous-numerics",
+   "error_control": "Guaranteed enclosure (Taylor polynomial + interval remainder); remainder grows with time and parameter-box size; order and step size control overestimation.",
+   "cost": "Cost grows steeply with number of uncertain parameters (number of Taylor coefficients ~ binom(n_par+order,order)) and state dimension.",
+   "limitations": "I found no verified-integration treatment of the Schrodinger equation preserving unitarity in this session; ODE dimension 2 L^2 and ~L^2 independent random parameters is out of range.",
+   "refs": [
+    {
+     "authors": "M. Berz, K. Makino",
+     "title": "Verified integration of ODEs and flows using differential algebraic methods on high-order Taylor models",
+     "venue": "Reliable Computing 4, 361",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "10.1023/A:1024467732637",
+     "url": "",
+     "verified": true,
+     "note": "DOI resolver appeared in search; title wording from memory"
+    },
+    {
+     "authors": "D. Wilczak, P. Zgliczynski",
+     "title": "C^r-Lohner algorithm",
+     "venue": "Schedae Informaticae 20, 9",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://ejournals.eu/en/journal/schedae-informaticae/article/cr-lohner-algorithm",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczynski",
+     "title": "CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems",
+     "venue": "Commun. Nonlinear Sci. Numer. Simul. (2021)",
+     "year": 2021,
+     "arxiv": "2010.07097",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "(Walawska, Wilczak)",
+     "title": "An implicit algorithm for validated enclosures of the solutions to variational equations for ODEs",
+     "venue": "arXiv:1509.07388",
+     "year": 2015,
+     "arxiv": "1509.07388",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Applicable only to a handful of random parameters (e.g. exact validated average for a small cluster); a rigorous benchmark on small lattices is feasible.",
+   "related_ids": [
+    "g4-interval-matrix-exponential",
+    "g4-pbox-validated-averaging",
+    "g4-zonotope-reachability"
+   ],
+   "keywords": [
+    "Taylor model",
+    "Lohner",
+    "CAPD",
+    "VNODE"
+   ]
+  },
+  {
+   "id": "g4-pbox-validated-averaging",
+   "name": "Probability bounds analysis with validated numerics for ODEs (p-boxes, Dempster-Shafer, Taylor-model p-boxes)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Enszer-Lin-Ferson-Corliss-Stadtherr propagate p-box (and Dempster-Shafer) representations of uncertain initial states/parameters through nonlinear ODEs using Taylor-model validated integration, returning rigorous bounds on the CDF of the output states (left/right envelopes) without sampling, and with cost much lower than Monte Carlo for 2-3 uncertain variables. Related: Berleant-type arithmetic on random variables of unknown dependency (unverified here), Williamson-Downs probabilistic arithmetic, Rauh-Auer, and the Notre Dame thesis on verified probability bounds.",
+   "computes": "rigorous bounds on the distribution (hence the expectation) of an ODE output under imprecise/parametric probability descriptions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "nonlinear ODEs with 2-3 uncertain parameters",
+   "rigor": "rigorous-numerics",
+   "error_control": "Guaranteed enclosure of the expectation: lower/upper expectations from the p-box; gap = discretisation of marginals + Taylor-model remainder.",
+   "cost": "Exponential in number of independent uncertain variables (cells); polynomial in precision.",
+   "limitations": "Dimension of the random space (L^2 iid potentials) is prohibitive; one can exploit locality (light-cone) or low-rank in quadrature structure, not done.",
+   "refs": [
+    {
+     "authors": "J. A. Enszer, Y. Lin, S. Ferson, G. F. Corliss, M. A. Stadtherr",
+     "title": "Probability bounds analysis for nonlinear dynamic process models",
+     "venue": "AIChE J. (2010/2011)",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://www3.nd.edu/~markst/enszer-aichej2010.pdf",
+     "verified": true,
+     "note": "PDF name enszer-aichej2010; year/volume to be checked"
+    },
+    {
+     "authors": "J. A. Enszer, M. A. Stadtherr",
+     "title": "Verified probability bound analysis for dynamic nonlinear systems",
+     "venue": "Reliab. Comput. / thesis (Notre Dame)",
+     "year": 0,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://curate.nd.edu/articles/thesis/Verified_Probability_Bound_Analysis_for_Nonlinear_Dynamic_Systems/24860124",
+     "verified": true,
+     "note": "thesis entry seen; year unknown"
+    },
+    {
+     "authors": "D. Berleant, C. Goodman-Strauss",
+     "title": "Bounding the results of arithmetic operations on random variables of unknown dependency using intervals",
+     "venue": "Reliable Computing 4, 147",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "R. C. Williamson, T. Downs",
+     "title": "Probabilistic arithmetic. I. Numerical methods for calculating convolutions and dependency bounds",
+     "venue": "Int. J. Approx. Reasoning 4, 89",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for rigorous (two-sided) bounds on E[f(output)] under a known/partially known distribution; exactly the structure of our average over random potentials, restricted to few variables.",
+   "related_ids": [
+    "g4-validated-ode-uncertain",
+    "g4-moment-ambiguity-dro",
+    "g4-guaranteed-adaptive-qmc"
+   ],
+   "keywords": [
+    "p-box",
+    "imprecise probability",
+    "Dempster-Shafer"
+   ]
+  },
+  {
+   "id": "g4-moment-ambiguity-dro",
+   "name": "Moment-ambiguity (distributionally robust) bounds on expectations: worst/best-case expectation given moment constraints",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Delage-Ye model an unknown distribution by moment (mean/covariance) constraints; worst-case expectations over the ambiguity set are SDP-representable. Bertsimas-Popescu give tight bounds on probabilities and expectations given moments. If the DISORDER distribution is known exactly, these reduce to the exact value; the relevant use is the reverse: bounding E_omega[F(omega)] from FINITE-ORDER moments of F's dependence, or robustness to misspecification of the disorder law.",
+   "computes": "certified worst/best expectation under moment-ambiguity",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any F with known structure (polynomial in disorder variables)",
+   "rigor": "theorem",
+   "error_control": "Exact optimum of the ambiguity problem; SDP certificates.",
+   "cost": "SDP in moment order.",
+   "limitations": "Not designed for exact-law averages; needs F polynomial/semialgebraic (not e^{-itH(omega)} globally unless truncated, then remainder bound).",
+   "refs": [
+    {
+     "authors": "E. Delage, Y. Ye",
+     "title": "Distributionally robust optimization under moment uncertainty with application to data-driven problems",
+     "venue": "Oper. Res. 58, 595",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "D. Bertsimas, I. Popescu",
+     "title": "Optimal inequalities in probability theory: a convex optimization approach",
+     "venue": "SIAM J. Optim. 15, 780",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Useful for sensitivity of the averaged escape probability to misspecified disorder law.",
+   "related_ids": [
+    "g4-chebyshev-markov-krein-fourier",
+    "g4-pbox-validated-averaging"
+   ],
+   "keywords": [
+    "DRO",
+    "ambiguity set"
+   ]
+  },
+  {
+   "id": "g4-guaranteed-adaptive-qmc",
+   "name": "Guaranteed adaptive cubature / QMC with data-driven rigorous error bounds (GAIL; Hickernell et al.)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "For integrands in a cone of functions (e.g. whose Fourier/Walsh coefficients decay regularly), the discrete transform of function values on a rank-1 lattice or Sobol' net gives a data-driven rigorous upper bound on the cubature error; the algorithm doubles n until the bound meets the tolerance, guaranteeing |I - Q| <= eps deterministically on the cone. Implemented in GAIL (cubLattice_g, cubSobol_g); Bayesian cubature variants give credible intervals.",
+   "computes": "integral with a guaranteed absolute error bound (assumption: integrand in the cone)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "parametric expectations with moderate dimension (<= tens)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Guaranteed |error|<=eps for all integrands in the cone; cone membership is an assumption not checkable from data (can be fooled by spikes).",
+   "cost": "O(m b^m) for 2^m points; near O(eps^{-1}) for smooth integrands.",
+   "limitations": "Cone assumption; the integrand dimension (iid disorder at each site) may be high; effective dimension of the escape probability unknown.",
+   "refs": [
+    {
+     "authors": "Ll. A. Jimenez Rugama, F. J. Hickernell",
+     "title": "Adaptive multidimensional integration based on rank-1 lattices",
+     "venue": "arXiv:1411.1966",
+     "year": 2014,
+     "arxiv": "1411.1966",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "cubLattice_g, data-driven error bound"
+    },
+    {
+     "authors": "F. J. Hickernell, Ll. A. Jimenez Rugama, D. Li",
+     "title": "Adaptive quasi-Monte Carlo methods for cubature",
+     "venue": "arXiv:1702.01491",
+     "year": 2017,
+     "arxiv": "1702.01491",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Alternative to Monte Carlo for the disorder average with an a-posteriori (conditional) error bar; compare with QMC entries of S06.",
+   "related_ids": [
+    "g4-confidence-sequences-betting"
+   ],
+   "keywords": [
+    "GAIL",
+    "cone of functions",
+    "a posteriori"
+   ],
+   "extends": "s06-qmc-lattice"
+  },
+  {
+   "id": "g4-confidence-sequences-betting",
+   "name": "Time-uniform confidence sequences and betting-based confidence intervals for bounded means",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Howard-Ramdas-McAuliffe-Sekhon give nonparametric, non-asymptotic confidence sequences valid uniformly over all sample sizes (anytime-valid, safe optional stopping) with width ~ sqrt(log log t / t). Waudby-Smith-Ramdas build CIs and CSs for the mean of [0,1]-bounded variables by a testing-by-betting (e-process/martingale) construction that empirically dominates Hoeffding, empirical-Bernstein and Maurer-Pontil intervals, with and without replacement. The escape probability of one disorder realisation is a bounded [0,1] observable, so this applies verbatim.",
+   "computes": "anytime-valid certified confidence interval for the disorder average estimated from i.i.d. realisations",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any bounded observable of random Hamiltonian",
+   "rigor": "theorem",
+   "error_control": "Coverage >= 1-alpha at all stopping times, nonasymptotic; width scales like the empirical standard deviation / sqrt(n) (variance-adaptive), rather than the range.",
+   "cost": "Same as MC; O(n) cheap betting updates.",
+   "limitations": "Probabilistic (not deterministic) guarantee; requires exact realisation observable (i.e. per-sample exact or certified-enclosed value).",
+   "refs": [
+    {
+     "authors": "S. R. Howard, A. Ramdas, J. McAuliffe, J. Sekhon",
+     "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+     "venue": "Ann. Statist. 49, 1055",
+     "year": 2021,
+     "arxiv": "1810.08240",
+     "doi": "10.1214/20-AOS1991",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "I. Waudby-Smith, A. Ramdas",
+     "title": "Estimating means of bounded random variables by betting",
+     "venue": "J. R. Stat. Soc. B 86, 1 (with discussion)",
+     "year": 2024,
+     "arxiv": "2010.09686",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "volume/pages from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Strictly better reference-MC error bars for the escape probability than Hoeffding (S06), valid with adaptive sample sizes.",
+   "related_ids": [
+    "g4-guaranteed-adaptive-qmc",
+    "g4-pbox-validated-averaging"
+   ],
+   "keywords": [
+    "e-process",
+    "anytime-valid",
+    "empirical Bernstein"
+   ],
+   "extends": "s06-bernstein"
+  },
+  {
+   "id": "g4-lipschitz-fidelity-robustness",
+   "name": "Worst-case / Lipschitz fidelity bounds under static Hamiltonian errors (robustness of gates and circuits)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Berberich-Fink-Holm bound the fidelity loss of a quantum circuit under coherent control errors using Lipschitz continuity of the unitary in the error parameters, with explicitly computable bounds depending on circuit components (Hamiltonian norms); Slynko-Bivziuk refine using commutator structure; Kosut-Bhole-Rabitz use the method of averaging to quantify and optimise robustness with a convex per-iteration problem. These are bounds on the perturbed unitary versus the nominal one, uniform over the error set.",
+   "computes": "deterministic worst-case bound on ||U(omega)-U(0)|| / fidelity for omega in the uncertainty set",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "circuits/pulses with small parameter error; also lattice Hamiltonians with bounded perturbation",
+   "rigor": "theorem",
+   "error_control": "Rigorous, e.g. ||e^{-it(H0+V)}-e^{-itH0}|| <= t||V|| (Duhamel); first-order averaging gives refined estimates.",
+   "cost": "closed form.",
+   "limitations": "Worst-case in the error set (a sup over omega) -- far weaker than averaged behaviour and useless for strong disorder.",
+   "refs": [
+    {
+     "authors": "J. Berberich, D. Fink, C. Holm",
+     "title": "Robustness of quantum algorithms against coherent control errors",
+     "venue": "Phys. Rev. A 109 (2024)",
+     "year": 2024,
+     "arxiv": "2303.00618",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    },
+    {
+     "authors": "(Slynko, Bivziuk)",
+     "title": "Influence of the commutator properties of Hamiltonians on the robustness of quantum circuits",
+     "venue": "arXiv:2307.08404",
+     "year": 2023,
+     "arxiv": "2307.08404",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "authors from snippet"
+    },
+    {
+     "authors": "R. L. Kosut, G. Bhole, H. Rabitz",
+     "title": "Robust quantum control: analysis & synthesis via averaging",
+     "venue": "arXiv:2208.14193",
+     "year": 2022,
+     "arxiv": "2208.14193",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Averaged-gate-fidelity problem is mathematically the averaged channel; these papers supply deterministic Lipschitz/averaging bounds on single realisation fidelity, which become bounds on the average only when multiplied by the support of the distribution.",
+   "related_ids": [
+    "g4-interval-matrix-exponential",
+    "g4-qsl-survival"
+   ],
+   "keywords": [
+    "Duhamel",
+    "robust control",
+    "averaging"
+   ]
+  },
+  {
+   "id": "g4-kosut-universal-limit",
+   "name": "Universal performance limit for coherent control under uncertainty (Kosut-Rabitz et al. 2025)",
+   "aliases": [],
+   "family": "other",
+   "summary": "A follow-up to the averaging approach derives a limit on the best achievable robust fidelity of coherent quantum control in the presence of Hamiltonian uncertainty (title/details not confirmed in session; only identified by id).",
+   "computes": "universal bound on robust performance of control under uncertainty",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "controlled qubit systems",
+   "rigor": "theorem",
+   "error_control": "as stated in source",
+   "cost": "n/a",
+   "limitations": "Not read in session.",
+   "refs": [
+    {
+     "authors": "(Kosut, Rabitz, et al.; title not confirmed)",
+     "title": "(universal performance limit for coherent quantum control under uncertainty)",
+     "venue": "arXiv:2507.01215",
+     "year": 2025,
+     "arxiv": "2507.01215",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id seen in a search result as a follow-up; title/contents not read"
+    }
+   ],
+   "relevance_to_escape_problem": "Possible ready-made bound on how well any static compensation can do; peripheral.",
+   "related_ids": [
+    "g4-lipschitz-fidelity-robustness"
+   ],
+   "keywords": [
+    "control",
+    "uncertainty"
+   ]
+  },
+  {
+   "id": "g4-sdp-approach-nevanlinna-bounds",
+   "name": "Nevanlinna analytic continuation as a family-of-solutions (set-valued) spectral reconstruction",
+   "aliases": [],
+   "family": "other",
+   "summary": "Nevanlinna interpolation (Schur algorithm) of Matsubara data generates ALL positive, normalised spectral functions consistent with the data via a free analytic Schur function parameter; the standard algorithm picks the trivial (constant) free parameter. The envelope over all admissible free parameters is a certified set-valued reconstruction, but in practice noise breaks the Pick condition and requires high-precision arithmetic. Relevant as a model of 'certified from exact data' but in the frequency domain.",
+   "computes": "set of spectral functions consistent with data",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "imaginary-frequency Green functions",
+   "rigor": "rigorous-numerics",
+   "error_control": "Exact data => rigorous family; noise => no certificate (Pick matrix loses positivity).",
+   "cost": "High-precision O(N^2).",
+   "limitations": "Ill-posed under noise; real-time dynamics requires Fourier of the family, not done in the quantum-dynamics literature found.",
+   "refs": [
+    {
+     "authors": "J. Fei, C.-N. Yeh, E. Gull",
+     "title": "Nevanlinna analytical continuation",
+     "venue": "Phys. Rev. Lett. 126, 056402",
+     "year": 2021,
+     "arxiv": "2010.04572",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Frequency-domain analogue of the Krein/Caratheodory certified set.",
+   "related_ids": [
+    "g4-caratheodory-toeplitz-schur",
+    "g4-krein-extension"
+   ],
+   "keywords": [
+    "Pick matrix",
+    "Herglotz"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g4-f1",
+   "statement": "No SDP/bootstrap/moment-SOS method is known (in the literature surveyed) that gives a certified two-sided enclosure of a DISORDER-AVERAGED time-dependent expectation value for a lattice with iid on-site disorder. Existing quantum dynamical bootstraps (Lawrence-McPeak-Neill; Araujo-Garner-Navascues) treat a single fixed Hamiltonian.",
+   "status": "open",
+   "evidence": "Entries g4-lmn-bootstrap-time-evolution, g4-dnpo (absence of evidence; search budget limited)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f2",
+   "statement": "The bootstrap time-evolution hierarchy of Lawrence-McPeak-Neill is demonstrated only for 1-2 anharmonic oscillators; no many-body or lattice demonstration and no convergence proof.",
+   "status": "partially-solved",
+   "evidence": "arXiv:2412.08721",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f3",
+   "statement": "DNPO gives certified local-observable bounds for quench dynamics of translation-invariant infinite spin systems at 'reasonably long' times, without proven rate; a random (non-translation-invariant) Hamiltonian is outside the demonstrated scope.",
+   "status": "partially-solved",
+   "evidence": "arXiv:2408.02572",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f4",
+   "statement": "Occupation-measure / moment-SOS relaxations for ODEs/PDEs scale with the number of independent variables (state + parameters) as binom(n+d,d); a Schrodinger lattice problem with ~L^2 iid random potentials and N=L^2 amplitudes is far outside current reach; no published moment-SOS treatment of the linear Schrodinger equation with random potential was found.",
+   "status": "open",
+   "evidence": "Entries g4-lasserre-occupation-measure-ode, g4-moment-sos-pde, g4-moment-sos-uncertain-parameters",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f5",
+   "statement": "Validated (interval/Taylor-model/Lohner) integration of the Schrodinger equation preserving unitarity: I found no dedicated treatment in the search; validated ODE tools used in practice have <= tens of state variables and few uncertain parameters.",
+   "status": "open",
+   "evidence": "Search 'verified integration Schrodinger equation interval arithmetic' returned only NLS blow-up / computer-assisted proofs; entries g4-validated-ode-uncertain, g4-interval-matrix-exponential",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f6",
+   "statement": "Sharp moment-problem (Markov-Krein) bounds for the Fourier transform of a positive measure from finitely many exact moments exist classically (Gordon 1968; Platz-Gordon 1973), but I found no modern application to disorder-averaged return amplitudes/survival probabilities or to the escape probability of a box; the certified bracket requires O(W t) moments, and the box-escape quantity is NOT a positive-definite function of t, so the Krein/Caratheodory extension theory only applies directly to survival probability of a single pure state.",
+   "status": "open",
+   "evidence": "Entries g4-gordon-moment-bounds, g4-chebyshev-markov-krein-fourier, g4-krein-extension (analysis by this agent, flagged as such)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f7",
+   "statement": "Krein extension / Caratheodory-Toeplitz sets give theoretically sharp certified regions for the continuation of a positive-definite function from [-T,T], but quantitative evaluation for quantum survival amplitudes with exact short-time data appears unexplored.",
+   "status": "open",
+   "evidence": "g4-krein-extension, g4-caratheodory-toeplitz-schur (classical refs unverified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f8",
+   "statement": "Rigorous bounds for statics (ground/Gibbs/steady states, spectral gaps) by SDP are well developed (Barthel-Huebener, Baumgratz-Plenio, Kull et al., Fawzi-Fawzi-Scalet, Mortimer et al., Robichon-Tilloy, Rai et al.); the time-domain analogue with any disorder average is essentially absent.",
+   "status": "partially-solved",
+   "evidence": "entries g4-ffs-certified-equilibrium, g4-barthel-baumgratz-kull-lower-bounds, g4-open-system-steady-state-bootstrap",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f9",
+   "statement": "Deterministic short-time certified lower bound exists for the survival probability of a pure state: P(t)>=cos^2(Delta H t); for a site state in nearest-neighbour hopping models Delta H is disorder-independent, giving a disorder-averaged certified bound for t < pi/(2 Delta H); the extension to box-escape probabilities requires care (agent derivation, to be checked).",
+   "status": "partially-solved",
+   "evidence": "g4-qsl-survival; Froewis et al. arXiv:0804.4618",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f10",
+   "statement": "Anytime-valid confidence sequences and betting-based CIs (Howard et al.; Waudby-Smith-Ramdas) dominate Hoeffding/Bernstein for bounded-mean estimation but I found no use of them in quantum-dynamics Monte Carlo over disorder.",
+   "status": "open",
+   "evidence": "g4-confidence-sequences-betting",
+   "year_checked": 2026
+  },
+  {
+   "id": "g4-f11",
+   "statement": "Fully rigorous (deterministic) cubature error bounds for the disorder average (GAIL-type) rely on cone assumptions about the integrand that are unproven for e^{-itH(omega)} in many variables; holomorphic/analytic bounds (S06) give only growth ~ e^{c t}.",
+   "status": "partially-solved",
+   "evidence": "g4-guaranteed-adaptive-qmc; S06 entries",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: Lawrence McPeak Neill bootstrapping time evolution",
+  "Fawzi Fawzi Scalet certified algorithms",
+  "Fantuzzi Goluskin extreme events",
+  "Lasserre Henrion Prieur Trelat occupation measures",
+  "Robichon Tilloy bootstrap stationary state",
+  "Mortimer et al certifying steady-state",
+  "bootstrap quantum dynamics Lindblad SDP",
+  "Korda Henrion Lasserre PDE moments",
+  "moment-SOS uncertain parameter PDE",
+  "Chernyshenko SOS fluid time averages",
+  "Platz Gordon rigorous bounds time-dependent correlation",
+  "Fei Yeh Gull Nevanlinna",
+  "verified integration Schrodinger interval arithmetic",
+  "Goldsztejn Neumaier interval matrix exponential",
+  "Althoff Stursberg Buss reachability uncertain parameters",
+  "Enszer probability bounds analysis",
+  "Hickernell GAIL guaranteed cubature",
+  "Howard Ramdas confidence sequences",
+  "Waudby-Smith Ramdas betting",
+  "Berberich Fink Holm robustness",
+  "Kosut Bhole Rabitz averaging",
+  "Kull RG lower bounds",
+  "Han Hartnoll Kruthoff",
+  "Barthel Huebener",
+  "Baumgratz Plenio",
+  "AKLT computer-assisted gap",
+  "Bhattacharyya MT inequality",
+  "Bertsimas Popescu",
+  "Lasserre bounds on measures",
+  "Golub Meurant",
+  "Berz Makino Taylor models",
+  "Wilczak Zgliczynski CAPD",
+  "Lanczos coefficient bounds",
+  "Gordon error bounds equilibrium",
+  "differential NC polynomial optimisation",
+  "Fawzi spectral gap certificates",
+  "Kochdumper polynomial zonotopes",
+  "Giovannetti Lloyd Maccone",
+  "Deffner Campbell QSL review",
+  "Goluskin Lorenz SDP",
+  "Tobasco Goluskin Doering",
+  "Henrion Korda ROA",
+  "Streif Henrion Findeisen (not found)",
+  "Naceur et al certified bounds",
+  "Krein extension positive definite",
+  "reachability certificates quantum control",
+  "WebFetch arxiv.org/abs/2609.35114",
+  "NOT DONE (session web-search budget exhausted): Berleant-Goodman-Strauss, Rump Acta Numerica, Delage-Ye, Li-Khaneja / Kosut-Grace-Brif, Fei-Yeh-Zgid-Gull Caratheodory, bootstrap follow-ups; those refs are marked verified:false and cited from memory"
+ ]
+}

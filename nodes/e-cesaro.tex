@@ -1,0 +1,54 @@
+\nodehead{e-cesaro}{Cesaro plateau as the limit of finite counts}{accepted}{\nref{e-count}, \nref{e-cone}, dictionary}
+\units{physical units}
+\provenance{REPORT sec.\ 8.3 and summary line 7}{REVIEW sec.\ ``Section 8.3 and the infinite-volume window limit'': ``Section 8.3 is correct as written''; ``Step 3, finite-count integration and spectral plateau --- correct as written''; ``I found no error or missing estimate in the requested steps''}{none numerical (the referee did not approximate the infinite-volume plateau numerically)}
+\begin{statement}
+Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$ independent Gaussian and $\sigma/J\ge12$. Use the notation of \nref{e-count}: $a=Jt$, $\nu=m+n$ the degree of a word pair, $\widetilde T_{\mathfrak p\mathfrak q}$ the pair term with the indicator deleted, and the finite count $\mathcal C^{\rm fin}_t(x)=\sum_{\nu\le\lceil24Jt\rceil}\widetilde T_{\mathfrak p\mathfrak q}$. For $T>0$ write $W_Tf=T^{-1}\int_T^{2T}f(t)\,\dd t$ for the window average over $T<t<2T$, and let $\Pi_{xo}$ be the plateau of the dictionary. Let $\mathcal B$ be a fixed finite set of sites (a box).
+
+\medskip\noindent(a) \emph{Elementary evaluation.} On a fixed window only finitely many word pairs contribute. A pair of degree $\nu$ with $r+1$ sites in its union support is included in $\mathcal C^{\rm fin}_t$ exactly for $t>(\nu-1)/(24J)$. A term of homogeneous degree $j$ of $\widetilde T_{\mathfrak p\mathfrak q}$ carries the time power $t^{p}$ with $p=\nu-r-j\ge0$, where $0\le j\le\nu-r$ (at fixed $J,\sigma$). With $\bar t_\nu=\max\bigl(T,(\nu-1)/(24J)\bigr)$, the window average of such a monomial $c\,t^p$ is $0$ if $\bar t_\nu\ge2T$, and otherwise
+\[
+W_T\bigl(c\,t^p\,\mathbf 1_{t>(\nu-1)/(24J)}\bigr)=c\,\frac{(2T)^{p+1}-\bar t_\nu^{\,p+1}}{T\,(p+1)}\,;\tag{1}
+\]
+that is, at total degree $\nu$ one integrates the monomial from $\bar t_\nu$ to $2T$ and divides by $T$.
+
+\medskip\noindent(b) \emph{Error of the window average.} For $JT\ge2$,
+\[
+\sum_x\bigl\lvert W_Tp(x)-W_T\mathcal C^{\rm fin}(x)\bigr\rvert\le
+\frac{\ee^{-1.52JT}}{1-\ee^{-7.04JT/8}}+\frac32\,\ee^{-\beta JT},\qquad\beta=24(\log3-1),\tag{2}
+\]
+exponentially small in $JT$.
+
+\medskip\noindent(c) \emph{Spectral plateau.} For every realisation of the potential (finite site potentials), $H$ is self-adjoint on the maximal domain of the multiplication operator $V$, the operator $-JA$ being bounded and self-adjoint. Let $\mu_x(\Delta)=\langle x\vert\Sp_\Delta o\rangle$ for Borel sets $\Delta\subset\R$, with $\Sp_\Delta=\one_\Delta(H)$. Then the total variation satisfies $\lvert\mu_x\rvert(\R)\le1$, and
+\[
+\lim_{T\to\infty}W_T\bigl\lvert\langle x\vert\ee^{-\ii tH}o\rangle\bigr\rvert^2=\lim_{T\to\infty}\frac1T\int_0^T\bigl\lvert\langle x\vert\ee^{-\ii tH}o\rangle\bigr\rvert^2\dd t=\sum_E\lvert\mu_x(\{E\})\rvert^2,\tag{3}
+\]
+a sum with at most countably many nonzero terms. Averaging over the disorder and summing over $x\in\mathcal B$, $\lim_{T\to\infty}\sum_{x\in\mathcal B}W_Tp(x)=\lim_{T\to\infty}\sum_{x\in\mathcal B}T^{-1}\int_0^Tp_t(x)\,\dd t=\sum_{x\in\mathcal B}\Pi_{xo}$. No assumption of pure point spectrum is made; with continuous spectral components the plateau counts the atoms.
+
+\medskip\noindent(d) \emph{Count of the plateau.} Consequently $\sum_{x\in\mathcal B}W_T\mathcal C^{\rm fin}(x)\to\sum_{x\in\mathcal B}\Pi_{xo}$ as $T\to\infty$ (and likewise for each single $x$): the window averages (1) of the finite counts, summed over finitely many words, converge to the actual infinite-volume Ces\`aro plateau of the box. The construction does not exchange a finite-box limit and an infinite-time limit.
+\end{statement}
+\begin{proof}
+\step{1}{1} The evaluation (1).
+\pf On a fixed window there are finitely many retained words. For an integer degree $\nu$, the inequality $\nu\le\lceil24Jt\rceil$ is equivalent to $t>(\nu-1)/(24J)$; the boundary has zero time measure. A homogeneous term of degree $j$ carries $t^{\nu-r-j}$ at fixed $J,\sigma$, and $0\le j\le\nu-r$ (the degree of $B$ is at most $\nu-r$, \nref{e-cone}). The stated integration limits and antiderivative follow.
+\step{1}{2} The error (2).
+\pf For $JT\ge2$ the uniform spatial one-norm error of the window average is bounded by the finite-count error \nref{e-count}~(3) evaluated at $a=JT$, since both terms of that bound decrease in $a$ and $a=Jt\ge JT\ge2$ on the window.
+\step{1}{3} The spectral plateau (c).
+\step{2}{1} Spectral measure.
+\pf For each realisation with finite site potentials, the diagonal multiplication operator is self-adjoint on its maximal domain and $-JA$ is bounded self-adjoint. Let $\mu_x(\Delta)=\langle x\vert\Sp_\Delta o\rangle$. Applying Cauchy--Schwarz to the two lists of spectral-projection norms for any Borel partition gives $\lvert\mu_x\rvert(\R)\le1$.
+\step{2}{2} The phase.
+\pf The square of the amplitude is the integral of the gap phase against $\mu_x\otimes\overline{\mu_x}$. The window-averaged phase $W_T\ee^{\ii t(E-E')}$ is bounded by one and tends to $1$ at zero gap and to $0$ at every nonzero gap.
+\step{2}{3} Diagonal measure.
+\pf Dominated convergence for the finite product total variation $\lvert\mu_x\rvert\otimes\lvert\mu_x\rvert$ gives the diagonal measure. Integrating sections of that diagonal gives $\sum_E\lvert\mu_x(\{E\})\rvert^2$, with at most countably many nonzero terms.
+\step{2}{4} Averaging.
+\pf The sample averages are bounded by one, so one can average over the disorder and sum over a fixed finite box. The same phase argument for $0<t<T$ gives the identical Ces\`aro plateau. The argument also applies in the presence of continuous spectral components.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} The count of the plateau (d).
+\pf By (2) the difference between $\sum_{x\in\mathcal B}W_T\mathcal C^{\rm fin}(x)$ and $\sum_{x\in\mathcal B}W_Tp(x)$ tends to zero as $T\to\infty$, and by (c) the latter tends to $\sum_{x\in\mathcal B}\Pi_{xo}$; the evaluation (1) expresses the former by finitely many elementary terms.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is for a fixed box and the Ces\`aro (window) plateau. The report notes that a rate for the remaining limit $T\to\infty$ in (c) depends on close-gap mass, and that this proof supplies no instantaneous plateau rate. The estimate (2) is the finite-degree bound of \nref{e-count} and therefore needs $\sigma/J\ge12$ and $JT\ge2$.
+\end{remark}
+\begin{remark}
+\emph{Check.} None: the referee did not approximate the infinite-volume plateau numerically (REVIEW, last paragraph), and the report has no numerical check of this section.
+\end{remark}

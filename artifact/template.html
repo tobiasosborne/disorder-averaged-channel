@@ -1,0 +1,435 @@
+<title>Anderson Escape Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a single reading column of numbered-by-anchor sections; interactive figures sit in white "plates" like journal figures, text stays on the page plane. */
+:root{
+  --page:#f3f5f8; --surface:#ffffff; --surface-2:#edf0f4; --ink:#14171c; --ink-2:#5a626d; --ink-3:#8a919c;
+  --rule:#dde1e7; --axis:#c2c7cf; --grid:#e7eaee; --link:#1b64be;
+  --det:#257de0; --est:#f47230; --smp:#00b894;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --good-ink:#006c10;
+  --sim-lo:#ffffff; --sim-hi:#0e3d7e; --shadow:0 10px 40px rgba(20,23,28,.18);
+  --serif:"STIX Two Text","Times New Roman",Times,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --page:#0c0d10; --surface:#191919; --surface-2:#232427; --ink:#efefef; --ink-2:#a3a7ae; --ink-3:#777b82;
+  --rule:#2f3136; --axis:#474747; --grid:#303030; --link:#84b9f3;
+  --det:#338ced; --est:#e76624; --smp:#00a888;
+  --good:#0aac23; --warn:#fbb315; --crit:#eb6263; --good-ink:#53c556;
+  --sim-lo:#191919; --sim-hi:#9dc8f7; --shadow:0 10px 40px rgba(0,0,0,.6); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --page:#0c0d10; --surface:#191919; --surface-2:#232427; --ink:#efefef; --ink-2:#a3a7ae; --ink-3:#777b82;
+  --rule:#2f3136; --axis:#474747; --grid:#303030; --link:#84b9f3;
+  --det:#338ced; --est:#e76624; --smp:#00a888;
+  --good:#0aac23; --warn:#fbb315; --crit:#eb6263; --good-ink:#53c556;
+  --sim-lo:#191919; --sim-hi:#9dc8f7; --shadow:0 10px 40px rgba(0,0,0,.6); color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{background:var(--page); color:var(--ink); font:400 16px/1.55 var(--sans)}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--page)}
+.wrap{max-width:1180px; margin-inline:auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--det); outline-offset:2px}
+.num,.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+nav.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--page); border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; padding-block:10px}
+nav.top .brand{font:600 17px/1 var(--serif); margin-right:auto; white-space:nowrap}
+nav.top a{font-size:13.5px; color:var(--ink-2); text-decoration:none; white-space:nowrap}
+nav.top a:hover{color:var(--ink); text-decoration:underline}
+
+header.hero{padding-block:44px 8px}
+.eyebrow{font:500 12px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+h1{font:600 clamp(34px,5.2vw,56px)/1.04 var(--serif); margin:10px 0 14px; text-wrap:balance; letter-spacing:-.01em}
+.deck{font:400 clamp(18px,2.1vw,22px)/1.45 var(--serif); max-width:60ch; color:var(--ink); margin:0}
+.facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:30px; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule)}
+.facts div{padding:14px 16px 14px 0; border-right:1px solid var(--rule); min-width:0}
+.facts div+div{padding-left:16px}
+.facts div:last-child{border-right:0}
+.facts b{display:block; font:600 30px/1.1 var(--serif)}
+.facts span{display:block; font-size:13.5px; color:var(--ink-2); margin-top:4px}
+@media (max-width:760px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} .facts div:nth-child(2){border-right:0} .facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)} .facts div:nth-child(3){padding-left:0} }
+
+section{padding-block:44px 6px}
+h2{font:600 clamp(26px,3.2vw,34px)/1.12 var(--serif); margin:0 0 10px; text-wrap:balance}
+h3{font:600 17px/1.3 var(--sans); margin:0 0 6px}
+.lede{max-width:68ch; margin:0 0 18px}
+.prose p{max-width:68ch; margin:0 0 12px}
+.prose ul{max-width:68ch; margin:0 0 12px; padding-left:20px}
+.prose li{margin-bottom:6px}
+.small{font-size:13.5px; color:var(--ink-2)}
+.eq{font:400 19px/1.5 var(--serif); margin:10px 0 14px; overflow-x:auto; white-space:nowrap; padding:10px 14px; background:var(--surface); border-left:3px solid var(--ink); }
+.eq i{font-style:italic}
+.term{border:0; background:none; padding:0; cursor:help; border-bottom:1px dotted var(--ink-2); font:inherit; color:inherit}
+.term:hover{border-bottom-color:var(--ink)}
+
+.plate{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px; min-width:0}
+.plate h3{margin-bottom:2px}
+.plate .cap{font-size:13.5px; color:var(--ink-2); margin:0 0 10px; max-width:80ch}
+.two{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; align-items:start}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:940px){ .two,.two.even{grid-template-columns:minmax(0,1fr)} }
+.controls{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 12px}
+.grp{display:inline-flex; gap:8px; align-items:center}
+.controls label,.controls .lab{font-size:13px; color:var(--ink-2)}
+.seg{display:inline-flex; border:1px solid var(--axis); border-radius:7px; overflow:hidden; background:var(--surface)}
+.seg button{border:0; background:none; padding:5px 11px; font:500 13.5px/1.3 var(--mono); cursor:pointer; border-right:1px solid var(--axis); min-height:30px}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-2)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
+.btn{border:1px solid var(--axis); background:var(--surface); border-radius:7px; padding:5px 11px; font-size:13.5px; cursor:pointer; min-height:30px}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.btn[disabled]{opacity:.45; cursor:default}
+.chk{display:inline-flex; gap:6px; align-items:center; font-size:13.5px; cursor:pointer}
+.key{display:inline-block; width:14px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:6px}
+.key.det{background:var(--det)} .key.est{background:var(--est)} .key.smp{background:var(--smp)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:8px 0 0}
+.legend b{color:var(--ink); font-weight:500}
+svg{display:block; max-width:100%}
+svg text{font-family:var(--sans); fill:var(--ink-2); font-size:11.5px}
+svg text.ink{fill:var(--ink)} svg text.mono{font-family:var(--mono)}
+.f-det{fill:var(--det)} .f-est{fill:var(--est)} .f-smp{fill:var(--smp)} .f-ink{fill:var(--ink)} .f-ink2{fill:var(--ink-2)} .f-surface{fill:var(--surface)} .f-none{fill:none}
+.s-det{stroke:var(--det)} .s-est{stroke:var(--est)} .s-smp{stroke:var(--smp)} .s-ink{stroke:var(--ink)} .s-ink2{stroke:var(--ink-2)} .s-ink3{stroke:var(--ink-3)} .s-grid{stroke:var(--grid)} .s-axis{stroke:var(--axis)} .s-surface{stroke:var(--surface)} .s-crit{stroke:var(--crit)}
+.f-good{fill:var(--good)} .f-warn{fill:var(--warn)} .f-crit{fill:var(--crit)} .f-grid{fill:var(--grid)} .f-s2{fill:var(--surface-2)}
+.hit{fill:transparent; cursor:pointer}
+#f3d{touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none}
+#f3d.drag{cursor:grabbing}
+
+/* flat map */
+.mapwrap{overflow-x:auto}
+table.map{border-collapse:separate; border-spacing:3px; font-size:12px}
+table.map th{font:500 12px/1.2 var(--mono); color:var(--ink-2); padding:2px 4px; text-align:center; white-space:nowrap}
+table.map td{padding:0}
+.cellbtn{display:block; width:62px; height:44px; border:1px solid var(--rule); border-radius:5px; background:var(--surface); padding:6px 6px 0; cursor:pointer}
+.cellbtn:hover{border-color:var(--ink-2)}
+.cellbtn[aria-pressed="true"]{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink)}
+.cellbtn.triv{background:var(--surface-2)}
+.cellbtn i{display:block; height:6px; margin-bottom:4px; border-radius:0 3px 3px 0; min-width:1px}
+.cellbtn i.det{background:var(--det)} .cellbtn i.est{background:var(--est)} .cellbtn i.smp{background:var(--smp)}
+
+/* inspector */
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px}
+.chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--rule); border-radius:999px; padding:3px 10px; font-size:13px; background:var(--surface)}
+.chip .dot{width:9px; height:9px; border-radius:50%}
+.chip .dot.det{background:var(--det)} .chip .dot.est{background:var(--est)} .chip .dot.smp{background:var(--smp)}
+button.chip{cursor:pointer}
+button.chip:hover{border-color:var(--ink-2)}
+button.chip[aria-pressed="true"]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+button.chip[disabled]{opacity:.4; cursor:default}
+.readout{font:600 22px/1.2 var(--serif); margin:2px 0 0}
+.readout small{font:400 13.5px/1.3 var(--sans); color:var(--ink-2)}
+
+/* methods table */
+.tblwrap{overflow-x:auto; border:1px solid var(--rule); border-radius:10px; background:var(--surface)}
+table.score{border-collapse:collapse; width:100%; min-width:860px; font-size:13.5px}
+table.score th{font:500 11.5px/1.25 var(--mono); letter-spacing:.03em; color:var(--ink-2); text-align:center; padding:6px 4px; border-bottom:1px solid var(--rule); background:var(--surface); white-space:nowrap}
+table.score th.l{text-align:left; padding-left:12px}
+table.score td{padding:6px 4px; border-bottom:1px solid var(--grid); text-align:center}
+table.score td.l{text-align:left; padding-left:12px}
+table.score tr.row{cursor:pointer}
+table.score tr.row:hover td{background:var(--surface-2)}
+table.score tr.row:focus-visible td{background:var(--surface-2)}
+table.score .gsep{border-left:1px solid var(--rule)}
+table.score .mid{font:500 12.5px var(--mono); color:var(--ink-2)}
+.g{display:inline-block; width:16px; height:16px; vertical-align:middle}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; white-space:nowrap}
+.pill .dot{width:9px; height:9px; border-radius:50%; flex:none}
+.pill .dot.det{background:var(--det)} .pill .dot.none{background:var(--est)} .pill .dot.prob{background:var(--smp)}
+
+/* drawer */
+#drawer{position:fixed; z-index:40; top:0; right:0; bottom:0; width:min(460px,100vw); background:var(--surface); border-left:1px solid var(--rule); box-shadow:var(--shadow); padding:calc(env(safe-area-inset-top,0px) + 14px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) 18px; overflow-y:auto; transform:translateX(105%); transition:transform .22s ease; visibility:hidden}
+#drawer.open{transform:none; visibility:visible}
+@media (prefers-reduced-motion: reduce){ #drawer{transition:none} }
+@media (max-width:640px){ #drawer{top:auto; left:0; width:100%; height:82vh; border-left:0; border-top:1px solid var(--rule); border-radius:14px 14px 0 0; transform:translateY(105%); padding-left:max(18px,env(safe-area-inset-left,0px))} }
+#drawer .bar{display:flex; gap:6px; align-items:center; margin-bottom:8px}
+#drawer .bar .id{font:500 13px var(--mono); color:var(--ink-2); margin-right:auto}
+#drawer h3{font:600 24px/1.15 var(--serif); margin:0 0 2px}
+#drawer .full{font-size:13.5px; color:var(--ink-2); margin:0 0 10px}
+#drawer dl{margin:12px 0 0}
+#drawer dt{font:500 11.5px/1.2 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin-top:12px}
+#drawer dd{margin:3px 0 0; font-size:14.5px}
+#drawer .mini{display:grid; grid-template-columns:auto repeat(3,1fr); gap:4px 8px; font-size:12px; color:var(--ink-2); align-items:center; margin-top:6px; max-width:320px}
+#drawer .mini span{text-align:center}
+#drawer .mini .rl{text-align:left}
+#drawer .acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+#drawer .stat{display:flex; gap:18px; flex-wrap:wrap; margin-top:10px}
+#drawer .stat div{min-width:0}
+#drawer .stat b{font:600 20px var(--serif); display:block}
+#drawer .stat span{font-size:12.5px; color:var(--ink-2)}
+
+#tip{position:fixed; z-index:60; pointer-events:none; background:var(--ink); color:var(--surface); font-size:12.5px; line-height:1.4; padding:7px 9px; border-radius:6px; max-width:280px; box-shadow:var(--shadow)}
+#tip b{font-weight:600}
+#tip .v{font-family:var(--mono)}
+#pop{position:absolute; z-index:50; background:var(--surface); color:var(--ink); border:1px solid var(--ink); border-radius:8px; padding:10px 12px; max-width:min(340px,calc(100vw - 32px)); font-size:14px; line-height:1.45; box-shadow:var(--shadow)}
+#pop b{display:block; font:600 15px var(--serif); margin-bottom:3px}
+
+/* north star */
+.star{border:1px solid var(--ink); border-radius:10px; padding:18px 20px; background:var(--surface); font:400 clamp(18px,2vw,21px)/1.45 var(--serif); max-width:74ch}
+.star b{font-weight:600}
+ol.ladder{list-style:none; padding:0; margin:0; display:grid; gap:0; counter-reset:r -1}
+ol.ladder li{counter-increment:r; display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 12px; padding:12px 0; border-top:1px solid var(--rule)}
+ol.ladder li::before{content:counter(r); font:600 26px/1 var(--serif); color:var(--ink-2); grid-row:span 3}
+ol.ladder li.ns::before{color:var(--ink)}
+ol.ladder h4{margin:0; font:600 15.5px/1.3 var(--sans)}
+ol.ladder p{margin:3px 0 0; font-size:14px; max-width:70ch}
+ol.ladder p.now{color:var(--ink-2)}
+.tag{display:inline-flex; align-items:center; gap:5px; font:500 11.5px var(--mono); letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:999px; border:1px solid var(--rule); margin-left:8px; vertical-align:2px; white-space:nowrap}
+.tag.done{color:var(--good-ink); border-color:var(--good)}
+table.plain{border-collapse:collapse; width:100%; font-size:14px}
+table.plain th{text-align:left; font:500 11.5px var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2); padding:6px 10px 6px 0; border-bottom:1px solid var(--ink)}
+table.plain td{padding:8px 10px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+.scroll{overflow-x:auto}
+
+/* coverage */
+.covbar{display:flex; height:30px; gap:2px; margin:10px 0 8px}
+.covbar div{height:100%; min-width:2px}
+.covbar div:first-child{border-radius:4px 0 0 4px} .covbar div:last-child{border-radius:0 4px 4px 0}
+.cv1{background:var(--det)} .cv2{background:var(--det); opacity:.55} .cv3{background:var(--est)} .cv4{background:var(--ink-3)} .cv5{background:var(--axis)}
+.covlist{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px 18px; margin:0; padding:0; list-style:none; font-size:14px}
+.covlist b{font:600 20px var(--serif); margin-right:6px}
+.covlist i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px}
+
+dl.gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px 28px; margin:0}
+dl.gloss div{min-width:0; border-top:1px solid var(--rule); padding-top:8px}
+dl.gloss dt{font:600 16px var(--serif)}
+dl.gloss dd{margin:2px 0 0; font-size:14.5px; color:var(--ink)}
+.pickout{border-left:3px solid var(--ink); padding:4px 0 4px 14px; margin-top:6px}
+.pickout h4{margin:0 0 4px; font:600 18px/1.25 var(--serif)}
+.pickout p{margin:0 0 6px; font-size:14.5px; max-width:64ch}
+.mlink{border:0; background:none; padding:0; font:inherit; color:var(--link); text-decoration:underline; cursor:pointer}
+canvas{display:block; max-width:100%; border:1px solid var(--rule); border-radius:6px; image-rendering:pixelated}
+footer{padding-block:40px 60px; color:var(--ink-2); font-size:13.5px}
+</style>
+
+<nav class="top"><div class="wrap">
+  <span class="brand">Anderson Escape Atlas</span>
+  <a href="#goal">Goal</a><a href="#frontier">Frontier</a><a href="#curves">Curves</a><a href="#methods">Methods</a><a href="#pick">My pick</a><a href="#northstar">North star</a><a href="#coverage">Coverage</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Disorder-averaged quantum dynamics · benchmark of 4 December 2026</div>
+  <h1>Which methods can compute an averaged quantum evolution, how far in time, and with what guarantee?</h1>
+  <p class="deck">Twenty-nine method families from the physics and mathematics literature, each run on the same problem: a particle on a disordered square lattice, and the probability that it has left a box. This page maps what each one delivers and where every one of them stops.</p>
+  <div class="facts">
+    <div><b>29</b><span>method families, each with its own calculation and report</span></div>
+    <div><b><i>t</i> ≈ 4</b><span>where every proved error bound becomes useless, at every disorder strength</span></div>
+    <div><b>0 of 18</b><span>sampling-free methods within 0.01 in the eight hard cells (strong disorder, long time)</span></div>
+    <div><b>681</b><span>literature entries audited against what was actually tried</span></div>
+  </div>
+</div></header>
+
+<section id="goal"><div class="wrap">
+  <h2>The goal and the test problem</h2>
+  <div class="two even">
+    <div class="prose">
+      <p>A quantum system with <button class="term" data-term="static">static disorder</button> has a Hamiltonian <i>H</i> that contains random numbers, fixed in time. An experiment that repeats over many samples sees the average state, the <button class="term" data-term="channel">disorder-averaged channel</button>:</p>
+      <div class="eq"><i>ρ</i>(<i>t</i>) = 𝔼[ e<sup>−i<i>tH</i></sup> <i>ρ</i>(0) e<sup>i<i>tH</i></sup> ]</div>
+      <p>The goal of the project is to find methods that compute observables of <i>ρ</i>(<i>t</i>) at short, intermediate and long times and that come with a bound or estimate of their own error. Before inventing anything new, we ran everything that exists on one test problem.</p>
+      <p><b>Test problem.</b> The <button class="term" data-term="anderson">Anderson model</button> on the square lattice: the particle hops to its four neighbours with amplitude 1, and each site <i>x</i> has a random energy <i>v<sub>x</sub></i> drawn uniformly from [−<i>W</i>/2, <i>W</i>/2].</p>
+      <div class="eq"><i>H</i> = −∑<sub>⟨<i>x</i>,<i>y</i>⟩</sub> ( |<i>x</i>⟩⟨<i>y</i>| + h.c. ) + ∑<sub><i>x</i></sub> <i>v<sub>x</sub></i> |<i>x</i>⟩⟨<i>x</i>|</div>
+      <p>The particle starts on one site. The quantity is the <button class="term" data-term="pesc">escape probability</button>: the averaged probability that at time <i>t</i> it is outside the square box of half-width <i>R</i> around its starting point.</p>
+      <div class="eq"><i>P</i><sub>esc</sub>(<i>t</i>; <i>W</i>, <i>R</i>) = 1 − 𝔼 ∑<sub>|<i>x</i>|<sub>∞</sub> ≤ <i>R</i></sub> |⟨<i>x</i>| e<sup>−i<i>tH</i></sup> |0⟩|²</div>
+      <p class="small">Three knobs: <button class="term" data-term="W">disorder strength <i>W</i></button> ∈ {1, 2, 4, 8, 16}, <button class="term" data-term="R">box half-width <i>R</i></button> ∈ {0, 3, 10}, and <button class="term" data-term="t">time <i>t</i></button> from 0.25 to 256 in units of the inverse hopping. One combination is called a <button class="term" data-term="cell">cell</button>.</p>
+    </div>
+    <div class="plate" id="live">
+      <h3>The quantity, live</h3>
+      <p class="cap">One random potential, simulated in your browser on a 61 × 61 lattice. Brightness shows where the particle is (scaled to the current maximum); the square is the box. Each run gives one curve; the escape probability is the average over many. This is the sampling method (M01) in miniature.</p>
+      <div class="controls">
+        <span class="grp"><span class="lab">W</span><span class="seg" id="simW"></span></span>
+        <span class="grp"><span class="lab">R</span><span class="seg" id="simR"></span></span>
+      </div>
+      <div class="two even" style="gap:12px">
+        <div><canvas id="simcv" width="366" height="366" aria-label="Probability density of the particle on the lattice"></canvas>
+          <div class="controls" style="margin-top:8px"><button class="btn primary" id="simRun">New sample</button><button class="btn" id="simBatch">Average 20 more</button></div>
+          <div class="small" id="simStat">&nbsp;</div></div>
+        <div><div id="simchart"></div>
+          <div class="legend"><span><span class="key smp"></span>this sample (thin), average so far (thick)</span><span><span class="key" style="background:var(--ink)"></span>reference</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:18px">
+    <p><b>How a result is judged.</b> A method is <button class="term" data-term="accurate">accurate</button> in a cell if it is within 0.01 of the reference. It is <button class="term" data-term="certified">certified</button> if it supplies its own two-sided interval with a guarantee: either a <button class="term" data-term="det">proved bound</button> or a <button class="term" data-term="prob">statistical confidence interval</button>. An interval of [0, 1] is <button class="term" data-term="vacuous">vacuous</button>. Methods fall in two kinds: <button class="term" data-term="sampling">sampling</button> methods simulate individual random potentials and average, while <button class="term" data-term="free">sampling-free</button> methods work with the average directly.</p>
+  </div>
+</div></section>
+
+<section id="frontier"><div class="wrap">
+  <h2>The frontier</h2>
+  <p class="lede">For each disorder strength and time, the height shows the best any method achieves, on a logarithmic scale: 1 at the floor, 0.01 at the marked level, 10⁻⁶ at the top. There are three surfaces because there are three kinds of answer. Click any point to open the method that holds the frontier there.</p>
+  <div class="controls">
+    <span class="grp"><span class="lab">Box half-width R</span><span class="seg" id="fR"></span></span>
+    <span class="seg" id="fView"><button data-v="3d" aria-pressed="true">3D surface</button><button data-v="map" aria-pressed="false">Flat map</button></span>
+    <label class="chk"><input type="checkbox" id="sDet" checked><span class="key det"></span>proved interval</label>
+    <label class="chk"><input type="checkbox" id="sSmp" checked><span class="key smp"></span>statistical interval</label>
+    <label class="chk"><input type="checkbox" id="sEst" checked><span class="key est"></span>estimate, no guarantee</label>
+  </div>
+  <div class="two">
+    <div class="plate">
+      <div id="view3d">
+        <div id="f3dwrap"><svg id="f3d" tabindex="0" role="img" aria-label="Three frontier surfaces over disorder strength and time. Use arrow keys to rotate."></svg></div>
+        <div class="controls" style="margin:8px 0 0"><button class="btn" id="rotL" aria-label="Rotate left">⟲</button><button class="btn" id="rotR" aria-label="Rotate right">⟳</button><button class="btn" id="rotU" aria-label="Tilt up">↥</button><button class="btn" id="rotD" aria-label="Tilt down">↧</button><button class="btn" id="rot0">Reset view</button><span class="small">Drag sideways to rotate; use ↥ ↧ to tilt.</span><span class="small" id="hlNote"></span></div>
+      </div>
+      <div id="viewmap" hidden>
+        <div class="mapwrap"><table class="map" id="fmap"></table></div>
+        <p class="small" style="margin:8px 0 0">Each cell shows three bars, same colours as the surfaces: full width = 10⁻⁶ or better, empty = no information. Grey cells are <button class="term" data-term="trivial">trivial</button>: the answer is within 0.01 of 0 or 1.</p>
+      </div>
+      <div class="legend">
+        <span><span class="key det"></span><b>Proved interval</b>: width of the narrowest deterministic bound</span>
+        <span><span class="key smp"></span><b>Statistical interval</b>: width of the narrowest confidence interval from sampling</span>
+        <span><span class="key est"></span><b>Estimate</b>: smallest error of a sampling-free method against the reference; chosen with hindsight, and the method itself gives no guarantee</span>
+      </div>
+    </div>
+    <div class="plate" id="inspector">
+      <h3 id="insTitle">Cell</h3>
+      <div class="readout" id="insRef"></div>
+      <div class="chips" id="insChips"></div>
+      <p class="cap" style="margin-bottom:4px">Every method that produced a number here. Filled dot: its error against the reference. Diamond: width of its own interval. Click a row for the method.</p>
+      <div id="insPlot"></div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:16px">
+    <p><b>How to read it.</b> The blue surface is high at the left edge and falls to the floor between <i>t</i> = 2 and <i>t</i> = 8 for every disorder strength: that drop is the wall where all proved bounds end. The green surface stays near 0.01 everywhere: sampling always works at finite time, at a price. The orange surface survives longest at weak disorder (back rows are <i>W</i> = 1, 2 in the default view) and sinks towards the floor at strong disorder and long time, where nothing sampling-free is accurate.</p>
+  </div>
+</div></section>
+
+<section id="curves"><div class="wrap">
+  <h2>The curves themselves</h2>
+  <p class="lede">Pick a disorder strength and a box. The dark line is the reference with its 99.9% interval. Every grey line is one method's prediction; hover to identify it, click to open its explainer, or pick a method below to highlight it with its own error bars.</p>
+  <div class="controls">
+    <span class="grp"><span class="lab">W</span><span class="seg" id="cW"></span></span>
+    <span class="grp"><span class="lab">R</span><span class="seg" id="cR"></span></span>
+    <button class="btn" data-preset="1,10">Easy: weak disorder</button><button class="btn" data-preset="8,10">Hard: north-star cell</button><button class="btn" data-preset="16,3">Hard: strong disorder</button>
+  </div>
+  <div class="plate">
+    <div id="curve"></div>
+    <div class="legend"><span><span class="key" style="background:var(--ink)"></span><b>Reference</b> (sampling, with interval band)</span><span><span class="key" style="background:var(--ink-3)"></span>other methods</span><span id="curveHl"></span></div>
+    <div class="chips" id="curveChips" style="margin-bottom:0"></div>
+  </div>
+</div></section>
+
+<section id="methods"><div class="wrap">
+  <h2>All 29 methods</h2>
+  <p class="lede">One row per method, scored in nine regimes of disorder and time, plus the infinite-time limit. Click a row for a short explainer: the idea, what guarantee it gives, where it can be trusted and where it stops.</p>
+  <div class="controls">
+    <span class="seg" id="mFilter"><button data-f="all" aria-pressed="true">All</button><button data-f="sampling" aria-pressed="false">Sampling</button><button data-f="averaged" aria-pressed="false">Sampling-free</button></span>
+    <span class="legend" style="margin:0">
+      <span><svg class="g" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" class="f-good"/><path d="M4.5 8.2l2.3 2.3 4.6-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg> accurate and certified</span>
+      <span><svg class="g" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" class="f-ink"/></svg> accurate, no certificate</span>
+      <span><svg class="g" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" class="f-none s-ink2" stroke-width="1.5"/><path d="M8 2a6 6 0 0 0 0 12z" class="f-warn"/></svg> in part of the regime</span>
+      <span><svg class="g" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" class="f-none s-crit" stroke-width="2"/></svg> fails</span>
+      <span><svg class="g" viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.5" class="f-grid"/></svg> not applicable</span>
+    </span>
+  </div>
+  <div class="tblwrap"><table class="score" id="score"></table></div>
+  <p class="small" style="margin-top:8px">Weak: W = 1, 2. Intermediate: W = 4. Strong: W = 8, 16. Short: t ≤ 1. Middle: 1 &lt; t ≤ 16. Long: t ≥ 32.</p>
+</div></section>
+
+<section id="pick"><div class="wrap">
+  <h2>If I had to choose</h2>
+  <div class="two even">
+    <div class="prose">
+      <p><b>One method: sampling with exact propagation and betting intervals</b> (<button class="mlink" data-m="M01">M01</button> as the engine, <button class="mlink" data-m="M26">M26</button> for the error bars). It is the only approach that returns a number with an honest error bar at every disorder strength and every finite time. On this problem ±0.01 costs about one CPU-hour per cell, and at strong disorder it reaches <i>t</i> = 10,000.</p>
+      <p><b>A couple more, each for one job:</b></p>
+      <ul>
+        <li><b>Moment bounds</b> (<button class="mlink" data-m="M17">M17</button>) or <b>augmented space</b> (<button class="mlink" data-m="M09">M09</button>) for <i>t</i> ≲ 1–2: proved answers to three to six digits in seconds to minutes. They also serve as an independent check of the sampler.</li>
+        <li><b>Matched-disorder diagonalisation</b> (<button class="mlink" data-m="M22">M22</button>) for the value at <i>t</i> = ∞ when <i>W</i> ≥ 8. It is the only route to the plateau at all, and it is an estimate, not a bound.</li>
+        <li><b>CPA + ladder</b> (<button class="mlink" data-m="M06">M06</button>) then <b>kinetic theory</b> (<button class="mlink" data-m="M07">M07</button>) if a quick formula-level answer at weak disorder is enough and no error bar is needed.</li>
+      </ul>
+      <p><b>What I would not use for this calculation:</b> tensor networks, influence functionals, path-integral Monte Carlo and the SDP bootstrap. All four are elegant and all four stop by <i>t</i> ≈ 2–4, at higher cost than the moment bounds that reach the same times.</p>
+      <p class="small">This is a recommendation for getting numbers today. It is the opposite of the research goal, which is a sampling-free method with a guarantee; see the north star.</p>
+    </div>
+    <div class="plate">
+      <h3>Method chooser</h3>
+      <p class="cap">Say what you need; the pick updates.</p>
+      <div class="controls"><span class="lab" style="min-width:64px">Disorder</span><span class="seg" id="pkW"><button data-v="weak" aria-pressed="false">weak</button><button data-v="mid" aria-pressed="false">intermediate</button><button data-v="strong" aria-pressed="true">strong</button></span></div>
+      <div class="controls"><span class="lab" style="min-width:64px">Time</span><span class="seg" id="pkT"><button data-v="short" aria-pressed="false">t ≤ 1</button><button data-v="mid" aria-pressed="false">1–16</button><button data-v="long" aria-pressed="true">≥ 32</button><button data-v="inf" aria-pressed="false">∞</button></span></div>
+      <div class="controls"><span class="lab" style="min-width:64px">I need</span><span class="seg" id="pkN"><button data-v="est" aria-pressed="false">a quick estimate</button><button data-v="prob" aria-pressed="true">an error bar</button><button data-v="det" aria-pressed="false">a proof</button></span></div>
+      <div class="pickout" id="pkOut"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="northstar"><div class="wrap">
+  <h2>North star</h2>
+  <p class="lede">A regime that, if computed, would show beyond argument that a method does something no known method can.</p>
+  <div class="star">For the 2D Anderson model at <b><i>W</i> = 8</b> with box half-width <b><i>R</i> = 10</b>: the whole curve <i>t</i> ↦ <i>P</i><sub>esc</sub>(<i>t</i>) for all <i>t</i> in [0, ∞], including the infinite-time value, with a <b>guaranteed error of at most 0.01, uniformly in time</b>.</div>
+  <div class="two" style="margin-top:16px">
+    <div class="plate">
+      <h3>What is known in that cell today</h3>
+      <p class="cap">Blue band: the best proved interval. Dark line: sampled reference. Open circles: longer sampled runs. At the right edge: three inconsistent estimates of the infinite-time value.</p>
+      <div id="nsChart"></div>
+    </div>
+    <div class="prose">
+      <h3>Why this one</h3>
+      <ul>
+        <li><b>Sampling cannot imitate it.</b> Sampling already gives every finite time. More samples at a finite time in a finite box can never certify the limit <i>t</i> → ∞.</li>
+        <li><b>It would be a new theorem.</b> A proved value below 1 at <i>t</i> = ∞ is a proof of <button class="term" data-term="loc">localisation</button> in two dimensions at <i>W</i> = 8 with explicit constants. The explicit bounds we could evaluate need <i>W</i> ≥ 58.</li>
+        <li><b>No limit helps.</b> The <button class="term" data-term="xi">localisation length</button> at <i>W</i> = 8 is 7–10 sites, the same as the box. Neither the diffusive picture nor the strong-disorder picture applies.</li>
+        <li><b>It can be checked.</b> The finite-time part of any claim can be tested against sampling for about a CPU-hour per cell.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">The ladder</h3>
+  <p class="small" style="margin:0 0 6px">Rungs in order. Each one above the first is already beyond everything in this atlas.</p>
+  <ol class="ladder">
+    <li><h4>Reproduce the certified frontier <span class="tag done">done</span></h4><p>Proved width ≤ 10⁻³ at t = 1 for W ≤ 4 and at t = 0.5 for W = 8, 16.</p><p class="now">Achieved by M09, M17, M18, M20.</p></li>
+    <li><h4>Break the time wall with a proof <span class="tag">open</span></h4><p>Proved interval of width ≤ 0.02 at W = 4, R = 3, t = 8 (reference 0.726) and at W = 8, R = 3, t = 16 (0.460).</p><p class="now">Today: width 0.04 at t = 2, 0.99 at t = 4, vacuous from t = 8.</p></li>
+    <li><h4>First explicit bound at kinetic times <span class="tag">open</span></h4><p>Proved width ≤ 0.02 at W = 1, R = 10, t = 16 and t = 64. The mean free time there is about 12.</p><p class="now">Today: vacuous from t = 8. Kinetic theory is accurate there but has no bound.</p></li>
+    <li><h4>Sampling-free localisation dynamics <span class="tag">open</span></h4><p>Within 0.01, with an honest error estimate, in all eight hard cells (W = 8, R = 3 and 10, t = 32, 64; W = 16, R = 3, t = 32 to 256), and on blind cells predicted in advance.</p><p class="now">Today: 0 of 18 sampling-free methods in any of the eight.</p></li>
+    <li><h4>An all-time ceiling that is not trivial <span class="tag">open</span></h4><p>Proof that P<sub>esc</sub>(t) ≤ 0.25 for all t at W = 16, R = 3. The sampled plateau is 0.139 ± 0.027.</p><p class="now">Today: such ceilings exist only for W ≥ 67.</p></li>
+    <li class="ns"><h4>North star <span class="tag">open</span></h4><p>W = 8, R = 10, all t in [0, ∞], certified to 0.01.</p><p class="now">Today: plateau 0.305 ± 0.060 from 113 × 113 diagonalisation, graded plausible, with no control of the infinite-volume limit.</p></li>
+    <li><h4>Stretch: W = 4 <span class="tag">open</span></h4><p>The same at W = 4, R = 10 and R = 40.</p><p class="now">Today: unknown even numerically. The value at t = 1024 is 0.905 and still rising; estimates of the localisation length range from 43 sites to 3 × 10⁶.</p></li>
+  </ol>
+  <p class="small" style="margin-top:10px; max-width:76ch">Rules that keep the test honest: predictions on blind cells before their references are computed; one fixed variant across all cells; no parameters fitted to sampled long-time data; every number comes with an interval.</p>
+</div></section>
+
+<section id="coverage"><div class="wrap">
+  <h2>Did we try everything?</h2>
+  <p class="lede">The literature database has 681 method entries, 234 open-problem and prior-art notes, and 1,898 references. Every entry was read against what the 29 calculations actually did and given one verdict.</p>
+  <div class="plate">
+    <div class="covbar" role="img" aria-label="681 entries: 228 tried, 34 partly tried, 12 applicable and not tried, 293 not applicable, 114 background">
+      <div class="cv1" style="flex:228"></div><div class="cv2" style="flex:34"></div><div class="cv3" style="flex:12"></div><div class="cv4" style="flex:293"></div><div class="cv5" style="flex:114"></div>
+    </div>
+    <ul class="covlist">
+      <li><i class="cv1"></i><b>228</b>tried on the benchmark</li>
+      <li><i class="cv2"></i><b>34</b>partly tried (a close variant was run)</li>
+      <li><i class="cv3"></i><b>12</b>applicable, not tried (all low priority)</li>
+      <li><i class="cv4"></i><b>293</b>not applicable: other model, geometry, observable or kind of randomness</li>
+      <li><i class="cv5"></i><b>114</b>background results and tools</li>
+    </ul>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p><b>What limits the claim.</b></p>
+    <ul>
+      <li>The literature sweep found 54–74% of the individual papers on two independent test lists. A citation harvest of 1,496 further candidates added only 7 new methods, so coverage of methods is much better than coverage of papers, but it is measured, not proved.</li>
+      <li>Each calculation had one CPU core and a modest budget. The verdicts say where a method's error control stops, not the best number a large run could reach.</li>
+      <li>The calculations were carried out by language-model agents and re-scored centrally against the reference. No interval labelled as proved missed the reference, but derivations inside the reports were not independently re-derived. In particular the reading of the Kurečić–Osborne equations in M29 should be checked by the authors.</li>
+      <li>Reference intervals at long times are wide (half-width 0.03–0.11 for W ≥ 8, t ≥ 64): enough to separate success from failure here, not enough to score a future method at the 0.01 level.</li>
+      <li>Quantum algorithms were analysed, not simulated.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <dl class="gloss" id="gloss"></dl>
+</div></section>
+
+<footer><div class="wrap">Source files: <span class="mono">bench/METHODS_TABLE.md</span>, <span class="mono">bench/FRONTIER.md</span>, <span class="mono">NORTH_STAR.md</span>, <span class="mono">litdb/COVERAGE.md</span> and one <span class="mono">REPORT.md</span> per method under <span class="mono">bench/methods/</span>. Numbers on this page are read from the scored results of 4 December 2026.</div></footer>
+
+<aside id="drawer" aria-label="Method explainer" tabindex="-1"></aside>
+<div id="tip" hidden></div>
+<div id="pop" hidden role="dialog"></div>
+
+<script>
+const D = /*__DATA__*/;
+const METHODS = /*__METHODS__*/;
+</script>
+<script>
+/*__APP__*/
+</script>

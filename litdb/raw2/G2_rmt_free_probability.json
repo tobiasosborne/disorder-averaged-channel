@@ -1,0 +1,1609 @@
+{
+ "sector": "G2 — RMT local laws, free probability, universality",
+ "entries": [
+  {
+   "id": "g2-neu-speicher-free-anderson",
+   "name": "Anderson model with free (instead of independent) site potentials: rigorous model for CPA",
+   "aliases": [
+    "free CPA"
+   ],
+   "family": "random-matrix",
+   "summary": "Replace independence of the on-site energies by freeness (Voiculescu). For the resulting 'free Anderson model' the one-particle Green function obeys exactly the CPA (single-site self-consistent) equation, and the two-particle function the corresponding CPA ladder. The same structure arises as the n->infinity limit of Wegner's n-orbital model with arbitrary single-site law. Time domain enters only through Fourier/Laplace inversion of the resolvent; a companion paper treats generalized (dynamical, coloured) single-site disorder.",
+   "computes": "Averaged one- and two-particle Green function of a modified (free) disorder model; equals CPA for the true model only as an approximation",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Free-Anderson model on a lattice (d arbitrary); Wegner n-orbital; Lloyd model as special case",
+   "rigor": "theorem",
+   "error_control": "Exact statement is about the FREE model, not the iid Anderson model; the gap between free and iid disorder is not bounded in these papers. For the true Anderson model the result is an uncontrolled approximation (equivalent to CPA).",
+   "cost": "Solving a scalar self-consistent equation per lattice Green function component",
+   "limitations": "No error bound against iid Anderson model; free site variables cannot be realised by commuting multiplication operators; CPA misses localisation/interference (Cooperon) effects, so it gives no information on the Z^2 localisation-length or long-time escape.",
+   "refs": [
+    {
+     "authors": "P. Neu, R. Speicher",
+     "title": "Rigorous mean-field model for coherent-potential approximation: Anderson model with free random variables",
+     "venue": "J. Stat. Phys. 80, 1279",
+     "year": 1995,
+     "arxiv": "cond-mat/9410064",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "main theorem: free Anderson model solves CPA for G and two-particle function"
+    },
+    {
+     "authors": "P. Neu, R. Speicher",
+     "title": "Random matrix theory for CPA: Generalization of Wegner's n-orbital model",
+     "venue": "J. Phys. A 28, L79 (venue from memory)",
+     "year": 1995,
+     "arxiv": "cond-mat/9410063",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "large-n limit of generalized n-orbital model = CPA"
+    },
+    {
+     "authors": "P. Neu, R. Speicher",
+     "title": "Spectra of Hamiltonians with generalized single-site dynamical disorder",
+     "venue": "Z. Phys. B 95, 101 (venue from memory)",
+     "year": 1994,
+     "arxiv": "cond-mat/9404037",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "time-convolution generalised master equation; deformed commutation relations interpolating dichotomic/semicircle/Gaussian/Poisson noise"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a mathematically exact solvable relative of the Anderson model whose averaged G equals CPA; useful as a benchmark/anchor but not an error-controlled approximation to Z^2 Anderson.",
+   "related_ids": [
+    "g2-cpa-free-prob-dos-error",
+    "g2-wegner-orbital"
+   ],
+   "keywords": [
+    "free probability",
+    "CPA",
+    "free Anderson model",
+    "Wegner n-orbital"
+   ]
+  },
+  {
+   "id": "g2-cpa-free-prob-dos-error",
+   "name": "Free-convolution approximation of the averaged density of states with moment-based error analysis",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Split H=H0+V (hopping + disorder) into two parts, assume they are 'free' and approximate the ensemble-averaged DOS by the free additive convolution of the two spectral measures (computed via R-transforms / subordination). Chen et al. give an error analysis by comparing exact and approximate moments: the free approximation is exact through a finite number of moments (8th for constant couplings in Anderson-type tight-binding models; 6th when couplings are also disordered) and the first discrepant moment can be computed in closed form, with correction terms proposed. Movassagh-Edelman's isotropic entanglement is a related hybrid (convex mixture of classical and free) matched at the 4th moment for quantum spin systems.",
+   "computes": "Disorder-averaged density of states (hence tr e^{-itH}/N averaged, the return-amplitude summed over sites)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Tight-binding Anderson models in 1D/2D/3D; disordered spin chains; random matrix Hamiltonians",
+   "rigor": "controlled-expansion",
+   "error_control": "Moment-matching order: free approximation agrees with exact averaged DOS in the first 7 (8) moments in the cases analysed (Chen et al. PRL 2012; Welborn et al. PRB 2013); the leading error is the first mismatching moment (explicit lattice-counting expression). No rigorous bound on distance of the densities (Wasserstein/Kolmogorov) is given. A 2025 review (Kim-Pal) also gives a subordination-based perturbative scheme (Rosenzweig-Porter, Anderson).",
+   "cost": "Cheap (free convolution of known 1D densities); no sampling",
+   "limitations": "Only a DOS (single time-trace) is approximated, not the position-resolved averaged propagator needed for escape probability; error statement is moment-based, not uniform in t; fails when disorder strong/localised tails matter.",
+   "refs": [
+    {
+     "authors": "J. Chen, E. Hontz, J. Moix, M. Welborn, T. Van Voorhis, A. Suarez, R. Movassagh, A. Edelman",
+     "title": "Error analysis of free probability approximations to the density of states of disordered systems",
+     "venue": "Phys. Rev. Lett. 109, 036403",
+     "year": 2012,
+     "arxiv": "1202.5839",
+     "doi": "10.1103/PhysRevLett.109.036403",
+     "url": "",
+     "verified": true,
+     "note": "moment-based error analysis; accurate to 8th moment"
+    },
+    {
+     "authors": "M. Welborn, J. Chen, T. Van Voorhis",
+     "title": "Accurate densities of states for disordered systems from free probability: Live Free or Diagonalize",
+     "venue": "Phys. Rev. B 88, 205113",
+     "year": 2013,
+     "arxiv": "1305.3968",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "2D/3D lattices; 8th moment (constant) vs 6th (disordered interactions); correction terms"
+    },
+    {
+     "authors": "R. Movassagh, A. Edelman",
+     "title": "Density of states of quantum spin systems from isotropic entanglement",
+     "venue": "Phys. Rev. Lett. 107, 097205",
+     "year": 2011,
+     "arxiv": "1012.5039",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "isotropic-entanglement free-probability hybrid, 4th-moment matching"
+    },
+    {
+     "authors": "K.-Y. Kim, K. Pal",
+     "title": "Density of states of quantum systems from free probability theory: a brief overview",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2512.03850",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "review incl. failures of the free approximation and subordination perturbation scheme (abstract seen only)"
+    }
+   ],
+   "relevance_to_escape_problem": "Could give a quick approximation to averaged return amplitude; but not to the box-exit probability and with no rigorous error control.",
+   "related_ids": [
+    "g2-neu-speicher-free-anderson",
+    "g2-subordination-rates"
+   ],
+   "keywords": [
+    "free convolution",
+    "density of states",
+    "moments",
+    "error analysis",
+    "isotropic entanglement"
+   ]
+  },
+  {
+   "id": "g2-subordination-rates",
+   "name": "Free additive convolution/subordination for H=A+UBU*: quantitative rates (Kargin; Bao-Erdos-Schnelli)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For a sum of two matrices in generic relative position (Haar rotation), Voiculescu/Biane subordination says the resolvent of the sum is the resolvent of A at a shifted spectral parameter. Kargin proved an approximate subordination with explicit error terms and a local law on scale (log N)^{-1/2}; Bao-Erdos-Schnelli improved the convergence of the empirical spectral distribution to the free convolution to N^{-2/3} and then to the optimal N^{-1+gamma} in the bulk, plus rigidity at regular edges. This is the rigorous, error-controlled version of the 'free' decomposition used in the DOS approximations.",
+   "computes": "Spectral distribution / resolvent of the sum of two matrices (hence tr f(H), f=e^{-itx}) with explicit N-dependence",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Sum of two deterministic matrices rotated by Haar unitary (not lattice with local disorder)",
+   "rigor": "theorem",
+   "error_control": "Bao-Erdos-Schnelli (Adv. Math. 2017): spectral distribution of A+UBU* within N^{-1+gamma} of the free convolution in the bulk w.h.p. (local law down to scale N^{-1+gamma}); Kargin (AOP 2015): error estimates in approximate subordination. Applies to tr e^{-itH} for t up to ~N^{1-gamma}.",
+   "cost": "Analytic (solve subordination equations)",
+   "limitations": "Requires unitary invariance between summands; Anderson H0 (hopping) and V (diagonal) are NOT in generic position, so no transfer to Z^2 lattice; rank/locality structure is lost.",
+   "refs": [
+    {
+     "authors": "V. Kargin",
+     "title": "Subordination for the sum of two random matrices",
+     "venue": "Ann. Probab. 43(4)",
+     "year": 2015,
+     "arxiv": "1109.5818",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "approximate subordination with error terms; local law at (log N)^-1/2"
+    },
+    {
+     "authors": "Z. Bao, L. Erdos, K. Schnelli",
+     "title": "Convergence rate for spectral distribution of addition of random matrices",
+     "venue": "Adv. Math. 319, 251-291",
+     "year": 2017,
+     "arxiv": "1606.03076",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "optimal N^{-1+gamma} rate in the bulk"
+    },
+    {
+     "authors": "P. Biane",
+     "title": "Processes with free increments",
+     "venue": "Math. Z. 227, 143-174",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "subordination for free convolution (from memory)"
+    },
+    {
+     "authors": "D. Voiculescu",
+     "title": "The analogues of entropy and of Fisher's information measure in free probability theory I",
+     "venue": "Comm. Math. Phys. 155, 71-92",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "subordination/analytic origin (from memory)"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows what 'free' approximations can achieve rigorously when genericity holds; indicates what is missing for lattice Hamiltonians.",
+   "related_ids": [
+    "g2-cpa-free-prob-dos-error",
+    "g2-operator-valued-mde"
+   ],
+   "keywords": [
+    "subordination",
+    "free convolution",
+    "local law",
+    "Haar rotation"
+   ]
+  },
+  {
+   "id": "g2-operator-valued-mde",
+   "name": "Operator-valued free probability and the matrix Dyson equation for block/band/variance-profile matrices",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Operator-valued semicircular elements describe Gaussian matrices with a variance profile (including band/block structure) via the matrix quadratic equation -M^{-1}= z + S[M] - A; Helton-Rashidi Far-Speicher prove uniqueness of the positive-real-part solution. The Matrix Dyson Equation (MDE) with linear map S is the finite-N deterministic approximation to the resolvent; Ajanki-Erdos-Krueger give a full stability/regularity theory (square-root edges, cusps), which feeds local laws with optimal error. Belinschi-Mai-Speicher (linearisation + operator-valued subordination) extend to polynomials in free variables.",
+   "computes": "Deterministic approximant of averaged resolvent G(z) (hence propagator via Fourier) for Gaussian-type matrices with arbitrary variance profile S",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian / Wigner-type / correlated random matrices with variance profile; random band matrices; polynomials of free variables",
+   "rigor": "theorem",
+   "error_control": "Local laws with error N^{-1/2+eps} or optimal 1/(N eta) in bulk (Erdos-Krueger-Schroeder for correlated entries; Ajanki-Erdos-Krueger for variance profile) – these control the resolvent entrywise/ anisotropically w.h.p. Stability bounds of the MDE are quantitative in terms of S.",
+   "cost": "Solve an N x N (or block) matrix equation; stability analysis analytic",
+   "limitations": "Mean-field (S has dense structure); for local lattice disorder S is not 'flat', the stability constants blow up/ the approximation becomes order-one wrong (for iid diagonal potential the MDE for H0+V is the CPA-like equation only if V is Gaussian & dense). No lattice Anderson result.",
+   "refs": [
+    {
+     "authors": "J. W. Helton, R. Rashidi Far, R. Speicher",
+     "title": "Operator-valued semicircular elements: solving a quadratic matrix equation with positivity constraints",
+     "venue": "Int. Math. Res. Not. 2007, rnm086",
+     "year": 2007,
+     "arxiv": "math/0703510",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "existence/uniqueness of the operator-valued equation"
+    },
+    {
+     "authors": "O. Ajanki, L. Erdos, T. Krueger",
+     "title": "Quadratic vector equations on complex upper half-plane",
+     "venue": "Mem. Amer. Math. Soc. 261, no. 1261",
+     "year": 2019,
+     "arxiv": "1506.05095",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "stability/singularity classification of the QVE"
+    },
+    {
+     "authors": "L. Erdos, T. Krueger, D. Schroeder",
+     "title": "Random matrices with slow correlation decay",
+     "venue": "Forum Math. Sigma 7, e8",
+     "year": 2019,
+     "arxiv": "1705.10661",
+     "doi": "10.1017/fms.2019.2",
+     "url": "",
+     "verified": true,
+     "note": "MDE-based local law for correlated entries with polynomially decaying correlations"
+    },
+    {
+     "authors": "S. T. Belinschi, T. Mai, R. Speicher",
+     "title": "Analytic subordination theory of operator-valued free additive convolution and the solution of a general random matrix problem",
+     "venue": "J. reine angew. Math. 732, 21-53",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the closest rigorous 'free' machinery for variance-profile (spatially structured) disorder, but only for mean-field or band-with-large-width regimes.",
+   "related_ids": [
+    "g2-subordination-rates",
+    "g2-local-laws-deformed"
+   ],
+   "keywords": [
+    "operator-valued free probability",
+    "matrix Dyson equation",
+    "quadratic vector equation",
+    "variance profile"
+   ]
+  },
+  {
+   "id": "g2-second-order-freeness",
+   "name": "Second-order freeness for fluctuations / two-resolvent (two-particle) quantities",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Second-order freeness (Mingo-Speicher; Mingo-Sniady-Speicher; Collins-Mingo-Sniady-Speicher for higher order) describes asymptotic Gaussian fluctuations of traces of products of random matrices, i.e. covariances of linear statistics such as tr e^{-itH}, tr e^{-itH}A e^{itH}B. It is the free-probability analogue of the diffuson/two-resolvent correlator. Gaussian and Wishart matrices, and Haar-rotated deterministic ones, are asymptotically free of second order.",
+   "computes": "Covariances (second-order limit distribution) of traces of words in random matrices",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Unitarily invariant random matrices, GUE/Wishart; not lattice-local disorder",
+   "rigor": "theorem",
+   "error_control": "Limit theorems (convergence of fluctuations) without explicit rates in the original papers; explicit rates come from local-law-based results (Cipolloni-Erdos-Schroder CLTs).",
+   "cost": "Combinatorial (annular non-crossing partitions)",
+   "limitations": "Requires unitary invariance; no rate; local disorder not covered.",
+   "refs": [
+    {
+     "authors": "J. A. Mingo, R. Speicher",
+     "title": "Second order freeness and fluctuations of random matrices: I. Gaussian and Wishart matrices and cyclic Fock spaces",
+     "venue": "J. Funct. Anal. 235, 226-270",
+     "year": 2006,
+     "arxiv": "math/0405191",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "B. Collins, J. A. Mingo, P. Sniady, R. Speicher",
+     "title": "Second order freeness and fluctuations of random matrices III. Higher order freeness and free cumulants",
+     "venue": "Doc. Math. 12, 1-70",
+     "year": 2007,
+     "arxiv": "math/0606431",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen in search listing with this title; authors/venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual tool for variance of the escape probability across disorder realisations (self-averaging) in unitarily invariant surrogates.",
+   "related_ids": [
+    "g2-subordination-rates",
+    "g2-ceh-sff"
+   ],
+   "keywords": [
+    "second order freeness",
+    "fluctuations",
+    "linear statistics"
+   ]
+  },
+  {
+   "id": "g2-local-laws-deformed",
+   "name": "Local laws for deformed Wigner matrices and Wigner matrices with random diagonal potential",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Pastur's equation gives the limiting resolvent of H=A+W (A deterministic, W Wigner). Lee-Schnelli prove a local deformed semicircle law (down to scale N^{-1+eps}) and complete delocalisation for W+lambda V with V a diagonal random potential, the mean-field analogue of Anderson with GOE/GUE hopping. Knowles-Yin prove anisotropic local laws (resolvent entries between arbitrary deterministic vectors) for W+A, which is the form needed for propagator matrix elements <x|G|y>.",
+   "computes": "Resolvent G(z)(x,y) with error bound, w.h.p.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Mean-field random matrices (Wigner + deterministic or diagonal random potential)",
+   "rigor": "theorem",
+   "error_control": "Entrywise / anisotropic local law: |<v,(G-M)w>| <= N^eps/sqrt(N eta) w.h.p. (optimal order in bulk), uniform on spectral domain with eta>=N^{-1+eps}.",
+   "cost": "Analytic; proofs by self-consistent equations/cumulant expansion",
+   "limitations": "Mean-field kernel (all-to-all hopping) means no spatial structure: 'escaping a box' is meaningless; the local law is blind to the lattice geometry.",
+   "refs": [
+    {
+     "authors": "L. A. Pastur",
+     "title": "On the spectrum of random matrices",
+     "venue": "Theor. Math. Phys. 10, 67-74",
+     "year": 1972,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://geodesic.mathdoc.fr/item/TMF_1972_10_1_a8",
+     "verified": true,
+     "note": "Pastur equation for deformed Wigner"
+    },
+    {
+     "authors": "J. O. Lee, K. Schnelli",
+     "title": "Local deformed semicircle law and complete delocalization for Wigner matrices with random potential",
+     "venue": "J. Math. Phys. 54, 103504",
+     "year": 2013,
+     "arxiv": "1302.4532",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Knowles, J. Yin",
+     "title": "Anisotropic local laws for random matrices",
+     "venue": "Probab. Theory Related Fields 169, 257-352",
+     "year": 2017,
+     "arxiv": "1410.3516",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Mean-field caricature of Anderson dynamics: gives rigorous resolvent control but no short-range structure.",
+   "related_ids": [
+    "g2-operator-valued-mde",
+    "g2-ceh-thermalisation"
+   ],
+   "keywords": [
+    "local law",
+    "deformed Wigner",
+    "anisotropic",
+    "random potential"
+   ]
+  },
+  {
+   "id": "g2-cusp-and-slow-decay-local-laws",
+   "name": "Local laws and universality at cusps/ with correlated entries",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Extends optimal local laws to Wigner-type matrices with arbitrary variance profile (including cusp singularities of the density) and to matrices with polynomially decaying correlations; relevant because quantum lattice Hamiltonians generate correlated, non-flat structure. Key tool: stability of the MDE and diagrammatic cumulant expansions.",
+   "computes": "Averaged/typical resolvent with optimal fluctuation bounds, universality of local eigenvalue statistics",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner-type matrices; correlated mean-field ensembles",
+   "rigor": "theorem",
+   "error_control": "Optimal local laws (error ~ 1/(N eta)) away from edges for slow correlation decay; cusp universality (Pearcey) for independent entries.",
+   "cost": "Analytic",
+   "limitations": "Still mean-field scaling (entries O(N^{-1/2})); no finite-range lattice.",
+   "refs": [
+    {
+     "authors": "L. Erdos, T. Krueger, D. Schroeder",
+     "title": "Cusp universality for random matrices I: local law and the complex Hermitian case",
+     "venue": "Commun. Math. Phys. 378, 203 (2020)",
+     "year": 2020,
+     "arxiv": "1809.03971",
+     "doi": "10.1007/s00220-019-03657-4",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Erdos, T. Krueger, D. Schroeder",
+     "title": "Random matrices with slow correlation decay",
+     "venue": "Forum Math. Sigma 7, e8",
+     "year": 2019,
+     "arxiv": "1705.10661",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Marks the frontier of mean-field RMT with structure; no lattice locality.",
+   "related_ids": [
+    "g2-operator-valued-mde"
+   ],
+   "keywords": [
+    "cusp",
+    "correlated entries",
+    "Pearcey"
+   ]
+  },
+  {
+   "id": "g2-ceh-eth-wigner",
+   "name": "Eigenstate thermalisation / QUE for Wigner matrices with optimal rate",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Proves, via two-resolvent local laws with deterministic observables, that for Wigner matrices all eigenvector overlaps <u_i,A u_j> concentrate: <u_i,Au_i> = tr A/N + O(N^{-1/2+eps} ||A||_HS /sqrt N ...) (optimal) and off-diagonal overlaps are O(N^{-1/2}) with Gaussian profile, for all bulk i,j simultaneously w.h.p. This is the rigorous ETH for the simplest chaotic Hamiltonian and implies equilibration of long-time averaged observables to the microcanonical value.",
+   "computes": "Eigenvector overlaps => infinite-time (diagonal ensemble) value of observables; time-averaged dynamics",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner (GUE/GOE-type) matrices, bulk",
+   "rigor": "theorem",
+   "error_control": "Optimal high-probability error N^{-1/2} (in normalised HS-norm) for diagonal and off-diagonal overlaps (Cipolloni-Erdos-Schroder CMP 2021); extended to generalized Wigner (Adhikari-Dubova-Xu-Yin), Wigner-type (Erdos-Riabov), edge (Cipolloni-Erdos-Henheik).",
+   "cost": "Analytic",
+   "limitations": "Mean-field; sample-by-sample typical statement (w.h.p. in W), not an averaged-channel statement; no spatial locality.",
+   "refs": [
+    {
+     "authors": "G. Cipolloni, L. Erdos, D. Schroeder",
+     "title": "Eigenstate thermalization hypothesis for Wigner matrices",
+     "venue": "Commun. Math. Phys. 388, 1005-1048",
+     "year": 2021,
+     "arxiv": "2012.13215",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Adhikari, S. Dubova, C. Xu, J. Yin",
+     "title": "Eigenstate thermalization hypothesis for generalized Wigner matrices",
+     "venue": "Electron. J. Probab. 29, 141",
+     "year": 2024,
+     "arxiv": "2302.00157",
+     "doi": "10.1214/24-EJP1186",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Erdos, V. Riabov",
+     "title": "Eigenstate thermalization hypothesis for Wigner-type matrices",
+     "venue": "Commun. Math. Phys. 405, 282",
+     "year": 2024,
+     "arxiv": "2403.10359",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "non-factorizable variance profile, zero entries allowed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives infinite-time equilibrium value only; the escape probability at finite t is not accessed.",
+   "related_ids": [
+    "g2-ceh-thermalisation",
+    "g2-eth-edge-anomalous"
+   ],
+   "keywords": [
+    "ETH",
+    "QUE",
+    "two-resolvent local law",
+    "Wigner"
+   ]
+  },
+  {
+   "id": "g2-ceh-thermalisation",
+   "name": "Thermalisation for Wigner matrices: time-resolved decay of overlaps via multi-resolvent local laws",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Computes the deterministic approximation of products of Sobolev functions of Wigner matrices W with deterministic matrices in between, with optimal fluctuation bound w.h.p. Applied to the unitary group e^{itW}, it gives the full time dependence of <e^{itW}A e^{-itW}B>-type overlaps: decay governed by the Fourier transform of the semicircle (J_1(2t)/t type), with optimal error bound uniformly up to t ~ N^{1-eps}. A refined 'optimal multi-resolvent local laws for Wigner matrices' paper gives the general products of resolvents.",
+   "computes": "Time-dependent overlaps tr(A e^{itH} B e^{-itH}) / observables' correlation functions along unitary evolution, typical (w.h.p.) in W",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner matrices (mean-field chaotic Hamiltonian)",
+   "rigor": "theorem",
+   "error_control": "High-probability bound: |<e^{-itW}... > - deterministic prediction| <= N^{eps}/sqrt(N) type optimal fluctuation, with explicit t-dependence (J. Funct. Anal. 2022). Deterministic term is explicit.",
+   "cost": "Analytic",
+   "limitations": "The first rigorous time-domain statement with optimal error for a thermalising Hamiltonian, but only mean-field Wigner; error is on the fluctuation about its average (typicality), average itself is explicit by free probability. No transfer to short-range Z^2.",
+   "refs": [
+    {
+     "authors": "G. Cipolloni, L. Erdos, D. Schroeder",
+     "title": "Thermalisation for Wigner matrices",
+     "venue": "J. Funct. Anal. 282, 109394",
+     "year": 2022,
+     "arxiv": "2102.09975",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. Cipolloni, L. Erdos, D. Schroeder",
+     "title": "Optimal multi-resolvent local laws for Wigner matrices",
+     "venue": "Electron. J. Probab. 27 (2022)",
+     "year": 2022,
+     "arxiv": "2112.13693",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "The template for what a rigorous time-evolved averaged+typical statement looks like; closest existing analogue of the desired channel bound, but for a mean-field surrogate.",
+   "related_ids": [
+    "g2-ceh-eth-wigner",
+    "g2-prethermalization",
+    "g2-loschmidt-echo"
+   ],
+   "keywords": [
+    "thermalisation",
+    "e^{itW}",
+    "multi-resolvent",
+    "time evolution"
+   ]
+  },
+  {
+   "id": "g2-prethermalization",
+   "name": "Prethermalization for deformed Wigner matrices H=H0+lambda W (and Rosenzweig-Porter-type models)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For H_lambda=H0+lambda W with H0 arbitrary Hermitian (unperturbed, e.g. integrable) and W Wigner, a two-resolvent local law for the deformed matrix gives the time evolution of observables: the system first relaxes on time scale ~ lambda^{-2} to a prethermal state that is NOT the microcanonical state of H, and eventually (eigenvector-level ETH) to the thermal state. Includes explicit formulas for the prethermal plateau. A July 2026 arXiv paper studies a general Rosenzweig-Porter-type model with arbitrary H0.",
+   "computes": "Time-resolved expectation of observables for H0+lambda W, with explicit plateau, w.h.p.",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Random matrices: deterministic H0 plus Wigner perturbation",
+   "rigor": "theorem",
+   "error_control": "Two-resolvent local law for deformed Wigner matrix gives error N^{-1/2+eps}-type uniformly in time up to polynomial times (Ann. Henri Poincare 2024); details of the 2026 paper not checked (abstract only).",
+   "cost": "Analytic",
+   "limitations": "Perturbation W is mean-field and delocalised; analogue of weak disorder only in the Fermi-golden-rule sense (lambda^2 t scaling) - indeed a random-matrix version of the van Hove limit. Not a lattice result.",
+   "refs": [
+    {
+     "authors": "L. Erdos, J. Henheik, J. Reker, V. Riabov",
+     "title": "Prethermalization for deformed Wigner matrices",
+     "venue": "Ann. Henri Poincare",
+     "year": 2024,
+     "arxiv": "2310.06677",
+     "doi": "10.1007/s00023-024-01518-y",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. Cipolloni, L. Erdos, J. Henheik",
+     "title": "On a Rosenzweig-Porter-type model",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2607.02446",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract only seen: H=H0+lambda W with arbitrary Hermitian H0"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous RMT counterpart of weak-coupling (lambda^2 t) relaxation; instructive about what the time-domain error bound looks like when localisation is absent.",
+   "related_ids": [
+    "g2-ceh-thermalisation",
+    "g2-loschmidt-echo"
+   ],
+   "keywords": [
+    "prethermalization",
+    "Rosenzweig-Porter",
+    "lambda^-2 time scale",
+    "deformed Wigner"
+   ]
+  },
+  {
+   "id": "g2-loschmidt-echo",
+   "name": "Loschmidt echo and perturbation sensitivity for deformed Wigner matrices",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Studies the overlap |<psi|e^{iH_1 t}e^{-iH_2 t}|psi>|^2 for two deformed Wigner matrices sharing a common random Wigner component (Scenario I: nearly equal deterministic parts; Scenario II: another comparison). Two-resolvent local laws yield the deterministic leading behaviour and error. Related: eigenvector decorrelation shows eigenvectors of H and of a small deterministic perturbation of it become almost orthogonal (characteristic flow method).",
+   "computes": "Echo (fidelity) of time evolutions under perturbed Hamiltonians; eigenvector overlap decorrelation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Deformed Wigner matrices",
+   "rigor": "theorem",
+   "error_control": "w.h.p. error bounds from two-resolvent laws (details not checked; Lett. Math. Phys. 115:14 (2025)).",
+   "cost": "Analytic",
+   "limitations": "Mean-field; same limitations.",
+   "refs": [
+    {
+     "authors": "L. Erdos, J. Henheik, O. Kolupaiev",
+     "title": "Loschmidt echo for deformed Wigner matrices",
+     "venue": "Lett. Math. Phys. 115, 14",
+     "year": 2025,
+     "arxiv": "2410.08108",
+     "doi": "10.1007/s11005-025-01904-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. Cipolloni, L. Erdos, J. Henheik, O. Kolupaiev",
+     "title": "Eigenvector decorrelation for random matrices",
+     "venue": "arXiv preprint (Ann. Appl. Probab. accepted per later citations)",
+     "year": 2024,
+     "arxiv": "2410.10718",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Quantifies how sensitive time evolution is to Hamiltonian changes; analogous to comparing disorder realisations.",
+   "related_ids": [
+    "g2-prethermalization"
+   ],
+   "keywords": [
+    "Loschmidt echo",
+    "fidelity",
+    "eigenvector decorrelation",
+    "characteristic flow"
+   ]
+  },
+  {
+   "id": "g2-otoc-wigner",
+   "name": "Out-of-time-ordered correlators for Wigner matrices",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For a Wigner Hamiltonian, proves the OTOC of two general deterministic observables is asymptotically given by explicit time-dependent (Bessel-function) expressions, using multi-resolvent local laws with Schatten norms (between operator and Hilbert-Schmidt norm).",
+   "computes": "Four-point time-ordered correlators <A(t)B A(t)B> typical value and error",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner matrices",
+   "rigor": "theorem",
+   "error_control": "w.h.p. error with Schatten-norm local laws (Adv. Theor. Math. Phys. 28, 2025-2083 (2024)).",
+   "cost": "Analytic",
+   "limitations": "Mean-field.",
+   "refs": [
+    {
+     "authors": "G. Cipolloni, L. Erdos, J. Henheik",
+     "title": "Out-of-time-ordered correlators for Wigner matrices",
+     "venue": "Adv. Theor. Math. Phys. 28(6), 2025-2083",
+     "year": 2024,
+     "arxiv": "2402.17609",
+     "doi": "10.4310/ATMP.241031013250",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Shows multi-resolvent method reaches 4-point time-domain quantities rigorously.",
+   "related_ids": [
+    "g2-ceh-thermalisation"
+   ],
+   "keywords": [
+    "OTOC",
+    "Schatten norm",
+    "local law"
+   ]
+  },
+  {
+   "id": "g2-ceh-sff",
+   "name": "Spectral form factor of random matrices from multi-resolvent local laws",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Proves the physics prediction (slope-dip-ramp) for the spectral form factor |tr e^{-itH}|^2 averaged over a smoothing, for a broad class of Wigner-type and 'monoparametric' ensembles up to an intermediate time scale, via local laws for products of resolvents. Complements exact results for GUE.",
+   "computes": "Averaged |Tr e^{-itH}|^2 (SFF) = second moment of the return-amplitude trace",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner-type matrices, monoparametric ensembles",
+   "rigor": "theorem",
+   "error_control": "Explicit leading terms with error bounds up to time ~N^{1-eps} (intermediate); plateau regime beyond not proven for non-Gaussian ensembles.",
+   "cost": "Analytic",
+   "limitations": "Only spectral (trace) quantity; mean-field.",
+   "refs": [
+    {
+     "authors": "G. Cipolloni, L. Erdos, D. Schroeder",
+     "title": "On the spectral form factor for random matrices",
+     "venue": "Commun. Math. Phys. 401, 1665-1700",
+     "year": 2023,
+     "arxiv": "2109.06712",
+     "doi": "10.1007/s00220-023-04692-y",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Time-domain trace statistic; not spatially resolved.",
+   "related_ids": [
+    "g2-ceh-thermalisation",
+    "g2-second-order-freeness"
+   ],
+   "keywords": [
+    "spectral form factor",
+    "ramp",
+    "Wigner-type"
+   ]
+  },
+  {
+   "id": "g2-eth-edge-anomalous",
+   "name": "ETH rates at spectral edges and near density-of-states singularities",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Multi-resolvent local laws that optimally track edge scaling prove ETH at the spectral edge of Wigner matrices; a July 2026 follow-up proves ETH for mean-field matrices with general correlation structure and shows fluctuations scale as N^{-1/2} at cusps but unexpectedly keep the N^{-1} rate at regular singularities.",
+   "computes": "Rate of eigenstate thermalisation (fluctuations of overlaps) as a function of local DOS singularity",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner and correlated mean-field matrices",
+   "rigor": "theorem",
+   "error_control": "Exact N-scaling of ETH fluctuations in each regime (see papers).",
+   "cost": "Analytic",
+   "limitations": "Mean-field; abstract-level details only for 2026 paper.",
+   "refs": [
+    {
+     "authors": "G. Cipolloni, L. Erdos, J. Henheik",
+     "title": "Eigenstate thermalisation at the edge for Wigner matrices",
+     "venue": "arXiv preprint",
+     "year": 2023,
+     "arxiv": "2309.05488",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Erdos, J. Henheik, V. Riabov",
+     "title": "Anomalous rate of eigenstate thermalisation at singularities of the density of states",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2607.03546",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract only"
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal relevance (long-time).",
+   "related_ids": [
+    "g2-ceh-eth-wigner"
+   ],
+   "keywords": [
+    "ETH",
+    "edge",
+    "cusp"
+   ]
+  },
+  {
+   "id": "g2-typicality-block-band",
+   "name": "Normal and dynamical typicality for random block-band matrices (intermediate equilibration times)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Random block-band matrix with macro-space block structure and block-dependent variances; proves normal typicality (weights M_{mu nu} ~ d_nu/N w.h.p.) and universal dynamical typicality, and exhibits intermediate equilibration times rigorously for the first time in a random matrix model.",
+   "computes": "Relaxation of macro-observables / superposition weights, w.h.p., time-resolved",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random block-band matrices (2x2, 3x3 blocks)",
+   "rigor": "theorem",
+   "error_control": "w.h.p. bounds from MDE/local laws; details abstract-level.",
+   "cost": "Analytic",
+   "limitations": "Few blocks of very different size only; not a lattice.",
+   "refs": [
+    {
+     "authors": "L. Erdos, J. Henheik, C. Vogel",
+     "title": "Normal typicality and dynamical typicality for a random block-band matrix model",
+     "venue": "Lett. Math. Phys. 116(1)",
+     "year": 2026,
+     "arxiv": "2506.17177",
+     "doi": "10.1007/s11005-025-02037-5",
+     "url": "",
+     "verified": true,
+     "note": "arXiv v1 titled 'Normal and Dynamical Typicality in a Random Matrix Model'"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest RMT model with spatial structure + rigorous time scale; still macro-blocks.",
+   "related_ids": [
+    "g2-prethermalization",
+    "g2-operator-valued-mde"
+   ],
+   "keywords": [
+    "typicality",
+    "block band",
+    "equilibration time"
+   ]
+  },
+  {
+   "id": "g2-eigenvector-moment-flow-dbm",
+   "name": "Dyson Brownian motion, local relaxation flow and eigenvector moment flow (universality/QUE proofs)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Three-step strategy: local law -> add a small Gaussian component evolved by Dyson Brownian motion; local relaxation to equilibrium in time N^{-zeta} -> compare with original ensemble by Green function comparison. Eigenvector moment flow gives local QUE and Gaussian eigenvector entries for generalized Wigner matrices. These are the dynamics-in-matrix-space methods behind universality, not time-evolution of the quantum system.",
+   "computes": "Universality of local eigenvalue/eigenvector statistics; not physical time evolution",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Generalized Wigner matrices",
+   "rigor": "theorem",
+   "error_control": "Relaxation time bounds for DBM (N^{-zeta}), optimal local QUE (Bourgade-Yau).",
+   "cost": "Analytic/probabilistic",
+   "limitations": "Matrix-space time, not physical time; mean-field.",
+   "refs": [
+    {
+     "authors": "L. Erdos, B. Schlein, H.-T. Yau",
+     "title": "Universality of random matrices and local relaxation flow",
+     "venue": "Invent. Math. 185, 75-119",
+     "year": 2011,
+     "arxiv": "0907.5605",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "local relaxation flow; DBM relaxation time N^{-zeta}"
+    },
+    {
+     "authors": "P. Bourgade, H.-T. Yau",
+     "title": "The eigenvector moment flow and local quantum unique ergodicity",
+     "venue": "Commun. Math. Phys. 350, 231",
+     "year": 2017,
+     "arxiv": "1312.1301",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Not directly time-domain; included as the standard universality machinery.",
+   "related_ids": [
+    "g2-greens-function-comparison"
+   ],
+   "keywords": [
+    "Dyson Brownian motion",
+    "local relaxation",
+    "eigenvector moment flow"
+   ]
+  },
+  {
+   "id": "g2-greens-function-comparison",
+   "name": "Lindeberg replacement / Green function comparison / four-moment theorem: dependence on the entry distribution",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Replace entries one at a time (Lindeberg; Chatterjee's generalisation for dependent variables) and Taylor-expand smooth functionals such as resolvent entries; if the first four moments match, local statistics are unchanged up to N^{-c} (Tao-Vu four moment theorem; Erdos-Yau-Yin Green function comparison), and a fortiori for smooth functionals of H. Gives quantitative control of how an averaged quantity depends on the single-entry distribution.",
+   "computes": "Bound on |E F(H_1) - E F(H_2)| when entry distributions share moments",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner matrices; general independent-entry models",
+   "rigor": "theorem",
+   "error_control": "Error terms of Lindeberg type: sum over sites of third-moment/fourth-moment differences times derivative norms; for resolvent functionals with eta>=N^{-1+eps} errors N^{-c}.",
+   "cost": "Analytic",
+   "limitations": "For lattice Anderson, the derivatives of the propagator w.r.t. site energies are O(t) so Lindeberg errors grow with t (and number of sites visited); gives distribution-robustness only at short times. No published Anderson-model application of moment-matching for e^{-itH} found in this search.",
+   "refs": [
+    {
+     "authors": "S. Chatterjee",
+     "title": "A generalization of the Lindeberg principle",
+     "venue": "Ann. Probab. 34, 2061-2076",
+     "year": 2006,
+     "arxiv": "math/0508519",
+     "doi": "10.1214/009117906000000575",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Tao, V. Vu",
+     "title": "Random matrices: universality of local eigenvalue statistics",
+     "venue": "Acta Math. 206, 127-204",
+     "year": 2011,
+     "arxiv": "0906.0510",
+     "doi": "10.1007/s11511-011-0061-3",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Erdos, H.-T. Yau, J. Yin",
+     "title": "Rigidity of eigenvalues of generalized Wigner matrices",
+     "venue": "Adv. Math. 229, 1435-1515",
+     "year": 2012,
+     "arxiv": "1007.4652",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Natural tool to bound how the averaged escape probability changes if the single-site disorder law is replaced by a moment-matched one (e.g. Gaussian) at short times.",
+   "related_ids": [
+    "g2-eigenvector-moment-flow-dbm",
+    "g2-clt-linear-statistics"
+   ],
+   "keywords": [
+    "Lindeberg",
+    "replacement",
+    "four moment",
+    "universality"
+   ]
+  },
+  {
+   "id": "g2-clt-linear-statistics",
+   "name": "CLT for linear eigenvalue statistics (incl. test function e^{itx}) with fourth-cumulant dependence",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For Wigner and sample-covariance matrices with independent entries, linear statistics sum f(lambda_i) are asymptotically Gaussian with explicit variance (smoothness ~C^5); the variance contains an extra term proportional to the fourth cumulant. Taking f(x)=e^{itx} gives fluctuation of tr e^{-itH} (return amplitude trace).",
+   "computes": "Variance/limit law of tr f(H), the fluctuation of the averaged DOS-type time-domain quantity",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner, sample covariance",
+   "rigor": "theorem",
+   "error_control": "Gaussian limit with variance; Lindeberg-type fourth moment condition; convergence rates not emphasised in the original paper.",
+   "cost": "Analytic",
+   "limitations": "Mean-field; time-dependent f requires smoothness so t bounded.",
+   "refs": [
+    {
+     "authors": "A. Lytova, L. Pastur",
+     "title": "Central limit theorem for linear eigenvalue statistics of random matrices with independent entries",
+     "venue": "Ann. Probab. 37(5), 1778-1840",
+     "year": 2009,
+     "arxiv": "0809.4698",
+     "doi": "10.1214/09-AOP452",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Pastur, M. Shcherbina",
+     "title": "Eigenvalue distribution of large random matrices",
+     "venue": "AMS Math. Surveys Monogr. 171",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://bookstore.ams.org/SURV/171",
+     "verified": true,
+     "note": "reference book"
+    }
+   ],
+   "relevance_to_escape_problem": "Self-averaging/variance of time-domain traces in the mean-field setting.",
+   "related_ids": [
+    "g2-greens-function-comparison",
+    "g2-second-order-freeness"
+   ],
+   "keywords": [
+    "linear statistics",
+    "CLT",
+    "fourth cumulant"
+   ]
+  },
+  {
+   "id": "g2-lebowitz-pastur-relaxation",
+   "name": "Random-matrix model of quantum relaxation of a small system coupled to a reservoir",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Two-level (or small) system S coupled to an n-level reservoir by a random matrix; as n->infinity the mean reduced density matrix has an integral representation (Pastur-Lebowitz). Proofs show self-averaging (variance of reduced density matrix -> 0) and compute relaxation; the t->infty limit depends in general on the initial state. A later paper studies the equilibrium state of a small system with random matrix coupling.",
+   "computes": "Averaged (and typical) reduced density matrix rho_S(t) = E[Tr_R e^{-itH}(rho0)e^{itH}]; time decay rates",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random-matrix spin-boson-like models",
+   "rigor": "theorem",
+   "error_control": "Self-averaging: Var rho_S(t)->0 as n->infty; explicit limiting integral representation (Lebowitz-Lytova-Pastur 2007); finite-n error bounds not emphasised.",
+   "cost": "Analytic (Stieltjes transform / Pastur equation)",
+   "limitations": "Mean-field reservoir; no spatial structure.",
+   "refs": [
+    {
+     "authors": "J. L. Lebowitz, L. Pastur",
+     "title": "A random matrix model of relaxation",
+     "venue": "J. Phys. A 37, 1517",
+     "year": 2004,
+     "arxiv": "math-ph/0307004",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen; journal data from memory"
+    },
+    {
+     "authors": "J. L. Lebowitz, A. Lytova, L. Pastur",
+     "title": "On a random matrix models of quantum relaxation",
+     "venue": "(Proceedings/journal ref not confirmed)",
+     "year": 2007,
+     "arxiv": "0711.2356",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Shows a rigorous averaged-channel computation (E over disorder of the evolved reduced state) in a solvable mean-field model, including self-averaging.",
+   "related_ids": [
+    "g2-ceh-thermalisation"
+   ],
+   "keywords": [
+    "random matrix relaxation",
+    "reduced density matrix",
+    "self-averaging",
+    "Pastur"
+   ]
+  },
+  {
+   "id": "g2-wegner-orbital",
+   "name": "Wegner n-orbital model: exact large-n solution and rigorous localisation results",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "n orbitals per site with Gaussian random matrix disorder; n->infty gives exactly solvable one/two-particle Green functions (Wegner 1979) which Neu-Speicher reinterpret via freeness. At finite n Peled-Schenker-Shamis-Sodin prove localisation at strong disorder, a Wegner estimate and Minami estimate. Schulz-Baldes-Bellissard discuss anomalous transport exponents for the n-orbital model and CPA.",
+   "computes": "Averaged Green functions, DOS, transport exponents",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wegner orbital model on Z^d",
+   "rigor": "theorem",
+   "error_control": "Exact in n->infty; finite n: localisation/Wegner/Minami bounds (Peled et al.).",
+   "cost": "Analytic",
+   "limitations": "n=1 (standard Anderson) not covered.",
+   "refs": [
+    {
+     "authors": "H. Schulz-Baldes, J. Bellissard",
+     "title": "Anomalous transport: a mathematical framework",
+     "venue": "Rev. Math. Phys. 10, 1-46 (venue from memory)",
+     "year": 1998,
+     "arxiv": "cond-mat/9706239",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Wegner",
+     "title": "The mobility edge problem: continuous symmetry and a conjecture",
+     "venue": "Z. Phys. B 35, 207",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "R. Peled, J. Schenker, M. Shamis, S. Sodin",
+     "title": "On the Wegner orbital model",
+     "venue": "Int. Math. Res. Not. 2019",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://directory.natsci.msu.edu/media/Directory/Profiles/Peled%20et%20al_2017_On%20the%20Wegner%20Orbital%20Model20211118141356917.pdf",
+     "verified": false,
+     "note": "PDF seen in search results; venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Solvable orbital generalisation; conjectured d>=3 transition, nothing for time evolution at n=1.",
+   "related_ids": [
+    "g2-neu-speicher-free-anderson"
+   ],
+   "keywords": [
+    "Wegner",
+    "orbital",
+    "n-orbital"
+   ]
+  },
+  {
+   "id": "g2-sparse-er-graphs",
+   "name": "Sparse Erdős-Rényi graph Hamiltonians: local laws, delocalisation/localisation transition and mobility edge",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "For the adjacency matrix of G(N,d/N) with d~log N the spectrum splits into a completely delocalised region (local semicircle/Kesten-McKay-like law), a localised phase around the edges, and a rigorously established mobility edge. Local-law techniques extended to sparse matrices give extremal-eigenvalue Tracy-Widom-to-Gaussian crossover and Poisson statistics at the edge.",
+   "computes": "Eigenvector (de)localisation, local spectral statistics; implied infinite-time dynamics",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "Sparse random graphs (ER graph G(N,d/N)); random regular graphs",
+   "rigor": "theorem",
+   "error_control": "Delocalisation bounds ||u||_inf <= N^{-1/2+eps} in the delocalised region; localisation with exponential decay around hubs in localised phase (Alt-Ducatez-Knowles).",
+   "cost": "Analytic",
+   "limitations": "Not an Anderson model with a fixed lattice; no dynamics.",
+   "refs": [
+    {
+     "authors": "J. Alt, R. Ducatez, A. Knowles",
+     "title": "Delocalization transition for critical Erdős-Rényi graphs",
+     "venue": "Commun. Math. Phys. 388 (2021)",
+     "year": 2021,
+     "arxiv": "2005.14180",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. Alt, R. Ducatez, A. Knowles",
+     "title": "Localized phase for the Erdős-Rényi graph",
+     "venue": "Commun. Math. Phys. (2024)",
+     "year": 2023,
+     "arxiv": "2305.16294",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. Alt, R. Ducatez, A. Knowles",
+     "title": "Poisson statistics and localization at the spectral edge of sparse Erdős-Rényi graphs",
+     "venue": "Ann. Probab. (venue from memory)",
+     "year": 2021,
+     "arxiv": "2106.12519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title seen; authors from memory"
+    },
+    {
+     "authors": "J. Huang, B. Landon, H.-T. Yau",
+     "title": "Transition from Tracy-Widom to Gaussian fluctuations of extremal eigenvalues of sparse Erdős-Rényi graphs",
+     "venue": "Ann. Probab. 48, 916-962",
+     "year": 2020,
+     "arxiv": "1712.03936",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous mobility edges exist only on graphs with tree-like locality; none on Z^d.",
+   "related_ids": [
+    "g2-rrg-delocalisation",
+    "g2-levy-matrices"
+   ],
+   "keywords": [
+    "Erdős-Rényi",
+    "mobility edge",
+    "sparse",
+    "local law"
+   ]
+  },
+  {
+   "id": "g2-rrg-delocalisation",
+   "name": "Random regular graphs and the Anderson model on trees: local Kesten-McKay law, quantum ergodicity",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Local Kesten-McKay law and complete delocalisation of bulk eigenvectors for random d-regular graphs (Bauerschmidt-Huang-Yau). Anantharaman-Sabri show that absolutely continuous spectrum of the infinite model (e.g. Anderson on regular tree at weak disorder) together with control of Green function moments implies quantum ergodicity (spatial delocalisation) of eigenfunctions on large graphs, i.e. spectral delocalisation transfers to finite systems.",
+   "computes": "Eigenfunction equidistribution (QE) on large graphs, implies ballistic/delocalised spreading",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Large regular graphs, Anderson model on regular graphs",
+   "rigor": "theorem",
+   "error_control": "Local law down to optimal scale (BHY); QE: for most eigenfunctions local observables equal their average (Anantharaman-Sabri, Ann. Math. 189 (2019)).",
+   "cost": "Analytic",
+   "limitations": "Needs tree-like/expander geometry; Z^2 is not expanding.",
+   "refs": [
+    {
+     "authors": "R. Bauerschmidt, J. Huang, H.-T. Yau",
+     "title": "Local Kesten-McKay law for random regular graphs",
+     "venue": "Commun. Math. Phys. 369 (2019)",
+     "year": 2019,
+     "arxiv": "1609.09052",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "N. Anantharaman, M. Sabri",
+     "title": "Quantum ergodicity on graphs: from spectral to spatial delocalization",
+     "venue": "Ann. of Math. 189, 753-835",
+     "year": 2019,
+     "arxiv": "1704.02766",
+     "doi": "10.4007/annals.2019.189.3.3",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "N. Anantharaman, M. Sabri",
+     "title": "Quantum ergodicity for the Anderson model on regular graphs",
+     "venue": "J. Math. Phys. 58, 091901 (venue from memory)",
+     "year": 2017,
+     "arxiv": "1704.02765",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates what delocalisation transfer theorems require: not available in 2D.",
+   "related_ids": [
+    "g2-sparse-er-graphs"
+   ],
+   "keywords": [
+    "quantum ergodicity",
+    "random regular graph",
+    "Kesten-McKay"
+   ]
+  },
+  {
+   "id": "g2-levy-matrices",
+   "name": "Lévy (heavy-tailed) matrices: localisation/delocalisation and mobility edge",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For Lévy matrices with alpha<1 the local weak limit is a heavy-tailed operator on the Poisson weighted infinite tree; Bordenave-Guionnet show weak localisation for large eigenvalues and delocalisation at small energy, and Aggarwal-Bordenave-Lopatto locate the mobility edge E_mob as the solution of lambda(E,alpha)=1.",
+   "computes": "Eigenvector (de)localisation; mobility edge location",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "Lévy matrices, heavy-tailed band matrices",
+   "rigor": "theorem",
+   "error_control": "Explicit mobility edge (168-page proof) and GOE local statistics in delocalised phase.",
+   "cost": "Analytic",
+   "limitations": "No time-domain statement; mean-field heavy tails.",
+   "refs": [
+    {
+     "authors": "C. Bordenave, A. Guionnet",
+     "title": "Localization and delocalization of eigenvectors for heavy-tailed random matrices",
+     "venue": "Probab. Theory Related Fields 157, 885 (venue from memory)",
+     "year": 2013,
+     "arxiv": "1201.1862",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Aggarwal, C. Bordenave, P. Lopatto",
+     "title": "Mobility edge for Lévy matrices",
+     "venue": "arXiv preprint",
+     "year": 2022,
+     "arxiv": "2210.09458",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Far from the escape problem; rigorous mobility edge exists only for such mean-field heavy-tailed models.",
+   "related_ids": [
+    "g2-sparse-er-graphs"
+   ],
+   "keywords": [
+    "Lévy matrices",
+    "mobility edge",
+    "heavy-tailed"
+   ]
+  },
+  {
+   "id": "g2-dos-local-hamiltonians-clt",
+   "name": "Gaussian density of states and Berry-Esseen bounds for local many-body Hamiltonians",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Central limit theorem for the (ensemble-averaged and fixed-Hamiltonian) density of states of nearest-neighbour spin-chain Hamiltonians with explicit rates (Keating-Linden-Wells); Erdős-Schröder prove a sharp transition from Gaussian to semicircle DOS for random k-body (spin-glass) Hamiltonians as the interaction graph densifies; Brandão-Cramer prove a quantum Berry-Esseen theorem for short-ranged lattice Hamiltonians, used for ensemble equivalence.",
+   "computes": "Density of states of local Hamiltonians (microcanonical weights), with convergence rates",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Spin chains; k-body random spin Hamiltonians; short-range lattices",
+   "rigor": "theorem",
+   "error_control": "Explicit Berry-Esseen type rate of convergence of DOS to Gaussian ~ N^{-1/2}; critical scaling p ~ n^{1/2} for Gaussian-to-semicircle (Erdős-Schröder).",
+   "cost": "Analytic",
+   "limitations": "Only DOS, no dynamics; relevant to infinite-temperature many-body averages.",
+   "refs": [
+    {
+     "authors": "J. P. Keating, N. Linden, H. J. Wells",
+     "title": "Random matrices and quantum spin chains",
+     "venue": "Markov Process. Related Fields 21 (2015)",
+     "year": 2015,
+     "arxiv": "1403.1114",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. P. Keating, N. Linden, H. J. Wells",
+     "title": "Spectra and eigenstates of spin chain Hamiltonians",
+     "venue": "Commun. Math. Phys. 338, 81 (2015)",
+     "year": 2015,
+     "arxiv": "1403.1121",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Erdos, D. Schroeder",
+     "title": "Phase transition in the density of states of quantum spin glasses",
+     "venue": "Math. Phys. Anal. Geom. 17, 441-464",
+     "year": 2014,
+     "arxiv": "1407.1552",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. G. S. L. Brandão, M. Cramer",
+     "title": "Equivalence of statistical mechanical ensembles for non-critical quantum systems",
+     "venue": "arXiv preprint",
+     "year": 2015,
+     "arxiv": "1502.03263",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides rigorous error rates for many-body DOS used as input in free-probability or typicality estimates.",
+   "related_ids": [
+    "g2-cpa-free-prob-dos-error"
+   ],
+   "keywords": [
+    "Berry-Esseen",
+    "density of states",
+    "k-body",
+    "spin chain"
+   ]
+  },
+  {
+   "id": "g2-free-cumulants-eth",
+   "name": "Free probability and the full ETH: free cumulants for many-body time correlation functions",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "ETH is reformulated as free independence of the energy-eigenbasis structure: multi-time correlation functions of local observables in chaotic many-body systems are expressed through free cumulants of microcanonical ensembles (Pappalardi-Foini-Kurchan; Pappalardi-Fritzsch-Prosen; Fritzsch et al.). Fava-Kurchan-Pappalardi use 'k-freeness' to characterise unitary designs from long-time chaotic dynamics, with tools for mixed moments and quantum channels.",
+   "computes": "Multi-time correlation functions and long-time ensembles/channels from freeness of H and observables",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Chaotic many-body lattice systems; random unitary ensembles",
+   "rigor": "controlled-expansion",
+   "error_control": "Numerical tests (lattice systems) only; no rigorous error bounds.",
+   "cost": "Analytic given microcanonical cumulants",
+   "limitations": "Heuristic/numerically supported; the dynamics of non-chaotic (localised) systems fall outside.",
+   "refs": [
+    {
+     "authors": "S. Pappalardi, L. Foini, J. Kurchan",
+     "title": "Eigenstate thermalization hypothesis and free probability",
+     "venue": "Phys. Rev. Lett. 129, 170603 (venue from memory)",
+     "year": 2022,
+     "arxiv": "2204.11679",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id from search listing"
+    },
+    {
+     "authors": "S. Pappalardi, F. Fritzsch, T. Prosen",
+     "title": "Full eigenstate thermalization via free cumulants in quantum lattice systems",
+     "venue": "Phys. Rev. Lett. 134, 140404",
+     "year": 2025,
+     "arxiv": "2303.00713",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Fritzsch, T. Prosen, S. Pappalardi",
+     "title": "Microcanonical free cumulants in lattice systems",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2409.01404",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "M. Fava, J. Kurchan, S. Pappalardi",
+     "title": "Designs via free probability",
+     "venue": "Phys. Rev. X 15, 011031",
+     "year": 2025,
+     "arxiv": "2308.06200",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Free-probability description of the long-time averaged channel for chaotic (delocalised) systems, not for localising Anderson.",
+   "related_ids": [
+    "g2-ceh-thermalisation"
+   ],
+   "keywords": [
+    "free cumulants",
+    "ETH",
+    "unitary design",
+    "k-freeness"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g2-f1",
+   "statement": "No result bounds the free-probability (free convolution/CPA-type) approximation of the DISORDER-AVERAGED position-resolved propagator of the iid Anderson model on Z^d against the exact average; the only error analyses (Chen et al. 2012; Welborn et al. 2013) are moment-matching statements about the density of states (exact through the 7th/8th moment), not uniform bounds in t or position-resolved.",
+   "status": "open",
+   "evidence": "g2-cpa-free-prob-dos-error; g2-neu-speicher-free-anderson (exactness holds only for the free-site model)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f2",
+   "statement": "Rigorous time-resolved thermalisation/prethermalisation/Loschmidt-echo/OTOC theorems with optimal error exist (Cipolloni-Erdos-Schroder; Erdos-Henheik-Reker-Riabov; Erdos-Henheik-Kolupaiev; Cipolloni-Erdos-Henheik) only for mean-field random matrices (Wigner, deformed Wigner); none for Hamiltonians with finite-range hopping/spatial structure.",
+   "status": "partially-solved",
+   "evidence": "g2-ceh-thermalisation; g2-prethermalization; g2-loschmidt-echo; g2-otoc-wigner",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f3",
+   "statement": "The closest spatially structured RMT time-domain result is the 2x2/3x3 random block-band model (normal and dynamical typicality, rigorous intermediate equilibration times, 2025); extension to many blocks/band width W with lattice geometry (random band matrices in d=1,2) is not available for dynamics, although diffusion profiles/delocalisation are known for band matrices in d>=7-8 (Yang-Yau-Yin) and d=1 W>>N^{1/2+} type regimes (see S03).",
+   "status": "open",
+   "evidence": "g2-typicality-block-band; S03 entries s03-yang-yau-yin-t-expansion, s03-dubova-yang-low-dim-delocalization",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f4",
+   "statement": "Local laws and multi-resolvent local laws control the resolvent with high probability (typical realisation) and the deterministic equivalent is an averaged quantity; however all error bounds degrade/lack for resolvent spectral parameter eta below the mean level spacing, equivalently for times beyond ~N^{1-eps} (Heisenberg time), and a bound for the disorder-averaged propagator on a LATTICE is not given by these methods.",
+   "status": "partially-solved",
+   "evidence": "g2-local-laws-deformed; g2-ceh-sff (intermediate time scale only)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f5",
+   "statement": "Moment-matching/Lindeberg replacement gives universality in the disorder distribution for mean-field random matrices (N^{-c} errors); no published application found that bounds the dependence of the averaged e^{-itH} dynamics of the Z^d Anderson model on the single-site distribution (beyond Wegner/fractional-moment type distribution-robust statements in localisation theory).",
+   "status": "open",
+   "evidence": "g2-greens-function-comparison (absence of evidence from searches, not a proof)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f6",
+   "statement": "Rigorous mobility edges (delocalised/localised coexistence) are known for critical Erdős-Rényi graphs (Alt-Ducatez-Knowles) and Lévy matrices (Aggarwal-Bordenave-Lopatto), and quantum ergodicity transfer for Anderson on regular tree/graphs (Anantharaman-Sabri); none of these geometries are finite-dimensional lattices, and none addresses disorder-averaged dynamics.",
+   "status": "partially-solved",
+   "evidence": "g2-sparse-er-graphs; g2-rrg-delocalisation; g2-levy-matrices",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f7",
+   "statement": "Free-probability treatments of the Anderson model reproduce CPA exactly only for FREE site variables (Neu-Speicher); the freeness assumption is not satisfied by commuting iid diagonal potentials, and no quantitative distance between the free model and the iid Anderson model is known.",
+   "status": "open",
+   "evidence": "g2-neu-speicher-free-anderson",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f8",
+   "statement": "Second-order freeness and CLTs for linear statistics describe Gaussian fluctuations of traces such as tr e^{-itH} for unitarily invariant or independent-entry matrices; there is no analogue for local-disorder lattice Hamiltonians, and variance of the escape probability across realisations is not rigorously bounded beyond localisation/high-disorder regimes.",
+   "status": "open",
+   "evidence": "g2-second-order-freeness; g2-clt-linear-statistics",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f9",
+   "statement": "Lebowitz-Pastur-type random-matrix open-system models give exact averaged and self-averaging reduced dynamics, but with a mean-field reservoir; error bounds for finite n are not the focus and a reservoir with spatial structure (e.g. lattice Anderson reservoir) is not covered.",
+   "status": "partially-solved",
+   "evidence": "g2-lebowitz-pastur-relaxation",
+   "year_checked": 2026
+  },
+  {
+   "id": "g2-f10",
+   "statement": "Free-cumulant/ETH approaches to many-body multi-time correlation functions (Pappalardi et al.) are supported by numerics and heuristic arguments; no rigorous error bound exists, and they presume a chaotic/delocalised regime.",
+   "status": "open",
+   "evidence": "g2-free-cumulants-eth",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Cipolloni Erdos Schroder thermalisation / ETH / SFF / multi-resolvent local laws",
+  "Prethermalization deformed Wigner",
+  "Loschmidt echo deformed Wigner",
+  "OTOC Wigner matrices",
+  "Erdos Riabov Wigner-type ETH",
+  "Adhikari-Dubova-Xu-Yin generalized Wigner ETH",
+  "Chen et al error analysis free probability DOS",
+  "Welborn Chen Van Voorhis",
+  "Movassagh Edelman isotropic entanglement",
+  "Neu Speicher CPA free random variables; dynamical disorder",
+  "Wegner n-orbital",
+  "Helton-Rashidi Far-Speicher; Mingo-Speicher second order freeness",
+  "Kargin subordination; Bao-Erdos-Schnelli convergence rate",
+  "Ajanki-Erdos-Krueger QVE; Erdos-Krueger-Schroeder slow decay; cusp universality",
+  "Knowles-Yin; Lee-Schnelli; Pastur 1972",
+  "Tao-Vu four moment; Chatterjee Lindeberg; EYY rigidity",
+  "Dyson Brownian motion local relaxation; Bourgade-Yau eigenvector moment flow",
+  "Lytova-Pastur CLT; Pastur-Shcherbina book",
+  "Lebowitz-Lytova-Pastur random matrix relaxation",
+  "Alt-Ducatez-Knowles ER graphs; Huang-Landon-Yau",
+  "Bauerschmidt-Huang-Yau RRG; Anantharaman-Sabri",
+  "Bordenave-Guionnet; Aggarwal-Bordenave-Lopatto Levy",
+  "Keating-Linden-Wells; Erdos-Schroder spin glass DOS; Brandao-Cramer",
+  "Pappalardi free cumulants ETH; Fava-Kurchan-Pappalardi designs",
+  "Block-band typicality (Erdos-Henheik-Vogel)",
+  "Not covered: Wigner-matrix large deviations of time-evolved quantities; Crossref pass left to orchestrator"
+ ]
+}

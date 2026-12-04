@@ -1,0 +1,442 @@
+{
+ "files": [
+  "raw2/G3_classical_analogues.json",
+  "raw2/G4_certified_bounds.json"
+ ],
+ "coverage": [
+  {
+   "id": "g3-bourret-keller-smoothing",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M08",
+    "M05"
+   ],
+   "reason": "Bourret/Keller smoothing is the non-crossing (SCBA/Born-kernel) truncation of the Dyson equation; M06 (CPA/ladder) and M08 (TCL2/NZ2, cumulants) implement the same closure."
+  },
+  {
+   "id": "g3-frisch-survey",
+   "status": "context",
+   "by": [],
+   "reason": "Survey of Dyson/Bethe-Salpeter closures and validity heuristics; supplies the dictionary, nothing new to run beyond M05/M06."
+  },
+  {
+   "id": "g3-kraichnan-dia-rcm",
+   "status": "partly-tried",
+   "by": [
+    "M06",
+    "M08"
+   ],
+   "reason": "DIA = self-consistent Born, which M06 implements and M08 checks for positivity. Not tried: building the random-coupling-model ensemble to get an explicitly completely-positive closure; a one-line check that would guarantee positivity but give no error control.",
+   "priority": "low"
+  },
+  {
+   "id": "g3-brissaud-frisch",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Model-coefficient surrogate matches only two moments of a scalar/few random coefficients and its error against uniform iid site disorder is unbounded; the static K->infinity limit is just the frozen average already done by sampling."
+  },
+  {
+   "id": "g3-furutsu-novikov",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M05",
+    "M08"
+   ],
+   "reason": "Gaussian-only identity whose truncations are Dyson/Bourret/DIA (M05, M06) and, for non-Gaussian uniform disorder, the cumulant hierarchy (M08); no independent calculation."
+  },
+  {
+   "id": "g3-wiener-hermite",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M10"
+   ],
+   "reason": "Wiener-Hermite = polynomial chaos; M09 used Legendre chaos (the uniform-disorder analogue) with truncation by degree and a Duhamel certificate."
+  },
+  {
+   "id": "g3-adomian",
+   "status": "tried",
+   "by": [
+    "M05"
+   ],
+   "reason": "Adomian series is the Neumann/Born series in the potential, done in M05 with rigorous remainder."
+  },
+  {
+   "id": "g3-papanicolaou-diffusion-approx",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Limit theorems require noise mixing in the evolution variable; static disorder does not mix in time (the static weak-coupling kinetic limit is separately covered by M07)."
+  },
+  {
+   "id": "g3-kubo-toyabe-static",
+   "status": "context",
+   "by": [],
+   "reason": "Closed-form single-spin averaged decay; a model case/benchmark for averaged channels with no hopping, nothing to run for the lattice problem."
+  },
+  {
+   "id": "g3-anderson-weiss",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Exact only for commuting (diagonal) disorder, i.e. zero hopping; the benchmark has non-commuting hopping."
+  },
+  {
+   "id": "g3-gordon-moment-bounds",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Chebyshev-Markov-Stieltjes/Gordon bounds from exact disorder-averaged moments are what M17 implemented (plus bimeasure SDP for R>0)."
+  },
+  {
+   "id": "g3-cms-moment-problem",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Moment-theory bounds on the positive averaged spectral measure and its Fourier transform: M17 core idea."
+  },
+  {
+   "id": "g3-lado-memory-parker",
+   "status": "tried",
+   "by": [
+    "M03",
+    "M19"
+   ],
+   "reason": "Mori continued fraction with truncated/closed memory function = Haydock recursion with terminators (M03) and extracted memory kernels (M19)."
+  },
+  {
+   "id": "g3-stochastic-homog-greens",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Theorems are for uniformly elliptic divergence-form (parabolic, positive-semigroup) operators; the Anderson Hamiltonian is not elliptic in that sense and the dynamics is oscillatory unitary."
+  },
+  {
+   "id": "g3-bourgain-annealed",
+   "status": "partly-tried",
+   "by": [
+    "M05",
+    "M06"
+   ],
+   "reason": "M05 does the Born series in the potential with remainder and M06 the renormalised version. Not tried: Bourgain-style Feshbach-Schur multilinear expansion of E[G(z)] exploiting iid decoupling to get a convergent, certified averaged-resolvent expansion at complex z; would only help at weak disorder.",
+   "priority": "low"
+  },
+  {
+   "id": "g3-benoit-gloria-longtime",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Continuum acoustic waves in the low-energy corrector regime; the lattice with strong disorder and full band has no scale separation."
+  },
+  {
+   "id": "g3-duerinckx-shirley",
+   "status": "context",
+   "by": [],
+   "reason": "Rigorous weak-disorder time-scale theorem without explicit constants (cf. M11 survey of multiscale/kinetic-limit results); nothing evaluable."
+  },
+  {
+   "id": "g3-lorentz-gas-bg",
+   "status": "context",
+   "by": [],
+   "reason": "Classical Boltzmann-Grad theorem; quantum interference absent, quantum kinetic limit is covered by M07."
+  },
+  {
+   "id": "g3-annealed-vs-quenched-rwre",
+   "status": "context",
+   "by": [],
+   "reason": "Classical Markov walks in random environments give annealed/quenched phenomenology and asymptotics; positive-semigroup structure, no oscillation, so analogue only."
+  },
+  {
+   "id": "g3-kesten-papanicolaou-accel",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Classical ray/force dynamics (and time-dependent fields); no quantum lattice amplitude."
+  },
+  {
+   "id": "g3-de-gennes-polymer",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Euclidean-time, Gaussian continuum mapping; real-time lattice dynamics reintroduces the sign problem (the real-time path-pair route is M15)."
+  },
+  {
+   "id": "g3-kubo-stochastic-tl",
+   "status": "context",
+   "by": [],
+   "reason": "Exact telegraph-noise moments for an oscillator; a closure test case, not a method for the lattice."
+  },
+  {
+   "id": "g3-hanggi-colored-noise",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Closures for time-dependent colored noise whose static limit is known to fail; the benchmark is frozen disorder averaged exactly by sampling/expansions."
+  },
+  {
+   "id": "g3-kraichnan-ross-realizability",
+   "status": "context",
+   "by": [],
+   "reason": "Criterion (complete positivity of averaged closures); M08 already measured positivity violations of TCL2/NZ2."
+  },
+  {
+   "id": "g3-hierarchy-tdmoment",
+   "status": "tried",
+   "by": [
+    "M04",
+    "M17"
+   ],
+   "reason": "Exact averaged Taylor series with certified remainder (M04) and conversion to Gordon-type brackets (M17)."
+  },
+  {
+   "id": "g4-lmn-bootstrap-time-evolution",
+   "status": "tried",
+   "by": [
+    "M18"
+   ],
+   "reason": "Time-domain EOM hierarchy plus moment-matrix positivity SDP; M18 did this on the disorder-averaged chaos hierarchy."
+  },
+  {
+   "id": "g4-dnpo",
+   "status": "tried",
+   "by": [
+    "M18"
+   ],
+   "reason": "Differential NPO is the same EOM+positivity SDP idea; M18 applied it to the averaged hierarchy."
+  },
+  {
+   "id": "g4-quantum-control-certificates",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Bounds the best fidelity over admissible control pulses (worst/best over a set), not an average over a probability law."
+  },
+  {
+   "id": "g4-ffs-certified-equilibrium",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Hierarchy for ground/Gibbs expectation values of translation-invariant local Hamiltonians; our state is a non-equilibrium quench in a disordered, non-translation-invariant system."
+  },
+  {
+   "id": "g4-barthel-baumgratz-kull-lower-bounds",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Ground-state-energy lower bounds from translation-invariant marginals; static and needs translation invariance that disorder breaks."
+  },
+  {
+   "id": "g4-open-system-steady-state-bootstrap",
+   "status": "partly-tried",
+   "by": [
+    "M18",
+    "M11"
+   ],
+   "reason": "Stationarity constraints <[H,O]>=0 plus positivity could bound the t=infinity (time-averaged) quantity; M18 treated finite-time EOM and M11 Cesaro bounds, but a stationary-state (diagonal-ensemble) SDP for t=infinity was not run. Lindblad form itself not needed.",
+   "priority": "medium"
+  },
+  {
+   "id": "g4-exact-certificates-sdp",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Rational/interval post-processing of the M17/M18 SDP output to make the bounds machine-checkable proofs; only worth doing if those bounds prove useful; no evidence in METHODS_TRIED that it was done.",
+   "priority": "medium"
+  },
+  {
+   "id": "g4-spectral-gap-sdp-and-knabe",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Certifies spectral gaps of gapped lattice Hamiltonians; the localised Anderson model has dense pure-point spectrum with no gap and the quantity is not a gap."
+  },
+  {
+   "id": "g4-euclid-bootstrap-realtime",
+   "status": "tried",
+   "by": [
+    "M17",
+    "M18"
+   ],
+   "reason": "Positivity of the spectral density turns real-time correlators into linear functionals bracketed by an LP/SDP: M17 (moment bounds) and M18."
+  },
+  {
+   "id": "g4-lasserre-occupation-measure-ode",
+   "status": "tried",
+   "by": [
+    "M18"
+   ],
+   "reason": "M18 explicitly used occupation measures / moment-SOS on the averaged hierarchy, with probability measure over disorder."
+  },
+  {
+   "id": "g4-moment-sos-pde",
+   "status": "tried",
+   "by": [
+    "M18",
+    "M09"
+   ],
+   "reason": "Weak/occupation-measure SDP bounds on expectations over a parameter measure; covered by M18 on the chaos-hierarchy (M09) formulation."
+  },
+  {
+   "id": "g4-moment-sos-uncertain-parameters",
+   "status": "tried",
+   "by": [
+    "M18",
+    "M09"
+   ],
+   "reason": "Parameters as extra variables with known measure and moment-SOS bounding is the M18 construction applied to the disorder variables."
+  },
+  {
+   "id": "g4-auxiliary-function-time-average-bounds",
+   "status": "partly-tried",
+   "by": [
+    "M18",
+    "M11"
+   ],
+   "reason": "Dual of the occupation-measure SDP (covered by M18); not tried: a pure auxiliary-function (Lyapunov-type) certificate for the infinite-time average of P_esc, the t=infinity regime where M18 finite-time relaxations are weakest.",
+   "priority": "medium"
+  },
+  {
+   "id": "g4-gordon-moment-bounds",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Gordon/Platz-Gordon brackets from exact moments, with R>0 handled by bimeasure SDP in M17."
+  },
+  {
+   "id": "g4-recent-moment-bracket",
+   "status": "partly-tried",
+   "by": [
+    "M17",
+    "M11",
+    "M03",
+    "M04"
+   ],
+   "reason": "Even-order Taylor bracketing is M17/M04, locality error is M01/M11, continued fractions M03. Not tried: certified continued-fraction error bounds under Im-frequency analyticity conditions (2406.03204) as a certified long-time tool.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-lanczos-coefficient-asymptotics",
+   "status": "tried",
+   "by": [
+    "M03",
+    "M04"
+   ],
+   "reason": "Lanczos/recursion coefficients of the averaged LDOS from exact moments with asymptotic (linear/saturating) terminators is the Haydock-with-terminators calculation of M03 fed by M04 moments."
+  },
+  {
+   "id": "g4-chebyshev-markov-krein-fourier",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Sharp Krein-type bounds on cos/sin of the positive measure from 2n moments: M17's core method."
+  },
+  {
+   "id": "g4-bessel-vs-moments",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Golub-Meurant bracket needs sign-definite derivatives; for e^{-itH} M17 used the Chebyshev-system (Krein) route instead, which is the entry's own conclusion."
+  },
+  {
+   "id": "g4-krein-extension",
+   "status": "partly-tried",
+   "by": [
+    "M17",
+    "M19",
+    "M04"
+   ],
+   "reason": "M17 uses positivity on moments at t=0 only. Not tried: Krein/Nevanlinna extension envelope for t>T given the averaged amplitude (or return probability) certified on [-T,T] from M04's exact series; uses more information than a finite moment list and could tighten the bracket moderately beyond the Taylor radius. For R>0 the quantity is not obviously positive-definite so the gain there is unclear.",
+   "priority": "high"
+  },
+  {
+   "id": "g4-caratheodory-toeplitz-schur",
+   "status": "partly-tried",
+   "by": [
+    "M17",
+    "M19"
+   ],
+   "reason": "Discrete-time form of the same extension problem; M17 covers positivity constraints and M19 linear prediction, but the Schur-parameter admissible disk on stroboscopic exact samples was not run.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-qsl-survival",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Mandelstam-Tamm cos^2(DeltaH t) lower bound on survival (disorder drops out for site-state) is trivial to evaluate; it is weaker than M04's exact short-time series so expected to add nothing.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-interval-matrix-exponential",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Verified enclosure of e^{-itH(V)} per disorder cell (branch-and-bound over disorder boxes with probability weights) would certify per-sample or small-cluster values; wrapping and ~L^2 independent intervals make it impractical beyond tiny systems.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-zonotope-reachability",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Zonotope over-approximation of the reachable set over the disorder box; set-valued not probability-weighted and wrapping grows for unitary dynamics, so expected useless for averages.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-validated-ode-uncertain",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Taylor-model validated flow polynomial in the site potentials with certified remainder, then integrate exactly over the uniform law; viable only for few sites (rigorous small-cluster check of M14/M02), not the L^2 parameter problem.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-pbox-validated-averaging",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "p-box/Taylor-model bounds on E[f(output)] for 2-3 random parameters; same dimension obstacle as validated ODE; only useful as a rigorous cluster benchmark.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-moment-ambiguity-dro",
+   "status": "partly-tried",
+   "by": [
+    "M17",
+    "M18"
+   ],
+   "reason": "Moment-based worst/best expectation SDP is the structure of M17/M18; with the exact uniform disorder law the DRO use reduces to exact integration, so only robustness to misspecified disorder law is new and off-benchmark.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-guaranteed-adaptive-qmc",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 ran randomised QMC (Sobol', lattice) with statistical error; the cone-based guaranteed deterministic error bound (GAIL) was not applied, but its cone assumption is unverifiable and the effective dimension is high.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-confidence-sequences-betting",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "M01 used Hoeffding and empirical-Bernstein intervals; replacing them with betting/e-process confidence sequences (anytime-valid, variance-adaptive) would give strictly tighter certified MC error bars for free on the same samples.",
+   "priority": "low"
+  },
+  {
+   "id": "g4-lipschitz-fidelity-robustness",
+   "status": "tried",
+   "by": [
+    "M05",
+    "M09",
+    "M11"
+   ],
+   "reason": "Duhamel/Lipschitz bound ||e^{-it(H0+V)}-e^{-itH0}||<=t||V|| is the rigorous remainder used in M05/M09 certificates and the Jensen-type bounds of M11; worst-case sup is useless at strong disorder."
+  },
+  {
+   "id": "g4-kosut-universal-limit",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Limit on robust coherent control performance for qubits (unconfirmed in the database); control optimisation, not an averaged-propagation calculation."
+  },
+  {
+   "id": "g4-sdp-approach-nevanlinna-bounds",
+   "status": "tried",
+   "by": [
+    "M17"
+   ],
+   "reason": "Set of positive spectral measures consistent with exact data is the moment problem solved by M17; the frequency-domain Matsubara version is not needed (note overlap with the Krein entry)."
+  }
+ ]
+}

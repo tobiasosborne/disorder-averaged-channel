@@ -1,0 +1,53 @@
+\nodehead{x-ct-continuum}{White-noise continuum limit: channel convergence, Gaussian diagrams, scattering out of the zero mode}{draft}{dictionary}
+\units{units with $\hbar=1$, lattice spacing $a_{\mathrm{lat}}$ and kinetic coefficient $\varkappa=\hbar^2/(2m)$ as stated}
+\provenance{REGISTER \S5 rows CT-1 to CT-4; session chat file \texttt{chat/04\_continuum.md} only (no manuscript and no proof document exist for this block)}{not refereed}{none stated; the register records ``There is no manuscript and no proof document for this block''}
+\begin{statement}
+\emph{Setting (all parts).} This node concerns another model: the continuum Schr\"odinger operator with Gaussian spatial white noise on $\R^2$ and $\R^3$ and its lattice approximations, not the lattice Hamiltonian $-JA+\sigma\diag(v_y)$ of the rest of the project; nothing below is a statement about the lattice model at fixed spacing. Every part is a derivation sketched in a chat (grade S); there is no manuscript, no proof document and no referee, and nothing here is a proved result. Let $\mathsf d\in\{2,3\}$, $\hbar=1$ in the evolution, $\varkappa=\hbar^2/(2m)$, $a_{\mathrm{lat}}>0$ the lattice spacing, $A$ the nearest-neighbour adjacency of $a_{\mathrm{lat}}\Z^{\mathsf d}$, $(v_z)$ independent standard real Gaussians and $\sigma_{\mathrm{wn}}>0$ the white-noise strength (the continuum noise strength is a different quantity from the lattice disorder strength $\sigma$ of the dictionary). For $\varrho$ trace class write $\Phi_t(\varrho)=\E\bigl[\ee^{-\ii tH}\varrho\,\ee^{\ii tH}\bigr]$ for the disorder-averaged channel of the continuum operator $H$.
+
+\emph{(a) Convergence of the channel (a chat sketch, grade S, using a literature input).} Scale the lattice Hamiltonian as
+\[
+H_{a_{\mathrm{lat}}}=\frac{\varkappa}{a_{\mathrm{lat}}^2}(2\mathsf dI-A)+\sigma_{\mathrm{wn}}\,a_{\mathrm{lat}}^{-\mathsf d/2}\diag(v_z). \tag{1}
+\]
+The power $a_{\mathrm{lat}}^{-\mathsf d/2}$ keeps the variance of the potential paired with a test function $f$ equal to $\sigma_{\mathrm{wn}}^2\int\abs{f}^2$ in the limit. On $\R^2$ and $\R^3$ let $H_\epsilon=-\Delta+\xi_\epsilon+C_\epsilon I$, with $\xi_\epsilon$ mollified static spatial white noise and $C_\epsilon$ a deterministic counterterm, and let $\Phi^\epsilon_t$ be its averaged channel. \emph{Input (literature, not proved here):} the operators $H_\epsilon$ converge in probability, in the strong resolvent sense, to a self-adjoint white-noise Anderson Hamiltonian $H$ (Hsu and Labb\'e, arXiv 2401.17900). \emph{Consequence:} for every trace-class $\varrho$ and every $T<\infty$,
+\[
+\sup_{\abs t\le T}\bigl\lVert\Phi^\epsilon_t(\varrho)-\Phi_t(\varrho)\bigr\rVert_1\longrightarrow0, \tag{2}
+\]
+and one may omit $C_\epsilon$ altogether when computing $\Phi^\epsilon_t$, since the two phases cancel exactly at every cutoff. The convergence is for each fixed input; a uniform estimate over all inputs is not claimed. [CT-1]
+
+\emph{(b) Gaussian momentum integrals (a chat sketch, grade S).} Let the static Gaussian potential have covariance $C_\varpi(x)=\sigma_{\mathrm{wn}}^2(2\pi\varpi^2)^{-\mathsf d/2}\ee^{-\abs x^2/(2\varpi^2)}$ of range $\varpi>0$. At fixed $\varpi$ every Wick pair of a diagram introduces a Gaussian momentum transfer, the ket and bra acquire a phase determined by $\varkappa(\abs{p_{\mathrm{ket}}}^2-\abs{p_{\mathrm{bra}}}^2)$, both momenta are linear in the previous transfers, so the entire phase of a diagram is quadratic in its integration variables. For a diagram with $n$ pairs, on each spatial axis,
+\[
+\E_{q\sim N(0,\varpi^{-2}I_n)}\ee^{-\ii q^{\mathsf T}Qq+\ii b^{\mathsf T}q}
+=\frac{\exp\bigl[-\tfrac12b^{\mathsf T}(\varpi^2I+2\ii Q)^{-1}b\bigr]}{\sqrt{\det(I+2\ii Q/\varpi^2)}}, \tag{3}
+\]
+where the real symmetric matrix $Q$ is determined by the pairing, the branch choices and the time intervals, and is the same on every axis. Hence the square root becomes $\det(\cdot)^{-1}$ in two dimensions and $\det(\cdot)^{-3/2}$ in three, with the branch of the square root fixed continuously from $Q=0$. Every momentum integral of every diagram is thereby a finite determinant at each order, replacing the lattice Bessel integrations; what remains is a sum of time integrals. The register does not claim a resummation of these time integrals into a finite family of special functions. [CT-2]
+
+\emph{(c) Scattering out of the zero-momentum mode at second order (a chat sketch, grade S; the chat does not derive (4), it only names the method).} Define the order-$\sigma_{\mathrm{wn}}^2$ probability of leaving an initially zero-momentum mode first for a normalised plane wave in a periodic box and then in the large-box limit. With $b_0=2\varkappa/\varpi^2$,
+\[
+P^{(2)}_\varpi(t)=2C_\varpi(0)\,\re\int_0^t(t-s)\,(1+\ii b_0s)^{-\mathsf d/2}\,\dd s. \tag{4}
+\]
+The white-noise limit of this coefficient is finite and elementary:
+\[
+\lim_{\varpi\downarrow0}P^{(2)}_\varpi(t)=\begin{cases}\dfrac{\sigma_{\mathrm{wn}}^2\,t}{4\varkappa},&\mathsf d=2,\\[8pt]
+\dfrac{\sigma_{\mathrm{wn}}^2\sqrt t}{\sqrt2\,\pi^{3/2}\varkappa^{3/2}},&\mathsf d=3.\end{cases} \tag{5}
+\]
+This limit is the limit of the coefficient; interchanging it with the full disorder expansion is a separate problem. [CT-3]
+
+\emph{(d) Warning (a chat sketch, grade S).} The three-dimensional $\sqrt t$ onset in (5) is non-analytic in $t$, so the lattice Taylor series in $t$ cannot be continued term by term to the continuum: at every fixed cutoff the scattering starts quadratically in time, after the cutoff limit even the first scattering coefficient has a non-analytic onset. Direct lattice-to-continuum convergence on the whole space in three dimensions was not verified; the chat names for the lattice route a rescaled resolvent-convergence result on the two-dimensional torus (Chouk, Gairing and Perkowski, arXiv 1609.02471) and an announcement of a discrete-torus result in both dimensions (Hsu), and states that a direct whole-space i.i.d.\ lattice theorem in three dimensions was not found. [CT-4]
+\end{statement}
+\begin{proof}
+\noindent\emph{Part (a): derivation of (2) from the strong resolvent convergence (the chat's own short paragraph, transcribed in structured form; not refereed).}
+\step{1}{1} Unitary groups converge strongly, uniformly on compact time intervals.
+\pf Strong resolvent convergence of the self-adjoint operators $H_\epsilon$ to $H$ gives strong convergence of the unitary groups $\ee^{-\ii tH_\epsilon}\to\ee^{-\ii tH}$ on each vector, uniformly for $\abs t\le T$; the convergence holds in probability.
+\step{1}{2} Rank-one inputs.
+\pf For $\varrho=\lvert u\rangle\langle w\rvert$ and $U_\epsilon=\ee^{-\ii tH_\epsilon}$, $U=\ee^{-\ii tH}$, the trace-norm error $\norm{U_\epsilon\varrho U_\epsilon^*-U\varrho U^*}_1$ is bounded by $\norm{(U_\epsilon-U)u}\norm w+\norm u\norm{(U_\epsilon-U)w}$. These errors are bounded by $2\norm u\norm w$ and converge to zero in probability, so their expectations converge to zero by bounded convergence. Since $\norm{\E X}_1\le\E\norm X_1$, the averaged channels converge in trace norm, uniformly for $\abs t\le T$.
+\step{1}{3} General trace-class inputs.
+\pf Finite-rank approximation of $\varrho$ and the trace-norm contractivity of $\Phi^\epsilon_t$ and $\Phi_t$ finish the derivation of (2). The deterministic scalar $C_\epsilon$ gives equal phases $\ee^{-\ii tC_\epsilon}$ on the ket and $\ee^{\ii tC_\epsilon}$ on the bra, which cancel; this is the statement that $C_\epsilon$ may be omitted.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Grades of the register (its own definitions): S means a derivation sketched in chat only, with no manuscript. CT-1 has grade S and is marked ``uses L'': L means a result from the literature quoted by the session, here the strong resolvent convergence of Hsu and Labb\'e, which is an input and is not re-proved; CT-2 to CT-4 have grade S. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). Not located: the sources behind the literature citations are quoted only by the chat; the register records no manuscript for any row of this node. The proof of part (a) transcribes the paragraph that the chat itself calls ``short''; the chat gives no derivation of (3), (4), (5), which the chat assigns to ``squaring the first-order transition amplitude and doing the Gaussian integral over the outgoing momentum''. The register's assessment of the block: the 2D channel is the one to pursue first (the determinant has an integer power, the scalar counterterm disappears from the observable, the first scattering term survives in closed form), and the decisive next calculation is the complete order-$\sigma_{\mathrm{wn}}^4$ contribution, combining crossed and uncrossed ket--bra diagrams before removing the cutoff.
+\end{remark}
+\begin{remark}
+\emph{Check (by hand, not in the register).} Formula (3) is the complex Gaussian integral: completing the square with $\re(\varpi^2I+2\ii Q)=\varpi^2I>0$ gives the exponent $-\tfrac12b^{\mathsf T}(\varpi^2I+2\ii Q)^{-1}b$ and the normalisation $\det(I+2\ii Q/\varpi^2)^{-1/2}$. Formula (5) follows from (4) with $C_\varpi(0)=\sigma_{\mathrm{wn}}^2(2\pi\varpi^2)^{-\mathsf d/2}$ and $b_0=2\varkappa/\varpi^2\to\infty$: for $\mathsf d=2$, $\re\int_0^t(t-s)(1+\ii b_0s)^{-1}\dd s\to t\int_0^\infty(1+b_0^2s^2)^{-1}\dd s=\pi t/(2b_0)$, and $2C_\varpi(0)\pi t/(2b_0)=\sigma_{\mathrm{wn}}^2t/(4\varkappa)$; for $\mathsf d=3$ the leading $t/b_0$ term has purely imaginary coefficient, and the stationary large-$b_0$ asymptotics $\re(\ii b_0s)^{-3/2}=-(b_0s)^{-3/2}/\sqrt2$ give $2\sqrt2\,\sqrt t\,b_0^{-3/2}$ for the integral, hence $\sigma_{\mathrm{wn}}^2\sqrt t/(\sqrt2\pi^{3/2}\varkappa^{3/2})$. The hand calculation reproduces the register's constants.
+\end{remark}

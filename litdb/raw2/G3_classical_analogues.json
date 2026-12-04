@@ -1,0 +1,1454 @@
+{
+ "sector": "G3 — neighbouring-field methods for averaged linear dynamics with static randomness",
+ "entries": [
+  {
+   "id": "g3-bourret-keller-smoothing",
+   "name": "Bourret / Keller smoothing (first-order smoothing) approximation for the mean field",
+   "aliases": [
+    "first-order smoothing",
+    "one-fiction approximation"
+   ],
+   "family": "perturbative-diagrammatic",
+   "summary": "Averaging a linear stochastic equation d_t psi = (A0 + eps A1(omega)) psi and dropping fourth and higher cumulants in the Dyson kernel gives a closed integro-differential equation for the mean field with kernel <A1 G0 A1>. Bourret (1962) and Keller (1964) derived it for waves in random media; for static disorder it is the Born / lowest-order SCBA-type (non-crossing) truncation in time domain. Bourret's 'one-fiction' variant replaces the dynamical propagator inside the kernel by the averaged one (renormalised version).",
+   "computes": "mean field E[psi(t)] (and, with doubled space, E[U rho U*])",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "linear evolution equations with static random coefficients (wave, Schroedinger, transport)",
+   "rigor": "controlled-expansion",
+   "error_control": "Formal: error is O(eps^4 tau_c^3-type) in the Kubo number K=eps*tau_c; rigorous remainder estimates exist only via cumulant-expansion theory (van Kampen/Terwiel) and for special models; for static disorder tau_c=infinity so K is not small in time and the validity window is t<<1/eps^2-type at best. No general rigorous bound for the averaged channel.",
+   "cost": "Solving a Volterra integro-differential equation, cost O(T^2) in time steps times operator size",
+   "limitations": "Secular growth for static disorder; does not preserve complete positivity of the averaged channel in general (cf. Kraichnan realizability entry).",
+   "refs": [
+    {
+     "authors": "R. C. Bourret",
+     "title": "Stochastically perturbed fields, with applications to wave propagation in random media",
+     "venue": "Nuovo Cimento 26, 1",
+     "year": "1962",
+     "arxiv": "",
+     "doi": "10.1007/BF02754339",
+     "url": "",
+     "verified": false,
+     "note": "original smoothing/one-fiction approximation"
+    },
+    {
+     "authors": "J. B. Keller",
+     "title": "Stochastic equations and wave propagation in random media",
+     "venue": "Proc. Symp. Appl. Math. 16, 145 (AMS)",
+     "year": "1964",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Keller's smoothing method"
+    },
+    {
+     "authors": "U. Frisch",
+     "title": "Wave propagation in random media",
+     "venue": "in Probabilistic Methods in Applied Mathematics Vol. 1, Academic Press, p. 75",
+     "year": "1968",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "canonical survey of Dyson/Bethe-Salpeter hierarchy, validity discussion"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct time-domain closed equation for averaged evolution; benchmark for the Dyson-type truncations in the other sectors.",
+   "related_ids": [
+    "g3-kraichnan-dia-rcm",
+    "g3-brissaud-frisch"
+   ],
+   "keywords": [
+    "Bourret",
+    "Keller",
+    "smoothing",
+    "mean field",
+    "Dyson"
+   ]
+  },
+  {
+   "id": "g3-frisch-survey",
+   "name": "Frisch's survey: Dyson and Bethe-Salpeter equations for mean field and coherence with validity discussion",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Frisch's 1968 chapter systematises the moment hierarchy for linear random-coefficient equations: Dyson equation for the mean Green function, Bethe-Salpeter for the second moment, ladder and 'weak-scattering' (Born, Bourret) truncations, and discusses conditions of validity (small Kubo-type number, correlation length vs wavelength) and the relation to Feynman diagrams. It is the classical dictionary between wave-in-random-media closures and condensed-matter diagram techniques.",
+   "computes": "mean Green's function, coherence function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "linear evolution equations with static random coefficients (wave, Schroedinger, transport)",
+   "rigor": "controlled-expansion",
+   "error_control": "Validity criteria stated heuristically/asymptotically; no rigorous remainder.",
+   "cost": "Analytic",
+   "limitations": "Heuristic validity ranges; static (frozen) medium makes secular terms inevitable.",
+   "refs": [
+    {
+     "authors": "U. Frisch",
+     "title": "Wave propagation in random media",
+     "venue": "Probabilistic Methods in Applied Mathematics 1, 75",
+     "year": "1968",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "survey"
+    }
+   ],
+   "relevance_to_escape_problem": "Translates E[e^{-itH} rho e^{itH}] questions into the Bethe-Salpeter language.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Frisch",
+    "Bethe-Salpeter",
+    "coherence function"
+   ]
+  },
+  {
+   "id": "g3-kraichnan-dia-rcm",
+   "name": "Kraichnan's direct-interaction approximation and random coupling model (exactly solvable closure; realizability)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Kraichnan (1961) showed that a nonlinear/stochastic system can be replaced by a model whose averaged Green function and correlation obey closed equations exactly; applied to the Schroedinger equation with random potential, this gives the self-consistent Born (DIA) equations as the exact averaged dynamics of an explicit ensemble of dynamical systems (random coupling model). Consequently the closure automatically satisfies realizability (positivity of covariances). Known defects: only non-crossing (rainbow-type) diagrams are retained, vertex corrections missing, and loss of random-Galilean invariance.",
+   "computes": "averaged Green function and two-point correlations of closure",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "linear evolution equations with static random coefficients (wave, Schroedinger, transport)",
+   "rigor": "controlled-expansion",
+   "error_control": "Closure is exact for the associated random-coupling ensemble; its distance from the true static-disorder average is NOT bounded in general. Realizability guarantees positivity, which suggests (not proven in the literature found) complete positivity of an averaged-channel version of SCBA.",
+   "cost": "Solving closed integro-differential equations",
+   "limitations": "Error against the actual model unquantified; neglects crossing diagrams.",
+   "refs": [
+    {
+     "authors": "R. H. Kraichnan",
+     "title": "Dynamics of nonlinear stochastic systems",
+     "venue": "J. Math. Phys. 2, 124",
+     "year": "1961",
+     "arxiv": "",
+     "doi": "10.1063/1.1724206",
+     "url": "",
+     "verified": true,
+     "note": "random coupling model; applied to Schroedinger equation with random potential"
+    },
+    {
+     "authors": "R. H. Kraichnan",
+     "title": "Turbulence: reminiscences (arXiv review)",
+     "venue": "arXiv review",
+     "year": "2010",
+     "arxiv": "1011.2383",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "states DIA = exact consequence of random coupling model, hence realizable; lists defects (vertex corrections, Galilean invariance)"
+    }
+   ],
+   "relevance_to_escape_problem": "Offers a route to proving that time-domain SCBA-type approximate averaged channels are legitimate (CP) channels: realizability = exactness for some ensemble.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Kraichnan",
+    "DIA",
+    "realizability",
+    "SCBA"
+   ]
+  },
+  {
+   "id": "g3-brissaud-frisch",
+   "name": "Brissaud-Frisch method of model coefficients and Kubo-number analysis for linear stochastic ODEs",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Brissaud and Frisch give analytic tools for linear equations with random coefficients: expansion in a small or large dimensionless parameter (Kubo number K=sigma*tau_c), and the 'model coefficients' method that replaces the true random coefficient by a random step (telegraph-like) function with the same first two moments so that the averaged equation is exactly solvable without a small parameter. Static limit corresponds to K -> infinity, where mean solution is obtained by averaging over the frozen coefficient.",
+   "computes": "first and second moments and distribution of solution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "linear ODEs/PDEs with random coefficients",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact for the model-coefficient surrogate; error against the true coefficient not bounded (only matched in two moments).",
+   "cost": "Analytic",
+   "limitations": "Surrogate error uncontrolled.",
+   "refs": [
+    {
+     "authors": "A. Brissaud, U. Frisch",
+     "title": "Solving linear stochastic differential equations",
+     "venue": "J. Math. Phys. 15, 524",
+     "year": "1974",
+     "arxiv": "",
+     "doi": "10.1063/1.1666678",
+     "url": "",
+     "verified": true,
+     "note": "model coefficients method; Kubo number"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for exactly solvable surrogate disorder distributions (random step/telegraph models) used to test closures.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Kubo number",
+    "model coefficients",
+    "telegraph"
+   ]
+  },
+  {
+   "id": "g3-furutsu-novikov",
+   "name": "Furutsu-Novikov-Donsker formula and functional (Hopf) methods for Gaussian random coefficients",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For Gaussian random fields the identity E[V(x) F[V]] = integral C(x,y) E[delta F/delta V(y)] (Furutsu 1963, Novikov 1965) turns averaging of the evolution into closed functional-derivative equations; with Hopf's characteristic functional it gives the exact (infinite) hierarchy for all moments, whose truncations reproduce Bourret/DIA/Dyson. Klyatskin's books develop it systematically for wave problems and stochastic dynamical systems, including the delta-correlated (white-noise) case where it is exact.",
+   "computes": "all moments of solution for Gaussian disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian random coefficients",
+   "rigor": "exactly-solvable",
+   "error_control": "Exact identity; closed exactly only for delta-correlated fields (annealed/white noise); otherwise error depends on truncation.",
+   "cost": "Exact hierarchy infinite",
+   "limitations": "Static case yields non-closing hierarchy.",
+   "refs": [
+    {
+     "authors": "K. Furutsu",
+     "title": "On the statistical theory of electromagnetic waves in a fluctuating medium (I)",
+     "venue": "J. Res. NBS 67D, 303",
+     "year": "1963",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Furutsu formula"
+    },
+    {
+     "authors": "E. A. Novikov",
+     "title": "Functionals and the random-force method in turbulence theory",
+     "venue": "Sov. Phys. JETP 20, 1290",
+     "year": "1965",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Novikov formula"
+    },
+    {
+     "authors": "V. I. Klyatskin",
+     "title": "Stochastic Equations: Theory and Applications in Acoustics, Hydrodynamics, Magnetohydrodynamics, and Radiophysics",
+     "venue": "Springer (2 vols)",
+     "year": "2015",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph; functional approach to linear stochastic equations"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact starting point for Gaussian-disorder moment equations of the averaged channel.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Novikov",
+    "Furutsu",
+    "Hopf functional",
+    "Klyatskin"
+   ]
+  },
+  {
+   "id": "g3-wiener-hermite",
+   "name": "Wiener-Hermite (Cameron-Martin) expansion for random media, and polynomial chaos history",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "The solution functional is expanded in Wiener-Hermite functionals of the Gaussian disorder (Meecham and coworkers for turbulence; Imamura and Siegel for random media), giving a hierarchy of deterministic equations whose lowest member is the mean-field equation. Modern polynomial chaos / stochastic Galerkin is the descendant; truncation convergence is spectral for smooth dependence on disorder but secular growth in time (Orszag-Bissonnette, Wan-Karniadakis) limits long times.",
+   "computes": "mean and higher moments of solution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Truncation error controlled by norm of tail Hermite coefficients; rigorous for analytic dependence (Cameron-Martin convergence in L2); no uniform-in-time bound.",
+   "cost": "Exponential in number of random modes",
+   "limitations": "Long-time degradation; curse of dimensionality for lattice white-noise disorder.",
+   "refs": [
+    {
+     "authors": "W. C. Meecham, A. Siegel",
+     "title": "Wiener-Hermite expansion in model turbulence at large Reynolds numbers",
+     "venue": "Phys. Fluids 7, 1178",
+     "year": "1964",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "origin of Wiener-Hermite use"
+    },
+    {
+     "authors": "R. H. Cameron, W. T. Martin",
+     "title": "The orthogonal development of non-linear functionals in series of Fourier-Hermite functionals",
+     "venue": "Ann. Math. 48, 385",
+     "year": "1947",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "convergence theorem"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical precedent of gPC; error is spectral in disorder dimension but static lattice disorder has dimension = number of sites.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Wiener-Hermite",
+    "polynomial chaos",
+    "Cameron-Martin"
+   ]
+  },
+  {
+   "id": "g3-adomian",
+   "name": "Adomian decomposition / stochastic Green's function method",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Adomian's decomposition writes the solution as a series with recursively defined terms involving the stochastic Green function; averaging gives a Dyson-type series in the random part. Mathematically equivalent to Neumann/Born series with convergence conditions of Banach-type.",
+   "computes": "mean solution of linear stochastic operator equations",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "linear evolution equations with static random coefficients (wave, Schroedinger, transport)",
+   "rigor": "controlled-expansion",
+   "error_control": "Convergence of Neumann series for ||G0 V||<1; no sharper bound.",
+   "cost": "Analytic",
+   "limitations": "Equivalent to Born series; no new error control.",
+   "refs": [
+    {
+     "authors": "G. Adomian",
+     "title": "Stochastic Systems",
+     "venue": "Academic Press",
+     "year": "1983",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph"
+    }
+   ],
+   "relevance_to_escape_problem": "Same as Dyson/Born series; low value.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Adomian",
+    "Neumann series"
+   ]
+  },
+  {
+   "id": "g3-papanicolaou-diffusion-approx",
+   "name": "Diffusion-approximation / perturbed-test-function limit theorems for random ODEs and wave equations (Khasminskii, Papanicolaou-Kohler)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For d_t X = eps^{-1} F(X, xi(t/eps^2)) with fast mixing noise, the averaged process converges weakly to a diffusion (Khasminskii 1966; Papanicolaou-Stroock-Varadhan 1977; Kohler-Papanicolaou). Used to derive transport/radiative-transfer equations from wave equations in random media with time-dependent or spatially (after ray reduction) fluctuating coefficients. Static coefficients enter only after reduction along rays.",
+   "computes": "weak limit of averaged observables",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "random ODEs / waves with mixing coefficients",
+   "rigor": "theorem",
+   "error_control": "Convergence in law; rates of convergence available in some settings (Wasserstein / Edgeworth type) but not for static disorder generally.",
+   "cost": "n/a",
+   "limitations": "Requires decorrelation in the evolution variable; static disorder does not mix in time.",
+   "refs": [
+    {
+     "authors": "R. Z. Khasminskii",
+     "title": "A limit theorem for the solutions of differential equations with random right-hand sides",
+     "venue": "Theory Probab. Appl. 11, 390",
+     "year": "1966",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "averaging/diffusion limit"
+    },
+    {
+     "authors": "G. C. Papanicolaou, W. Kohler",
+     "title": "Asymptotic theory of mixing stochastic ordinary differential equations",
+     "venue": "Comm. Pure Appl. Math. 27, 641",
+     "year": "1974",
+     "arxiv": "",
+     "doi": "10.1002/cpa.3160270505",
+     "url": "",
+     "verified": false,
+     "note": "rigorous limit theorem"
+    }
+   ],
+   "relevance_to_escape_problem": "Analogue of weak-coupling limits; static disorder is the hard, non-mixing case.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "Khasminskii",
+    "Papanicolaou",
+    "diffusion approximation"
+   ]
+  },
+  {
+   "id": "g3-kubo-toyabe-static",
+   "name": "Kubo-Toyabe static relaxation functions (Gaussian and Lorentzian local-field distributions)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a spin in a static random local field B with isotropic distribution, the zero-field polarisation is G(t)=E[(1-2 sin^2 theta ... )] averaged over B; for Gaussian fields G_KT(t)=1/3+2/3 (1-Delta^2 t^2) exp(-Delta^2 t^2/2) and for Lorentzian fields G(t)=1/3+2/3 (1-a t) exp(-a t) (Uemura et al.). Exact closed form because the evolution of one spin is explicit given B and the field distribution is integrable; the dynamical (Hayano) extension couples to a Markov field fluctuation. This is a model case of E[e^{-itH}rho e^{itH}] with exactly computed average.",
+   "computes": "disorder-averaged polarisation of a spin",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single spin in random static field; muon spin relaxation",
+   "rigor": "theorem",
+   "error_control": "Exact closed form (no error).",
+   "cost": "Closed form",
+   "limitations": "Single-spin; many-spin averaged problem is not exactly solvable (hence moment methods).",
+   "refs": [
+    {
+     "authors": "R. Kubo, T. Toyabe",
+     "title": "A stochastic model for low field resonance and relaxation",
+     "venue": "in Magnetic Resonance and Relaxation (ed. R. Blinc), North-Holland, p. 810",
+     "year": "1967",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "original"
+    },
+    {
+     "authors": "R. S. Hayano et al.",
+     "title": "Zero-and-low-field spin relaxation studied by positive muons",
+     "venue": "Phys. Rev. B 20, 850",
+     "year": "1979",
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.20.850",
+     "url": "",
+     "verified": false,
+     "note": "dynamic Kubo-Toyabe; the search tool did not return this paper itself"
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly solvable benchmark for averaged channels with static continuous disorder.",
+   "related_ids": [
+    "g3-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "Kubo-Toyabe",
+    "muSR",
+    "static field"
+   ]
+  },
+  {
+   "id": "g3-anderson-weiss",
+   "name": "Anderson-Weiss / Kubo inhomogeneous line shape for static and dynamic Gaussian frequency disorder",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a frequency omega(t) Gaussian, the averaged coherence is exp(-integral (t-s) C(s) ds) (Anderson-Weiss 1953). In the static limit this is the Gaussian inhomogeneous decay exp(-sigma^2 t^2/2), the exact averaged dephasing channel for commuting (classical-field) disorder. Complements existing Kubo-oscillator entry but at the level of the exact dephasing-channel formula.",
+   "computes": "averaged coherence / dephasing channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "two-level system with Gaussian frequency disorder",
+   "rigor": "theorem",
+   "error_control": "Exact for Gaussian frequency disorder.",
+   "cost": "Closed form",
+   "limitations": "Commuting disorder only.",
+   "refs": [
+    {
+     "authors": "P. W. Anderson, P. R. Weiss",
+     "title": "Exchange narrowing in paramagnetic resonance",
+     "venue": "Rev. Mod. Phys. 25, 269",
+     "year": "1953",
+     "arxiv": "",
+     "doi": "10.1103/RevModPhys.25.269",
+     "url": "",
+     "verified": false,
+     "note": "original"
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly the averaged channel for commuting random-field disorder (zero-hopping limit of Anderson model).",
+   "related_ids": [
+    "g3-kubo-toyabe-static"
+   ],
+   "keywords": [
+    "Anderson-Weiss",
+    "dephasing"
+   ]
+  },
+  {
+   "id": "g3-gordon-moment-bounds",
+   "name": "Gordon's rigorous error bounds on spectra / time correlation functions from finitely many moments",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Given only the first 2n moments of a positive spectral density (equivalently, the first 2n time derivatives of the correlation function at t=0), Chebyshev-Markov-Stieltjes inequalities give rigorous upper and lower bounds on the integrated spectral weight and on the response to damped-harmonic perturbations, and these bounds are shown to be the best possible given the moment information. Gordon applied them to NMR dipolar-broadened line shapes; later work (Platz-Gordon, Wheeler-Gordon, Corcoran-Langhoff) gave bounds on time-dependent correlation functions themselves. For disordered systems the moments of the averaged spectral measure are computable exactly as polynomials in disorder moments.",
+   "computes": "two-sided bounds on averaged spectral measure / correlation function (with smoothing)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "any system with computable moments; spectral measures",
+   "rigor": "theorem",
+   "error_control": "Rigorous, optimal given N moments: bounds on spectral distribution function at a point and on integrals against smooth kernels; bounds on correlation function in time need moments of Hamiltonian of high order and widen with t.",
+   "cost": "Moment computation grows with order (combinatorial in lattice disorder, polynomial in volume)",
+   "limitations": "Pointwise-in-time control degrades beyond t ~ n/||H||; bounds on probability outside a box would need moments of the averaged projected spectral measure.",
+   "refs": [
+    {
+     "authors": "R. G. Gordon",
+     "title": "Error bounds in equilibrium statistical mechanics",
+     "venue": "J. Math. Phys. 9, 655",
+     "year": "1968",
+     "arxiv": "",
+     "doi": "10.1063/1.1664621",
+     "url": "",
+     "verified": false,
+     "note": "first paper; unverified DOI"
+    },
+    {
+     "authors": "R. G. Gordon",
+     "title": "Error bounds in spectroscopy and nonequilibrium statistical mechanics",
+     "venue": "J. Math. Phys. 9, 1087",
+     "year": "1968",
+     "arxiv": "",
+     "doi": "10.1063/1.1664681",
+     "url": "",
+     "verified": true,
+     "note": "response bounds from equilibrium moments; NMR CaF2 example"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Rigorous bounds for time-dependent correlation functions",
+     "venue": "Phys. Rev. Lett. (1973)",
+     "year": "1973",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "seen on Scilit listing; authors/details unconfirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct candidate for rigorous two-sided bounds on E<phi, e^{-itH} P e^{itH} phi> from disorder-averaged moments, in conflict-free finite-moment form.",
+   "related_ids": [
+    "g3-cms-moment-problem"
+   ],
+   "keywords": [
+    "Gordon",
+    "moment bounds",
+    "Chebyshev-Markov-Stieltjes",
+    "NMR"
+   ]
+  },
+  {
+   "id": "g3-cms-moment-problem",
+   "name": "Chebyshev-Markov-Stieltjes inequalities and moment-theory approximations for nonnegative spectral densities",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Classical moment theory (Stieltjes, Markov, Akhiezer, Krein; Shohat-Tamarkin) bounds a measure's distribution function by Gauss-Radau/Gauss quadrature built from the moment Hankel matrix; Corcoran-Langhoff and Reinhardt apply this to nonnegative spectral densities and to Fourier transforms, with continued-fraction (Lanczos) convergents providing monotone bounds. For compactly supported measures (bounded H) the bounds converge as number of moments grows.",
+   "computes": "bounds on averaged spectral measure and on its Fourier transform",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "spectral measures on the line",
+   "rigor": "theorem",
+   "error_control": "Rigorous best-possible bounds given moments; Fourier-transform bounds have explicit error depending on order and bandwidth.",
+   "cost": "Hankel moment matrix, ill-conditioned",
+   "limitations": "Time-domain (Fourier) error grows with t.",
+   "refs": [
+    {
+     "authors": "N. I. Akhiezer",
+     "title": "The Classical Moment Problem",
+     "venue": "Oliver and Boyd",
+     "year": "1965",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "textbook"
+    },
+    {
+     "authors": "J. C. Corcoran, P. W. Langhoff",
+     "title": "Moment-theory approximations for nonnegative spectral densities",
+     "venue": "J. Math. Phys. 18, 651",
+     "year": "1977",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Moment theory is the natural rigorous tool for averaged-measure bounds; relation to existing Gauss-quadrature entry s05.",
+   "related_ids": [
+    "g3-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "moment problem",
+    "Stieltjes",
+    "Gauss quadrature"
+   ]
+  },
+  {
+   "id": "g3-lado-memory-parker",
+   "name": "Memory-function / continued-fraction approximants with moment constraints for NMR line shapes",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Mori continued fraction of the averaged relaxation function with truncated memory function and Gaussian/exponential closure (Lado-Memory-Parker 1971; Borckmans-Walgraef) reproduces a prescribed number of moments; used with Van Vleck second/fourth moments in static random dipolar systems. Combined with Gordon bounds this gives two-sided control of the continued-fraction truncation.",
+   "computes": "averaged relaxation function",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin systems with static disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Moments reproduced exactly; error bounded only if combined with Gordon-type bounds.",
+   "cost": "Low",
+   "limitations": "Closure choice for tail uncontrolled otherwise.",
+   "refs": [
+    {
+     "authors": "F. Lado, J. D. Memory, G. W. Parker",
+     "title": "Spin-lattice and line-shape relaxation functions in the memory-function formalism: moment constraints",
+     "venue": "Phys. Rev. B 4, 1406",
+     "year": "1971",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified details"
+    },
+    {
+     "authors": "J. H. Van Vleck",
+     "title": "The dipolar broadening of magnetic resonance lines in crystals",
+     "venue": "Phys. Rev. 74, 1168",
+     "year": "1948",
+     "arxiv": "",
+     "doi": "10.1103/PhysRev.74.1168",
+     "url": "",
+     "verified": false,
+     "note": "method of moments"
+    }
+   ],
+   "relevance_to_escape_problem": "Moment-based closure with explicit moment matching.",
+   "related_ids": [
+    "g3-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "Van Vleck",
+    "memory function",
+    "moments"
+   ]
+  },
+  {
+   "id": "g3-stochastic-homog-greens",
+   "name": "Quantitative stochastic homogenisation: annealed Green's function and propagator estimates",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "For random elliptic/parabolic operators with stationary ergodic uniformly elliptic coefficients, annealed moments of the Green function obey the same decay bounds as the constant-coefficient one (Delmotte-Deuschel, Conlon-Naddaf, Marahrens-Otto, Gloria-Otto); quantitative homogenisation (Gloria-Otto 2011-2012, Armstrong-Kuusi-Mourrat 2019) gives optimal rates for the error between the averaged solution and the homogenised solution, e.g. variance and error estimates L^{-d/2} scaling. These are the closest rigorous classical analogue of bounds on the disorder-averaged propagator.",
+   "computes": "averaged (annealed) Green function / solution error vs homogenised",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any (uniform ellipticity)",
+   "systems": "random elliptic / parabolic divergence-form operators; discrete Z^d",
+   "rigor": "theorem",
+   "error_control": "Explicit optimal rates (e.g. O(L^{-d}) variance; error of order epsilon in d>2 with logs in d=2) for the quenched/annealed solution against homogenised one.",
+   "cost": "n/a",
+   "limitations": "Parabolic/diffusive, not unitary; no known direct transfer to e^{-itH}; time not oscillatory.",
+   "refs": [
+    {
+     "authors": "A. Gloria, F. Otto",
+     "title": "An optimal variance estimate in stochastic homogenization of discrete elliptic equations",
+     "venue": "Ann. Probab. 39, 779",
+     "year": "2011",
+     "arxiv": "1104.1291",
+     "doi": "10.1214/10-AOP571",
+     "url": "",
+     "verified": true,
+     "note": "optimal variance"
+    },
+    {
+     "authors": "A. Gloria, F. Otto",
+     "title": "An optimal error estimate in stochastic homogenization of discrete elliptic equations",
+     "venue": "Ann. Appl. Probab. 22, 1",
+     "year": "2012",
+     "arxiv": "1203.0908",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "companion"
+    },
+    {
+     "authors": "D. Marahrens, F. Otto",
+     "title": "Annealed estimates on the Green function",
+     "venue": "Probab. Theory Related Fields 163, 527",
+     "year": "2015",
+     "arxiv": "1304.4408",
+     "doi": "10.1007/s00440-014-0598-0",
+     "url": "",
+     "verified": true,
+     "note": "annealed moments of the Green function"
+    },
+    {
+     "authors": "D. Marahrens, F. Otto",
+     "title": "On annealed elliptic Green's function estimates",
+     "venue": "Math. Bohem. 140",
+     "year": "2015",
+     "arxiv": "1401.2859",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "higher moments"
+    },
+    {
+     "authors": "S. Armstrong, T. Kuusi, J.-C. Mourrat",
+     "title": "Quantitative Stochastic Homogenization and Large-Scale Regularity",
+     "venue": "Springer Grundlehren 352",
+     "year": "2019",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph; unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for what a theorem on averaged propagators looks like; not directly the Schroedinger case.",
+   "related_ids": [
+    "g3-bourgain-annealed"
+   ],
+   "keywords": [
+    "homogenization",
+    "annealed Green",
+    "quantitative"
+   ]
+  },
+  {
+   "id": "g3-bourgain-annealed",
+   "name": "Bourgain's perturbative expansion of the averaged Green's function and regularity of the annealed operator",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "For a discrete elliptic operator -div (1+beta a(x)) grad on Z^d with iid bounded coefficients, Bourgain shows by a multilinear (Feshbach-Schur / Neumann) expansion of the averaged Green function that the averaged operator's Fourier symbol is smooth at the origin to arbitrary order for small beta, in sharp contrast to the generic expectation, and gives an asymptotic expansion of E[G]. Duerinckx-Gloria-Lemm connect it to the Bourgain-Spencer conjecture on higher-order regularity of the homogenised coefficients; Kim-Lemm obtain derivative estimates on E[G] beyond Delmotte-Deuschel; Duerinckx-Lemm-Pagano extend it to continuum and fluctuations; further work gives asymptotic expansion of the annealed Green function and its derivatives. These are controlled perturbative expansions of the averaged propagator with rigorous convergence for small disorder and iid structure.",
+   "computes": "averaged Green function E[G]",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "discrete elliptic operators with iid coefficients; extended to continuum",
+   "rigor": "theorem",
+   "error_control": "Convergent expansion for small disorder strength with explicit derivative bounds on E[G]; error of truncated expansion is controlled (higher-order regularity).",
+   "cost": "Analytic",
+   "limitations": "Elliptic (zero frequency), not oscillatory; transfer to Schroedinger propagator at complex spectral parameter would need analogous convergence of Dyson-Neumann series, a plausible but unverified route.",
+   "refs": [
+    {
+     "authors": "J. Bourgain",
+     "title": "On a homogenization problem",
+     "venue": "J. Stat. Phys. 172, 314",
+     "year": "2018",
+     "arxiv": "1705.06174",
+     "doi": "10.1007/s10955-018-1981-5",
+     "url": "",
+     "verified": true,
+     "note": "main"
+    },
+    {
+     "authors": "M. Duerinckx, A. Gloria, M. Lemm",
+     "title": "A remark on a surprising result by Bourgain in homogenization",
+     "venue": "Comm. PDE 44, 1345",
+     "year": "2019",
+     "arxiv": "1903.05247",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "reformulation; Bourgain-Spencer conjecture"
+    },
+    {
+     "authors": "J. Kim, M. Lemm",
+     "title": "On the averaged Green's function of an elliptic equation with random coefficients",
+     "venue": "Arch. Ration. Mech. Anal. 234",
+     "year": "2019",
+     "arxiv": "1804.10260",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "derivative estimates"
+    },
+    {
+     "authors": "M. Duerinckx, M. Lemm, M. Pagano",
+     "title": "On Bourgain's approach to stochastic homogenization",
+     "venue": "preprint",
+     "year": "2024",
+     "arxiv": "2406.09909",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "continuum and fluctuation extensions"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Asymptotic expansion of the annealed Green's function and its derivatives",
+     "venue": "preprint",
+     "year": "2021",
+     "arxiv": "2107.11583",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search listing; authors not confirmed"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Non-perturbative approach to the Bourgain-Spencer conjecture in stochastic homogenization",
+     "venue": "preprint",
+     "year": "2021",
+     "arxiv": "2102.06319",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search listing; authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest rigorous 'expansion of the averaged Green function with error control'; the structural idea (Feshbach-Schur around the mean operator, iid structure) may inform averaged-resolvent bounds for Anderson Hamiltonian.",
+   "related_ids": [
+    "g3-stochastic-homog-greens"
+   ],
+   "keywords": [
+    "Bourgain",
+    "Bourgain-Spencer",
+    "averaged Green function",
+    "Feshbach-Schur"
+   ]
+  },
+  {
+   "id": "g3-benoit-gloria-longtime",
+   "name": "Long-time homogenisation and asymptotic ballistic transport of classical waves in quasi-periodic/random media",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Using correctors from elliptic homogenisation to build a formal Taylor expansion of Bloch-type waves at low energy, Benoit and Gloria quantify the homogenisation error over long time scales for wave equations with quasi-periodic or random coefficients and prove asymptotic ballistic transport at low energies for almost periodic and random operators. Time scales are polynomial in the inverse scale-separation parameter, with explicit error estimates.",
+   "computes": "averaged wave dynamics vs homogenised wave equation (long time)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak (scale separation)",
+   "systems": "acoustic wave equations with stationary random coefficients",
+   "rigor": "theorem",
+   "error_control": "Quantitative homogenisation error valid up to long time scales eps^{-k}, depending on corrector regularity (stated in paper).",
+   "cost": "n/a",
+   "limitations": "Continuum waves, low-energy, large-scale; not lattice high-energy states; random case only in perturbative/stationary-corrector regime.",
+   "refs": [
+    {
+     "authors": "A. Benoit, A. Gloria",
+     "title": "Long-time homogenization and asymptotic ballistic transport of classical waves",
+     "venue": "Ann. Sci. Ec. Norm. Super. 52, 703",
+     "year": "2019",
+     "arxiv": "1701.08600",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "main"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous long-time quantitative transport result for static disorder in the weak-fluctuation, low-energy regime.",
+   "related_ids": [
+    "g3-duerinckx-shirley"
+   ],
+   "keywords": [
+    "long-time homogenization",
+    "ballistic",
+    "waves"
+   ]
+  },
+  {
+   "id": "g3-duerinckx-shirley",
+   "name": "Stationary random Floquet-Bloch fibration and spectral analysis of random Schroedinger operators (Duerinckx-Shirley)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Duerinckx and Shirley introduce a stationary random version of Floquet fibration to reduce the quantum dynamics in a weak stationary random potential to fibered spectral relations on probability space, and obtain what the abstract calls the first spectral proof of exponential decay of time correlations, and a quantitative diffusive/long-time description; the resonance conjecture remains open. The Nehorosev-type companion for quasiperiodic potentials (Duerinckx-Gloria-Shirley, CMP 2021) gives ballistic transport up to stretched-exponential times; the random-media follow-up (2304.14046, 'Large-scale dispersive estimates ... homogenization meets localization') extends in this direction.",
+   "computes": "time correlations and averaged dynamics for weak stationary potentials",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "random Schroedinger on R^d or Z^d, stationary potentials",
+   "rigor": "theorem",
+   "error_control": "Quantitative decay estimates of time correlations and dynamics up to explicit time scales in the coupling lambda (see paper); in quasiperiodic case Nehorosev-type stability up to exp(lambda^{-s}).",
+   "cost": "n/a",
+   "limitations": "Resonance conjecture open; quantitative scales in the random case weaker than quasiperiodic.",
+   "refs": [
+    {
+     "authors": "M. Duerinckx, C. Shirley",
+     "title": "A new spectral analysis of stationary random Schroedinger operators",
+     "venue": "J. Math. Phys. 62 (2021)",
+     "year": "2021",
+     "arxiv": "2004.12025",
+     "doi": "10.1063/5.0033583",
+     "url": "",
+     "verified": true,
+     "note": "main"
+    },
+    {
+     "authors": "M. Duerinckx, A. Gloria, C. Shirley",
+     "title": "Approximate normal forms via Floquet-Bloch theory: Nehorosev stability for linear waves in quasiperiodic media",
+     "venue": "Comm. Math. Phys. 383, 633",
+     "year": "2021",
+     "arxiv": "1809.07106",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "quasiperiodic; stretched-exponential ballistic time"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Large-scale dispersive estimates for acoustic operators: homogenization meets localization",
+     "venue": "preprint",
+     "year": "2023",
+     "arxiv": "2304.14046",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search listing; authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Among the few rigorous weak-disorder time-domain statements with explicit time scales for stationary random potentials; relevant to the averaged channel at long times.",
+   "related_ids": [
+    "g3-benoit-gloria-longtime"
+   ],
+   "keywords": [
+    "Floquet-Bloch",
+    "Nehorosev",
+    "weak disorder"
+   ]
+  },
+  {
+   "id": "g3-lorentz-gas-bg",
+   "name": "Random Lorentz gas: Boltzmann-Grad limit and beyond (Gallavotti, Spohn, Boldrighini-Bunimovich-Sinai; Lutsko-Toth)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For a point particle among random (Poisson) hard scatterers, the Boltzmann-Grad limit gives the linear Boltzmann equation for the averaged (annealed) dynamics (Gallavotti 1969; Spohn 1978; Boldrighini-Bunimovich-Sinai 1983, also quenched). Lutsko-Toth prove an invariance principle (diffusive limit with a Boltzmann-Grad-compatible density) beyond the Boltzmann-Grad regime, with the later semi-quenched version by Toth. It is the classical rigorous analogue of the quantum weak-coupling limit for static disorder, and is the main example where annealed and quenched laws can be compared.",
+   "computes": "annealed (averaged) and quenched density; diffusion limit",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "low density (rare scatterers)",
+   "systems": "classical particle among Poisson scatterers",
+   "rigor": "theorem",
+   "error_control": "Convergence in the limit; quantitative rates for the Boltzmann-Grad convergence exist only for restricted time/ mean free times (see Gallavotti, BBS); quenched version in BBS.",
+   "cost": "n/a",
+   "limitations": "Static disorder in classical setting; quantum analogue (Erdos-Yau) is in S03.",
+   "refs": [
+    {
+     "authors": "C. Lutsko, B. Toth",
+     "title": "Invariance principle for the random Lorentz gas - beyond the Boltzmann-Grad limit",
+     "venue": "Comm. Math. Phys. 379, 589",
+     "year": "2020",
+     "arxiv": "1812.11325",
+     "doi": "10.1007/s00220-020-03852-8",
+     "url": "",
+     "verified": true,
+     "note": "annealed invariance principle"
+    },
+    {
+     "authors": "B. Toth",
+     "title": "Semi-quenched invariance principle for the random Lorentz gas beyond the Boltzmann-Grad limit",
+     "venue": "preprint",
+     "year": "2025",
+     "arxiv": "2501.00519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title as listed in search; upgrade from annealed to semi-quenched"
+    },
+    {
+     "authors": "G. Gallavotti",
+     "title": "Rigorous theory of the Boltzmann equation in the Lorentz gas",
+     "venue": "Nota interna Univ. Roma 358",
+     "year": "1972",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    },
+    {
+     "authors": "C. Boldrighini, L. A. Bunimovich, Ya. G. Sinai",
+     "title": "On the Boltzmann equation for the Lorentz gas",
+     "venue": "J. Stat. Phys. 32, 477",
+     "year": "1983",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical counterpart for time-domain escape-from-box under static disorder, with annealed vs quenched comparison.",
+   "related_ids": [
+    "g3-annealed-vs-quenched-rwre"
+   ],
+   "keywords": [
+    "Lorentz gas",
+    "Boltzmann-Grad",
+    "annealed"
+   ]
+  },
+  {
+   "id": "g3-annealed-vs-quenched-rwre",
+   "name": "Annealed vs quenched laws for random walks in random environments (Sinai walk, Bouchaud trap model, random conductance, Bernoulli obstacles)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For random walks in static random environments the annealed law (averaged over environment, giving a non-Markov process) differs from the quenched law; examples: Sinai's walk (log^2 t localisation, Kesten-Kozlov-Spitzer), Bouchaud trap model and random barrier/conductance models (aging, annealed vs quenched heat-kernel asymptotics), random walk among Bernoulli obstacles (Sznitman) with Donsker-Varadhan survival asymptotics via Wiener sausage/lattice versions. The annealed one-time marginal is exactly the classical analogue of E[e^{-itH}rho e^{itH}] (averaged evolution = mixture of Markov semigroups). Rigorous annealed/quenched large-deviation and heat-kernel estimates exist.",
+   "computes": "annealed marginals, survival probabilities, heat kernel",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random walks on Z^d with random weights / traps / obstacles",
+   "rigor": "theorem",
+   "error_control": "Sharp asymptotics (e.g. exp(-c t^{d/(d+2)}) survival) and Gaussian-type annealed bounds with explicit constants in various models; no uniform finite-time error for generic distribution.",
+   "cost": "n/a",
+   "limitations": "Positive-semigroup (Markov) structure; no oscillation.",
+   "refs": [
+    {
+     "authors": "A.-S. Sznitman",
+     "title": "Brownian Motion, Obstacles and Random Media",
+     "venue": "Springer Monographs in Mathematics",
+     "year": "1998",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph; unverified"
+    },
+    {
+     "authors": "H. Kesten, M. Kozlov, F. Spitzer",
+     "title": "A limit law for random walk in a random environment",
+     "venue": "Compositio Math. 30, 145",
+     "year": "1975",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    },
+    {
+     "authors": "M. D. Donsker, S. R. S. Varadhan",
+     "title": "Asymptotics for the Wiener sausage",
+     "venue": "Comm. Pure Appl. Math. 28, 525",
+     "year": "1975",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    },
+    {
+     "authors": "J.-P. Bouchaud",
+     "title": "Weak ergodicity breaking and aging in disordered systems",
+     "venue": "J. Phys. I France 2, 1705",
+     "year": "1992",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical survival-among-traps analogues of the escape probability.",
+   "related_ids": [
+    "g3-lorentz-gas-bg"
+   ],
+   "keywords": [
+    "Sinai",
+    "Bouchaud",
+    "Wiener sausage",
+    "annealed",
+    "quenched"
+   ]
+  },
+  {
+   "id": "g3-kesten-papanicolaou-accel",
+   "name": "Stochastic acceleration in random potentials (Kesten-Papanicolaou, Durr-Goldstein-Lebowitz, Komorowski-Ryzhik)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "A classical particle in a time-dependent or weak random force field acquires superdiffusive energy growth; rigorous limits identify the effective diffusion in velocity (Kesten-Papanicolaou 1980; Durr-Goldstein-Lebowitz 1985). For static potentials in d>=3 the same weak-coupling scaling gives the linear Boltzmann equation; Komorowski-Ryzhik treat Hamiltonian ray dynamics in weakly random media. Mostly included in S03/S11 but the rigorous classical-ray limit is distinct.",
+   "computes": "averaged velocity/energy distribution",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "classical particles in random force fields",
+   "rigor": "theorem",
+   "error_control": "Convergence theorems; some quantitative versions.",
+   "cost": "n/a",
+   "limitations": "Static potentials restrict to ballistic ray segments in d=2/3.",
+   "refs": [
+    {
+     "authors": "H. Kesten, G. C. Papanicolaou",
+     "title": "A limit theorem for turbulent diffusion",
+     "venue": "Comm. Math. Phys. 65, 97",
+     "year": "1979",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    },
+    {
+     "authors": "D. Durr, S. Goldstein, J. L. Lebowitz",
+     "title": "Asymptotic motion of a classical particle in a random potential in two dimensions: Landau model",
+     "venue": "Comm. Math. Phys. 113, 209",
+     "year": "1987",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical limit of the weak-disorder channel.",
+   "related_ids": [
+    "g3-lorentz-gas-bg"
+   ],
+   "keywords": [
+    "stochastic acceleration",
+    "ray dynamics"
+   ]
+  },
+  {
+   "id": "g3-de-gennes-polymer",
+   "name": "De Gennes / Edwards polymer mapping of the averaged Green's function in a random potential",
+   "aliases": [],
+   "family": "path-integral",
+   "summary": "Averaging the Feynman path integral over Gaussian random potential produces an attractive two-body (self-interaction) term between points on the same path, identifying the averaged propagator with the partition function of a self-attracting polymer (Edwards 1964; de Gennes; Edwards-Gulyaev for electrons). This allows polymer techniques (Flory arguments, variational/Feynman-Edwards methods, replica instantons) for the averaged propagator, notably tails of the density of states. The correspondence is exact at the formal level and rigorous in Euclidean time for Gaussian disorder.",
+   "computes": "averaged Euclidean propagator / density of states tails",
+   "time_domain": "direct (Euclidean)",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian continuum disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Variational (Feynman-Edwards) bounds give one-sided estimates in Euclidean time; no two-sided bounds.",
+   "cost": "Variational",
+   "limitations": "Real-time sign problem; Euclidean continuation only.",
+   "refs": [
+    {
+     "authors": "S. F. Edwards",
+     "title": "The statistical dynamics of homogeneous turbulence / A new method for the evaluation of electric conductivity in metals",
+     "venue": "Philos. Mag. 3, 1020",
+     "year": "1958",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Edwards 1958 averaging; unverified title/venue match"
+    },
+    {
+     "authors": "P. G. de Gennes",
+     "title": "Scaling Concepts in Polymer Physics",
+     "venue": "Cornell University Press",
+     "year": "1979",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph; mapping discussed in the context of impurity bands; unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Euclidean-time bridge between averaged propagator and polymer partition function.",
+   "related_ids": [],
+   "keywords": [
+    "Edwards",
+    "polymer",
+    "path integral"
+   ]
+  },
+  {
+   "id": "g3-kubo-stochastic-tl",
+   "name": "Telegraph / two-state random frequency: exact moment equations for the random harmonic oscillator",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a harmonic oscillator with frequency taking two values via a telegraph process, the averaged first and second moments obey closed linear equations (exact), solvable via Laplace transform; static limit is the frozen two-valued disorder (Bernoulli distribution). Kubo number K = delta*tau_c interpolates between static (K large) and motional narrowing (K small). Provides exact benchmark for closures at every K.",
+   "computes": "averaged moments of oscillator solution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random oscillators with dichotomous disorder",
+   "rigor": "theorem",
+   "error_control": "Exact.",
+   "cost": "Closed form",
+   "limitations": "Special models.",
+   "refs": [
+    {
+     "authors": "A. Brissaud, U. Frisch",
+     "title": "Solving linear stochastic differential equations",
+     "venue": "J. Math. Phys. 15, 524",
+     "year": "1974",
+     "arxiv": "",
+     "doi": "10.1063/1.1666678",
+     "url": "",
+     "verified": true,
+     "note": "same ref as brissaud-frisch; includes telegraph models"
+    },
+    {
+     "authors": "N. G. van Kampen",
+     "title": "Stochastic differential equations",
+     "venue": "Phys. Rep. 24, 171",
+     "year": "1976",
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(76)90029-6",
+     "url": "",
+     "verified": false,
+     "note": "classical review; unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact check for averaged dynamics with Bernoulli-distributed site energies.",
+   "related_ids": [
+    "g3-brissaud-frisch"
+   ],
+   "keywords": [
+    "telegraph",
+    "dichotomic",
+    "Kubo number"
+   ]
+  },
+  {
+   "id": "g3-hanggi-colored-noise",
+   "name": "Colored-noise methods and their static limit (Hanggi, Fox, Sancho et al.)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Approximation schemes for dynamics driven by non-white noise with correlation time tau (unified colored noise approximation, decoupling, Fox's functional-calculus approach, small-tau expansion) have well-defined formal static limits tau->infinity; they test how closures behave as the noise becomes frozen disorder. Known results: most closures fail uniformly in the static limit, where the exact average is an integral over the frozen variable.",
+   "computes": "averaged dynamics under colored noise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "stochastic ODEs",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known uniformly in the static limit.",
+   "cost": "Low",
+   "limitations": "Breakdown at large tau.",
+   "refs": [
+    {
+     "authors": "P. Hanggi, P. Jung",
+     "title": "Colored noise in dynamical systems",
+     "venue": "Adv. Chem. Phys. 89, 239",
+     "year": "1995",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "review; unverified"
+    }
+   ],
+   "relevance_to_escape_problem": "Warns that Markovian-type closures do not survive the static limit; static disorder requires averaging at the level of the generator.",
+   "related_ids": [
+    "g3-bourret-keller-smoothing"
+   ],
+   "keywords": [
+    "colored noise",
+    "static limit"
+   ]
+  },
+  {
+   "id": "g3-kraichnan-ross-realizability",
+   "name": "Realizability as a criterion for averaged-channel closures (complete positivity of averaged approximations)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Kraichnan's realizability principle (closure must be exact for some ensemble of dynamical systems) is the turbulence analogue of requiring the approximate averaged evolution to be a positive (completely positive) map. For quantum disorder averages, the exact mixture of unitaries is CP; truncated Dyson/Bourret/SCBA closures need not be. The Kraichnan model shows one systematic way (random coupling) to obtain a closure that is exact for a fictitious ensemble, hence CP-preserving.",
+   "computes": "structure of approximate averaged channels",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "linear evolution equations with static random coefficients (wave, Schroedinger, transport)",
+   "rigor": "heuristic",
+   "error_control": "Positivity is guaranteed for the fictitious ensemble; closeness to the physical ensemble not bounded.",
+   "cost": "n/a",
+   "limitations": "No theorem found on CP of SCBA time-domain channel (possible gap).",
+   "refs": [
+    {
+     "authors": "R. H. Kraichnan",
+     "title": "Dynamics of nonlinear stochastic systems",
+     "venue": "J. Math. Phys. 2, 124",
+     "year": "1961",
+     "arxiv": "",
+     "doi": "10.1063/1.1724206",
+     "url": "",
+     "verified": true,
+     "note": "realizability"
+    }
+   ],
+   "relevance_to_escape_problem": "Frames what properties an approximate averaged channel must keep; ties to S07 Lindblad-type approximations.",
+   "related_ids": [
+    "g3-kraichnan-dia-rcm"
+   ],
+   "keywords": [
+    "realizability",
+    "complete positivity"
+   ]
+  },
+  {
+   "id": "g3-hierarchy-tdmoment",
+   "name": "Time-domain moment (Taylor) bounds: remainder-controlled short-time expansion with exact disorder averages",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Expanding E[e^{-itH}] in t with exact disorder moments gives a series whose tail is bounded by (t||H||)^n/n! for bounded H, but for unbounded random potentials one uses moment growth; Gordon-type bounds convert finite-order data into rigorous two-sided bounds. Overlaps existing s08 moment-expansion entry.",
+   "computes": "short-time averaged quantities",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "bounded-disorder lattice models",
+   "rigor": "theorem",
+   "error_control": "Remainder bound explicit.",
+   "cost": "Moment computation exponentially expensive in order.",
+   "limitations": "Only t << 1/||H||.",
+   "refs": [
+    {
+     "authors": "R. G. Gordon",
+     "title": "Error bounds in spectroscopy and nonequilibrium statistical mechanics",
+     "venue": "J. Math. Phys. 9, 1087",
+     "year": "1968",
+     "arxiv": "",
+     "doi": "10.1063/1.1664681",
+     "url": "",
+     "verified": true,
+     "note": "bounds from moments"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous but short-time.",
+   "related_ids": [
+    "g3-gordon-moment-bounds"
+   ],
+   "keywords": [
+    "Taylor remainder"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g3-f1",
+   "statement": "A rigorous, quantitative bound for the disorder-averaged unitary channel at times beyond perturbative Taylor/moment orders is available only in the weak-coupling, low-energy or large-scale regimes (Duerinckx-Shirley; Benoit-Gloria); no generic-disorder lattice result for the probability outside a box.",
+   "status": "partially-solved",
+   "evidence": "g3-duerinckx-shirley, g3-benoit-gloria-longtime",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f2",
+   "statement": "Complete positivity of time-domain SCBA/Bourret closures for averaged quantum channels is not established in the literature found; realizability via Kraichnan's random coupling model suggests it but gives no distance bound to the exact channel.",
+   "status": "open",
+   "evidence": "g3-kraichnan-dia-rcm, g3-kraichnan-ross-realizability",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f3",
+   "statement": "Gordon-type moment bounds give rigorous two-sided bounds on averaged correlation functions but their application to disorder-averaged return/escape probabilities with known time-error scaling appears not to have been systematically carried out.",
+   "status": "open",
+   "evidence": "g3-gordon-moment-bounds",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f4",
+   "statement": "Convergent perturbative expansions of the averaged Green function with derivative bounds (Bourgain; Kim-Lemm; Duerinckx-Lemm-Pagano) exist only for elliptic (non-oscillatory) operators; the analogue for the averaged Schroedinger resolvent / propagator at real energies is not known.",
+   "status": "open",
+   "evidence": "g3-bourgain-annealed",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f5",
+   "statement": "Quantitative homogenisation rates (Gloria-Otto, Armstrong-Kuusi-Mourrat) concern parabolic/elliptic models; for the Schroedinger equation they hold only in low-energy long-wavelength regimes.",
+   "status": "partially-solved",
+   "evidence": "g3-stochastic-homog-greens",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f6",
+   "statement": "For static disorder the Kubo number is infinite, so all standard small-K closures (Bourret, Keller, van Kampen) lack uniform-in-time justification; exact averages exist only for commuting disorder (Kubo-Toyabe, Anderson-Weiss) and special exactly solvable models.",
+   "status": "folklore",
+   "evidence": "g3-bourret-keller-smoothing, g3-kubo-toyabe-static",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f7",
+   "statement": "Random Lorentz gas: the annealed invariance principle beyond the Boltzmann-Grad limit is proven (Lutsko-Toth 2020), and a semi-quenched upgrade appears in 2025; fully quenched statements beyond Boltzmann-Grad remain open.",
+   "status": "partially-solved",
+   "evidence": "g3-lorentz-gas-bg",
+   "year_checked": 2026
+  },
+  {
+   "id": "g3-f8",
+   "statement": "The Duerinckx-Shirley approach leaves the resonance conjecture open, so sharp lambda-dependent time scales for weak random potentials remain unproven.",
+   "status": "open",
+   "evidence": "g3-duerinckx-shirley",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Duerinckx Shirley spectral analysis",
+  "Benoit Gloria long-time homogenization",
+  "Lutsko Toth random Lorentz gas",
+  "Bourgain homogenization problem",
+  "Duerinckx Gloria Shirley Nehorosev",
+  "Kubo-Toyabe Hayano",
+  "DGL Bourgain remark",
+  "Marahrens Otto annealed Green",
+  "Gloria Otto variance estimate",
+  "Gordon error bounds spectroscopy",
+  "Kraichnan random coupling model",
+  "Brissaud Frisch",
+  "Kim Lemm averaged Green"
+ ]
+}

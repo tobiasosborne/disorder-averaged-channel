@@ -1,0 +1,43 @@
+\nodehead{k-weak-tail}{Scalar weak-tail recursion cannot reach the sharp strong-disorder coefficient}{accepted}{\nref{s-coefficient}, dictionary}
+\units{$\sigma$-units: dimensionless energies, $h=J/\sigma$}
+\provenance{REPORT8, one page (lines 21, 23) and \S6 F3 steps 1 to 3 (lines 203 to 218), display (12)}{REVIEW8 table rows ``F3.1--2, scalar optimization, exact product tail (12), and root limit'': ``Correct as written''; ``One page and F3.3, scope of the strong-disorder obstruction'': ``Correct with a stated repair''; \S7 (lines 164 to 168)}{none (exact formula)}
+\begin{statement}
+Let $0<h$, $M=1/\sqrt{2\pi}$ and $\alpha=2Mh$ (dimensionless units).
+
+(a) \emph{Weak tail and fractional moment.} Let $v$ be a real random variable with density at most $M$ (the standard Gaussian site variable) and $z\in\C$ independent of $v$ (the depleted shift). For every $\theta>0$,
+\[
+ \Prob\{h/\abs{v-z}>\theta\mid z\}\le\min\{1,\alpha/\theta\}.
+\]
+For $0<s<1$, $\E[(h/\abs{v-z})^s\mid z]\le\alpha^s/(1-s)$. If $\alpha<\ee^{-1}$ the choice $s=1-1/\log(1/\alpha)$ minimizes this bound and gives $\ee\,\alpha\log(1/\alpha)$.
+
+(b) \emph{Exact product tail of the envelope.} The law with tail $\min\{1,\alpha/\theta\}$ is exactly the law of $\Xi=\alpha\ee^Y$ with $Y$ exponential of mean one. Let $\xi_1,\dots,\xi_d>0$ be random variables adapted to a filtration with $\Prob\{\xi_j>\theta\mid\mathcal F_{j-1}\}\le\min\{1,\alpha/\theta\}$ for all $\theta$ (a putative scalar recursion with that filtration). Then $\prod_j\xi_j$ is stochastically dominated by $\prod_{j=1}^d\Xi_j$ with $\Xi_j$ independent copies of $\Xi$, and independent copies satisfy the hypotheses with equality. For $\alpha<1$,
+\[
+ \Prob\Bigl\{\prod_{j=1}^d\Xi_j>1\Bigr\}=\alpha^d\sum_{i=0}^{d-1}\frac{\bigl(d\log(1/\alpha)\bigr)^i}{i!}. \tag{1}
+\]
+
+(c) \emph{Coefficient.} At fixed $d$, dividing (1) (with $\alpha=2Mh$) by $h^d\log^{d-1}(1/h)$ and letting $h\to0$ gives $(2M)^dd^{d-1}/(d-1)!$. Its $d$-th root tends, as $d\to\infty$, to $2M\ee=\ee\sqrt{2/\pi}$. The ratio of this coefficient to $4M=\sqrt{8/\pi}$, the ordered-limit coefficient of the axial plateau of \nref{s-coefficient} ($h\downarrow0$ at fixed $d$, then $d\to\infty$; $P_{d-1}(\infty)\sim4C_dh^d\ell^{d-1}$, $C_d^{1/d}\to4M$), is $\ee/2$.
+
+\emph{Scope of the obstruction.} (a)--(c) concern the scalar product comparison under just the weak-tail hypotheses of (b). They exclude a smaller worst-case coefficient for the specific product exceedance in (1) under those hypotheses. They are not a lower bound on the actual Gaussian plateau, nor on every proof that uses a weak-tail inequality; they use no few-site Hamiltonian and do not assert independence of actual Schur pivots. The missing information is the joint constraint on successive pivots and normalized eigenfunction weights (the return and endpoint normalization constraints on neighbouring logarithmic heights in the bridge volume, and the interference between alternative lattice paths), which the scalar weak estimate does not contain.
+\end{statement}
+\begin{proof}
+\step{1}{1} The conditional tail in (a).
+\pf For a fixed depleted shift $z$ independent of the current Gaussian, $\{\abs{v-z}<h/\theta\}\subset\{\abs{v-\re z}<h/\theta\}$ is a real interval of length at most $2h/\theta$, of probability at most $M\cdot2h/\theta=\alpha/\theta$; probabilities are at most one.
+\step{1}{2} The fractional moment and its optimization.
+\pf Integrating $s\theta^{s-1}$ against the tail: $\E X^s=\int_0^\infty s\theta^{s-1}\Prob\{X>\theta\}\dd\theta\le\int_0^\alpha s\theta^{s-1}\dd\theta+\int_\alpha^\infty s\theta^{s-1}(\alpha/\theta)\dd\theta=\alpha^s+\alpha^s\,s/(1-s)=\alpha^s/(1-s)$. The logarithmic derivative in $s$ is $\log\alpha+1/(1-s)$, so for $\alpha<\ee^{-1}$ the minimum is at $1-s=1/\log(1/\alpha)$, where $\alpha^s/(1-s)=\alpha\,\alpha^{-1/\log(1/\alpha)}\log(1/\alpha)=\ee\alpha\log(1/\alpha)$.
+\step{1}{3} The envelope law.
+\pf $\Prob\{\alpha\ee^Y>\theta\}=\Prob\{Y>\log(\theta/\alpha)\}=\alpha/\theta$ for $\theta\ge\alpha$ and $1$ otherwise.
+\step{1}{4} The domination in (b).
+\pf Given a common filtration under which each new factor has the conditional upper tail $\min\{1,\alpha/\theta\}$, its conditional quantile is bounded by the Pareto (envelope) quantile at the same independent uniform variable. Sequential sampling realizes the required dominance of the product in law. The upper envelope itself is admissible given just the conditional inequalities, and independent envelope variables satisfy the conditional hypotheses with equality. This comparison refers to a putative scalar recursion with that filtration, not to an independence assertion about actual Schur pivots.
+\step{1}{5} Equality (1).
+\pf $\{\prod_j\Xi_j>1\}=\{\sum_jY_j>d\log(1/\alpha)\}$, and $\sum_jY_j$ has the gamma law of integer shape $d$, whose survival function is $\ee^{-y}\sum_{i=0}^{d-1}y^i/i!$; at $y=d\log(1/\alpha)$ this is (1) (also for $d=1$).
+\step{1}{6} The coefficient in (c).
+\pf At fixed $d$, with $\alpha=2Mh$, the highest polynomial term in $\log(1/\alpha)$ of (1) is $\alpha^d(d\log(1/\alpha))^{d-1}/(d-1)!$, and $\log(1/\alpha)\sim\log(1/h)$; dividing by $h^d\log^{d-1}(1/h)$ gives $(2M)^dd^{d-1}/(d-1)!$. By Stirling $d^{d-1}/(d-1)!=d^d/d!\sim\ee^d/\sqrt{2\pi d}$, so the $d$-th root tends to $2M\ee$. Since $4M=\sqrt{8/\pi}$ and $2M\ee=\ee\sqrt{2/\pi}$, the ratio is $\ee/2$ for the iterated limiting coefficient. The exact product-tail calculation saturates the relaxed tail bound for the scalar event specified in (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (a); steps $\langle1\rangle3$ to $\langle1\rangle5$ give (b); step $\langle1\rangle6$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW8 (table, row ``One page and F3.3, scope of the strong-disorder obstruction'', and line 168) required the scope: the obstruction applies to the indicated scalar product comparison under just the weak-tail hypotheses, and the $4M$ comparison is to the ordered axial or square-escape limit. The statement above includes this scope. In particular the same coefficient is not to be attributed to arbitrary geometries or to sums over many shortest paths (the referee points to REPORT7 \S4 and REVIEW7 \S3, \nref{g-additivity}, where several monotone paths are counted for non-axial landings); the comparison does not impose a lower bound on the actual Gaussian plateau or on every proof that happens to use a weak-tail inequality, and other scalar information beyond the envelope, multi-pivot restrictions, or controls on the map from pivots to eigenfunction weights could change a bound. The report's one-page phrase ``the missing information'' is to be read with this scope.
+\end{remark}
+\begin{remark}
+\emph{Scope.} An ordered-limit coefficient cannot certify a fixed-disorder threshold without further uniform estimates (a fixed-disorder remainder and path-count control). No improvement of the localization threshold $11.85$ (\nref{h-certificate}, obtained by a different contraction argument) follows. The exact product tail is of the envelope; the true centered Gaussian pivot has $\int\abs v^{-s}\rho(v)\dd v=2M/(1-s)+O(1)$ as $s\uparrow1$, and taking $1-s=1/\log(1/h)$ attains the leading coefficient $2M\ee$ for the minimum of the centered moment divided by $h\log(1/h)$; for a matching lower bound a sequence staying away from $s=1$ has larger order, and for $s\to1$, with $y=(1-s)\log(1/h)$, $\ee^y/y\ge\ee$. The Gaussian does not attain the Pareto envelope at all heights (REVIEW8 line 164).
+\end{remark}

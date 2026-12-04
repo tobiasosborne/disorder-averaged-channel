@@ -1,0 +1,106 @@
+\nodehead{g-path}{Isolated path law, plateau lower bound and transfer rate}{accepted}{\nref{g-marked}, \nref{s-series}, \nref{l-volume}, dictionary}
+\units{$\sigma$-units (energies $E$ in units of $\sigma$; the hopping is $h$)}
+\provenance{REPORT7 \S2, items 1--6, displays (4), (5), (5a), lines 56--93}{REVIEW7, table row ``\S2, step law, rate bound, transfer rate and CLT'': correct as written; \S2 ``\S2.1--3, lines 56--76'' and ``\S2.4--6, lines 78--93''}{none numerical; the referee's auxiliary run did not test (5a)}
+\begin{statement}
+Throughout, the system is the isolated path graph with vertices $0,1,\dots,d$ ($d$ edges, each with hopping $h$ in $\sigma$-units) and independent standard Gaussian potentials. It is an exact term of the lattice site expansion, not the lattice. A marked level has energy $E$; $r_i=\epsilon_i\ee^{y_i}$, $\epsilon_i=\pm1$, $i=1,\dots,d$, are its signed amplitude ratios, and $s_i=\sum_{m\le i}y_m$, $s_0=0$. $\Pi_{\rm path}$ is the plateau of the path between its two ends. $K_\alpha$ is the modified Bessel function, $\gamma$ is Euler's constant, $\zeta=h^2$.
+
+\smallskip\noindent(a) \emph{Path law.} The eigenvector Jacobian gives the exact joint increment law. At fixed marked $E$ its density against sign counting and $\prod_i\dd y_i\,\dd E$, before normalization, is
+\[
+ h^d\,\omega(y)\,\rho(E+hr_1)\prod_{i=1}^{d-1}\rho\bigl(E+h/r_i+hr_{i+1}\bigr)\,\rho(E+h/r_d),\qquad
+ \omega(y)=\ee^{s_d}\Big/\sum_{i=0}^d\ee^{2s_i}.\tag{1}
+\]
+There is no common independent exact step density for the marks. On the chain the exact signed resistance formula for the endpoint coupling is $g=h/[u_0u_d\sum_{i=1}^d(u_{i-1}u_i)^{-1}]$, with $u$ the marked eigenvector.
+
+\smallskip\noindent(b) \emph{Reference step.} At marked energy $0$ the sum over signs of the local exponential equals exactly
+\[
+ 2^d\prod_{i=1}^d\ee^{-h^2\cosh(2y_i)}\prod_{i<d}\cosh\!\bigl(h^2\ee^{y_{i+1}-y_i}\bigr).\tag{2}
+\]
+An exact independent reference density is $\psi_h(y)=\ee^{-h^2\cosh(2y)}/K_0(h^2)$ (the normalizer $K_0(h^2)=Z_h$ of the dictionary), with variance $\vartheta_h=\partial_\alpha^2K_\alpha(h^2)|_{\alpha=0}/[4K_0(h^2)]$, and $\vartheta_h/\ell^2\to1/3$ as $h\downarrow0$.
+
+\smallskip\noindent(c) \emph{Lower bound.} For every $d$,
+\[
+ \Pi_{\rm path}\ge\frac{3\,\ee^{-6\sqrt{d\vartheta_h}}}{4(d+1)^{3/2}}
+ \left[\frac{2hK_0(h^2)}{\sqrt{2\pi}}\right]^d.\tag{3}
+\]
+The logarithm of the exponential base on the right is $\log(\sqrt{8/\pi}\,h\ell)+(\log2-\gamma)/(2\ell)+O(\ell^{-2})$, since $K_0(h^2)=2\ell+\log2-\gamma+O(h^4(1+\ell))$.
+
+\smallskip\noindent(d) \emph{Transfer rate at energy zero.} Let $I_{d,\rm path}(0)$ be the plateau density per unit marked $E$ at $E=0$ before the common-energy integral. For $n,m=0,1,2,\dots$ define the symmetric matrix
+\[
+ \Gamma_{nm}=\frac{\zeta^{n+m}K_{\abs{n-m}}(\zeta)}{\sqrt{(2n)!\,(2m)!}}.\tag{4}
+\]
+Then $\Gamma$ is a compact (Hilbert--Schmidt) operator with a simple dominant eigenvalue $\Lambda_{\max}(\Gamma)$, and
+\[
+ \lim_{d\to\infty}I_{d,\rm path}(0)^{1/d}=\frac{2h}{\sqrt{2\pi}}\Lambda_{\max}(\Gamma),\qquad
+ \Lambda_{\max}(\Gamma)=K_0(\zeta)+\frac{\pi^2/8+o(1)}{K_0(\zeta)}\quad(\zeta\downarrow0).\tag{5}
+\]
+Hence the soft-cutoff correction in (c) is the actual first correction to the logarithmic rate of the energy-resolved path: adjacent-ratio cancellations first raise the log rate, relative to the independent soft reference, by $(\pi^2/8+o(1))/K_0(\zeta)^2$.
+
+\smallskip\noindent(e) \emph{Energy-integrated path.} For every $d$, $\Pi_{\rm path}\ge\sqrt{2\pi/(d+1)}\;I_{d,\rm path}(0)$. Thus (5) improves the lower exponential rate for the energy-integrated path as well.
+\end{statement}
+\begin{proof}
+\step{1}{1} The path law (1) and the resistance formula.
+\pf The eigenvector Jacobian gives the exact joint increment law, which has the density (1) at fixed marked $E$. In particular the next increment has the transfer weight $\rho(E+h\epsilon_i\ee^{-y_i}+h\epsilon_{i+1}\ee^{y_{i+1}})$. Conditioning it under the normalized path law also requires the remaining path weight and $\omega$. One may disintegrate (1) by integrating its future variables and normalizing the resulting one-step weights; there is no common independent exact step density for the marks. The true gaps follow from the full pencil or actual chain eigenvalues in \nref{g-marked} (1). The report cites REPORT2 (3), that is \nref{s-series} (3), and REPORT5 (5), that is \nref{l-volume} (3).
+\step{1}{2} The reference step density and its variance.
+\step{2}{1} After integrating $E$ the Gaussian factor is explicit.
+\pf After integrating $E$, write $\Xi=(r_1,1/r_1+r_2,\dots,1/r_d)$ with the interior components as in (1). The Gaussian becomes $\exp[-h^2\sum\Xi^2/2+h^2(\sum\Xi)^2/(2(d+1))]$ times $(2\pi)^{-d/2}/\sqrt{d+1}$. Dropping the last, nonnegative exponent gives a lower bound.
+\step{2}{2} The sign sum is (2) at marked energy zero.
+\pf The sign products $\epsilon_i\epsilon_{i+1}$ are independent equiprobable signs in the sign sum. At marked energy zero the local exponential sums exactly to (2).
+\step{2}{3} The reference density.
+\pf Consequently an exact independent reference density is $\psi_h$, where the normalizer follows from the real integral for the modified Bessel function. The adjacent factors and the common-energy factor specify the corrections to the reference product. In particular Gaussian tails of a single step and nearly cancelling adjacent signed ratios both occur in the true law.
+\step{2}{4} The variance of $\psi_h$.
+\pf The reference variance is $\partial_\alpha^2K_\alpha(h^2)|_{\alpha=0}/[4K_0(h^2)]$, by differentiating its integral, and divided by $\ell^2$ it tends to $1/3$ by rescaling $y/\ell$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} The lower bound (3).
+\step{2}{1} A probability-$3/4$ event for the heights.
+\pf Drop the coshes in the lower bound. For independent $\psi_h$ steps with variance $\vartheta_h$, Kolmogorov's maximal inequality gives $\max_i\abs{s_i}\le2\sqrt{d\vartheta_h}$ with probability at least $3/4$.
+\step{2}{2} A lower bound on $\omega$ there.
+\pf On that event $\omega\ge\ee^{-6\sqrt{d\vartheta_h}}/(d+1)$.
+\step{2}{3} Conclusion.
+\pf Hence the exact bare path plateau satisfies (3).
+\step{2}{4} The logarithm of the base.
+\pf Since $K_0(h^2)=2\ell+\log2-\gamma+O(h^4(1+\ell))$, the logarithm of the lower exponential base is $\log(\sqrt{8/\pi}\,h\ell)+(\log2-\gamma)/(2\ell)+O(\ell^{-2})$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} $\lim_{d\to\infty}I_{d,\rm path}(0)^{1/d}=\frac{2h}{\sqrt{2\pi}}\Lambda_{\max}(\Gamma)$ (the transfer identity).
+\step{2}{1} The partition function is a matrix element.
+\pf At $E=0$ expand every cosh in step $\langle1\rangle2$ in nonnegative even powers with order $2n_i$ on edge $i,i+1$. Set $n_0=n_d=0$. The integral over $y_i$ with the factor $\omega$ temporarily omitted is $K_{\abs{n_{i-1}-n_i}}(\zeta)$, by its defining integral. Assign half of each factorial and power of $\zeta$ to each incident site. Tonelli gives $Z_d=(\Gamma^d)_{00}$ after removing the factor $(2h)^d(2\pi)^{-(d+1)/2}$.
+\step{2}{2} Upper exponential rate.
+\pf The factor $\omega\le1$ gives the upper exponential rate.
+\step{2}{3} Lower exponential rate.
+\pf For the lower bound split the $d$ steps into blocks of a fixed length $m$ and a remainder. Retain the zeroth order of each cosh crossing a block boundary and restrict $\abs{y_i}\le B$. The resulting weight is a product over blocks. Under the normalized block law the total increment has mean zero by $y_i\mapsto-y_{m+1-i}$, and is bounded by $mB$. For $k=\lfloor d/m\rfloor$ blocks, with probability at least $3/4$ the maximum absolute displacement at their ends is at most $2mB\sqrt{k}$ by the maximal inequality. Within any block and in the remainder the overshoot is at most $mB$. Thus the global $\omega$ costs only a subexponential factor, just as in (3). The lower exponential rate with the prefactor removed is at least $Z_{m,B}^{1/m}$.
+\step{2}{4} Passage to the dominant eigenvalue.
+\pf Let $B\to\infty$ and then $m\to\infty$. The compact, strictly entrywise positive symmetric matrix $\Gamma$ has a positive leading eigenvector, nonzero at coordinate zero, and $\lim_m[(\Gamma^m)_{00}]^{1/m}=\Lambda_{\max}(\Gamma)$. One can also use just even block lengths and the spectral theorem. Compactness is verified in step $\langle1\rangle5$.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ give the limit in (5) with $\Lambda_{\max}(\Gamma)$ the leading eigenvalue.
+\step{1}{5} $\Lambda_{\max}(\Gamma)=K_0(\zeta)+(\pi^2/8+o(1))/K_0(\zeta)$ as $\zeta\downarrow0$ (the rate correction).
+\step{2}{1} Bessel bound.
+\pf For $k\ge1$, $\zeta^kK_k(\zeta)\le2^{k-1}(k-1)!$, with convergence to that bound at zero, from $\zeta^kK_k(\zeta)=2^{k-1}\int_0^\infty t^{k-1}\ee^{-t-\zeta^2/(4t)}\dd t$.
+\step{2}{2} Entry bounds.
+\pf Hence $\Gamma_{m+k,m}\le c_k\zeta^{2m}/(2m)!$, $c_k=2^{k-1}(k-1)!/\sqrt{(2k)!}$, and $\Gamma_{mm}=K_0(\zeta)\zeta^{2m}/(2m)!$.
+\step{2}{3} The sum $\sum c_k^2$.
+\pf The squared sum $\sum c_k^2=\pi^2/8$ follows by setting $u=1$ in $2\arcsin^2u=\sum_{k\ge1}(2u)^{2k}/[k^2\binom{2k}{k}]$ and dividing by four. The power series follows by substituting the Taylor expansion in $(1-u^2)f''-uf'=4$, $f(0)=f'(0)=0$.
+\step{2}{4} Compactness and the lower block.
+\pf These bounds imply Hilbert--Schmidt compactness, and for the block $\Gamma_+$ indexed by $m,n\ge1$, $\norm{\Gamma_+}=O(\zeta^2[K_0(\zeta)+1])$ at zero.
+\step{2}{5} The coupling vector.
+\pf The coupling vector $\mathbf z=(\Gamma_{k0})_{k\ge1}$ has $\norm{\mathbf z}^2\to\pi^2/8$ by dominated convergence.
+\step{2}{6} The Schur equation.
+\pf Since $\Lambda\ge\Gamma_{00}=K_0(\zeta)\to\infty$, its exact Schur equation is $\Lambda=K_0+\mathbf z^T(\Lambda I-\Gamma_+)^{-1}\mathbf z$. This proves the second statement of (5).
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{6} The energy-integrated bound in (e).
+\pf Dropping the nonnegative common-energy exponent in step $\langle2\rangle1$ of $\langle1\rangle2$ also implies $\Pi_{\rm path}\ge\sqrt{2\pi/(d+1)}\,I_{d,\rm path}(0)$. Thus (5) improves the lower exponential rate for the energy-integrated path as well.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ give (a) to (e).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The bound (3) neither evaluates the pressure of the path law (1) nor bounds the full lattice from below by the isolated path. On the lattice competing amplitudes can cancel. Equality of the rates of $I_{d,\rm path}(0)$ and of the energy-integrated path, and a finite-disorder rate formula for the lattice, would require further estimates (the referee: an upper bound uniform in energy). The soft-cutoff correction in (c) is a computable correction to a bound. The report does not define $r_i$ or $\Pi_{\rm path}$ explicitly; the statement uses the report's phrases ``signed amplitude ratios'' and ``exact bare path plateau'' and reads $\Pi_{\rm path}$ as the plateau $\E\sum_jb_j^2$ of \nref{g-marked} for the two ends $0$ and $d$ of the path.
+
+\emph{Quoted lattice result.} The report adds, as a statement about the lattice and not about this isolated path, that in the joint window of \nref{g-window} the actual per-step result is
+\[
+ -d^{-1}\log\Pi_{\rm axial}=\ell-\log\ell-\log\sqrt{8/\pi}+[\log\ell+2\log d-\log\sqrt{3\pi/8}]/d+O(d^{-2}),
+\]
+and that the large $\log\ell/d$ is the missing endpoint logarithm, which must be kept if the rate is quoted per step in this slowly increasing window. The referee (REVIEW7 \S2) records that this follows separately from \nref{g-window} (1) and the static coefficient \nref{s-coefficient} (1)--(2) (REPORT2 (13)--(14)), including the $\log\ell/d$ contribution from $\Theta_d$; it is not a consequence of the isolated-path bound (3).
+
+\emph{Referee detail.} REVIEW7 \S2: in the path chart the signed tree cofactor has one term; in log-ratio variables the endpoint weight is $\omega=\ee^{s_d}/\sum\ee^{2s_i}$ and the on-site potentials are $E+h\Xi_i$; the signed resistance formula follows from diagonal congruence with the marked state and the constant current in a series chain; each $r_i^2+r_i^{-2}$ contributes $2\cosh(2y_i)$ and the cross term on a bond contributes a random sign product times $2\ee^{y_{i+1}-y_i}$; the map from the ratio signs to the first sign and all consecutive sign products is bijective; the reference law has total mass one since the Bessel integral after $u=2y$ is $K_0(h^2)$; the Gaussian cutoff is the soft one-site factor before the adjacent cancellation weights, which can substantially change the marginal tails in the normalized path law. In the maximal inequality the numerator of $\omega$ is at least $\ee^{-2\sqrt{d\vartheta_h}}$ and its denominator at most $(d+1)\ee^{4\sqrt{d\vartheta_h}}$. In (5) the scalar Schur equation first gives $\Lambda/K_0\to1$, then $K_0(\Lambda-K_0)\to\pi^2/8$; the factorials give $\sqrt{(2m+2k)!(2m)!}\ge(2m)!\sqrt{(2k)!}$.
+\end{remark}

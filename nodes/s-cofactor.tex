@@ -1,0 +1,46 @@
+\nodehead{s-cofactor}{Cofactor tree identity and fixed-time integration by parts}{accepted}{\nref{in-bhk}, \nref{e-cone}, \nref{s-series}, dictionary}
+\units{both; the identities are algebraic in the weights $K_{ij}$ and the residence times $l_i$ and hold in either choice of units}
+\provenance{REPORT2, section 6, paragraphs ``Relation to local-time work'', ``The cofactor produces the last-exit trees to all orders'' and ``The fixed-time constraint in integration by parts''}{REVIEW2, table row ``section 6 BHK continuation, cofactor coefficient and cone corollary'': ``Correct as written''; REVIEW2 section 5 (lines 108--110); the referee could not check the full texts or bibliographic details of the cited paper offline}{report author: exact-rational plaquette check of the cofactor orientation through degree seven (\texttt{bhk\_expand.py}), not rerun by the referee}
+\begin{statement}
+Brydges, van der Hofstad and K\"onig (\nref{in-bhk}) is cited for Theorem 2.1 and Proposition 2.5(iii). Residence times are $l_i\ge0$ and $\sum_il_i$ is the time; $K_{ij}$ are off-diagonal hopping weights, $a$ the launch and $b$ the landing site.
+
+\emph{(a) Continuation to imaginary hopping.} Theorem 2.1 of \nref{in-bhk} gives the fixed-time, fixed-range torus integral with a differential cofactor for a conservative Markov generator. On a finite graph take the generator $z(A-D)$ for real positive $z$, where $A$ is the adjacency matrix and $D$ the degree matrix, and weight each occupation vector by $\ee^{z\sum_iD_il_i}$ to cancel the holding factors. For bounded test functions at fixed time, the resulting hopping-word integral is entire in $z$ by the factorial bound. The cofactor representation has the same continuation (or one continues the equality of its integrated coefficients). This permits the imaginary hopping argument without having to continue the Laplace-transform proof of \nref{in-bhk} at the boundary of its domain.
+
+\emph{(b) Last-exit trees to all orders.} Use the derivative-free form of \nref{in-bhk}, Proposition 2.5(iii). At positive residence coordinates set $s_i=\sqrt{l_i}\,\ee^{-\ii\theta_i}$ and $C_{ij}=K_{ij}s_j/s_i$. The cofactor matrix before the torus integral is $\Xi=-K+\diag(\sum_jC_{ij})$. Conjugating by $\diag s$ gives the row Laplacian of $C$. Hence
+\[
+\operatorname{adj}(\Xi)_{ab}=(s_a/s_b)\sum_{\mathfrak t\to b}\prod_{ij\in\mathfrak t}C_{ij}, \tag{1}
+\]
+the sum over spanning trees $\mathfrak t$ directed into $b$. Multiply by $\exp(\sum_{ij}l_iC_{ij})$. The angular constant term forces combined multiplicities $k=(k_{ij})$ with $\mathrm{out}-\mathrm{in}=\delta_a-\delta_b$; the endpoint gauge prefactor cancels the surviving radial powers of $s$ as well. If $d_i=\sum_jk_{ij}$, the remaining residence monomial is $\prod_il_i^{d_i-1+\delta_{ib}}$, and its coefficient for the hopping monomial $\prod K_{ij}^{k_{ij}}$ is
+\[
+\sum_{\mathfrak t\to b}\prod_{ij}\frac1{(k_{ij}-\mathbf 1_{ij\in\mathfrak t})!}
+ =\frac{\mathcal N_b(k)}{\prod k_{ij}!}, \tag{2}
+\]
+omitting infeasible trees, where $\mathcal N_b(k)=\sum_{\mathfrak t\to b}\prod_{ij\in\mathfrak t}k_{ij}$ (the report writes $\tau_b(k)$). Multiplying and dividing by the visit factorials, this is exactly the Euler-trail multiplicity times the dwell density of \nref{e-cone}. This gives the identity at every degree for general directed weights. Pairing opposite edges in the exponential gives the current and Bessel factors. The static tree factor in \nref{s-series} (3) can likewise be evaluated as a single weighted-Laplacian minor.
+
+\emph{(c) Fixed-time integration by parts.} Write $I_T(f)=\int_{l\ge0}\delta(T-\sum_il_i)f(l)\,\dd l$, and let $I_{T,i=0}$ denote the face with the coordinate $i$ removed. For smooth densities $F$ and $W$ with no explicit $T$ dependence, distributional integration by parts gives
+\[
+I_T(W\partial_iF)=\partial_TI_T(WF)-I_T(F\partial_iW)-I_{T,i=0}(WF). \tag{3}
+\]
+Thus moving the cofactor derivatives onto the Gaussian also introduces total-time derivatives; tangential differences of derivatives cancel that term.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the continuation.
+\pf Theorem 2.1 of \nref{in-bhk} gives the fixed-time, fixed-range torus integral with a differential cofactor for a conservative Markov generator. On a finite graph take generator $z(A-D)$ for real positive $z$, where $D$ is the degree matrix. Weight each occupation vector by $\ee^{z\sum_iD_il_i}$ to cancel the holding factors. For bounded test functions at fixed time, the resulting hopping-word integral is entire in $z$ by the factorial bound. The cofactor representation has the same continuation (or continue the equality of its integrated coefficients). This permits the imaginary hopping argument without having to continue their Laplace-transform proof at the boundary of its domain. Their theorem supplies the fixed-range antecedent of the torus/Bessel calculation. The time average and Gaussian graph formula \nref{s-series} (3) use spectral projections instead.
+\step{1}{2} Part (b): the tree identity (1).
+\pf This uses the derivative-free form in Proposition 2.5(iii) of \nref{in-bhk}. Denote the off-diagonal hopping weights by $K$ and the launch and landing by $a,b$. At positive residence coordinates set $s_i=\sqrt{l_i}\,\ee^{-\ii\theta_i}$, $C_{ij}=K_{ij}s_j/s_i$. The cofactor matrix before the torus integral is $\Xi=-K+\diag(\sum_jC_{ij})$. Conjugating by $\diag s$ gives the row Laplacian of $C$. Hence (1).
+\step{1}{3} Part (b): extraction of a coefficient.
+\pf To extract a coefficient, multiply by $\exp(\sum_{ij}l_iC_{ij})$. The angular constant term forces combined multiplicities $k$ with $\mathrm{out}-\mathrm{in}=\delta_a-\delta_b$; the endpoint gauge prefactor cancels the surviving radial powers of $s$ as well. If $d_i=\sum_jk_{ij}$, the remaining residence monomial is $\prod_il_i^{d_i-1+\delta_{ib}}$. Its coefficient for the hopping monomial $\prod K_{ij}^{k_{ij}}$ is (2), omitting infeasible trees. Multiplying and dividing by the visit factorials is exactly the Euler-trail multiplicity times the dwell density of \nref{e-cone}. This gives the identity at every degree for general directed weights. Pairing opposite edges in the exponential gives the current and Bessel factors. The static tree factor in \nref{s-series} (3) can likewise be evaluated as a single weighted-Laplacian minor.
+\step{1}{4} Part (c): the integration by parts (3).
+\pf Write $I_T(f)=\int_{l\ge0}\delta(T-\sum_il_i)f(l)\,\dd l$, and let $I_{T,i=0}$ denote the face with coordinate $i$ removed. For smooth densities $F$ and $W$ with no explicit $T$ dependence, distributional integration by parts gives (3). Thus moving the cofactor derivatives onto the Gaussian also introduces total-time derivatives. Tangential differences of derivatives cancel that term.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This identity organises faces but yields no bound here on the full signed exterior at the benchmark $\sigma=2.309J$. Normalisation of the unitary channel gives a sum rule across all supports; it has not supplied a bound on a partial shell sum. The node is not used in the plateau theorems of the other nodes of this report.
+\end{remark}
+\begin{remark}
+\emph{Transcription.} The node supplies the following definitions that the report does not have. (i) The report writes $\tau_b(k)$ in (2) and does not define it; the node writes $\mathcal N_b(k)=\sum_{\mathfrak t\to b}\prod_{ij\in\mathfrak t}k_{ij}$, which is the directed-tree sum of \nref{e-cone} and which is what the factorial cancellation $1/(k_{ij}-1)!=k_{ij}/k_{ij}!$ gives (the referee writes ``the stated factorial cancellation'', REVIEW2 line 108). With this definition the second equality of (2) is that cancellation; the content of (2) is the identification of the coefficient with the first sum. The notation $\mathcal N_b$ avoids the reserved letter $\tau$. (ii) $A$ in $z(A-D)$ is the adjacency matrix; the report says only that $D$ is the degree matrix. (iii) ``Directed into $b$'' for the trees $\mathfrak t\to b$ is the report's $T\to b$.
+\end{remark}
+\begin{remark}
+\emph{Check.} An independent exact-rational plaquette check through degree seven verifies the cofactor orientation (report author, code \texttt{bhk\_expand.py}); the referee did not rerun it. The referee's reading of (b): the starting point is a genuine conservative generator for real $z>0$ at fixed deterministic time, endpoints and range; the occupation tilt cancels the diagonal holding factors including any degree from edges leaving the prescribed range; $\diag(s)^{-1}\Xi\diag(s)$ is the row Laplacian with rates $C_{ij}$, so the adjugate entry has the endpoint factor $s_a/s_b$ and trees into $b$; in the torus expansion the combined divergence equals $\delta_a-\delta_b$; the gauge cancels the radial powers leaving residual outdegree $d_i-1+\delta_{ib}$; after angular extraction each integrated coefficient is the fixed-range walk coefficient, whose absolute series for bounded test functions is bounded by the finite-degree exponential majorant, which gives the entire continuation in the integrated sense (REVIEW2 line 108). The referee could not independently check the full text of the cited paper and relied on the supplied local note.
+\end{remark}

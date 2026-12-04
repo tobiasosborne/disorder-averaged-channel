@@ -1,0 +1,71 @@
+\nodehead{k-retention}{Shape-free retention: variational formula, Ces\`aro limit, slope bound and return cap}{accepted}{\nref{k-entropy}, \nref{h-return-upper}, dictionary}
+\units{physical units}
+\provenance{REPORT8, \S6 F2 steps 1 to 4 (lines 174 to 201)}{REVIEW8 table rows ``F2.1--3, variational formula, Ces\`aro-state convergence, and slope bounds'' and ``F2.4, return cap for shape-free retention and both decimals'': each ``Correct as written''; \S6 (lines 154 to 160)}{referee square roots $0.7002342465\ldots$ and $0.9902807683\ldots$ of the reviewed return cap (analytic); no simulation}
+\begin{statement}
+Let $H=\sigma\diag(v)-JA$ with Gaussian disorder, $J,\sigma>0$; write $B(t)=\Phi_t(\lvert o\rangle\langle o\rvert)$, $\bar B_T=T^{-1}\int_0^TB(t)\dd t$ and $B_\ast=\E\sum_E\Sp_{\{E\}}\lvert o\rangle\langle o\rvert\Sp_{\{E\}}$, the sum over the eigenvalues of $H$ with whole eigenspaces. For a trace-class state $B$ with eigenvalues $\lambda_1\ge\lambda_2\ge\dots$ and an integer $m\ge1$ (no larger than the dimension in finite dimension), $K_m(B)=\sup\{\Tr\mathcal DB:\mathcal D\text{ a projection of rank }m\}$.
+
+(a) \emph{Variational formula.}
+\[
+ K_m(B)=\sum_{i\le m}\lambda_i=\inf_{\gamma\ge0}\bigl\{\Tr(B-\gamma I)_++m\gamma\bigr\}. \tag{1}
+\]
+For a normalized state $B$ every $m$-site box has escape at least $1-K_m(B)$; the supremum over arbitrary rank-$m$ subspaces includes coherent superpositions across the entire lattice.
+
+(b) \emph{Ces\`aro limit.} $\bar B_T\to B_\ast$ in the mean-state Hilbert--Schmidt norm as $T\to\infty$, $B_\ast$ is a positive trace-class operator of trace at most one, $\abs{K_m(B)-K_m(C)}\le\sqrt m\norm{B-C}_2$, hence $K_m(\bar B_T)\to K_m(B_\ast)$; for $\gamma>0$ the hockey sticks $\Tr(\bar B_T-\gamma I)_+$ also converge to $\Tr(B_\ast-\gamma I)_+$.
+
+(c) \emph{Slope bound.} For any optimizing projection $\mathcal D$ (of the variational formula (1), or of the positive-threshold hockey stick) that commutes with $B(t)$, with $\mu=\Tr\mathcal DB(t)$,
+\[
+ \abs{\Tr\mathcal D\dot B}\le2\bigl(\sqrt{\sigma^2+4J^2}+4J\bigr)\sqrt{\mu(1-\mu)}. \tag{2}
+\]
+Consequently at every time at which $t\mapsto K_m(B(t))$ is differentiable, $\abs{\frac{\dd}{\dd t}K_m(B(t))}\le2(\sqrt{\sigma^2+4J^2}+4J)\sqrt{K_m(1-K_m)}$ (at ties each active slope obeys (2)); the same holds for the active slopes of the positive-threshold hockey stick, with its occupied trace $\mu$.
+
+(d) \emph{Return bound.} With $p_t(o)$ the averaged return probability and $\Pi_{oo}$ the return plateau,
+\[
+ \Tr\bar B_T^2\le\frac2{T^2}\int_0^T(T-t)\,p_t(o)\,\dd t,\qquad\Tr B_\ast^2\le\Pi_{oo}, \tag{3}
+\]
+hence $K_m(B_\ast)\le\min\{1,\sqrt{m\Pi_{oo}}\}$ and $\Tr(B_\ast-\gamma I)_+\le\Pi_{oo}/(4\gamma)$ for $\gamma>0$. At the benchmark $\sigma=2.309J$, using the reviewed return cap $\Pi_{oo}\le0.490328$ of \nref{h-return-upper}: the limiting Ces\`aro retention of an optimally chosen one-dimensional subspace is below $0.70024$ and of an optimally chosen two-dimensional subspace below $0.99029$. The corresponding bound at $m=441$ is $1$ and gives no improvement.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\step{2}{1} $K_m(B)\le\inf_{\gamma\ge0}\{\Tr(B-\gamma I)_++m\gamma\}$.
+\pf For a rank-$m$ projection $\mathcal D$ and $\gamma\ge0$, $\Tr\mathcal DB\le\Tr\mathcal D(B-\gamma I)_++\gamma\Tr\mathcal D\le\Tr(B-\gamma I)_++m\gamma$.
+\step{2}{2} Equality: $K_m(B)=\sum_{i\le m}\lambda_i$, and the infimum is attained.
+\pf The linear objective $\Tr\mathcal DB$ with trace budget $\Tr\mathcal D=m$ is maximized by allocating the budget to the largest diagonal weights in the eigenbasis, i.e.\ by ordering the eigenvalues to maximize it, giving $\sum_{i\le m}\lambda_i$. Choosing $\gamma$ between the $m$-th and $(m+1)$-st eigenvalue gives $\Tr(B-\gamma I)_++m\gamma=\sum_{i\le m}\lambda_i$; so the hockey-stick expression is always at least that sum, with equality at any threshold between the two eigenvalues. The hockey stick at one threshold alone is insufficient.
+\step{2}{3} Escape from a box.
+\pf For a normalized state the retention in an $m$-site box is $\Tr\mathcal DB$ for the rank-$m$ projection $\mathcal D$ onto it, at most $K_m(B)$; the escape is $1-\Tr\mathcal DB\ge1-K_m(B)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Part (b).
+\step{2}{1} Samplewise Hilbert--Schmidt convergence.
+\pf Conjugation by $\ee^{-\ii tH}$ on sample Hilbert--Schmidt operators is a strongly continuous unitary group. By the mean ergodic theorem the Ces\`aro average converges to the projection onto the invariant part, which is supported on equal-energy atoms: on the sample root density matrix the joint spectral measure is the product of two root spectral measures, so only root atoms charge the diagonal, and the limit uses whole eigenspace projections (degeneracies included).
+\step{2}{2} Mean-state convergence and the properties of $B_\ast$.
+\pf Both norms are at most one, so bounded convergence gives convergence of the mean in mean-state Hilbert--Schmidt norm to $B_\ast$. The limit is positive trace class, of trace at most one by the sum of root atomic masses. Hilbert--Schmidt convergence permits loss of trace, precisely the continuous root mass here.
+\step{2}{3} Convergence of $K_m$ and of the hockey sticks.
+\pf The variational difference for the rank-$m$ functional is bounded by $\sqrt m\norm{B-C}_2$. A positive-threshold optimizer can be taken to be the strict superlevel projection, of rank at most $1/\gamma$ on subnormalized states; this gives the analogous continuity for that hockey stick.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Part (c), inequality (2).
+\step{2}{1} The hopping term does not contribute.
+\pf $\Tr\mathcal D\dot B=\Tr\mathcal D\bigl(-\ii[-JA,B]\bigr)-\ii\sum_x\Tr\mathcal D[\Lambda_x,\mathcal C_x]$ (the equation of \nref{k-entropy} (a)); since $\mathcal D$ commutes with $B$, $\Tr\mathcal D[A,B]=\Tr A[B,\mathcal D]=0$. The common hopping cancels.
+\step{2}{2} Centering $\mathcal D$ by $\mu I$ and Cauchy--Schwarz.
+\pf $\Tr\mathcal D\dot B$ is the derivative of $\E\ip{\psi_v}{\mathcal D\psi_v}$ with $\psi_v=U_v\delta_o$, equal to $\ii\E\ip{\psi_v}{[\sigma\diag(v),\mathcal D]\psi_v}$ after step $\langle2\rangle1$. Replacing $\mathcal D$ by $\mathcal D-\mu I$ does not change the commutator, so the modulus is at most $2\bigl(\E\norm{\sigma\diag(v)\psi_v}^2\bigr)^{1/2}\bigl(\E\norm{(\mathcal D-\mu I)\psi_v}^2\bigr)^{1/2}$. The first factor is at most $\sqrt{\sigma^2+4J^2}+4J$ by \nref{k-entropy} (c) (conservation and Minkowski). Since $\mathcal D$ commutes with $B$ and $\Tr B=1$, the second factor squared is $\Tr B(\mathcal D-\mu I)^2=\mu(1-\mu)$.
+\step{2}{3} The derivative of $K_m(B(t))$.
+\pf The optimized functions are locally Lipschitz along $B(t)$ in trace norm. At a differentiability time, testing any active optimizing $\mathcal D$ (which commutes with $B$) at times on both sides forces its linear slope to agree with the derivative, so (2) applies at ties to each active slope. The same argument applies to the active slopes of the positive-threshold hockey stick, variationally represented with projections, with its occupied trace $\mu$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Part (d), inequalities (3) and the consequences.
+\step{2}{1} The first inequality of (3).
+\pf By Jensen for the squared Hilbert--Schmidt norm, $\Tr\bar B_T^2\le\E\Tr(\bar\varrho_T^{\,2})$ for the sample Ces\`aro state $\bar\varrho_T=T^{-1}\int_0^T\varrho_v(t)\dd t$. The overlap of the two rank-one sample states at times $s,u$ is the sample return probability at $s-u$ (group property for each sample). Integrating the overlap over $[0,T]^2$ gives $\Tr\bar\varrho_T^2=T^{-2}\int_0^T\!\!\int_0^T p^v_{s-u}(o)\dd s\dd u=(2/T^2)\int_0^T(T-t)p^v_t(o)\dd t$; taking the expectation gives (3).
+\step{2}{2} The second inequality of (3).
+\pf The triangular average equals $(2/T^2)\int_0^Tu\bigl[(1/u)\int_0^up_t(o)\dd t\bigr]\dd u$, and tends to $\Pi_{oo}$; equivalently the samplewise invariant purity is the sum of squared root atom masses. Since $\bar B_T\to B_\ast$ in Hilbert--Schmidt norm, $\Tr B_\ast^2\le\Pi_{oo}$.
+\step{2}{3} $K_m(B_\ast)\le\min\{1,\sqrt{m\Pi_{oo}}\}$ and the hockey-stick bound.
+\pf By Cauchy--Schwarz $\sum_{i\le m}\lambda_i\le\sqrt m(\Tr B_\ast^2)^{1/2}\le\sqrt{m\Pi_{oo}}$, capped at one; and $(z-\gamma)_+\le z^2/(4\gamma)$ for $\gamma>0$, $z\ge0$ gives $\Tr(B_\ast-\gamma I)_+\le\Tr B_\ast^2/(4\gamma)\le\Pi_{oo}/(4\gamma)$.
+\step{2}{4} The benchmark values.
+\pf With $\Pi_{oo}\le0.490328$: $\sqrt{0.490328}=0.7002342465\ldots<0.70024$ and $\sqrt{2\cdot0.490328}=0.9902807683\ldots<0.99029$; for $m=441$ the bound caps at one (referee).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Shape-free retention bounds are upper bounds on retention, i.e.\ lower bounds on escape from a prescribed site box: an upper bound on shape-free retention implies a lower bound on the escape from the box, and one gains no upper bound on that escape from a lower bound on optimized retention. The eigenvalues of $B_\ast$ need off-diagonal ensemble data in addition to the known diagonal $\Pi_{xo}$. For the limit state the corresponding observable is $1-\Tr\mathcal DB_\ast$, which includes any lost mass (continuous root mass can be lost in the Hilbert--Schmidt limit). The limit in (b) does not interchange optimization separately at each instantaneous time with Ces\`aro averaging. The derivative bounds (2) control short-time change only and supply no plateau spectrum or logarithmic-time law. Projection onto a prescribed box is simpler for a spatial retention upper estimate, because shape-free optimization changes the direction of the escape inequality. In (c) the letter $\mu$ is the retention of the projection, not a measure.
+\end{remark}

@@ -1,0 +1,541 @@
+{
+ "files": [
+  "raw/S07_open_system_channel.json",
+  "raw/S08_augmented_tn_cluster.json"
+ ],
+ "coverage": [
+  {
+   "id": "s07-kropf-effective-dynamics-eom",
+   "status": "context",
+   "by": [],
+   "reason": "General framework E_t=E[U rho U^dag] and effective generator from eigenvalue/eigenvector statistics; for Anderson the eigenvector statistics are unavailable, so nothing to run beyond what M08/M09 do."
+  },
+  {
+   "id": "s07-gneiting-incoherent-ensemble-lindblad",
+   "status": "tried",
+   "by": [
+    "M08"
+   ],
+   "reason": "Second-order cumulant / site-dephasing Lindblad equation is the TCL2 calculation of M08."
+  },
+  {
+   "id": "s07-gneiting-nori-transport-dephasing",
+   "status": "tried",
+   "by": [
+    "M08"
+   ],
+   "reason": "Second-order perturbative averaged master equation (growing Lindblad operators) is TCL2/NZ2 of M08; 1D chiral setting adds nothing new."
+  },
+  {
+   "id": "s07-gneiting-disorder-dressed",
+   "status": "tried",
+   "by": [
+    "M08"
+   ],
+   "reason": "Same second-order ensemble master-equation framework as M08; applications are central spin and Dirac particle."
+  },
+  {
+   "id": "s07-kropf-classical-noise-maps",
+   "status": "context",
+   "by": [
+    "M08",
+    "M09"
+   ],
+   "reason": "Structural dictionary (quenched disorder = static environment, TCL/memory-kernel generators); its content is realised by M09 (ancilla) and M08 (generators), nothing extra to run."
+  },
+  {
+   "id": "s07-chenu-classical-noise-simulation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Hubbard-Stratonovich exact simulation of many-body open systems by time-dependent Gaussian noise; the benchmark is single-particle with static disorder, where the noise is trivially the frozen sample (= M01)."
+  },
+  {
+   "id": "s07-hamiltonian-ensemble-simulation",
+   "status": "context",
+   "by": [],
+   "reason": "Characterises which channels are Hamiltonian-ensemble realisable (qubit-centric nonclassicality criteria); no computational method for the escape probability."
+  },
+  {
+   "id": "s07-random-unitary-channel-structure",
+   "status": "context",
+   "by": [
+    "M11"
+   ],
+   "reason": "Structural facts (unital, CP, contractive, convexity); the convexity/Jensen consequences were already used in M11."
+  },
+  {
+   "id": "s07-non-markovianity-of-averaged-channel",
+   "status": "context",
+   "by": [],
+   "reason": "Non-Markovianity measures of random-unitary dynamics, qubit theory; qualitative knowledge only."
+  },
+  {
+   "id": "s07-cauchy-lorentz-exact",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Lloyd trick needs Cauchy-distributed on-site energies; benchmark is bounded uniform disorder, and the escape probability is a two-replica object not given by the averaged amplitude. At most a validation case (CPA/M06 is exact for it)."
+  },
+  {
+   "id": "s07-santra-hauke-potent",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Closed forms only for (p,q)-potent (Pauli/clock) Hamiltonians; hopping lattices are not potent."
+  },
+  {
+   "id": "s07-erpelding-emergent-symmetry",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs statistical permutation symmetry (all-to-all couplings); iid on-site disorder on Z^2 restores only translations. Short-time/weak-disorder expansions are covered by M04/M05."
+  },
+  {
+   "id": "s07-tcl2-second-order-cumulant",
+   "status": "tried",
+   "by": [
+    "M08"
+   ],
+   "reason": "TCL2 and cumulant expansion with ensemble projector computed in M08 (with positivity violations and diamond-norm truncation bound)."
+  },
+  {
+   "id": "s07-nakajima-zwanzig-ensemble",
+   "status": "tried",
+   "by": [
+    "M08",
+    "M06"
+   ],
+   "reason": "NZ2 in M08; its resummation (SCBA kernel / ladder) in M06."
+  },
+  {
+   "id": "s07-van-kampen-cumulants",
+   "status": "tried",
+   "by": [
+    "M08"
+   ],
+   "reason": "Ordered-cumulant expansion for the averaged propagator is the cumulant expansion in M08; static case fails by secular terms as noted."
+  },
+  {
+   "id": "s07-tcl-convergence-radius",
+   "status": "context",
+   "by": [],
+   "reason": "Convergence radius for Fano-Anderson/Lorentzian bath only; no transferable bound for lattice disorder."
+  },
+  {
+   "id": "s07-correlated-projection-hilbert-space-average",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "TCL/NZ with a correlated projection (e.g. onto sectors with disorder-resolved system states, or the ancilla pointer basis) instead of P=E[.]; M08 used only the product ensemble-average projector. Could cure secular terms of static disorder; expect modest gain and no rigorous control, but it is the one master-equation variant nobody tried.",
+   "priority": "medium"
+  },
+  {
+   "id": "s07-stochastic-liouville-kubo",
+   "status": "tried",
+   "by": [
+    "M09"
+   ],
+   "reason": "For static disorder the SLE augmentation (zero switching rate) is the augmented-space/ancilla representation done in M09; Markov-switching dynamics is not the benchmark."
+  },
+  {
+   "id": "s07-kubo-oscillator-static-limit",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Requires commuting (pure-dephasing) noise; hopping does not commute with on-site disorder."
+  },
+  {
+   "id": "s07-filter-function-quasi-static-noise",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Commuting classical dephasing noise with control sequences; no analogue for lattice hopping and no control pulses in the problem."
+  },
+  {
+   "id": "s07-dichotomous-noise-exact",
+   "status": "tried",
+   "by": [
+    "M09"
+   ],
+   "reason": "Static limit is binary disorder in an augmented Liouville space, covered by the Bernoulli variant of M09; telegraph dynamics itself is time-dependent noise and out of scope."
+  },
+  {
+   "id": "s07-haken-strobl-reineker",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Exact only for time-dependent white-noise dephasing, a different (diffusive) model; static disorder cannot be put in this form."
+  },
+  {
+   "id": "s07-moix-khasin-cao-scaling",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Heuristic scaling for HSR dephasing + static disorder in 1D/tubes; requires dynamic dephasing and gives no controlled value for the dephasing-free 2D quantity."
+  },
+  {
+   "id": "s07-enaqt-static-plus-dynamic",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Disorder plus pure dephasing on small networks; the static-disorder part is plain sampling (M01), the dephasing is not in the benchmark."
+  },
+  {
+   "id": "s07-heom-static-disorder",
+   "status": "tried",
+   "by": [
+    "M10",
+    "M01"
+   ],
+   "reason": "Sampling/quadrature over static offsets is MC and Smolyak/collocation in M10 (and M01); the HEOM bath part does not apply."
+  },
+  {
+   "id": "s07-augmented-space-quadrature",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M10"
+   ],
+   "reason": "Purification/ancilla with Gauss quadrature is M09 (ancilla) and the sparse-grid quadrature of M10."
+  },
+  {
+   "id": "s07-quenched-as-environment",
+   "status": "context",
+   "by": [
+    "M09"
+   ],
+   "reason": "Conceptual dictionary (static bath = delta at zero frequency); concrete content is M09."
+  },
+  {
+   "id": "s07-moment-generating-closure",
+   "status": "tried",
+   "by": [
+    "M04",
+    "M09"
+   ],
+   "reason": "Equation-of-motion hierarchy for E[V^k rho] and moment-matching Taylor equality is the exact averaged Taylor series (M04) and truncated chaos hierarchy (M09)."
+  },
+  {
+   "id": "s07-qdrift-random-compiler",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Bounds concern random product formulas with fresh randomness per step; static disorder is frozen, so the second-moment argument does not transfer. Weak-disorder second-moment control is already in M05/M08 remainders."
+  },
+  {
+   "id": "s07-random-product-diamond-bounds",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Matrix concentration for independent random factors in time; single-sample vs mean concentration for our problem is already provided by Hoeffding/Bernstein in M01."
+  },
+  {
+   "id": "s07-randomized-compiling-twirling",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Group/design twirling; iid lattice disorder has no such symmetry."
+  },
+  {
+   "id": "s07-random-sum-gue-unitary-design",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field random matrix ensembles (GUE/designs), not local lattice disorder."
+  },
+  {
+   "id": "s07-peetz-convex-unitary-simulation",
+   "status": "tried",
+   "by": [
+    "M01"
+   ],
+   "reason": "Sampling unitaries from the mixture with Hoeffding error is plain MC (M01); the quantum-circuit execution is not simulated."
+  },
+  {
+   "id": "s07-self-averaging-random-quench",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-dependent piecewise random quenches, not static disorder."
+  },
+  {
+   "id": "s07-butz-dynamical-self-averaging",
+   "status": "context",
+   "by": [
+    "M07"
+   ],
+   "reason": "Theorem on kinetic-scaling self-averaging on Z^3 in L^r(P); no explicit rates, other dimension; knowledge only (kinetic limit examined in M07)."
+  },
+  {
+   "id": "s07-self-averaging-numerical-many-body",
+   "status": "context",
+   "by": [],
+   "reason": "Numerical observations on many-body non-self-averaging; supplies caution on variance only."
+  },
+  {
+   "id": "s07-frenkel-cpa-spectra",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M21"
+   ],
+   "reason": "CPA for the averaged resolvent with Fourier transform to time is M06; cluster version in M21; ladder corrections for two-particle quantities also in M06."
+  },
+  {
+   "id": "s07-spin-bath-exact-averaging",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Closed form requires rotational invariance of central-spin couplings; lattice Anderson has no such invariance."
+  },
+  {
+   "id": "s07-hierarchy-negative-knowledge-memory",
+   "status": "context",
+   "by": [
+    "M08"
+   ],
+   "reason": "Notes that TCL generators of averaged channels can be singular; supported by M08 positivity-violation finding, no method."
+  },
+  {
+   "id": "s08-augmented-space",
+   "status": "tried",
+   "by": [
+    "M09"
+   ],
+   "reason": "Mookerjee augmented space = Legendre chaos / ancilla of M09; doubled-space extension for |psi|^2 included there."
+  },
+  {
+   "id": "s08-augmented-space-recursion",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M03"
+   ],
+   "reason": "Haydock recursion with terminator (M03) combined with the augmented-space truncation and exact moments (M09); symmetry-reduced Krylov is an efficiency detail."
+  },
+  {
+   "id": "s08-tca",
+   "status": "tried",
+   "by": [
+    "M21",
+    "M06"
+   ],
+   "reason": "Travelling cluster / cluster CPA covered by molecular CPA and DCA in M21 and single-site CPA in M06."
+  },
+  {
+   "id": "s08-paredes-ancilla",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M20"
+   ],
+   "reason": "Ancilla superposition of realisations is M09 (purification) with MPS/TT compression in M20."
+  },
+  {
+   "id": "s08-purification-mbl",
+   "status": "tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "Purification MPS for disorder averaging evaluated within M20 (TT/MPS of ancilla state); infinite-chain translation-invariant iTEBD is 1D only."
+  },
+  {
+   "id": "s08-hubig-ipeps",
+   "status": "partly-tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "M20 used TT/MPS, tree networks and low-rank compression but not 2D PEPS/iPEPS for the ancilla state; a translation-invariant iPEPS with one ancilla per site in the one-particle sector is the untried ingredient. Expect entanglement growth to limit it to short times and no rigorous control.",
+   "priority": "medium"
+  },
+  {
+   "id": "s08-replica-doubled-ancilla",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M15"
+   ],
+   "reason": "Doubled (Liouville) augmented-space representation is what M09 and the forward/backward path pair of M15 use."
+  },
+  {
+   "id": "s08-noisy-vs-static-lindbladian",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Lindblad closure holds only for temporally white noise; static disorder does not close (the memory is what M08 truncates)."
+  },
+  {
+   "id": "s08-influence-matrix-floquet",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Temporal-MPS influence matrix as fixed point of a space-transfer matrix needs 1D/quasi-1D Floquet structure; the 2D problem has no such transfer geometry (influence functional idea itself is in M15)."
+  },
+  {
+   "id": "s08-space-time-duality-sff",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Exact only at self-dual/dual-unitary kicked Ising points; no analogue for Anderson hopping."
+  },
+  {
+   "id": "s08-floquet-noisy-averaging",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Averaging over temporally uncorrelated random gates / large-q Floquet stat-mech; not static single-particle disorder."
+  },
+  {
+   "id": "s08-dual-unitary-exact-correlators",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Dual-unitary 1+1D brickwork circuits, measure-zero class, not a lattice Hamiltonian."
+  },
+  {
+   "id": "s08-disorder-free-localization",
+   "status": "context",
+   "by": [
+    "M09"
+   ],
+   "reason": "Phenomenon: gauge-sector sum equals binary disorder average; computing it is the sampling or ancilla method already done (M01, M09 Bernoulli)."
+  },
+  {
+   "id": "s08-exhaustive-enumeration",
+   "status": "tried",
+   "by": [
+    "M10",
+    "M14",
+    "M09"
+   ],
+   "reason": "Finite weighted sum over discrete configurations / per-site quadrature appears in M09 (Bernoulli), M10 (quadrature/sparse grids) and exact cluster sums in M14."
+  },
+  {
+   "id": "s08-nlce-disorder",
+   "status": "partly-tried",
+   "by": [
+    "M14"
+   ],
+   "reason": "M14 ran NLCE only to 4-site clusters and nested squares; the untried ingredient is single-particle ED of large rooted clusters (tens to hundreds of sites, cheap in the one-particle sector) with per-cluster disorder averages and Euler/Wynn resummation, tested for convergence in order vs t. Could show how far certified-ish cluster convergence reaches, though no rigorous error bound.",
+   "priority": "high"
+  },
+  {
+   "id": "s08-nlce-dynamics",
+   "status": "partly-tried",
+   "by": [
+    "M14"
+   ],
+   "reason": "Rooted-cluster expansion around the localised start site is the natural NLCE variant; M14 covers small rooted clusters only. Same large-cluster untried ingredient as s08-nlce-disorder; adds little beyond it.",
+   "priority": "medium"
+  },
+  {
+   "id": "s08-moment-expansion-short-time",
+   "status": "tried",
+   "by": [
+    "M04"
+   ],
+   "reason": "Exact averaged Taylor series with explicit moments and certified remainders is M04."
+  },
+  {
+   "id": "s08-lr-local-truncation",
+   "status": "tried",
+   "by": [
+    "M11",
+    "M01"
+   ],
+   "reason": "Lieb-Robinson light-cone bounds in M11; exact-locality truncation of propagation with no finite-volume error in M01."
+  },
+  {
+   "id": "s08-hhkl-algorithm",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Quantum algorithm requiring fault-tolerant hardware; analysed not simulated."
+  },
+  {
+   "id": "s08-quantum-algo-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Ancilla amplitude estimation / randomised compilers need quantum hardware; classical equivalents (sampling, ancilla) are M01 and M09."
+  },
+  {
+   "id": "s08-trotter-error",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Commutator-scaling product-formula time stepping is the split-operator/Trotter propagator in M03; per-realisation only."
+  },
+  {
+   "id": "s08-srg-fisher",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Infinite-randomness fixed point of random 1D spin chains, low-energy; weak-disorder 2D single particle is not in its regime."
+  },
+  {
+   "id": "s08-vosk-altman-mbl-rg",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting 1D MBL dynamical RG; requires interactions and 1D."
+  },
+  {
+   "id": "s08-rsrg-x",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Excited-state SDRG for 1D random spin chains; dynamics not computed."
+  },
+  {
+   "id": "s08-flow-equation-mbl",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting MBL l-bit flow; for the quadratic problem the flow is exactly diagonalisation (M02) per sample."
+  },
+  {
+   "id": "s08-lbit-construction",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "MBL l-bits needing interactions; non-interacting l-bits are Anderson eigenstates (M02)."
+  },
+  {
+   "id": "s08-forward-approximation",
+   "status": "tried",
+   "by": [
+    "M14",
+    "M16"
+   ],
+   "reason": "Forward-scattering leading orders of the locator expansion in M14; Bethe/ACAT recursion in M16."
+  },
+  {
+   "id": "s08-sd-tensor-network-mbl",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D interacting chains with per-sample TN; for 2D single-particle sampling ED/Chebyshev is cheaper (M01)."
+  },
+  {
+   "id": "s08-dqt-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Typicality replaces an infinite-temperature trace; the benchmark starts from a single fixed site so there is no trace to stochastically estimate."
+  },
+  {
+   "id": "s08-syk-kadanoff-baym",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Large-N all-to-all exact averaging; no spatial structure."
+  },
+  {
+   "id": "s08-spin-glass-dynamics",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field p-spin dynamics; not finite-dimensional lattice."
+  },
+  {
+   "id": "s08-dmft-disorder",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "Statistical DMFT / Bethe-lattice cavity covered by M16 (also typical-medium)."
+  },
+  {
+   "id": "s08-rare-region-dyn",
+   "status": "context",
+   "by": [
+    "M22",
+    "M10"
+   ],
+   "reason": "Rare-region/Griffiths tail phenomenon for averages near MBL; relevant knowledge for long-time tail (Mott resonances in M22, resonance stratification in M10)."
+  },
+  {
+   "id": "s08-experiment-programmable-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experiments; nothing to compute."
+  },
+  {
+   "id": "s08-hastings-koma-clustering",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Gap assumption fails for Anderson; ground-state correlations only."
+  }
+ ]
+}

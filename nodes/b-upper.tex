@@ -1,0 +1,88 @@
+\nodehead{b-upper}{Box fractional-moment contraction and upper bound on the plateau}{accepted}{\nref{b-inputs}, \nref{in-fm}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S2, steps 1--7, display (2); the one-page text, lines 3--9}{REVIEW10, table rows A and A-upper: ``Correct as written''; \S1 lines 14--49}{identities of the elimination and of the two-cut expansion verified exactly on an open $7\times5$ patch by the referee and on a $6\times3$ patch by the author (REPORT10 \S4.8; REVIEW10 \S7); every estimate is analytic}
+\begin{statement}
+Let $0<h\le\exp[-\exp(10000)]$, that is $\ell\ge\ee^{10000}$, and put $p=\ell^{1/8}$, $m=\lfloor p\rfloor$, $M=1/\sqrt{2\pi}$, $\delta=\ell^{-2}$, $s=1-\delta$, $C=4\ell^2$; then $c_s\le C$ and $h^s=h\ee^{1/\ell}$. Energies are in $\sigma$-units, hopping entries are $-h$, and $G(E)$ is a real resolvent. Index $0$ denotes the site $o$.
+\begin{enumerate}
+\item[(a)] \emph{Box estimate.} Let $x$ be a site and intersect the square of radius $m$ about $x$ with any deterministic induced subgraph. For every inner boundary site $u$ of the geometric square and all real $E$ the real resolvent of this intersection satisfies
+\begin{equation*}
+ \E\abs{G_{xu}(E)}^s\le\ell^6\base^m. \tag{1}
+\end{equation*}
+Missing sites give zero.
+\item[(b)] \emph{Two-cut expansion.} In an arbitrary finite induced graph $\Omega$ let $B_0=\Omega\cap B_m(x)$, $B_1=\Omega\cap B_{m+1}(x)$ (squares) and $\Omega'=\Omega\setminus B_1$. For $y\in\Omega'$, $G^\Omega_{xy}$ is a sum of terms
+\begin{equation*}
+ h^2\,G^{B_0}_{xu}\,G^{\Omega}_{u'w}\,G^{\Omega'}_{w'y} \tag{2}
+\end{equation*}
+over oriented edges $u\to u'$ leaving $B_0$ and $w\to w'$ leaving $B_1$; $u',w$ both lie in the intermediate layer. Conditional on the rest, $\E_{u',w}\abs{G^\Omega_{u'w}}^s\le2C$.
+\item[(c)] \emph{Weighted bound and conclusion.} Put $\theta=-\log\base-20\log\ell/(m+2)$; then $\theta>0$. Weight endpoints by $\ee^{\theta\abs{y_1-x_1}}$. For the sum over $y\in\Omega'$, the coefficient multiplying the maximal weighted susceptibility in a smaller graph is at most
+\begin{equation*}
+ [8(m+2)+4]^2\,2C\,h^{2s}\ell^6\base^m\ee^{\theta(m+2)}\le\ell^{15}\base^{m+2}\ee^{\theta(m+2)}\le\ell^{-5}. \tag{3}
+\end{equation*}
+The local terms inside $B_1$ have bounded total $(2m+3)^2\,2C\,\ee^{\theta(m+1)}$, and induction on the volume bounds the susceptibility uniformly by twice this local constant. With $K=4h+\sqrt{2\theta d}$, the half-plane plateau $Q_d(\infty)$ is at most a fixed $h$-dependent constant times $(1+K)\ee^{-\theta d}$, uniformly in finite squares, hence on the lattice. Consequently $r_-(h)\ge\theta=-\log\base-20\log\ell/(m+2)$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Paths to the boundary: every path from $x$ to an inner boundary site $u$ of the square has length at least $m$; at length exactly $m$ it is a straight axis segment and is unique. All terms of length at least $m+1$ together cost at most $2C(4Ch^s)^{m+1}\le\base^m\ee^{-\ell/2}$.
+\pf By \nref{b-inputs} (a) (with $c_s\le C$) and a geometric sum. These estimates also bound the contribution of the long terms with any event inserted by an indicator.
+\step{1}{2} Large potentials: write $N\le(2m+1)^2$. The part where some square potential exceeds $\ell/2$ in modulus costs at most $2^{N/2}\ee^{-\ell^2/16}\,2C(4Ch^s)^m\le\base^m\ee^{-\ell/2}$.
+\pf Widen all the Gaussian densities before applying \nref{b-inputs} (a).
+\step{1}{3} Large energy: for $\abs E>\ell$ on the complementary cube, $\abs{G_{xu}}\le(4/\ell)(8h/\ell)^m$, which is sufficient for (1).
+\pf Neumann expansion.
+\step{1}{4} Small energy: for $\abs E\le\ell$ and an intact straight segment, exclude a sea potential within $\alpha=\ee^{-\sqrt\ell}$ of $E$. The length-$m$ term on this event costs at most $2MN\alpha\,C(Ch^s)^m\le\base^m\ee^{-\sqrt\ell/2}$.
+\pf By conditional integration along the segment. If there is no straight segment, the long-path estimate of $\langle1\rangle1$ suffices on every event. The inequalities of steps $\langle1\rangle1$ to $\langle1\rangle4$ use $(m+1)\log(100\ell^3)<\sqrt\ell/10$.
+\step{1}{5} Elimination of the sea on the remaining cube, at the fixed real energy.
+\step{2}{1} The elimination gives a path matrix $(K_{ij})$ with entry errors at $i,j$ bounded by $e_0h^{\abs{i-j}}$, $e_0=2h^2(8/\alpha)^{m+3}$.
+\pf A sea bypass takes at least $\abs{i-j}+2$ hops, with absolute sum bounded by $\sum_{k\ge\abs{i-j}+2}4^kh^k\alpha^{1-k}$.
+\step{2}{2} Shears: in row $i$, subtract $K_{ij}/K_{i,i+1}$ times column $i+1$ from column $j>i+1$, with the transposed row operation. Earlier tridiagonal rows stay fixed. If the error coefficient is $e_i<1/2$, each multiplier costs at most $2e_ih^{j-i-1}$. Each of the two linear corrections to an entry $k,j$ costs at most $2e_i(2\ell+2)h^{\abs{k-j}}$, and the quadratic one costs at most $4e_i^2(2\ell+2)h^{\abs{k-j}}$.
+\pf Use $k+j-2i-2\ge\abs{k-j}$ in the trailing block.
+\step{2}{3} Thus $e_i\le e_0[40(\ell+1)]^m\le h^{3/2}$ throughout.
+\pf Since $(m+3)\log(8/\alpha)+m\log[40(\ell+1)]+\log2<\ell/2$.
+\step{2}{4} Rescaling: rescale successive coordinates, starting at $\Delta_0=1$, by $\Delta_i=h/[(-K_{i-1,i})\Delta_{i-1}]$ to restore links $-h$. Then $\abs{\log\Delta_i}\le2mh^{3/2}$. The new diagonal is $w_i-E$ with $\abs{w_i-v_i}\le20(m+1)(\ell+1)h^{3/2}$.
+\pf Steps $\langle2\rangle2$ and $\langle2\rangle3$.
+\step{2}{5} At fixed sea the change in the segment variables is triangular with positive slopes $\Delta_i^2$; solving in increasing order gives injectivity on the cube.
+\pf Column $i$ before rescaling equals its original column plus earlier columns, with coefficients using potentials strictly earlier than $i$; the link used for its rescaling also has this property.
+\step{2}{6} The physical resolvent element is $\Delta_mG^{\rm chain}_{0m}(w;E)$.
+\pf For the inverse matrix, the two physical endpoint rows of the congruence on the path block are the endpoint rows times $1,\Delta_m$; their components on the eliminated block are zero.
+\step{2}{7} The Jacobian, the Gaussian density ratios at all $m+1$ sites and $\abs{\Delta_m}^s$ together cost at most $2$. We may enlarge the image to $\abs{w_i}\le\ell$.
+\pf By the bounds just given and $\abs{v_i}\le\ell/2$.
+\qedstep{1}
+\pf The congruence of $\langle2\rangle1$--$\langle2\rangle6$ is the small-block congruence of REPORT9 \S2, rederived here for this real resolvent observable.
+\step{1}{6} The isolated-chain integral (used only inside (1)).
+\step{2}{1} Take the forward solution at $E$ with $u_{-1}=0$, $u_0=1$ and write $r_i=u_i/u_{i-1}=\pm\ee^{y_i}$, $1\le i\le m$. The first $m$ potentials equal $E+h(r_i+1/r_{i-1})$, omitting the reciprocal for $i=1$. Their log-coordinate Jacobian is $h^m\abs{u_m}$.
+\pf Forward recursion of the chain equation.
+\step{2}{2} By the endpoint cofactor, $\abs{G_{0m}}=\abs{u_m}^{-1}\abs{w_m-E-h/r_m}^{-1}$.
+\pf Endpoint cofactor of the chain matrix.
+\step{2}{3} Integrate the last potential at cost $C$. Bound the other densities by $M$ but keep $\abs{r_i+1/r_{i-1}}\le\beta=2\ell/h$. What remains is bounded by $C(2Mh)^m$ times the largest log integral of $\ee^{\delta\sum y_i}$ on any sign sheet.
+\pf This step keeps the pole and its neighbour in the same integral.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{7} Paired ratios: put $\mathcal D=\log(2\beta)$ and $g=2\mathcal D\ee^{\delta\mathcal D}$. Then the log integral of step $\langle1\rangle6$ is at most $(1+1/\delta)g^m(1+16/g^2)^m$.
+\step{2}{1} If $1/\abs{r_i}>2\beta$ for $i<m$, or $\abs{r_{i+1}}>2\beta$, the paired magnitudes $\varphi=1/\abs{r_i}$, $\psi=\abs{r_{i+1}}$ satisfy $\abs{\psi-\varphi}\le\beta$. On this event both exceed $\beta$ and their ratio lies in $[1/2,2]$. The pairs are disjoint.
+\pf Constraint $\abs{r_{i+1}+1/r_i}\le\beta$ of $\langle1\rangle6$.
+\step{2}{2} The log integral of each pair, with its weight $(\psi/\varphi)^\delta$, is at most $16$.
+\pf For instance integrate twice over $\varphi>2\beta$ the area bound $\int(\dd\varphi/\varphi)\log[(\varphi+\beta)/(\varphi-\beta)]\le4$, and allow the weight $2$.
+\step{2}{3} Every other coordinate costs at most $g$, except that the unpaired last coordinate may range down to $-\infty$ at additional cost at most $1/\delta$.
+\step{2}{4} Summing over pair positions gives at most $(1+1/\delta)g^m(1+16/g^2)^m$.
+\pf By $\langle2\rangle1$--$\langle2\rangle3$.
+\step{2}{5} Since $g/(2\ell)\le\exp(5\log\ell/\ell)$, the two factors raised to power $m$, after taking out $(2\ell)^m$, cost at most $2$.
+\qedstep{1}
+\pf Including the elimination step $\langle1\rangle5$ and the discarded contributions of $\langle1\rangle1$--$\langle1\rangle4$ this proves (1).
+\step{1}{8} The two-cut expansion (2).
+\pf Apply the resolvent identity at both cuts. This identity follows by expanding first on the left at the inner cut and then on the right at the outer cut.
+\step{1}{9} The bound $\E_{u',w}\abs{G^\Omega_{u'w}}^s\le2C$ and the factorization.
+\pf Conditional on the rest, for distinct sites fix the difference of the two Gaussians. Their mean, independent of the difference, has variance $1/2$; the real two-site Schur complement has the form of this scalar times identity plus a fixed real symmetric matrix. The spectral resolution, subadditivity and splitting the scalar integral at one give the bound. Coincident sites use the one-site estimate. After this integration the two remaining factors live in independent volumes.
+\step{1}{10} Weighted susceptibility: (3) holds.
+\pf Each square cut has at most $8(m+2)+4$ edges, and $\abs{w'_1-x_1}\le m+2$. This is the finite-volume fractional-moment criterion needed here, proved directly; it is of the Aizenman--Schenker--Friedrich--Hundertmark type (\nref{in-fm}).
+\step{1}{11} Volume induction.
+\pf The local terms inside $B_1$ have bounded total $(2m+3)^2\,2C\,\ee^{\theta(m+1)}$, using the same two-site averaging. Induction on volume bounds the susceptibility uniformly by twice this local constant.
+\step{1}{12} The half-plane plateau.
+\pf Apply \nref{b-inputs} (b) with $\abs{\sum hG}^s\le h^s\sum\abs G^s$ at the at most four source neighbours, and use $K=4h+\sqrt{2\theta d}$. The half-plane plateau is at most a fixed $h$-dependent constant times $(1+K)\ee^{-\theta d}$, uniformly in finite squares, hence on the lattice by \nref{b-inputs} (c).
+\qedstep{1}
+\pf (1) is step $\langle1\rangle7$, (2) is $\langle1\rangle8$, (3) and the rest of (c) are $\langle1\rangle9$--$\langle1\rangle12$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Both the two-cut identity (with distinct and coincident middle sites) and the path congruence with triangular slopes and inverse endpoint factor were verified in exact rational arithmetic on a $7\times5$ open patch by the referee, and the algebra of REPORT10 \S4 on a $6\times3$ patch by the author. These are identities on small patches; they are not evidence about the inequalities, which are analytic. The referee checked the inequalities by hand: the coefficient in (3) with $\base^{m+2}\ee^{\theta(m+2)}$ taken out is at most $7200\,\ell^{6+1/4}\le\ell^{15}$ (REVIEW10 \S1 line 47); the inequalities of $\langle1\rangle1$--$\langle1\rangle4$ have slack at $\log\ell\ge10000$ (line 16); $\log(e_0[40(\ell+1)]^m)<-3\ell/2$ and the cost of density ratios and Jacobian is at most $(4m(m+1)+2m)h^{3/2}+20(m+1)^2\ell(\ell+1)h^{3/2}<\log2$ (lines 21--31); the referee gives $\mathcal D=\ell+\log(4\ell)$, and the logarithm of the ratio of the two $m$-th-power factors to $(2\ell)^m$ is at most $m(5\log\ell/\ell+4/\ell^2)<\log2$ (line 43).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The factor $4M$ per lattice step (per site $2Mh\cdot2\ell$) comes from retaining the joint constraint on two consecutive ratios. The weaker scalar-pivot envelope of REPORT8 F3 (\nref{k-weak-tail}) uses only one-pivot conditional tails and gives $2eM$; REVIEW10 line 43 confirms this comparison. The phrase ``maximal weighted susceptibility in a smaller graph'' is the report's own (\S2.7); the report gives no displayed definition of it, and REVIEW10 \S1 line 49 only calls $C_h'$ ``the uniform susceptibility bound''. The statement therefore uses the phrase undefined. The conclusion $r_-\ge\theta$ is the left inequality of \nref{b-bracket} (1). The congruence of $\langle1\rangle5$ is the small-block congruence of \nref{w-congruence} (REPORT9 \S2). Conclusion (c) is an estimate at each fixed $h$ in the stated range, with a constant depending on $h$.
+\end{remark}

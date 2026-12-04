@@ -1,0 +1,40 @@
+\nodehead{h-spatial}{Explicit spatial constants and uniform-in-time confinement}{accepted}{\nref{h-certificate}, \nref{h-criterion}, \nref{s-threshold}, \nref{s-remainder}, \nref{s-rate}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S3 steps 1 and 2, displays (5) and (6) (lines 82 to 94)}{REVIEW4 \S1, paragraphs ``Spatial constants'' (lines 39 to 41) and verdict row 7: ``Correct as written''}{none: no numerical computation beyond the certificate of \nref{h-certificate}}
+\begin{statement}
+Let $s=6/7$, $c=\E\abs v^{-s}$, and let $\alpha(h)$, $\Gamma_h=ch^s/\alpha(h)$ be the edge weight and first-hop factor (4) of \nref{h-certificate}, built from a certified row of the table there; let $\mu=2.693851$ and suppose $\nu=\mu\alpha(h)<1$, which holds for $\sigma/J\ge11.85$. Put $\theta=-\log\nu$ and $S=4\cdot3^{51}/(1-\nu)$. Let $C_h=3\norm\rho_\infty+2h\norm{\rho'}_\infty$, $K>4h$, and let $L\ge0$, $R\ge0$, $d=R+1$.
+
+\textbf{(a)} The unrestricted susceptibility (sum of $\alpha(h)^{\abs\gamma}$ over the vertex-self-avoiding paths $\gamma$ from a site) is at most $S$ (the path sum of (2) of \nref{h-criterion} with $\alpha(h)$ in place of $\alpha_*$), and the endpoint sum at distance at least $d$ is at most $S\ee^{-\theta d}$.
+
+\textbf{(b)} The error of the finite-square plateau (the sum over finite connected sets in $B_L$ of \nref{s-remainder}) for any site projection, or its complement, is at most
+\[
+ 4\ee^{-(K-4h)^2/2}+2KC_hh^{s/2}S\sqrt{2\Gamma_hc(8L+4)}\,\ee^{-\theta L/2}.\tag{1}
+\]
+With $K=4h+\sqrt{\theta L}$ the finite-square integral, or equivalently its exact finite connected-set sum, is an exponentially convergent approximation.
+
+\textbf{(c)} With $K=4h+\sqrt{2\theta d}$,
+\[
+ \sup_{t}P_R(t)\le\mathcal U\ee^{-\theta d/2},\qquad\mathcal U=4\rho(0)\Gamma_hS(4h+1)+4.\tag{2}
+\]
+The same holds on every finite patch, and the infinite-volume root measure is pure point throughout this range.
+\end{statement}
+\begin{proof}
+\step{1}{1} The suffix supersolution bound: unrestricted susceptibility at most $S$, endpoint sum at distance $\ge d$ at most $S\ee^{-\theta d}$.
+\pf The previously refereed suffix supersolution has entries between $1$ and $3^{36}$ and transfer norm at most $\mu$ in that weight (\nref{s-threshold}). A path through its first 15 edges has at most $4\cdot3^{14}$ possibilities. Bounding also the shorter paths gives at most $4\cdot3^{51}\mu^n$ walks of length $n$. Consequently the unrestricted susceptibility is at most $S$ and the endpoint sum at distance at least $d$ is at most $S\ee^{-\theta d}$. The deliberately large prefactor avoids a new walk enumeration.
+\step{1}{2} Substitution into REPORT2 (5) to (7) (\nref{s-remainder} (5), (6) and \nref{s-rate} (1)).
+\pf Substitute $X=S$ and $D_d=\Gamma_hS\ee^{-\theta d}$ into the estimates of \nref{s-remainder} (the finite-square plateau error) and \nref{s-rate} (the time-uniform escape bound), with the column sum bounded by $cS$. The cavity response starts with a bare hop and a Green column, which accounts for $\Gamma_h$ (\nref{h-certificate}). These substitutions use only the two separate fractional-moment estimates in the original Cauchy--Schwarz argument, permitting all boundary correlations.
+\step{2}{1} (1) holds.
+\pf Insert the substitution in the error bound $4\ee^{-(K-4h)^2/2}+2KC_hh^{s/2}\sqrt{2D_L(8L+4)cX}$ of \nref{s-remainder}; with $D_L=\Gamma_hS\ee^{-\theta L}$ and $X=S$ the second term is the second term of (1). Taking $K=4h+\sqrt{\theta L}$ gives a polynomial in $L$ times $\ee^{-\theta L/2}$; the shell sums converge absolutely by taking differences of consecutive square partial sums.
+\step{2}{2} (2) holds.
+\pf Square the sum of the two square roots in the bound $\sup_tP_R(t)\le[\sqrt{2K\norm\rho_\infty D_d}+\sqrt2\ee^{-(K-4h)^2/4}]^2$ of \nref{s-rate} with $K=4h+\sqrt{2\theta d}$ and use $\sqrt{2y}\,\ee^{-y/2}\le1$. Squaring costs the factor two on each squared term. The first term is bounded by $4\rho(0)(4h+\sqrt{2\theta d})\Gamma_hS\ee^{-\theta d}\le4\rho(0)\Gamma_hS(4h+1)\ee^{-\theta d/2}$ and the second by $4\ee^{-\theta d}\le4\ee^{-\theta d/2}$. Here the $t$ of the report on the right of (2) denotes the spatial rate $\theta=-\log\nu$.
+\step{2}{3} The statement for every finite patch, and pure point type.
+\pf The same proof holds on every finite patch. Uniform escape tightness and the Ces\`aro identity imply expected pure point root mass one, hence almost surely pure point root mass one; the countable site basis and translation invariance give full pure point type.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (a), (b), (c).
+\end{proof}
+\begin{remark}
+\emph{Assembled.} For the proof the report says only: ``Substitute $X=S$ and $D_d=A_hSe^{-td}$ into REPORT2 (5)--(7), with the column sum bounded by $cS$'', and ``This follows by squaring the sum of the two square roots in REPORT2 (7) and using $\sqrt{2y}e^{-y/2}\le1$''. The explicit arithmetic of steps $\langle2\rangle1$ and $\langle2\rangle2$ (the two REPORT2 bounds with the substituted quantities, the factor two from squaring, the resulting factors) is assembled from the REPORT2 displays (\nref{s-remainder} (6), \nref{s-rate} (1)) and from the referee's account (REVIEW4 lines 39 to 41: ``Squaring costs the factor two on each squared term''); the report does not display it.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement concerns the range $\sigma/J\ge11.85$ in which $\nu<1$ is certified by \nref{h-certificate}. At $\sigma/J=21$ the report notes that the simple count $4\cdot3^{n-1}$ of walks permits $\nu=3\alpha$ and $S=4/[3(1-\nu)]$ (\nref{h-time}). The time-uniform bound (2) holds for every time $t$ and is for a square of radius $R$ with $d=R+1$. The sentence on pure point type is a consequence stated in the report; the justification above is the referee's reading of it (REVIEW4 \S1, line 41).
+\end{remark}

@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\id}[1]{\texttt{#1}}
+\title{The disorder-averaged channel on the square lattice:\\ summary of the current state}
+\author{}\date{Version 1, 4 December 2026}
+\begin{document}\maketitle
+
+\noindent This is a short account for a reader new to the project. The full record, with every
+statement, proof and status, is \texttt{paper/paper.pdf}. Names in typewriter face, such as
+\id{s-coefficient}, are the identifiers of results there and in \texttt{dag.md}.
+
+\section*{Main results at a glance}
+\emph{Setting.} A particle hops on the square lattice $\Z^2$ with amplitude $J$ in a random
+potential: $H=-JA+\sigma\,\mathrm{diag}(v)$, where $A$ is the adjacency matrix and the $v_x$ are
+independent standard Gaussian variables. It starts at the origin $o$. Averaging its state over
+the potential gives a quantum channel; its simplest observable is the \emph{escape probability}
+$P_R(t)$, the averaged probability of finding the particle outside the square of radius $R$
+centred at $o$. A bar denotes the average over the time window $[0,T]$. Throughout,
+$h=J/\sigma$ (small $h$ is strong disorder), $\ell=\log(1/h)$, $M=1/\sqrt{2\pi}$, $d=R+1$ is the
+distance from the origin to the nearest site outside the square, and $Q_d$ is the same
+probability for the half-plane at distance $d$ in place of the outside of the square.
+
+\begin{description}[leftmargin=1.5em]
+\item[R1 (the plateau).] At every disorder $\bar P_R(T)$ converges as $T\to\infty$ to a plateau
+$P_R(\infty)$, equal to one minus the weight that the eigenvectors of $H$ give to the sites of the
+square. For each fixed $d$, as $h\to0$,
+$P_{d-1}(\infty)=4C_dh^d\ell^{d-1}[1+O_d(\ell^{-1/4})]$ with an explicit number $C_d$ (a finite
+alternating sum), which grows like $\sqrt{3\pi/8}\,(8/\pi)^{d/2}d^{-2}$. (\id{s-series},
+\id{s-distance}, \id{s-coefficient})
+\item[R2 (confinement with explicit constants).] For $\sigma/J\ge11.85$,
+$\sup_tP_R(t)\le\mathcal U\,\nu^{d/2}$ with explicit numbers $\mathcal U$ and $\nu<1$, on the
+lattice and on every finite patch. The certificate is a finite computation in exact arithmetic.
+(\id{h-criterion}, \id{h-certificate}, \id{h-spatial})
+\item[R3 (logarithmic time law).] Let $\tau=\log(JT)/\ell$. For fixed $d\ge2$ and fixed $\tau$, as
+$h\to0$, the fraction of the plateau reached in the window $T$ tends to an explicit piecewise
+polynomial in $\tau$, the ratio of two volumes. At distance two, whenever $h\to0$ and $JT\to\infty$, the window-averaged escape is asymptotic
+to $(4/\sqrt3)\,h^2\log\min\{JT,1/h\}$. (\id{l-axial}, \id{l-volume}, \id{l-two}, \id{c-log})
+\item[R4 (bridge-range law).] Uniformly for $h\le\exp(-e^{10000})$, $2\le d\le\ell^{1/1000}$ and
+$0\le\log(JT)/\ell\le d$, the half-plane plateau and its window averages agree with explicit
+expressions up to an error $\ell^{-1/20}$ relative to the explicit plateau. As $d\to\infty$ in this range the fraction reached at
+$\log(JT)=\xi\,\ell\sqrt d$ tends to $F(\sqrt3\,\xi/2)$, where $F$ is the distribution function of
+the range of a Brownian bridge; half of the plateau is reached at $\xi\approx1.413$. The explicit
+expression for the plateau is wrong by a factor exceeding $1.0004$ at $d=\lfloor\ell/100\rfloor$.
+(\id{w-window}, \id{w-crossing}, \id{w-correction}, \id{g-joint})
+\item[R5 (spatial rate at fixed disorder).] For each fixed $h\le\exp(-e^{10000})$ the lower and
+upper limits of $-d^{-1}\log Q_d(\infty)$ as $d\to\infty$ lie between
+$-\log(4Mh\ell)-20\log\ell/(m+2)$ and $-\log(4Mh\ell)+10\,\ell^{-1/4}$, where
+$m=\lfloor\ell^{1/8}\rfloor$. That the two limits agree is not proved. (\id{b-bracket})
+\item[R6 (the rate depends on the window).] Fix $0<u<v$. Under a still smaller threshold on $h$,
+which depends on $u$ and $v$, for every $u\le\tau\le v$ the same two limits for the window average
+at $JT=d\,h^{-\tau}$ lie within $\ell^{-1/64}$ of $-\log(4Mh\ell)+\kappa(\tau)$. (This $\tau$ is
+$\log(JT/d)/\ell$; it differs from the $\tau$ of R3 by $\log d/\ell$.) Here $\kappa(\tau)>0$ is minus the logarithm of the top eigenvalue
+of an explicit integral kernel; $\kappa(\tau)=-\log(\tau/\pi)$ for $\tau\le1$ and
+$\kappa(\tau)\sim2\pi^2/(3\tau^2)$ for large $\tau$. (\id{t-rate}, \id{t-kernel}, \id{t-wall})
+\item[R7 (every disorder).] With no smallness assumption: the expected absolute value of the
+interference between the parts of the spectrum below and above a fixed energy, in the window
+average of a real projection, is at most $\frac{w}{2T}[2+\log(T/w)]$ for $T\ge w=M/\sigma$; the plateau at a single site at distance $d$ is $O_h(1/d)$; a Fermi
+projection has an averaged spatial tail of order at most $1/r$; the entropy of the averaged state
+is at most $2\log(3+2J\abs t)+2\sqrt2$. (\id{k-cut}, \id{k-plateau}, \id{k-fermi-tail},
+\id{k-entropy})
+\end{description}
+
+\emph{What is not achieved.} The project's target (its ``north star'') is the whole curve
+$t\mapsto P_R(t)$ at $\sigma=2.309\,J$, $R=10$ to within $0.01$, with a proof. At that point the
+proved interval for the plateau is $[1.10\cdot10^{-15},\,0.99999750]$ (\id{h-floor},
+\id{h-return-upper}); sampled values on finite patches are $0.33$ to $0.42$. R1 and R3 are
+limits as $h\to0$ with no explicit range of $h$; R4 to R6 hold for $h\le\exp(-e^{10000})$ or
+smaller, far beyond any disorder that can be simulated. The sampled data at $\sigma/J\le6$ do
+not show the time law R4 (\id{n-exp1}).
+
+\emph{How sure we are.} Each of R1 to R7 was written by one AI model (\texttt{gpt-6.2-astra})
+and accepted by a different one acting as referee (\texttt{gpt-6.2-sol}); where the referee
+required repairs, they are applied. Of the 132 results in the record, 91 have
+this status; for 6 of them an identity or a constant was also reproduced by exact or closed-form
+computation. The record was then transcribed into a common notation by a third model, and each
+transcription was compared with its source by a further agent, which corrected nine errors that
+changed the mathematics (none in a formula, threshold or number quoted above). The
+referee read the source reports, not the transcriptions. \textbf{No human mathematician has
+checked any proof.} The thresholds are absurdly small and the constants are far from optimal;
+they are what the proofs give. Several of the inputs taken from the literature were not checked
+against their sources; each says how far it was checked.
+
+\section{The question}
+For a single potential the evolution $e^{-itH}$ is unitary. The disorder average
+$\Phi_t(\varrho)=\E[e^{-itH}\varrho\,e^{itH}]$ is a channel, and the averaged population at a site
+$x$ of a particle launched at $o$ is $p_t(x)=\E\abs{\langle x,e^{-itH}o\rangle}^2$. The first
+phase of the project compared 29 known methods for computing such quantities against sampled
+reference data (for a uniformly distributed potential) and found no method without sampling that
+is accurate at intermediate disorder and long times. The second phase, summarised here, uses a
+Gaussian potential only and studies the long-time behaviour analytically.
+
+\section{What the results say}
+\emph{The limit.} The time average of $p_t(x)$ converges to the part of the spectral measure
+carried by eigenvalues. So the plateau is a property of eigenvectors, and the approach to it is
+a question about pairs of levels with small gaps.
+
+\emph{Strong disorder, fixed distance.} Roughly: to reach a site at distance $d$ the particle
+must make $d$ hops, each costing a factor $h$; each of the $d-1$ intermediate sites may be nearly
+resonant, and the sum over how nearly gives a factor $\ell$ for each of them. Hence
+$h^d\ell^{d-1}$. The
+coefficient $C_d$ is an explicit constant times the volume of the set of exponents that the
+elimination of the intermediate sites allows.
+
+\emph{Time.} The same exponents determine how weakly the two ends of the path are coupled, and
+therefore how long one must wait before a given configuration contributes: the waiting time is a
+power of $1/h$. This is why the natural clock is $\tau=\log(JT)/\ell$, and why the plateau is
+approached extremely slowly. At distance $d$ the relevant exponent is the range of a random path
+with $d$ steps, which for large $d$ is the range of a Brownian bridge, of order $\sqrt d$: half of
+the plateau is reached when $\log(JT)\approx1.41\,\ell\sqrt d$. This is proved only when the
+distance is small compared with a power of $\ell$.
+
+\emph{Fixed disorder.} If $h$ is fixed and $d\to\infty$ the previous arguments do not apply: the
+losses of the method grow with $d$ against a fixed gain, and the detours from the straight path
+multiply. Two separate constructions give an upper
+and a lower bound on the rate of decay which agree as $h\to0$ but not at any fixed $h$ (R5). With
+a time window the same constructions give R6: at the window $JT=d\,h^{-\tau}$ the rate is the
+same leading term plus an explicit excess $\kappa(\tau)>0$, which decreases as $\tau$ grows.
+
+\emph{Every disorder.} The bounds R7 hold without restriction. They do not narrow the proved
+interval for the plateau at the benchmark.
+
+\section{What is open, and what failed}
+The record lists nine open problems. The main ones: a localisation criterion that works at
+intermediate disorder (the certified one stops at $\sigma/J=11.85$ and provably cannot be
+verified at $8$ in its present form); an estimate, uniform in the volume, for pairs of levels
+with a small gap; the existence of the spatial rate at fixed disorder; and whether the time law
+with the scale $\sqrt d$ holds at fixed disorder. Seven routes are recorded as closed, each with its
+ground (a refereed result for some; an unrefereed list of obstructions for the first; a rule of
+the project for the last two): the strong-disorder expansions at the benchmark, a supersymmetric model
+with a hard constraint and a convexity argument, scalar fractional-moment criteria at
+intermediate disorder, a bound on the plateau for each single potential, the window method at fixed
+disorder, evidence from systems of two or three sites, and certificates obtained by sampling.
+
+\section{How the record is organised}
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{paper/paper.pdf}: the canonical report. It states the headline results, explains
+how the results fit together, fixes the notation, and then prints all 132 results with their
+proofs, each with a mark that says how far it has been checked.
+\item \texttt{dag.md}: one row per result, with its dependencies and status;
+\texttt{tools/dag.py check} verifies it against the files.
+\item \texttt{dictionary.pdf}: the shared notation, each symbol with one meaning.
+\item \texttt{nodes/<id>.tex}, \texttt{reviews/<id>.md}: one result and what the referee said
+about it.
+\item \texttt{theory/large\_t/REPORT*.md}, \texttt{REVIEW*.md}: the source reports and the referee
+reports, unchanged. Where a node file and its source differ, the source is authoritative.
+\item \texttt{consolidation/}: how the record was made: the translation of each report's notation,
+the transcription audits, the comparison of the paper's prose with the results, the log of
+changes of status.
+\item \texttt{paper/LEDGER.md}: each assertion of the paper's prose with the results that support
+it.
+\end{itemize}
+
+\end{document}

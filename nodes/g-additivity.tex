@@ -1,0 +1,67 @@
+\nodehead{g-additivity}{Additivity over shortest paths and shell counts}{accepted}{\nref{g-window}, \nref{g-companion}, dictionary}
+\units{both: energies in $\sigma$-units, windows through $JT$}
+\provenance{REPORT7 \S4, items 1--5, lines 132--142, and the ``Shape'' paragraph, line 17}{REVIEW7, table rows ``\S4.1, detours and first off-axis shell'', ``\S4.2--4, shortest-path additivity at fixed distance'', ``\S4.5, half-plane, strip, square and diamond'': correct as written; \S3 lines 59--67}{the referee's auxiliary run enumerated path counts through $d=8$, including all shortest-path landing multiplicities (\texttt{review7\_scratch/check.out}); this is a check of the counts, not of the population statements}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder, and use the notation of \nref{g-window}: $\Theta_d=h^d\ell^{d-1}$, $C_d(\tau)=k_dV_d(\tau)$. In this node $d=\abs{x}_1$ is the Manhattan distance of a landing $x$ (not its sup-norm distance), and $d\ge2$ is fixed unless said otherwise.
+
+\smallskip\noindent(a) \emph{Detour counts.} There are exactly $d(d+1)$ vertex-self-avoiding paths of length $d+2$ from $0$ to $(d,0)$. There are $2d$ plaquette substitutions of a \emph{single} horizontal bond (a strict subset of those paths for $d>1$). Each of the off-axis landings $(d,\pm1)$, at distance $d+1$, has $d+1$ shortest paths.
+
+\smallskip\noindent(b) \emph{Additivity.} For a landing $x$ with $\abs{x}_1=d$ let $m_x=\binom d{\abs{x_1}}$, the number of shortest paths from $o$ to $x$. At a single landing the leading plateau is $m_xC_d(\infty)\Theta_d$. For the ordinary window and fixed finite $\tau\ge0$, with $JT=h^{-\tau}$,
+\[
+ \bar p_T(x)=\Theta_d\bigl[m_xC_d(\tau)+o(1)\bigr]\qquad(h\downarrow0\text{ at fixed }d,x,\tau).\tag{1}
+\]
+
+\smallskip\noindent(c) \emph{Shells.} In the setting of \nref{g-window}: for the half-plane exterior $x_1\ge d$ the sole landing at graph distance $d$ is $(d,0)$; for the strip exterior $\abs{x_1}\ge d$ there are two; for square escape there are four. Thus \nref{g-window} (1) holds for these three exteriors after dividing by $\Theta_d$, $2\Theta_d$, $4\Theta_d$, respectively. For the diamond $\abs{x}_1<d$, summing $m_x$ over the shell $\abs{x}_1=d$ gives $4\cdot2^d-4=4(2^d-1)$, subtracting double-counted axis endpoints, and farther shells are lower order at each fixed $d$. Consequently the diamond escape is
+\[
+ (4\cdot2^d-4)\,\Theta_d\bigl[C_d(\tau)+o_d(1)\bigr],\tag{2}
+\]
+and its plateau uses $C_d(\infty)$.
+
+\smallskip\noindent(d) \emph{Half-plane versus square.} At fixed $h$ and at every time, $2P_{\rm half}\le P_{\rm square}\le4P_{\rm half}$, where $P_{\rm half}=Q_d$ is the population of the half-plane $\{x_1\ge d\}$ (the same for the four half-planes, by symmetry of the mean) and $P_{\rm square}=P_{d-1}$ the escape from the centered square $B_{d-1}$; the same holds after time averaging.
+\end{statement}
+\begin{proof}
+\step{1}{1} The path counts in (a).
+\step{2}{1} Excess length two.
+\pf A path with a backward horizontal step and no vertical steps revisits a vertex. The other possibility has one up and one down step, with only east steps otherwise.
+\step{2}{2} Counting.
+\pf Choose which vertical direction comes first and the two distinct columns of the vertical steps among $0,\dots,d$. This gives $d(d+1)$ paths. There are $2d$ plaquette substitutions for a \emph{single} horizontal bond, a strict subset for $d>1$.
+\step{2}{3} The first off-axis shell.
+\pf Off-axis landings already occur at distance $d+1$ on a square side. Each of $(d,\pm1)$ has $d+1$ shortest paths.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Upper bound, sector by sector, in (b).
+\step{2}{1} Decomposition.
+\pf Reduce to a fixed box as in \nref{g-window} step $\langle1\rangle1$, increasing $L$ if $\tau>d$. Decompose $g=\sum_\gamma g_\gamma+g_{\rm long}$ by the exact depleted-resolvent expansion, the sum running over all shortest paths. Each $g_\gamma=h^d/\prod p_i^\gamma$ uses the pivots of its own path on the \emph{same graph}. The longer terms have integrated truncated moment $o(\Theta_d)$ by \nref{g-window} step $\langle1\rangle2$.
+\step{2}{2} Sectors.
+\pf On $\abs{g_{\rm long}}>\max_\gamma\abs{g_\gamma}$ this bounds the entire integrand times a fixed $m_x+1$. Else assign the point measurably to a path of maximal $\abs{g_\gamma}$, breaking ties by a fixed ordering. On its sector $\abs{g}\le(m_x+1)\abs{g_\gamma}$, so the integrable majorant of \nref{g-window} step $\langle1\rangle3$ applies in that path's own coordinates. Losing a log for a large pivot and removing energy tails work sector by sector.
+\step{2}{3} Bypasses.
+\pf Align indices along one such monotone path. The path distance between its indices $i,k$ equals their Manhattan distance $\abs{k-i}$. A bypass can now have that very length. After off-path elimination the bound $\Omega_0h^{k-i}$ and the $h+O(\Omega_0h^2)$ nearest link still hold, which are the only initial link bounds used in \nref{g-window} step $\langle1\rangle5$. At fixed generic pivots a bypass skipping even one near-energy pivot loses $h^{t_j}$. Reverse elimination on the left still gains $h^{2(j-k)-t_j}$.
+\step{2}{4} Good polytope and limsup.
+\pf Thus on the good polytope $g/g_\gamma\to1$, the same norm and inverse estimates hold, and the density tends to the single-path density. Outside the polytope the sector integral vanishes in scaled units by the cap, diverging potential or diverging norm from \nref{g-window} step $\langle1\rangle6$. Discarding the sector indicator \emph{only in the upper limit on the good polytope}, where the density converges, proves a limsup at most $C_d$ per shortest path. This avoids inferring that all individual competing monomials must be small just from their signed sum.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Lower bound by disjoint tubes in (b).
+\step{2}{1} Tubes.
+\pf For the matching lower bound restrict to good marks in the chart of each path, with all internal \emph{physical} onsite values within $1/\ell$ of $E$ and all off-path onsite values farther than $1/\ell$ from $E$. These tubes are disjoint for distinct shortest paths because different monotone paths have different internal vertex sets.
+\step{2}{2} Liminf in each tube.
+\pf At fixed generic good $t,E,r$ and fixed off-path potentials distinct from $E$, the tube condition holds eventually. All reconstructed internal detunings vanish as positive powers of $h$ and the off-path detunings tend to fixed nonzero values. Fatou on these nonnegative integrands gives the full single-path liminf in every tube. More explicitly first retain compact good pivot subsets separated from all boundaries, pole sets and $q=\tau$, bounded $E,r,1/r$ and off-path detunings bounded away from zero. On each such subset convergence of the density and the doublet estimates is uniform (the off-path potentials may also be bounded). Exhaust those subsets.
+\step{2}{3} Leftover weight and the time window.
+\pf Together with the preceding limsup the leftover diagonal weight is arbitrarily small in units $\Theta_d$. Finite fixed $N$ and the bad-row estimate of \nref{g-companion} then remove the remainder also for the time window. The fast part of each tube gives $C_d(\tau)$, as in \nref{g-window} step $\langle1\rangle7$.
+\step{2}{4} Conclusion.
+\pf Thus distinct paths add in the leading logarithm through \emph{disjoint marks}. This proves (1) and the statement for the plateau in (b).
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} The shell multiplicities in (c).
+\pf For the half-plane exterior $x_1\ge d$ the sole landing at graph distance $d$ is $(d,0)$. For the strip exterior $\abs{x_1}\ge d$ there are two, for square escape there are four. Thus \nref{g-window} (1) holds after dividing by $\Theta_d$, $2\Theta_d$, $4\Theta_d$, respectively. For the diamond $\abs{x}_1<d$, summing $m_x$ over the shell gives $4\cdot2^d-4$, subtracting double-counted axis endpoints. Farther shells are lower order at each fixed $d$. Consequently diamond escape is (2), and its plateau uses $C_d(\infty)$.
+\step{1}{5} The inequality (d).
+\pf At fixed $h$, a useful exact all-time comparison is $2P_{\rm half}\le P_{\rm square}\le4P_{\rm half}$, since each exterior site is counted by one or two of the four half-planes and the mean is symmetric.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement does not give the sum of populations of non-shortest routes. In the report's words: if the amplitude calculation gave every longer route an independent per-bond weight $w\asymp h\ell$, its first relative correction from the paths of length $d+2$ would be $d(d+1)w^2$; ``the signed cavity sum does not justify this weighting''. The ratio of the fixed-distance leading terms of $(d,\pm1)$ to the axial term is $2(d+1)(C_{d+1}/C_d)h\ell$ (with $C_d=C_d(\infty)$, once additivity is established). The report calls this a geometric warning at $dh\ell\asymp1$, not a transition theorem; fluctuations transverse to a straight line can change both which endpoints matter and how many close-energy paths reach a given endpoint. Distinct shortest paths add only in the leading logarithm, through disjoint marks; their amplitudes are correlated and have cross terms before this limit. Already for opposite plaquette corners $g=h^2[(v_1-E)^{-1}+(v_2-E)^{-1}]$ on the plaquette, the absolute value in \nref{g-marked} (2) and its normalization retain cancellation between opposite detunings. No sign-average rule extends the leading coefficient to fixed $h$, $d\to\infty$. The inequality (d) need not identify the normalized crossover functions of half-plane and square. Statement (b) is at fixed $d$ as $h\downarrow0$ (an iterated, not a joint, limit); the $o_d(1)$ in (2) is at fixed $d$. The distance-one plateau uses a separate nearest-neighbour coefficient (referee).
+
+\emph{Referee detail.} REVIEW7 \S3 writes the inequality chain as $P_{\rm square}\le4P_{\rm half}\le2P_{\rm square}$, equivalent to (d). The shell sum for the diamond is $4\sum_{k=0}^d\binom dk-4=4(2^d-1)$ since there are four double-counted axis endpoints. Distinct monotone shortest paths have distinct internal vertex sets because the vertex at each distance from the origin determines its place in the path; the physical onsite tests in the tubes are therefore mutually exclusive at common marked $E$. The time law uses the true companion and the ratio cutoff on each compact subset, the boundary $q=\tau$ being null, and for the complement the partial-amplitude estimate with $p^K_T\le N\Pi$ at fixed $N$. Positivity is not imposed on the signed windowed rows.
+
+\emph{Check.} The referee enumerated path counts through $d=8$ and checked both counts and all shortest-path landing multiplicities. Exact enumeration of the combinatorics; no population was computed.
+\end{remark}

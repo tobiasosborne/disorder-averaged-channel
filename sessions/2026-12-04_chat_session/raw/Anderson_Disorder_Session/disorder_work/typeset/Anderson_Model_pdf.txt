@@ -1,0 +1,889 @@
+The Gaussian Anderson model in real time
+3 December 2026
+Occupation times, resonant intervals, and the accuracy of the Brownian-bridge expan-
+sion
+A particle released at one lattice site can transfer order-one probability to a neighbor whose energy
+nearly matches its own. This note gives the probability law of such excursions, its time dependence,
+and the error made by discarding larger clusters. On the infinite chain the same calculation gives
+the leading probability of reaching a site at any fixed distance. A separate single-path estimate
+controls the averaged density of states on the whole real energy axis.
+1. Model, scales, and conventions
+Let 𝐺be a finite or countable simple undirected graph of degree at most 𝐷< ∞, 𝐴its adjacency,
+and 𝑥the starting vertex. Write 𝑑𝑥= deg 𝑥. For independent standard real Gaussians 𝑔𝑣, set
+𝐻= 𝑐𝐼−𝐽𝐴+ 𝑊diag(𝑔𝑣),
+𝑈(𝑡) = 𝑒−𝑖𝑡𝐻,
+𝑃𝑦𝑥(𝑡) = |𝑈𝑦𝑥(𝑡)|2,
+𝐿𝑥(𝑡) = 1 −𝑃𝑥𝑥(𝑡).
+Here 𝐽, 𝑊> 0, ℏ= 1, and 𝜀= 𝐽/𝑊, 𝑎= 𝐽|𝑡|, 𝑢= 𝑊𝑡. The density of states changes appreciably
+on the energy scale 𝑊. A resonant bond transfers weight on the time scale 1/𝐽. Fixed 𝑢and fixed
+𝑎are different limiting regimes. On ℤ, 𝐷= 𝑑𝑥= 2. Kurečić and Osborne take 𝑐= 2, 𝐽= 1 on
+a ring and use 𝑒+𝑖𝑡𝐻for their trace. Removing 𝑐eliminates a common phase; changing the sign
+of 𝑡conjugates the averaged trace. We use open restrictions for isolated clusters. The Gaussian
+diagonal is self-adjoint on its multiplication domain, and ‖𝐴‖ ≤𝐷, so the bounded perturbation
+theorem defines 𝐻on that domain even in infinite volume.
+In proofs, ⟨1⟩2 denotes a step, and ⟨2⟩2𝑎supplies a reason for that step. All estimates on 𝐺below
+have constants independent of volume. Real symmetry allows 𝑡≥0 in proofs. Theorem 4 gives
+the rare-event moments, Theorem 5A gives the typical law, and Theorem 6 resolves the spatial
+dependence. Section 9 compares these results with the literature. The appendix proves the longer
+time window for the root return-loss moments.
+2. Integrating out the bridge
+For a walk 𝜋= (𝑣0, … , 𝑣𝑚) with nearest-neighbor steps, use physical jump times 0 < 𝑠1 < ⋯<
+𝑠𝑚< 𝑡, 𝑠0 = 0, 𝑠𝑚+1 = 𝑡. Its residence-time vector is
+ℓ𝜋=
+𝑚
+∑
+𝑗=0
+(𝑠𝑗+1 −𝑠𝑗)𝑒𝑣𝑗.
+An empty time integral has mass one.
+An unconjugated path for 𝑈has sign 𝜎= +1, and a
+conjugated path has sign −1.
+Proposition 1 (shared-disorder walk formula). Expand any product of 𝑏matrix elements of
+𝑈and 𝑈, all at the same time and in the same realization, as a sum over 𝑏walks with prescribed
+1
+
+The Gaussian Anderson model in real time
+endpoints. For lengths 𝑚𝑖, the integrand after averaging is
+𝑒−𝑖𝑐𝑡∑𝑖𝜎𝑖
+𝑏
+∏
+𝑖=1
+(𝑖𝜎𝑖𝐽)𝑚𝑖exp⎡⎢
+⎣
+−𝑊2
+2 ∥∑
+𝑖
+𝜎𝑖ℓ𝜋𝑖∥
+2
+2
+⎤⎥
+⎦
+.
+(1)
+Integrate over the product of ordered time simplices. Even on summing all permitted endpoints,
+the absolute series is bounded by 𝑒𝑏𝐷𝐽𝑡when starting vertices are fixed.
+Proof.
+⟨1⟩1. Expand the bounded hopping in the interaction picture of the static diagonal.
+⟨2⟩1𝑎. Between two hops a path at 𝑣picks up 𝑒−𝑖(𝑐+𝑊𝑔𝑣)(𝑠𝑗+1−𝑠𝑗). Their product is 𝑒−𝑖𝑐𝑡−𝑖𝑊𝑔⋅ℓ𝜋.
+The conjugate has the reversed signs. The time-ordered bounded perturbation expansion converges
+strongly with norm tail bounded by ∑𝑚>𝑀(𝐷𝐽𝑡)𝑚/𝑚!.
+⟨1⟩2. Multiply the expansions. Each collection of walks uses a finite number of Gaussian variables.
+Their joint characteristic function equals the last exponential in (1). A path has at most 𝐷𝑚choices
+and the time simplex has volume 𝑡𝑚/𝑚!. The product of these majorants justifies expectation,
+endpoint sums, and rearrangements.
+⟨1⟩3. Identify the Brownian-bridge measure. On relative time 𝑠∈[0, 1], let 𝑓𝑣(𝑠) = ∑𝑖𝜎𝑖1{𝜋𝑖(𝑡𝑠)=𝑣},
+and 𝐵𝑣(𝑠) = 𝐵0
+𝑣(𝑠) −𝑠𝐵0
+𝑣(1) for independent Brownian motions 𝐵0
+𝑣. For the deterministic step
+function 𝑓𝑣, the bridge integral is a finite increment sum with variance ∫𝑓2
+𝑣−(∫𝑓𝑣)2. Therefore
+the expectation of
+exp[−1
+2(𝑊𝑡)2 ∑
+𝑣
+∫𝑓2
+𝑣+ 𝑊𝑡∑
+𝑣
+∫𝑓𝑣𝑑𝐵𝑣]
+equals the Gaussian in (1), since 𝑡∫𝑓𝑣= (∑𝑖𝜎𝑖ℓ𝜋𝑖)𝑣. This verifies the compensated bridge factors
+on each timed walk without an operator-valued stochastic integration convention. QED.
+Independent disorder for different paths would replace the squared norm of the sum by the sum of
+squared norms. The missing cross terms permit paths with matching occupations to survive when
+𝑊grows.
+3. The trace approximation of Kurečić and Osborne
+On ℤset 𝑋(𝑡) = 𝑒𝑖𝑐𝑡𝔼𝑈𝑥𝑥(𝑡), and 𝑏0 = 𝑊2𝑡2/2. The normalized averaged trace on rings tends to
+𝑒−𝑖𝑐𝑡𝑋(𝑡). For lengths 𝑚< 𝑁a closed walk on the 𝑁-ring lifts to a closed walk on ℤand its visited
+sites project injectively, while the two tails are bounded by 2 ∑𝑚≥𝑁(2𝐽𝑡)𝑚/𝑚!.
+Proposition 2 (all bridge orders and certified second order). On each one-path term write
+ℎ𝜋= (𝑊2/2)(𝑡2 −‖ℓ𝜋‖2). Replace 𝑒−𝑏0𝑒ℎ𝜋by 𝑒−𝑏0 ∑
+𝑀
+𝑗=0 ℎ𝑗
+𝜋/𝑗! and call the resulting diagonal sum
+𝑋[𝑀]. Then
+|𝑋−𝑋[𝑀]| ≤𝑒2𝐽𝑡(1 −𝑒−𝑏0
+𝑀
+∑
+𝑗=0
+𝑏𝑗
+0/𝑗!) .
+(2)
+For 𝑀= 1,
+𝑋[1] = 𝑒−𝑏0 [(1 + 𝑏0)𝐽0(2𝐽𝑡) −𝑊2𝑡
+4𝐽sin(2𝐽𝑡)] .
+(3)
+This is the sign in Kurečić–Osborne Eq. (37) and Supplement Eq. (118). The intervening positive
+expressions evaluate the magnitude of the subtracted contraction. Formula (2) bounds the error by
+𝑒2𝐽𝑡𝑊4𝑡4/8 at this order.
+Proof.
+2
+
+The Gaussian Anderson model in real time
+⟨1⟩1. All residence times are nonnegative and sum to 𝑡, hence 0 ≤ℎ𝜋≤𝑏0. The scalar Taylor
+remainder after multiplication by 𝑒−𝑏0 is bounded by its value at ℎ𝜋= 𝑏0. Apply Proposition 1.
+The Poisson tail is at most 𝑏𝑀+1
+0
+/(𝑀+ 1)! by the factorial moment bound.
+⟨1⟩2. Fourier transformation on ℤgives the free diagonal 𝑘(𝑡) = (2𝜋)−1 ∫
+𝜋
+−𝜋𝑒2𝑖𝐽𝑡cos 𝑞𝑑𝑞= 𝐽0(2𝐽𝑡).
+The constant part 1 + 𝑏0 contributes (1 + 𝑏0)𝑘(𝑡) inside the brackets.
+⟨1⟩3.
+Insert two coincident-site indicators at ordered physical times.
+The identity ‖ℓ𝜋‖2 =
+2 ∫𝑠2<𝑠1 1{𝜋(𝑠1)=𝜋(𝑠2)}𝑑𝑠2𝑑𝑠1 makes the remaining term −𝑊2 ∫
+𝑡
+0 (𝑡−𝑣)𝑘(𝑣)𝑘(𝑡−𝑣) 𝑑𝑣inside the
+brackets.
+⟨2⟩3𝑎. Sum over the common site of the two insertions. The middle free kernel is 𝑘(𝑣) and compo-
+sition of the two outer kernels gives 𝑘(𝑡−𝑣).
+⟨2⟩3𝑏. Symmetry makes the integral 𝑡(𝑘∗𝑘)(𝑡)/2. The Laplace transform of 𝑘is (𝑠2 + 4𝐽2)−1/2 for
+𝑠> 0 by the defining angular integral. Its square is the transform of sin(2𝐽𝑡)/(2𝐽). Substitution
+gives (3). QED.
+The exponential factor in (3) alone gives no uniform relative control when 𝑊𝑡grows. In (1), a walk
+occupying 𝑛distinct sites for equal times has damping 𝑒−𝑊2𝑡2/(2𝑛). The bound (2) tends to zero as
+𝑀→∞at fixed 𝑡, 𝑊; its finite-order value can exceed one.
+4. A Gaussian rank estimate for transport
+For integers 𝑏, 𝑟≥1 define
+𝐵𝑏,𝑟(𝑎, 𝜀) = (
+√
+2𝜋𝑏𝐷𝜀)𝑟
+√𝑟+ 1
+𝑒𝑏𝐷𝑎.
+(4)
+Lemma 3 (discarding walks with many visited sites). Suppose every walk in a product starts
+at 𝑥. Restrict (1) to any family whose union visits at least 𝑟+ 1 vertices. The sum of its absolute
+values integrated over time is at most 𝐵𝑏,𝑟. Endpoint restrictions may be imposed or summed.
+Proof.
+⟨1⟩1. Choose 𝑟traversed edges forming a connected tree on 𝑟+1 vertices; this is possible since every
+walk starts at 𝑥. Select one jump variable for each edge by a rule depending only on the discrete
+walks.
+⟨2⟩1𝑎. The derivative of 𝜎ℓ𝜋in jump time 𝑠𝑗is 𝜎(𝑒𝑣𝑗−1 −𝑒𝑣𝑗). Thus the signed occupation vector is
+𝑀𝑠+ 𝑣in the selected variables, where the 𝑟columns of 𝑀form an oriented tree incidence matrix
+up to signs.
+⟨2⟩1𝑏. Every 𝑟-row minor obtained by deleting one of the 𝑟+ 1 tree rows has determinant ±1, by
+orienting toward the deleted root and ordering remaining vertices by depth. Minors involving a zero
+row vanish. Cauchy–Binet gives det(𝑀𝑇𝑀) = 𝑟+ 1.
+⟨1⟩2. Fix the other jump times and enlarge the selected integration domain to ℝ𝑟. Orthogonal
+projection onto the column space of 𝑀and the elementary Gaussian integral bound the result by
+(2𝜋)𝑟/2/(𝑊𝑟√𝑟+ 1), uniformly in 𝑣.
+⟨1⟩3.
+If the 𝑖-th walk supplies 𝑟𝑖variables, the remaining ordered simplex has volume at most
+𝑡𝑚𝑖−𝑟𝑖/(𝑚𝑖−𝑟𝑖)!. Put 𝑚= ∑𝑚𝑖and (𝑚)𝑟= 𝑚!/(𝑚−𝑟)!.
+⟨2⟩3𝑎. ∏𝑖(𝑚𝑖)𝑟𝑖≤(𝑚)𝑟since selecting ordered distinct slots within prescribed walks gives a subset
+of all ordered selections. Multiplying the remaining volume by the hopping and path-count bounds
+gives at most (𝐷𝐽)𝑚𝑡𝑚−𝑟(𝑚)𝑟/ ∏𝑖𝑚𝑖! times the Gaussian constant.
+3
+
+The Gaussian Anderson model in real time
+⟨2⟩3𝑏. For total length 𝑚, ∑∑𝑚𝑖=𝑚1/ ∏𝑖𝑚𝑖! = 𝑏𝑚/𝑚!. Summing 𝑚≥𝑟gives (𝑏𝐷𝐽)𝑟𝑒𝑏𝐷𝐽𝑡. This
+proves (4), including 𝑡= 0 by continuity. QED.
+The lemma estimates a signed quantum expansion after disorder averaging. Its exponential in time
+records where absolute summation has lost cancellations.
+5. Resonant pairs determine the excursion law
+Write
+𝑝𝑎(𝑧) = sin2(𝑎
+√
+1 + 𝑧2)
+1 + 𝑧2
+,
+𝐶𝑘(𝑎) =
+1
+√𝜋∫
+ℝ
+𝑝𝑎(𝑧)𝑘𝑑𝑧,
+𝑘= 1, 2, … .
+(5)
+The dimensionless half-gap 𝑧= 𝑊(𝑔𝑦−𝑔𝑥)/(2𝐽) across an edge has density 𝜀𝑒−𝜀2𝑧2/√𝜋.
+Theorem 4 (excursion moments). For every 𝑎, 𝜀, 𝑘,
+∣𝔼𝐿𝑥(𝑡)𝑘−𝑑𝑥𝜀
+√𝜋∫𝑝𝑎(𝑧)𝑘𝑒−𝜀2𝑧2 𝑑𝑧∣≤𝐵2𝑘,2(𝑎, 𝜀).
+(6)
+Replacing the integral with its prefactor by 𝑑𝑥𝜀𝐶𝑘(𝑎) costs at most 4𝑑𝑥𝜀2/√𝜋, uniformly in 𝑎, 𝑘.
+For a specific neighbor 𝑦the same estimates hold for 𝔼𝑃𝑘
+𝑦𝑥with 𝑑𝑥replaced by 1 in the leading
+term and its flattening error. The sum of mean probabilities beyond the nearest neighbors is at
+most 𝐵2,2.
+Proof.
+⟨1⟩1. By unitarity 𝐿𝑥= ∑𝑦≠𝑥𝑃𝑦𝑥. Expand its 𝑘th power and apply Proposition 1 to 2𝑘paths,
+pairing conjugates with equal endpoints. The expansion is absolutely summable.
+⟨1⟩2. At least two sites are visited. With exactly two sites every path traverses the same edge 𝑥𝑦,
+and every endpoint different from 𝑥equals 𝑦. Summing all hopping orders on that edge recovers
+exactly the 𝑘th power of the transition probability on the isolated two-site restriction. The remaining
+paths visit at least three vertices, so Lemma 3 bounds their sum. The same argument applies to a
+prescribed neighbor. For endpoints farther away every pair of paths visits at least three vertices.
+⟨2⟩2𝑎. Subtract the mean diagonal energy from the two-site matrix. The resulting traceless matrix
+squares to 𝐽2(1 + 𝑧2)𝐼. Exponentiation gives 𝑝𝑎(𝑧). Averaging its 𝑘th power gives the integral in
+(6). Neighboring gaps sharing 𝑔𝑥are correlated. This calculation needs only the one-edge marginal,
+since all mixed-edge terms are in the remainder.
+⟨1⟩3. Use 0 ≤𝑝𝑘
+𝑎≤(1 + 𝑧2)−1 and 1 −𝑒−𝜀2𝑧2 ≤min(1, 𝜀2𝑧2). Integrating separately over |𝑧| ≤1/𝜀
+and its complement bounds the flattening integral by 4𝜀before the prefactor. QED.
+Corollary 5 (a distribution, an observable, and a time window).
+1. For fixed 𝑎> 0, on (0, 1] the measures 𝜀−1ℙ(𝐿𝑥∈𝑑𝑞) converge vaguely to 𝑑𝑥/√𝜋times
+the image of Lebesgue measure 𝑑𝑧under 𝑝𝑎, restricted to positive values. In particular for
+0 < ℎ< 1,
+lim
+𝜀↓0 𝜀−1ℙ(𝐿𝑥> ℎ) = 𝑑𝑥
+√𝜋|{𝑧∶𝑝𝑎(𝑧) > ℎ}|.
+(7)
+This describes rare excursions of fixed size. Typical excursions shrinking with 𝜀require another
+scale.
+2. In the joint limit 𝑎→∞, 𝜀𝑒2𝑘𝐷𝑎→0,
+𝜀−1𝔼𝐿𝑘
+𝑥⟶𝑑𝑥
+(2𝑘
+𝑘)
+4𝑘
+Γ(𝑘−1/2)
+Γ(𝑘)
+.
+(8)
+4
+
+The Gaussian Anderson model in real time
+On the infinite chain the mean loss is asymptotic to √𝜋𝐽/𝑊, or √𝜋𝐽/(2𝑊) per neighbor.
+An infinite-time plateau at a fixed disorder width is a different limit.
+3. For the site projectors 𝑄𝑥, 𝑄𝑦, put 𝐵= 𝑈†𝑄𝑦𝑈.
+The unnormalized projector OTOC
+Tr(𝑄𝑥𝐵𝑄𝑥𝐵) = 𝑃2
+𝑦𝑥, and Tr([𝑄𝑥, 𝐵]†[𝑄𝑥, 𝐵]) = 2𝑃𝑦𝑥(1 −𝑃𝑦𝑥). Thus (6) computes both on
+an adjacent pair. At infinite temperature on 𝑁sites divide by 𝑁.
+Proof.
+⟨1⟩1. Define finite measures 𝑑𝜇𝜀(𝑞) = 𝜀−1𝑞𝑑ℙ(𝐿𝑥∈𝑑𝑞) on [0, 1]. Theorem 4 gives all their moments,
+including the total mass. The proposed limit weighted by 𝑞has those moments and finite mass by
+(5). Polynomial approximation on [0, 1] implies weak convergence, hence vague convergence after
+division by 𝑞on compact sets away from zero. The nonconstant real analytic function 𝑝𝑎has level
+sets of Lebesgue measure zero for ℎ> 0, and 𝑝𝑎(𝑧) →0 at infinity. The boundary criterion gives
+(7).
+⟨1⟩2. In (5) expand sin2𝑘𝑣into its finite cosine series with constant coeﬀicient (2𝑘
+𝑘)/4𝑘. For nonzero
+harmonics, changing variable from 𝑧> 0 to 𝑠=
+√
+1 + 𝑧2 gives the Fourier transform of an integrable
+density on [1, ∞), which vanishes at infinity. The remaining integral is ∫ℝ(1 + 𝑧2)−𝑘𝑑𝑧= √𝜋Γ(𝑘−
+1/2)/Γ(𝑘). Divide (6) by 𝜀and apply the assumed scale condition.
+⟨1⟩3. Since 𝑄𝑥𝐵𝑄𝑥= 𝑃𝑦𝑥𝑄𝑥, the OTOC is 𝑃2
+𝑦𝑥. Expanding the norm square of the commutator
+and using 𝑄2
+𝑥= 𝑄𝑥, 𝐵2 = 𝐵completes the trace calculation. QED.
+For example 𝑎= 𝑜(log(1/𝜀)) allows (8) simultaneously at each fixed moment order as 𝑎→∞. The
+separate local-cut argument in the companion treatment permits a polynomial window for local
+return loss. Lemma 3 also controls the full hierarchy by number of visited sites.
+5.1. The probability law at a typical site
+The loss of order one in (7) occurs with probability of order 𝜀. Most realizations have a smaller loss.
+The following limit resolves its distribution and allows a longer time window.
+Theorem 5A (typical fluctuations over polynomial times). Fix 𝐾> 0. Let 0 < 𝑎= 𝑎(𝜀) ≤
+𝜀−𝐾and 𝑎/𝜀→∞as 𝜀↓0. At a fixed vertex of any graph in Section 1,
+𝐿𝑥(𝑡)
+𝜀2
+⟹𝑌𝑥= ∑
+𝑦∼𝑥
+4 sin2(Θ𝑦/2)
+(𝑔𝑦−𝑔𝑥)2 ,
+lim
+𝑠→∞
+√𝑠ℙ(𝑌𝑥> 𝑠) = 4𝑑𝑥
+𝜋3/2 .
+(8a)
+The Θ𝑦are independent uniform angles on [0, 2𝜋], independent of the Gaussians.
+The gaps in
+the denominators retain their correlations through 𝑔𝑥. The joint law of the individual neighbor
+probabilities divided by 𝜀2 converges to the corresponding summands. For 𝑑𝑥> 0 the limit has
+infinite mean, so its convergence in law cannot by itself give the coeﬀicient in (6). The hypothesis
+includes every fixed nonzero hopping time and arbitrary fixed polynomial powers of 𝑊/𝐽. The
+approximation in probability has no uniform integrability at this scale.
+Proof.
+⟨1⟩1. Build finite-support quasimodes to any fixed order 𝑀> 𝐾+ 1. Work in units of 𝑊, writing
+𝐻𝜀= diag(𝑔) + 𝜀𝑆with 𝑆= −𝐴and dimensionless evolution time 𝜏= 𝑎/𝜀. For each 𝑗∈{𝑥} ∪{𝑦∶
+𝑦∼𝑥} set 𝑣𝑗,0 = 𝑒𝑗, 𝑏𝑗,0 = 𝑔𝑗. Seek 𝑣𝑗= ∑
+𝑀
+𝑛=0 𝜀𝑛𝑣𝑗,𝑛and 𝑏𝑗= ∑
+𝑀
+𝑛=0 𝜀𝑛𝑏𝑗,𝑛with (𝑣𝑗,𝑛)𝑗= 0 for
+𝑛> 0.
+⟨2⟩1𝑎. For 1 ≤𝑛≤𝑀use the explicit recursion
+𝑏𝑗,𝑛= (𝑆𝑣𝑗,𝑛−1)𝑗,
+(𝑣𝑗,𝑛)ℓ=
+(𝑆𝑣𝑗,𝑛−1)ℓ−∑
+𝑛
+𝑝=1 𝑏𝑗,𝑝(𝑣𝑗,𝑛−𝑝)ℓ
+𝑔𝑗−𝑔ℓ
+(ℓ≠𝑗).
+5
+
+The Gaussian Anderson model in real time
+Define the coeﬀicient to be zero outside the radius-𝑛ball. All denominators needed are nonzero
+almost surely since there are finitely many distinct variables involved. Induction shows the indicated
+support and cancellation of all coeﬀicients through order 𝑀in (𝐻𝜀−𝑏𝑗)𝑣𝑗. Thus ‖(𝐻𝜀−𝑏𝑗)𝑣𝑗‖ ≤
+𝐶𝜔𝜀𝑀+1 for 0 < 𝜀≤1, with finite realization-dependent 𝐶𝜔. The coeﬀicients are smooth functions of
+the finitely many Gaussian variables on the open set excluding those coincidences. This construction
+needs no spectral gap to energies elsewhere on the infinite graph.
+⟨2⟩1𝑏. Duhamel gives ‖𝑒−𝑖𝜏𝐻𝜀𝑣𝑗−𝑒−𝑖𝜏𝑏𝑗𝑣𝑗‖ ≤𝐶𝜔𝑎𝜀𝑀. Since 𝑤𝑦= (𝑣𝑥,1)𝑦= 𝑆𝑦𝑥/(𝑔𝑥−𝑔𝑦) on
+neighbors and vanishes elsewhere, 𝑒𝑥= 𝑣𝑥−𝜀∑𝑦∼𝑥𝑤𝑦𝑣𝑦+ 𝑂𝜔(𝜀2) in norm. Evolve this expression
+and project orthogonally to 𝑒𝑥. The result is
+𝜀∑
+𝑦∼𝑥
+𝑤𝑦(𝑒−𝑖𝜏𝑏𝑥−𝑒−𝑖𝜏𝑏𝑦)𝑒𝑦+ 𝑂𝜔(𝜀2 + 𝑎𝜀𝑀)
+in norm. After division by 𝜀the error vanishes almost surely under the time hypothesis. The sum
+of the leading amplitudes divided by 𝜀has bounded norm for each fixed realization.
+⟨1⟩2. The Gaussian variables and the angles 𝜏(𝑏𝑦−𝑏𝑥) modulo 2𝜋converge jointly in law to the
+same variables and independent uniform angles.
+⟨2⟩2𝑎. For each nonzero integer vector 𝑚= (𝑚𝑦), write 𝜙𝜀= ∑𝑦𝑚𝑦(𝑏𝑦−𝑏𝑥). On compact subsets
+away from the finite coincidences this converges in 𝐶2 to the linear function ∑𝑦𝑚𝑦(𝑔𝑦−𝑔𝑥). Pick
+𝑦with 𝑚𝑦≠0. The derivative in 𝑔𝑦is bounded away from zero there for small 𝜀. For any smooth
+test of the finitely many fields supported in such a compact set, integration by parts in 𝑔𝑦bounds
+its Gaussian-weighted integral against 𝑒𝑖𝜏𝜙𝜀by 𝐶/𝜏→0. Removing the cutoff and approximating
+bounded continuous tests in Gaussian 𝐿1 is valid since the coincidence sets have measure zero.
+Trigonometric polynomial approximation on the angle torus proves the joint convergence.
+⟨2⟩2𝑏. Apply this convergence to the continuous amplitude formula away from the zero-gap sets,
+which have probability zero. The squared norm is the sum of the squared neighbor amplitudes. The
+vanishing error from step 1b gives (8a) and the joint neighbor statement.
+⟨1⟩3.
+For one summand, its gap is 𝑁(0, 2) with density at zero 1/(2√𝜋).
+Conditional on its
+angle, exceeding 𝑠requires a gap of absolute value below 2| sin(Θ/2)|/√𝑠. Density continuity and
+𝔼| sin(Θ/2)| = 2/𝜋give tail coeﬀicient 4/𝜋3/2.
+⟨2⟩3𝑎. For two different neighbors, the joint gap vector has nonsingular covariance with diagonals
+two and off-diagonal one. Its bounded density implies that two summands both exceeding 𝛿𝑠has
+probability 𝑂𝛿(𝑠−1). For 𝑑𝑥≥2 and 0 < 𝛿< 1, if the sum exceeds 𝑠but its maximum is at most
+(1−𝛿)𝑠, then at least two summands exceed 𝛿𝑠/𝑑𝑥(one may replace the strict bounds by non-strict
+bounds). A union bound and the single-term tail sandwich the coeﬀicient between 4𝑑𝑥/𝜋3/2 and
+4𝑑𝑥/(𝜋3/2√
+1 −𝛿). Let 𝛿↓0. For 𝑑𝑥= 0, 1 the result follows directly. QED.
+6. Probability of reaching a site at any fixed distance on the line
+Let 𝑟= |𝑦−𝑥| ≥1, let 𝐼be the 𝑟+ 1 sites between 𝑥and 𝑦, and index them as 0, … , 𝑟starting at
+𝑥. For ℎ∈ℝ𝑟define
+𝐾𝐼(ℎ) = diag(0, ℎ1, … , ℎ𝑟) −𝐴𝐼,
+𝐹𝑟,𝑘(𝑎, ℎ) = |⟨𝑟|𝑒−𝑖𝑎𝐾𝐼(ℎ)|0⟩|2𝑘.
+With Σ𝑟= 𝐼𝑟+ 11𝑇, put
+𝑐𝑟= (2𝜋)−𝑟/2/
+√
+𝑟+ 1,
+𝐴𝑟,𝑘(𝑎) = 𝑐𝑟∫
+ℝ𝑟𝐹𝑟,𝑘(𝑎, ℎ) 𝑑ℎ.
+Theorem 6 (minimal interval). The following bounds hold on ℤfor each integer 𝑘≥1:
+∣𝔼𝑃𝑘
+𝑦𝑥−𝑐𝑟𝜀𝑟∫𝐹𝑟,𝑘(𝑎, ℎ)𝑒−𝜀2ℎ𝑇Σ−1
+𝑟ℎ/2 𝑑ℎ∣≤𝐵2𝑘,𝑟+1(𝑎, 𝜀).
+(9)
+6
+
+The Gaussian Anderson model in real time
+At each fixed 𝑎> 0, 0 < 𝐴𝑟,𝑘(𝑎) < ∞and
+𝔼𝑃𝑘
+𝑦𝑥= 𝜀𝑟𝐴𝑟,𝑘(𝑎) + 𝑜(𝜀𝑟).
+(10)
+The remainder in (9) is explicit. Equation (10) does not give the same order of error after flattening
+the density in dimension 𝑟. On every bounded-degree graph, ∑dist(𝑥,𝑦)≥𝑟𝔼𝑃𝑦𝑥≤𝐵2,𝑟.
+Proof.
+⟨1⟩1. Each walk from 𝑥to 𝑦visits all of 𝐼. If the union visits precisely 𝑟+ 1 sites it lies in 𝐼, so
+this part of (1) is the exact averaged isolated interval moment. All other terms visit at least 𝑟+ 2
+sites. Lemma 3 proves (9), since subtracting the first diagonal energy yields ℎ𝑗= (𝑔𝑗−𝑔0)/𝜀with
+covariance 𝜀−2Σ𝑟and det Σ𝑟= 𝑟+ 1. The last assertion follows directly from distance and Lemma
+3.
+⟨1⟩2. On the isolated graph 𝐼, every path contributing to the endpoint probability also visits at
+least 𝑟+1 sites. Lemma 3 therefore bounds the entire positive isolated expectation by 𝐵2𝑘,𝑟. Divide
+by 𝜀𝑟and send 𝜀down to zero. Monotone convergence bounds the flat integral by a finite constant.
+Equation (9), divided by 𝜀𝑟, gives (10).
+⟨1⟩3. Prove strict positivity for each 𝑎> 0. It suﬀices to find one ℎwith nonzero amplitude, as
+finite matrix exponentials are continuous.
+⟨2⟩3𝑎. Take ℎ𝑗= 𝐿𝑗and let 𝐿tend to infinity. The eigenvalues 𝜆𝑗of 𝐾𝐼satisfy 𝜆𝑗= 𝐿𝑗+ 𝑂(𝐿−1).
+Indeed, dividing by 𝐿perturbs the diagonal matrix with simple eigenvalues 𝑗by −𝐴𝐼/𝐿.
+The
+roots are analytic near zero perturbation by the implicit function theorem for the characteristic
+polynomial, and their linear coeﬀicients are the zero diagonal entries of −𝐴𝐼(differentiate the
+simple-eigenvalue equation).
+⟨2⟩3𝑏. By polynomial interpolation of the exponential on the distinct eigenvalues, its endpoint entry
+is (−1)𝑟∑
+𝑟
+𝑗=0 𝑒−𝑖𝑎𝜆𝑗/ ∏ℓ≠𝑗(𝜆𝑗−𝜆ℓ). Indeed lower powers have zero endpoint entry and (𝐾𝑟
+𝐼)𝑟0 =
+(−1)𝑟because the shortest path is unique. Multiplying by 𝐿𝑟, the expression equals (−1)𝑟(𝑒−𝑖𝑎𝐿−
+1)𝑟/𝑟! + 𝑂𝑎,𝑟(𝐿−1) by the binomial identity. Choose 𝐿= (2𝑚+ 1)𝜋/𝑎. The leading magnitude is
+2𝑟/𝑟!, giving the required nonzero amplitude. QED.
+The power 𝑟persists for every moment 𝑘. A single realization with appreciable transfer contributes
+to every positive moment. An expansion treating each path’s disorder as independent would miss
+this behavior.
+7. A convergent strong-disorder density-of-states expansion
+Let 𝜈𝑥denote the averaged spectral measure of (𝐻−𝑐𝐼)/𝑊at 𝑥and let
+̂𝜈𝑥(𝑢) = ∫𝑒−𝑖𝑢𝐸𝑑𝜈𝑥(𝐸).
+On ℤ𝑑, translation invariance and growing boxes identify this with the density-of-states measure:
+the normalized expected trace of any fixed-time propagator tends to the one-site mean because
+bounded-length walks starting away from the boundary coincide and the higher walk lengths have
+a uniform factorial tail. Uniqueness of characteristic functions identifies the limiting measure. The
+physical density at energy 𝐸is 𝑊−1𝜌𝑥((𝐸−𝑐)/𝑊), where 𝜌𝑥is the scaled density below.
+Write 𝑔𝑞(𝐸) = (2𝜋𝑞)−1/2 exp(−𝐸2/(2𝑞)). The parameter 𝑞is a variance.
+Proposition 7 (absolute error throughout a strip). Pick 𝜂≥0, 𝛽> 0 with
+𝑄= 𝐷𝜀
+𝛽exp((𝜂+ 𝛽)2/2) < 1,
+𝐶= √2/𝜋exp((𝜂+ 𝛽)2/2).
+Fourier inversion of the closed-walk series gives the continuous density of 𝜈𝑥, with analytic extension
+to | Im 𝐸| < 𝜂when 𝜂> 0. In the closed strip, deleting terms of length 𝑚≥𝑀costs at most
+𝐶∑
+𝑚≥𝑀
+√
+𝑚+ 1 𝑄𝑚.
+(11)
+7
+
+The Gaussian Anderson model in real time
+For a bipartite graph, in particular ℤ𝑑, only even lengths contribute, and
+𝜌𝑥(𝐸) = 𝑔1(𝐸) + 𝑑𝑥𝜀2 ∫
+1
+0
+(1 −𝑣)𝑔″
+(1−𝑣)2+𝑣2(𝐸) 𝑑𝑣+ ℛ4(𝐸),
+(12)
+where (11) applies with 𝑀= 4. Thus ‖ℛ4‖∞= 𝑂𝐷(𝜀4) as 𝜀→0, uniformly over the entire real
+scaled-energy line. For an explicit real-axis test one can take 𝛽= 1, 𝜂= 0 and 𝐷√𝑒𝜀< 1.
+Proof.
+⟨1⟩1. For a walk of length 𝑚the residence fractions on relative time [0, 1] sum to one on at most
+𝑚+ 1 sites. Cauchy–Schwarz bounds the sum of their squares below by 1/(𝑚+ 1). The absolute
+length-𝑚contribution to
+̂𝜈𝑥(𝑢) is therefore at most
+(𝐷𝜀|𝑢|)𝑚𝑒−𝑢2/(2(𝑚+1))/𝑚!.
+⟨1⟩2. Fourier inversion at complex 𝐸costs 𝑒𝜂|𝑢|/(2𝜋). Since |𝑢|𝑚/𝑚! ≤𝑒𝛽|𝑢|𝛽−𝑚, completing the
+square yields
+1
+2𝜋∫
+ℝ
+𝑒(𝜂+𝛽)|𝑢|−𝑢2/(2(𝑚+1)) 𝑑𝑢≤√2(𝑚+ 1)/𝜋𝑒(𝑚+1)(𝜂+𝛽)2/2.
+Summing establishes absolute inversion and the error (11). Integrable Fourier transform gives the
+continuous density, and each summand is entire by Gaussian integrability. Local uniform conver-
+gence proves analyticity.
+⟨1⟩3. For length two a closed walk is 𝑥, 𝑦, 𝑥with 𝑦a neighbor. If 𝑣is the fraction spent at 𝑦, the other
+two pieces sum to 1 −𝑣and simplex measure becomes (1 −𝑣) 𝑑𝑣. The scaled Fourier coeﬀicient is
+−𝑑𝑥𝜀2𝑢2 ∫
+1
+0 (1−𝑣)𝑒−𝑢2[(1−𝑣)2+𝑣2]/2𝑑𝑣. Fourier inversion gives (12). Bipartiteness excludes odd closed
+walks. QED.
+As a check, the correction integrates to zero. Its second-energy moment is 𝑑𝑥𝜀2 since ∫𝐸2𝑔″
+𝑞(𝐸)𝑑𝐸=
+2. This matches 𝔼[((𝐻−𝑐𝐼)/𝑊)2]𝑥𝑥= 1+𝑑𝑥𝜀2. The error is absolute. It need not be small relative
+to the far Gaussian tails.
+8. What the normalized spectral form factor measures
+On an 𝑁-site graph write 𝑍𝑁(𝑡) = 𝑁−1 Tr 𝑈(𝑡) and 𝐾𝑁(𝑡) = 𝔼|𝑍𝑁(𝑡)|2. The two-copy expansion
+(1) is an exact finite-volume formula with shared fields and closed endpoints. Figure 2 of the original
+paper uses this normalization at zero inverse temperature.
+Proposition 8 (connected part and the two orders of limits).
+0 ≤𝐾𝑁(𝑡) −|𝔼𝑍𝑁(𝑡)|2 ≤min(1, 𝑊2𝑡2/𝑁).
+(13)
+For finite 𝑁and 𝑊> 0, lim𝑇→∞𝑇−1 ∫
+𝑇
+0 𝐾𝑁(𝑡) 𝑑𝑡= 1/𝑁. When 𝐽= 0, 𝐾𝑁(𝑡) = 𝑁−1 + (1 −
+𝑁−1)𝑒−𝑊2𝑡2 exactly.
+Proof.
+⟨1⟩1. The difference in (13) is a variance. Differentiating the exponential by Duhamel and using
+cyclicity gives 𝜕𝑔𝑗𝑍𝑁= −𝑖𝑊𝑡𝑈𝑗𝑗(𝑡)/𝑁. The Gaussian Poincaré inequality now bounds the variance
+by 𝑊2𝑡2/𝑁, since |𝑈𝑗𝑗| ≤1. Also |𝑍𝑁| ≤1.
+⟨2⟩1𝑎. For a complex function of independent standard Gaussians expand in the normalized multi-
+variate Hermite basis. The variance is the sum of squared coeﬀicients of positive degree. The mean
+squared gradient is that sum with each summand multiplied by its degree, by Hermite differentia-
+tion. Polynomial closure gives the inequality for the bounded smooth trace with square-integrable
+gradient here.
+8
+
+The Gaussian Anderson model in real time
+⟨1⟩2. The finite spectrum is simple almost surely. The discriminant of the characteristic polynomial
+is a polynomial in the diagonals. It is nonzero for one choice with diagonal gaps bigger than 2𝐷𝐽,
+since the disjoint Weyl intervals each contain one eigenvalue. Its zero set has Lebesgue measure
+zero under the Gaussian law.
+⟨1⟩3. In 𝑁−2 ∑𝑗,𝑘𝑒𝑖𝑡(𝐸𝑘−𝐸𝑗), the Cesàro average of each off-diagonal term vanishes for a simple
+spectrum. The diagonal terms sum to 1/𝑁. Bounded convergence passes through expectation. For
+𝐽= 0 each distinct pair of independent diagonal energies has averaged phase 𝑒−𝑊2𝑡2, giving the
+last formula. QED.
+At fixed 𝑡, 𝑊the large-ring normalized form factor tends to |𝑋(𝑡)|2 by (13) and Section 3. Resolving
+microscopic eigenvalue spacings requires an energy window and a volume-dependent spectral or
+time scale. Similarity of raw 30-site and infinite-volume form factors at fixed times does not test
+microscopic level repulsion.
+9. Comparison with prior results
+The original bridge calculation. Kurečić and Osborne give the exact representation, the second
+stochastic trace approximation (their Eq. 37), and a two-copy form-factor approximation. Formula
+(3) recovers their trace expression.
+The additional information here is the volume-independent
+error for each truncation, the signed occupation formula for arbitrary replicas, and the explicit
+resummation of local return, transfer, and projector-OTOC moments with a controlled remainder.
+The latter resolves strong disorder at fixed hopping time, where truncating a series in 𝑊gives no
+useful small parameter. Kurečić and Osborne, 2018, including supplement
+Resonant-pair and cluster methods. Exact two-site diagonalization has been used to explain
+features of Anderson-localized eigenstates and their inverse participation ratios. Large-disorder real-
+space renormalization groups for the one-dimensional Anderson model also identify and diagonalize
+clusters of strongly coupled sites. Virial expansions of almost-diagonal random matrices organize
+form-factor coeﬀicients by the number of participating levels, including explicit two- and three-level
+terms. Those ensembles have random off-diagonal entries and the observable in the cited virial
+calculation is spectral. The specific statements furnished here are the error (6) for the deterministic-
+hopping lattice, the rare-excursion limits (7)–(8), the typical-loss law (8a) over polynomial times,
+and the controlled minimal-interval reduction (9). The two-level mechanism and the organization
+by cluster size predate this note.
+A literature comparison does not certify publication priority
+of the precise estimates. Johri and Bhatt, 2012 · Large-disorder renormalization group, 2014 ·
+Yevtushenko and Kravtsov, 2003
+All-time localization. Carmona, Klein, and Martinelli prove one-dimensional spectral localization
+for any nondegenerate independent identically distributed potential with a finite positive moment,
+including a Gaussian at every 𝑊> 0. Aizenman and Molchanov prove localization by fractional
+moments at large disorder in arbitrary dimension; Aizenman and Graf give associated bounds in
+localized regimes. Exponential estimates on energy-restricted propagators uniform over all times
+address a stronger time question. The estimates here yield coeﬀicients and a distribution for specified
+local observables on bounded or growing time windows. Their 𝑒𝑏𝐷𝑎factor precludes an all-time
+deduction.
+Conversely a spatial localization inequality alone does not determine 𝐶𝑘(𝑎) or the
+coeﬀicient in (10).
+Carmona, Klein and Martinelli, 1987 · Aizenman and Molchanov, 1993 ·
+Aizenman and Graf, 1998
+Density of states.
+Bellissard and Hislop prove strong-disorder strip analyticity for a class of
+analytic single-site laws and more general multi-energy correlation results.
+Kaminaga, Krishna,
+and Nakamura allow local analyticity of the single-site law. Kaminaga’s 2026 preprint develops a
+convergent expansion for averaged local densities on regular trees and comparisons with high-girth
+graphs, using occupation profiles of closed walks. Equation (12) supplies a Gaussian-specific real-
+9
+
+The Gaussian Anderson model in real time
+time proof, a one-dimensional integral for the first correction, and the directly evaluable absolute
+error (11) over the whole scaled real line. These facts give no improvement in the class of site laws,
+no optimal strip width, and no new general DOS analyticity theorem. Bellissard and Hislop, 2007
+· Kaminaga, Krishna and Nakamura, 2012 · Kaminaga, 2026 preprint
+Spectral statistics. Minami proves a local Poisson point-process limit under fractional-moment
+localization and density-of-states hypotheses. Proposition 8 is a fixed-time statement for the global
+trace plus a finite-volume Cesàro identity. It neither strengthens a Minami estimate nor derives
+universal spacing statistics. An isolated avoided crossing may enhance finite-time local transfer even
+where the microscopic bulk point process is Poisson. Minami, 1996
+Weak disorder and dimension. For Gaussian disorder of small strength 𝜆= 𝑊/𝐽on ℤ𝑑, 𝑑≥2,
+Black, Drogin, and Hernández derive diffusive behavior in time average beyond the kinetic scale, at
+resolvent imaginary parts of order 𝜆2+𝜅𝑑, with positive dimension-dependent 𝜅𝑑and the stated losses
+in their dynamical theorem. Their result includes 𝑑= 2. In contrast the small parameter in (6) is
+𝐽/𝑊, and its observable is a site-resolved excursion. Bridge damping of the mean amplitude has no
+implication by itself for spatial diffusion of the squared amplitude. A September 2026 manuscript
+also claims all-energy pure-point spectral type in dimension two for a uniform single-site law at every
+disorder strength. That is a different law and spectral question; no assertion here relies on that
+claim. Black, Drogin and Hernández, 2025, revised version · OpenAI, September 2026 manuscript
+Remaining limitations. Formula (7) describes fixed thresholds, and (10) fixes the distance before
+taking strong disorder. The bounds deteriorate with replica number, time, and degree. Uniformity
+over arbitrarily high moments or a diverging distance at fixed time would require further estimates.
+Gaussian averaging provides a nonnegative integrand after the hopping phases have been factored
+out; different site laws or spatial correlations require fresh decay estimates for their joint character-
+istic function. The present results do not give a mobility edge, a transport coeﬀicient, a localization
+length, or the infinite-time return-loss coeﬀicient at fixed disorder.
+10
+
+The Gaussian Anderson model in real time
+Appendix. A polynomial time window for local memory
+This appendix proves a time-uniform estimate for the return loss in both models. It uses a local
+unitary rotation after the single-bond dynamics has been identified. For the Anderson model, the
+estimate applies at a specified vertex of any simple graph of bounded degree with hopping of modulus
+|𝐽| on every edge. For the interacting model, it applies in the bulk of the nearest-neighbour chain
+with interaction 𝑉𝑛𝑗𝑛𝑗+1. In both cases the independent site fields are 𝑁(0, 𝑊2) and 𝐽≠0.
+Write 𝜀= |𝐽|/𝑊, 𝜏= |𝐽𝑡|, 𝑇= 1 + 𝜏, and divide the Hamiltonian by |𝐽|.
+Orient each edge
+arbitrarily. Its dimensionless bare detuning is 𝑑𝑒= (ℎ𝑖−ℎ𝑗)/|𝐽|. All constants below are uniform
+in the volume and in the fields, apart from the stated dependence through the 𝑑𝑒. They may depend
+on the degree bound, |𝑉/𝐽| and the fixed integer moment order 𝑘≥1.
+Theorem P. Local return and spin-memory losses
+For the single particle set 𝑌= 1 −|⟨𝑥|𝑈|𝑥⟩|2. For the spin chain put 𝑌= 1 −2−𝐿tr(𝑍𝑥𝑈∗𝑍𝑥𝑈)
+and take the full infinite-temperature trace. Let 𝐼be the edges meeting 𝑥. Write 𝑌𝑒for the loss
+with just edge 𝑒allowed to exchange particles locally, and with its two exterior occupations frozen
+in the spin-chain case. The latter still participate in the trace and their diagonal interactions are
+retained. The isolated-bond observable has exactly the same random detuning as in the full model.
+For 0 < 𝜀𝑇≤1, one has
+∣𝔼𝑌𝑘−∑
+𝑒∈𝐼
+𝔼𝑌𝑘
+𝑒∣≤𝐶𝑘(𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2.
+(P1)
+In particular the error is 𝑜(𝜀) uniformly on 0 ≤𝜏≤𝜀−𝛼for every fixed 0 ≤𝛼< 1/2. This gives a
+window in hopping units. It is not a bound uniform over all times.
+Proof of the local cutting estimate
+⟨1⟩1. Deleting one hopping edge 𝑒changes the full unitary in operator norm by at most 𝐶𝑚𝑒, where
+𝑚𝑒= min{1, 𝑇/|𝑑𝑒|}.
+Set 𝑚𝑒= 1 at 𝑑𝑒= 0. The estimate holds after any subset of other hopping edges has already been
+deleted.
+⟨2⟩1. Write the remaining Hamiltonian as 𝐻= 𝐹+𝐵, with 𝐹the site fields. Write the hopping term
+as 𝐾𝑒= 𝐴𝑒+𝐴∗
+𝑒, choosing its oriented partial isometry (including its phase) so that [𝐹, 𝐴𝑒] = 𝑑𝑒𝐴𝑒.
+If 𝑑𝑒≠0, set 𝑆𝑒= (𝐴𝑒−𝐴∗
+𝑒)/𝑑𝑒. Then 𝑆∗
+𝑒= −𝑆𝑒, [𝑆𝑒, 𝐹] = −𝐾𝑒, and ‖𝑆𝑒‖ ≤2/|𝑑𝑒|.
+⟨2⟩2. Only boundedly many terms of 𝐵meet 𝑒; all other terms commute with 𝑆𝑒. Hence ‖[𝑆𝑒, 𝐵]‖+
+‖[𝑆𝑒, 𝐾𝑒]‖ ≤𝐶/|𝑑𝑒|. The same statement holds on one-particle graphs and for the even fermionic
+terms on the chain. For 𝑅= 𝑒𝑆𝑒𝐻𝑒−𝑆𝑒−(𝐻−𝐾𝑒), integrate the conjugation derivative from zero
+to one. The field part of 𝑅is 𝐾𝑒−∫
+1
+0 𝑒𝑠𝑆𝑒𝐾𝑒𝑒−𝑠𝑆𝑒𝑑𝑠, of norm at most ‖[𝑆𝑒, 𝐾𝑒]‖/2. The remaining
+term has norm at most ‖[𝑆𝑒, 𝐵]‖.
+⟨2⟩3. Duhamel’s formula for two unitary evolutions gives a propagator difference at most 𝜏‖𝑅‖ in
+the rotated basis. Undoing the rotation costs at most 2‖𝑒𝑆𝑒−1‖ ≤2‖𝑆𝑒‖. Taking the smaller of
+this estimate and the trivial bound 2 proves the assertion, including 𝑑𝑒= 0.
+⟨1⟩2. Deleting a set 𝐷of edges costs at most 𝐶∑𝑏∈𝐷𝑚𝑏. Apply ⟨1⟩1 successively and use the
+triangle inequality. The constant in each step is independent of the deletions. □
+11
+
+The Gaussian Anderson model in real time
+Proof of Theorem P
+⟨1⟩1.
+The square root 𝑎(𝑈) =
+√
+𝑌is nonnegative, bounded, and Lipschitz in 𝑈with volume-
+independent constant.
+⟨2⟩1. For the particle, 𝑎(𝑈) = ‖(1 −|𝑥⟩⟨𝑥|)𝑈|𝑥⟩‖. For the spin, 𝑎(𝑈) = ‖[𝑍𝑥, 𝑈]‖2,tr/
+√
+2, where
+‖𝐴‖2
+2,tr = 2−𝐿tr(𝐴∗𝐴). Expand the square and use 𝑍2
+𝑥= 1 and unitarity. The trace of the product
+of the two Hermitian spins is real by cyclicity. The triangle inequality gives Lipschitz constants 1
+and
+√
+2, respectively.
+⟨1⟩2.
+Choose 𝑒∈𝐼of smallest |𝑑𝑒|, breaking ties deterministically.
+Write 𝑎𝑒= √𝑌𝑒.
+Then
+𝑎(𝑈) + 𝑎𝑒≤𝐶𝑚𝑒and |𝑎(𝑈) −𝑎𝑒| ≤𝐶∑𝑏∈𝐷(𝑒) 𝑚𝑏, where 𝐷(𝑒) is a bounded set disjoint from {𝑒}.
+⟨2⟩1. Deleting all edges in 𝐼gives zero loss, since |𝑥⟩is then an eigenvector or 𝑍𝑥commutes with
+the Hamiltonian. By the cutting estimate and Lipschitz continuity, 𝑎(𝑈) ≤𝐶∑𝑏∈𝐼𝑚𝑏≤𝐶|𝐼|𝑚𝑒.
+Deleting 𝑒in the isolated-bond experiment likewise gives 𝑎𝑒≤𝐶𝑚𝑒. If 𝐼is empty the theorem
+holds identically.
+⟨2⟩2. In the particle case take 𝐷(𝑒) to consist of every other edge touching either endpoint of 𝑒. In
+the spin case, for 𝑒= (𝑖, 𝑖+ 1) delete the hopping on (𝑖−2, 𝑖−1), (𝑖−1, 𝑖), (𝑖+ 1, 𝑖+ 2), (𝑖+ 2, 𝑖+ 3)
+when present. Both exterior occupation operators are then conserved. On fixing their values, the
+dimer and distant regions evolve independently up to scalar terms, so that the local full trace gives
+precisely 𝑌𝑒. The analogous statement for the particle follows from its invariant two-site subspace.
+Apply the cutting estimate to these deletions.
+⟨1⟩3. Pointwise, relative to the selected edge, the difference between 𝑌𝑘and ∑𝑏∈𝐼𝑌𝑘
+𝑏is bounded in
+absolute value by a sum of 𝐶𝑘𝑚𝑏𝑚𝑐over a fixed bounded set of pairs of distinct edges, independently
+of the choice of 𝑒.
+⟨2⟩1. Since 𝑎(𝑈) and 𝑎𝑒are bounded, factorizing the difference of their 2𝑘-th powers gives |𝑌𝑘−
+𝑌𝑘
+𝑒| ≤𝐶𝑘(𝑎(𝑈) + 𝑎𝑒)|𝑎(𝑈) −𝑎𝑒|. Apply ⟨1⟩2. For every omitted 𝑏∈𝐼, 𝑌𝑘
+𝑏≤𝐶𝑘𝑚2
+𝑏≤𝐶𝑘𝑚𝑒𝑚𝑏.
+Take the union of the possible pairs over all choices of 𝑒. The number of pairs depends only on the
+degree. This step uses the factor 𝑎(𝑈) + 𝑎𝑒; estimating the difference of the two moments by a first
+power of the unitary error alone loses a disorder factor.
+⟨1⟩4. For two distinct edges of a simple graph and 0 < 𝜀𝑇≤1,
+𝔼[𝑚𝑏𝑚𝑐] ≤𝐶(𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2.
+⟨2⟩1. The centered Gaussian vector (𝜀𝑑𝑏, 𝜀𝑑𝑐) has variances 2 and covariance 0 or ±1 according to
+whether the edges meet. The joint density is bounded by 𝐶exp[−𝑐(𝑠2 + 𝑢2)] with absolute positive
+constants. Thus the expectation is at most a constant times the square of ∫ℝ𝑒−𝑐𝑠2 min(1, 𝜀𝑇/|𝑠|) 𝑑𝑠.
+Split the integral at |𝑠| = 𝜀𝑇and |𝑠| = 1 to obtain the bound.
+⟨1⟩5. Take expectations in ⟨1⟩3 and insert ⟨1⟩4. Dividing the bound by 𝜀gives a quantity tending to
+zero uniformly in the stated time window. All bounds hold in every finite volume with the prescribed
+local geometry. Passing to the infinite-volume local observable at fixed parameters preserves them,
+by bounded convergence and the local thermodynamic limit. For the particle this limit also follows
+by a hopping expansion with bounded hopping in the interaction picture of 𝐹. For the spin chain
+a nearest-neighbour locality estimate after removing the site fields applies. □
+Corollary P. Coeﬀicients and order of limits
+For 𝑢= 𝑑𝑒/2 its density is (𝜀/√𝜋)𝑒−𝜀2𝑢2. Define 𝑝(𝑢) = sin2(𝜏
+√
+1 + 𝑢2)/(1 + 𝑢2) and set 𝑣=
+𝑉/(2|𝐽|). For the particle let 𝑓= 𝑝; for the bulk spin chain let 𝑓(𝑢) = [𝑝(𝑢−𝑣)+2𝑝(𝑢)+𝑝(𝑢+𝑣)]/4.
+12
+
+The Gaussian Anderson model in real time
+Writing 𝑧= |𝐼|, one has
+𝔼𝑌𝑘= 𝑧𝜀
+√𝜋∫
+ℝ
+𝑓(𝑢)𝑘𝑑𝑢+ 𝑂𝑘(𝜀2 + (𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2) .
+(P2)
+⟨1⟩1. The transition matrix on the singly occupied dimer, up to a scalar and a choice of hopping
+phase, is the exponential of 𝑢𝜎𝑧+𝜎𝑥. Squaring this matrix’s generator gives (1+𝑢2)𝐼and evaluating
+its exponential gives 𝑝. For the spin, half the central configurations are flippable, and a flip changes
+the spin product from +1 to −1. The outside occupations shift 𝑢by −𝑣, 0, 𝑣with probabilities
+1/4, 1/2, 1/4. This proves 𝑌𝑒= 𝑓(𝑢).
+⟨1⟩2. Uniformly in time, 0 ≤𝑓𝑘≤𝑓≤𝐶𝑣/(1 + 𝑢2). The error in replacing 𝑒−𝜀2𝑢2 by one inside the
+integral, including its prefactor, is 𝑂𝑣(𝜀2). Indeed 1 −𝑒−𝜀2𝑢2 ≤min(1, 𝜀2𝑢2) and the two pieces at
+|𝑢| = 1/𝜀have the required order. Substitution in (P1) proves (P2). □
+The logarithms come from averaging inverse field gaps. The proof bounds many realizations in
+absolute value and controls the local observable; it makes no assertion about an optimal exponent,
+spectral localization, a growing spatial separation, or the limit 𝑡→∞at fixed 𝑊. In physical units
+the window includes |𝑡| ≤|𝐽|−1(𝑊/|𝐽|)𝛼for every fixed 𝛼< 1/2. The dressed-observable estimate
+below gives a longer window.
+The rare-event distribution
+Fix 𝜏> 0 and model parameters 𝑣, 𝑘as above. For each fixed threshold 0 < ℎ< 1 in either model,
+the return or memory loss satisfies
+lim
+𝜀↓0
+ℙ(𝑌> ℎ)
+𝜀
+=
+𝑧
+√𝜋|{𝑢∈ℝ∶𝑓(𝑢) > ℎ}|.
+(P4)
+The same result extends to continuous probes supported away from zero, by integration against
+the image of 𝑧𝑑𝑢/√𝜋under 𝑓. Formula (P4) concerns losses of specified positive size. It does not
+characterize the much smaller loss in a typical sample.
+⟨1⟩1. On [0, 2] define the finite measure 𝜂𝜀(𝐵) = 𝜀−1𝔼[𝑌1{𝑌∈𝐵}]. By (P2) its total mass and each
+integer moment converge to those of the image of (𝑧/√𝜋)𝑓(𝑢) 𝑑𝑢under 𝑢↦𝑓(𝑢). These measures
+have bounded masses. The polynomial approximation theorem on a compact interval now gives
+weak convergence.
+⟨1⟩2. The real-analytic function 𝑓is nonconstant at 𝜏> 0, tends to zero at infinity and has a
+discrete level set at positive ℎ.
+The limiting measure assigns that level zero mass.
+Integrating
+1{𝑦>ℎ}/𝑦against 𝜂𝜀gives (P4) by approximation by continuous functions. Division by 𝑦is bounded
+on every compact set separated from zero. □
+Extending the time window by dressing the local spin
+In this section energies are in hopping units. Write 𝑑𝑥= ℎ𝑥/|𝐽|, 𝑣= 𝑉/(2|𝐽|) and use 𝑌, 𝑝, 𝑓as in
+Theorem P. In the chain 𝑔= 𝑓, and 𝐼𝑘denotes the integral of 𝑔𝑘. For the bounded-degree Anderson
+graph see the corollary below. Write 𝐻= 𝐷0 + 𝐼+ 𝑇, where 𝐷0 = ∑𝑑𝑥𝑛𝑥, 𝐼= 2𝑣∑𝑛𝑥𝑛𝑥+1, and
+𝑇= ∑𝑇𝑏is the nearest-neighbor hopping. Let 𝛿𝑏= 𝑑𝑥−𝑑𝑥+1, 𝑀= 1 + 𝜏, and ℓ𝜖= 1 + log(1/𝜖),
+for 0 < 𝜖≤1/2. Constants may depend on fixed 𝑣, 𝑘.
+Theorem. Uniformly in chain length for a marked bulk site, if 𝜖𝑀ℓ𝜖→0, then
+𝔼𝑌𝑘= 2𝜖
+√𝜋𝐼𝑘(𝜏, 𝑣) + 𝑜(𝜖).
+13
+
+The Gaussian Anderson model in real time
+In particular this covers 0 ≤𝜏≤𝜖−𝛼for each fixed 𝛼< 1. More explicitly, on the indicated window
+the additive error is at most 𝐶𝑘,𝑣𝜖√𝜖𝑀ℓ𝜖. This is an absolute error at times approaching zero.
+Proof.
+⟨1⟩1. Establish local estimates for deleting hops.
+⟨2⟩1. Write 𝑅𝑏= 𝑐†
+𝑥𝑐𝑥+1, 𝑇𝑏= 𝑅𝑏+𝑅†
+𝑏, and 𝑆𝑏= (𝑅𝑏−𝑅†
+𝑏)/𝛿𝑏whenever 𝛿𝑏≠0. Then [𝐷0, 𝑆𝑏] = 𝑇𝑏.
+If 𝐻′ = 𝐻−𝑇𝑏, then
+𝐻𝑆𝑏−𝑆𝑏𝐻′ = 𝑇𝑏+ [𝐼+ 𝑇, 𝑆𝑏] + 𝑆𝑏𝑇𝑏.
+Only finitely many local terms occur in the commutator, so the norm of the last two terms is at
+most 𝐶𝑣/|𝛿𝑏|. Integration of the derivative of 𝑒−𝑖(𝜏−𝑠)𝐻𝑆𝑏𝑒−𝑖𝑠𝐻′, followed by Duhamel’s formula,
+gives
+‖𝑒−𝑖𝜏𝐻−𝑒−𝑖𝜏𝐻′‖ ≤𝐶𝑣min(1, 𝑀/|𝛿𝑏|).
+The same proof works with any subset of the other hopping terms present.
+⟨2⟩2. To isolate an incident dimer, delete the bonds crossing the boundaries of that dimer and the
+outer incident bonds of its two spectator sites. There are at most four deleted bonds, none equal
+to the dimer bond. The spectators are conserved. Conditioning on their occupations splits the
+dimer and exterior Hamiltonians into commuting factors, giving exactly the singleton 𝑌𝑖= 𝑔(𝛿𝑖/2)
+in the normalized trace.
+The memory difference is at most twice the unitary norm difference,
+and 𝑥↦𝑥𝑘is Lipschitz on [0, 2].
+Thus the error in 𝑌𝑘on isolating dimer 𝑖is bounded by
+𝐶𝑘,𝑣∑𝑏deleted min(1, 𝑀/|𝛿𝑏|).
+⟨1⟩2. Construct an almost conserved spin when the two incident gaps are large. Let 𝑖
+range over the two incident bonds. Work on the event 𝐺𝐷= {min𝑖|𝛿𝑖| > 𝐷}, with 𝐷≥1 + 4|𝑣|.
+⟨2⟩1. For 𝑖= (𝑥, 𝑥+1), [𝐷0+𝐼, 𝑅𝑖] = 𝐿𝑖𝑅𝑖, where 𝐿𝑖= 𝛿𝑖+2𝑣(𝑛𝑥−1−𝑛𝑥+2) and a missing spectator
+occupation is taken as zero. Let 𝑠𝑖= 1 if 0 is the left endpoint and 𝑠𝑖= −1 if 0 is the right endpoint.
+Since [𝑇𝑖, 𝑍] = −2𝑠𝑖(𝑅𝑖−𝑅†
+𝑖), the Hermitian operator
+𝐴𝑖= 2𝑠𝑖𝐿−1
+𝑖𝑇𝑖
+satisfies [𝐷0 + 𝐼, 𝐴𝑖] = −[𝑇𝑖, 𝑍]. The inverse acts only on exterior spectator occupations, commutes
+with 𝑇𝑖, and has norm at most 2/|𝛿𝑖|. Thus [𝑇𝑖, 𝐴𝑖] = 0.
+⟨2⟩2. The remaining commutators 𝐶𝑖𝑗= [𝑇𝑗, 𝐴𝑖] involve only 𝑗≠𝑖at index distance at most 2. Split
+each into at most four oriented commutators 𝐶𝜎𝜌
+𝑖𝑗= [𝑅𝜌
+𝑗, 2𝑠𝑖𝐿−1
+𝑖𝑅𝜎
+𝑖], where 𝑅+ = 𝑅, 𝑅−= 𝑅†, and
+signs in frequencies have values ±1. By the derivation property and commutation of 𝐷0 with 𝐿𝑖,
+[𝐷0, 𝐶𝜎𝜌
+𝑖𝑗] = (𝜎𝛿𝑖+ 𝜌𝛿𝑗)𝐶𝜎𝜌
+𝑖𝑗,
+‖𝐶𝜎𝜌
+𝑖𝑗‖ ≤8/|𝛿𝑖|.
+All these nonconstant Gaussian denominators are nonzero almost surely. Put
+𝐵𝑖𝑗= −∑
+𝜎,𝜌
+𝐶𝜎𝜌
+𝑖𝑗
+𝜎𝛿𝑖+ 𝜌𝛿𝑗
+.
+This operator is Hermitian: adjunction negates the commutator and negates the frequency of its
+oppositely oriented term. It has fixed bounded support and [𝐷0, 𝐵𝑖𝑗] = −𝐶𝑖𝑗.
+⟨2⟩3. Set 𝑄= 𝑍+ ∑𝑖𝐴𝑖+ ∑𝑖𝑗𝐵𝑖𝑗.
+All first-order terms and the 𝐶𝑖𝑗cancel.
+Only [𝐻, 𝑄] =
+∑𝑖𝑗[𝐼+ 𝑇, 𝐵𝑖𝑗] remains. Each summand is bounded by 𝐶𝑣‖𝐵𝑖𝑗‖, because only a bounded number
+of terms overlap the support. The exact inequality ‖𝑍(𝜏) −𝑍‖ ≤2‖𝑄−𝑍‖ + 𝜏‖[𝐻, 𝑄]‖ now gives
+on 𝐺𝐷
+‖𝑍(𝜏) −𝑍‖ ≤𝐶𝑣∑
+𝑖
+1
+|𝛿𝑖| + 𝐶𝑣𝑀∑
+𝑖,𝑗,𝜎,𝜌
+1
+|𝛿𝑖| |𝜎𝛿𝑖+ 𝜌𝛿𝑗|.
+(D1)
+14
+
+The Gaussian Anderson model in real time
+No small-denominator truncation of 𝐵𝑖𝑗is required in this pointwise inequality.
+⟨1⟩3. Average (D1) on the far event.
+⟨2⟩1. For 𝑖≠𝑗the two gaps have variances 2𝜖−2 and covariance of magnitude at most 𝜖−2. Thus
+𝛿𝑗∣𝛿𝑖= 𝑥has density bounded by 𝐶𝜖, uniformly in 𝑥. The same holds for 𝑦= 𝜎𝛿𝑖+𝜌𝛿𝑗conditional
+on 𝛿𝑖= 𝑥. For every 𝑎> 0, integrating the cap on the line gives
+𝔼[min(1, 𝑎/|𝑦|)2 ∣𝑥] ≤𝐶𝜖𝑎.
+The first term of (D1) squared and integrated on |𝑥| > 𝐷costs at most 𝐶𝜖/𝐷. For a product term
+in (D1), use the displayed bound with 𝑎= 𝑀/|𝑥|. Then integrate 𝑥on |𝑥| > 𝐷≥1; splitting at
+1/𝜖gives 𝔼[|𝑥|−1; |𝑥| > 𝐷] ≤𝐶𝜖ℓ𝜖.
+⟨2⟩2. The trace identity 𝑌=
+1
+2⟨(𝑍(𝜏) −𝑍)2⟩, together with 𝑌≤2, bounds 𝑌𝑘by a constant
+times the square of the norm in (D1) capped at 1.
+There is a bounded number of terms, and
+min(1, ∑𝑢𝑗)2 ≤𝑁∑min(1, 𝑢𝑗)2 for 𝑁nonnegative summands. Step 3.1 consequently shows
+𝔼[𝑌𝑘; 𝐺𝐷] ≤𝐶𝑘,𝑣(𝜖/𝐷+ 𝜖2𝑀ℓ𝜖).
+Each singleton has 𝑌𝑘
+𝑖≤𝐶𝑣/(1 + 𝛿2
+𝑖), so both singleton contributions on this event cost at most
+𝐶𝑣𝜖/𝐷.
+⟨1⟩4. Compare with the two singletons on the near event.
+⟨2⟩1. In 𝐺𝑐
+𝐷, choose one incident bond 𝑖with |𝛿𝑖| ≤𝐷by a fixed priority. Bound the error on its
+selection event by the error on |𝛿𝑖| ≤𝐷. For every deleted 𝑏≠𝑖the conditional Gaussian bound,
+integration on |𝛿𝑏| ≤1/𝜖and the trivial tail bound give
+𝔼[min(1, 𝑀/|𝛿𝑏|) ∣𝛿𝑖= 𝑥] ≤𝐶𝜖𝑀ℓ𝜖
+when 1 ≤𝑀≤1/𝜖. Also ℙ(|𝛿𝑖| ≤𝐷) ≤𝐶𝜖𝐷. By step 1 the error in the selected single-dimer
+comparison costs at most 𝐶𝜖2𝐷𝑀ℓ𝜖.
+⟨2⟩2. The unselected incident dimer 𝑗on the same event costs at most 𝐶𝜖2𝐷, because its integrable
+envelope 𝐶𝑣/(1 + 𝛿2
+𝑗) has conditional expectation at most 𝐶𝑣𝜖. This includes configurations with
+both incident gaps small.
+⟨1⟩5. Optimize and pass to the bulk. Together these bounds give
+∣𝔼𝑌𝑘−
+∑
+𝑖incident
+𝔼𝑌𝑘
+𝑖∣≤𝐶𝑘,𝑣[𝜖/𝐷+ 𝜖2(𝐷+ 1)𝑀ℓ𝜖].
+Set 𝐷= (𝜖𝑀ℓ𝜖)−1/2, which eventually exceeds 1 + 4|𝑣|. The exact singletons differ from their flat-
+density leading coeﬀicient by 𝑂𝑣(𝜖2), absorbed in the stated bound. Every estimate is uniform over
+finite open chains; the factorial locality lemma gives the infinite-volume statement at each 𝜖, 𝜏. □
+The proof also works at 𝑣= 0. It does not control 𝜏of order 𝜖−1, where a typical second-order
+energy shift can accumulate a phase of order one. That scale remains outside this estimate.
+Corollary (Anderson graphs). Let the one-particle Hamiltonian on a simple graph of uniformly
+bounded degree have independent 𝑁(0, 𝜖−2) site energies, unit nearest-neighbor hops, and root 𝑜of
+degree 𝑧. For 𝑌A = 1 −|⟨𝑜|𝑒−𝑖𝜏𝐻|𝑜⟩|2, the same window and uniform error hold with leading term
+𝑧𝜖
+√𝜋∫𝑝𝜏(𝑢)𝑘𝑑𝑢.
+The constants can depend on the degree bound and 𝑘.
+15
+
+The Gaussian Anderson model in real time
+Proof.
+⟨1⟩1. Use 𝑍= 2|𝑜⟩⟨𝑜| −1, 𝑅𝑖= |𝑥⟩⟨𝑦|, and 𝐼= 0. For rank-one projections, ‖𝑍(𝜏) −𝑍‖ = 2√𝑌A:
+restrict to the span of |𝑜⟩and 𝑒𝑖𝜏𝐻|𝑜⟩and diagonalize their projection difference. The mean-value
+bound on the memory when deleting edges also follows directly from ||𝑈𝑜𝑜|2 −|𝑈′
+𝑜𝑜|2| ≤2‖𝑈−𝑈′‖.
+⟨1⟩2. Sum 𝐴𝑖over the 𝑧root edges and 𝐵𝑖𝑗over overlapping edges. The matrix-unit commutators
+and bare frequency eigenoperator identities from step 2 apply unchanged.
+Each term now has
+support on at most three vertices.
+The number of terms and the number of overlaps in every
+residual commutator are bounded using the degree bound. Distinct simple edges have the same
+two-gap covariance bound whether or not they share a vertex.
+⟨1⟩3. In the near event, select any root edge of gap at most 𝐷by priority and cut every other edge
+incident to its two endpoints. This leaves an isolated dimer with 𝑌𝑖= 𝑝𝜏(𝛿𝑖/2). There are at most
+2(degmax −1) deleted edges. The other root dimers each have integrable envelopes. Apply the same
+far and near estimates and sum 𝑧identical single-edge densities. For an infinite bounded-degree
+graph the adjacency operator is bounded and the diagonal random operator is self-adjoint on its
+multiplication domain. Finite-ball dynamics converge on the root vector: expand in the diagonal
+interaction picture, where the hopping norm is bounded by the degree bound, and retain words of
+order less than the graph distance to the boundary. The remaining exponential-series tail tends to
+zero at fixed time. □
+Remark (cutoffs and frequency denominators). The threshold 𝐷in this theorem belongs
+only to the large-time estimate. The fixed-time rank-two coeﬀicient separately takes 𝜖↓0 with the
+full Gaussian kernel on each support and its own factorial spatial cutoff. No threshold or deletion
+from the present proof enters those coeﬀicients.
+16

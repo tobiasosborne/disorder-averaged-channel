@@ -1,0 +1,117 @@
+\nodehead{x-ch-series}{Exact diagram series for the averaged channel}{draft}{dictionary}
+\units{physical units}
+\provenance{REGISTER \S2 rows CH-1, CH-3, CH-4, CH-5, CH-11; session manuscript \texttt{channel/Anderson\_Channel\_2D\_3D\_full.md} \S\S1, 2, 4, 5, 6 and the closing finite-system check}{not refereed}{CH-11: a finite four-site check (grade N); the other rows have no check beyond the manuscript}
+\begin{statement}
+\emph{Setting (all parts).} Let $\mathsf d\in\{2,3\}$ and $H=-JA+\sigma\sum_zv_z\lvert z\rangle\langle z\rvert$ on $\ell^2(\Z^{\mathsf d})$, where $(Af)(x)=\sum_{\abs{e}_1=1}f(x+e)$, $J$ is real, $\sigma\ge0$, and the $v_z$ are independent standard real Gaussians drawn once and held fixed. (A constant diagonal energy drops out of the channel.) Put $\Phi_t(\varrho)=\E[\ee^{-\ii tH}\varrho\,\ee^{\ii tH}]$ and $K_{xy;uw}(t)=\langle x\rvert\Phi_t(\lvert u\rangle\langle w\rvert)\lvert y\rangle$. Take $t\ge0$; for $t<0$ the reality of $H$ gives $K_{xy;uw}(t)=\overline{K_{xy;uw}(-t)}$. Every part holds for every finite real time and every $\sigma\ge0$. This is the infinite lattice $\Z^{\mathsf d}$ with $\mathsf d=2,3$ of the session manuscript, not only $\Z^2$.
+
+\emph{(a) Lazy-walk formula.} A \emph{lazy walk} $p$ of length $N$ runs from $(u,w)$ to $(x,y)$ on the product lattice $\Z^{\mathsf d}\times\Z^{\mathsf d}$: at each step it moves the first coordinate by one lattice edge, or moves the second coordinate by one edge, or stays. Let $a(p),b(p)$ be its numbers of first- and second-coordinate moves and $s(p)=N-a(p)-b(p)$ its number of stays; record the positions at the stays as $(q_i,q_i')$, $1\le i\le s$, and form the integer Gram matrix
+\[
+C_{ij}=\delta_{q_i,q_j}-\delta_{q_i,q_j'}-\delta_{q_i',q_j}+\delta_{q_i',q_j'}.
+\]
+For even $s$ put $\operatorname{haf}(C)=\sum_\pi\prod_{\{i,j\}\in\pi}C_{ij}$, summed over the perfect matchings $\pi$ of $\{1,\dots,s\}$ (the hafnian with its diagonal ignored); put $\operatorname{haf}(\varnothing)=1$ and $\operatorname{haf}(C)=0$ for odd $s$. Then
+\[
+K_{xy;uw}(t)=\sum_{N=0}^\infty\frac{t^N}{N!}\sum_{p:(u,w)\leadsto(x,y),\ \abs p=N}
+(\ii J)^{a(p)}(-\ii J)^{b(p)}(-\ii\sigma)^{s(p)}\operatorname{haf}(C_p). \tag{1}
+\]
+Every coefficient uses only finite integer arithmetic and powers of $J$ and $\sigma$. Put $B=4\mathsf d\abs{Jt}$ and $\Lambda=\sigma^2t^2$. The total absolute contribution omitted at degree $N>L$ is at most
+\[
+\sum_{m+2n>L}\frac{B^m\Lambda^n}{m!\,n!}. \tag{2}
+\]
+The same estimate holds after summing absolute values over all output locations for a fixed input matrix unit. In particular (1) is entire in the time variable, entrywise. [CH-1]
+
+\emph{(b) Dimension lift.} Let $\mathcal F_s(\varrho)=\ee^{\ii JsA}\varrho\,\ee^{-\ii JsA}$. Let $Z(q)\lvert z\rangle=\ee^{\ii q\cdot z}\lvert z\rangle$ for $q\in\mathbb T^{\mathsf d}=[-\pi,\pi)^{\mathsf d}$ with Haar probability measure, $M_L(q)\varrho=Z(q)\varrho$, $M_R(q)\varrho=\varrho Z(q)$, $\eta_L=1$, $\eta_R=-1$. For a perfect matching $\pi$ of $r=2n$ ordered times, associate with each pair $p\in\pi$ an independent torus variable $q_p$; at endpoint $j$ of the pair $p$ write $Q_j=q_p$ for its first endpoint and $Q_j=-q_p$ for its second. For branch indicators $c_j\in\{L,R\}$, $1\le j\le r$, let $s_0=0$, $s_{r+1}=t$, $l_j=s_{j+1}-s_j$, and
+\[
+\mathcal D_{\pi,c}(t)=\int_{0<s_1<\dots<s_r<t}\dd s\int_{(\mathbb T^{\mathsf d})^n}\dd q\;
+\mathcal F_{l_r}M_{c_r}(Q_r)\cdots\mathcal F_{l_1}M_{c_1}(Q_1)\mathcal F_{l_0}, \tag{3}
+\]
+the maps acting from right to left, and $\mathcal D_{\pi,c}(t)=\mathcal F_t$ at $n=0$. On a chosen spatial axis let $\theta_p$ be the component of $q_p$ and $\theta_j$ its signed value at endpoint $j$; for $c=L,R$ put $k_{j,c}=\sum_{1\le i\le j:\,c_i=c}\theta_i$ and $z_c=\sum_{j=0}^rl_j\ee^{\ii k_{j,c}}$. For integers $m$ let $\beta_m^{\pm}(z)=(\pm\ii)^m\mathrm J_m(2J\abs z)\ee^{-\ii m\arg z}$, with $\beta_m^{\pm}(0)=\delta_{m0}$ ($\mathrm J_m$ the Bessel function), and for integer positions $x,y,u,w$
+\[
+\mathcal B_{\pi,c}(x,y;u,w\mid l)=\int_{\mathbb T^n}\prod_p\frac{\dd\theta_p}{2\pi}\;
+\ee^{\ii k_{r,L}x+\ii k_{r,R}y}\,\beta^+_{x-u}(z_L)\,\beta^-_{y-w}(z_R). \tag{4}
+\]
+Then, with the same $\pi$ and $c$ in every factor,
+\[
+\langle x\rvert\mathcal D_{\pi,c}(t)(\lvert u\rangle\langle w\rvert)\lvert y\rangle
+=\int_{0<s_1<\dots<s_r<t}\dd s\prod_{\nu=1}^{\mathsf d}\mathcal B_{\pi,c}(x_\nu,y_\nu;u_\nu,w_\nu\mid l),
+\]
+with two factors for the square lattice and three for the cubic lattice. With all coordinates zero the integrand is the literal $\mathsf d$-th power of a one-dimensional diagram amplitude. The result is exact. [CH-3]
+
+\emph{(c) Divided differences.} Introduce independent Laurent variables $\alpha_\nu,\gamma_\nu$ ($1\le\nu\le\mathsf d$) for the initial ket momentum and the second-position momentum, and $\zeta_{p,\nu}$ for the transferred momentum of the pair $p$. In interval $j$ let $\varkappa_{j,c,\nu}$ be the product of $\zeta_{p,\nu}^{\pm1}$ over the endpoints up to $j$ on branch $c$, with the plus sign at the first and the minus sign at the second endpoint of a pair (empty products equal one). Put
+\begin{align*}
+\lambda_j&=\ii J\sum_{\nu=1}^{\mathsf d}\bigl[\alpha_\nu\varkappa_{j,L,\nu}+(\alpha_\nu\varkappa_{j,L,\nu})^{-1}-\gamma_\nu\varkappa_{j,R,\nu}-(\gamma_\nu\varkappa_{j,R,\nu})^{-1}\bigr],\\
+\Omega&=\prod_{\nu=1}^{\mathsf d}\alpha_\nu^{x_\nu-u_\nu}\gamma_\nu^{y_\nu-w_\nu}\varkappa_{r,L,\nu}^{x_\nu}\varkappa_{r,R,\nu}^{y_\nu},
+\end{align*}
+$\mathcal S_m(\lambda_0,\dots,\lambda_r)=\sum_{m_0+\dots+m_r=m}\prod_j\lambda_j^{m_j}$ for $m\ge0$, and let $\operatorname{CT}$ denote the coefficient of the monomial of exponent zero in every Laurent variable. Then the diagram entry of part (b) also equals
+\[
+\sum_{m=0}^\infty\frac{t^{2n+m}}{(2n+m)!}\operatorname{CT}\bigl\{\Omega\,\mathcal S_m(\lambda_0,\dots,\lambda_{2n})\bigr\}. \tag{5}
+\]
+The integrated free factor before Fourier inversion is the confluent divided difference $[\lambda_0,\dots,\lambda_r]\exp(t\,\cdot)$, equal at distinct nodes to $\sum_{j=0}^r\ee^{t\lambda_j}/\prod_{i\ne j}(\lambda_j-\lambda_i)$; formula (5) includes coincident nodes, which occur identically for some diagrams. The Laplace transform in $t$ of a diagram is $\prod_j(s-\lambda_j)^{-1}$ before Fourier inversion. For fixed $(n,m)$ the sum of the absolute contributions, over all signs and all diagrams (the $2^{2n}(2n-1)!!$ pairings and branch choices of $2n$ insertions), is at most
+\[
+\frac{(2\sigma^2t^2)^n}{n!}\,\frac{(4\mathsf d\abs Jt)^m}{m!}.
+\]
+This gives absolute convergence and a rigorous tail by summing the majorant outside any chosen set of retained indices. [CH-4]
+
+\emph{(d) Checks.} At $\sigma=0$ the kernel is the product over coordinates of the factors $\ii^{x_\nu-u_\nu}\mathrm J_{x_\nu-u_\nu}(2Jt)\,(-\ii)^{y_\nu-w_\nu}\mathrm J_{y_\nu-w_\nu}(2Jt)$. At $J=0$ it is $\delta_{xu}\delta_{yw}\exp[-\sigma^2t^2(1-\delta_{xy})]$. For any nearest neighbour $e$ of the origin,
+\[
+K_{ee;00}(t)=J^2\Bigl[\frac{\sqrt\pi\,t}{\sigma}\operatorname{erf}(\sigma t)-\frac{1-\ee^{-\sigma^2t^2}}{\sigma^2}\Bigr]+\mathcal R,\qquad
+\abs{\mathcal R}\le\sum_{m\ge4}\frac{(4\mathsf d\abs Jt)^m}{m!}, \tag{6}
+\]
+using the continuous $\sigma\to0$ limit in (6). [CH-5]
+
+\emph{(e) Finite check (one small system: a check of signs and of the formulas, not evidence about the lattice).} Open four-site square, sites ordered $(0,0),(0,1),(1,0),(1,1)$, $J=0.73$, $\sigma=0.90$, $t=0.61$, input $\lvert0\rangle\langle3\rvert$ (sites numbered $0,\dots,3$ in this order): output element $(1,3)$ equals $0.239611757594059\,\ii$ by ten-node Gaussian quadrature per site, and $0.239611757594058\,\ii$ by direct exponentiation of the Hermite generator truncated at total degree nine; over all sixteen matrix elements for this input the largest discrepancy is $9.0\times10^{-15}$. [CH-11]
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a), formulas (1) and (2).
+\step{2}{1} Reduce to a finite potential and expand.
+\pf First restrict the random potential to a finite set $S_0$; the deterministic hopping stays on the full lattice. Each sample Hamiltonian is bounded. Its trace-class evolution is the exponential of $-\ii[H,\cdot\,]$; expanding that exponential moves the left position with weight $\ii J$, the right position with weight $-\ii J$, and a stay has weight $-\ii\sigma(v_{q_i}-v_{q_i'})$ (put $v_z=0$ off $S_0$).
+\step{2}{2} The Gaussian average gives the hafnian.
+\pf Gaussian moments of an odd number of centred gaps vanish. For $s=2n$, the generating function of the gaps is $\exp(\tfrac12\sum C_{ij}z_iz_j)$, with the appropriate cropped covariance. Differentiating once in each variable labels every matching exactly once. This gives the stated hafnian. Expectations and Taylor summation at fixed $S_0$ can be exchanged because the finite maximum of the site Gaussians has finite exponential moments of every linear order.
+\step{2}{3} The majorant.
+\pf A walk with $m$ moves and $2n$ stays has at most $\binom{m+2n}{m}(4\mathsf d)^m$ choices, allowing all endpoints. Each covariance has magnitude at most $2$. Thus the hafnian, even with its matching terms replaced by their absolute values, is bounded by $2^n(2n-1)!!$. Multiplication by $\abs J^m\sigma^{2n}\abs t^{m+2n}/(m+2n)!$ gives the majorant in (2), whose full sum is $\ee^{B+\Lambda}$. This bound is uniform in $S_0$.
+\step{2}{4} Infinite volume.
+\pf The unbounded diagonal in the full model is self-adjoint on its multiplication domain, with finitely supported vectors a core; $-JA$ is bounded. Finite-set truncations converging on that core yield strong resolvent convergence and hence strong convergence of their propagators at each real time. Alternatively, expand only the bounded hopping in the interaction picture of the static diagonal: every fixed-length word starting at a fixed site is eventually unchanged, and the remaining word lengths have a factorial tail. Rank-one inputs therefore converge in trace norm, and their expectations converge by dominated convergence. Each fixed lazy walk eventually sees its full covariance.
+\qedstep{2}
+\pf The majorant of step $\langle2\rangle3$ proves (1), (2) and the entire convergence of (1).
+\step{1}{2} Part (b), the dimension lift.
+\step{2}{1} Fourier transform in the two position variables.
+\pf Fourier transform the matrix kernel as a function of its two position variables, using $\ee^{-\ii(k\cdot x+l\cdot y)}$. The free generator is the multiplier $2\ii J\sum_\nu(\cos k_\nu-\cos l_\nu)$. A kick on the first or the second variable adds its signed momentum to that variable. At the end the plane-wave factor on one axis is $\ee^{\ii k(x-u)+\ii l(y-w)}\ee^{\ii k_{r,L}x+\ii k_{r,R}y}$.
+\step{2}{2} Clean intervals and Bessel factors.
+\pf In a clean interval the shifted momenta remain constant. Multiplication over intervals therefore gives $\ee^{2\ii J\re(\ee^{\ii k}z_L)-2\ii J\re(\ee^{\ii l}z_R)}$ on that axis. Fourier integration in $k,l$ gives exactly the two Bessel factors by Jacobi--Anger (equivalently by the integral defining $\mathrm J_m$). The integrals over the $q_p$ factor across axes by the product Haar measure.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ prove the displayed product formula.
+\step{1}{3} Part (c), divided differences.
+\step{2}{1} Taylor expansion of the free factor.
+\pf By the Fourier calculation of part (b), the integrand before angular integration is $\Omega\prod_j\ee^{l_j\lambda_j}$. On the unit tori $\abs{\lambda_j}\le4\mathsf d\abs J$. Taylor-expand each exponential uniformly on the compact joint domain.
+\step{2}{2} Time and angular integration.
+\pf The simplex integral of $\prod l_j^{m_j}/m_j!$ is $t^{r+\sum m_j}/(r+\sum m_j)!$ by repeated beta integration. Integration of each remaining Laurent polynomial over the Fourier tori kills every nonconstant monomial. Regroup by $m=\sum m_j$ to obtain (5).
+\step{2}{3} Laplace transform and divided differences.
+\pf The Laplace transform in $t$ of the interval convolution $\int\dd s\prod_j\ee^{l_j\lambda_j}$ equals $\prod_j(s-\lambda_j)^{-1}$ for $\re s>0$ on the Fourier tori. At distinct nodes partial fractions give the quoted exponential formula. The power series from step $\langle2\rangle2$ is continuous in all nodes and gives the confluent values, also when nodes collide.
+\step{2}{4} The majorant.
+\pf Since $\abs{\mathcal S_m}\le\binom{m+2n}{2n}(4\mathsf d\abs J)^m$ on the tori, the sum of absolute contributions from fixed $(n,m)$, including all signs and diagrams, is at most $\dfrac{(2\sigma^2t^2)^n}{n!}\dfrac{(4\mathsf d\abs Jt)^m}{m!}$. This proves absolute convergence and gives a rigorous tail by summing that majorant outside any chosen set of retained indices.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} Part (d), the checks.
+\step{2}{1} The cases $\sigma=0$ and $J=0$.
+\pf At $\sigma=0$, only the empty diagram survives and (4) gives the product. At $J=0$, the propagators are diagonal, and averaging their single gap gives the stated Gaussian characteristic function. These formulas include off-diagonal inputs.
+\step{2}{2} The nearest-neighbour transfer (6).
+\pf Expand the bounded hopping in the interaction picture of the static diagonal. A ket and bra both reaching $e$ have odd hopping lengths, hence total length at least two and even. At length two each has just one hop. For ket and bra times $s,s'$, the Gaussian phase has mean $\ee^{-\sigma^2(s-s')^2}$. The double integral equals $2\int_0^t(t-u)\ee^{-\sigma^2u^2}\dd u$, giving (6). Each signed diagonal phase has modulus one, and summing all higher lengths on both branches gives the displayed factorial remainder.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Parts (a), (b), (c), (d) are steps $\langle1\rangle1$ to $\langle1\rangle4$. Part (e) is a finite numerical check and has no proof.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Grades of the register (its own definitions): P means a proof written out in a session manuscript (hierarchical steps), produced by AI agents in that session, not independently checked by the register's author unless also marked A or N; N means checked numerically in the session, the check being named. Parts (a) to (d) are rows CH-1, CH-3, CH-4, CH-5, grade P; part (e) is CH-11, grade N. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). The proofs above are transcribed from the manuscript; the manuscript's own steps are reproduced, and none is added. The error control grows with $\sigma t$ and $\abs Jt$: nothing here is uniform in time. The register's own comment on CH-1 is that it has the same reach as the series and moment methods already benchmarked, and that its cost grows with $\sigma t$ and $\abs Jt$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Part (e) is the register's only numerical check in this node: one four-site open square (a small system, a check of signs and shared-disorder bookkeeping in the formulas, not evidence about the lattice); the register names no file for it, although a script \texttt{disorder\_work/channel/check.py} exists in the session archive (the register does not link it to this check and it was not examined). The quadrature in (e) is deterministic, not sampled. Part (d) lists limiting cases and a second-order check, not numerical checks.
+\end{remark}
+\begin{remark}
+\emph{Not a tensor product.} The diagram and the ordered time variables in (b) are shared by all axes. Independent tensor products of completed one-dimensional disorder-averaged channels would describe a different random field. Already at $J=0$ a coherence differing in two coordinates has attenuation $\ee^{-\sigma^2t^2}$ here; a tensor product of independent one-dimensional channel averages would give $\ee^{-2\sigma^2t^2}$. The first factor follows from the variance $2\sigma^2$ of the difference of two independent site energies and the second from multiplying two one-dimensional factors (manuscript, end of section 4).
+\end{remark}
+\begin{remark}
+\emph{Grouped evaluation of the hafnian (manuscript, after the proof of Theorem 1).} For each ordered pair $(a,b)$ of distinct sites let $m_{ab}$ be its multiplicity among the stays. In the product $\prod_{ab}(v_a-v_b)^{m_{ab}}$ choose $l_{ab}$ factors of $v_a$ for each pair; the coefficient is $\prod_{ab}\binom{m_{ab}}{l_{ab}}(-1)^{m_{ab}-l_{ab}}$. For each site $z$ count $n_z=\sum_bl_{zb}+\sum_a(m_{az}-l_{az})$. A choice contributes zero unless all $n_z$ are even; otherwise multiply its coefficient by $\prod_z(n_z-1)!!$, with $(-1)!!=1$. Summing gives $\operatorname{haf}(C_p)$ by independence and the one-variable Gaussian moments. A stay with $a=b$ has weight zero by definition of the gap.
+\end{remark}
+\begin{remark}
+\emph{Complete positivity and scope of the manuscript.} The manuscript states that complete positivity, trace conservation and simultaneous translation covariance hold for the full sum (every realisation is unitary, a convex average preserves positivity with every ancilla and the trace, translation preserves the joint law), and that a finite signed Wick truncation can lose positivity. It states that this exact formula controls the entire finite-time channel and supplies certified coefficients, while large-time transport and localisation still require estimates that exploit cancellations between increasing numbers of diagrams, and that no finite elementary expression, or finite fixed set of scalar special functions, for generic $J$ and $\sigma$ is claimed. The Kure\v{c}i\'c--Osborne bridge identity is the origin of the formulas (\nref{in-ko}).
+\end{remark}

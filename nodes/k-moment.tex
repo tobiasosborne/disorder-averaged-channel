@@ -1,0 +1,86 @@
+\nodehead{k-moment}{Second-moment formula, ballistic bounds, linear-moment criterion and one-bond small-gap estimate}{accepted}{\nref{k-sumrules}, \nref{in-averaging}, dictionary}
+\units{physical units}
+\provenance{REPORT8, \S5 steps 1 to 6 (lines 120 to 141), display (9)}{REVIEW8 table rows ``\S5.1 and \S5.3, current representation (9) and the two-way criterion'': ``Correct as written''; ``\S5.2, ballistic constants and `throughout the averaging window' '': ``Correct with a stated repair''; ``\S5.4--6, marginal limitation, bond determinant, and narrow-strip bound'': ``Correct as written''; \S5 (lines 122 to 134)}{none (no numerical check; the inequality $1-\sinc x\ge x^2/6-x^4/120$ on $\abs x\le1$ is used for the constant $19/60$)}
+\begin{statement}
+Let $H=\sigma\diag(v)-JA$ with Gaussian disorder, $J,\sigma>0$, $M=1/\sqrt{2\pi}$, on $\ell^2(\Z^2)$, $o=0$, $p_t$ the averaged population launched at $o$, $\bar p_T$ its Ces\`aro average (disorder expectation included), $X_j$ the $j$-th coordinate, $j\in\{1,2\}$. Let $\mathcal I_j=\ii[H,X_j]$ be the current, $\Sp(\dd E)$ the spectral measure of $H$, and
+\[
+ \mathcal J_j(\dd E,\dd E')=\tps\bigl(\Sp(\dd E)\,\mathcal I_j\,\Sp(\dd E')\,\mathcal I_j\bigr)
+\]
+the finite positive joint spectral measure of left and right multiplication by $H$ on the vector $\mathcal I_j$ in the trace Hilbert space. Let $\nu_j$ be its push-forward under $\omega=E-E'$; its mass is $2J^2$.
+
+(a) \emph{Exact identity.} For every $T>0$, whatever the spectral type,
+\[
+ \sum_xx_j^2\,\bar p_T(x)=\int\mathcal K_T(\omega)\,\dd\nu_j(\omega),\qquad
+ \mathcal K_T(\omega)=\frac{2\bigl(1-\sinc(T\omega)\bigr)}{\omega^2},\quad\mathcal K_T(0)=\frac{T^2}3. \tag{1}
+\]
+
+(b) \emph{Ballistic bounds (Ces\`aro populations, region fixed during the window).} Since $\mathcal K_T\le\min\{T^2/3,4/\omega^2\}$: $\sum_x\abs x_2^2\bar p_T(x)\le4J^2T^2/3$; the escape through $\abs x_2\ge r$ satisfies $\bar p_T(\abs x_2\ge r)\le\min\{1,4J^2T^2/(3r^2)\}$; for the half-plane $x_1\ge r>0$, $\bar p_T(x_1\ge r)\le J^2T^2/(3r^2)$. At an individual time $t$, $\sum_xx_j^2p_t(x)\le2J^2t^2$ per coordinate; the constants containing $1/3$ do not apply to individual times.
+
+(c) \emph{Criterion.} If $\nu_j([-s,s])\le\Delta_js$ for all $s>0$, then $\sum_xx_j^2\bar p_T(x)\le4\Delta_jT/\sqrt3$ for all $T>0$. Conversely $\mathcal K_T\ge19T^2/60$ on $\abs{T\omega}\le1$, so if $\sum_xx_j^2\bar p_T(x)\le A_jT$ then $\nu_j([-1/T,1/T])\le60A_j/(19T)$. A bound $\nu_j([-s,s])\le\Delta_js$ only for small $s$ suffices after adding the bounded high-frequency contribution.
+
+(d) \emph{One-bond small-gap estimate.} For an oriented bond $(x,y)$ let $\mathcal I_{xy}=\ii J(\lvert x\rangle\langle y\rvert-\lvert y\rangle\langle x\rvert)$, use the ordinary trace, let $I$ be an interval of finite length and $\Sp_I=\one_I(H)$. Then
+\[
+ \E\Tr\bigl(\Sp_I\mathcal I_{xy}\Sp_I\mathcal I_{xy}\bigr)=2J^2\,\E\det\bigl(\Sp_I|_{\{x,y\}}\bigr)\le2\pi^2J^2\Bigl(\frac M\sigma\Bigr)^2\abs I^2, \tag{2}
+\]
+the determinant being that of the $2\times2$ compression of $\Sp_I$ to $\{x,y\}$; this holds on the lattice. Let $\mu_{xy}$ be the positive measure on pairs of energies whose value on a rectangle $I\times I'$ is $\E\Tr(\Sp_I\mathcal I_{xy}\Sp_{I'}\mathcal I_{xy})$. For $K,s>0$ the mass of $\{(E,E'):\abs E\le K,\ \abs{E'}\le K,\ \abs{E-E'}\le s\}$ under $\mu_{xy}$ is at most
+\[
+ 18\pi^2J^2\Bigl(\frac M\sigma\Bigr)^2s^2\ceil{2K/s}, \tag{3}
+\]
+which is linear in $s$ at each fixed $K>0$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The measure $\mathcal J_j$ is positive and finite, and its mass is $\tps(\mathcal I_j^2)=2J^2$.
+\pf In the trace Hilbert space the left and right spectral actions of $H$ commute, so the joint measure on the vector $\mathcal I_j$ is positive; its total mass is the squared norm of $\mathcal I_j$, namely $\tps(\mathcal I_j^2)=2J^2$ (two axial bonds per site, each of weight $J^2$).
+\step{1}{2} Formula (1).
+\step{2}{1} The bounded extension of $[X_j,U_t]$.
+\pf Differentiate the unitary in the diagonal gauge $\ee^{\ii\theta X_j}$. The conjugated Hamiltonian differs from $H$ by a bounded differentiable hopping perturbation, and its derivative yields the Duhamel formula for the bounded extension of $[X_j,U_t]$, whose site entries agree with those of the column on the site core. The bounded commutator of position with $H$ justifies Duhamel on the site core and its bounded extension.
+\step{2}{2} Resolving the commutator of the unitary into spectral layers.
+\pf By the Duhamel formula $[X_j,U_t]$ is the divided difference of $\ee^{-\ii tE}$ in $(E,E')$ multiplying the current. Its squared trace-$L^2$ norm is the displacement second moment of the column, $\E\sum_xx_j^2\abs{U_t(x,o)}^2$. This obtains the position observable associated to O1 (\nref{k-sumrules}) with the oscillatory kernel retained exactly. The double spectral multiplier has squared modulus $2(1-\cos(t\omega))/\omega^2$, with value $t^2$ at $\omega=0$. Left and right spectral multiplication also supplies the formula in the presence of continuous spectrum or weight on the diagonal.
+\step{2}{3} Averaging over $t\in[0,T]$ gives (1), including $\mathcal K_T(0)=T^2/3$, irrespective of spectral type.
+\pf $T^{-1}\int_0^T2(1-\cos(t\omega))/\omega^2\dd t=2(1-\sinc(T\omega))/\omega^2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Part (b).
+\step{2}{1} $2(1-\cos(t\omega))/\omega^2\le\min\{t^2,4/\omega^2\}$, hence $\mathcal K_T\le\min\{T^2/3,4/\omega^2\}$.
+\pf $\sinc$ and the bound $1-\cos\le\min\{\omega^2t^2/2,2\}$.
+\step{2}{2} The Ces\`aro second moments.
+\pf Integrating against $\nu_j$ of mass $2J^2$ gives $\sum_xx_j^2\bar p_T\le2J^2T^2/3$ per coordinate. Summing the two coordinates gives the mean-square Euclidean displacement at most $4J^2T^2/3$. Markov's inequality gives the escape bound through $\abs x_2\ge r$ (all exterior points at distance at least $r$), and the trivial bound $1$. For the half-plane, reflection halves the two-sided coordinate-tail mass, so $\bar p_T(x_1\ge r)\le(2J^2T^2/3)/(2r^2)=J^2T^2/(3r^2)$.
+\step{2}{3} Individual times.
+\pf The kernel at time $t$ is $2(1-\cos(t\omega))/\omega^2\le t^2$, so the instantaneous coordinate second moment is at most $2J^2t^2$. In fact the instantaneous coordinate second moment divided by $t^2$ tends to $2J^2$ as $t\to0$ by dominated convergence in the current measure, so the factor $1/3$ cannot be carried over to all individual times in the window.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Part (c), the upper bound.
+\pf By layer integration of $\mathcal K_T$ against $\nu_j$: $\int\mathcal K_T\dd\nu_j=\int_0^{T^2/3}\nu_j\{\mathcal K_T>u\}\dd u$. For $0<u<T^2/3$ the superlevel set of the majorant $\min\{T^2/3,4/\omega^2\}$ is $\abs\omega<2/\sqrt u$, of $\nu_j$-mass at most $2\Delta_j/\sqrt u$. Integrating gives $4\Delta_jT/\sqrt3$. A bound only near zero gives the same linear order with a bounded contribution from $\abs\omega\ge s_0>0$, and finiteness of the measure also lets one enlarge $\Delta_j$ for large $s$.
+\step{1}{5} Part (c), the converse.
+\pf For $\abs x\le1$, $1-\sinc x\ge x^2/6-x^4/120\ge19x^2/120$ by Taylor's inequality for the sinc. Hence $\mathcal K_T(\omega)\ge2\cdot19T^2/120=19T^2/60$ on $\abs{T\omega}\le1$. An upper moment bound $A_jT$ then gives $(19T^2/60)\,\nu_j([-1/T,1/T])\le A_jT$.
+\step{1}{6} Part (d), the identity in (2).
+\pf Since $\mathcal I_{xy}$ is supported on $\{x,y\}$, cyclicity of the ordinary trace reduces $\Tr(\Sp_I\mathcal I_{xy}\Sp_I\mathcal I_{xy})$ to two dimensions. With $M_I$ the real symmetric compression of $\Sp_I$ to $\{x,y\}$ (reality of $H$) and $\mathcal I_{xy}=\ii J\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ on $\{x,y\}$, one gets $\Tr(\Sp_I\mathcal I_{xy}\Sp_I\mathcal I_{xy})=2J^2\det M_I$.
+\step{1}{7} Part (d), the inequality in (2).
+\step{2}{1} $\Sp_I\le\abs I\,\im G(z)$ at the interval midpoint $m_I$ with $z=m_I+\ii\abs I/2$.
+\pf By scalar calculus the Poisson kernel has value at least $1/\abs I$ throughout $I$.
+\step{2}{2} $\det M_I\le\abs I^2\det\bigl(\im G|_{\{x,y\}}\bigr)$.
+\pf Compress the operator inequality of step $\langle2\rangle1$ to $\{x,y\}$ and use monotonicity of the two eigenvalues on positive matrices.
+\step{2}{3} The compressed resolvent has the form $(\diag(\phi,\phi')-\Sigma)^{-1}$ with $\phi,\phi'$ the potentials at $x,y$ and $\mathcal B=\im\Sigma>0$ independent of $\phi,\phi'$; with $L=\diag(\phi,\phi')-\Sigma$, $\det\im L^{-1}=\det\mathcal B/\abs{\det L}^2$.
+\pf $\im L^{-1}=L^{-1}\mathcal B L^{-\ast}$ (the compressed inverse is valid on the lattice at positive height).
+\step{2}{4} Factor the denominator by the Schur pole: $\det L=(\phi'-\Sigma_{22})(\phi-\zeta)$ with $\zeta=\Sigma_{11}+\Sigma_{12}(\phi'-\Sigma_{22})^{-1}\Sigma_{21}$, and $\im\zeta\ge\det\mathcal B/\mathcal B_{22}$.
+\pf With $w=(1,(\phi'-\Sigma_{22})^{-1}\Sigma_{21})^T$ one has $Lw=(\phi-\zeta,0)^T$ and $\im\zeta=w^\ast\mathcal Bw\ge\mathcal B_{11}-\abs{\mathcal B_{12}}^2/\mathcal B_{22}=\det\mathcal B/\mathcal B_{22}$.
+\step{2}{5} Two flat integrations give $\pi^2$.
+\pf For fixed $\phi'$, flat integration in $\phi$ gives $\int\dd\phi/\abs{\phi-\zeta}^2=\pi/\im\zeta\le\pi\mathcal B_{22}/\det\mathcal B$, so the $\phi$-integral of $\det\mathcal B/\abs{\det L}^2$ is at most $\pi\mathcal B_{22}/\abs{\phi'-\Sigma_{22}}^2=\pi\mathcal B_{22}/[(\phi'-\re\Sigma_{22})^2+\mathcal B_{22}^2]$, whose integral over $\phi'$ is $\pi^2$.
+\step{2}{6} Two Gaussian densities, each at most $M/\sigma$, cost $(M/\sigma)^2$.
+\pf By one-site averaging (\nref{in-averaging}), conditionally on all other sites. Together with steps $\langle1\rangle6$, $\langle2\rangle2$ and $2J^2$ this gives (2). A deterministic zero-length interval has zero projection almost surely.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{8} Part (d), the strip bound (3).
+\pf Partition the first energy in $[-K,K]$ into at most $\ceil{2K/s}$ intervals of length at most $s$. For each such interval $I$ both energies of a pair with $\abs{E-E'}\le s$ belong to the enlarged interval $\hat I$ of length at most $3s$. The measure $\mu_{xy}$ is positive, so the mass of the pairs of the cell is at most $\mu_{xy}(\hat I\times\hat I)\le2\pi^2J^2(M/\sigma)^2(3s)^2=18\pi^2J^2(M/\sigma)^2s^2$ by (2). Summing over the cells gives (3).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (a); step $\langle1\rangle3$ gives (b); steps $\langle1\rangle4$ and $\langle1\rangle5$ give (c); steps $\langle1\rangle6$ to $\langle1\rangle8$ give (d).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW8 (table, row ``\S5.2, ballistic constants'', and line 124) required that the constants containing $1/3$ be applied to Ces\`aro populations, and that the instantaneous moment bound be used for individual times. The report's sentence ``These statements hold throughout the averaging window with its region held fixed'' is replaced by part (b): the bounds with $1/3$ are Ces\`aro bounds for a region fixed during the window, and at a particular time one uses $2J^2t^2$ per coordinate.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The measure $\nu_j$ is the energy-integrated current correlation relevant to conductivity. Part (c) concerns diffusive \emph{moments}; the escape-only statement is weaker. A bounded symmetric density at frequency zero in the cumulative sense suffices, without pointwise absolute continuity. Limitation (REPORT8 \S5.4): Wegner averaging controls each energy marginal (for example $\mathcal J_j(I,\R)=\tps(\Sp_I\mathcal I_j^2)\le4J^2(M/\sigma)\abs I$ by the axial current norm), but bounded marginals permit even a joint measure supported on $E=E'$. The finite-cut sum rule weights only pairs straddling a cut; integrating the cut over its location supplies an interval of length $\abs{E-E'}$, cancelling the inverse gap rather than bounding the mass of a narrow gap strip. These inputs give no finite $\Delta_j$ at the benchmark, and no claim of superdiffusion, or of impossibility of a different proof using the Gaussian law, follows. In the strong-disorder range $\sigma/J\ge11.85$ the independent uniform spatial bound of \nref{h-spatial} already implies bounded moments (the report's reference is REPORT4 \S3).
+\end{remark}
+\begin{remark}
+\emph{Scope (the bond estimate and the full current).} The one-bond bound (2) and the strip bound (3) are linear in $s$ at fixed $K$. The current in (1) is the sum of all parallel bond currents; its squared matrix element contains cross terms between distinct bonds. In a finite box the restricted joint spectral mass of the total axial current is the squared Hilbert--Schmidt norm of a sum of the joint-spectral projections of each bond vector, and Cauchy--Schwarz gives the number of bonds times the sum of the squared norms; after the trace normalization this leaves an extra factor of the volume (the number of bonds). This is the precise loss in using only the diagonal bond estimates. Control of the spatial sum of these correlations, and of the energy tails with uniform constants, would be additional inputs to turn the local bound into a transport estimate; neither is proved.
+\end{remark}

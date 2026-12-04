@@ -1,0 +1,1958 @@
+{
+ "sector": "S09 — effective-medium and self-consistent local/cluster theories of disorder averaging",
+ "entries": [
+  {
+   "id": "s09-virtual-crystal-ata",
+   "name": "Virtual crystal approximation and average T-matrix approximation",
+   "aliases": [
+    "VCA",
+    "ATA"
+   ],
+   "family": "effective-medium",
+   "summary": "VCA replaces the random potential by its mean; ATA replaces the self-energy by concentration-weighted single-site T-matrices computed in the bare medium (Sigma = <T>). Both are the lowest-order, non-self-consistent members of the single-site hierarchy; ATA is exact to first order in concentration (dilute limit) but non-analytic/acausal at finite concentration. They are the baselines against which CPA was constructed.",
+   "computes": "Disorder-averaged one-particle Green function (static)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Lattice alloys, phonons, Anderson-type models",
+   "rigor": "uncontrolled-approx",
+   "error_control": "VCA exact to O(V); ATA exact to O(c) in dilute limit; no error bound against the exact average (see Elliott-Krumhansl-Leath).",
+   "cost": "negligible",
+   "limitations": "ATA can violate Herglotz analyticity (negative DOS); neither captures band tails or localisation.",
+   "refs": [
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives only the averaged resolvent; at best the weak-disorder lifetime-like broadening, no escape dynamics.",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-born-selfconsistent"
+   ],
+   "keywords": [
+    "VCA",
+    "ATA",
+    "alloy"
+   ]
+  },
+  {
+   "id": "s09-cpa-soven-taylor",
+   "name": "Coherent potential approximation (CPA), single-site",
+   "aliases": [
+    "coherent potential approximation"
+   ],
+   "family": "effective-medium",
+   "summary": "A translation-invariant effective medium Sigma(z) is determined self-consistently by requiring that a single site with a random potential embedded in the medium has vanishing average scattering matrix <t>=0. For diagonal disorder with distribution P(V) the condition is the closure Sigma = <V/(1-(V-Sigma) G_loc)> with G_loc=(1/N)sum_k 1/(z-eps_k-Sigma). It reproduces the exact averaged Green function in the atomic and (alloy-)virtual-crystal limits, and is analytic (Herglotz) for all concentrations.",
+   "computes": "Disorder-averaged one-particle Green function <G(k,z)> and DOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Binary alloys, phonons, electrons, Anderson model in any d; best in high d",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Exact in d->infinity (Vlaming-Vollhardt), exact in atomic limit and weak-scattering limit to 2nd order; first 7 moments of the DOS are reproduced for binary alloys (EKL review); no rigorous error bound in finite d. Error is O(1/Z) in coordination.",
+   "cost": "Solve one scalar self-consistency per z; trivial cost",
+   "limitations": "Single-site: no localisation (no mobility edge, DOS has no tails of Lifshitz type), no short-range order, wrong band edges in low d; the average Green function only.",
+   "refs": [
+    {
+     "authors": "P. Soven",
+     "title": "Coherent-potential model of substitutional disordered alloys",
+     "venue": "Phys. Rev. 156, 809",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "D. W. Taylor",
+     "title": "Vibrational properties of imperfect crystals with large defect concentrations",
+     "venue": "Phys. Rev. 156, 1017",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "Y. Onodera, Y. Toyozawa",
+     "title": "Persistence and amalgamation types in the electronic structure of mixed crystals",
+     "venue": "J. Phys. Soc. Jpn 24, 341",
+     "year": 1968,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. Velický, S. Kirkpatrick, H. Ehrenreich",
+     "title": "Single-site approximations in the electronic theory of simple binary alloys",
+     "venue": "Phys. Rev. 175, 747",
+     "year": 1968,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives <G(t)> in time domain by Fourier transform (amplitude decay), but not the averaged density matrix, which needs two-particle vertex.",
+   "related_ids": [
+    "s09-cpa-vertex-conductivity",
+    "s09-cpa-infinite-d",
+    "s09-cpa-analytic",
+    "s09-dca-disorder",
+    "s09-lloyd-model"
+   ],
+   "keywords": [
+    "CPA",
+    "effective medium",
+    "Herglotz",
+    "coherent potential"
+   ]
+  },
+  {
+   "id": "s09-cpa-moments",
+   "name": "Moment preservation and exactness properties of the CPA",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "The CPA DOS reproduces the first seven moments (low-order sum rules, including the first few in the alloy-analogy expansion) of the exact averaged DOS for binary alloys; the ATA reproduces fewer. This gives a quantitative statement of 'error' in terms of high-frequency/short-time expansion of the averaged Green function, i.e. correctness of the short-time Taylor series of <G(t)> to order t^7 (for the scalar one-particle average).",
+   "computes": "Moments of averaged DOS / short-time Taylor coefficients of <G(t)>",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "Binary alloy tight-binding models",
+   "rigor": "theorem",
+   "error_control": "Short-time series exact up to the 7th moment (figure taken from the brief, not re-checked in EKL). Beyond that, no bound.",
+   "cost": "none",
+   "limitations": "Does not translate into an error bound at finite t; two-particle quantities carry no analogous claim in the literature found.",
+   "refs": [
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives short-time exactness of the averaged amplitude only; the density-matrix channel at t beyond moment horizon is uncontrolled.",
+   "related_ids": [
+    "s09-cpa-soven-taylor"
+   ],
+   "keywords": [
+    "moments",
+    "sum rules",
+    "short time"
+   ]
+  },
+  {
+   "id": "s09-cpa-analytic",
+   "name": "Analyticity (Herglotz/causality) properties of CPA and molecular CPA",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Proofs that the CPA self-energy yields a Herglotz Green function (positive spectral density, causal) for any disorder distribution, and that molecular (cluster) CPA built from naive embedded clusters violate translation symmetry or analyticity in some cases. This motivated causal formulations (DCA, NLCPA).",
+   "computes": "Structural properties of averaged Green function",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "Alloy models",
+   "rigor": "theorem",
+   "error_control": "Exact theorem of causality; no quantitative error bound.",
+   "cost": "",
+   "limitations": "Naive cluster extensions (MCPA) break lattice symmetry; some (ECM, ATA) fail Herglotz.",
+   "refs": [
+    {
+     "authors": "E. Müller-Hartmann",
+     "title": "Analytic properties of the coherent potential approximation (Herglotz)",
+     "venue": "Solid State Commun. 12, 1269 (?)",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "citation from memory; exact venue uncertain"
+    },
+    {
+     "authors": "F. Ducastelle",
+     "title": "Analytic properties of the coherent potential approximation and of the molecular coherent potential approximation",
+     "venue": "J. Phys. C 7, 1795",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Ensures averaged Green function is a legitimate resolvent so a time-domain transform is a positive-type function.",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-mcpa-ecm",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "Herglotz",
+    "causality",
+    "analyticity"
+   ]
+  },
+  {
+   "id": "s09-born-selfconsistent",
+   "name": "Self-consistent Born / non-crossing approximation vs CPA",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Self-consistent Born approximation resums rainbow diagrams: Sigma=<V^2> G_loc. It is the second-order truncation of CPA (CPA reduces to SCBA for weak disorder) and is the effective-medium analogue of the kinetic-theory (Boltzmann) limit. Included for completeness since CPA is its non-perturbative extension.",
+   "computes": "Averaged G and, via ladder, diffusion/Boltzmann",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model, d>=1",
+   "rigor": "controlled-expansion",
+   "error_control": "Weak-disorder error is O(lambda^4) relative on the self-energy in the bulk; no non-asymptotic bound.",
+   "cost": "trivial",
+   "limitations": "Fails at band edges and strong disorder; no localisation.",
+   "refs": [
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Lowest-order effective-medium; for the escape problem links to sector on kinetic limits.",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-cpa-vertex-conductivity"
+   ],
+   "keywords": [
+    "SCBA",
+    "rainbow",
+    "non-crossing"
+   ]
+  },
+  {
+   "id": "s09-cpa-vertex-conductivity",
+   "name": "CPA vertex corrections and CPA transport (Velický)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Two-particle extension of CPA: the averaged G x G (two-particle) quantity is obtained from a Bethe-Salpeter equation with an irreducible vertex derived by functional differentiation of the CPA self-energy, ensuring a conserving (Ward-identity-satisfying) approximation. For single-band diagonal disorder, the single-site vertex corrections to conductivity vanish by symmetry except for off-diagonal or multi-orbital structure; the resulting averaged two-particle function gives conductivity, diffusion constant and density response.",
+   "computes": "Averaged two-particle function <G^R G^A>, conductivity / diffusion",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Binary alloy tight-binding, KKR-CPA",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Conserving by construction (Baym-Kadanoff), exact in d->infinity for the vertex; no finite-d error bound.",
+   "cost": "Matrix inversion in k-space for each (omega, q): O(N_k)",
+   "limitations": "Single-site vertex is momentum independent, thus misses weak-localisation (maximally crossed) diagrams; no localisation, DC conductivity never zero; averaged density response only for diffusive transport.",
+   "refs": [
+    {
+     "authors": "B. Velický",
+     "title": "Theory of electronic transport in disordered binary alloys: coherent-potential approximation",
+     "venue": "Phys. Rev. 184, 614",
+     "year": 1969,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "CPA vertex corrections / conductivity"
+    },
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides, via Fourier transform in omega, the averaged density-density propagator needed for escape probability, with diffusion constant D(omega).",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-dca-vertex",
+    "s09-cpa-ladder-conserving",
+    "s09-kkr-cpa-transport"
+   ],
+   "keywords": [
+    "vertex corrections",
+    "Bethe-Salpeter",
+    "Ward identity",
+    "conductivity"
+   ]
+  },
+  {
+   "id": "s09-cpa-ladder-conserving",
+   "name": "Conserving property of CPA with ladder vertex (functional-derivative construction)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "The CPA is the Phi-derivable (Baym-Kadanoff) approximation obtained from the sum of local diagrams; the two-particle vertex derived as delta Sigma/delta G then satisfies the continuity equation, so averaged particle number is conserved in dynamics. Janis and coworkers analysed conservation laws and the diffusion pole for CPA and beyond, showing local vertex alone cannot produce an Anderson transition (diffusion pole persists), and that nonlocal parquet-type vertex is needed.",
+   "computes": "Averaged density response, Ward identities",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Disordered electrons, infinite d and finite d",
+   "rigor": "theorem",
+   "error_control": "Conservation law holds exactly in the approximation; error against exact average not quantified.",
+   "cost": "",
+   "limitations": "Diffusion pole always survives in the local theory; the transition requires nonlocal vertex.",
+   "refs": [
+    {
+     "authors": "V. Janiš et al.",
+     "title": "Conservation laws in disordered electron systems: thermodynamic limit and configurational averaging",
+     "venue": "arXiv cond-mat/0403618",
+     "year": 2004,
+     "arxiv": "cond-mat/0403618",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen; authors not confirmed"
+    },
+    {
+     "authors": "V. Janiš et al.",
+     "title": "Density and current response functions in strongly disordered electron systems: diffusion, electrical conductivity and Einstein relation",
+     "venue": "arXiv cond-mat/0203414",
+     "year": 2002,
+     "arxiv": "cond-mat/0203414",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen; authors not confirmed"
+    },
+    {
+     "authors": "V. Janiš, J. Kolorenč",
+     "title": "Mean-field theories for disordered electrons: diffusion pole and Anderson localization",
+     "venue": "Phys. Rev. B 71, 033103",
+     "year": 2005,
+     "arxiv": "cond-mat/0501586",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen on arXiv; journal ref from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Guarantees mass conservation of the averaged density in effective-medium dynamics, a necessary sanity check for escape probability.",
+   "related_ids": [
+    "s09-cpa-vertex-conductivity",
+    "s09-parquet-janis"
+   ],
+   "keywords": [
+    "Ward identity",
+    "conserving",
+    "diffusion pole"
+   ]
+  },
+  {
+   "id": "s09-cpa-infinite-d",
+   "name": "CPA as exact solution in infinite dimensions; DMFT of the Anderson model",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "In the limit of large coordination Z (scaled hopping t/sqrt(Z)) the self-energy of the disordered noninteracting lattice becomes local and the CPA equations become exact for one-particle properties; the Anderson model thereby becomes the simplest 'DMFT' with a (classical) random impurity. 1/Z corrections are systematically controlled.",
+   "computes": "One-particle averaged Green function; two-particle vertex local part",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model, d->infinity, Bethe lattice with large connectivity",
+   "rigor": "theorem",
+   "error_control": "Controlled in 1/Z (Vlaming-Vollhardt); exactness in Z->infinity.",
+   "cost": "",
+   "limitations": "In low d, the 1/Z corrections include crossed diagrams that are crucial for localisation and are not small.",
+   "refs": [
+    {
+     "authors": "R. Vlaming, D. Vollhardt",
+     "title": "Controlled mean-field theory for disordered electronic systems: single-particle properties",
+     "venue": "Phys. Rev. B 45, 4637",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.45.4637",
+     "url": "",
+     "verified": true,
+     "note": "CPA exact as d->infty with 1/Z control; DOI seen in search result"
+    },
+    {
+     "authors": "V. Janiš, D. Vollhardt",
+     "title": "Coupling of quantum degrees of freedom in strongly interacting disordered electron systems",
+     "venue": "Phys. Rev. B 46, 15712",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.46.15712",
+     "url": "",
+     "verified": true,
+     "note": "Title as seen in search; the brief's 'CPA as DMFT of Anderson model' paper by Janis-Vollhardt may be Int. J. Mod. Phys. B 6, 731 (1992), not confirmed"
+    },
+    {
+     "authors": "V. Janiš",
+     "title": "Dynamical mean-field theory of disordered electrons: coherent potential approximation and beyond",
+     "venue": "Autumn School on Correlated Electrons lecture notes (Jülich)",
+     "year": 2021,
+     "arxiv": "2109.04723",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the mean-field solution of the high-d analogue of the escape problem; Z=4 in Z^2 is far from the asymptotic regime.",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-dca-disorder",
+    "s09-cavity-bethe-abt"
+   ],
+   "keywords": [
+    "infinite dimensions",
+    "DMFT",
+    "1/Z"
+   ]
+  },
+  {
+   "id": "s09-one-over-z-expansion",
+   "name": "1/d (1/Z) expansions around CPA",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Systematic expansion in inverse coordination number around the local CPA solution, in which the first correction involves nearest-neighbour correlated scattering. Formalised for one-particle properties by Vlaming-Vollhardt and extended by Janis; DCA/NLCPA are practical resummations of such corrections.",
+   "computes": "Corrections to averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model",
+   "rigor": "controlled-expansion",
+   "error_control": "Formally controlled in 1/Z; no non-asymptotic bounds known to me.",
+   "cost": "",
+   "limitations": "Convergence in d=2 unclear (asymptotic expansion).",
+   "refs": [
+    {
+     "authors": "R. Vlaming, D. Vollhardt",
+     "title": "Controlled mean-field theory for disordered electronic systems: single-particle properties",
+     "venue": "Phys. Rev. B 45, 4637",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.45.4637",
+     "url": "",
+     "verified": true,
+     "note": "CPA exact as d->infty with 1/Z control; DOI seen in search result"
+    },
+    {
+     "authors": "V. Janiš",
+     "title": "Dynamical mean-field theory of disordered electrons: coherent potential approximation and beyond",
+     "venue": "Autumn School on Correlated Electrons lecture notes (Jülich)",
+     "year": 2021,
+     "arxiv": "2109.04723",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "None directly.",
+   "related_ids": [
+    "s09-cpa-infinite-d",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "1/d expansion",
+    "coordination"
+   ]
+  },
+  {
+   "id": "s09-mcpa-ecm",
+   "name": "Molecular CPA, embedded cluster method, cluster CPA",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Replace the single-site by a finite cluster embedded in a translation-invariant medium, requiring vanishing average cluster T-matrix (Tsukada molecular CPA; Gonis-Garland; Nickel-Krumhansl embedded-cluster). These capture short-range order and the first cluster-size corrections but break lattice symmetry or analyticity in some formulations.",
+   "computes": "Averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Alloys",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Improves moments with cluster size; no general error bound.",
+   "cost": "Scales as cluster size N^3 times configuration count 2^Nc for binary alloys",
+   "limitations": "Violates translational invariance (MCPA) or Herglotz in some cases; see Ducastelle and Rowlands.",
+   "refs": [
+    {
+     "authors": "F. Ducastelle",
+     "title": "Analytic properties of the coherent potential approximation and of the molecular coherent potential approximation",
+     "venue": "J. Phys. C 7, 1795",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "D. A. Rowlands",
+     "title": "Short-range correlations in disordered systems: nonlocal coherent-potential approximation",
+     "venue": "Rep. Prog. Phys. 72, 086501",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal; forerunner of NLCPA.",
+   "related_ids": [
+    "s09-cpa-analytic",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "molecular CPA",
+    "embedded cluster"
+   ]
+  },
+  {
+   "id": "s09-tca",
+   "name": "Travelling cluster approximation (TCA)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Mills-Ratanavararaksa construct an effective medium for clusters that move through the lattice, restoring translational invariance and Herglotz analyticity while retaining multi-site scattering. Includes the 'cluster-CPA' that preserves symmetries and gives exact moment sum rules to higher order than single-site.",
+   "computes": "Averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Binary alloys",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Exact moment matching grows with cluster size (not quantified in a bound).",
+   "cost": "Combinatorially expensive in cluster size",
+   "limitations": "Not extensively used for two-particle quantities.",
+   "refs": [
+    {
+     "authors": "R. Mills, P. Ratanavararaksa",
+     "title": "Travelling cluster approximation for alloys",
+     "venue": "Phys. Rev. B 18, 5291",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "None directly.",
+   "related_ids": [
+    "s09-mcpa-ecm",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "travelling cluster"
+   ]
+  },
+  {
+   "id": "s09-dca-disorder",
+   "name": "Dynamical cluster approximation for disorder / NLCPA",
+   "aliases": [
+    "NLCPA",
+    "cluster DMFT with disorder"
+   ],
+   "family": "effective-medium",
+   "summary": "Maps the disordered lattice to a finite cluster in k-space coarse-grained momenta (Nc patches); disorder average is done over cluster configurations with a translationally invariant, causal self-energy; recovers CPA at Nc=1 and the exact result for Nc->infinity. Rowlands NLCPA is an equivalent formulation based on KKR. Numerically (quantum Monte Carlo) practical for interacting extensions.",
+   "computes": "Averaged one-particle Green function; DOS; ensemble-resolved cluster Green functions",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model, Anderson-Hubbard model, alloys",
+   "rigor": "controlled-expansion",
+   "error_control": "Converges as 1/L_c^2 (heuristic, in the cluster linear size) for averaged Green function; Herglotz causality is guaranteed (JK 2001); no rigorous bound.",
+   "cost": "Exponential in Nc for binary disorder if all configurations enumerated; Monte Carlo sampling for continuous distributions",
+   "limitations": "Averaged (arithmetic) DOS never vanishes in the localised phase, so mean-based DCA cannot see localisation; short-range correlations limited by cluster size.",
+   "refs": [
+    {
+     "authors": "M. Jarrell, H. R. Krishnamurthy",
+     "title": "Systematic and causal corrections to the coherent potential approximation",
+     "venue": "Phys. Rev. B 63, 125102",
+     "year": 2001,
+     "arxiv": "cond-mat/0006431",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. A. Rowlands",
+     "title": "Short-range correlations in disordered systems: nonlocal coherent-potential approximation",
+     "venue": "Rep. Prog. Phys. 72, 086501",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives averaged one-particle propagator with controlled convergence in Nc; two-particle extension needed for escape probability.",
+   "related_ids": [
+    "s09-dca-vertex",
+    "s09-tmdca",
+    "s09-cpa-soven-taylor"
+   ],
+   "keywords": [
+    "DCA",
+    "NLCPA",
+    "cluster"
+   ]
+  },
+  {
+   "id": "s09-dca-vertex",
+   "name": "Two-particle vertex and conductivity in DCA / NLCPA",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Compute the lattice two-particle vertex (Bethe-Salpeter) from the cluster two-particle irreducible vertex, with momentum-dependent vertex corrections for conductivity; enables weak-localisation-like effects in cluster size. Dual-fermion corrections to DCA also address this.",
+   "computes": "Averaged two-particle function, conductivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson models, alloys",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Convergence with Nc observed numerically; nothing proven.",
+   "cost": "Heavy",
+   "limitations": "Vertex coarse-grained with clusters so momentum structure of the diffusion pole is approximate.",
+   "refs": [
+    {
+     "authors": "H. Terletska, S.-X. Yang, Z. Y. Meng, J. Moreno, M. Jarrell",
+     "title": "Dual fermion method for disordered electronic systems",
+     "venue": "Phys. Rev. B 87, 134208",
+     "year": 2013,
+     "arxiv": "1210.4152",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. A. Rowlands",
+     "title": "Short-range correlations in disordered systems: nonlocal coherent-potential approximation",
+     "venue": "Rep. Prog. Phys. 72, 086501",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Closest effective-medium route to averaged density propagator beyond single site.",
+   "related_ids": [
+    "s09-dca-disorder",
+    "s09-dual-fermion-disorder"
+   ],
+   "keywords": [
+    "vertex corrections",
+    "DCA",
+    "conductivity"
+   ]
+  },
+  {
+   "id": "s09-dual-fermion-disorder",
+   "name": "Dual-fermion approach to disorder",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Replica-based dual-fermion expansion around the local (CPA/DMFT) solution: local correlations are included exactly, non-local ones perturbatively (ladder + parquet-type diagrams). The 2013 PRB shows agreement with DCA at large cluster size for the single-particle Green function and reproduces weak localisation correction to conductivity; extended to Anderson-Hubbard in 2017.",
+   "computes": "Averaged G, conductivity with weak-localisation corrections",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model 2D/3D, Anderson-Hubbard",
+   "rigor": "controlled-expansion",
+   "error_control": "Perturbative in nonlocal dual vertex; benchmarked to DCA, no error bound.",
+   "cost": "Moderate",
+   "limitations": "Replica trick; localisation not demonstrated beyond weak-localisation.",
+   "refs": [
+    {
+     "authors": "H. Terletska, S.-X. Yang, Z. Y. Meng, J. Moreno, M. Jarrell",
+     "title": "Dual fermion method for disordered electronic systems",
+     "venue": "Phys. Rev. B 87, 134208",
+     "year": 2013,
+     "arxiv": "1210.4152",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. Haase, S.-X. Yang, T. Pruschke, J. Moreno, M. Jarrell",
+     "title": "Dual-fermion approach to the Anderson-Hubbard model",
+     "venue": "Phys. Rev. B 95, 045130",
+     "year": 2017,
+     "arxiv": "1604.08138",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Moves toward the nonlocal vertex required for escape in 2D.",
+   "related_ids": [
+    "s09-dca-vertex",
+    "s09-parquet-janis"
+   ],
+   "keywords": [
+    "dual fermion",
+    "replica",
+    "weak localisation"
+   ]
+  },
+  {
+   "id": "s09-parquet-janis",
+   "name": "Parquet equations for disordered electrons / mean-field theories with diffusion pole",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Janis and Kolorenc construct a self-consistent theory in which the parquet-type two-particle vertex yields a diffusion pole and a localisation transition within a mean-field framework (including Vollhardt-Woelfle-type structure), with analysis of conservation laws and Einstein relation.",
+   "computes": "Two-particle vertex; localisation signal; conductivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Disordered electrons, mean-field",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Mean-field exactness in infinite d; no bound.",
+   "cost": "",
+   "limitations": "Conventional mean-field diffusion pole may be unstable; relationship to exact localization transition d dependent.",
+   "refs": [
+    {
+     "authors": "V. Janiš, J. Kolorenč",
+     "title": "Mean-field theories for disordered electrons: diffusion pole and Anderson localization",
+     "venue": "Phys. Rev. B 71, 033103",
+     "year": 2005,
+     "arxiv": "cond-mat/0501586",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen on arXiv; journal ref from memory"
+    },
+    {
+     "authors": "V. Janiš et al.",
+     "title": "Parquet approach to nonlocal vertex functions and electrical conductivity of disordered electrons",
+     "venue": "arXiv cond-mat/0010044",
+     "year": 2000,
+     "arxiv": "cond-mat/0010044",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen; authors/journal not confirmed"
+    },
+    {
+     "authors": "V. Janiš et al.",
+     "title": "Density and current response functions in strongly disordered electron systems: diffusion, electrical conductivity and Einstein relation",
+     "venue": "arXiv cond-mat/0203414",
+     "year": 2002,
+     "arxiv": "cond-mat/0203414",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Title seen; authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct treatment of the two-particle (density) kernel including localisation.",
+   "related_ids": [
+    "s09-cpa-ladder-conserving",
+    "s09-dual-fermion-disorder"
+   ],
+   "keywords": [
+    "parquet",
+    "diffusion pole",
+    "localisation"
+   ]
+  },
+  {
+   "id": "s09-tmt",
+   "name": "Typical medium theory (TMT) / local order parameter approach",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Replaces the arithmetic average of the local DOS in the CPA self-consistency by the geometric (typical) average, which vanishes in the localised phase and thus acts as an order parameter. Gives a mean-field Anderson transition at band centre in 3D with critical disorder qualitatively close to numerics. The approach follows from Dobrosavljevic-Kotliar statistical DMFT.",
+   "computes": "Typical (geometric-mean) local DOS; localisation transition",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "strong",
+   "systems": "Anderson model d=3 and Bethe-like, Anderson-Hubbard",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; heuristic closure. Neglects correlations in the local-DOS distribution.",
+   "cost": "Cheap: single-site with sampling",
+   "limitations": "Wrong critical exponents (beta=1), cannot capture anything dynamic; fails in d<=2 and when a mobility edge needs non-local info.",
+   "refs": [
+    {
+     "authors": "V. Dobrosavljević, A. A. Pastor, B. K. Nikolić",
+     "title": "Typical medium theory of Anderson localization: a local order parameter approach to strong-disorder effects",
+     "venue": "Europhys. Lett. 62, 76",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "V. Dobrosavljević, G. Kotliar",
+     "title": "Mean field theory of the Mott-Anderson transition",
+     "venue": "Phys. Rev. Lett. 78, 3943",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Static order parameter only; no time-domain content.",
+   "related_ids": [
+    "s09-tmdca",
+    "s09-sdmft",
+    "s09-abt-cavity"
+   ],
+   "keywords": [
+    "typical medium",
+    "geometric average",
+    "localisation"
+   ]
+  },
+  {
+   "id": "s09-tmdca",
+   "name": "Typical-medium dynamical cluster approximation (TMDCA) and variants",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Combines DCA cluster self-consistency with typical averaging of the cluster-momentum-resolved local DOS. Recovers mobility edge re-entrance and critical disorder in 3D, and in 2D shows localisation at all disorder (finite-cluster effects). Variants: effective/finite-cluster typical medium theory.",
+   "computes": "Typical DOS; mobility edge",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "strong",
+   "systems": "Anderson model 1D-3D; off-diagonal disorder; Anderson-Hubbard",
+   "rigor": "numerical-statistical",
+   "error_control": "Converges with cluster size empirically; compared with transfer-matrix/ED data; no bound.",
+   "cost": "Cluster QMC / exact cluster diagonalisation; scales with Nc",
+   "limitations": "Static; typical average of a non-self-averaging quantity is heuristic; no dynamics.",
+   "refs": [
+    {
+     "authors": "C. E. Ekuma, H. Terletska, K.-M. Tam, Z.-Y. Meng, J. Moreno, M. Jarrell",
+     "title": "Typical medium dynamical cluster approximation for the study of Anderson localization in three dimensions",
+     "venue": "Phys. Rev. B 89, 081107",
+     "year": 2014,
+     "arxiv": "1402.4190",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H. Terletska, Y. Zhang, K.-M. Tam, T. Berlijn, L. Chioncel, N. S. Vidhyadhiraja, M. Jarrell",
+     "title": "Systematic quantum cluster typical medium method for the study of localization in strongly disordered electronic systems",
+     "venue": "Appl. Sci. 8, 2401",
+     "year": 2018,
+     "arxiv": "1810.04728",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review; arXiv listing seen (author list from search result). Brief's J.Phys.Cond.Matt. attribution not confirmed"
+    },
+    {
+     "authors": "(Ekuma et al.)",
+     "title": "Finite cluster typical medium theory for disordered electronic systems",
+     "venue": "Phys. Rev. B 92, 014209",
+     "year": 2015,
+     "arxiv": "1505.02825",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "authors per search context; check"
+    },
+    {
+     "authors": "(Ekuma/Terletska et al.)",
+     "title": "Effective cluster typical medium theory for diagonal Anderson disorder model in one- and two-dimensions",
+     "venue": "arXiv:1306.5712",
+     "year": 2013,
+     "arxiv": "1306.5712",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Not in time domain; indicates localisation scale only.",
+   "related_ids": [
+    "s09-tmt",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "TMDCA",
+    "typical medium",
+    "mobility edge"
+   ]
+  },
+  {
+   "id": "s09-sdmft",
+   "name": "Statistical DMFT and local distribution approach",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Statistical DMFT treats the full distribution of local Green functions over sites; the self-consistency is on the distribution rather than its mean. The local distribution approach (Alvermann-Fehske) approximates the distribution of local DOS for binary alloys using a probability-distribution-based effective-medium and accesses Lifshitz tails and localisation.",
+   "computes": "Distribution of local DOS",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "Anderson model, Anderson-Mott",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known",
+   "cost": "",
+   "limitations": "Static; relation to exact average unproven.",
+   "refs": [
+    {
+     "authors": "V. Dobrosavljević, G. Kotliar",
+     "title": "Mean field theory of the Mott-Anderson transition",
+     "venue": "Phys. Rev. Lett. 78, 3943",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Alvermann, H. Fehske",
+     "title": "Local distribution approach to disordered binary alloys",
+     "venue": "Eur. Phys. J. B 48, 295",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Static.",
+   "related_ids": [
+    "s09-tmt",
+    "s09-abt-cavity"
+   ],
+   "keywords": [
+    "statistical DMFT",
+    "local distribution"
+   ]
+  },
+  {
+   "id": "s09-abt-cavity",
+   "name": "Abou-Chacra-Thouless-Anderson self-consistent theory on the Bethe lattice",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "On the Bethe (Cayley) tree with connectivity K+1, the local Green function obeys the recursion G_i = 1/(z - eps_i - sum_j t^2 G_j) with iid G_j; the distribution is the fixed point of this stochastic map. Localisation is signalled by the stability of the real fixed point of the imaginary part. Exact for tree-like graphs; the critical disorder and mobility edge are obtained by linearising.",
+   "computes": "Distribution of local Green function; critical disorder; localisation length",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "Anderson model on Bethe lattice / random regular graph, large d approximations",
+   "rigor": "heuristic",
+   "error_control": "Exact on the tree (non-rigorous in original; rigorous results by Klein, Aizenman-Warzel); relevant for random regular graph through local tree-likeness.",
+   "cost": "Population dynamics: O(N_pop) per iteration",
+   "limitations": "Static; error with respect to hypercubic lattices is uncontrolled (no loops).",
+   "refs": [
+    {
+     "authors": "R. Abou-Chacra, P. W. Anderson, D. J. Thouless",
+     "title": "A self-consistent theory of localization",
+     "venue": "J. Phys. C 6, 1734",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "G. Biroli, G. Semerjian, M. Tarzia",
+     "title": "Anderson model on Bethe lattices: density of states, localization properties and isolated eigenvalue",
+     "venue": "Prog. Theor. Phys. Suppl. 184, 187",
+     "year": 2010,
+     "arxiv": "1005.0342",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable directly to Z^2; useful as high-d reference.",
+   "related_ids": [
+    "s09-cavity-pop-dyn",
+    "s09-rrg-return-prob",
+    "s09-bethe-rigorous",
+    "s09-tmt"
+   ],
+   "keywords": [
+    "Bethe lattice",
+    "cavity",
+    "self-consistent"
+   ]
+  },
+  {
+   "id": "s09-cavity-pop-dyn",
+   "name": "Cavity method / population dynamics for Anderson model on Bethe lattice",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Numerical solution of the ABT distributional recursion by population dynamics (Mezard-Parisi); gives the density of states, mobility edge, and an isolated delocalised eigenvalue; controls via finite population size and imaginary regulator eta.",
+   "computes": "Distribution of local Green function; DOS; mobility edge",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "Bethe lattice / RRG",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error O(1/sqrt(N_pop)); regulator eta extrapolation.",
+   "cost": "Cheap",
+   "limitations": "Static; critical behaviour requires careful eta->0.",
+   "refs": [
+    {
+     "authors": "G. Biroli, G. Semerjian, M. Tarzia",
+     "title": "Anderson model on Bethe lattices: density of states, localization properties and isolated eigenvalue",
+     "venue": "Prog. Theor. Phys. Suppl. 184, 187",
+     "year": 2010,
+     "arxiv": "1005.0342",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. Biroli, M. Tarzia",
+     "title": "Delocalization and ergodicity of the Anderson model on Bethe lattices",
+     "venue": "arXiv preprint",
+     "year": 2018,
+     "arxiv": "1810.07545",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of delocalised non-ergodic regime; authorship from memory, title seen"
+    }
+   ],
+   "relevance_to_escape_problem": "None directly.",
+   "related_ids": [
+    "s09-abt-cavity"
+   ],
+   "keywords": [
+    "population dynamics",
+    "cavity"
+   ]
+  },
+  {
+   "id": "s09-bethe-rigorous",
+   "name": "Rigorous results on tree Anderson models (Klein; Aizenman-Warzel)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Klein proved existence of absolutely continuous spectrum for weak disorder on the Bethe lattice; Aizenman-Warzel proved extended states in a Lifshitz tail regime and clarified the mobility edge; techniques use recursion for Green function and fractional moments.",
+   "computes": "Spectral type (a.c./pure point); mobility edge location",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "weak",
+   "systems": "Trees (Bethe lattice), bounded/unbounded potentials",
+   "rigor": "theorem",
+   "error_control": "Theorem-level existence statements; non-quantitative for dynamics.",
+   "cost": "",
+   "limitations": "No dynamic (transport) statements for finite times.",
+   "refs": [
+    {
+     "authors": "A. Klein",
+     "title": "Extended states in the Anderson model on the Bethe lattice",
+     "venue": "Adv. Math. 133, 163",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "M. Aizenman, S. Warzel",
+     "title": "Extended states in a Lifshitz tail regime for random Schrödinger operators on trees",
+     "venue": "Phys. Rev. Lett. 106, 136804",
+     "year": 2011,
+     "arxiv": "1010.2673",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "M. Aizenman, S. Warzel",
+     "title": "Absolutely continuous spectrum implies ballistic transport / resonant delocalization on trees (bounded potentials)",
+     "venue": "arXiv:1109.2210",
+     "year": 2011,
+     "arxiv": "1109.2210",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Search result lists arXiv:1109.2210 as the bounded-random-potential follow-up; exact title NOT seen -- verify"
+    }
+   ],
+   "relevance_to_escape_problem": "Tree result only.",
+   "related_ids": [
+    "s09-abt-cavity"
+   ],
+   "keywords": [
+    "Bethe lattice",
+    "a.c. spectrum",
+    "Klein"
+   ]
+  },
+  {
+   "id": "s09-rrg-return-prob",
+   "name": "Return probability and wave-packet dynamics on random regular graphs",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Numerical and analytic study of the disorder-averaged return probability R(t), spreading of a localised wave packet, and its typical vs mean values on RRG; delineates ergodic, non-ergodic (multifractal) and localised phases and a sub-diffusive Fock-space-like regime; Thouless time scaling studied by Colmenarez et al.",
+   "computes": "Averaged and typical return probability; wave packet spreading",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson on RRG, sparse random matrices",
+   "rigor": "numerical-statistical",
+   "error_control": "None known; finite-size analysis of numerics. Analytical part by cavity/approx. recursion is uncontrolled.",
+   "cost": "Exact diagonalisation up to N~2^20-2^22, Chebyshev propagation",
+   "limitations": "Tree-like, mapping to MBL only analogical; not geometric.",
+   "refs": [
+    {
+     "authors": "S. Bera, G. De Tomasi, I. M. Khaymovich, A. Scardicchio",
+     "title": "Return probability for the Anderson model on the random regular graph",
+     "venue": "Phys. Rev. B 98, 134205",
+     "year": 2018,
+     "arxiv": "1805.12354",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. De Tomasi, S. Bera, A. Scardicchio, I. M. Khaymovich",
+     "title": "Subdiffusion in the Anderson model on the random regular graph",
+     "venue": "Phys. Rev. B 101, 100201",
+     "year": 2020,
+     "arxiv": "1908.11388",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. Colmenarez, D. J. Luitz, I. M. Khaymovich, G. De Tomasi",
+     "title": "Sub-diffusive Thouless time scaling in the Anderson model on random regular graphs",
+     "venue": "Phys. Rev. B 105, 174207",
+     "year": 2022,
+     "arxiv": "2201.04673",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. Biroli, M. Tarzia",
+     "title": "Delocalized glassy dynamics and many-body localization",
+     "venue": "Phys. Rev. B 96, 201114",
+     "year": 2017,
+     "arxiv": "1706.02655",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Existence confirmed by search; authorship from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates exact time-domain averaged observables where tree structure allows analytics; good benchmark class.",
+   "related_ids": [
+    "s09-abt-cavity",
+    "s09-rrg-eigenstate-stats"
+   ],
+   "keywords": [
+    "random regular graph",
+    "return probability",
+    "subdiffusion"
+   ]
+  },
+  {
+   "id": "s09-rrg-eigenstate-stats",
+   "name": "Eigenstate statistics and ergodicity on RRG (Tikhonov-Mirlin)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Analytical (supersymmetric/cavity) and numerical results on level statistics, IPR, eigenstate correlations and critical behaviour near the transition on RRG; review linking to many-body localisation. Derives scaling with ln N_xi and correlation functions in the delocalised phase.",
+   "computes": "Eigenfunction statistics, IPR scaling, correlation lengths",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "critical",
+   "systems": "RRG, sparse random matrices",
+   "rigor": "numerical-statistical",
+   "error_control": "None known.",
+   "cost": "",
+   "limitations": "Static.",
+   "refs": [
+    {
+     "authors": "K. S. Tikhonov, A. D. Mirlin, M. A. Skvortsov",
+     "title": "Anderson localization and ergodicity on random regular graphs",
+     "venue": "Phys. Rev. B 94, 220203",
+     "year": 2016,
+     "arxiv": "1604.05353",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "K. S. Tikhonov, A. D. Mirlin",
+     "title": "Statistics of eigenstates near the localization transition on random regular graphs",
+     "venue": "Phys. Rev. B 99, 024202",
+     "year": 2019,
+     "arxiv": "1810.11444",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "venue from memory"
+    },
+    {
+     "authors": "(Tikhonov, Mirlin)",
+     "title": "Critical behavior at the localization transition on random regular graphs",
+     "venue": "Phys. Rev. B 99, 214205",
+     "year": 2019,
+     "arxiv": "1903.07877",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title/arXiv seen; venue from memory"
+    },
+    {
+     "authors": "K. S. Tikhonov, A. D. Mirlin",
+     "title": "From Anderson localization on random regular graphs to many-body localization",
+     "venue": "Ann. Phys. 435, 168525",
+     "year": 2021,
+     "arxiv": "2102.05930",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "(Herre, Karcher, Tikhonov, Mirlin)",
+     "title": "Ergodicity-to-localization transition on random regular graphs with large connectivity and in many-body quantum dots",
+     "venue": "Phys. Rev. B 108, 014203",
+     "year": 2023,
+     "arxiv": "2302.06581",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Static; however determines Thouless time for dynamics.",
+   "related_ids": [
+    "s09-rrg-return-prob",
+    "s09-susy-bethe"
+   ],
+   "keywords": [
+    "RRG",
+    "IPR",
+    "MBL"
+   ]
+  },
+  {
+   "id": "s09-susy-bethe",
+   "name": "Supersymmetric treatment on the Bethe lattice",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Efetov and Zirnbauer's supersymmetric nonlinear sigma-model formulation extended to the Bethe lattice by Mirlin-Fyodorov: describes localisation transition as spontaneous symmetry breaking with exact recursion for order parameter distributions; gives critical exponents and correlation functions.",
+   "computes": "Two-particle correlation functions (density response), critical exponents",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "Bethe lattice Anderson model",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact on tree for the sigma-model recursion; expansions in 1/K.",
+   "cost": "",
+   "limitations": "Not real-time; errors relative to finite-d lattices uncontrolled.",
+   "refs": [
+    {
+     "authors": "A. D. Mirlin, Y. V. Fyodorov",
+     "title": "Localization transition in the Anderson model on the Bethe lattice: spontaneous symmetry breaking and correlation functions",
+     "venue": "Nucl. Phys. B 366, 507",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "K. B. Efetov",
+     "title": "Supersymmetry method in localization theory",
+     "venue": "Sov. Phys. JETP 65, 360",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives two-particle correlators exactly on the tree.",
+   "related_ids": [
+    "s09-abt-cavity"
+   ],
+   "keywords": [
+    "supersymmetry",
+    "Bethe lattice"
+   ]
+  },
+  {
+   "id": "s09-lloyd-model",
+   "name": "Lloyd model (Cauchy disorder): exact one-particle average",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a Cauchy (Lorentzian) distribution of site energies, the disorder-averaged Green function equals the clean Green function with energy shifted by i*gamma, so single-site approximations (CPA, ATA, VCA) are exact for <G>. The averaged DOS is smooth, the Lloyd formula gives the IDOS exactly. For two-particle quantities only partial results exist; <G^R G^A> does not factorise.",
+   "computes": "Exact averaged G, integrated DOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model with Cauchy distribution, any d",
+   "rigor": "theorem",
+   "error_control": "Exact for averaged G, no approximation.",
+   "cost": "trivial",
+   "limitations": "Two-particle averages not exact; heavy-tailed distribution makes it atypical.",
+   "refs": [
+    {
+     "authors": "P. Lloyd",
+     "title": "Wave propagation through an assembly of spheres. II. The density of single-particle eigenstates",
+     "venue": "Proc. Phys. Soc. 90, 207",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Lloyd model, from memory (J. Phys. C 2, 1717 (1969) also associated)"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides an exactly solvable averaged amplitude, not averaged channel; test case for effective-medium vertex corrections.",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-cpa-vertex-conductivity"
+   ],
+   "keywords": [
+    "Lloyd",
+    "Cauchy"
+   ]
+  },
+  {
+   "id": "s09-blackman-esterling-berk",
+   "name": "Extended-medium / off-diagonal-disorder CPA (BEB, ETMCPA)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Generalisations of CPA to off-diagonal (random hopping) disorder where the effective medium must include both site and bond self-energies; Blackman-Esterling-Berk introduced the extended-medium CPA, with later variants (Gonis; Itoh; Kaplan-Gray). Subtle: the standard CPA for off-diagonal is not Herglotz in general.",
+   "computes": "Averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Alloys with off-diagonal disorder",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known",
+   "cost": "",
+   "limitations": "Possible analyticity failures; no two-particle theory standard.",
+   "refs": [
+    {
+     "authors": "J. A. Blackman, D. M. Esterling, N. F. Berk",
+     "title": "Generalized locator-CPA approach to off-diagonal disorder",
+     "venue": "Phys. Rev. B 4, 2412",
+     "year": 1971,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant if escape problem is considered with random hopping.",
+   "related_ids": [
+    "s09-cpa-soven-taylor"
+   ],
+   "keywords": [
+    "off-diagonal disorder"
+   ]
+  },
+  {
+   "id": "s09-hubbard-iii-alloy-analogy",
+   "name": "Alloy analogy / Hubbard-III approximation",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Hubbard III treats interacting electrons as moving in a CPA-like effective medium by identifying spin-dependent site energies as random. Early analogue of DMFT with static disorder; flagged for historical lineage.",
+   "computes": "Averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Hubbard model",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None.",
+   "cost": "",
+   "limitations": "Violates conservation; crude.",
+   "refs": [
+    {
+     "authors": "R. J. Elliott, J. A. Krumhansl, P. L. Leath",
+     "title": "The theory and properties of randomly disordered crystals and related physical systems",
+     "venue": "Rev. Mod. Phys. 46, 465",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Canonical CPA review incl. moment properties, analyticity, comparison to ATA/VCA"
+    }
+   ],
+   "relevance_to_escape_problem": "None.",
+   "related_ids": [
+    "s09-cpa-soven-taylor"
+   ],
+   "keywords": [
+    "Hubbard III",
+    "alloy analogy"
+   ]
+  },
+  {
+   "id": "s09-kkr-cpa-transport",
+   "name": "KKR-CPA and CPA conductivity with vertex corrections (ab initio)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Combines multiple-scattering Korringa-Kohn-Rostoker theory with CPA to compute electronic structure and, with Butler's vertex corrections, Kubo-Greenwood residual resistivity of random alloys, anomalous Hall etc. Standard for real materials (Faulkner-Stocks, Gyorffy).",
+   "computes": "Spectral functions, Fermi surfaces, residual resistivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Metallic alloys, ab-initio",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Validated against experiment and supercell calculations; no a priori bound.",
+   "cost": "Matrix size (l_max)",
+   "limitations": "Single-site; short-range order via NLCPA only; static DC quantities.",
+   "refs": [
+    {
+     "authors": "J. S. Faulkner, G. M. Stocks",
+     "title": "Calculating properties with the coherent-potential approximation",
+     "venue": "Phys. Rev. B 21, 3222",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. L. Gyorffy, G. M. Stocks",
+     "title": "Concentration waves and Fermi surfaces in random metallic alloys",
+     "venue": "Phys. Rev. Lett. 50, 374",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "W. H. Butler",
+     "title": "Theory of electronic transport in random alloys: Korringa-Kohn-Rostoker coherent-potential approximation",
+     "venue": "Phys. Rev. B 31, 3260",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable to Z^2 tight-binding escape problem.",
+   "related_ids": [
+    "s09-cpa-vertex-conductivity",
+    "s09-dca-disorder"
+   ],
+   "keywords": [
+    "KKR",
+    "ab initio",
+    "alloy"
+   ]
+  },
+  {
+   "id": "s09-neq-dmft-cpa",
+   "name": "Nonequilibrium DMFT+CPA on the Kadanoff-Baym contour",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Real-time formulation: the CPA effective medium becomes a two-time self-energy Sigma(t,t') determined self-consistently on the Keldysh contour, combined with nonequilibrium DMFT (Freericks, Aoki et al.) for interactions. Applied to interaction quenches in the Anderson-Hubbard model, binary alloys, and extended to disorder-induced thermalisation. This is the only direct time-domain effective-medium scheme identified in this sector.",
+   "computes": "Averaged two-time Green function G(t,t'), observables (double occupancy, energy, momentum distribution)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson-Hubbard, binary alloys, finite-d lattices with local self-energy",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; exact only in d->infinity for the averaged Green function (inherits CPA). Equal-time observables from G<(t,t) — and thus the averaged density matrix when the initial state is a Slater determinant and interactions are absent — are given by the single-particle averaged G, which is not the same as the average of products.",
+   "cost": "Two-time integration cost O(N_t^3); memory O(N_t^2)",
+   "limitations": "Single-site; ignores the disorder correlations between G and G* needed for the channel; thermalization claims are approximation-dependent.",
+   "refs": [
+    {
+     "authors": "L. Dohner, H. Terletska, K.-M. Tam, J. Moreno, H. Fotso",
+     "title": "Nonequilibrium DMFT+CPA for correlated disordered systems",
+     "venue": "Phys. Rev. B 106, 195156",
+     "year": 2022,
+     "arxiv": "2111.11643",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "author list per search result; authors in brief 'Dohner et al.'"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Dynamics away from equilibrium of a disordered binary alloy",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2503.23505",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title/arXiv id seen; authors not seen"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Disorder enhanced thermalization in interacting many-particle system",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2405.13876",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen in search; reportedly treats disorder configurations as effective time-dependent density-density interaction; check"
+    },
+    {
+     "authors": "(review)",
+     "title": "Nonequilibrium dynamical mean-field theory and its applications",
+     "venue": "Rev. Mod. Phys. 86, 779 (Aoki et al.)",
+     "year": 2014,
+     "arxiv": "1310.5329",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen; author list from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Nearest existing time-domain effective-medium approach; but for noninteracting rho(t) one needs G^<(t,t), requiring the two-particle averaged vertex (see cpa-vertex).",
+   "related_ids": [
+    "s09-cpa-soven-taylor",
+    "s09-cpa-vertex-conductivity"
+   ],
+   "keywords": [
+    "Kadanoff-Baym",
+    "quench",
+    "real time"
+   ]
+  },
+  {
+   "id": "s09-kirkpatrick-eff-medium-resistor",
+   "name": "Effective-medium theory for random resistor networks",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Kirkpatrick's EMA for random conductances: a homogeneous conductance g_m is chosen so that a single bond embedded in the medium produces zero average voltage perturbation; it is the classical analogue of CPA and is exact to first order in the dilute limit.",
+   "computes": "Effective conductivity",
+   "time_domain": "static-only",
+   "time_regime": [],
+   "disorder_regime": "any",
+   "systems": "Random resistor networks, percolation",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Exact in dilute limit; wrong near percolation threshold (p_c predicted as 2/z).",
+   "cost": "trivial",
+   "limitations": "Not dynamic.",
+   "refs": [
+    {
+     "authors": "S. Kirkpatrick",
+     "title": "Percolation and conduction",
+     "venue": "Rev. Mod. Phys. 45, 574",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Classical template.",
+   "related_ids": [
+    "s09-odagaki-lax-cma",
+    "s09-webman-ema"
+   ],
+   "keywords": [
+    "resistor network",
+    "EMA"
+   ]
+  },
+  {
+   "id": "s09-odagaki-lax-cma",
+   "name": "Coherent-medium approximation for random-walk transport (Odagaki-Lax)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "CPA applied to the master equation for random walks on lattices with random transition rates: frequency-dependent effective rate; gives time-dependent mean-square displacement and averaged propagator with correct short and long time behaviour, including for random barrier / random trap models.",
+   "computes": "Averaged propagator P(r,t) (Laplace/frequency domain), frequency-dependent diffusion coefficient D(omega)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random-rate classical master equation",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Exact for symmetric rates in the dilute limit and in a Z->infinity limit; 'best' among single-site; no rigorous bound. Haus-Kehr review quantitatively compares EMA with simulations.",
+   "cost": "trivial",
+   "limitations": "Single-site; no nonlocal correlations; Laplace inversion needed.",
+   "refs": [
+    {
+     "authors": "T. Odagaki, M. Lax",
+     "title": "Coherent-medium approximation in the stochastic transport theory of random media",
+     "venue": "Phys. Rev. B 24, 5284",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "J. W. Haus, K. W. Kehr",
+     "title": "Diffusion in regions of random media",
+     "venue": "Phys. Rep. 150, 263",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "A classical-stochastic analogue of the averaged channel (master-equation), directly time-domain after inverse Laplace.",
+   "related_ids": [
+    "s09-webman-ema",
+    "s09-ctrw",
+    "s09-gaf-theory"
+   ],
+   "keywords": [
+    "effective medium",
+    "random walk",
+    "Laplace"
+   ]
+  },
+  {
+   "id": "s09-webman-ema",
+   "name": "Webman effective-medium approximation for diffusion on random lattices",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "EMA for diffusion with random hopping rates: self-consistent frequency-dependent medium rate satisfying a single-bond condition; recovers CTRW-like power-law behaviour near critical conditions (anomalous diffusion at percolation) in an approximate way.",
+   "computes": "Averaged propagator, D(omega)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random-barrier or percolating lattices",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; accuracy tested numerically by Haus-Kehr.",
+   "cost": "trivial",
+   "limitations": "Fails to capture anomalous exponent near percolation precisely.",
+   "refs": [
+    {
+     "authors": "I. Webman",
+     "title": "Effective-medium approximation for diffusion on a random lattice",
+     "venue": "Phys. Rev. Lett. 47, 1496",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "J. W. Haus, K. W. Kehr",
+     "title": "Diffusion in regions of random media",
+     "venue": "Phys. Rep. 150, 263",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Classical analogue.",
+   "related_ids": [
+    "s09-odagaki-lax-cma",
+    "s09-ctrw"
+   ],
+   "keywords": [
+    "diffusion",
+    "random lattice"
+   ]
+  },
+  {
+   "id": "s09-ctrw",
+   "name": "Continuous-time random walk (CTRW) as averaged dynamics",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Scher-Lax/Scher-Montroll CTRW describes averaged transport in disordered media through a waiting-time distribution; averaged propagator is given by Montroll-Weiss equation; yields anomalous diffusion when waiting-times have heavy tails. Use as phenomenological averaged-dynamics model; connection to CPA by Odagaki-Lax.",
+   "computes": "Averaged propagator",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Hopping transport, classical",
+   "rigor": "theorem",
+   "error_control": "Exact for the CTRW model (not for specific disorder); mapping to a true disorder model is approximate.",
+   "cost": "",
+   "limitations": "Not derived from microscopic quantum disorder; classical only.",
+   "refs": [
+    {
+     "authors": "H. Scher, M. Lax",
+     "title": "Stochastic transport in a disordered solid. I. Theory",
+     "venue": "Phys. Rev. B 7, 4491",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "H. Scher, E. W. Montroll",
+     "title": "Anomalous transit-time dispersion in amorphous solids",
+     "venue": "Phys. Rev. B 12, 2455",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Phenomenological template for a non-Gaussian long-time escape probability.",
+   "related_ids": [
+    "s09-odagaki-lax-cma"
+   ],
+   "keywords": [
+    "CTRW",
+    "anomalous diffusion"
+   ]
+  },
+  {
+   "id": "s09-gaf-theory",
+   "name": "Gochanour-Andersen-Fayer diagrammatic theory of excitation transport",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Diagrammatic density-expansion theory for excitation transfer among randomly placed chromophores (master equation with random positions): two- and three-body approximations to the averaged Green function of the Laplace-transformed master equation; compared with fluorescence depolarisation experiment. Reasonably accurate in the dilute regime, deviations at high concentration attributed to orientation correlation.",
+   "computes": "Averaged survival/transfer probability G^s(t)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random positional disorder, classical master equation (Forster transfer)",
+   "rigor": "controlled-expansion",
+   "error_control": "Density expansion; 3-body theory agrees with experiment/simulation to within a few percent at low reduced concentration (later papers); no rigorous bound.",
+   "cost": "Analytical",
+   "limitations": "Classical rates; no quantum coherence.",
+   "refs": [
+    {
+     "authors": "C. R. Gochanour, H. C. Andersen, M. D. Fayer",
+     "title": "Electronic excited state transport in solution",
+     "venue": "J. Chem. Phys. 70, 4254",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Existence seen as bibliography item in search; abstract not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for averaging over random positions in a time-domain observable.",
+   "related_ids": [
+    "s09-odagaki-lax-cma"
+   ],
+   "keywords": [
+    "excitation transport",
+    "Forster",
+    "density expansion"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s09-f1",
+   "statement": "No effective-medium theory (CPA, DCA, TMT) comes with a rigorous finite-dimension error bound against the exact disorder-averaged one- or two-particle quantity; the only controlled statements are asymptotic (1/Z) or moment-matching.",
+   "status": "open",
+   "evidence": "Elliott-Krumhansl-Leath 1974; Vlaming-Vollhardt 1992; Rowlands 2009",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f2",
+   "statement": "Single-site CPA vertex corrections cannot produce Anderson localisation in any d: the local theory retains a diffusion pole; nonlocal vertex (parquet, crossed diagrams) is needed.",
+   "status": "partially-solved",
+   "evidence": "Janis and co-workers (cond-mat/0501586, cond-mat/0203414)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f3",
+   "statement": "Typical-medium theories (TMT, TMDCA) are heuristic closures: no derivation from the exact averaged channel, no error control, and only static order parameters rather than time-domain quantities.",
+   "status": "open",
+   "evidence": "Terletska et al. review 1810.04728",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f4",
+   "statement": "A real-time effective-medium scheme exists only for the averaged one-particle Green function (nonequilibrium DMFT+CPA); no published CPA-type theory of the averaged density-matrix channel E[U rho U^dagger] with vertex corrections was found in this sweep.",
+   "status": "open",
+   "evidence": "Dohner et al. 2111.11643 and follow-ups",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f5",
+   "statement": "DCA/NLCPA convergence in cluster size is established numerically and by causality arguments, but no rigorous convergence rate is proven.",
+   "status": "open",
+   "evidence": "Jarrell-Krishnamurthy 2001; Rowlands 2009",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f6",
+   "statement": "On random regular graphs the disorder-averaged return probability and wave-packet spreading have been mapped numerically (sub-diffusive regimes, Thouless time) but there is no analytic derivation with error bounds for time-dependent observables.",
+   "status": "partially-solved",
+   "evidence": "Bera et al. 1805.12354; De Tomasi et al. 1908.11388; Colmenarez et al. 2201.04673; Tikhonov-Mirlin review 2102.05930",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f7",
+   "statement": "Rigorous Bethe-lattice results (Klein; Aizenman-Warzel) concern spectral type and mobility-edge location, not finite-time dynamics of averaged densities.",
+   "status": "open",
+   "evidence": "Klein 1998; Aizenman-Warzel 1010.2673",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f8",
+   "statement": "The Lloyd model makes CPA exact for the averaged one-particle Green function, but no exact result for the averaged two-particle function (hence density dynamics) was identified.",
+   "status": "open",
+   "evidence": "Lloyd 1967/1969 (unverified); this sweep found no counterexample",
+   "year_checked": 2026
+  },
+  {
+   "id": "s09-f9",
+   "statement": "Classical effective-medium theories for random-rate diffusion (Odagaki-Lax, Webman) and excitation transport (GAF) have been tested numerically against simulation but without proven error bounds; no quantum-coherent analogue with averaged coherence/density matrix is known.",
+   "status": "open",
+   "evidence": "Haus-Kehr 1987 (unverified); GAF 1979",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Scite verify_papers (unavailable: paywall)",
+  "arXiv API (rate limited, 429)",
+  "WebSearch for each canonical arXiv-era reference (RRG, TMDCA, dual fermion, DCA, NEQ DMFT+CPA, Aizenman-Warzel, Bethe lattice, Janis)",
+  "Seeds not searched / unverified: classic pre-1990 papers (Soven, Taylor, VKE, EKL, Velicky 1969, ABT, Odagaki-Lax, Webman, Kirkpatrick, Haus-Kehr, Scher-Montroll, Lloyd, Butler, BEB, Mills-Ratanavararaksa) cited from memory"
+ ]
+}

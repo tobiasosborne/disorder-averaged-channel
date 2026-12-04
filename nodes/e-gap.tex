@@ -1,0 +1,72 @@
+\nodehead{e-gap}{Spectral stationary phase on finite square patches}{draft}{dictionary}
+\units{physical units}
+\provenance{REPORT sec.\ 7, items 1--3 and eq.\ (8); items 4 and 5 in the remarks; summary line 10, table line 199}{not refereed (derivation labelled D, numerics N, judgment D/C in the report)}{geometry checks of REPORT sec.\ 7.4 (deterministic), see the remarks}
+\begin{statement}
+Let $\Lambda\subset\Z^2$ be an open (Dirichlet) square patch of $N$ sites containing $o$ and $x$, $H=-JA+V$ with $V_y$ independent $N(0,\sigma^2)$, $J,\sigma>0$, and let $\rho_\sigma$ be the Gaussian density of the potential vector $V$. Let $E_1<\dots<E_N$ be the ordered eigenvalues and $\psi_i$ the real normalised eigenvectors. Put $\Delta_{ij}=E_j-E_i$ and $w_{ij}=\psi_i(x)\psi_i(o)\psi_j(x)\psi_j(o)$, so that $p_t(x)=\E\sum_{i,j}w_{ij}\ee^{\ii t\Delta_{ij}}$.
+
+\medskip\noindent(a) \emph{Pointwise finite-volume plateau.} Apart from a null set the spectrum is simple. For $i\ne j$ no gap $\Delta_{ij}$ is constant as a function of $V$, and $\nabla_V\Delta_{ij}\ne0$ almost everywhere. By the coarea formula the gap has an $L^1$ signed density. Consequently (Riemann--Lebesgue) the pointwise ensemble limit exists:
+\[
+\lim_{t\to\infty}p_t(x)=\Pi_{xo}=\E\sum_i\psi_i(x)^2\psi_i(o)^2 .\tag{1}
+\]
+Time averaging a single fixed finite sample gives the analogous diagonal expression $\sum_i\psi_i(x)^2\psi_i(o)^2$ of that sample. Neither passage is uniform in $N$.
+
+\medskip\noindent(b) \emph{Regular critical points.} Let $i\ne j$. The phase $\Delta_{ij}(V)$ is stationary at a potential with simple spectrum if and only if $\psi_i(y)^2=\psi_j(y)^2$ at every site $y$ (Hellmann--Feynman). Suppose $u=\psi_i$ has no zero entry. Then $\psi_j=Su$ for a diagonal sign matrix $S$. Put $A_c=(A-SAS)/2$ (the adjacency of the cut graph that keeps the edges between opposite signs). Then
+\[
+A_cu=\mu u,\qquad\Delta_{ij}=2J\mu,\qquad V_y=E_i+J\,(Au)_y/u_y .\tag{2}
+\]
+Conversely, given a sign pattern $S$, a nonzero eigenvalue $\mu$ of $A_c$, a real full-support unit vector $u$ in its eigenspace and a common energy $E_i$, (2) constructs a stationary pair wherever the resulting two eigenvalues are simple (orthogonality of $u$ and $Su$ follows from $SA_cS=-A_c$). Each component of the cut graph must support $\mu$. There is no one-to-one identification of spectral saddles with individual words.
+
+\medskip\noindent(c) \emph{Stability and local expansion.} Let $q=\dim\ker(A_c-\mu I)$. The full-support simple stratum has dimension $q$ (normalised eigenvector modulo sign, plus additive energy) and codimension $c=N-q\ge N/2$ (by the $\pm\mu$ symmetry of the spectrum of $A_c$). The normal Hessian $H_\perp$ of the gap is nonsingular, and the stationary phase may have both signs. The single-energy Hessian is
+\[
+\partial_{yy'}E_i=2\sum_{l\ne i}\frac{\psi_i(y)\psi_l(y)\psi_i(y')\psi_l(y')}{E_i-E_l}.\tag{3}
+\]
+With a smooth compact cutoff away from degeneracies and nodal points, the leading contribution of the stratum to $p_t(x)$ is
+\[
+(2\pi/t)^{c/2}\ \ee^{2\ii J\mu t+\ii\pi\operatorname{sgn}(H_\perp)/4}\int w_{ij}\,\rho_\sigma\,\frac{\dd S}{\sqrt{\lvert\det H_\perp\rvert}},\tag{4}
+\]
+the cutoff understood and $\dd S$ the measure on the stratum. In Morse--Bott coordinates $(s,y)$ with the phase straightened to $2J\mu+\tfrac12y^{\top}Dy$, $D$ diagonal of signs, and the cutoff, Gaussian, population factor and Jacobian absorbed into $w'(s,y)$, the first local correction replaces $w'(s,0)$ by $w'(s,0)+\ii\operatorname{tr}\bigl(D\,\partial_y^2w'(s,0)\bigr)/(2t)$; the compact local remainder is relatively $O(t^{-2})$, or absolutely $O(t^{-c/2-2})$. The diagonal $i=j$ has exactly constant phase. The first global correction, the Fourier transform of the weighted off-diagonal gap density, cannot be read from one regular stratum.
+\end{statement}
+\begin{proof}
+\step{1}{1} Pointwise finite-volume leading term (a).
+\step{2}{1} Simple spectrum.
+\pf Apart from a null set the spectrum is simple: the discriminant is a nonzero polynomial, as seen on widely separated site energies.
+\step{2}{2} No constant gap.
+\pf With $\Delta_{ij}=E_j-E_i$, the integrand of $p_t(x)$ contains $\ee^{\ii t\Delta_{ij}}w_{ij}$ times the Gaussian density. For $i\ne j$ no gap is constant on a simple open patch: otherwise the resultant in $E$ of $\det(E-H)$ and $\det(E+\Delta-H)$ would vanish identically as a polynomial of $V$ for a fixed $\Delta\ne0$, contradicted by diagonally separated potentials.
+\step{2}{3} Density and limit.
+\pf Analyticity on simple charts gives $\nabla\Delta\ne0$ a.e. A local change of variables (coarea) therefore gives an $L^1$ signed gap density. Riemann--Lebesgue yields the pointwise ensemble limit (1). Time averaging a single fixed finite sample gives the analogous diagonal expression. Neither passage here is uniform in $N$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Classification of regular critical points (b).
+\step{2}{1} Stationarity.
+\pf With large parameter $t$, stationarity of the real phase $\Delta_{ij}=E_j-E_i$ means $\psi_i(y)^2=\psi_j(y)^2$ at every site by Hellmann--Feynman. The Gaussian density is a smooth amplitude at this scale.
+\step{2}{2} The cut graph.
+\pf Suppose $u=\psi_i$ has no zero entries. Then $\psi_j=Su$ for a diagonal sign matrix $S$. Let $A_c=(A-SAS)/2$ keep the edges between opposite signs. Subtracting the eigenvalue equations gives (2).
+\step{2}{3} The converse.
+\pf Choose a sign pattern, a nonzero eigenvalue $\mu$, a real full-support unit vector in its eigenspace and a common energy $E_i$; (2) constructs a stationary pair wherever the resulting two eigenvalues are simple. Orthogonality follows from $SA_cS=-A_c$. Each component of the cut graph must support $\mu$.
+\step{2}{4} Interpretation.
+\pf This is a second concrete graph count. The spectral equality of densities and the temporal equality of cumulative occupations both express vanishing derivatives of a relative phase under independent diagonal perturbations. There is no one-to-one identification of spectral saddles with individual words.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Stability and local first correction (c).
+\step{2}{1} Dimension and codimension.
+\pf Let $q=\dim\ker(A_c-\mu I)$. The full-support simple stratum has dimension $q$ (normalised eigenvector modulo sign, plus additive energy), codimension $c=N-q\ge N/2$ by the $\pm\mu$ symmetry.
+\step{2}{2} Nonsingular normal Hessian.
+\pf In local simple charts the Hessian null condition is $\delta(\psi_j^2-\psi_i^2)=0$, hence $\delta\psi_j=S\,\delta u$. Differentiating (2), using $\delta\Delta=0$ at the critical point, gives $(A_c-\mu)\delta u=0$. Conversely every such tangent variation of the normalised $u$ and $E_i$ gives a tangent potential by (2). This parametrisation is locally immersed because a fixed potential with simple levels fixes its normalised eigenvector and energy. Thus the normal Hessian is nonsingular; the stationary phase may have both signs. The single-energy Hessian is (3).
+\step{2}{3} Leading term and first correction.
+\pf With a smooth compact cutoff away from degeneracies and nodal points, the leading contribution is (4), with the cutoff understood and $H_\perp$ the normal gap Hessian. The first local correction is explicit in Morse--Bott coordinates: straighten the phase to $2J\mu+\tfrac12y^{\top}Dy$ with $D$ diagonal of signs, absorb the cutoff, Gaussian, population factor and Jacobian into $w'(s,y)$, and replace $w'(s,0)$ by $w'(s,0)+\ii\operatorname{tr}(D\,\partial_y^2w'(s,0))/(2t)$; the compact local remainder is relatively $O(t^{-2})$ in the expansion, or absolutely $O(t^{-c/2-2})$.
+\step{2}{4} Diagonal and global terms.
+\pf The diagonal $i=j$ has exactly constant phase. The first global correction is the Fourier transform of the weighted off-diagonal gap density; its leading power cannot be read from one regular stratum.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a) to (c).
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The whole section was not reviewed. The report labels items 1 to 3 ``D'', item 4 ``N'' and item 5 ``D/C''. It cites Hellmann--Feynman, the coarea formula, Riemann--Lebesgue and Morse--Bott stationary phase as standard, without references. The report does not say which measure $\dd S$ is in (4); ``the measure on the stratum'' is the transcriber's reading. The claims in (a) that no gap is constant and that the discriminant is a nonzero polynomial are supported in the report only by the sketches in steps $\langle2\rangle1$ and $\langle2\rangle2$ of the proof.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Finite patch only; nothing is uniform in $N$. The report states (item 5, label D/C): nodal eigenvectors or degeneracies are null events in ordinary sampling but can carry stationary-phase asymptotics; nearly equal densities can have small gradients over extended regions; cutoff derivatives and inverse normal determinants can grow with the system size; small gaps alone do not quantify their population weights. An infinite-volume plateau rate at benchmark disorder requires control of those weights and of the order of the time and volume limits, and a finite-patch stationary-phase exponent cannot be inserted into a two-dimensional thermodynamic answer. Small gaps, nodal strata and increasing volume preclude a benchmark tail law from this argument.
+\end{remark}
+\begin{remark}
+\emph{Check.} REPORT sec.\ 7.4 (deterministic geometry checks, not a fit to a time exponent; files \texttt{scratch/geometry.py}, \texttt{scratch/geometry.out}): on a $10^2$ open square, signs chosen by columns $+,-,-,+,+,-,\dots$ and positive $u$ equal within each of the $50$ horizontal cut dimers, with distinct random weights between dimers (this realises (2) on the full square; same-sign edges couple the dimers). The predicted gap $2$ was realised as $2.000000$ (with $J=1$), the density-gradient residual was $7.3\cdot10^{-15}$. The Hessian had $50$ null, $28$ negative and $22$ positive eigenvalues, with smallest nonzero magnitude $1.46\cdot10^{-4}$. A centred normal-direction second difference gave $1.57660054$ against $1.57660074$. At a separate random Gaussian perturbation the measured directional gap derivative was $0.0416655543$ against $0.0416655540$. These check the geometry of one constructed stationary pair, not the asymptotic formulas (4) as a whole.
+\end{remark}

@@ -1,0 +1,39 @@
+\nodehead{b-inputs}{Fractional moments, root averaging and patch comparison}{accepted}{\nref{s-remainder}, \nref{s-rate}, \nref{in-fm}, \nref{in-averaging}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S1, items 1--3 (the static-error display is (1) below)}{REVIEW10b (a separate referee report on this lemma, written after the transcription audit): ``the lemma is correct with the stated repairs''; verdict table, eleven clauses, nine ``correct as written'' and two ``correct with a stated repair''. REVIEW10 itself uses the lemma without reviewing it}{referee, closed form: $c_{1/2}=\E\abs{v_0}^{-1/2}=1.720079974649\ldots<2$}
+\begin{statement}
+Energies are in $\sigma$-units: on a finite induced subgraph of $\Z^2$ write $G(z)=(\widetilde H-z)^{-1}$, with hopping entries $-h$ and independent standard Gaussian potentials $v_x$. Index $0$ denotes the site $o$. Let $0<s<1$ and $M=1/\sqrt{2\pi}$.
+\begin{enumerate}
+\item[(a)] At real deterministic energy every principal resolvent block of a fixed induced graph exists almost surely. A depleted self-avoiding expansion bounds each length-$k$ term in $\E\abs{G_{xy}}^s$ by $c_s^{k+1}h^{sk}$, with $c_s\le1+2M/(1-s)$; this holds also for Gaussians of variance two. The estimate for a specified path is conditional on all potentials off that path.
+\item[(b)] After removing the source, put $w=(\widetilde H^{(0)}-E)^{-1}h\mathbf 1_{j\sim0}$ and $u=(1,w)$. The real-energy plateau integrand for a projection onto a set $S$ of sites is
+$\E[\rho(E+h\sum_{j\sim0}w_j)\,\norm{\mathbf 1_Su}^2/\norm{u}^2]$. For a set $S$ not containing $0$ it is at most $M\sum_{y\in S}\E\abs{w_y}^s$. For $K>4h$ the expected root spectral mass outside $[-K,K]$ is at most $2\exp[-(K-4h)^2/2]$.
+\item[(c)] Let $0<h<1/64$, $K>4h$, and $B_L=[-L,L]^2\cap\Z^2$ for an integer $L\ge1$, with open boundary. Put $c_{1/2}=\E\abs{v_0}^{-1/2}<2$, $a_{1/2}=c_{1/2}\sqrt h$ and $\mathsf q=8\sqrt h$. Over all nearest-neighbour vertex-self-avoiding walks $\gamma$ from $0$ to any endpoint in $\Z^2$, let $X$ be the sum of $a_{1/2}^{\abs\gamma}$, including the walk of length zero, and let $D_L$ be that sum restricted to endpoints of sup norm at least $L$. Then $X\le(1-\mathsf q)^{-1}$ and $D_L\le\mathsf q^L/(1-\mathsf q)$. The absolute static error in replacing the lattice by $B_L$, for the same deterministic site projection restricted to the two volumes, is at most
+\begin{equation*}
+ 4\ee^{-(K-4h)^2/2}+2KC_hh^{1/4}\sqrt{2D_L(8L+4)c_{1/2}X},\qquad C_h=3M+2h\norm{\rho'}_\infty.\tag{1}
+\end{equation*}
+The constants are independent of the projection. The same bound holds for a single site and for a half-plane by exhaustion with finite subsets.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a) holds.
+\pf Each successive diagonal denominator has a shift independent of its own Gaussian. Splitting at modulus one gives the bound $c_s^{k+1}h^{sk}$, also for variance-two Gaussians. A principal block of a fixed induced graph has determinant a nonzero polynomial in the Gaussian variables, so it exists almost surely at real deterministic energy. The expansion is that of REPORT2 \S3.1 (\nref{s-remainder}) in the fractional-moment method (\nref{in-fm}).
+\step{1}{2} The first identity of (b) holds.
+\pf It is root spectral averaging (\nref{in-averaging}), with eigenvalue derivative equal to the squared root amplitude.
+\step{1}{3} The bound by $M\sum_{y\in S}\E\abs{w_y}^s$ holds for $0\notin S$.
+\pf Use $\rho\le M$ and $\abs{w_y}^2/(1+\norm w^2)\le\min(1,\abs{w_y}^2)\le\abs{w_y}^s$ (REVIEW10 \S1 line 49).
+\step{1}{4} The tail bound of (b) holds.
+\pf It follows by a Gaussian exponential moment bound for the root heat kernel (REPORT2 \S3.6, \nref{s-remainder}; the report also cites REPORT2 \S4.1, \nref{s-rate} (1)).
+\step{1}{5} (c) holds.
+\pf The comparison comes from the resolvent identity for the root-deleted column across the cut, followed by Cauchy--Schwarz and the Lipschitz bound after averaging the root. The constants are independent of the projection. Finite subsets exhausting a half-plane give the same comparison by positivity. The bounds $X\le(1-\mathsf q)^{-1}$ and $D_L\le\mathsf q^L/(1-\mathsf q)$ follow from the count of at most $4^k$ walks of length $k$ and $4a_{1/2}=4c_{1/2}\sqrt h<8\sqrt h=\mathsf q<1$ for $h<1/64$, an endpoint of sup norm at least $L$ needing at least $L$ steps (REVIEW10b \S5). The value of $c_{1/2}$ is the centred Gaussian moment $2^{-1/4}\Gamma(1/4)/\sqrt\pi$ (REVIEW10b \S2, \S5). The general-$s$ bound of (a), for either variance, is REVIEW10b \S2, step 1: $\int\abs{v-b}^{-s}\rho_t(v)\,\dd v\le M_t\int_{-1}^1\abs u^{-s}\dd u+1\le1+2M_t/(1-s)$ with $M_t=M/\sqrt t\le M$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW10b required two repairs, both applied above. (i) The range $K>4h$ is stated in the spectral tail of (b) and in the static comparison (c); REPORT10 does not state it. (ii) In (c) the sums $X$ and $D_L$ are defined as the weighted self-avoiding walk sums, and $0<h<1/64$ is stated as the range in which the printed geometric bounds converge; REPORT10 writes $X\le1+\sum_{k\ge1}(8\sqrt h)^k$ and $D_L\le\sum_{k\ge L}(8\sqrt h)^k$ without defining $X$, $D_L$ or the range of $h$. Part (c) above is the referee's replacement text. The symbol $\mathsf q$ is the referee's $q$, renamed because $q$ is reserved in the dictionary.
+\end{remark}
+\begin{remark}
+\emph{History of the status.} REVIEW10 uses this lemma without reviewing it (\S1 lines 16 and 49, \S2 line 79). The transcription audit found that three pieces of the statement were in no referee report in the form stated (the general-$s$ constant, the walk-count forms, $c_{1/2}<2$); the status was lowered to draft on 4 December 2026 and the lemma was sent to the referee model, whose report REVIEW10b accepts it with the repairs above and states that no constant or threshold of \nref{b-bracket} (1) or of \nref{t-rate} changes. Earlier referee reports that cover parts of it: REVIEW2 line 11 and \S3 lines 78--91; REVIEW7 \S1 lines 23, 25 and 71.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report does not state the range of $K$ in (b) and (c); $K>4h$ is the range of the tail bound in REPORT2 \S3.6 (\nref{s-remainder}, part (f); also REVIEW7 line 71, ``each $K>4h$''). The proof of the full estimates is in REPORT2 and is not reproduced in REPORT10, so the steps above are the report's sentences.
+\end{remark}

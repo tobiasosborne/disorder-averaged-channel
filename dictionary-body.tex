@@ -1,0 +1,164 @@
+% Dictionary body. Input by dictionary.tex (standalone) and by paper/paper.tex (division "Notation").
+% Every notation and definition used by more than one node is stated here once.
+% Uses only nodes/macros.tex.
+
+\dictsection{Model and units}
+\begin{description}
+\item[Lattice.] $\Z^2$ with nearest-neighbour adjacency matrix $A$; $\abs{x}_\infty$, $\abs{x}_1$, $\abs{x}_2$ the
+sup, Manhattan and Euclidean norms; $o=(0,0)$ the launch site. $B_R=\{x:\abs{x}_\infty\le R\}$ is the centred square
+of radius $R$. A \emph{patch} is a finite subset with the induced adjacency (open, that is Dirichlet, boundary)
+unless a node says ``torus''.
+\item[Disorder.] $v=(v_x)_{x\in\Z^2}$ independent standard Gaussian variables; $\E$ and $\Prob$ refer to $v$.
+Only Gaussian disorder is treated. (The reports also write $g_x$ for $v_x$; the benchmark files in
+\texttt{bench/} use $W$ for the width of a uniform law.)
+\item[Hamiltonian.] $H=-JA+\sigma\,\diag(v)$ with hopping $J>0$ and disorder strength $\sigma>0$. The scaled
+Hamiltonian is $\widetilde H=H/\sigma=\diag(v)-hA$.
+\item[$h$, $\ell$.] $h=J/\sigma$ and $\ell=\log(1/h)=\log(\sigma/J)$. \emph{Strong disorder} means $h\to0$.
+\item[$\rho$, $M$.] $\rho(E)=\ee^{-E^2/2}/\sqrt{2\pi}$ is the standard Gaussian density, $\rho_s$ the density of
+$N(0,s^2)$, and $M=\norm{\rho}_\infty=1/\sqrt{2\pi}$, so $\norm{\rho_\sigma}_\infty=M/\sigma$ and $\pi M^2=1/2$.
+\item[Units.] \emph{Physical units}: energies and times as in $H$. \emph{$\sigma$-units}: energies are divided by
+$\sigma$ (the operator is $\widetilde H$) and times multiplied by $\sigma$. Each node states which it uses.
+The dimensionless times $Jt$, $JT$, $\sigma t$, $\sigma T$ are written out; a node that abbreviates one of them
+by a letter says so in its statement.
+\item[Benchmark cell.] $\sigma=2.309\,J$ and $R=10$, so $h=0.4331$, $\ell=0.8368$, $d=11$. The value is
+$8/\sqrt{12}$, the standard deviation of the uniform law of width $8J$ of the original benchmark.
+\item[Limits.] \emph{Iterated limit}: $h\to0$ at fixed distance $d$, then $d\to\infty$. \emph{Joint limit}:
+$h\to0$ and $d\to\infty$ together inside a stated window. \emph{Fixed disorder}: $h$ fixed, $d\to\infty$.
+\end{description}
+
+\dictsection{The averaged channel and its observables}
+\begin{description}
+\item[Channel.] $\Phi_t(\varrho)=\E\bigl[\ee^{-\ii tH}\varrho\,\ee^{\ii tH}\bigr]$ for a density operator
+$\varrho$ on $\ell^2(\Z^2)$.
+\item[Population $p_t(x)$.] $p_t(x)=\E\abs{\ip{x}{\ee^{-\ii tH}o}}^2=\ip{x}{\Phi_t(\lvert o\rangle\langle o\rvert)\,x}$,
+the averaged probability of finding at $x$ a particle launched at $o$. For a set $S$, $p_t(S)=\sum_{x\in S}p_t(x)$.
+\item[Windows.] The \emph{ordinary} (Ces\`aro) average is $\pbar_T(x)=T^{-1}\int_0^Tp_t(x)\,\dd t$; the
+\emph{Abel} average is $T^{-1}\int_0^\infty\ee^{-t/T}p_t(x)\,\dd t$. On a pair of levels with gap $\Delta$ they
+act by the kernels $\sinc(\Delta T)$, $\sinc(s)=\sin s/s$, and $1/(1+\Delta^2T^2)$. A bar always means the
+ordinary average from time zero.
+\item[Eigenpairs and marks.] On a finite patch, $(E_j,u_j)$ are the eigenvalues and real normalised
+eigenvectors; the spectrum is almost surely simple. For a landing site $x$ the \emph{mark} of level $j$ is
+$b_j=u_j(o)u_j(x)$, and
+$p_t(x)=\E\sum_{j,k}b_jb_k\cos\bigl((E_j-E_k)t\bigr)$.
+\item[Spectral projections.] $\Sp_I=\one_I(H)$ for a Borel set $I$; $\Sp_{\{E\}}$ the eigenprojection at $E$;
+$\Sp_\gamma=\one_{(-\infty,\gamma)}(H)$ the Fermi projection at the fixed energy $\gamma$. The sans-serif
+letter distinguishes them from the escape probability $P_R$.
+\item[Plateau $\Pi_{xo}$.] $\Pi_{xo}=\E\sum_E\abs{\ip{x}{\Sp_{\{E\}}o}}^2$, the sum over the eigenvalues of
+$H$; it equals $\lim_{T\to\infty}\pbar_T(x)$. On a finite patch $\Pi_{xo}=\E\sum_jb_j^2$. The \emph{return
+plateau} is $\Pi_{oo}$. For an interval $I$, $\Pi_I(x,o)=\E\sum_{E\in I}\abs{\ip{x}{\Sp_{\{E\}}o}}^2$.
+\item[Escape $P_R$.] $P_R(t)=\sum_{\abs{x}_\infty>R}p_t(x)$, $\bar P_R(T)$ its ordinary average, and
+$P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}$ the escape plateau. $P_R(\infty)=\sum_{x\notin B_R}\Pi_{xo}$ when the
+spectral measure of $o$ is almost surely pure point.
+\item[Distance $d$.] $d=R+1$ throughout: the distance from $o$ to the nearest site outside $B_R$. The four
+\emph{axial landings} are $(\pm d,0)$ and $(0,\pm d)$. In statements about one landing $x$,
+$d=\abs{x}_\infty$ unless the node says otherwise.
+\item[Half-plane population $Q_d$.] $Q_d(t)=\sum_{x_1\ge d}p_t(x)$, $\bar Q_d(T)$ its ordinary average, and
+$Q_d(\infty)=\sum_{x_1\ge d}\Pi_{xo}$. (REPORT9 to REPORT11 write $Q_d(T)$ for $\bar Q_d(T)$.)
+$Q^{\mathrm A}_d(\eta)$ is the Abel average at width $\eta$ in $\sigma$-units, mean time $1/(2\sigma\eta)$.
+\item[Plateau fraction and crossing time.] $f_d(T)=\bar Q_d(T)/Q_d(\infty)$, and likewise for the square
+with $\bar P_{d-1}(T)/P_{d-1}(\infty)$. $T_f(d)$ is the first $T$ with $f_d(T)=f$.
+\item[Averaged state and retention.] $\bar B_T=T^{-1}\int_0^T\Phi_t(\lvert o\rangle\langle o\rvert)\,\dd t$ and
+$B_\ast=\E\sum_E\Sp_{\{E\}}\lvert o\rangle\langle o\rvert\Sp_{\{E\}}$, its limit. The Ky Fan retention is
+$K_m(B)=\sup\{\Tr DB: D\text{ a projection of rank }m\}$.
+\item[Trace per site.] $\tps(C)=\E\,C(o,o)$ for a covariant random operator $C$.
+\end{description}
+
+\dictsection{Strong-disorder scaling}
+\begin{description}
+\item[$\tau$, $\xi$.] $\tau=\log(JT)/\ell$, so $JT=h^{-\tau}$; $\xi=\log(JT)/(\ell\sqrt d)=\tau/\sqrt d$.
+\emph{Exception.} The nodes of REPORT11 (prefix \texttt{t}) keep that report's convention: for the ordinary
+window $JT_d=d\,\ee^{\tau\ell}$, that is $\tau=\log(JT_d/d)/\ell$, and for the Abel average the width is
+$\eta=h\,\ee^{-\tau\ell}$. Their $\tau$ is smaller than the one above by $\log d/\ell$ for the ordinary window. The nodes
+\texttt{t-rate}, \texttt{t-windows}, \texttt{t-floor}, \texttt{t-chain} and \texttt{t-summation} state their
+window; \texttt{t-kernel} and \texttt{t-wall} are results on the kernel alone.
+\item[Axial segment, sea, bare path.] The axial segment is the straight path $0,1,\dots,d$ from $o$ to the
+landing $(d,0)$; the \emph{sea} is the rest of the patch; $H_{\mathrm{path}}(w)$ is the tridiagonal matrix on
+the segment with diagonal $w_i$ and links $-h$.
+\item[Pivot coordinates.] With $n=d-1$: pivots $p_i=\pm h^{t_i}$ of the elimination along the axial segment,
+exponents $t_i=-\log\abs{p_i}/\ell$, heights $S_i=i-\sum_{j\le i}t_j$ with $S_0=0$, $q=S_n$, and
+$B_{ki}=q+S_i-S_k-S_{k-1}$ for $1\le k\le i\le n$. The pivot polytope is
+$\{0<t_i<2,\ S_i>0,\ B_{ki}>0\}$. A subscripted $t_i$ is always a pivot exponent, never a time.
+\item[Excursion volume $V_d(\tau)$.] The $(d-1)$-dimensional volume of
+$\{y_0=y_d=0,\ y_i\ge0,\ \abs{y_i-y_{i-1}}\le1,\ y_i+y_{i-1}\le\tau\}$; it equals the volume of the pivot
+polytope cut by $q<\tau$. $V_d(\infty)=2^df^{\mathrm{step}}_d(0)/d$ with $f^{\mathrm{step}}_d$ the density of a
+sum of $d$ independent uniform variables on $[-1,1]$.
+\item[$k_d$, $C_d$, $U_d$.] $k_d=2^{d-1}\pi(2\pi)^{-d/2}(d+1)^{-1/2}=2^{d-1}\pi\int\rho^{d+1}$,
+$C_d(\tau)=k_dV_d(\tau)$ and $U_d=h^d\ell^{d-1}C_d(\infty)$, the strong-disorder plateau of one axial landing.
+\item[Bridge-range law $F$.] $F(z)=\sum_{j\in\Z}(1-4j^2z^2)\ee^{-2j^2z^2}$ for $z>0$, the distribution
+function of the range of a standard Brownian bridge.
+\item[Base $\base$.] $\base=4Mh\ell=\sqrt{8/\pi}\,h\ell$, the factor per lattice step of the strong-disorder
+plateau. (REPORT10 and REPORT11 write $b$.)
+\item[Rate envelopes $r_\pm$.] $r_-(h)=\liminf_{d\to\infty}-d^{-1}\log Q_d(\infty)$ and $r_+(h)$ the
+$\limsup$, at fixed $h$. The \emph{spatial rate} exists at $h$ when they agree.
+\item[Soft step width.] $Z_h=K_0(h^2)=\int_\R\exp[-h^2\cosh2y]\,\dd y$.
+\item[Height kernel, $\lambda(\tau)$, $\kappa(\tau)$.] The kernel
+$\tfrac12\one\{\abs{y-y'}\le1\}\one\{y+y'\le\tau\}$ on $y,y'\ge0$; $\lambda(\tau)$ its top eigenvalue and
+$\kappa(\tau)=-\log\lambda(\tau)$. (REPORT11 writes $\rho(\tau)$ for $\lambda(\tau)$.)
+\end{description}
+
+\dictsection{Resolvents and elimination}
+\begin{description}
+\item[Resolvent.] $G(z)=(\widetilde H-z)^{-1}$ in $\sigma$-units, or $(H-z)^{-1}$ in physical units, on the
+lattice or the patch named in the node; $G^{(S)}$ is the resolvent with the sites $S$ removed (a
+\emph{depleted} or \emph{cavity} resolvent).
+\item[Fractional moments.] For $0<s<1$ the method bounds $\E\abs{G_{xy}(z)}^s$; the one-site input is the
+\emph{a priori bound} $\E_{v_x}\abs{v_x-\zeta}^{-s}\le c_s$ uniformly in $\zeta\in\C$, with
+$c_s=\E\abs{v}^{-s}=2^{-s/2}\Gamma((1-s)/2)/\sqrt\pi$. It is the one-site step in the proof of
+\texttt{s-remainder}~(a), with a complex shift. \texttt{b-inputs}~(a) uses a one-site bound at real energy
+with the cruder constant $1+2M/(1-s)$, and \texttt{k-weak-tail}~(a) states one for complex shifts with the
+constant $(2M)^s/(1-s)$. The bound with the sharp constant $c_s$ is not stated as a separate lemma.
+\item[Spectral averaging.] For a rank-one perturbation in the variable $v_x$, integrating the spectral measure
+of $x$ against $\rho(v_x)\,\dd v_x$ gives a measure with density at most $M$ (in $\sigma$-units).
+\item[Endpoint reduction.] For a landing $x$: the Schur complement of the patch onto $\{o,x\}$ at energy $E$
+has off-diagonal entry $-g$, the \emph{endpoint coupling}; $r=u_j(x)/u_j(o)$ is the \emph{endpoint ratio} of
+the marked level; $\Mend(r)=\begin{psmallmatrix}r&-1\\-1&1/r\end{psmallmatrix}$ the \emph{endpoint matrix}.
+\item[Marked law.] The measure that assigns the weight $b_j^2$ to level $j$, averaged over the disorder; its
+total mass is the plateau $\Pi_{xo}$.
+\end{description}
+
+\dictsection{Exact expansions}
+\begin{description}
+\item[Residence times.] $l_x\ge0$, the time spent at site $x$ along a path of the hopping expansion, with
+$\sum_xl_x=t$; the ket and bra copies are $l$ and $l'$. (REPORT writes $\ell_x$.)
+\item[Spanning-tree polynomial.] $\treepoly(u)=\sum_{\mathfrak t}\prod_{\{i,j\}\in\mathfrak t}u_iu_j$, the sum
+over spanning trees $\mathfrak t$ of the support graph. (The reports write $\tau(u)$.)
+\item[Support, animal.] The support of a pair of paths is the set of sites visited by either; an \emph{animal}
+is a finite connected set of sites containing $o$.
+\item[Cone.] The set of pairs of paths, or of their residence-time vectors, that reach a given support by time
+$t$; a \emph{cone count} is the corresponding term of the expansion in powers of $1/(\sigma t)$.
+\end{description}
+
+\dictsection{Status words}
+\begin{description}
+\item[accepted.] The proof in the source report was read by a referee model different from the author model
+and judged correct, with any stated repair applied in the node file. No human has checked it.
+\item[checked.] Accepted, and in addition an identity or a constant in it was reproduced by exact or
+closed-form computation.
+\item[draft.] Derived in a report but not refereed, or refereed only in part.
+\item[conjecture.] Stated as a conjecture by its author. \textbf{open.} An estimate named as missing.
+\item[numerics.] A sampled numerical finding. It is evidence and never a proof.
+\item[input.] A statement taken from the literature, in the form in which the project uses it. Where a
+node proves the statement itself, the input says so. Each input says how far its source was checked.
+\end{description}
+
+\dictsection{Reserved symbols}
+The following have one meaning in every node and are never reused:
+$J$, $\sigma$, $h$, $\ell$, $M$, $\rho$ (Gaussian density), $v_x$, $o$, $A$, $H$, $\widetilde H$, $\E$, $\Prob$,
+$t$ and $T$ without subscript (time, window), $t_i$ (pivot exponent), $\tau$, $\xi$, $d$, $R$ with $R=d-1$,
+$p_t$, $\pbar_T$, $\Pi$, $P_R$, $Q_d$, $f_d$, $T_f$, $U_d$, $V_d$, $k_d$, $C_d$, $F$, $\base$, $r_\pm$,
+$\lambda(\tau)$, $\kappa(\tau)$, $\Sp$, $\treepoly$, $\tps$.
+Every other letter is local to the node that introduces it.
+
+\emph{Known departures.} The comparison of the prose with the nodes
+(\texttt{consolidation/claims/C.md}) found nodes that use a reserved letter for a local object and do not
+say so. They are listed here and were not changed, because the node files are transcriptions of refereed
+text. $M$ is a matrix in \texttt{in-bhk}, \texttt{in-ko} (bold) and \texttt{x-am-strong}. $\ell$ is an index in
+\texttt{x-am-strong}. $F$ is a Laurent series in \texttt{e-tree}, a sum of squared matrix elements in
+\texttt{h-return-lower}, an amplitude of the free propagator in \texttt{x-td-numerics} and a gap function in the remark
+\emph{Check} of \texttt{b-bracket}. The letter $\kappa$ without argument is a local rate in \texttt{x-pl-planb} and
+\texttt{x-pl-ko}. A bar marks a quantity that is not a window average in \texttt{f-cut}, \texttt{f-density}
+and \texttt{h-certificate}. $t_0$ is a time, not a pivot exponent, in \texttt{x-pl-planb}. The $\tau$ of the
+\texttt{t} nodes is described under $\tau$ above. The following are different letters from
+the reserved ones and are local: calligraphic $\mathcal T$ (time ordering in \texttt{in-ko}, a set of bonds in
+\texttt{x-ic-xxz}), blackboard $\mathbb T$ (a torus in \texttt{x-ch-series} and \texttt{x-ch-dilation}), and
+$\varkappa$ (an effective hopping in \texttt{c-resolution}, an integer in \texttt{b-shell} and \texttt{b-lower}).

@@ -1,0 +1,920 @@
+{
+ "sector": "T2 — top-up: numerics (tensor networks, LR bounds, resampling, quantum algorithms) and prior-art checks",
+ "entries": [
+  {
+   "id": "t2-hubig-cirac-ipeps-disorder",
+   "name": "iPEPS real-time evolution with exact binary-disorder average (2D ancilla purification)",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Hubig and Cirac extend the Paredes-Verstraete-Cirac ancilla idea to infinite PEPS in 2D: binary disorder variables are represented by static ancilla spins in a superposition, so the disordered quench problem becomes translation invariant and the disorder average is taken exactly inside the tensor network. Demonstrated for the square-lattice Heisenberg model with a binary random field, short-time dynamics after a global quench. Follow-up (Hubig et al.) treats non-equal-time correlators after local quenches in the t-J model.",
+   "computes": "disorder-averaged local observables after a global quench (2D, interacting)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D interacting spin lattices, binary (discrete) disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Truncation error controlled only by bond-dimension convergence checks; no rigorous bound against the exact average. Absence of sampling noise (exact average over the disorder law).",
+   "cost": "Cost grows with bond dimension D (iPEPS contraction ~D^~10), ancilla entanglement increases D needed with time.",
+   "limitations": "Short times only; discrete (binary) disorder; time reach limited by entanglement of the purification.",
+   "refs": [
+    {
+     "authors": "C. Hubig, J. I. Cirac",
+     "title": "Time-dependent study of disordered models with infinite projected entangled pair states",
+     "venue": "SciPost Phys. 6, 031",
+     "year": 2019,
+     "arxiv": "1812.03801",
+     "doi": "10.21468/SciPostPhys.6.3.031",
+     "url": "",
+     "verified": true,
+     "note": "search results confirm title, SciPost Phys 6, 031, DOI"
+    },
+    {
+     "authors": "C. Hubig, A. Bohrdt, M. Knap, F. Grusdt, J. I. Cirac",
+     "title": "(follow-up) non-equal-time correlators after local quenches in the t-J model with iPEPS",
+     "venue": "arXiv preprint",
+     "year": 2019,
+     "arxiv": "1911.01159",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen in search result, described as follow-up in the same line; exact title not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Only 2D disordered tensor-network time-evolution precedent with exact averaging; shows the ancilla route works in 2D but only for short times and binary disorder.",
+   "related_ids": [
+    "s08-paredes-ancilla",
+    "s12-ancilla-infinite"
+   ],
+   "keywords": [
+    "iPEPS",
+    "ancilla",
+    "2D",
+    "binary disorder"
+   ],
+   "extends": "s08-paredes-ancilla"
+  },
+  {
+   "id": "t2-enss-lcrg-disordered-infinite",
+   "name": "Disorder-averaged light-cone renormalisation group (LCRG) / ancilla DMRG for infinite disordered chains",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Enss, Andraschko and Sirker simulate infinite Heisenberg chains with binary disorder using the light-cone renormalisation group applied to a purified state in which disorder is carried by static ancillas, so the full disorder average (decay of Neel order, entanglement entropy) is computed in one noise-free run directly in the thermodynamic limit. Earlier PRL (Andraschko-Enss-Sirker) proposed the purification approach for cold-atom Bose-Hubbard chains with binary disorder, reporting evolution times up to ten times longer than in the clean case. Zhao-Andraschko-Sirker studied disorder-averaged entanglement growth with the same machinery. A 2024 'ancilla TEBD' paper applies it to binary bond disorder.",
+   "computes": "disorder-averaged order-parameter decay and entanglement entropy after global quenches (1D)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D interacting chains with binary disorder, infinite size",
+   "rigor": "numerical-statistical",
+   "error_control": "No statistical sampling error (exact average); remaining error is MPS truncation / Trotter error, monitored by convergence in bond dimension. No rigorous bound.",
+   "cost": "Bond dimension needed grows with ancilla-mediated entanglement; long times reached up to ~10x clean case.",
+   "limitations": "Requires discrete/few-valued disorder (ancilla dimension); time reach finite; no rigorous error bar.",
+   "refs": [
+    {
+     "authors": "T. Enss, F. Andraschko, J. Sirker",
+     "title": "Many-body localization in infinite chains",
+     "venue": "Phys. Rev. B 95, 045121",
+     "year": 2017,
+     "arxiv": "1608.05733",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "search result: LCRG, binary disorder, disorder-averaged Neel decay and entanglement"
+    },
+    {
+     "authors": "F. Andraschko, T. Enss, J. Sirker",
+     "title": "Purification and many-body localization in cold atomic gases",
+     "venue": "Phys. Rev. Lett. 113, 217201",
+     "year": 2014,
+     "arxiv": "1407.4251",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen: purification, exact disorder average, noise-free data"
+    },
+    {
+     "authors": "Y. Zhao, F. Andraschko, J. Sirker",
+     "title": "Entanglement entropy of disordered quantum chains following a global quench",
+     "venue": "Phys. Rev. B (journal details not checked)",
+     "year": 2016,
+     "arxiv": "1602.04380",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title/arXiv id seen in search results"
+    },
+    {
+     "authors": "D. Han, Y. Bai, Y. Zhao",
+     "title": "Entropy dynamics of the binary bond disordered Heisenberg chain (ancilla TEBD)",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2411.09368",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for the ancilla route when disorder is binary; for continuous Anderson disorder one must discretise the disorder law (quadrature), adding a controlled-but-unbounded error.",
+   "related_ids": [
+    "s08-purification-mbl",
+    "s12-ancilla-infinite",
+    "t2-ancilla-entanglement-growth"
+   ],
+   "keywords": [
+    "LCRG",
+    "purification",
+    "ancilla DMRG",
+    "binary disorder"
+   ],
+   "extends": "s08-purification-mbl"
+  },
+  {
+   "id": "t2-ancilla-entanglement-growth",
+   "name": "Entanglement of the disorder-purification (ancilla) state and gauge optimisation",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "In the purified description the static ancillas are entangled with the system, and the bond dimension needed scales as exp of the ancilla-system entanglement. Andraschko-Enss-Sirker note the ancilla entanglement S_ent has the same time dependence as the disorder-averaged entanglement entropy; for strong disorder logarithmic growth (and a ln ln t for strong bond disorder in cited results). Purifications are non-unique; a unitary acting on the ancillas alone leaves the physical state unchanged, and Hauschild-Leviatan-Bardarson-Altman-Zaletel-Pollmann ('Finding purifications with minimal entanglement') optimise this gauge. This is the nearest existing literature to the Schmidt-rank question for the disorder purification; no systematic study localised vs delocalised phase of the Schmidt rank of |Psi(t)> = sum_v sqrt(p(v))|v>|psi_v(t)> for Anderson was found.",
+   "computes": "entanglement (Schmidt rank/entropy) of the disorder-purified state; cost estimator for ancilla methods",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting chains with binary disorder; general purification theory",
+   "rigor": "numerical-statistical",
+   "error_control": "Heuristic: bond-dimension convergence; no rigorous rank bounds known for the purified disorder state.",
+   "cost": "chi ~ exp(S_ent)",
+   "limitations": "Single-particle Anderson case not studied; Schmidt rank in 2D/Z^2 unknown.",
+   "refs": [
+    {
+     "authors": "F. Andraschko, T. Enss, J. Sirker",
+     "title": "Purification and many-body localization in cold atomic gases",
+     "venue": "Phys. Rev. Lett. 113, 217201",
+     "year": 2014,
+     "arxiv": "1407.4251",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "static-ancilla entanglement mirrors disorder-averaged entanglement growth (per search-result summary)"
+    },
+    {
+     "authors": "C. Hauschild, E. Leviatan, J. H. Bardarson, E. Altman, M. P. Zaletel, F. Pollmann",
+     "title": "Finding purifications with minimal entanglement",
+     "venue": "Phys. Rev. B 98, 235163",
+     "year": 2018,
+     "arxiv": "1711.01288",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id and title seen in search results; authors/venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Determines whether ancilla/MPS simulation of the averaged escape probability is feasible; in the localised phase one expects bounded Schmidt rank growth but this is unproven here.",
+   "related_ids": [
+    "s08-paredes-ancilla"
+   ],
+   "keywords": [
+    "Schmidt rank",
+    "purification gauge",
+    "ancilla entanglement"
+   ]
+  },
+  {
+   "id": "t2-vervoort-translation-invariant-average",
+   "name": "Sampling-free disorder averages with statistically translation-invariant tensor networks",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Vervoort-Tang-Bultinck compute disorder-averaged expectation values of random spin chains directly in the thermodynamic limit without sampling, exploiting statistical translation invariance in a tensor-network (MPO-type) formulation; benchmarked on the infinite-randomness critical point of the random transverse-field Ising model. Equilibrium-oriented (finite-temperature / ground state), not real-time.",
+   "computes": "disorder-averaged static expectation values (finite T / ground state)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "1D random spin chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Convergence in bond dimension; no rigorous bound.",
+   "cost": "tensor-network contraction cost",
+   "limitations": "Not demonstrated for real-time dynamics.",
+   "refs": [
+    {
+     "authors": "K. Vervoort, W. Tang, N. Bultinck",
+     "title": "Extracting average properties of disordered spin chains with translationally invariant tensor networks",
+     "venue": "SciPost Phys. Core 9, 040",
+     "year": 2026,
+     "arxiv": "2504.21089",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows the sampling-free idea but only for statics.",
+   "related_ids": [
+    "t2-setn-statistics-encoded"
+   ],
+   "keywords": [
+    "tensor network",
+    "statistical translation invariance"
+   ]
+  },
+  {
+   "id": "t2-setn-statistics-encoded",
+   "name": "Statistics-encoded tensor network (SeTN) for real-time evolution of disordered spin chains",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Zhu-Wang-Ran-Zhang move static disorder into an auxiliary layer averaged independently at each site (analytic formulas for uniform and Gaussian disorder), restoring translation invariance and giving a transfer-matrix formulation for the disorder-averaged evolution; they give a criterion linking Trotter step, disorder strength and evolution time and find it works best for weak disorder / chaotic regime. For disordered transverse-field Ising, spectral form factor is set by leading transfer-matrix eigenvalue. Closest published method to a direct tensor-network averaged-channel computation with continuous disorder laws.",
+   "computes": "disorder-averaged real-time dynamics (doubled/replica layer), spectral form factor",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D interacting spin chains, uniform or Gaussian disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Trotter/truncation criterion given in the paper (relation between time step, disorder strength, duration); the exact average is infeasible and a finite-sample approximation is used (per search summary); no rigorous bound.",
+   "cost": "transfer matrix in doubled space",
+   "limitations": "Works best at weak disorder; strong disorder (localised) regime not favoured.",
+   "refs": [
+    {
+     "authors": "H. Zhu, D.-Z. Wang, S.-J. Ran, G.-F. Zhang",
+     "title": "Statistics-encoded tensor network approach in disordered quantum many-body spin chains",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2508.16286",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct precedent for averaging a static-disorder channel inside a tensor network; has not been applied to Anderson/Z^2 escape.",
+   "related_ids": [
+    "s08-replica-doubled-ancilla"
+   ],
+   "keywords": [
+    "SeTN",
+    "transfer matrix",
+    "spectral form factor"
+   ]
+  },
+  {
+   "id": "t2-tempo-process-tensor-bath",
+   "name": "TEMPO / process-tensor influence-functional MPO methods (context: possible static-bath use)",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "TEMPO (Strathearn et al.) writes the Feynman-Vernon influence functional of a Gaussian bath as a matrix-product operator in time, giving numerically exact non-Markovian dynamics with only time-step and bond-truncation errors; Joergensen-Pollock reformulate it via the causal tensor network of the process tensor. A static (zero-frequency) bath corresponds to an infinite-memory, time-independent classical random variable: the influence functional factorises as an average over a time-constant variable, which is not the usual Gaussian-bath regime. No paper applying TEMPO/process tensors to quenched disorder averages was found (see frontier).",
+   "computes": "influence functional / process tensor of an environment (here: would encode disorder average over time)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "open quantum system with Gaussian bath; mapping of static disorder is unexplored",
+   "rigor": "rigorous-numerics",
+   "error_control": "TEMPO errors: time discretisation and MPO bond truncation only (stated in search result); no result for static disorder.",
+   "cost": "MPO bond dimension grows with memory time; static bath = infinite memory",
+   "limitations": "Static disorder is not a Gaussian bath with finite memory; mapping not established.",
+   "refs": [
+    {
+     "authors": "A. Strathearn, P. Kirton, D. Kilda, J. Keeling, B. W. Lovett",
+     "title": "Efficient non-Markovian quantum dynamics using time-evolving matrix product operators",
+     "venue": "Nat. Commun. 9, 3322",
+     "year": 2018,
+     "arxiv": "1711.09641",
+     "doi": "10.1038/s41467-018-05617-3",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id and Nat. Commun. DOI appear in search results; author list from memory"
+    },
+    {
+     "authors": "M. R. Jorgensen, F. A. Pollock",
+     "title": "Exploiting the causal tensor network structure of quantum processes to efficiently simulate non-Markovian path integrals",
+     "venue": "Phys. Rev. Lett. 123, 240602",
+     "year": 2019,
+     "arxiv": "1902.00315",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "If the disorder were a bath, Z^2 escape would need an infinite-memory MPO; unexplored.",
+   "related_ids": [
+    "s07-kropf-classical-noise-maps"
+   ],
+   "keywords": [
+    "TEMPO",
+    "process tensor",
+    "influence functional"
+   ]
+  },
+  {
+   "id": "t2-transfer-tensor-method",
+   "name": "Transfer tensor method (Cerrillo-Cao) and memory-kernel extraction",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Cerrillo and Cao extract transfer tensors T_k from the dynamical maps E_k obtained from short exact trajectories, E_n = sum_k T_k E_{n-k}, and then extrapolate to long times; the method is exact for any dynamics given the first maps and is accurate when memory is finite. Later work: noise characterisation and multi-time statistics via transfer tensors. Applied only to system-bath problems (spin-boson, Jaynes-Cummings, etc.) in found literature; no application to static-disorder averages found. Note the disorder-averaged channel E_t is a mixture of unitaries and its memory kernel is generically non-decaying (static disorder), the main obstacle for extrapolation.",
+   "computes": "memory kernel of the dynamical map; long-time extrapolation of the channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "open quantum systems (any); disorder untested",
+   "rigor": "rigorous-numerics",
+   "error_control": "Exact reconstruction if transfer tensors vanish beyond a cutoff K; truncation error = neglected T_k, no a-priori bound.",
+   "cost": "Requires exact maps up to K steps, polynomial in K",
+   "limitations": "Persistent (non-decaying) memory kernel for static disorder not covered.",
+   "refs": [
+    {
+     "authors": "J. Cerrillo, J. Cao",
+     "title": "Non-Markovian dynamical maps: numerical processing of open quantum trajectories",
+     "venue": "Phys. Rev. Lett. 112, 110401",
+     "year": 2014,
+     "arxiv": "1307.7743",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page via search: arXiv 1307.7743, PRL 112 (2014)"
+    },
+    {
+     "authors": "Morillas-Rozas, Lopez-Garcia, Reina Rivero, Cao, Cerrillo",
+     "title": "The Transfer Tensor Method: an analytical study case",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2603.08458",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search results; initials not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Candidate method to extrapolate the escape probability from short-time exact data; applicability to quenched disorder unproven.",
+   "related_ids": [
+    "s07-kropf-classical-noise-maps"
+   ],
+   "keywords": [
+    "transfer tensor",
+    "memory kernel"
+   ]
+  },
+  {
+   "id": "t2-kropf-santra-static-noise",
+   "name": "Generalised master equations for ensemble averages over static noise (Kropf) and exact periodic-Hamiltonian averages (Santra-Hauke)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Kropf derives, via perturbation theory, generalised quantum master equations for the ensemble-averaged dynamics under static noise valid on all timescales, with applications to qubits, a disordered lattice and bosons with random interaction. Santra-Hauke give exact disorder-averaged qudit dynamics for Hamiltonians that are periodic matrices (p,q-potent), with Markovian or non-Markovian averaged evolution depending on the distribution.",
+   "computes": "disorder-averaged channel (finite systems)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dimensional systems with static noise",
+   "rigor": "controlled-expansion",
+   "error_control": "Kropf: perturbative in the coupling-induced terms (no rigorous remainder found by me); Santra-Hauke: exact for periodic-matrix Hamiltonians.",
+   "cost": "small matrix problems",
+   "limitations": "Large lattices need the perturbative expansion; exact result is model-class-specific.",
+   "refs": [
+    {
+     "authors": "C. M. Kropf",
+     "title": "Protecting quantum coherences from static noise and disorder",
+     "venue": "arXiv preprint",
+     "year": 2019,
+     "arxiv": "1911.11339",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen (year inferred from id)"
+    },
+    {
+     "authors": "G. C. Santra, P. Hauke",
+     "title": "Disorder-averaged qudit dynamics",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2412.17519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Complementary to s07-kropf entry; offers explicit averaged-channel formulas on small systems.",
+   "related_ids": [
+    "s07-kropf-classical-noise-maps"
+   ],
+   "keywords": [
+    "static noise",
+    "generalised master equation"
+   ],
+   "extends": "s07-kropf-classical-noise-maps"
+  },
+  {
+   "id": "t2-lr-log-lightcone-liom",
+   "name": "Logarithmic light cone from local integrals of motion; Burrell-Osborne localised-LR lineage",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Kim-Chandran-Abanin derive a Lieb-Robinson-type bound for MBL systems built on local integrals of motion with an effective logarithmic light cone (speed to zero at long times); as summarised in a later paper, Burrell-Osborne first showed stronger bounds for localised non-interacting systems, tightened by Hamza-Sims-Stolz. Numerical evidence indicates the MBL bound cannot be made time-independent (log light cone is real). Usable as a lattice-truncation criterion: the region influenced after time t has radius ~ xi ln t.",
+   "computes": "bound on operator/information spreading",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "MBL / localised interacting chains; assumes LIOM structure",
+   "rigor": "theorem",
+   "error_control": "Bound holds under LIOM assumptions (conditional); in free/Anderson localised systems zero-velocity bounds hold with disorder-averaged decay (see s04-zero-velocity-lr).",
+   "cost": "none",
+   "limitations": "Rely on assumed LIOM structure; for d=2 Anderson no almost-sure uniform localisation (weak-disorder) results at long times.",
+   "refs": [
+    {
+     "authors": "I. H. Kim, A. Chandran, D. A. Abanin",
+     "title": "Local integrals of motion and the logarithmic lightcone in many-body localized systems",
+     "venue": "arXiv preprint",
+     "year": 2014,
+     "arxiv": "1412.3073",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    },
+    {
+     "authors": "L. Toniolo, S. Bose",
+     "title": "Dynamics of many-body localized systems: logarithmic lightcones and log t-law of alpha-Renyi entropies",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2408.02016",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id and title seen in search results; authors attributed by me from memory/summary"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the form of a truncation radius for a box-escape computation in the localised regime.",
+   "related_ids": [
+    "s04-zero-velocity-lr",
+    "s04-disordered-lr",
+    "s08-lr-local-truncation"
+   ],
+   "keywords": [
+    "log light cone",
+    "LIOM"
+   ]
+  },
+  {
+   "id": "t2-anomalous-lr-gebert-lemm",
+   "name": "Anomalous (polynomial) Lieb-Robinson bounds in random/quasi-periodic XY chains and droplet-localised XXZ",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Gebert-Lemm prove a zero-velocity polynomial LR bound for the isotropic XY chain in a random field with envelope decaying as j^{-1/2} at large disorder, and a partial converse (non-trivial transport) at small disorder; the method does not cover the random dimer model. Damanik-Lemm-Lukic-Yessen give anomalous (sub-ballistic) LR bounds for the Fibonacci XY chain. Elgart-Klein-Stolz derive zero-velocity LR bounds and dynamical clustering inside the droplet spectrum of the random XXZ chain in the Ising phase. Zero-velocity LR bound forms: E sup_{||f||<=1} ||[tau_t(A),B]|| <= C e^{-c dist} uniformly in t.",
+   "computes": "bounds on commutators / information propagation under random fields",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "random XY, XXZ (Ising phase, droplet spectrum), Fibonacci XY",
+   "rigor": "theorem",
+   "error_control": "Explicit exponentially/polynomially decaying bounds in distance uniform in time, averaged over disorder (EKS) or almost sure (Gebert-Lemm for polynomial case).",
+   "cost": "none",
+   "limitations": "Specific to 1D integrable/droplet sectors; no 2D Anderson analogue in Z^2 at weak disorder.",
+   "refs": [
+    {
+     "authors": "M. Gebert, M. Lemm",
+     "title": "On polynomial Lieb-Robinson bounds for the XY chain in a decaying random field",
+     "venue": "J. Stat. Phys. 164, 667",
+     "year": 2016,
+     "arxiv": "1601.03383",
+     "doi": "10.1007/s10955-016-1558-0",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen via search"
+    },
+    {
+     "authors": "D. Damanik, M. Lemm, M. Lukic, W. Yessen",
+     "title": "New anomalous Lieb-Robinson bounds in quasi-periodic XY chains",
+     "venue": "Phys. Rev. Lett. (details not checked)",
+     "year": 2014,
+     "arxiv": "1408.1796",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title/arXiv id seen in search; authors per search summary"
+    },
+    {
+     "authors": "A. Elgart, A. Klein, G. Stolz",
+     "title": "Manifestations of dynamical localization in the disordered XXZ spin chain",
+     "venue": "Commun. Math. Phys. 361, 1083 (2018) [DOI 10.1007/s00220-018-3132-x]",
+     "year": 2018,
+     "arxiv": "1708.00474",
+     "doi": "10.1007/s00220-018-3132-x",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen; volume/pages from memory"
+    },
+    {
+     "authors": "E. Hamza, R. Sims, G. Stolz",
+     "title": "Dynamical localization in disordered quantum spin systems",
+     "venue": "Commun. Math. Phys. 315, 215",
+     "year": 2012,
+     "arxiv": "1108.3811",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv and CMP reference seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "Sets the available rigorous truncation tools; none cover 2D Anderson at weak disorder, only 1D / strong-disorder.",
+   "related_ids": [
+    "s04-zero-velocity-lr",
+    "s04-disordered-lr",
+    "t2-lr-log-lightcone-liom"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "zero velocity",
+    "droplet"
+   ],
+   "extends": "s04-zero-velocity-lr"
+  },
+  {
+   "id": "t2-resampling-error-bars",
+   "name": "Bootstrap / block-bootstrap resampling of disorder realisations for error bars",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Standard practice in MBL numerics: error = sample std/sqrt(N) over independent realisations; bootstrap (resample realisations with replacement, e.g. 1000 resamples, with blocking) gives confidence intervals for nonlinear estimators such as typical values and ratios. Jana-Chandra-Garg use 1000 bootstrap samples with 5-10 blocks; Alfaro Miranda et al. use bootstrap Monte Carlo to check stability of cumulative averages; some works report median and median absolute deviation as robust alternatives. These are statistical, not rigorous, error bars and under-represent rare-resonance tails.",
+   "computes": "statistical error of Monte Carlo estimate of the disorder-averaged observable",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any sampled-disorder numerics",
+   "rigor": "numerical-statistical",
+   "error_control": "Bootstrap CI is asymptotic; for bounded observables (probabilities in [0,1]) rigorous Hoeffding/Bernstein bounds exist but I did not find a disorder-specific reference.",
+   "cost": "N realisations x single-sample cost",
+   "limitations": "Fails when heavy tails/rare resonances dominate; a 2D-Anderson-specific analysis was not found.",
+   "refs": [
+    {
+     "authors": "A. Jana, V. R. Chandra, A. Garg",
+     "title": "Universal properties of single particle excitations across the many-body localization transition",
+     "venue": "Phys. Rev. B 109, 214209",
+     "year": 2024,
+     "arxiv": "2212.08480",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen; bootstrap use per search summary"
+    },
+    {
+     "authors": "G. Alfaro Miranda, F. Alet, G. Biroli, L. F. Cugliandolo, N. Laflorencie, M. Tarzia",
+     "title": "Large deviations in the many-body localization transition: the case of the random-field XXZ chain",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2510.18545",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives practical error bars; for escape probability (bounded in [0,1]) Hoeffding gives a rigorous sampling bound ~ sqrt(ln(2/delta)/2N).",
+   "related_ids": [
+    "s05-gauss-quadrature-bounds"
+   ],
+   "keywords": [
+    "bootstrap",
+    "error bars",
+    "sampling"
+   ]
+  },
+  {
+   "id": "t2-large-deviation-sampling",
+   "name": "Large-deviation / importance and multicanonical sampling of disorder realisations",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Biased sampling of disorder (Markov-chain Monte Carlo in the space of disorder realisations with a weight favouring rare events) reaches probabilities of 1e-15 and below that plain sampling cannot. Saito-Iba-Hukushima apply multicanonical sampling to random matrices; Hartmann's review covers direct biasing, MCMC and Metropolis-Hastings; Biroli-Hartmann-Tarzia apply a large-deviation approach to rare long-range resonances (Cayley-tree Anderson, Rosenzweig-Porter, MBL spin chains), and Alfaro Miranda et al. continue for the random-field XXZ chain, noting full importance sampling of resonances as a next step. Not yet applied to time-domain averaged quantities such as escape probabilities.",
+   "computes": "rare-event tails of disorder distributions; reweighting for averages dominated by rare configurations",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random matrices, Anderson on tree, MBL chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical (MCMC autocorrelation, reweighting variance); no rigorous bounds.",
+   "cost": "extra MCMC cost; needs observable that is cheap to evaluate per realisation",
+   "limitations": "Time-domain averaged channel not treated; no 2D Anderson application found.",
+   "refs": [
+    {
+     "authors": "G. Biroli, A. K. Hartmann, M. Tarzia",
+     "title": "Large-deviation analysis of rare resonances for the many-body localization transition",
+     "venue": "arXiv preprint",
+     "year": 2023,
+     "arxiv": "2312.14873",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    },
+    {
+     "authors": "A. K. Hartmann",
+     "title": "Numerical aspects of large deviations",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2412.04338",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    },
+    {
+     "authors": "N. Saito, Y. Iba, K. Hukushima",
+     "title": "Multicanonical sampling of rare events in random matrices",
+     "venue": "Phys. Rev. E 82, 031142",
+     "year": 2010,
+     "arxiv": "1002.4499",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant to long-time escape tail, which is controlled by rare resonant/delocalised pockets.",
+   "related_ids": [
+    "t2-resampling-error-bars"
+   ],
+   "keywords": [
+    "large deviations",
+    "multicanonical",
+    "rare resonances"
+   ]
+  },
+  {
+   "id": "t2-quantum-algos-disorder-pseudorandom",
+   "name": "Quantum algorithms for disordered Hamiltonians via pseudorandom potentials and QSVT",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Alexandru-Bedaque-Lawrence build a pseudo-random-number generator into the time-evolution circuit so that a disordered Hamiltonian (Anderson) is simulated with qubits ~ log V and polylog(V) gates per step; demonstrated on 3D metal-insulator transition (classical simulation) and 1D on hardware. Chen-Chan block-encode a disordered hopping matrix using pseudorandom functions and apply QSVT, amplitude estimation and trace estimation for reduced density matrices, Green functions, LDOS and bulk-averaged quantities such as conductivity, with claimed speedup polynomial in size and exponential in dimension. Both target single large realisations (self-averaging via large volume), not an ensemble average with randomness held in superposition; a search for amplitude estimation applied to disorder-ensemble averages with resource estimates found nothing.",
+   "computes": "real-time evolution / Green functions of one large disorder realisation; bulk averages via trace estimation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson, d=1,2,3",
+   "rigor": "rigorous-numerics",
+   "error_control": "Hamiltonian-simulation error bounds from QSVT/Trotter; randomness-from-PRF assumed pseudorandom, no bound for deviation from true iid disorder; sampling error from finite volume self-averaging not bounded.",
+   "cost": "polylog(V) gates/step (Alexandru et al.); see papers",
+   "limitations": "PRF vs true randomness; non-self-averaging near transition; no ensemble-in-superposition algorithm known.",
+   "refs": [
+    {
+     "authors": "A. Alexandru, P. F. Bedaque, S. Lawrence",
+     "title": "Quantum algorithms for disordered physics",
+     "venue": "Phys. Rev. A 101, 032325",
+     "year": 2020,
+     "arxiv": "1911.11117",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    },
+    {
+     "authors": "J. Chen, G. K.-L. Chan",
+     "title": "Quantum linear algebra for disordered electrons",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2411.00434",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Could in principle estimate escape probability in a large volume; disorder average enters only through self-averaging.",
+   "related_ids": [
+    "s08-quantum-algo-disorder"
+   ],
+   "keywords": [
+    "quantum algorithm",
+    "PRF",
+    "QSVT"
+   ],
+   "extends": "s08-quantum-algo-disorder"
+  },
+  {
+   "id": "t2-exp-2d-anderson-point-scatterers",
+   "name": "Experiment: 2D Anderson localisation of ultracold atoms in a channel with point-like disorder",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "White et al. measure transport of ultracold atoms between reservoirs through a 2D channel with randomly placed point scatterers, observing exponential localisation (transmission decay with length) and thereby a 2D localisation length; point scatterers chosen to avoid the high classical percolation threshold of optical speckle in 2D. Measures disorder-averaged transport, not a release-from-box return probability.",
+   "computes": "disorder-averaged transmission / localisation length in 2D",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D cold atoms, point-scatterer disorder",
+   "rigor": "experiment",
+   "error_control": "Experimental uncertainties only.",
+   "cost": "n/a",
+   "limitations": "Stationary transport, not time-resolved box escape.",
+   "refs": [
+    {
+     "authors": "D. H. White, T. A. Haase, D. J. Brown, M. D. Hoogerland, M. S. Najafabadi, J. L. Helm, C. Gies, D. Schumayer, D. A. W. Hutchinson",
+     "title": "Observation of two-dimensional Anderson localisation of ultracold atoms",
+     "venue": "Nat. Commun. 11, 4942 (2020) [page number not verified]",
+     "year": 2020,
+     "arxiv": "1911.04858",
+     "doi": "10.1038/s41467-020-18652-w",
+     "url": "",
+     "verified": true,
+     "note": "Nat. Commun. 2020, DOI and arXiv seen; note: the PRL attribution in the brief appears wrong, it is Nat. Commun."
+    }
+   ],
+   "relevance_to_escape_problem": "Experimental benchmark for 2D disordered transport; prior art for time-resolved release experiments is in s11-exp-cold-atom-localisation.",
+   "related_ids": [
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "experiment",
+    "2D",
+    "point scatterers"
+   ],
+   "extends": "s11-exp-cold-atom-localisation"
+  },
+  {
+   "id": "t2-dca-return-probability-soc",
+   "name": "DCA with return-probability diagnostic (Rashba spin-orbit coupled 2D disordered systems)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Li-Jana-Ekuma extend the dynamical cluster approximation to Rashba SOC on a 2D lattice and report DOS, momentum-resolved self-energy and return probability, benchmarked against the kernel polynomial method; return probability is used as a dynamic diagnostic with SOC-induced delocalisation signatures at finite times. Whether the return probability is obtained by genuine time-domain DCA propagation or via the two-particle/other route was not confirmed from the abstract. Standard DCA misses the Anderson transition; typical-medium DCA (Ekuma et al. 2014) fixes the DOS-based transition but no TMDCA time-domain wave-packet result was found.",
+   "computes": "return probability / DOS in 2D disordered systems via cluster mean field",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D Anderson with Rashba SOC",
+   "rigor": "controlled-expansion",
+   "error_control": "Benchmarked against KPM numerics; no rigorous error bound.",
+   "cost": "cluster-size dependent, polynomial",
+   "limitations": "Truth of 'time-domain DCA' unconfirmed; TMDCA time-domain unexplored.",
+   "refs": [
+    {
+     "authors": "Y. Li, G. Jana, C. E. Ekuma",
+     "title": "Rashba spin-orbit coupling and nonlocal correlations in disordered 2D systems",
+     "venue": "SciPost Phys. 19, 135",
+     "year": 2025,
+     "arxiv": "2505.00806",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    },
+    {
+     "authors": "C. E. Ekuma, H. Terletska, K.-M. Tam, Z.-Y. Meng, J. Moreno, M. Jarrell",
+     "title": "Typical medium dynamical cluster approximation for the study of Anderson localization in three dimensions",
+     "venue": "Phys. Rev. B 89, 081107",
+     "year": 2014,
+     "arxiv": "1402.4190",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id and PRB 89, 081107 (ADS) seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "Possible cheap benchmark for return probability in 2D; its reliability near localisation is uncontrolled.",
+   "related_ids": [
+    "s09-dca-disorder",
+    "s09-tmdca"
+   ],
+   "keywords": [
+    "DCA",
+    "return probability",
+    "SOC"
+   ],
+   "extends": "s09-dca-disorder"
+  }
+ ],
+ "frontier": [
+  {
+   "id": "t2-f1",
+   "statement": "Prior-art check 5: no application of the transfer-tensor method (Cerrillo-Cao 2014) or numerically exact memory-kernel extraction to static-disorder (Anderson / quenched tight-binding) averages was found. Queries: 'transfer tensor method Cerrillo Cao ... disorder'. Results were all system-bath (Jaynes-Cummings, noise characterisation, multi-time statistics). Confidence moderate (~70%): only one targeted search, search engine is semantic and may miss niche papers.",
+   "status": "open",
+   "evidence": "t2-transfer-tensor-method entry; search log",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f2",
+   "statement": "Prior-art check 6: no application of classical moment-problem bounds (Gordon, Platz-Gordon, Chebyshev-Markov-Krein) or SDP bootstrap relaxations to disorder-averaged return probabilities / correlation functions of the Anderson model was found. Closest: bootstrap with disorder variables for ground-state observables of the random transverse-field Ising chain and classical quenched-disorder systems (Onder-Scheer-Cho-Khalaf, arXiv 2609.20916 and 2609.20927, Sept 2026; abstracts: no time evolution, no Anderson). These supply the 'disorder variables with moment-encoded distribution + positivity' template, so a time-domain Anderson extension is an obvious but apparently unpublished step. Confidence moderate (~65%) for 'not done': one query on Anderson moment bounds plus the one that surfaced the bootstrap papers; the Gordon/Platz-Gordon route was not searched by name.",
+   "status": "open",
+   "evidence": "arXiv 2609.20916, 2609.20927 abstract pages seen; s05-gauss-quadrature-bounds",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f3",
+   "statement": "Prior-art check 7: no study found of the Schmidt rank / entanglement of the disorder-purified state sum_v sqrt(p(v))|v>|psi_v(t)> versus time in localised vs delocalised Anderson phases. Only the observation (Andraschko-Enss-Sirker) that static-ancilla entanglement mirrors the disorder-averaged entanglement growth in interacting binary-disorder chains, and purification-gauge optimisation (Hauschild et al.). Confidence moderate (~60%): one query; the relation S_ent(ancilla)=averaged entanglement is possibly buried in other MBL-ancilla papers.",
+   "status": "open",
+   "evidence": "t2-ancilla-entanglement-growth",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f4",
+   "statement": "Prior-art check 8: no typical-medium DCA (or DCA) calculation of genuine time-domain quantities (wave-packet spreading, box-escape probability) found. Closest: DCA with Rashba SOC reporting return probability (SciPost Phys 19, 135), whose computation route (time-domain vs frequency) was not confirmed. TMDCA papers address DOS/localisation transition. Confidence moderate-low (~55%).",
+   "status": "open",
+   "evidence": "t2-dca-return-probability-soc",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f5",
+   "statement": "Prior-art check 1: no TEMPO / influence-functional / process-tensor treatment of a static (zero-frequency) bath or of disorder as a static bath was found; adjacent: disorder-averaged tensor networks (SeTN 2508.16286, sampling-free translation-invariant TN 2504.21089) which work by averaging in an auxiliary layer rather than via an influence functional. Confidence moderate (~65%).",
+   "status": "open",
+   "evidence": "t2-tempo-process-tensor-bath, t2-setn-statistics-encoded",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f6",
+   "statement": "Ancilla/purification disorder averaging in tensor networks has been demonstrated only for discrete (binary) disorder in 1D (LCRG, ancilla TEBD) and short times in 2D iPEPS; continuous-distribution (Anderson) 2D results with quantified truncation error do not appear to exist.",
+   "status": "partially-solved",
+   "evidence": "t2-hubig-cirac-ipeps-disorder, t2-enss-lcrg-disordered-infinite",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f7",
+   "statement": "Rigorous Lieb-Robinson-type truncation bounds with zero velocity exist for 1D random XY / droplet XXZ and (disorder-averaged) for Anderson-type single-particle models with proven localisation; no time-uniform bound is available for the 2D Anderson model at weak disorder (localisation length huge, uniform dynamical localisation not proven in the strongly-disordered-sense needed for explicit constants). Logarithmic light cones for MBL rest on LIOM assumptions.",
+   "status": "partially-solved",
+   "evidence": "t2-anomalous-lr-gebert-lemm, t2-lr-log-lightcone-liom",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f8",
+   "statement": "No rigorous or standard resampling-based error bar treatment tailored to rare-resonance-dominated long-time disorder averages was found; bootstrap and sample std are standard practice, and large-deviation sampling is applied to static MBL/Anderson-tree quantities but not yet to time-domain averages.",
+   "status": "open",
+   "evidence": "t2-resampling-error-bars, t2-large-deviation-sampling",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f9",
+   "statement": "No quantum algorithm with randomness held in superposition plus amplitude estimation for disorder-ensemble averaged dynamics (with resource estimates) was found; existing algorithms simulate single large realisations using pseudorandom functions and rely on self-averaging.",
+   "status": "open",
+   "evidence": "t2-quantum-algos-disorder-pseudorandom",
+   "year_checked": 2026
+  },
+  {
+   "id": "t2-f10",
+   "statement": "Citation correction for the brief: White et al. 2D Anderson localisation of ultracold atoms appeared in Nature Communications 11 (2020), not PRL; arXiv:1911.04858.",
+   "status": "folklore",
+   "evidence": "t2-exp-2d-anderson-point-scatterers",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: Hubig Cirac iPEPS disorder (hit)",
+  "WebSearch: Enss Andraschko Sirker LCRG (hit; found PRB 95 045121)",
+  "WebSearch: Kelly Nandkishore Marino ancilla/quench disorder averaging (NO relevant hit; returned unrelated Wegner-Wilson flow paper; not included)",
+  "WebSearch: Hamza Sims Stolz (hit)",
+  "WebSearch: transfer tensor Cerrillo Cao disorder (hit for method, none for disorder)",
+  "WebSearch: Hartmann large deviation (hits)",
+  "WebSearch: White 2D Anderson (hit)",
+  "WebSearch: quantum algorithm Anderson disorder superposition (hits)",
+  "WebSearch: process tensor/TEMPO static bath (negative; found SeTN)",
+  "WebSearch: Gebert-Lemm / Elgart-Klein-Stolz",
+  "WebSearch: moment problem Anderson / bootstrap (negative for Anderson; later found disorder-bootstrap papers)",
+  "WebSearch: TMDCA time domain (negative)",
+  "WebSearch: Schmidt rank of purified disorder state (negative)",
+  "WebSearch: Elgart-Klein-Stolz LR",
+  "WebSearch: bootstrap resampling disorder (hits)",
+  "WebSearch: Horstmann Cirac / Gavish purification (not found; Horstmann-Cirac-Durr, Gavish et al. not added)",
+  "WebSearch: TEMPO static disorder (negative)",
+  "WebSearch: log light cone (hits)",
+  "WebSearch: amplitude estimation disorder averaging (negative)",
+  "WebFetch of ~19 arXiv abs pages for verification",
+  "NOT searched: Gordon/Platz-Gordon/Krein by name; Hamza-Sims-Stolz follow-ups for Anderson single-particle LR (covered in s04 existing); Burrell-Osborne original paper (only seen via secondary summary, not added as separate ref); Consensus tool not used; Crossref not used; Kelly-Nandkishore-Marino disorder-averaging paper not located; Hubig et al. t-J paper exact title unconfirmed. Note: arXiv ids with prefix 26xx (Sept 2026) were seen via fetch; one search hit '2611.32189' looked implausible and was ignored."
+ ]
+}

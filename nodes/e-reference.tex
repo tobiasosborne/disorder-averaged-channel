@@ -1,0 +1,23 @@
+\nodehead{e-reference}{Fixed-box Gaussian reference numerics at the benchmark disorder}{numerics}{none}
+\units{physical units with $J=1$}
+\provenance{REPORT sec.\ 9, table and the two paragraphs after it}{not refereed}{sampled numerics, files named in the remark}
+\begin{statement}
+\textbf{What was computed.} Independent samples of the Gaussian potential ($V_y$ independent $N(0,\sigma^2)$) with $\sigma=2.309$ and $J=1$ on open (Dirichlet) square patches of side $23$, $33$ and $41$, with the launch site at the centre; the box is $R=10$ (so $\sigma/J=2.309$, $d=11$ as in the benchmark cell of the dictionary). The table reports the quantity labelled ``independent open-square Gaussian samples'' in the report; the report does not name the tabulated quantity, and it is read here as the square escape $P_R$ at $R=10$ (this identification is the transcriber's inference). Each time row for a given side uses the same eigenvectors. The last column is the exact diagonal ensemble (the exact Ces\`aro plateau of each sample) averaged over the samples. Parentheses are one sample standard error on the last digits, without finite-size or multiple-testing coverage.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rrlllllr}
+side & draws & $t=4$ & $t=16$ & $t=64$ & $t=256$ & $t=1024$ & diag.\ ensemble\\\hline
+23 & 96 & 0.0000564(24) & 0.0237(13) & 0.0636(28) & 0.0723(30) & 0.0700(30) & 0.0676(25)\\
+33 & 64 & 0.0000517(31) & 0.0393(27) & 0.1569(81) & 0.224(11) & 0.224(11) & 0.222(10)\\
+41 & 32 & 0.0000546(48) & 0.0373(42) & 0.1811(131) & 0.289(19) & 0.306(20) & 0.300(19)
+\end{tabular}\end{center}
+
+\textbf{What the data show.} At early times the two larger patches agree within sampling error. At late times the size dependence is visible at the scale of the signal.
+
+\textbf{What the data do not show.} They do not verify an infinite-volume plateau or an approach exponent. No external-boundary certificate is attached. Uniform-disorder numbers of the north star have not been used as Gaussian data.
+\end{statement}
+\begin{remark}
+\emph{Check.} Files: \texttt{scratch/reference.py}, \texttt{scratch/reference.out} (full time grid), plot script \texttt{scratch/plot.py} and figure \texttt{theory/large\_t/square\_checks.png}; every numerical check used the single-threaded, niced, time-limited launcher \texttt{scratch/run\_one.sh}. All numbers are sampled and are evidence, not results. The report adds that the fixed-field current test of REPORT sec.\ 8.4 uses a particular deterministic potential to check an identity only, and that all disorder distributions used for physical results are Gaussian.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Report's closing assessment (label N/C): at late times the size dependence is visible at the scale of the signal; the data do not verify an infinite-volume plateau or an approach exponent; at early times the two larger patches agree within sampling error; no external-boundary certificate is attached. The tabulated draws are independent open-square Gaussian samples only; the numbers say nothing about uniform disorder.
+\end{remark}

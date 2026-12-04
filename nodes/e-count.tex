@@ -1,0 +1,93 @@
+\nodehead{e-count}{Uniform bound for the signed Euler-trail count at strong disorder}{accepted}{\nref{e-cone}, dictionary}
+\units{physical units, $a=Jt$ dimensionless}
+\provenance{REPORT sec.\ 3 (claim and eq.\ (3), steps 1--4); step 5 only in the remarks}{REVIEW sec.\ ``Section 3 and claim (3)'': ``Claim (3) and its finite-degree version are correct as written''; steps 1 to 4 ``correct as written''; step 5 ``correct as written for the stated power counting''}{envelope sums in logs (REPORT sec.\ 8.4) and referee checks of the shell domination, see the remarks}
+\begin{statement}
+Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$, and let $a=Jt$, $\mathsf b=\sigma^2t^2=(\sigma/J)^2a^2$. Use the notation of \nref{e-cone}: for a pair $(\mathfrak p,\mathfrak q)$ of nearest-neighbour words from $o$ to $x$, of lengths $m,n$, with $S$, $k=r+1$, $K$, $s$, $u$ and the polynomial $B(u;L)$ of \nref{e-cone}~(2) (extended to $s>1$ by its polynomial form), put $\nu=m+n$ (the total hopping degree) and
+\begin{align*}
+\widetilde T_{\mathfrak p\mathfrak q}&=(-1)^{(m-n)/2}a^{\nu}\int_K\ee^{-\mathsf b\abs u^2/2}\,B(u;1)\,\dd u\quad(k\ge2),\\
+\widetilde T_{\mathfrak p\mathfrak q}&=1\ \text{for the zero-step pair}.
+\end{align*}
+Thus $\widetilde T_{\mathfrak p\mathfrak q}$ differs from the physical pair term $T_{\mathfrak p\mathfrak q}$ of \nref{e-cone}~(1), (3) only by the deletion of the indicator $\mathbf 1_{s\le1}$; equivalently, it is the sum of all homogeneous moments of \nref{e-cone}~(4) through degree $\nu-r$, the polynomial being integrated as a unit by pair. Define the signed count and its finite-degree version
+\[
+\mathcal C_t(x)=\sum_{(\mathfrak p,\mathfrak q)}\widetilde T_{\mathfrak p\mathfrak q},\qquad
+\mathcal C_t^{\rm fin}(x)=\sum_{(\mathfrak p,\mathfrak q):\ \nu\le\lceil24a\rceil}\widetilde T_{\mathfrak p\mathfrak q},
+\]
+and let $\beta=24\log(3/\ee)=24(\log3-1)=2.366694928035\ldots$. Write $\norm f_1=\sum_x\abs{f(x)}$. Let $a\ge2$.
+
+\medskip\noindent(a) \emph{The count.} If $\sigma/J\ge21$, then $\sum_x\sum_{(\mathfrak p,\mathfrak q)}\lvert\widetilde T_{\mathfrak p\mathfrak q}\rvert<\infty$ (absolute convergence by word pair, jointly in pairs and landing sites; the signed series does not depend on the order of the pairs), and
+\[
+\norm{p_t-\mathcal C_t}_1=\sum_x\lvert p_t(x)-\mathcal C_t(x)\rvert\le E(a):=
+\frac{\ee^{-1.64a}}{1-\ee^{-1.64a/8}}+\frac32\,\frac{\ee^{-\beta a}}{1-\ee^{-\beta a/8}} .\tag{1}
+\]
+
+\medskip\noindent(b) \emph{Consequences.} Under the hypotheses of (a), $\norm{\mathcal C_t}_1\le1+E(a)$; and for every set $\Xi$ of sites, even one that depends on $t$, $\lvert\sum_{x\in\Xi}(p_t(x)-\mathcal C_t(x))\rvert\le E(a)$.
+
+\medskip\noindent(c) \emph{First exterior shell.} Under the hypotheses of (a), let $\mathcal C^{(1)}_t(x)=\mathcal C_t(x)-\sum_{(\mathfrak p,\mathfrak q)}(-1)^{(m-n)/2}a^{\nu}\int_{K\cap\{1<s<9/8\}}\ee^{-\mathsf b\abs u^2/2}B(u;1)\,\dd u$ (the signed polynomial integral on $1<s<9/8$ subtracted). Then
+\[
+\norm{p_t-\mathcal C^{(1)}_t}_1\le\frac{\ee^{-1.64a\cdot9/8}}{1-\ee^{-1.64a/8}}+\frac32\,\frac{\ee^{-\beta a\cdot9/8}}{1-\ee^{-\beta a/8}},\tag{2}
+\]
+that is, (1) with its two numerators starting at $\varsigma=9/8$ in the shell index $\varsigma=1+j/8$ of the proof.
+
+\medskip\noindent(d) \emph{Finite-degree count.} If $\sigma/J\ge12$, then, with the exponent (per unit $a$) $16\varsigma-6-2(\sigma/J)^2\varsigma^2/25$, which at $\sigma/J=12$ equals $-1.52$ at $\varsigma=1$ and has derivative at most $-7.04$ for $\varsigma\ge1$,
+\[
+\norm{p_t-\mathcal C_t^{\rm fin}}_1\le\frac{\ee^{-1.52a}}{1-\ee^{-7.04a/8}}+\frac32\,\ee^{-\beta a}.\tag{3}
+\]
+The last term is the tail of the physical orders (degrees $\nu>\lceil24a\rceil$).
+
+\medskip\noindent(e) \emph{Clipped finite-degree count, any disorder.} For every $\sigma>0$ and $a\ge2$, if the physical pair terms $T_{\mathfrak p\mathfrak q}$ of \nref{e-cone} (indicator retained) are summed over $\nu\le\lceil24a\rceil$, the error in $\norm{\cdot}_1$ is at most $\tfrac32\,\ee^{-\beta a}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Shell domination. Partition $\{s\ge1\}$ into the shells $\varsigma\le s<\varsigma+1/8$, $\varsigma=1+j/8$, $j\ge0$, and put $L=2\varsigma-3/4$. Then $L-s\ge s-1\ge0$ and $1\le L\le2\varsigma$, and on the shell $\abs{B(u;1)}\le B(u;L)$; the integral of $B(u;L)$ over the shell is at most $L^{\nu}/(m!\,n!)$.
+\step{2}{1} The inequalities on the parameters.
+\pf For $\varsigma\le s<\varsigma+1/8$: $L-s=2\varsigma-3/4-s$ and $(L-s)-(s-1)=2(\varsigma-s)+1/4>0$, so $L-s\ge s-1\ge0$ (the whole shell lies in the positive slice at $L$, whose domain contains it).
+\step{2}{2} Domination of each factor.
+\pf For each simplex coordinate $y_i$ and each $u_i^{\pm}\ge0$, $\lvert(1-s)y_i+u_i^{\pm}\rvert\le(s-1)y_i+u_i^{\pm}\le(L-s)y_i+u_i^{\pm}$. The outside factor obeys $\lvert1-s\rvert^{c-1}\le(L-s)^{c-1}$.
+\step{2}{3} The shell integral.
+\pf The triangle inequality under the simplex integral gives $\lvert B(u;1)\rvert\le B(u;L)$ (every factor is dominated, including the Jacobian). Integrating this majorant over the shell is bounded by the mass of its entire positive slice at $L$, namely $L^{\nu}/(m!\,n!)$ (\nref{e-cone}~(b)); the positive slice at $L$ contains the whole shell. This controls growth outside the physical simplices, which a fixed-order Laplace argument misses.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Absolute summability and the bound (1).
+\step{2}{1} Low degrees, $\nu\le24La$.
+\pf The two words share at least their origin, so $k\le(m+1)+(n+1)-1=\nu+1$, and since $La\ge1$, $\nu+1\le25La$. On the shell, Cauchy--Schwarz gives $4\varsigma^2\le4s^2=(\sum_i\lvert u_i\rvert)^2\le k\abs u^2$, hence $\abs u^2\ge4\varsigma^2/k\ge4\varsigma^2/(25La)$ and $\ee^{-\mathsf b\abs u^2/2}\le\exp[-2(\sigma/J)^2a\varsigma^2/(25L)]$. At fixed $m,n$, counting all pairs with a common landing is bounded by allowing arbitrary landings on both branches; each hop has at most four choices, which gives $4^{\nu}$, including the sum over the common landing. By step $\langle1\rangle1$ the shell integral at fixed $m,n$ is at most $L^{\nu}/(m!\,n!)$, and $\sum_{m+n=\nu}1/(m!\,n!)=2^{\nu}/\nu!$. The degree envelope before the Gaussian is therefore $(8La)^{\nu}/\nu!$, and the low-degree sum is at most
+\[
+\exp\Bigl[a\Bigl(8L-\frac{2(\sigma/J)^2\varsigma^2}{25L}\Bigr)\Bigr].
+\]
+Using $L\le2\varsigma$ and $\sigma/J\ge21$, the exponent divided by $a$ is at most $(16-21^2/25)\varsigma=-1.64\varsigma$, so the low-degree part of the shell is at most $\ee^{-1.64a\varsigma}$.
+\step{2}{2} High degrees, $\nu>24La$.
+\pf Drop the Gaussian. Let $N=\lfloor24La\rfloor+1$. The first term satisfies $(8La)^N/N!\le(8\ee La/N)^N\le(\ee/3)^N\le\ee^{-\beta La}$ (using $N!\ge(N/\ee)^N$ and $N>24La$). Successive ratios of $(8La)^{\nu}/\nu!$ from degree $N$ onward are at most $1/3$, which gives the factor $3/2$. The high-degree part of the shell is at most $\tfrac32\ee^{-\beta La}$.
+\step{2}{3} Sum over shells.
+\pf Since $L\ge\varsigma$, the shell envelope is at most $\ee^{-1.64a\varsigma}+\tfrac32\ee^{-\beta a\varsigma}$. Summing at $\varsigma=1+j/8$, $j\ge0$, yields the two denominators in (1) and its two numerators.
+\step{2}{4} Exchanges and the physical part.
+\pf The exchanges use Tonelli on the nonnegative integrals of $a^{\nu}\ee^{-\mathsf b\abs u^2/2}\lvert B(u;1)\rvert$ outside the physical slice. The finite shell-sum bound, together with the physical majorant $\ee^{8a}$ of \nref{e-cone}~(a) for $s\le1$, gives absolute summability of the full pair integrals, jointly over pairs and landings. Subtraction and grouping by edge matrices are valid under this bound, and the signed pair series is independent of the order of pairs. Since $p_t(x)=\sum T_{\mathfrak p\mathfrak q}$ and $\mathcal C_t(x)=\sum\widetilde T_{\mathfrak p\mathfrak q}$, the difference $p_t-\mathcal C_t$ is minus the sum of the pair integrals over $\{s>1\}$, and (1) follows.
+\step{2}{5} Consequences (b).
+\pf By unitarity $\sum_xp_t(x)=1$, so $\norm{\mathcal C_t}_1\le1+E(a)$. Summing the pointwise error over any set $\Xi$ costs at most $E(a)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$ give (a) and (b).
+\step{1}{3} Subtracting the exterior first shell, (c).
+\pf For $k\ge2$ each shell boundary is null in the dropped-coordinate measure; the singleton has $s=0$. Subtracting the signed first-shell contribution (the polynomial integral over $1<s<9/8$) removes exactly that part of the error, so that the geometric series now start at $\varsigma=9/8$. The same estimates give (2), and the convergence of the subsequent shell subtractions.
+\step{1}{4} The finite-degree version (d) and (e).
+\step{2}{1} Degree and support bound.
+\pf The cap $\nu\le\lceil24a\rceil$ gives $k\le\lceil24a\rceil+1\le24a+2\le25a$ for $a\ge2$.
+\step{2}{2} Shell exponent.
+\pf With $k\le25a$ the Gaussian factor on the shell is at most $\exp[-2(\sigma/J)^2a\varsigma^2/25]$, and $8La\le(16\varsigma-6)a$ since $L=2\varsigma-3/4$. Summing the capped envelope gives the exponent $a(16\varsigma-6-2(\sigma/J)^2\varsigma^2/25)$.
+\step{2}{3} Evaluation at $\sigma/J=12$.
+\pf At $\sigma/J=12$ the exponent divided by $a$ at $\varsigma=1$ is $10-288/25=-1.52$, and its derivative in $\varsigma$ is $16-576\varsigma/25\le-7.04$ for $\varsigma\ge1$. Larger $\sigma/J$ decreases the shell bound. Summing over shells gives $\ee^{-1.52a}/(1-\ee^{-7.04a/8})$.
+\step{2}{4} The omitted physical terms.
+\pf The omitted physical terms have degree at least $\lceil24a\rceil+1>24a$ and satisfy the same factorial-tail estimate with $L=1$, which gives $\tfrac32\ee^{-\beta a}$ by step $\langle1\rangle2$ (high degrees). Together with step $\langle2\rangle3$ this is (3). For (e), at any $\sigma>0$ the only error of the clipped count is this physical tail.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} No repair was required (REVIEW: ``Claim (3) and its finite-degree version are correct as written''). The referee supplied the exact value $\beta=24(\log3-1)=2.366694928035\ldots$ (the report states only $\beta>2.36$) and wrote the consequence $\norm{\mathcal C_t-p_t}_1\le E(a)$, $\norm{\mathcal C_t}_1\le1+E(a)$; both are in the statement.
+\end{remark}
+\begin{remark}
+\emph{Reading of (2).} The report and the referee write only that the error bound is (3) of the report with ``the two numerators starting at $v=9/8$'' (referee: ``the geometric series now start at $v=9/8$''). The explicit display (2) is the transcriber's unpacking of this: the first term of each geometric series in (1) is removed, while the ratios $\ee^{-1.64a/8}$, $\ee^{-\beta a/8}$ and the factor $3/2$ are unchanged.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The thresholds $\sigma/J\ge21$ and $\sigma/J\ge12$ are sufficient estimates only. The proof does not claim uniform absolute convergence of the signed count as $t\to\infty$. Approximating each pair by its leading moment alone is a different operation and lacks (1). For a fixed pair the signed contribution can grow with time: REVIEW, step 5 (``correct as written for the stated power counting''): the repeated plaquette walk pair has $\nu=6$ and $\varpi=4$ ($\varpi$ of \nref{e-cone}) and a leading contribution proportional to $t^2$ at fixed $J,\sigma$. Degree $\nu$ can leave a factor $t^{\nu-\varpi}$, and termwise late-time limits are usually divergent. In a finite algorithm the report proposes exact integer tree determinants and real interval enclosures for the universal moments, with arithmetic precision increased to control cancellations of order $\ee^{O(a)}$; no complexity bound competitive with diagonalisation is claimed. Whether an ordering by support gives a time-uniform tail in the support size is open. The sharp exponent and the asymptotic prefactor of the remainder in (2) are unknown. At $\sigma=2.309\,J$ the bound for replacing the indicator form by uncut cone moments fails. The degree cap grows linearly with $Jt$; it does not truncate the Ku\v{r}e\v{c}i\'c--Osborne bridge expansion (\nref{in-ko}).
+\end{remark}
+\begin{remark}
+\emph{Check.} Report (sec.\ 8.4): the positive-shell envelope was summed in logs over the first $64$ shells and many hopping orders (deterministic log sums, not a bound). At $Jt=8$, $\sigma=21J$ the computed part was $10^{-111.97}$ against the much looser rigorous ceiling $10^{-5.60}$; at $\sigma=12J$ the capped part was $10^{-26.90}$ while the uncapped envelope already exceeded $10^{38}$ (file \texttt{scratch/envelope.out}). These check the majorisation and the need for the degree split; a partial positive envelope alone gives no upper certificate. The referee checked the shell domination and the norm bound numerically at $49152$ sampled shell points (four sign patterns) on a plaquette pair, together with the mass identity $L^6/(4!\,2!)$ for the positive slice (see the checks in \nref{e-cone}). The referee did not evaluate the high-hopping-degree signed count.
+\end{remark}

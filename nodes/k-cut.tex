@@ -1,0 +1,106 @@
+\nodehead{k-cut}{Interference across an energy cut in the Ces\`aro window}{accepted}{\nref{f-cut}, \nref{in-averaging}, dictionary}
+\units{physical units: energies and times as in $H$; $M/\sigma$ is a density of states, that is a time}
+\provenance{REPORT8, one page (lines 12 to 17) and \S4 steps 1 to 5 (lines 88 to 116), displays (2), (7), (8)}{REVIEW8 table rows ``One page and \S4.1--2, size-independent window bound (2), identity (7), and benchmark tolerances'', ``\S4.2, reducing mean escape to twice the lower band'' and ``\S4.3--5, Gaussian susceptibility bound (8)'': each ``Correct as written''; \S3 (lines 70 to 95)}{referee closed forms: 0.0009016149993\ldots\ ($JT=1024$), 0.0004800457679\ldots\ ($JT=2048$), $\Gamma_{441}=4.961537585\ldots$, $J(M/\sigma)\sqrt{441\,\Gamma_{441}}=8.081901823\ldots$; owner's sampled check (41$\times$41 patch, 24 samples), supporting but not proving, see \emph{Check}}
+\begin{statement}
+Let $H=-JA+\sigma\diag(v)$ with Gaussian disorder, $J,\sigma>0$, $M=1/\sqrt{2\pi}$, and let $\gamma\in\R$ be a fixed deterministic cut. Put $\Sp_-=\Sp_\gamma=\one_{(-\infty,\gamma)}(H)$ and $\Sp_+=1-\Sp_-$. Let $\mathcal D$ be an orthogonal projection with real matrix entries in the site basis. The \emph{cross contribution} $X_T(\mathcal D)$ in the Ces\`aro window $[0,T]$ is, on a finite patch with real orthonormal eigenvectors $u_i$ and eigenvalues $E_i$,
+\[
+ X_T(\mathcal D)=2\sum_{E_i<\gamma<E_j}u_i(o)u_j(o)\mathcal D_{ij}\,\frac{\sin(Tg)}{Tg},
+\]
+with $g=E_j-E_i=\delta^-_i+\delta^+_j$, $\delta^-_i=\gamma-E_i>0$, $\delta^+_j=E_j-\gamma>0$;
+on the lattice it is given by the spectral theorem (the report: ``the spectral-theorem proof works directly on the lattice''; see the transcriber's remark \emph{Lattice form}).
+
+(a) \emph{Logarithmic bound.} For every such $\mathcal D$ (any rank, any volume, including $\Z^2$) and every $T\ge M/\sigma$,
+\[
+ \E\abs{X_T(\mathcal D)}\le\frac{M}{2\sigma T}\Bigl[2+\log\frac{\sigma T}{M}\Bigr]. \tag{1}
+\]
+For every $T>0$, $\abs{X_T(\mathcal D)}\le1/2$ samplewise, and $X_T(1-\mathcal D)=-X_T(\mathcal D)$.
+
+(b) \emph{Mean escape and the lower band.} Let the lattice be bipartite, $\gamma=0$, and $\mathcal D$ the projection onto the sites outside a square $B_R$. Let $\bar P_R(T)$ be the Ces\`aro escape and $\bar E^-_R(T)=T^{-1}\int_0^T\E\sum_{\abs x_\infty>R}\abs{\ip{x}{\ee^{-\ii tH}\Sp_-\delta_o}}^2\,\dd t$ the lower-band part. Then $\abs{\bar P_R(T)-2\bar E^-_R(T)}$ is at most the right side of (1). At the benchmark $\sigma=2.309J$, $R=10$ this is below $0.000902$ at $JT=1024$ and below $0.000481$ at $JT=2048$ (previously $0.01624$ at $JT=1024$, \nref{f-cut}).
+
+(c) \emph{Pure $1/T$ bound, dependence on the rank.} Let $\mathcal D$ be the projection onto a set of $m$ sites (finite open box; the cross bound passes to $\Z^2$ for finite site sets and for their complements). Put $\chi_{\mathcal D}=2\E\sum_{E_i<\gamma<E_j}\abs{\mathcal D_{ij}}^2/g$, $\Gamma_1=1$ and for $m\ge2$
+\[
+ \Gamma_m=\min\Bigl\{\sqrt m,\;1+\ee^{1/2}\log2+\log\sqrt{2m/\pi}\Bigr\}.
+\]
+Then, with $\sqrt{\ee}=\exp(1/2)$,
+\[
+ \chi_{\mathcal D}\le m\,\frac M\sigma\,\Gamma_m,\qquad
+ \E\abs{X_T(\mathcal D)}\le\frac M\sigma\,\frac{\sqrt{m\Gamma_m}}{T}\quad(T>0). \tag{2}
+\]
+At the benchmark with $m=441$: $\Gamma_{441}=4.961537585\ldots$ and the bound is $8.082/(JT)$; (1) is stronger at $JT=1024$ and $JT=2048$. Compared with REPORT3, the dependence on $m$ improves from $m^{3/4}$ to $O(\sqrt{m\log(2m)})$.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every $s>0$ and $t\in\R$, the pairing $2\sum_{E_i<\gamma<E_j}u_i(o)u_j(o)\mathcal D_{ij}\,\ee^{-sg}\ee^{\ii tg}$ (and its real and imaginary parts) has expected modulus at most $\min\{1/2,\;M/(2\sigma s)\}$, the absolute value taken inside the disorder expectation.
+\step{2}{1} In a real eigenbasis the pairing is $2\ip{\varphi_-}{\mathcal D\varphi_+}$ with $\varphi_\pm$ the band vectors $\ee^{-s\abs{H-\gamma}}\Sp_\pm\delta_o$ carried by unitary phases.
+\pf The kernel $\ee^{-sg}\ee^{\ii tg}$ factors into the two band filters $\ee^{-s\delta^-_i}\ee^{-\ii tE_i}$ and $\ee^{-s\delta^+_j}\ee^{\ii tE_j}$, with unitary phases on each band. The two ways of pairing opposite bands in a real eigenbasis give exactly the factor two.
+\step{2}{2} Centering: $\ip{\varphi_-}{\mathcal D\varphi_+}=\ip{\varphi_-}{(\mathcal D-I/2)\varphi_+}$, and $\norm{\mathcal D-I/2}=1/2$.
+\pf The bands are orthogonal, so the $I/2$ term does not contribute.
+\step{2}{3} Hence the modulus of the un-doubled pairing is at most $\tfrac12b_-b_+$, $b_\pm=\norm{\ee^{-s\abs{H-\gamma}}\Sp_\pm\delta_o}$.
+\pf By step $\langle2\rangle2$ and the unitarity of phases on each band. The factor two of the cross term cancels the centered norm $1/2$, so the doubled pairing has modulus at most $b_-b_+$.
+\step{2}{4} $b_-b_+\le1/2$, and $\E b_-b_+\le M/(2\sigma s)$.
+\pf The two norm squares sum to at most one, so $b_-b_+\le1/2$ by AM--GM. Also $b_-b_+\le\tfrac12(b_-^2+b_+^2)=\tfrac12\norm{\ee^{-s\abs{H-\gamma}}\delta_o}^2$. One-site averaging (\nref{in-averaging}) gives the expected spectral measure of $\delta_o$ a density at most $M/\sigma$, so the expectation is at most $\tfrac12(M/\sigma)\int_\R\ee^{-2s\abs{E-\gamma}}\dd E=M/(2\sigma s)$. This holds for the absolute sample pairing before disorder averaging.
+\qedstep{2}
+\pf Steps $\langle2\rangle3$ and $\langle2\rangle4$.
+\step{1}{2} The identity, for $g>0$ and $s_1>0$,
+\[
+ \frac{\sin(Tg)}g=\int_0^{s_1}\ee^{-sg}\sin(Tg)\,\dd s+\ee^{-s_1g}\int_0^T\cos(tg)\,\dd t. \tag{3}
+\]
+\pf Integrating the exponential up to $s_1$ gives $\sin(Tg)(1-\ee^{-s_1g})/g$ for the first term, and $\int_0^T\cos(tg)\dd t=\sin(Tg)/g$ for the second. Both terms have finite integration domains and bounded factorized operators; the equality extends to $g=0$ by continuity. For continuous bands, approximate the energies on bounded spectral windows by step functions in each band and pass to strong limits inside the two finite integrals by bounded convergence. One can assign the cut itself to either band consistently, and every deterministic cut has zero spectral projection almost surely.
+\step{1}{3} Inequality (1).
+\pf Multiply (3) by $2u_i(o)u_j(o)\mathcal D_{ij}/T$, sum over $E_i<\gamma<E_j$, and take $s_1=T$: $X_T(\mathcal D)=T^{-1}\bigl[\int_0^T(\text{pairing with kernel }\ee^{-sg}\sin(Tg))\dd s+\int_0^T(\text{pairing with kernel }\ee^{-Tg}\cos(tg))\dd t\bigr]$. Apply step $\langle1\rangle1$ to both terms (imaginary and real parts). For $T\ge M/\sigma$, with $W=M/\sigma$,
+\[
+ \frac1T\Bigl[\int_0^T\min\{\tfrac12,\tfrac W{2s}\}\dd s+T\min\{\tfrac12,\tfrac W{2T}\}\Bigr]=\frac W{2T}\Bigl[2+\log\frac TW\Bigr].
+\]
+The estimate is independent of the lattice volume and of the rank of $\mathcal D$.
+\step{1}{4} The samplewise bound $\abs{X_T}\le1/2$, and the complement.
+\pf At any time the absolute cross contribution is at most $1/2$: by steps $\langle2\rangle3$ and $\langle2\rangle4$ of step $\langle1\rangle1$ at $s=0$ the doubled pairing has modulus at most $b_-b_+\le1/2$, and the same holds for its window average. Orthogonality of the two bands makes the signed errors for complementary projections opposite sample by sample.
+\step{1}{5} Part (b).
+\step{2}{1} Reflection: for $\mathcal S_x=(-1)^{x_1+x_2}$, $\mathcal S H(\sigma v)\mathcal S=-H(-\sigma v)$.
+\pf $\mathcal SA\mathcal S=-A$. At $\gamma=0$ this exchanges the two bands under sign reversal of the potentials, whose law is invariant; reality of $H$ equates the site probabilities at reversed times.
+\step{2}{2} The lower and upper expected escape parts agree: $\bar E^+_R=\bar E^-_R$, for $\mathcal D$ diagonal in the site basis.
+\pf By step $\langle2\rangle1$.
+\step{2}{3} $\bar P_R(T)=\bar E^-_R+\bar E^+_R+\E X_T(\mathcal D)$, hence $\abs{\bar P_R-2\bar E^-_R}=\abs{\E X_T(\mathcal D)}\le\E\abs{X_T(\mathcal D)}$.
+\pf Expand the window-averaged population of $\mathcal D$ in the two bands (the identity of the remark \emph{Lattice form}). Then use (1). For arbitrary real projections the cut bound (1) still holds, while the reflection argument compares $\mathcal D$ with $\mathcal S\mathcal D\mathcal S$; for nonzero cuts it relates $\gamma$ to $-\gamma$.
+\step{2}{4} Benchmark values.
+\pf $J\,M/\sigma=M/2.309$; evaluating (1) at $JT=1024$ and $JT=2048$ gives $0.0009016149993\ldots$ and $0.0004800457679\ldots$, below $0.000902$ and $0.000481$ (referee).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{6} Part (c): the first assertion of (2) with the entry $\sqrt m$.
+\pf From \nref{f-cut} (1) and (2) (equations (24)--(25) of REPORT3): $\chi_o\le M/\sigma$ for $\mathcal D=\lvert o\rangle\langle o\rvert$ and $\chi_{\mathcal D}\le m^{3/2}M/\sigma$ for this deterministic cut and site-set projection. This is the entry $\sqrt m$ of $\Gamma_m$ (and $\Gamma_1=1$ from $\chi_o\le M/\sigma$). Equation (26) of REPORT3 (\nref{f-cut} (4)) is a different estimate, for the entire finite-box plateau with $N-1$ fixed-index cuts, and is not used here.
+\step{1}{7} Part (c): the second assertion of (2), given the first.
+\pf The cross term is $2\sum u_i(o)u_j(o)\mathcal D_{ij}\sin(Tg)/(Tg)$ and $\abs{\sin(Tg)}\le1$, so $\E\abs{X_T}\le(2/T)\E\sum\abs{u_i(o)u_j(o)}\abs{\mathcal D_{ij}}/g$. Cauchy--Schwarz across level pairs and disorder gives at most $(2/T)\sqrt{(\chi_o/2)(\chi_{\mathcal D}/2)}=\sqrt{\chi_o\chi_{\mathcal D}}/T$, with the normalization of $\chi$ absorbing the cross factor two. Inserting $\chi_o\le M/\sigma$ and the first assertion gives $(M/\sigma)\sqrt{m\Gamma_m}/T$.
+\step{1}{8} Part (c): the new entry $1+\ee^{1/2}\log2+\log\sqrt{2m/\pi}$ of $\Gamma_m$, for $m\ge2$ (Gaussian analyticity at a fixed energy cut).
+\step{2}{1} Curvature: $\chi_{\mathcal D}\le\pi^{-1}\int_0^\infty\abs{\E\Tr G_{\mathcal D}^2}\,\dd\eta$ with $G_{\mathcal D}=\mathcal D(H-\gamma-\ii\eta)^{-1}\mathcal D$.
+\pf Replace the decreasing occupation step by $f_\epsilon(s)=\tfrac12-\pi^{-1}\int_\epsilon^\infty\re(s-\gamma-\ii\eta)^{-1}\dd\eta=\tfrac12-\pi^{-1}\arctan((s-\gamma)/\epsilon)$. Differentiating $\Tr\mathcal Df_\epsilon(H+v\mathcal D)$ at $v=0$ gives $\pi^{-1}\int_\epsilon^\infty\re\Tr G_{\mathcal D}^2\dd\eta$ (the derivative of the resolvent carries a minus sign). In the eigenbasis the negative derivative is the sum of $-f_\epsilon^{[1]}(E_i,E_j)\abs{\mathcal D_{ij}}^2$, including the derivative on the diagonal; every summand is nonnegative because $f_\epsilon$ is decreasing. At fixed $\epsilon>0$ the integrand is bounded by $m/\eta^2$, so differentiation under the integral is justified. Taking $\epsilon\downarrow0$ and Fatou bound $\chi_{\mathcal D}$ by $\pi^{-1}\int_0^\infty\abs{\E\Tr G_{\mathcal D}^2}\dd\eta$, since the corners and same-band terms stay on the safe side of the inequality. The integrable majorant of step $\langle2\rangle4$ justifies the limit.
+\step{2}{2} $\abs{\E\Tr G_{\mathcal D}^2}\le\ee^{m\alpha^2/(2\sigma^2)}\,m\pi(M/\sigma)/(\eta+\alpha)$ for every $\alpha\ge0$, and $\abs{\E\Tr G_{\mathcal D}^2}\le m/\eta^2$.
+\pf For the shift $\sigma v_i\mapsto\sigma v_i-\ii\alpha$ on all $m$ observed sites, Gaussian contour translation costs $\ee^{m\alpha^2/(2\sigma^2)}$ in absolute expectation (each translated Gaussian has modulus ratio $\ee^{\alpha^2/(2\sigma^2)}$ to the density on the real axis). The matrix inverse is analytic and bounded by $1/\eta$ in the closed lower half-planes of the shifted potentials; sequential contour translations are valid at fixed height with Gaussian decay on the vertical edges. For the shifted inverse the imaginary-part resolvent identity $\im G=G^\ast(\eta I+\alpha\mathcal D)G$ gives $(\eta+\alpha)\Tr G_{\mathcal D}^\ast G_{\mathcal D}\le\Tr\im G_{\mathcal D}$. One-site averaging still gives $\E\im G_{ii}\le\pi M/\sigma$ against the original real Gaussians, because at one shifted site, conditionally on the others, the scalar inverse $(\sigma v_i-\zeta)^{-1}$ has $\im\zeta\ge\eta+\alpha>0$ and its imaginary part integrates to $\pi$ over the real variable; this incurs no further contour cost. Finally $\abs{\Tr G_{\mathcal D}^2}\le\Tr G_{\mathcal D}^\ast G_{\mathcal D}$. The second bound is $\abs{\Tr G_{\mathcal D}^2}\le m/\eta^2$ since $\norm{G_{\mathcal D}}\le1/\eta$.
+\step{2}{3} Choice of the shift: put $\eta_1=\sigma/\sqrt m$, $\eta_2=1/(\pi M/\sigma)$; for $m\ge2$, $\eta_1<\eta_2$ and $\eta_2/\eta_1=\sqrt{2m/\pi}$. Use $\alpha=\eta_1$ on $0<\eta<\eta_1$, no shift on $\eta_1<\eta<\eta_2$, and the bound $m/\eta^2$ on $\eta>\eta_2$.
+\pf The three ranges use the bounds $\ee^{1/2}m\pi(M/\sigma)/(\eta+\eta_1)$, $m\pi(M/\sigma)/\eta$ and $m/\eta^2$, since $m\eta_1^2/(2\sigma^2)=1/2$.
+\step{2}{4} The three integrals divided by $m\pi M/\sigma$ equal $\ee^{1/2}\log2$, $\log(\eta_2/\eta_1)=\log\sqrt{2m/\pi}$ and $1$.
+\pf $\int_0^{\eta_1}\dd\eta/(\eta+\eta_1)=\log2$; $\int_{\eta_1}^{\eta_2}\dd\eta/\eta=\log(\eta_2/\eta_1)$; $\int_{\eta_2}^\infty m\eta^{-2}\dd\eta=m/\eta_2=m\pi M/\sigma$.
+\step{2}{5} $\chi_{\mathcal D}\le m(M/\sigma)\bigl[1+\ee^{1/2}\log2+\log\sqrt{2m/\pi}\bigr]$ on boxes.
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$, the factor $\pi^{-1}$ of step $\langle2\rangle1$ cancelling the $\pi$ of the normalization. For a fixed finite site set the cross-window bound passes to the lattice by strong resolvent convergence (coupled open boxes extended by the exterior potential, core convergence on the finitely supported functions, cut almost surely atomless, bounded time and disorder convergence).
+\qedstep{2}
+\pf Together with step $\langle1\rangle6$ this is the first inequality of (2); step $\langle1\rangle7$ gives the second.
+\step{1}{9} The value for $m=441$.
+\pf $\Gamma_{441}=4.961537585\ldots$ and $J(M/\sigma)\sqrt{441\,\Gamma_{441}}=8.081901823\ldots$, so $8.082/(JT)$ is a valid bound (referee).
+\qedstep{1}
+\pf Steps $\langle1\rangle3$ and $\langle1\rangle4$ give (a); step $\langle1\rangle5$ gives (b); steps $\langle1\rangle6$ to $\langle1\rangle9$ give (c).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The bounds (1) and (2) are bounds on the error of an energy-band decomposition at the actual disorder, with no spatial truncation; Inequality (2) applies to finite site-set projections or to their complements (for the cross error). For $m=441$ the rank bound $8.082/(JT)$ is weaker than (1) at the two quoted windows. The cut is a single deterministic cut.
+\end{remark}
+\begin{remark}
+\emph{Lattice form (the transcriber's, not the report's).} The report gives the cross contribution only through the eigenbasis formula of the statement and says that its spectral-theorem proof works directly on the lattice. The transcriber reads this, on the lattice, as follows. With $\psi_\pm(t)=\ee^{-\ii tH}\Sp_\pm\delta_o$ and $\psi=\psi_-+\psi_+$, the Ces\`aro population $T^{-1}\int_0^T\ip{\psi}{\mathcal D\psi}\dd t$ splits into a part from $\psi_-$ alone, a part from $\psi_+$ alone, and $X_T(\mathcal D)=(2/T)\int_0^T\re\ip{\psi_-(t)}{\mathcal D\psi_+(t)}\dd t$; on a finite patch this equals the eigenbasis formula, since $\int_0^T\cos(tg)\dd t=\sin(Tg)/g$. The report does not display this integral form.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee evaluated the closed forms quoted in the provenance line; these are evaluations of analytic bounds, not simulations. In addition the owner ran a sampled check (file \texttt{theory/large\_t/owner\_check8/cut\_check.out}): an open $41\times41$ patch at $\sigma=2.309$ ($J=1$), $24$ disorder samples, the cross-cut term for escape from the radius-$10$ square in the Ces\`aro window $T$. The columns are the expected absolute cross term (the number in parentheses is as printed in the output file, which does not label it), the expected signed cross term, bound (1), the sampled escape, and twice the sampled lower-band escape.
+\begin{center}\begin{tabular}{rccccc}
+$JT$ & $\E\abs{\mathrm{cross}}$ & $\E\,\mathrm{cross}$ & bound (1) & escape & $2\times$lower\\\hline
+16 & $2.097\cdot10^{-3}$ ($1.4\cdot10^{-3}$) & $-2.097\cdot10^{-3}$ & $3.525\cdot10^{-2}$ & $0.0117$ & $0.0138$\\
+64 & $1.008\cdot10^{-3}$ ($8.0\cdot10^{-4}$) & $-1.000\cdot10^{-3}$ & $1.068\cdot10^{-2}$ & $0.0934$ & $0.0954$\\
+256 & $1.564\cdot10^{-4}$ ($1.1\cdot10^{-4}$) & $+9.929\cdot10^{-5}$ & $3.139\cdot10^{-3}$ & $0.2123$ & $0.2028$\\
+1024 & $3.097\cdot10^{-5}$ ($2.2\cdot10^{-5}$) & $+2.023\cdot10^{-5}$ & $9.016\cdot10^{-4}$ & $0.2725$ & $0.2606$\\
+2048 & $1.263\cdot10^{-5}$ ($5.9\cdot10^{-6}$) & $+7.666\cdot10^{-6}$ & $4.800\cdot10^{-4}$ & $0.2853$ & $0.2738$
+\end{tabular}\end{center}
+This is \emph{sampled} evidence on one finite patch with $24$ samples. It supports the bound (1) (the sampled $\E\abs{\mathrm{cross}}$ lies below it at all five windows) but does not prove it, and it says nothing about the lattice or about the rank bound (2). The file gives no error bar for the last two columns, and their difference ($-2.1\cdot10^{-3}$, $-2.0\cdot10^{-3}$, $+9.5\cdot10^{-3}$, $+1.19\cdot10^{-2}$, $+1.15\cdot10^{-2}$) is, from $JT=64$ on, larger in modulus than the $\E\,\mathrm{cross}$ column (at $JT=16$ the two agree to the printed precision) and, for $JT\ge256$, larger than bound (1). The reflection identity of part (b) is an identity of expectations, and the file does not say whether this difference is a sampling fluctuation; the two columns are therefore not used as a test of (b). By the script \texttt{cut\_check.py}, the first of the two columns is the whole sampled escape and the second is twice its lower-band part, so that in each sample their difference is the upper-band part minus the lower-band part, plus the cross term; bound (1) concerns the cross term alone.
+\end{remark}

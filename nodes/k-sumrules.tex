@@ -1,0 +1,84 @@
+\nodehead{k-sumrules}{Spectral layer-cake formulas and commutator sum rules O1 to O4}{accepted}{\nref{in-rage}, dictionary}
+\units{physical units}
+\provenance{REPORT8, \S1 steps 2 to 5 (lines 29 to 39), labelled O1 to O4}{REVIEW8 table rows ``\S1.2, O1'', ``\S1.3, O2'', ``\S1.4, O3'', ``\S1.5, O4'': each ``Correct as written''; \S4 (lines 110 to 118)}{none (no numerical check)}
+\begin{statement}
+Let $H=\sigma\diag(v)-JA$ with Gaussian disorder, $J,\sigma>0$, on $\ell^2(\Z^2)$ (parts (a) to (c)) with $o=0$, $U_t=\ee^{-\ii tH}$, and let $\Sp_g=\one_{(-\infty,g)}(H)$ denote the spectral cumulative; $\tps(C)=\E\,C(o,o)$.
+
+(a) \emph{(O1) Layer-cake formulas.} Let $f$ have a locally absolutely continuous derivative and $\alpha\in\R$. For every $s\in\R$
+\begin{gather*}
+ f(s)=f(\alpha)+(s-\alpha)f'(\alpha)+\int_\alpha^\infty f''(g)(s-g)_+\dd g+\int_{-\infty}^\alpha f''(g)(g-s)_+\dd g,\\
+ (s-g)_+=\int_g^\infty\one_{s>v}\dd v, \tag{1}
+\end{gather*}
+and the two operator formulas obtained from it by the spectral theorem hold on bounded spectral windows and then on the vectors for which the integrals converge. For $x\ne o$,
+\[
+ U_t(x,o)=\ii t\int_\R\ee^{-\ii tg}\,\Sp_g(x,o)\,\dd g, \tag{2}
+\]
+and on the diagonal $U_t(o,o)=1+\ii t\int_\R\ee^{-\ii tg}\bigl(\Sp_g(o,o)-\one_{g>0}\bigr)\dd g$ (subtract $\one_{g>0}I$ inside the integral, add $I$ outside). The Ces\`aro average of the off-diagonal square has the kernel
+\[
+ \frac1T\int_0^T\abs{U_t(x,o)}^2\dd t=\iint\Sp_g(x,o)\overline{\Sp_{g'}(x,o)}\Bigl[\frac1T\int_0^Tt^2\ee^{-\ii t(g-g')}\dd t\Bigr]\dd g\,\dd g'. \tag{3}
+\]
+Its oscillation scale is $1/T$, with signed long tails.
+
+(b) \emph{(O2) Detuning-weighted columns.} For bounded Borel $f$, $f(H)$ preserves $\mathrm{Dom}\,H=\mathrm{Dom}(\sigma\diag v)$ and $[\sigma\diag(v),f(H)]=J[A,f(H)]$ there. For a spectral projection $\Sp$ of $H$: $\norm{[A,\Sp]}=\norm{(1-\Sp)A\Sp}\le4$, so samplewise $\sum_x\sigma^2(v_x-v_o)^2\abs{\Sp(x,o)}^2\le16J^2$; for bounded $f$, $\norm{[A,f(H)]}\le8\inf_c\norm{f-c}_\infty$. For a covariant spectral projection $\Sp$ (for example a fixed cut), $\tps(\abs{[A,\Sp]}^2)=2\tps(\Sp A(1-\Sp)A\Sp)\le2\min\{\tps(\Sp A^2),\tps((1-\Sp)A^2)\}\le\tps(A^2)=4$, hence the \emph{expected} detuning-weighted squared column satisfies $\E\sum_x\sigma^2(v_x-v_o)^2\abs{\Sp(x,o)}^2\le4J^2$ (no distance factor: the detuning of two i.i.d.\ sites carries none). Summed over all atomic projections,
+\[
+ \E\sum_{x,E}\sigma^2(v_x-v_o)^2\abs{\Sp_{\{E\}}(x,o)}^2\le8J^2. \tag{4}
+\]
+
+(c) \emph{(O3) Hilbert--Schmidt Lipschitz bound.} In an open box with coordinate operator $X_j$ and $f$ Lipschitz, $\norm{[X_j,f(H)]}_{\mathrm{HS}}\le\Lip(f)\norm{[X_j,H]}_{\mathrm{HS}}$ (constant one). In infinite volume, for $j=1,2$,
+\[
+ \E\sum_xx_j^2\abs{f(H)_{xo}}^2\le2J^2\Lip(f)^2, \tag{5}
+\]
+also for the negative-part hockey-stick function.
+
+(d) \emph{(O4) Axial f-sum in a finite open box.} Let $X_j$ be the $j$-th coordinate, $H(\theta)=\ee^{\ii\theta X_j}H\ee^{-\ii\theta X_j}$ (constant spectrum), $\mathcal I_j=\ii[H,X_j]$, $\gamma$ a cut off the spectrum, $\Sp=\one_{H<\gamma}$ with eigenvalues $E_i$ and eigenvectors indexed by $i,k$. Then
+\[
+ 2\sum_{E_i<\gamma<E_k}\frac{\abs{(\mathcal I_j)_{ik}}^2}{E_k-E_i}=\Tr\bigl(\Sp\,[X_j,[H,X_j]]\bigr), \tag{6}
+\]
+and the double commutator equals $+J$ times the adjacency of the axial bonds in direction $j$ (a positive axial f-sum).
+\end{statement}
+\begin{proof}
+\step{1}{1} (a), formula (1) and its operator forms.
+\pf Taylor integration with remainder gives (1) (for example for $f\in C^2$, or for locally absolutely continuous $f'$ with its a.e.\ derivative); for each scalar $s$ only the integral between $\alpha$ and $s$ survives, and the ramp $(s-g)_+$ is the integral of the scalar step $\one_{s>v}$ over $v>g$. The spectral theorem gives both operator formulas, initially on bounded spectral windows, then on vectors for which the integrals converge.
+\step{1}{2} (a), formula (2) and its diagonal form.
+\pf For $x\ne o$ the cross spectral measure $\mu_{xo}$ has total mass zero and $\int\abs E\dd\abs{\mu_{xo}}$ is finite by the Cauchy--Schwarz bound for the local spectral measures, since $\delta_x,\delta_o\in\mathrm{Dom}\,H$. Hence its cumulative $\Sp_g(x,o)$ has $L^1(\dd g)$ norm bounded by that first absolute moment (write its positive and negative tails separately). Integration by parts with $\dd(\ee^{-\ii tg})=-\ii t\ee^{-\ii tg}\dd g$ gives $+\ii t$ times the cumulative integral, which is (2). On the diagonal the same holds after subtracting the cumulative of a unit atom at zero, whose Fourier transform is $1$. The jump convention at individual energies is irrelevant for integration in $g$.
+\step{1}{3} (a), formula (3).
+\pf Square (2) and use Fubini on a finite time window; averaging the factor $t^2\ee^{-\ii t(g-g')}$ over $[0,T]$ gives the bracket. The kernel has the stated sign in its exponent and may oscillate outside the central scale $1/T$.
+\step{1}{4} (b), the commutator identity and the norm bounds.
+\pf Bounded spectral functions preserve $\mathrm{Dom}\,H=\mathrm{Dom}(\sigma\diag v)$. On that domain $\sigma\diag(v)=H+JA$ gives $[\sigma\diag v,f(H)]=J[A,f(H)]$. For a projection $\Sp$ the two off-diagonal blocks of $[A,\Sp]$ in the splitting $\Sp\oplus(1-\Sp)$ are adjoints up to sign, so $\norm{[A,\Sp]}=\norm{(1-\Sp)A\Sp}\le\norm A\le4$. Since $([\sigma\diag v,\Sp])_{xo}=\sigma(v_x-v_o)\Sp(x,o)$, the squared detuning-weighted column is $\norm{[\sigma\diag v,\Sp]\delta_o}^2\le J^2\norm{[A,\Sp]}^2\le16J^2$. For general bounded $f$ subtract a scalar and use $\norm{[A,B]}\le2\norm A\norm B$.
+\step{1}{5} (b), the expected bound $4J^2$.
+\pf In trace per site the two blocks give equal squared norms by cyclicity, so $\tps(\abs{[A,\Sp]}^2)=2\tps(\Sp A(1-\Sp)A\Sp)$. Each block is bounded by the trace of $A^2$ compressed to its band, giving $2\min\{\tps(\Sp A^2),\tps((1-\Sp)A^2)\}\le\tps(A^2)=4$. The left side of the column estimate has precisely the weight $\sigma^2(v_x-v_o)^2$.
+\step{1}{6} (b), the bound (4).
+\step{2}{1} At time $t$ the detuning-weighted sum for $U_t$ equals $J^2\tps(\abs{[A,U_t]}^2)=2J^2\bigl(\tps(A^2)-\re\tps(AU_t^\ast AU_t)\bigr)$.
+\pf The same domain argument and cyclic trace.
+\step{2}{2} The ordinary average of $\re\tps(AU_t^\ast AU_t)$ converges to the squared norm of the invariant projection of $A$, hence is nonnegative in the limit.
+\pf Conjugation by $U_t$ is a strongly continuous unitary group on the trace Hilbert space (the left and right spectral actions); its Ces\`aro average is the orthogonal projection onto invariant vectors, so the limiting correlation is the squared norm of the projected $A$.
+\step{2}{3} Conclusion.
+\pf Apply the scalar spectral Ces\`aro identity (\nref{in-rage}) at each landing $x$ (the time average of $\abs{U_t(x,o)}^2$ tends to $\sum_E\abs{\Sp_{\{E\}}(x,o)}^2$) and then Fatou with the nonnegative random weights $\sigma^2(v_x-v_o)^2$. This gives $2J^2\tps(A^2)=8J^2$ for the atomic sum with degenerate energies grouped.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{7} (c), the Hilbert--Schmidt bound in an open box.
+\pf In the energy basis $[X_j,f(H)]_{ik}=(f(E_k)-f(E_i))(X_j)_{ik}$. Comparing with $[X_j,H]_{ik}=(E_k-E_i)(X_j)_{ik}$ and squaring and summing gives the Hilbert--Schmidt inequality with factor $\Lip(f)$, hence constant one. The bound is attained for linear $f$.
+\step{1}{8} (c), the infinite-volume bound (5).
+\step{2}{1} In a box, per site.
+\pf The squared Hilbert--Schmidt norm of $[X_j,H]$ counts the oriented axial bonds, each of weight $J^2$, at most $2J^2$ per site. Dividing by the volume gives the per-site bound.
+\step{2}{2} Passage to the lattice.
+\pf Restrict displacements to a finite set and average over starting sites in the box interior. After translating each starting site to zero, the operators have the distribution of compressions to boxes around zero. For any sequence whose interior distance tends to infinity, couple them to one disorder field and apply core convergence to the extensions by the exterior potential. Bounded continuous clipped functions of $H$ converge on site vectors by strong resolvent convergence on the finitely supported core; expected matrix elements converge uniformly over interiors receding from the boundary, by this sequential argument and bounded convergence. Choose interior widths tending to infinity with vanishing relative boundary. Keeping a finite displacement sum, Fatou gives the full column estimate $\E\sum_xx_j^2\abs{f(H)_{xo}}^2\le2J^2\Lip(f)^2$ for bounded continuous clipped $f$ ($o=0$; symmetry and stationarity are used on the infinite lattice).
+\step{2}{3} General Lipschitz $f$, including the negative-part hockey stick.
+\pf Clip the energy argument at $\pm K$ (the Lipschitz constant is preserved); spectral dominated convergence on site vectors follows from the bound by $\abs{f(0)}+\Lip(f)\abs E$, and a final Fatou removes the clip.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{9} (d), the f-sum (6).
+\step{2}{1} The gauge curve is isospectral, with first derivative $\ii[X_j,H]=-\mathcal I_j$ and second derivative $[X_j,[H,X_j]]$.
+\pf In an open box $H(\theta)$ is unitarily conjugate to $H$ at every angle.
+\step{2}{2} The occupied sum of eigenvalues below the cut has second derivative zero, and second-order perturbation theory cancels the internal pairs.
+\pf Summing the ordinary second-order eigenvalue perturbation formulas below the cut cancels the pairs with both levels occupied; alternatively use the derivative of the separated spectral projection to accommodate degeneracies within a band. What remains is $\Tr(\Sp H''(0))-2\sum_{E_i<\gamma<E_k}\abs{(\mathcal I_j)_{ik}}^2/(E_k-E_i)=0$ with $H''(0)=[X_j,[H,X_j]]$; the surviving denominators have the sign that gives the displayed positive sum on the other side. This displayed line is assembled by the transcriber from the report's words (``internal pairs cancel, giving $2\sum\abs{(v_j)_{ik}}^2/(E_k-E_i)=\Tr(P[X_j,[H,X_j]])$'') and the referee's remarks (REVIEW8 line 118: the second derivative of the occupied sum is zero; the surviving denominators are negative); neither displays it.
+\step{2}{3} The double commutator.
+\pf Its matrix is $-(x_j-y_j)^2H_{xy}$, which equals $+J$ on axial bonds in direction $j$ and zero elsewhere, i.e.\ $+J$ times the axial adjacency.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a), steps $\langle1\rangle4$ to $\langle1\rangle6$ give (b), steps $\langle1\rangle7$ and $\langle1\rangle8$ give (c), step $\langle1\rangle9$ gives (d).
+\end{proof}
+\begin{remark}
+\emph{Scope.} Formula (3) has oscillation scale $1/T$ with signed long tails, so truncating to $\abs{g-g'}<1/T$ needs an error bound; none is given here and none follows from the scale alone (REVIEW8 line 110). Identity (6) is a finite-volume identity: a torus flux that changes the boundary holonomy is a different perturbation from conjugating globally by a diagonal unitary and can have energy curvature, and an infinite-volume zero-frequency version would have to account for any limiting weight at zero frequency (weak limits of current measures can accumulate on the energy diagonal, where the inverse gap is singular); it is not claimed. The commutator steps do not distinguish two from three dimensions.
+\end{remark}

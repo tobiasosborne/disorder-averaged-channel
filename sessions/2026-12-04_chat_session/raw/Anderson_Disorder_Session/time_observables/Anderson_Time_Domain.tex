@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174C55}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Anderson dynamics}\rhead{\small Time-domain observables}\cfoot{\thepage}
+\setlength{\emergencystretch}{3em}\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\head}[1]{\section*{\textcolor{ink}{#1}}}
+\newcommand{\refpaper}[2]{\href{#1}{#2}}
+\begin{document}
+{\Large\bfseries Computing the return probability in the Anderson model}\par
+{\small 4 December 2026 \hfill Square and simple cubic lattices}
+\head{A time trace from one localized particle}
+Prepare a particle at the origin and count how often it is there after time $t$.
+For independent standard normal $g_x$, $H=-JA+W\operatorname{diag}(g)$, where $A$ connects nearest neighbours. The observable is
+\[
+ R_d(t)=\EE|\langle0|e^{-itH}|0\rangle|^2,\qquad
+ R_d(t;W=0)=J_0(2Jt)^{2d}.
+\]
+We set $J=\hbar=1$. The disorder parameter is the onsite standard deviation.
+The unfiltered initial state samples the entire band. An energy-selected packet is needed to isolate a mobility edge.
+\begin{center}\includegraphics[width=.94\linewidth]{return_curves.pdf}\end{center}
+Symbols show independent-disorder propagation with 16,384 samples per dimension. Vertical intervals are pointwise normal approximations using 1.96 standard errors. The same samples are used across times and both strengths within each dimension. Curves show deterministic disorder expansions with all hopping retained. The CSVs start at $t=0$; the figure enlarges the later part of the trace.
+The fourth-order approximation reproduces the weak-disorder structure. In 2D at $W=1.5$, $t=2.5$ its prediction is negative. The direct answer is $0.06081\pm0.00058$ (one standard error).
+\newpage
+\head{How to evaluate the analytic coefficients}
+Write $G_x(s)=\langle x|e^{iJAs}|0\rangle$ and $F(s)=G_0(s)$.
+The return amplitude in one realization expands as $A_g=F+W A_1+W^2A_2+\cdots$. Define
+\[
+ \begin{split}
+ R_d&=F(t)^2+W^2B_d(t)+W^4C_d(t)+\cdots,\\
+ B_d&=\sum_x\left|\int_0^t G_{-x}(t-s)G_x(s)\,ds\right|^2
+       -2F(t)\int_0^t(t-s)F(s)F(t-s)\,ds .
+ \end{split}
+\]
+The first term follows by pairing the field in $A_1$ with its conjugate. For the second, both interactions in $A_2$ occur at the same site after averaging. Summing that site composes the two outside free propagators.
+
+For computation, put $a_n(s)=J_n(2Js)J_n(2J(t-s))$. The first term above becomes
+\[
+  \int_0^t\!\!\int_0^t
+     \left[\sum_{n\in\mathbb Z}a_n(s)a_n(u)\right]^d ds\,du.
+\]
+Only a one-dimensional site sum is needed. The implemented orders 40 and 64 of Gauss--Legendre quadrature and spatial cutoffs 20 and 28 agree to $5\times10^{-16}$ on the time grid for $B_d$.
+
+At fourth order evaluate
+\[
+ C_d=2\,\operatorname{Re}\EE[F^*A_4+A_1^*A_3]+\EE|A_2|^2 .
+\]
+Each of these three terms has three Wick pairings. A pairing assigns one site to each of two pairs. For each spatial axis, sum its two site labels $x,y$ and multiply the free Bessel kernels of all intervals on each branch. The kernel for a directed increment $a$ is $i^a J_a(2J\Delta t)$ on the ket and its conjugate on the bra. All $i^a$ factors telescope on each closed branch. Take the $d$th power of the resulting one-axis sum \emph{at fixed times and fixed pairing}. Then integrate over the two ordered time simplices. This prescription includes crossed pairings and repeated visits to the same site. The code evaluates both dimensions from the same spatial sum.
+
+The production calculation used 12 Gauss--Legendre nodes per insertion and site labels from $-9$ to 9 per axis. Repeating at 14 nodes and cutoff 11 at six times changed $C_d$ by at most $1.2\times10^{-10}$ in 2D and $3.6\times10^{-8}$ in 3D. These are refinement checks, not bounds on the neglected powers of $W$. The two second-order quadratures for 21 times took about 0.06 seconds per dimension including setup in this run. Fourth order took 32 seconds for both dimensions and is reusable for any disorder strength.
+\newpage
+\head{Using the analytic average to accelerate sampling}
+Let $B_g=|A_1|^2+2\operatorname{Re}(F^*A_2)$ for the \emph{same} realization as $P_g=|A_g|^2$. The estimator
+\[
+ \widehat R_{\rm cv}=\frac1S\sum_{j=1}^S
+       \big[P_{g_j}-W^2(B_{g_j}-\EE B_g)\big]
+\]
+has exactly the same expectation as the ordinary estimator when the deterministic mean is exact. We compute that mean for the same open box by replacing the one-dimensional Bessel propagators with finite-line spectral propagators. The reported mean is evaluated by quadrature. Its values differed from the infinite-lattice means by less than $5.4\times10^{-12}$.
+
+In the Chebyshev recurrence differentiate the polynomial vectors through second order in $W$. The order $k$ at step $n+1$ uses the free hopping acting on the current order $k$ and the realization's diagonal acting on order $k-1$. Three vector sequences give $A_0,A_1,A_2$. We verified the resulting $B_g$ against independent finite differences and a larger cutoff. The relative signs are significant. In this bipartite model, sublattice sign reversal sends $H(g)$ to $-H(-g)$, so $P_g(W)$ itself is even in $W$. Subtracting $B_g$ therefore removes the entire sample-dependent contribution through order $W^3$.
+
+\begin{center}
+\begin{tabular}{ccrrrr}
+\toprule
+$W/J$&$Jt$&\multicolumn{2}{c}{Variance ratio}&\multicolumn{2}{c}{Cost-adjusted ratio}\\
+&&2D&3D&2D&3D\\\midrule
+0.35 &0.5&2878&5630&840&1357\\
+0.35 &1.0&169&231&49&56\\
+0.35 &2.0&14.7&17.7&4.3&4.3\\
+0.35 &2.5&5.7&5.7&1.7&1.4\\
+1.50 &1.0&1.06&2.13&0.42&0.66\\
+1.50 &2.0&0.23&0.39&0.09&0.12\\\bottomrule
+\end{tabular}
+\end{center}
+Independent 2,048-sample experiment. The variance ratio is raw sample variance divided by residual sample variance. The cost-adjusted ratio multiplies it by raw propagation time divided by the combined propagation, derivative and deterministic-mean time. It estimates the gain at equal target variance. It is not a measured end-to-end speedup against an optimized code. We charged the full derivative cost to each $W$. A scan over $W$ can share it. The fixed coefficient $W^2$ can increase variance at moderate disorder. In those rows ordinary propagation is the better choice.
+
+\textbf{Direct solver.} Chebyshev moments at the origin yield the amplitudes at all 21 times from a single recurrence per realization. A sampled Gershgorin enclosure handles the unbounded Gaussian distribution. The Bessel tail bounds the propagator truncation by $10^{-13}$ in exact arithmetic. The open cubes have side 19. Coupling to the infinite lattice and expanding in hops, a missing closed walk must hit an exterior face. Reflecting the walk after its first hit of a specified face bounds the probability error by $4d I_{20}(2t) I_0(2t)^{d-1}$, independently of disorder. This is below $4.5\times10^{-7}$ on the whole grid. Expectation preserves the bound. The 16,384-sample propagation kernels took 1.6--2.5 seconds per strength in 2D and 20--28 seconds in 3D, excluding setup, random-number generation and output.
+\newpage
+\head{Which methods give which time traces?}
+\textbf{Supersymmetry.} Represent a retarded--advanced product by commuting and anticommuting fields, average the static disorder, and insert a source for the desired observable. This is an exact starting point. The diffusive nonlinear sigma model additionally eliminates short-distance degrees of freedom. In an infinite multichannel metallic wire its transfer-matrix problem admits an exact reduction. For orthogonal symmetry the scaled diffusive return is
+\[
+ F_{\rm O}(z)=1+\frac{e^{-z}}{3}
+       [(3z+5)I_0(z)+(3z+4)I_1(z)] .
+\]
+In the authors' units $W_{\rm wire}(t)=F_{\rm O}(z)/(8\pi\nu D)$ and $z=8\pi^2\nu^2D/t$, with $\nu$ their one-dimensional density of states. It yields the full diffusive-to-localized crossover in that geometry and $F_{\rm O}(0)=8/3$. Microscopic on-site return after a delta-function release in a bulk square or cubic lattice has different ultraviolet and energy weighting. No evaluated comparable formula for that full trace was identified. In a metallic sample, the zero-dimensional reduction describes spectral statistics on scales below the Thouless energy. Replica and Keldysh sigma models organize related long-distance expansions; Keldysh also handles external driving.
+\refpaper{https://arxiv.org/abs/1707.03369}{Khalaf--Ostrovsky, Eqs.\ 11--12};
+\refpaper{https://doi.org/10.1103/RevModPhys.80.1355}{Evers--Mirlin};
+\refpaper{https://doi.org/10.1103/PhysRevB.60.2218}{Kamenev--Andreev}.
+
+\textbf{Kinetic theory, diffusons and Cooperons.} A scattering kernel on an energy shell predicts the relaxation of momentum and the growth of the packet width. Ladder diagrams give diffusion, and time-reversed paths give weak-localization corrections and coherent backscattering. Energy-resolved $P(q,t)\simeq e^{-D(E)q^2t}$ gives $\langle r^2(t)\rangle\simeq2dD(E)t$ in its diffusive window. The independent physical inputs are the energy window, scattering rate and diffusion coefficient or their microscopic estimates. A local launch mixes energies; the short-time Bessel oscillations retain information lost under coarse graining. Modern self-consistent resolvent estimates reach time-averaged diffusion in the weak-disorder Gaussian square and cubic models.
+\refpaper{https://doi.org/10.1007/s00023-006-0318-0}{Erd\H{o}s--Salmhofer--Yau};
+\refpaper{https://arxiv.org/abs/2506.06468}{Black--Drogin--Hern\'andez};
+\refpaper{https://doi.org/10.1103/PhysRevLett.115.200602}{Ghosh et al., a 3D speckle application}.
+
+\textbf{Self-consistent localization theory.} Solve for a frequency-dependent diffusion coefficient and invert the intensity propagator. This produces time-dependent transmission and spreading once the mean free path, geometry and ultraviolet convention have been set. It is an economical interpolation for a slab, with approximation and calibration error near criticality.
+\refpaper{https://doi.org/10.1103/PhysRevB.22.4666}{Vollhardt--W\"olfle};
+\refpaper{https://arxiv.org/abs/cond-mat/0508726}{Skipetrov--van Tiggelen}.
+
+\textbf{Effective media and augmented space.} Born self-energy, self-consistent Born and coherent-potential approximations estimate average one-particle spectra and damping. Return requires correlations between the two energy arguments. Cluster and vertex methods extend effective media to two-particle response. Augmented-space recursions keep the disorder variables explicitly and avoid disorder sampling, at a cost that grows with retained configurations. The earlier Hermite continued fraction is of this family.
+\refpaper{https://doi.org/10.1103/PhysRevB.95.144208}{Zhang et al.};
+\refpaper{https://arxiv.org/abs/1404.6778}{Chowdhury et al.}
+\newpage
+\head{Strong disorder, direct solvers and transport}
+\textbf{Expansion about isolated sites.} The single-hop transfer to a neighbour through order $J^2$ is $J^2[\sqrt\pi\,t\,\mathrm{erf}(Wt)/W-(1-e^{-W^2t^2})/W^2]$. Subtract $2d$ such transfers from one to obtain the leading return. Resumming all motion on each individual bond instead gives transfer
+\[
+ \EE_{\delta\sim N(0,2W^2)}
+ \frac{J^2}{J^2+\delta^2/4}\sin^2\!\left(t\sqrt{J^2+\delta^2/4}\right).
+\]
+The latter is the first connected-bond approximation. It still omits paths that use two different bonds. At $W/J=8$, $Jt=0.5$, the leading-hop, single-bond and direct returns are $(0.6194,0.6523,0.6985\pm0.0016)$ in 2D and $(0.4291,0.4784,0.5940\pm0.0018)$ in 3D, using 8,192 samples and side 13. At $Jt=1$ the leading-hop 3D estimate is negative. Strong disorder alone does not grant accuracy for a fixed hopping order at a given time. Linked clusters allow larger resonant regions to be treated exactly. Fractional moments give dynamical bounds, and resonant-pair methods address low-frequency conductivity.
+\refpaper{https://doi.org/10.1103/PhysRevA.102.013318}{Numerical linked-cluster expansions};
+\refpaper{https://arxiv.org/abs/1104.2317}{Stolz};
+\refpaper{https://arxiv.org/abs/math-ph/0307034}{Kirsch--Lenoble--Pastur}.
+
+\textbf{Exact diagonalization and spectral sums.} For each finite sample,
+$R_g(t)=|\sum_n|\psi_n(0)|^2 e^{-iE_nt}|^2$. Diagonalization pays once for all times, and gives return plateaus and energy-filtered observables. For a nondegenerate spectrum its infinite-time mean is $\sum_n|\psi_n(0)|^4$. Full dense diagonalization costs cubic work in the number of sites. Shift-invert is useful for targeted eigenstates. A finite sample has a plateau even when the corresponding infinite-volume dynamics is extended.
+
+\textbf{Sparse time propagation.} Chebyshev--Bessel or Lanczos/Krylov acts on a state; sparse nearest-neighbour hopping costs $O(d\,N)$ per matrix-vector product on $N$ sites. Propagate once per sample to get densities, moments and momentum images. Krylov can adapt to the initial vector; Chebyshev coefficients are cheap to reuse for many times. Split-operator FFT alternates kinetic and potential phases and is attractive for continuum grids, with time-step, spatial and finite-box errors to check.
+\refpaper{https://arxiv.org/abs/0907.3022}{Fehske et al.}
+
+\textbf{KPM, Kubo and transfer matrices.} Stochastic traces and Chebyshev energy filters are a leading choice for energy-resolved mean-square displacement, velocity autocorrelation and conductivity on large lattices. Standard transfer matrices propagate along a strip at fixed energy and yield localization lengths and mobility-edge scaling. A recursive two-energy Green-function calculation can recover dynamics by inversion. Computing a strip localization length by itself provides no time trace. Critical scaling methods predict exponents and data collapse for energy-filtered packets, requiring a separate normalization and crossover scale.
+\refpaper{https://doi.org/10.1103/RevModPhys.78.275}{Wei{\ss}e et al.};
+\refpaper{https://doi.org/10.1016/j.physrep.2020.12.001}{Fan et al.};
+\refpaper{https://arxiv.org/abs/1307.4483}{Slevin--Ohtsuki};
+\refpaper{https://doi.org/10.1103/PhysRevB.59.9714}{Huckestein--Klesse}.
+
+\textbf{Scope of the comparison.} Timings cover our implementations. We did not benchmark competing optimized GPU or multiple-origin codes. All numerical returns here use a lattice and static onsite disorder. The continuum determinant, stochastic integral and single-special-function representations need a cost and error demonstration for the desired observable before they can claim an advantage.
+\refpaper{https://doi.org/10.1103/PhysRevA.107.042213}{Kure\v{c}i\'c--Osborne}.
+\end{document}

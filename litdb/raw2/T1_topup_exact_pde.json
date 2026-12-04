@@ -1,0 +1,925 @@
+{
+ "sector": "T1 - top-up: exactly solvable averages, hierarchical models, PDE-side results, open-boundary escape",
+ "entries": [
+  {
+   "id": "t1-bal-pinaud-accuracy-transport",
+   "name": "Numerical validation of radiative-transfer (kinetic) models against wave simulations (Bal-Pinaud 2006)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Bal and Pinaud compare 2D acoustic wave-equation simulations on domains of ~500 wavelengths with Monte Carlo solutions of the radiative transfer equation (RTE) for the energy density. In the weak-coupling regime the two agree 'remarkably'; the domain of validity of the RTE is assessed through the fluctuations (statistical instability) of the energy density in the presence of small-volume defects. This is a numerical accuracy study of a kinetic model against the wave equation, not a theorem with an error bound.",
+   "computes": "Averaged (and realisation-to-realisation fluctuations of) energy density of waves in random media vs RTE prediction",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "2D acoustic waves in random media (continuum), weak-coupling regime",
+   "rigor": "numerical-statistical",
+   "error_control": "No analytic error estimate. Abstract (via Consensus) states only: remarkable agreement in weak-coupling regime; validity assessed via fluctuations of energy density with small defects. A rigorous estimate for the Schroedinger/lattice case is not provided.",
+   "cost": "Wave simulations 2D, 500 wavelengths; Monte Carlo RTE",
+   "limitations": "Acoustic waves, not Schroedinger lattice; no quantitative error bound; no rigorous statement.",
+   "refs": [
+    {
+     "authors": "G. Bal, O. Pinaud",
+     "title": "Accuracy of transport models for waves in random media",
+     "venue": "Wave Motion 43(7), 561-578",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1016/j.wavemoti.2006.05.005",
+     "url": "https://portal.mardi4nfdi.de/wiki/Publication:661477",
+     "verified": true,
+     "note": "Abstract seen via Consensus search; volume/pages from search-engine summary of the DOI record"
+    },
+    {
+     "authors": "G. Bal, O. Pinaud",
+     "title": "Self-averaging of kinetic models for waves in random media",
+     "venue": "Kinetic and Related Models (journal not confirmed)",
+     "year": 2007,
+     "arxiv": "0711.3920",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abs seen: optimal estimates of statistical instability (scintillation) of kinetic energy density in Ito-Schroedinger regime; self-averaging in many cases"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows the type of evidence (numerical) that exists for kinetic descriptions of averaged wave energy density; no certified error for our lattice escape probability.",
+   "related_ids": [
+    "s03-bal-papanicolaou-ryzhik-radiative-transport"
+   ],
+   "keywords": [
+    "radiative transfer",
+    "accuracy",
+    "self-averaging",
+    "scintillation",
+    "Wigner"
+   ],
+   "extends": "s03-bal-papanicolaou-ryzhik-radiative-transport"
+  },
+  {
+   "id": "t1-wigner-closure-defect",
+   "name": "Averaged Wigner function: exact equation with closure defect (field-medium correlation)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For paraxial waves in random media the realisation-dependent Wigner distribution obeys an exact equation, but its ensemble average does not close: a mixed field-medium correlation (closure defect) appears, so a transport equation requires extra assumptions. A hierarchy is organised: exact Wigner formulation, nonlocal kinetic closure, local Fokker-Planck reduction; validity of the diffusive approximation is tested numerically as jump kernels broaden. The same non-closure is the structural reason the averaged Schroedinger channel has no autonomous Lindblad-type equation.",
+   "computes": "Averaged Wigner function / second moment",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "paraxial wave equation (parabolic), random media",
+   "rigor": "controlled-expansion",
+   "error_control": "Closure defect identified exactly; no norm bound on the defect given in abstract (as seen).",
+   "cost": "Phase-space splitting solver, 1D transverse",
+   "limitations": "Paraxial (one-way) setting; recent preprint-level SSRN entry.",
+   "refs": [
+    {
+     "authors": "A. Coatanhay et al.",
+     "title": "A Wigner-based volumetric transport framework for paraxial waves in random media",
+     "venue": "SSRN Electronic Journal",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Abstract seen via Consensus search; full author list not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates that averaging the Wigner/density-matrix equation leaves an uncontrolled mixed correlation unless a closure is imposed.",
+   "related_ids": [
+    "s07-hierarchy-negative-knowledge-memory"
+   ],
+   "keywords": [
+    "Wigner",
+    "closure",
+    "Fokker-Planck",
+    "non-closure"
+   ]
+  },
+  {
+   "id": "t1-bourgain-z2-weak-disorder-ac",
+   "name": "Bourgain on random Schroedinger operators on Z^2 (weak/decaying disorder, a.c. spectrum)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Bourgain, 'On random Schroedinger operators on Z^2' (DCDS 2002/2003) studies the lattice Laplacian plus random potential on Z^2; the MaRDI record lists keywords a.c. spectrum, random lattice operators. Secondary source (T. Chen, math-ph/0503064 as quoted in search snippet) says Bourgain showed pure a.c. spectrum for random potentials decaying faster than |x|^{-1/2}-type exponent (exponent above 1/2), complementing the Schlag-Shubin-Wolff lower bound lambda^{-2+eta} on localisation lengths for the non-decaying case. I could NOT read the abstract, so the exact theorem (and any statement of extended-state behaviour up to finite length scales) is unconfirmed.",
+   "computes": "Spectral type / Green function bounds, not time-domain directly",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Z^2 Anderson with (decaying) iid potential",
+   "rigor": "theorem",
+   "error_control": "Not verified; no time-domain error statement known to me from this paper.",
+   "cost": "n/a",
+   "limitations": "Exact statement unconfirmed; non-decaying 2D weak disorder remains open at length scales >> lambda^{-2}.",
+   "refs": [
+    {
+     "authors": "J. Bourgain",
+     "title": "On random Schroedinger operators on Z^2",
+     "venue": "Discrete Contin. Dyn. Syst. 8 (2002) 1 (volume/year inferred from DOI)",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.3934/DCDS.2002.8.1",
+     "url": "https://portal.mardi4nfdi.de/wiki/Publication:1347780",
+     "verified": true,
+     "note": "Record seen on MaRDI (listed date 27 Feb 2003); abstract not available; volume/pages inferred from DOI"
+    },
+    {
+     "authors": "W. Schlag, C. Shubin, T. Wolff",
+     "title": "Frequency concentration and location lengths for the Anderson model at small disorders",
+     "venue": "J. Anal. Math. 88, 173-220",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1007/BF02786577",
+     "url": "",
+     "verified": true,
+     "note": "Seen: lower bounds lambda^{-2+eta} on localisation length in d=2 (per T. Chen's description)"
+    },
+    {
+     "authors": "T. Chen",
+     "title": "(localisation lengths for Z^2 with decaying random potential; title not confirmed)",
+     "venue": "mp_arc 05-117 / arXiv",
+     "year": 2005,
+     "arxiv": "math-ph/0503064",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Id appeared in search results as a Chen paper; title not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the only rigorous 2D lower bounds on localisation length (lambda^{-2+eta}); these control how long a box can be treated as extended, hence the early-time escape regime, but only for eigenfunctions, not averaged dynamics.",
+   "related_ids": [
+    "s03-bourgain-green-function-estimates",
+    "s04-weak-disorder-2d-open"
+   ],
+   "keywords": [
+    "Z^2",
+    "weak disorder",
+    "localisation length",
+    "a.c. spectrum"
+   ],
+   "extends": "s03-bourgain-green-function-estimates"
+  },
+  {
+   "id": "t1-sigal-soffer-velocity-bounds",
+   "name": "Minimal and maximal velocity estimates (Sigal-Soffer, Hunziker-Sigal-Soffer)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Minimal velocity bounds: wavefunctions with energy support away from thresholds/critical values are asymptotically supported in |x| >= t*sqrt(theta) up to error O(t^{-m}) in norm (Hunziker-Sigal-Soffer, 'Minimal escape velocities'). Maximal speed bounds for Schroedinger operators with Kato potentials need neither decay nor smoothness (Sigal-Soffer 2020). Both are deterministic propagation estimates for fixed H; they are not formulated for the averaged channel, but with uniform-in-disorder constants the maximal speed bound would pass through the average trivially.",
+   "computes": "Bounds on probability inside/outside moving regions",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Schroedinger operators (continuum, N-body); Kato potentials",
+   "rigor": "theorem",
+   "error_control": "Explicit norm error O(t^{-m}) for minimal velocity (HSS); maximal-speed bound constants depend on potential norm. No disorder-averaged version found in search.",
+   "cost": "n/a",
+   "limitations": "Minimal velocity requires spectral localisation away from thresholds and fails for Anderson-localised states; for random potentials constants are not uniform in disorder.",
+   "refs": [
+    {
+     "authors": "W. Hunziker, I. M. Sigal, A. Soffer",
+     "title": "Minimal escape velocities",
+     "venue": "Commun. PDE (journal not confirmed)",
+     "year": 1999,
+     "arxiv": "math-ph/0002013",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv/ar5iv seen; year approximate"
+    },
+    {
+     "authors": "I. M. Sigal, A. Soffer",
+     "title": "Maximal speed of quantum propagation",
+     "venue": "(preprint)",
+     "year": 2020,
+     "arxiv": "2011.04570",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen via ar5iv result; venue not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Maximal-speed bound gives rigorous upper bound on escape from a box of radius R at short times t << R/v_max uniformly over disorder; no useful minimal-velocity statement since Anderson localisation prevents it.",
+   "related_ids": [
+    "s04-ballistic-bound",
+    "s04-zero-velocity-lr"
+   ],
+   "keywords": [
+    "velocity bounds",
+    "propagation estimates",
+    "Sigal-Soffer"
+   ]
+  },
+  {
+   "id": "t1-hierarchical-anderson-results",
+   "name": "Hierarchical Anderson model: localisation, Poisson statistics, RG (Bovier, Molchanov, Kritchevski, von Soosten-Warzel)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Bovier (1990) introduced the RG analysis of the hierarchical Anderson model density of states; Molchanov (1996) proved pure point spectrum for Cauchy-type hierarchical operators (both seen only as secondary citations). Kritchevski proved pure point spectrum for spectral dimension d<=2 (math-ph/0512073) and Poisson eigenvalue statistics at arbitrary disorder for spectral dimension <1 (0710.2582). Von Soosten-Warzel (EJP 2018) establish the phase transition in the ultrametric ensemble with Poisson/localised phase and Rosenzweig-Porter-type characterisation. All results are spectral; I found NO time-resolved (survival probability / return-probability) result for these ensembles.",
+   "computes": "Spectral type, level statistics",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "hierarchical / ultrametric random operators",
+   "rigor": "theorem",
+   "error_control": "Spectral theorems only; no dynamical error bounds found.",
+   "cost": "n/a",
+   "limitations": "No dynamics statements found.",
+   "refs": [
+    {
+     "authors": "A. Bovier",
+     "title": "The density of states in the Anderson model at weak disorder: a renormalization group analysis of the hierarchical model",
+     "venue": "J. Stat. Phys. 59, 745-779",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Seen only as secondary citation in a search result"
+    },
+    {
+     "authors": "S. A. Molchanov",
+     "title": "Hierarchical random matrices and operators. Application to Anderson model",
+     "venue": "Multidimensional Statistical Analysis and Theory of Random Matrices (Bowling Green 1996), 179-194, VSP",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Secondary citation only"
+    },
+    {
+     "authors": "O. Kritchevski",
+     "title": "Spectral localization in the hierarchical Anderson model",
+     "venue": "Proc. AMS (journal unconfirmed)",
+     "year": 2007,
+     "arxiv": "math-ph/0512073",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen: pure point spectrum for spectral dimension d<=2"
+    },
+    {
+     "authors": "O. Kritchevski",
+     "title": "Poisson statistics of eigenvalues in the hierarchical Anderson model",
+     "venue": "Ann. Henri Poincare (journal unconfirmed)",
+     "year": 2008,
+     "arxiv": "0710.2582",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen: Poisson statistics, spectral dimension <1"
+    },
+    {
+     "authors": "P. von Soosten, S. Warzel",
+     "title": "The phase transition in the ultrametric ensemble and local stability of Dyson Brownian motion",
+     "venue": "Electron. J. Probab. 23, paper 70",
+     "year": 2018,
+     "arxiv": "1705.00923",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    }
+   ],
+   "relevance_to_escape_problem": "A tractable model where averaged survival/escape could in principle be computed exactly via the hierarchical structure; no one appears to have done so.",
+   "related_ids": [
+    "s10-hierarchical-anderson",
+    "s10-ultrametric"
+   ],
+   "keywords": [
+    "hierarchical",
+    "ultrametric",
+    "Poisson statistics"
+   ],
+   "extends": "s10-hierarchical-anderson"
+  },
+  {
+   "id": "t1-kritchevski-valko-virag-critical-1d",
+   "name": "Scaling limit of the critical 1D random Schroedinger operator (decaying disorder)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "For 1D discrete Schroedinger operators with critically decaying random potential (~ x^{-1/2}), the transfer-matrix evolution has an SDE scaling limit; eigenvectors are delocalised and eigenvalue statistics near a bulk energy converge to a point process (Sine_beta-type). Follow-ups: Rifkind-Virag on eigenvectors, Nakano on Gbeta level statistics. Spectral, not time-domain.",
+   "computes": "Eigenvalue point process, delocalisation",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "1D critical decaying random potentials",
+   "rigor": "theorem",
+   "error_control": "Spectral limit theorems; no dynamical error control.",
+   "cost": "n/a",
+   "limitations": "1D only.",
+   "refs": [
+    {
+     "authors": "E. Kritchevski, B. Valko, B. Virag",
+     "title": "The scaling limit of the critical one-dimensional random Schroedinger operator",
+     "venue": "Commun. Math. Phys. 314, 775-806",
+     "year": 2012,
+     "arxiv": "1107.3058",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "A. Rifkind, B. Virag",
+     "title": "Eigenvectors of the 1-dimensional critical random Schroedinger operator",
+     "venue": "(journal unconfirmed)",
+     "year": 2016,
+     "arxiv": "1605.00118",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal relevance: shows rigorous delocalisation for decaying disorder; no escape-probability statement.",
+   "related_ids": [
+    "t1-bourgain-z2-weak-disorder-ac"
+   ],
+   "keywords": [
+    "critical",
+    "decaying",
+    "SDE limit"
+   ]
+  },
+  {
+   "id": "t1-decaying-random-potential-localisation",
+   "name": "Decaying random potentials: persistence of localisation and a.c. spectrum (Figotin-Germinet-Klein-Mueller; Denisov)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Figotin-Germinet-Klein-Mueller prove persistence of Anderson and dynamical localisation for (non-positive) random decaying potentials. Denisov's math/0408376 is deterministic (3D, slowly decaying potential, a.c. spectrum and Green function asymptotics) and not a random-potential result, contrary to a frequent conflation. Dynamical localisation statements are expectation-of-sup-over-time bounds on E[ |<x|e^{-itH}|y>| ] type and are the closest rigorous averaged-time-domain results for these models.",
+   "computes": "Dynamical localisation bound in expectation",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong (localised regime)",
+   "systems": "Z^d / R^d with decaying random potentials",
+   "rigor": "theorem",
+   "error_control": "Dynamical localisation bounds of form E[sup_t |<x|e^{-itH}f(H)|y>|] <= C e^{-m|x-y|} (as typically stated; exact form for decaying case not read).",
+   "cost": "n/a",
+   "limitations": "Localised regime only; constants not explicit.",
+   "refs": [
+    {
+     "authors": "A. Figotin, F. Germinet, A. Klein, P. Mueller",
+     "title": "Persistence of Anderson localization in Schroedinger operators with decaying random potentials",
+     "venue": "Ark. Mat. 45 (2007)",
+     "year": 2007,
+     "arxiv": "math-ph/0604020",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen in search result (title and authors from URL/PDF title); journal/year from file name, not fully confirmed"
+    },
+    {
+     "authors": "S. A. Denisov",
+     "title": "Absolutely continuous spectrum of multidimensional Schroedinger operator",
+     "venue": "Int. Math. Res. Not. 2004",
+     "year": 2004,
+     "arxiv": "math/0408376",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen: deterministic 3D slowly decaying potential"
+    }
+   ],
+   "relevance_to_escape_problem": "Localised-regime dynamical-localisation bounds give exponential smallness of escape from a box far beyond the localisation length; weak 2D disorder is not covered quantitatively.",
+   "related_ids": [
+    "s04-fmm-am"
+   ],
+   "keywords": [
+    "dynamical localisation",
+    "decaying potential"
+   ]
+  },
+  {
+   "id": "t1-erdos-hasler-random-magnetic",
+   "name": "Anderson localisation for random magnetic fields and magnetic Laplacians (Erdos-Hasler)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Wegner estimate and localisation at spectral edges when randomness sits in the magnetic field (continuum 2D, and lattice Z^2 with iid fluxes through plaquettes); the DOS is finite throughout the spectrum. Relevant as a randomness type beyond on-site potentials; the approach avoids monotonicity.",
+   "computes": "Wegner estimate, edge localisation",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D magnetic Schroedinger operators, Z^2 random flux",
+   "rigor": "theorem",
+   "error_control": "Spectral; no time-domain bound.",
+   "cost": "n/a",
+   "limitations": "Edge localisation only.",
+   "refs": [
+    {
+     "authors": "L. Erdos, D. Hasler",
+     "title": "Wegner estimate and Anderson localization for random magnetic fields",
+     "venue": "Commun. Math. Phys. (journal unconfirmed)",
+     "year": 2012,
+     "arxiv": "1012.5185",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "L. Erdos, D. Hasler",
+     "title": "Anderson localization for random magnetic Laplacian on Z^2",
+     "venue": "Ann. Henri Poincare (journal unconfirmed)",
+     "year": 2012,
+     "arxiv": "1101.2139",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "L. Erdos, D. Hasler",
+     "title": "Anderson Localization at Band Edges for Random Magnetic Fields",
+     "venue": "J. Stat. Phys. (unconfirmed)",
+     "year": 2011,
+     "arxiv": "1103.3744",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    }
+   ],
+   "relevance_to_escape_problem": "No direct relevance to dynamics; kept so the Erdos-Hasler name is not conflated with the Erdos-Yau kinetic program.",
+   "related_ids": [],
+   "keywords": [
+    "random magnetic field",
+    "Wegner"
+   ]
+  },
+  {
+   "id": "t1-kubo-toyabe-mer-static-bath",
+   "name": "Kubo-Toyabe and Merkulov-Efros-Rosen static-bath central-spin closed forms",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a central spin coupled to a quasi-static (frozen) Gaussian-distributed Overhauser/local field, the disorder-averaged polarisation is the exact Gaussian average of precession: zero-field static Kubo-Toyabe G_z(t) = 1/3 + 2/3(1 - D^2 t^2)exp(-D^2 t^2/2) (D = field width), with a 1/3 non-decaying tail; MER (PRB 65, 205309) apply this frozen-field average to electron spin in quantum dots, giving the same 1/3 residual and Gaussian initial decay. Exact in the strict static limit; corrections arise from bath dynamics (flip-flops, dipolar terms), which are not controlled in closed form.",
+   "computes": "Averaged spin autocorrelation / polarisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "central spin in frozen classical field (Gaussian), quantum dots, muon SR",
+   "rigor": "theorem",
+   "error_control": "Exact in the static-field limit (the average is a Gaussian integral); no bound on corrections from the true quantum bath (MER discuss three relaxation processes qualitatively).",
+   "cost": "O(1) closed form",
+   "limitations": "Valid only if the bath is frozen and field distribution is Gaussian; quantum back-action ignored.",
+   "refs": [
+    {
+     "authors": "I. A. Merkulov, Al. L. Efros, M. Rosen",
+     "title": "Electron spin relaxation by nuclei in semiconductor quantum dots",
+     "venue": "Phys. Rev. B 65, 205309",
+     "year": 2002,
+     "arxiv": "cond-mat/0202271",
+     "doi": "10.1103/PhysRevB.65.205309",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "R. S. Hayano et al.",
+     "title": "Zero- and low-field spin relaxation studied by positive muons",
+     "venue": "Phys. Rev. B 20, 850",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.20.850",
+     "url": "",
+     "verified": true,
+     "note": "Seen; static KT form quoted from a secondary source"
+    },
+    {
+     "authors": "R. Kubo, T. Toyabe",
+     "title": "A stochastic model for low field resonance and relaxation",
+     "venue": "in Magnetic Resonance and Relaxation, ed. R. Blinc, North-Holland",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Cited via secondary lecture notes; not directly seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for exactly averaged dynamics under fully static disorder with an O(1) average over a low-dimensional random parameter.",
+   "related_ids": [
+    "s07-spin-bath-exact-averaging",
+    "s07-kubo-oscillator-static-limit"
+   ],
+   "keywords": [
+    "Kubo-Toyabe",
+    "Overhauser field",
+    "frozen fluctuation"
+   ],
+   "extends": "s07-spin-bath-exact-averaging"
+  },
+  {
+   "id": "t1-dobrovitski-central-spin-numerics",
+   "name": "Numerical central-spin dynamics with spin bath (Dobrovitski et al.)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Dobrovitski, De Raedt, Katsnelson, Harmon study numerically a central system decohered by a spin bath: quantum oscillations outlast decoherence, with slow power-law (not exponential/Gaussian) damping. Melikidze et al. extend to integer vs half-integer central spins (parity effect, longer-lived oscillations for integer spin). These are numerical results, not exact disorder averages.",
+   "computes": "Decay of oscillations, entropy production",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "central spin + spin bath, finite size",
+   "rigor": "numerical-statistical",
+   "error_control": "None (finite-size numerics).",
+   "cost": "Exact diag/time evolution of spin bath",
+   "limitations": "No exact static-bath average found in these papers (my search did not surface one).",
+   "refs": [
+    {
+     "authors": "V. V. Dobrovitski, H. A. De Raedt, M. I. Katsnelson, B. N. Harmon",
+     "title": "Quantum oscillations without quantum coherence",
+     "venue": "Phys. Rev. Lett. (journal unconfirmed)",
+     "year": 2003,
+     "arxiv": "quant-ph/0112053",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "A. Melikidze, V. V. Dobrovitski, H. A. De Raedt, M. I. Katsnelson, B. N. Harmon",
+     "title": "Parity effects in spin decoherence",
+     "venue": "(title not confirmed)",
+     "year": 2004,
+     "arxiv": "quant-ph/0212097",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Id seen in search description; title uncertain"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows power-law tails in averaged central-spin dynamics, a caution for assuming exponential escape.",
+   "related_ids": [
+    "t1-kubo-toyabe-mer-static-bath"
+   ],
+   "keywords": [
+    "central spin",
+    "decoherence",
+    "power law"
+   ]
+  },
+  {
+   "id": "t1-syk-quench-exact-largeN",
+   "name": "SYK quench: exact large-N real-time Kadanoff-Baym dynamics (Eberlein-Kasper-Sachdev-Steinberg)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "After a quench in SYK models, the disorder-averaged two-point function obeys closed Kadanoff-Baym equations at large N (exact in N->infinity because averaging over couplings gives melonic self-energy). Numerics show thermalisation with rate proportional to final temperature; in the large-q limit an exact analytic solution with instantaneous thermalisation exists.",
+   "computes": "Averaged two-point Green function in real time",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "SYK with q-body random couplings, N->infinity",
+   "rigor": "theorem",
+   "error_control": "Exact in the large-N limit; 1/N corrections not addressed in the abstract seen.",
+   "cost": "Numerical solution of KB integro-differential equations; time-stepping cost grows polynomially in time",
+   "limitations": "Needs all-to-all random couplings; no finite-dimensional lattice analogue.",
+   "refs": [
+    {
+     "authors": "A. Eberlein, V. Kasper, S. Sachdev, J. Steinberg",
+     "title": "Quantum quench of the Sachdev-Ye-Kitaev model",
+     "venue": "Phys. Rev. B 96, 205123",
+     "year": 2017,
+     "arxiv": "1706.07803",
+     "doi": "10.1103/PhysRevB.96.205123",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Prototype of exactly closed averaged dynamics; closure relies on mean-field geometry, absent for the 2D lattice.",
+   "related_ids": [
+    "s08-syk-kadanoff-baym",
+    "s12-syk"
+   ],
+   "keywords": [
+    "SYK",
+    "Kadanoff-Baym",
+    "large N"
+   ],
+   "extends": "s08-syk-kadanoff-baym"
+  },
+  {
+   "id": "t1-survival-probability-quantum-chaos-reviews",
+   "name": "Survival-probability phenomenology: power-law decay, correlation hole, timescales (Borgonovi-Izrailev-Santos-Zelevinsky and successors)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Physics Reports review on thermalisation in isolated interacting systems includes the time evolution to equilibrium via strength functions; Torres-Herrera et al. (EPJ ST 2019) argue power-law decay of the survival probability arises from spectral bounds and describe the correlation hole beyond; Lerma-Hernandez et al. give an analytical expression for the entire survival probability in the Dicke model; Das et al. relate it to the spectral form factor. These describe averages over initial states/ensembles or single systems, typically with numerical agreement only.",
+   "computes": "Survival probability, correlation hole",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting many-body, RMT, spin-boson",
+   "rigor": "numerical-statistical",
+   "error_control": "Analytic forms for RMT; numerical validation otherwise; no rigorous bounds.",
+   "cost": "Exact diag of finite systems",
+   "limitations": "Not a disorder-averaged channel in general.",
+   "refs": [
+    {
+     "authors": "F. Borgonovi, F. M. Izrailev, L. F. Santos, V. G. Zelevinsky",
+     "title": "Quantum chaos and thermalization in isolated systems of interacting particles",
+     "venue": "Physics Reports (vol. 626 from memory)",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://consensus.app/papers/details/w:914bb462-86b1-4fe8-a21e-4add0da8a7c0/",
+     "verified": true,
+     "note": "Abstract seen via Consensus; volume/pages not confirmed"
+    },
+    {
+     "authors": "E. J. Torres-Herrera et al.",
+     "title": "Signatures of chaos and thermalization in the dynamics of many-body quantum systems",
+     "venue": "Eur. Phys. J. Special Topics",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen via Consensus"
+    },
+    {
+     "authors": "S. Lerma-Hernandez et al.",
+     "title": "Dynamical signatures of quantum chaos and relaxation time scales in a spin-boson system",
+     "venue": "Phys. Rev. E",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen via Consensus"
+    }
+   ],
+   "relevance_to_escape_problem": "Survival of the initial state, a close cousin of our escape quantity; the power-law decay mechanisms apply to the long-time tail.",
+   "related_ids": [
+    "s10-survival-correlation-hole"
+   ],
+   "keywords": [
+    "survival probability",
+    "correlation hole"
+   ],
+   "extends": "s10-survival-correlation-hole"
+  },
+  {
+   "id": "t1-rmt-open-eigenvector-overlaps",
+   "name": "Non-Hermitian RMT for open systems: eigenvector non-orthogonality and resonance/time-delay statistics (Chalker-Mehlig; Fyodorov-Sommers)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Chalker-Mehlig computed eigenvector overlap statistics for non-Hermitian Ginibre ensembles, relevant for relaxation in open/absorbing systems (nonorthogonality enhances transient response). Fyodorov-Sommers derive statistics of resonance poles, phase shifts and Wigner time delays in chaotic scattering (broken TRS). Both are RMT: they model survival with absorption in a 0D chaotic dot, not disordered lattices.",
+   "computes": "Resonance width/time-delay distributions, survival with leakage",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random-matrix models of open chaotic cavities",
+   "rigor": "theorem",
+   "error_control": "Exact within RMT; no statement for Anderson lattices.",
+   "cost": "Analytic",
+   "limitations": "No error against lattice dynamics.",
+   "refs": [
+    {
+     "authors": "J. T. Chalker, B. Mehlig",
+     "title": "Eigenvector statistics in non-Hermitian random matrix ensembles",
+     "venue": "Phys. Rev. Lett. 81, 3367",
+     "year": 1998,
+     "arxiv": "cond-mat/9809090",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "Y. V. Fyodorov, H.-J. Sommers",
+     "title": "Statistics of resonance poles, phase shifts and time delays in quantum chaotic scattering: random matrix approach for systems with broken time-reversal invariance",
+     "venue": "J. Math. Phys. 38, 1918 (journal ref not fully confirmed)",
+     "year": 1997,
+     "arxiv": "cond-mat/9701037",
+     "doi": "10.1063/1.531919",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Supplies the effective non-Hermitian Hamiltonian picture of absorbing-boundary survival; closed-system escape is not directly equal to it.",
+   "related_ids": [
+    "s11-rmt-open-system-effective-hamiltonian",
+    "s11-rmt-resonance-widths-anderson"
+   ],
+   "keywords": [
+    "dwell time",
+    "Wigner delay",
+    "non-Hermitian"
+   ],
+   "extends": "s11-rmt-open-system-effective-hamiltonian"
+  },
+  {
+   "id": "t1-casati-open-survival-fractal",
+   "name": "Survival probability in open (absorbing) chaotic quantum maps: fractal eigenstates and fluctuations (Casati, Maspero, Shepelyansky, Guarneri, Benenti)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Kicked rotator with absorbing boundaries: longest-lived states live on the classical repeller (Quantum fractal eigenstates, Physica D 131, 1999); survival-probability fluctuations have fractal structure (Casati-Guarneri-Maspero PRL 84, 2000); dynamical localisation changes decay to slow algebraic form (Benenti et al. PRL 87, 2001). Numerical/semi-analytic, models with absorption not the closed escape probability.",
+   "computes": "Survival probability with absorption",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "kicked rotator / quantum maps with absorbing region",
+   "rigor": "numerical-statistical",
+   "error_control": "None.",
+   "cost": "Direct iteration",
+   "limitations": "Quantum maps, not static disorder on lattices.",
+   "refs": [
+    {
+     "authors": "G. Casati, G. Maspero, D. L. Shepelyansky",
+     "title": "Quantum fractal eigenstates",
+     "venue": "Physica D 131, 311-316",
+     "year": 1999,
+     "arxiv": "cond-mat/9710118",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen"
+    },
+    {
+     "authors": "G. Benenti, G. Casati, I. Guarneri, M. Terraneo",
+     "title": "Quantum fractal fluctuations / survival in localised regime",
+     "venue": "Phys. Rev. Lett. 87 (2001)",
+     "year": 2001,
+     "arxiv": "cond-mat/0104450",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Id seen; exact title not confirmed"
+    },
+    {
+     "authors": "G. Casati, I. Guarneri, G. Maspero",
+     "title": "Fractal survival probability fluctuations",
+     "venue": "Phys. Rev. Lett. 84 (2000)",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen in a search snippet only"
+    }
+   ],
+   "relevance_to_escape_problem": "Absorbing survival S_abs(t) is a lower-level cousin: the closed-system probability outside the box includes returned amplitude, so no clean inequality with S_abs is known to me (see frontier).",
+   "related_ids": [
+    "s11-dec-quantum-vs-classical-open-chaotic",
+    "s05-cap-open-boundaries"
+   ],
+   "keywords": [
+    "survival",
+    "absorption",
+    "fractal"
+   ],
+   "extends": "s11-dec-quantum-vs-classical-open-chaotic"
+  },
+  {
+   "id": "t1-cohen-energy-space-rmt-wavepackets",
+   "name": "Cohen-Izrailev-Kottos energy-space wavepacket dynamics, RMT and quantum-classical correspondence",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Applies banded random matrix modelling to energy-space spreading under parametric evolution: crossover from ballistic spreading to saturation, participation ratio, transition probabilities; later work (Kottos-Cohen) examines Loschmidt-echo vs driving-reversal irreversibility. Averages over matrix ensembles, numerical verification. Closest hit for Cohen on disorder-averaged propagators; no exactly solved averaged propagator by Cohen was found.",
+   "computes": "Energy-space survival / spreading",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "banded random matrices, Wigner BRM",
+   "rigor": "numerical-statistical",
+   "error_control": "None stated.",
+   "cost": "",
+   "limitations": "RMT surrogate, not lattice disorder.",
+   "refs": [
+    {
+     "authors": "D. Cohen, F. M. Izrailev, T. Kottos",
+     "title": "Wavepacket dynamics in energy space, RMT and quantum-classical correspondence",
+     "venue": "Phys. Rev. Lett. (unconfirmed)",
+     "year": 2000,
+     "arxiv": "chao-dyn/9909015",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Seen; venue not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Only analogy value.",
+   "related_ids": [
+    "s10-rosenzweig-porter-survival"
+   ],
+   "keywords": [
+    "banded random matrix",
+    "parametric evolution"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "t1-f1",
+   "statement": "I found no rigorous or numerical-controlled disorder-averaged version of Sigal-Soffer minimal/maximal velocity bounds; maximal-speed bounds hold per realisation and transfer to the average trivially only if constants are uniform in the disorder.",
+   "status": "partially-solved",
+   "evidence": "Hunziker-Sigal-Soffer; Sigal-Soffer 2020 (entry t1-sigal-soffer-velocity-bounds)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f2",
+   "statement": "Bal-Pinaud 2006 provides a numerical comparison of RTE and acoustic wave simulations (weak coupling: remarkable agreement; validity probed via fluctuations with small defects), not a bound; no published error estimate of the same type for the lattice Schroedinger averaged channel was found.",
+   "status": "open",
+   "evidence": "Abstract via Consensus (entry t1-bal-pinaud-accuracy-transport)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f3",
+   "statement": "No time-resolved (survival/return probability or wave-packet) results were found for the hierarchical Anderson or ultrametric ensembles; known results are spectral (pure point, Poisson, phase transition).",
+   "status": "open",
+   "evidence": "Entry t1-hierarchical-anderson-results",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f4",
+   "statement": "Bourgain's Z^2 paper: I could not read its abstract; the claim of 'extended-state-like behaviour up to length scales' is unconfirmed. Confirmed context: SSW lower bound lambda^{-2+eta} on localisation length for d=2 non-decaying disorder; Z^2 weak-disorder localisation at all scales and delocalisation beyond lambda^{-2} are open in a quantitative sense.",
+   "status": "open",
+   "evidence": "SSW via Chen's description (entry t1-bourgain-z2-weak-disorder-ac)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f5",
+   "statement": "No result found equating or bounding disorder-averaged survival with an absorbing boundary against the closed-system probability outside a box; the relation is not a simple inequality because amplitude can re-enter the box in the closed system.",
+   "status": "open",
+   "evidence": "Absence from searches (Casati et al., Chalker-Mehlig, Fyodorov-Sommers are RMT/map-level)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f6",
+   "statement": "No paper found on Doron Cohen giving an exactly solvable disorder-averaged propagator; only RMT energy-space wavepacket work. Ludwig-type exactly solvable disordered dynamics not searched.",
+   "status": "open",
+   "evidence": "Search log",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f7",
+   "statement": "Recursion-method (Viswanath-Mueller) applications seen are to thermal many-body correlation functions; no application to disorder-averaged return probabilities with a certified truncation error was found (not exhaustively searched).",
+   "status": "open",
+   "evidence": "Viswanath-Mueller monograph record (Springer LNP 23, 1994, seen)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f8",
+   "statement": "Averaged Wigner/density equations do not close (closure defect); a controlled bound on the defect for the lattice case is not known from what I found.",
+   "status": "open",
+   "evidence": "Coatanhay et al. 2026 (entry t1-wigner-closure-defect)",
+   "year_checked": 2026
+  },
+  {
+   "id": "t1-f9",
+   "statement": "Tzvetkov-Visciglia small-data scattering is deterministic NLS on product spaces; no relevance to disordered lattice dynamics found. Denisov 2004 is deterministic, not random.",
+   "status": "folklore",
+   "evidence": "Searches",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: Bal Pinaud accuracy (bibliographic only; abstract via Consensus)",
+  "WebSearch/Fetch: Bourgain Z^2 (MaRDI record, no abstract)",
+  "SYK quench",
+  "Consensus: Borgonovi review; Bal-Pinaud abstract (two other Consensus queries rate-limited: MER, Chalker-Mehlig, redone with WebSearch)",
+  "MER, Kritchevski/von Soosten-Warzel, Chalker-Mehlig/Fyodorov-Sommers, Viswanath-Mueller",
+  "Sigal-Soffer/Erdos-Hasler, Tzvetkov-Visciglia, Dobrovitski, Cohen",
+  "Erdos-Hasler/Denisov, Casati-Maspero-Shepelyansky, SSW, Kubo-Toyabe/Hayano",
+  "Denisov, Molchanov/Bovier, KVV/hierarchical dynamics",
+  "NOT searched: Ludwig exactly solvable disordered dynamics; random telegraph chains specifically (only existing entry s07-dichotomous-noise-exact); Mirlin review section on open systems; Poisson-potential dynamics; Erdos-Hasler on diffusion (I could only confirm their random-magnetic-field papers); Schomerus-Tworzydlo; Mehlig-Chalker follow-ups; Mueller-Viswanath applications to disorder"
+ ]
+}

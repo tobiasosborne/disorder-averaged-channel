@@ -1,0 +1,124 @@
+\nodehead{c-log}{Logarithmic escape law for exponential and ordinary windows}{accepted}{\nref{c-endpoint}, \nref{c-resolution}, \nref{s-remainder}, \nref{s-coefficient}, \nref{in-fm}, dictionary}
+\units{$\sigma$-units (energies $E,\eta,p,q$ divided by $\sigma$; dimensionless time $s=\sigma t$, $T_\sigma=\sigma T$; $JT=hT_\sigma$)}
+\provenance{REPORT6 \S4, steps 1 to 6, displays (8), (9); \S5, steps 1 and 2; display (A) (lines 130 to 183); summary lines 13 to 21}{REVIEW6, table rows ``\S4.1--3, (8) and the rare-sea estimate'', ``\S4.4--6, cutoffs, (9) and the finite patch'', ``\S5.1 infinite-volume comparison'', ``\S5.2, (A) along every sequence'': ``Correct as written''; \S2, lines 58 to 66. Table row ``Opening summary, explanation of the upper detuning cutoff'': ``Wrong'' (repaired, see the remark \emph{Repair})}{none numerical; constants of the infinite-volume comparison explicit}
+\begin{statement}
+Work in $\sigma$-units, $\widetilde H=\diag(v)-hA$, $v_x$ independent standard Gaussians. For $\eta>0$ and $z=E+\ii\eta$ let $I_\eta(E)$ and $\mathcal P_\eta(x)=2\eta\int_0^\infty\ee^{-2\eta s}p_{s/\sigma}(x)\,\dd s$ be as in \nref{c-endpoint}, and let $\mathcal P_\eta(B_1^c)=\sum_{x\notin B_1}\mathcal P_\eta(x)$, where $B_1$ is the centred $3\times3$ square. Consider any sequence $(h,\eta)$ with
+\begin{gather*}
+ h\to0,\qquad \eta/h\to0\quad(\eta>0\text{ arbitrarily small}),\\
+ U=\min(1,h^2/\eta),\quad L=\log(U/h)\longrightarrow\infty .
+\end{gather*}
+(Then $L\to\infty$ automatically.) Let $\Lambda$ be a fixed finite open (Dirichlet) square containing the centred square of radius two; constants $C_\Lambda$ may depend on $\Lambda$. For the endpoint $x=(2,0)$ let $m=(1,0)$ (the unique common neighbour of $o$ and $x$), $D=\Lambda\setminus\{o,x\}$ and $S=\Lambda\setminus\{o,m,x\}$; $\E_D$ is the expectation over $v_D$. With $\mathcal R=(\widetilde H_S-z)^{-1}$, $b_{iS}=hA_{Si}$, $\vartheta_{ij}=b_{iS}^T\mathcal Rb_{jS}$,
+\[
+ p=v_m-E-\re\vartheta_{mm},\quad q=\eta+\im\vartheta_{mm}\ (\ge\eta),\quad k_i=h+\vartheta_{im}\ (i=o,x),\quad k_{\mathrm{dir}}=\vartheta_{ox}.
+\]
+Let $\mathcal B=\{\min_{j\in S}\abs{v_j-E}\le h^{1/4}\}$.
+
+\emph{(a) Exact elimination.} On $\mathcal B^c$, for $h$ small enough and uniformly in $E,\eta$: $\norm{\mathcal R}\le2h^{-1/4}$, $\vartheta_{ii}=O_\Lambda(h^{7/4})$, $k_i=h+O_\Lambda(h^{7/4})$, $q=\eta(1+\norm{\mathcal Rb_{mS}}^2)=\eta[1+O_\Lambda(h^{3/2})]$, $k_{\mathrm{dir}}=O_\Lambda(h^{4-3/4})$, and, exactly (notation of \nref{c-endpoint}),
+\[
+ g=k_{\mathrm{dir}}+\frac{k_ok_x}{p-\ii q},\quad
+ a_i=\vartheta_{ii}+\frac{k_i^2}{p-\ii q},\quad
+ w_i(m)=\frac{k_i}{p-\ii q},\quad
+ w_i|_S=\mathcal R\bigl(b_{iS}+b_{mS}w_i(m)\bigr). \tag{1}
+\]
+
+\emph{(b) Rare sea.} $\Prob(\mathcal B)\le2\abs{S}Mh^{1/4}$ and $\E_D[\one_{\mathcal B}I_\eta]=o(h^2)$, uniformly in $E$.
+
+\emph{(c) Energy limit.} For every real $E$,
+\[
+ \frac{\E_DI_\eta(E)}{h^2L}\longrightarrow2\pi\rho(E)^3 . \tag{2}
+\]
+Moreover $\E_DI_\eta(E)\le C_\Lambda h^2(1+L)$ uniformly in $E$, also when the Gaussian law of the potentials has variance two (with its own constant).
+
+\emph{(d) Abel law on the square.} $\mathcal P_\eta(\Lambda\setminus B_1)\sim(4/\sqrt3)\,h^2L$, where the four axial endpoints $(\pm2,0),(0,\pm2)$ contribute $2\pi\int\rho^3=1/\sqrt3$ each and every other landing contributes $o(h^2L)$.
+
+\emph{(e) Abel law on the lattice.} On $\Z^2$ along the same sequences, $\mathcal P_\eta(B_1^c)\sim(4/\sqrt3)\,h^2L$, with a spatial error $o(h^2)$, also for windows much longer than $h^{-2}$ in dimensionless time.
+
+\emph{(f) Ordinary window.} Let $P_1$ be the escape outside $B_1$ and $\bar P_1(T)=T^{-1}\int_0^TP_1(t)\,\dd t$. Along \emph{every} sequence $h\downarrow0$, $JT\to\infty$,
+\[
+ \bar P_1(T)\ \sim\ \frac4{\sqrt3}\,h^2\log\bigl(\min\{JT,1/h\}\bigr), \tag{3}
+\]
+including the pre-saturation window and late windows, even when the ratio of the two logarithms has no limit. It resolves only the leading logarithm, not the additive $O(1)$ position or shape of the crossover inside the logarithm, and gives no pointwise-in-time statement.
+\end{statement}
+\begin{proof}
+\step{1}{1} The quantity to compute is $\mathcal P_\eta(B_1^c)=\sum_{x'\notin B_1}\int\E_DI_\eta(E)\,\dd E$.
+\pf \nref{c-endpoint} (3), summed over the landings $x'$ outside $B_1$. Constants of the fixed-square estimates may depend on $\Lambda$; step $\langle1\rangle7$ uses one sufficiently large fixed square for the lattice conclusion. The proof allows every site of $S$ to couple.
+\step{1}{2} Rare off-path energies: $\Prob(\mathcal B)\le2\abs{S}Mh^{1/4}$ and $\E_D[\one_{\mathcal B}I_\eta]=O_\Lambda(h^{1/4}h^2(1+\log(1/h))+h^{9/4})=o(h^2)$ even for extremely slow growth of $L$.
+\step{2}{1} $\Prob(\mathcal B)\le2\abs{S}Mh^{1/4}$ at any $E$.
+\pf Each $\abs{v_j-E}\le h^{1/4}$ has probability at most $2Mh^{1/4}$. Separating this event by its probability alone would be insufficient on the $h^2L$ scale.
+\step{2}{2} The shortest term of the simple-path expansion of $g$ at $z=E+\ii\eta$ is $g_*=h^2/(p-\ii q)$, and every other simple path has at least three hops.
+\pf Exact recursion for $g$ (REPORT2 \S5.1 path identity, \nref{s-coefficient}, valid also in the upper half-plane): the unique length-two term is $h^2G_D(m,m)=h^2/(p-\ii q)$, which already sums the returns from $m$ into the sea (REVIEW6, line 58). Both the shift in $p$ and $q$ are independent of $v_m$.
+\step{2}{3} $\E_D\min(1,\abs{g-g_*})\le C_\Lambda h^{3\beta}=o(h^2)$ with $\beta=3/4$, uniformly in $E,\eta$.
+\pf For $\beta=3/4$, single-site conditional integration gives $\E\abs{v-\zeta}^{-\beta}\le c_\beta=\E\abs{v}^{-\beta}<\infty$, uniformly for complex shifts $\zeta$ independent of $v$ (\nref{in-fm}, \nref{s-remainder}). A length-$n$ term has $n-1$ peeled internal diagonals and numerator $h^n$; for each path the first peeled denominator depends on its own Gaussian through $v_i-\zeta_i$ and the remaining factors depend only on undeleted variables (REVIEW6, line 58). Subadditivity of $\min(1,\cdot)$ and the finite path count give the bound; it follows either by recursively deleting the visited vertex from a row of the resolvent or directly from the path identity of REPORT2 \S5.1, and it remains valid with $\im z>0$ arbitrarily small.
+\step{2}{4} Conditional on $S$, the integral of $\min(1,h^2/\abs{p-\ii q})$ in $v_m$.
+\pf The ranges $\abs{p}\le h^2$, $h^2<\abs{p}\le1$, $\abs{p}>1$ cost at most $2Mh^2$, $4Mh^2\log(1/h)$, $h^2$ respectively. Equation (1) of \nref{c-resolution} bounds $I_\eta$ by a constant times $\min(1,\abs{g})$. Multiplying the capped first moment $O(h^2(1+\log(1/h)))$ by the probability $O_\Lambda(h^{1/4})$ of $\mathcal B$ is valid because the event concerns only the off-axis potentials (REVIEW6, line 58); this gives $\E_D[\one_{\mathcal B}I_\eta]=O_\Lambda(h^{1/4}h^2(1+\log(1/h))+h^{9/4})=o(h^2)$. The same estimates hold for Gaussians of variance two, with their own constants.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Exact elimination off the axis: part (a).
+\pf On $\mathcal B^c$ the Neumann expansion about the diagonal on $S$ gives $\norm{\mathcal R}\le2h^{-1/4}$ for small enough $h$, uniformly in $E,\eta$. Then $\vartheta_{ii}=O_\Lambda(h^{7/4})$, $k_i=h+O_\Lambda(h^{7/4})$ and $q=\eta(1+\norm{\mathcal Rb_{mS}}^2)=\eta[1+O_\Lambda(h^{3/2})]$. An off-axis route from $o$ to $x$ has at least four hops, so $k_{\mathrm{dir}}=O_\Lambda(h^{4-3/4})$, because the resolvent series for that entry starts with at least two hops inside $S$ and three diagonal inverses (REVIEW6, line 58: the Neumann series for the bypass starts after two internal hops, giving $O_\Lambda(h^{13/4})$). Eliminating $m$ last gives exactly (1). The last formula in (1) and the Gram determinant of \nref{c-resolution} retain the wave amplitude carried by the sea.
+\step{1}{4} Both ends of the detuning interval contribute $O_\Lambda(h^2)$.
+\step{2}{1} On $\abs{p}\le h$.
+\pf Use $\sqrt{d_0}\ge\max(1,\abs{k_x/(p-\ii q)})$ in \nref{c-resolution} (1). Thus $\varkappa\le\abs{k_{\mathrm{dir}}}+\abs{k_o}=O_\Lambda(h)$ and the integrated contribution is $O_\Lambda(h^2)$, even at a narrow pole.
+\step{2}{2} On $\abs{p}\ge U$ if $U=1$.
+\pf The linear bound $I_\eta\le C\abs{g}$ (from \nref{c-resolution} (1)) gives an integrated $O_\Lambda(h^2)$; the normalised conditional density gives the same order.
+\step{2}{3} On $\abs{p}\ge U$ if $U=h^2/\eta<1$.
+\pf Use $I_\eta\le C\min(\abs{g},\abs{g}^2/\eta)$. Where the direct term in (1) dominates the mediated one, this costs $O_\Lambda(\abs{k_{\mathrm{dir}}})$ after integration. Otherwise it costs at most $C_\Lambda h^4/(\eta p^2)$, whose $p$-integral is $O_\Lambda(h^4/(\eta U))=O_\Lambda(h^2)$. All integrals are against the conditional Gaussian density of $v_m$. These estimates distinguish the two cutoffs even when the sea has a very close dressed intermediate pole.
+\qedstep{4}
+\pf Steps $\langle4\rangle1$ to $\langle4\rangle3$.
+\step{1}{5} Coefficient in the surviving interval: (2).
+\step{2}{1} Parametrisation.
+\pf For either sign of $p$ write $\abs{p}=he^{uL}=h^{1-u}U^u$, $0<u<1$; $\dd p$ in absolute value is $\abs{p}L\,\dd u$. At each fixed $u$: $h/\abs{p}=\ee^{-uL}\to0$, $\abs{p}/U=\ee^{-(1-u)L}\to0$, $\abs{p}\to0$ (REVIEW6, line 60).
+\step{2}{2} Uniformly on the good off-axis set, (1) gives
+\begin{gather*}
+ \abs{g}\sim h^2/\abs{p},\quad \eta/\abs{g}\to0,\quad \abs{g}\to0,\\ \norm{\mathcal W}\to0,\quad \abs{a_o}+\abs{a_x}\to0 .
+\end{gather*}
+\pf For example $q/\abs{p}\le O(\eta/h)\to0$, $\abs{k_{\mathrm{dir}}}=o(h^2)$, and $\eta\abs{p}/h^2\le\abs{p}/U=\ee^{-(1-u)L}\to0$ (REVIEW6, line 60).
+\step{2}{3} $I_\eta(E)/\abs{g}\to\pi\rho(E)^2$.
+\pf In \nref{c-endpoint} (4) substitute $v_x=\re(z+a_x)+\abs{g}y$. For $y\ne0$: $\abs{r}\to1/\abs{y}$, $\re\zeta\to E$, $\eta D(r)\to0$ and $\abs{r}^2/D(r)\to1/(1+y^2)$. For all $y$ the last ratio is bounded by $1/(1+y^2)$, since $\abs{v_x-z-a_x}\ge\abs{g}\,\abs{y}$ and $D(r)\ge1+\abs{r}^2$. The Poisson convolution is a bounded approximate identity, tending to $\rho(E)$. Dominated convergence gives the claim.
+\step{2}{4} Domination in $u$ and the limit (2).
+\pf The middle-site density $\rho(E+\re\vartheta_{mm}+p)\to\rho(E)$. For domination over $u$, \nref{c-resolution} (1) and (1) above give $\abs{p}I_\eta/h^2\le C_\Lambda$ throughout the interval. Integrate over the off-axis disorder, whose good event has probability tending to one (step $\langle1\rangle2$), and sum both signs of $p$: $\E_DI_\eta(E)/(h^2L)\to2\pi\rho(E)^3$.
+\step{2}{5} Uniform bound and insensitivity.
+\pf The coefficient is insensitive to the additive order-one convention for inverse time, since $L\to\infty$. Steps $\langle1\rangle2$ to $\langle1\rangle5$ also give a uniform-in-$E$ bound $C_\Lambda h^2(1+L)$ for Gaussian variance one or two; in particular (2) is uniform enough for \emph{any} divergent $L$ in the stated regime (one must not first discard a fraction of $\log(1/h)$ when $L$ can be much smaller).
+\qedstep{5}
+\pf Steps $\langle5\rangle1$ to $\langle5\rangle5$.
+\step{1}{6} Energy tails and other endpoints: part (d).
+\step{2}{1} Energy tails.
+\pf The uniform bound of step $\langle1\rangle5$ alone cannot be integrated on the whole energy axis. For $\abs{E}>2$, split the original full disorder integral in \nref{c-endpoint} (3). On $\max_i\abs{v_i}>\abs{E}/2$ compare the joint Gaussian density with variance two: their ratio is at most $2^{\abs{\Lambda}/2}\ee^{-E^2/16}$, so the widened bound makes the scaled tail integrable. On the complement the full diagonal inverse has norm at most $2/\abs{E}$; for $h$ sufficiently small a convergent resolvent hop expansion beginning at graph distance $\delta_x=\dist(o,x)$ bounds the entry in \nref{c-endpoint} (3) by $C_\Lambda h^{\delta_x}/\abs{E}^{\delta_x+1}$. Its contribution is $O_\Lambda(\eta h^{2\delta_x}/\abs{E}^{2\delta_x+2})$.
+\step{2}{2} Endpoints at graph distance $\delta_x\ge3$.
+\pf By \nref{c-resolution} (1) and the simple-path estimate with $\beta=3/4$, they contribute $O_\Lambda(h^{3\beta})$ before energy integration, also for the widened density; the same tail argument gives $o(h^2L)$ after integration.
+\step{2}{3} The fixed square has exactly four distance-two endpoints outside $B_1$, all axial.
+\pf Integration of (2) gives $2\pi\int\rho^3=1/\sqrt3$ per endpoint. This proves the finite-square Abel asymptotic $\mathcal P_\eta(\Lambda\setminus B_1)\sim(4/\sqrt3)h^2L$, including every detour and exterior landing.
+\qedstep{6}
+\pf Steps $\langle6\rangle1$ to $\langle6\rangle3$.
+\step{1}{7} Infinite volume: part (e).
+\step{2}{1} Uniform spatial comparison.
+\pf Use the one-root comparison of \nref{s-remainder} (4), (5) at positive $\eta$, square radius $n=40$, fractional exponent $\beta=1/2$, energy interval $[-K,K]$, $K=h^{-4}$. For a finite retention projection the error on this interval is bounded by
+\[
+ 2KC_hh^{\beta/2}\sqrt{2D_n(8n+4)c_\beta X},\qquad C_h=3M+2h\norm{\rho'}_\infty .
+\]
+The normalised root-column observable is $C_h$-Lipschitz in the truncated column difference capped at one, and the fractional column-difference estimate is uniform in the larger box and $\eta$. In the cited path notation $X=O(1)$, $D_n=O_n(h^{\beta n})$: a path reaching radius $n$ has at least $n$ steps, with at most $4\cdot3^{j-1}$ choices at length $j$. The displayed bound is $O(h^{25/4})$ with these choices (REVIEW6, line 64; the referee confirms). It passes to infinite volume at positive $\eta$ (strong resolvent convergence at fixed $h,\eta>0$).
+\step{2}{2} Omitted energies.
+\pf Use the sum over all landings, which is the convolution of the root spectral measure with $\mathrm{Poi}_\eta$. That measure has expected second moment at most $1+4h^2$. The mass outside $[-K,K]$ after convolution is at most $4(1+4h^2)/K^2+4\eta/(\pi K)$, by splitting at $K/2$. This is $O(K^{-2}+\eta/K)=o(h^2)$ in both volumes.
+\step{2}{3} Conclusion.
+\pf Subtract the retention from one to compare the escape; this compares full exterior populations even in the presence of continuous spectrum. The fixed-square result of step $\langle1\rangle6$ then gives the infinite-lattice Abel law with smaller-order spatial error, even for windows much longer than $h^{-2}$ in dimensionless time. The spatial error is uniform over the allowed joint limit and the comparison square stays fixed (REVIEW6, line 64). The argument on that square is analytic.
+\qedstep{7}
+\pf Steps $\langle7\rangle1$ to $\langle7\rangle3$.
+\step{1}{8} Passage to the ordinary average: part (f).
+\step{2}{1} Abel scale and the leading logarithm.
+\pf Write $T_\sigma=\sigma T$ and $N_h=(4/\sqrt3)h^2\log(\min(hT_\sigma,1/h))$, and take any sequence in (3). For each fixed $c>0$, the Abel result of part (e) at $\eta=c/(2T_\sigma)$ gives $\mathcal P_\eta(B_1^c)/N_h\to1$: indeed $\eta/h=c/(2JT)\to0$, and $L$ differs from $\log(\min(JT,1/h))$ by at most $\abs{\log(2/c)}$, so their ratio tends to one regardless of the relative growth of the two logarithms (REVIEW6, line 66), replacing the argument of a diverging logarithm by a fixed multiple changing it by a bounded amount.
+\step{2}{2} Laplace transforms.
+\pf The positive measures $\dd\mu_h(u)=P_1(Tu)\,\dd u/N_h$ on $u\ge0$ consequently have Laplace transforms tending to $1/c$ at every $c>0$.
+\step{2}{3} Moments.
+\pf Tilt by $\ee^{-u}$ and push forward by $y=\ee^{-u}$ to $[0,1]$. The total masses tend to one and the $k$-th moments tend to $1/(k+1)$, $k=0,1,\ldots$. Polynomial approximation gives convergence to Lebesgue measure on $[0,1]$.
+\step{2}{4} Return to $[0,1]$ in $u$.
+\pf Integrating $y^{-1}\one_{[\ee^{-1},1]}$, bounded on that interval with null discontinuity, recovers $\mu_h([0,1])\to1$. As $\bar P_1(T)=N_h\mu_h([0,1])$, this is (3), with the factor four and the ordinary window starting at zero (REVIEW6, line 66).
+\qedstep{8}
+\pf Steps $\langle8\rangle1$ to $\langle8\rangle4$.
+\qedstep{1}
+\pf Parts (a) to (f) are steps $\langle1\rangle3$, $\langle1\rangle2$, $\langle1\rangle5$, $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The opening summary of REPORT6 explained the upper detuning cutoff by saying that at larger detuning the endpoint transfer takes too long. The referee judges this wrong (REVIEW6, table row ``Opening summary, explanation of the upper detuning cutoff'': ``In the saturated regime the order-one cutoff comes from the potential density, while order-one detunings can still be resolved in time''; \S2, line 62). The replacement: the two cutoffs of step $\langle1\rangle4$ must be distinguished. In the saturated regime $U=1$ the order-one cutoff comes from the finite density of the potential. Example: with $\eta=h^3$ and $p=2$ on the good sea, $\eta/\abs{g}\to0$ although $\abs{p}>U=1$, so that detuning is time-resolved; order-one detunings and beyond contribute no leading logarithm because of the finite detuning density. For $U=h^2/\eta<1$ the large-detuning integral of the mediated part is $O_\Lambda(h^4/(\eta U))=O_\Lambda(h^2)$, and a dominating direct term costs $O_\Lambda(\abs{k_{\mathrm{dir}}})$ (step $\langle4\rangle3$). The statement and proof above contain only the estimates, not the wrong explanation.
+\end{remark}
+\begin{remark}
+\emph{Scope.} REPORT6 (line 19) says that the derivation of (3) ``has not been independently refereed''; REVIEW6 reviews it and finds every step correct as written. The finite-square constants depend on $\Lambda$; the lattice statement uses the fixed comparison squares of step $\langle7\rangle1$ ($n=40$, $K=h^{-4}$, $\beta=1/2$) and is analytic. The law (3) determines only the leading logarithm; it does not fix the additive $O(1)$ position or the shape of the crossover, and it is not a pointwise-in-time statement. The proof of (2) is for the axial endpoint at distance two; higher-distance windows are not covered (see \nref{c-mellin}, \nref{c-open}). The symbol $\delta_x$ is the graph distance (REPORT6 writes $d$), the symbol $d$ of the dictionary being kept for the sup distance.
+\end{remark}

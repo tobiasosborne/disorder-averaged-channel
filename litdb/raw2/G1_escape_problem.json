@@ -1,0 +1,1256 @@
+{
+ "sector": "G1 — escape/survival problem and 2D Anderson time-domain results",
+ "entries": [
+  {
+   "id": "g1-miller-survival-disordered-cavity",
+   "name": "Survival probability of a wave packet in a disordered cavity (nonperturbative field theory)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Miller computes P_s(t), the probability that a wave packet injected into a disordered cavity with a small contact to leads is still inside at time t, by non-perturbative disorder averaging (sigma model / one-mode approximation, optimal fluctuation). Result: exponential decay for t below the Heisenberg time, log-normal decay far beyond it, controlled by the lowest diffusion mode; the escape rate is proportional to the contact size. Independent of dimensionality in the regime considered.",
+   "computes": "disorder-averaged survival probability in an open diffusive cavity (zero-mode / quasi-0D regime)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "open disordered cavities, metallic regime (diffusive, chaotic), not Anderson-localised lattices",
+   "rigor": "controlled-expansion",
+   "error_control": "Optimal-fluctuation and one-mode interpolation; no rigorous bound on the error against the exact average.",
+   "cost": "analytic",
+   "limitations": "Requires well-connected metallic cavity with small absorbing contact; not a localised system; not a bulk-open box in 2D Anderson.",
+   "refs": [
+    {
+     "authors": "D. L. Miller",
+     "title": "The probability for wave packet to remain in a disordered cavity",
+     "venue": "(arXiv preprint; journal not confirmed)",
+     "year": 1998,
+     "arxiv": "cond-mat/9801245",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abs page confirmed: exponential then log-normal decay of survival probability"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest analytic formula for the disorder-averaged 'staying' probability, but for an absorbing contact in the metallic regime, not for a particle released inside a larger lattice.",
+   "related_ids": [
+    "s02-zero-dim-rmt-form-factor",
+    "s11-dec-quantum-vs-classical-open-chaotic",
+    "s11-rmt-open-system-effective-hamiltonian"
+   ],
+   "keywords": [
+    "survival probability",
+    "open cavity",
+    "Heisenberg time",
+    "log-normal"
+   ]
+  },
+  {
+   "id": "g1-dhar-survival-detection-nonhermitian",
+   "name": "Survival probability under repeated projective detection (effective non-Hermitian Hamiltonian)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "A tight-binding particle is projectively measured at interval tau on a set of detection sites; the survival probability (never detected) is obtained from an effective non-Hermitian Hamiltonian with absorbing sites, with exact formulas for several 1D and 2D clean examples. In 1D and 2D the survival probability decays as a power law with exponent depending on the starting site. The authors link the scheme to a large absorbing potential on the detection sites, which is the lattice analogue of an absorbing boundary around a region.",
+   "computes": "survival probability and first-detection probability of a lattice particle (clean lattices; no disorder averaging)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "clean 1D/2D tight-binding lattices; non-Hermitian absorbing-site formulation",
+   "rigor": "theorem",
+   "error_control": "Exact/perturbative analytic formulas agree with numerics; no disorder.",
+   "cost": "exact diagonalisation / small matrix",
+   "limitations": "No disorder; absorbing target is a small set of sites, not the complement of a box.",
+   "refs": [
+    {
+     "authors": "S. Dhar, S. Dasgupta, A. Dhar, D. Sen",
+     "title": "Detection of a quantum particle on a lattice under repeated projective measurements",
+     "venue": "Phys. Rev. A 91, 062115",
+     "year": 2015,
+     "arxiv": "1410.8701",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Supplies the mapping 'escape/survival with absorbing sites = non-Hermitian H with imaginary potential'; the disorder-averaged version is untouched.",
+   "related_ids": [
+    "g1-friedman-first-detection",
+    "s05-cap-open-boundaries"
+   ],
+   "keywords": [
+    "survival probability",
+    "first detection",
+    "absorbing potential",
+    "2D lattice"
+   ]
+  },
+  {
+   "id": "g1-friedman-first-detection",
+   "name": "Quantum first-detection time: renewal equation for stroboscopically monitored lattice walks",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Friedman-Kessler-Barkai derive a quantum renewal equation linking first-detection statistics (detector at one site, sampled every tau) to the unmonitored Schrodinger amplitude. Findings: Zeno effect, revivals, optimal detection on rings; on an unbounded 1D walk P(first detection at t) ~ t^-3 with oscillations. Disorder enters only through the unmonitored propagator, so averaging over disorder is not commuting with the renewal structure (nonlinear in the propagator).",
+   "computes": "first-detection probability density and survival probability for lattice walks (clean)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "clean lattices (rings, line); extensions to graphs",
+   "rigor": "theorem",
+   "error_control": "Exact renewal equation; no approximation.",
+   "cost": "generating-function / numerical",
+   "limitations": "No disorder average; first-detection functional is nonlinear in the evolution so not covered by averaging the channel.",
+   "refs": [
+    {
+     "authors": "H. Friedman, D. A. Kessler, E. Barkai",
+     "title": "Quantum walks: the first detected passage time problem",
+     "venue": "Phys. Rev. E 95, 032141",
+     "year": 2017,
+     "arxiv": "1611.05676",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed; extended version of arXiv:1603.02046"
+    },
+    {
+     "authors": "Liu, Yin, Ziegler, Barkai (authors as recalled from search listing)",
+     "title": "Mean first detected transition time of quantum walks (title not confirmed)",
+     "venue": "Phys. Rev. Research 2, 033113",
+     "year": 2020,
+     "arxiv": "2001.00231",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id and venue seen in a search listing; title/authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "A different (measurement-based) notion of escape; useful negative contrast: the unmonitored averaged channel is linear, first-detection is not.",
+   "related_ids": [
+    "g1-dhar-survival-detection-nonhermitian",
+    "g1-thiel-dark-states-disorder"
+   ],
+   "keywords": [
+    "first passage",
+    "quantum renewal",
+    "Zeno"
+   ]
+  },
+  {
+   "id": "g1-thiel-dark-states-disorder",
+   "name": "Total detection probability with disorder: dark states and perfect detection",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "For finite graphs/discrete spectra the total probability P_det of eventual detection in a target state under stroboscopic monitoring is given by an eigenstate formula independent of tau; symmetry-degenerate (dark) states reduce it, whereas disorder in the Hamiltonian can produce P_det = 1. Upper bound in terms of the number of detection-equivalent states. Extension to infinite systems (line) gives tau-dependent P_det < 1/2. This is the only first-detection result found that involves Hamiltonian disorder, and it is for fixed realisations.",
+   "computes": "eventual detection probability (infinite-time limit) for fixed finite Hamiltonian",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite graphs with generic/disordered spectrum; line",
+   "rigor": "theorem",
+   "error_control": "Exact formula in eigenbasis; no disorder-averaged statement.",
+   "cost": "diagonalisation",
+   "limitations": "Does not average over disorder or treat time-dependence of detection.",
+   "refs": [
+    {
+     "authors": "F. Thiel, I. Mualem, D. Meidan, E. Barkai, D. A. Kessler",
+     "title": "Dark states of quantum search cause imperfect detection",
+     "venue": "(journal not confirmed)",
+     "year": 2019,
+     "arxiv": "1906.08112",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows that first-detection with disorder has only static (t -> infinity, fixed sample) results; the time-resolved averaged version is open.",
+   "related_ids": [
+    "g1-friedman-first-detection"
+   ],
+   "keywords": [
+    "dark states",
+    "disorder",
+    "perfect detection"
+   ]
+  },
+  {
+   "id": "g1-ketzmerick-correlation-dimension-dynamics",
+   "name": "Temporal autocorrelation / return probability exponent = spectral generalised dimension (Ketzmerick-Petschel-Geisel; Barbaroux-Combes-Montcho; Last; Holschneider)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "The time-averaged return probability / temporal autocorrelation C(t) = (1/t) int_0^t |<psi|e^{-isH}|psi>|^2 ds of a state with spectral measure mu decays as t^{-D2~}, where D2~ is the correlation dimension of mu (Ketzmerick et al. 1992 conjecture, tested for Cantor spectra). Rigorous: Last, Barbaroux-Combes-Montcho and Holschneider prove inequalities between the Hausdorff/correlation dimensions of mu and the power-law rates of time-averaged return probability and moments of the position operator, usually as liminf/limsup statements only. For Anderson localised (pure point) spectrum C(t) tends to a positive constant (sum of squared weights), so the interesting regime is critical / singular-continuous.",
+   "computes": "time-averaged survival amplitude for fixed spectral measure; statements about moments",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "general self-adjoint operators; Cantor/quasiperiodic and critical Anderson models",
+   "rigor": "theorem",
+   "error_control": "Rigorous two-sided relations only between exponents (dimensions) and asymptotic rates; no pre-asymptotic error bound.",
+   "cost": "none (analytic)",
+   "limitations": "Time-averaged, exponent-level only; nothing about disorder-averaged 2D localised case; for pure-point spectra gives only the trivial limit.",
+   "refs": [
+    {
+     "authors": "R. Ketzmerick, K. Kruse, F. Steiner, T. Geisel",
+     "title": "What determines the spreading of a wave packet?",
+     "venue": "Phys. Rev. Lett. 79, 1959",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "R. Ketzmerick, G. Petschel, T. Geisel",
+     "title": "Slow decay of temporal correlations in quantum systems with Cantor spectra",
+     "venue": "Phys. Rev. Lett. 69, 695",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.69.695",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevLett.69.695",
+     "verified": true,
+     "note": "search hit: C(t) decays algebraically with exponent set by generalised dimension of spectral measure"
+    },
+    {
+     "authors": "J.-M. Barbaroux, J.-M. Combes, R. Montcho",
+     "title": "Remarks on the relation between quantum dynamics and fractal spectra",
+     "venue": "J. Math. Anal. Appl. 213, 698",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://web.ma.utexas.edu/mp_arc/a/96-294",
+     "verified": true,
+     "note": "mp_arc 96-294 listing + HAL record seen; abstract not read"
+    },
+    {
+     "authors": "Y. Last",
+     "title": "Quantum dynamics and decompositions of singular continuous spectra",
+     "venue": "J. Funct. Anal. 142, 406",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "M. Holschneider",
+     "title": "Fractal wavelet dimensions and localization",
+     "venue": "Commun. Math. Phys. 160, 457",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the framework (spectral measure of the initial state decides return/escape rates) but is time-averaged and exponent-level; no statement about averaged escape from a box in the localised 2D regime.",
+   "related_ids": [
+    "g1-huckestein-schweitzer-d2-return",
+    "g1-mott-formula-rigorous"
+   ],
+   "keywords": [
+    "return probability",
+    "correlation dimension",
+    "autocorrelation",
+    "Cantor spectrum",
+    "moments of position operator"
+   ],
+   "extends": "s04-guarneri-last"
+  },
+  {
+   "id": "g1-huckestein-schweitzer-d2-return",
+   "name": "Critical return probability p(t) ~ t^{-D2/d} and moment growth t^{k/d} from scaling (Huckestein-Schweitzer; Huckestein-Klesse; Ohtsuki-Kawarabayashi)",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "At a mobility edge / quantum Hall critical point the disorder-averaged return probability decays as t^{-D2/d} (spectral correlation dimension D2~ = D2/d relation), moments of the packet grow as t^{k/d}, and the density has a power-law profile at short distance/long time. Verified numerically on 2D tight-binding Hall models and network models (unitary evolution operators), exponent D2/2 = 0.76 +- 0.03 vs. 0.81 +- 0.02 from the earlier PRL. Not a statement about the 2D Anderson model at weak/ordinary disorder, where states are localised.",
+   "computes": "averaged return probability, moments, density profile at criticality",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "2D quantum Hall tight-binding, network models, 3D Anderson transition",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical errors on fitted exponents only (quoted +-0.03 level); no rigorous bound.",
+   "cost": "time evolution on large lattices",
+   "limitations": "Critical only; extrapolation to localised phase needs a crossover length.",
+   "refs": [
+    {
+     "authors": "B. Huckestein, L. Schweitzer",
+     "title": "Relation between the correlation dimensions of multifractal wave functions and spectral measures in integer quantum Hall systems",
+     "venue": "Phys. Rev. Lett. 72, 713",
+     "year": 1994,
+     "arxiv": "cond-mat/9401058",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    },
+    {
+     "authors": "B. Huckestein, R. Klesse",
+     "title": "Wave-packet dynamics at the mobility edge in two- and three-dimensional systems",
+     "venue": "Phys. Rev. B 59, 9714",
+     "year": 1999,
+     "arxiv": "cond-mat/9805038",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    },
+    {
+     "authors": "T. Ohtsuki, T. Kawarabayashi",
+     "title": "Anomalous diffusion at the Anderson transitions",
+     "venue": "J. Phys. Soc. Jpn. 66, 314",
+     "year": 1997,
+     "arxiv": "cond-mat/9701013",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in a search listing; authors/venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Defines the critical-point analogue of the benchmark observable; contrast case.",
+   "related_ids": [
+    "g1-ketzmerick-correlation-dimension-dynamics"
+   ],
+   "keywords": [
+    "multifractal",
+    "return probability",
+    "quantum Hall",
+    "mobility edge"
+   ],
+   "extends": "s02-multifractal-wavepacket-dynamics"
+  },
+  {
+   "id": "g1-mott-formula-rigorous",
+   "name": "Rigorous Mott formula for the ac-conductivity in the localised Anderson model (Klein-Lenoble-Muller)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "In the Anderson-localisation regime (Fermi energy where Aizenman-Molchanov / MSA localisation holds) the disorder-averaged ac-conductivity at small frequency nu is bounded by C nu^2 (log 1/nu)^{d+2}; Mott's prediction is nu^2 (log 1/nu)^{d+1}. The proof uses a Kubo formula for a 'conductivity measure' and the Mott resonance mechanism (pairs of localised states at distance ~ log(1/nu)). Since sigma(nu) is the Fourier transform of a disorder-averaged current-current time correlator, this is the only rigorous quantitative statement on the long-time tail of an averaged time-domain correlator in the localised phase (power law/log corrections), but only for the current correlator, not for density or box-escape probabilities.",
+   "computes": "low-frequency ac conductivity (Fourier transform of averaged current autocorrelation)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Anderson model on Z^d, any d, in the proven localisation regime",
+   "rigor": "theorem",
+   "error_control": "Upper bound C nu^2 (log 1/nu)^{d+2} with a gap of exactly one log power to the heuristic Mott value (d+1).",
+   "cost": "none (analytic)",
+   "limitations": "Frequency domain; localisation regime assumed (strong disorder/band edges); Fourier inversion to time-domain pointwise bounds not carried out; d+2 vs d+1 gap open.",
+   "refs": [
+    {
+     "authors": "A. Klein, O. Lenoble, P. Muller",
+     "title": "On Mott's formula for the ac-conductivity in the Anderson model",
+     "venue": "Ann. of Math. (2) 166, 549-577 (arXiv lists 551-579)",
+     "year": 2007,
+     "arxiv": "math-ph/0508007",
+     "doi": "10.4007/annals.2007.166.549",
+     "url": "",
+     "verified": true,
+     "note": "abs page and Annals listing seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Averaged density/current correlators in the localised phase have long-time tails governed by Mott resonances; this is the template for a rigorous error term in the approach to saturation of averaged escape probabilities, but no density version exists.",
+   "related_ids": [
+    "g1-mott-hybridization-heuristic"
+   ],
+   "keywords": [
+    "Mott formula",
+    "ac conductivity",
+    "Kubo",
+    "resonances"
+   ]
+  },
+  {
+   "id": "g1-mott-hybridization-heuristic",
+   "name": "Mott resonance / hybridisation picture and heuristic derivations of low-frequency response (Mott; Berezinskii; Kirsch-Lenoble-Pastur; Ivanov-Skvortsov-Ostrovsky-Fominov)",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Mott (1968) argued that low-frequency absorption comes from pairs of localised states hybridised at distance ~ xi ln(1/omega), giving sigma ~ omega^2 ln^{d+1}(1/omega) (d+1: d from pair position, 1 from the range). Berezinskii derived the 1D formula by diagram technique. Kirsch-Lenoble-Pastur derive the formula and asymptotics of two-point correlators of eigenfunctions at close energies under the hypothesis of deep random wells (strong localisation). Ivanov et al. show that the hybridisation picture gives quantitatively exact asymptotics (1D and quasi-1D) when wave-function tails and hybridisation matrix elements are log-normally distributed; they compute close-energy DOS correlations and the leading corrections to the low-frequency response. A 2025 arXiv paper (2512.23240) proposes a localisation-landscape generalisation of the Mott-Berezinskii formula.",
+   "computes": "low-frequency dynamic response, close-energy eigenfunction correlators; by Fourier transform the long-time approach to the stationary averaged density correlator",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "1D, quasi-1D (exact); strong localisation any d (heuristic)",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact asymptotics in 1D/quasi-1D (Berezinskii; Ivanov et al.); heuristic, assumption-based in d>=2; one-log-power gap to rigorous bound in d>=1 (see KLM).",
+   "cost": "analytic",
+   "limitations": "Not proven in d>=2; no pre-asymptotic corrections; time-domain translation not worked out.",
+   "refs": [
+    {
+     "authors": "N. F. Mott",
+     "title": "Conduction in non-crystalline systems IX. The minimum metallic conductivity / ac conductivity (title not pinned down)",
+     "venue": "Philos. Mag. (1968)",
+     "year": 1968,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; precise title not confirmed"
+    },
+    {
+     "authors": "V. L. Berezinskii",
+     "title": "Kinetics of a quantum particle in a one-dimensional random potential",
+     "venue": "Zh. Eksp. Teor. Fiz. 65, 1251 (Sov. Phys. JETP 38, 620 (1974))",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "W. Kirsch, O. Lenoble, L. Pastur",
+     "title": "On the Mott formula for the ac conductivity and binary correlators in the strong localization regime of disordered systems",
+     "venue": "J. Phys. A 36, 12157",
+     "year": 2003,
+     "arxiv": "math-ph/0307034",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen (title as recalled; matches search hit)"
+    },
+    {
+     "authors": "D. A. Ivanov, M. A. Skvortsov, P. M. Ostrovsky, Ya. V. Fominov",
+     "title": "Hybridization of wave functions in one-dimensional localization",
+     "venue": "Phys. Rev. B 85",
+     "year": 2012,
+     "arxiv": "1111.0339",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Localization-landscape generalized Mott-Berezinskii formula",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2512.23240",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in a search listing only"
+    }
+   ],
+   "relevance_to_escape_problem": "Heuristic route to the late-time correction of averaged localised dynamics, e.g. ln^{d+1}-type approach of averaged correlators to their t = infinity limit.",
+   "related_ids": [
+    "g1-mott-formula-rigorous"
+   ],
+   "keywords": [
+    "Mott",
+    "Berezinskii",
+    "hybridisation",
+    "ln^{d+1}"
+   ],
+   "extends": "s10-berezinskii"
+  },
+  {
+   "id": "g1-altland-kicked-rotor-return",
+   "name": "Diagrammatic time-dependent return probability and weak-localisation correction (Altland; Tian-Kamenev-Larkin)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For the kicked rotor mapped to a quasi-1D/ d-dimensional Anderson problem, Altland computes the return probability P(t): classical diffusive at short times, saturating at a constant at large t (probability conservation + localisation). Tian-Kamenev-Larkin give the weak dynamical localisation correction delta<l^2(t)> = 2 D_cl t (1 - 0.75 sqrt(t/t_L)) (one loop, Altland) and an Ehrenfest-time delay (no correction for t < 4 t_E). This is an explicit time-resolved averaged-return/MSD formula with a controlled expansion parameter t/t_L, but for the kicked-rotor ensemble.",
+   "computes": "averaged return probability and mean-square displacement vs t, one-loop weak-localisation correction",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "kicked rotor / quasi-1D; cf. 2D via atomic kicked rotor experiments",
+   "rigor": "controlled-expansion",
+   "error_control": "One-loop (leading in t/t_L); two-loop terms only partially known; no rigorous remainder.",
+   "cost": "analytic",
+   "limitations": "Specific to kicked rotor/quasi-1D; 2D Anderson lattice requires lattice-level diffusion constant and cutoffs.",
+   "refs": [
+    {
+     "authors": "A. Altland",
+     "title": "Diagrammatic approach to Anderson localization in the quantum kicked rotor (title as recalled)",
+     "venue": "Phys. Rev. Lett. 71, 69",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://boulderschool.yale.edu/sites/default/files/files/PhysRevLett_71_69.pdf",
+     "verified": false,
+     "note": "PRL 71, 69 pdf listed in search; title/authorship not read"
+    },
+    {
+     "authors": "C. Tian, A. Kamenev, A. Larkin",
+     "title": "Weak dynamical localization in periodically kicked cold atomic gases",
+     "venue": "Phys. Rev. B 72, 045108",
+     "year": 2005,
+     "arxiv": "cond-mat/0412259",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id and PRB reference seen in search listing; title as recalled"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Experimental observation of two-dimensional Anderson localization with the atomic kicked rotor",
+     "venue": "(Phys. Rev. Lett. 2015 recalled)",
+     "year": 2015,
+     "arxiv": "1504.04987",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search listing; reports log-size weak-localisation correction"
+    }
+   ],
+   "relevance_to_escape_problem": "Best available analytic closed form for the time-dependence of averaged return/MSD with a weak-localisation correction in a 2D-type setting.",
+   "related_ids": [
+    "s01-wl-time-domain",
+    "s02-weak-localization-time-domain"
+   ],
+   "keywords": [
+    "kicked rotor",
+    "weak localisation",
+    "one-loop",
+    "t_L"
+   ]
+  },
+  {
+   "id": "g1-visuri-impurity-return-localization-length",
+   "name": "Long-time return probability of an impurity hybridised with a disordered lattice as a probe of localisation length",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Visuri-Berthod-Giamarchi study the occupation of an impurity level coupled to disordered lattices: the long-time average (return probability) vanishes for extended states unless bound states form, and for localised eigenstates is non-zero because of their finite extent; exact diagonalisation suggests it indicates the localisation length for weak hybridisation and disorder.",
+   "computes": "infinite-time (diagonal-ensemble-type) average of the return probability, disorder averaged",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D/2D lattices with impurity",
+   "rigor": "numerical-statistical",
+   "error_control": "ED statistics only; no bound.",
+   "cost": "exact diagonalisation",
+   "limitations": "t = infinity value only; no time dependence of the approach.",
+   "refs": [
+    {
+     "authors": "A.-M. Visuri, C. Berthod, T. Giamarchi",
+     "title": "Impurity coupled to a lattice with disorder",
+     "venue": "Phys. Rev. A 98, 053607",
+     "year": 2018,
+     "arxiv": "1807.07744",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a direct handle on the stationary (t -> infinity) escape/return value via eigenstate extents.",
+   "related_ids": [
+    "s05-diagonal-ensemble"
+   ],
+   "keywords": [
+    "return probability",
+    "diagonal ensemble",
+    "impurity"
+   ]
+  },
+  {
+   "id": "g1-mu-lemarie-2d-wavepacket-kpz",
+   "name": "Large-scale 2D Anderson wave-packet numerics: density profile, MSD saturation, KPZ fluctuations and glassy properties",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Izem-Georgeot-Gong-Lemarie-Mu (and earlier Mu-Gong-Lemarie; Lemarie) propagate wave packets on up to 512 x 512 2D Anderson lattices for t of order 10^3 at strong disorder (W > 18): MSD grows (transient ballistic/diffusive) and then saturates well below system size; the mean density profile is exponential, with a stretched-exponential correction, while fluctuations of ln density follow (1+1)D KPZ statistics (exponent 1/3, Tracy-Widom, roughness 2/3) via a directed-polymer picture; eigenstates show pinning/avalanche/chaos. These are the most recent large-scale time-resolved 2D Anderson results found.",
+   "computes": "typical/average density profile of long-time wave packets and its fluctuations; MSD vs t",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "2D Anderson, box disorder, W > ~18 for saturation within t ~ 10^3",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical statistics only (finite-size/finite-time scaling); no a priori bound.",
+   "cost": "large 2D time evolution (GPU-scale)",
+   "limitations": "Weak disorder not accessible (xi exponentially large); focus is on fluctuations of the profile, not on the box-escape probability.",
+   "refs": [
+    {
+     "authors": "S. Mu, J. Gong, G. Lemarie",
+     "title": "Kardar-Parisi-Zhang physics in the density fluctuations of localized two-dimensional wave packets",
+     "venue": "Phys. Rev. Lett. 132, 046301",
+     "year": 2024,
+     "arxiv": "2306.08272",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed; PRL ref as seen in search"
+    },
+    {
+     "authors": "N. Izem, B. Georgeot, J. Gong, G. Lemarie, S. Mu",
+     "title": "Kardar-Parisi-Zhang and glassy properties in 2D Anderson localization: eigenstates and wave packets",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2512.12085",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen in search result"
+    },
+    {
+     "authors": "G. Lemarie",
+     "title": "Glassy properties of Anderson localization: pinning, avalanches and chaos",
+     "venue": "Phys. Rev. Lett. 122, 030401",
+     "year": 2019,
+     "arxiv": "1809.02329",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs seen via search listing"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct time-resolved 2D data exist for the profile and MSD, but nobody extracts the averaged probability outside a fixed box vs t.",
+   "related_ids": [
+    "s05-anderson-2d-wavepacket"
+   ],
+   "keywords": [
+    "2D Anderson",
+    "wave packet",
+    "KPZ",
+    "MSD saturation"
+   ]
+  },
+  {
+   "id": "g1-shamailov-2d-landscape-expansion",
+   "name": "2D Anderson localisation: landscape theory, ED and time-dependent expansion simulations",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Shamailov-Brown-Haase-Hoogerland test localisation-landscape estimates of localisation lengths against ED for 2D point-scatterer disorder, examine expanding wave packets, a transmission experiment, 1D-2D crossover, link between discrete and continuous 2D models, and refute a predicted mobility edge using time-evolution simulations.",
+   "computes": "localisation length estimates; expanding wave-packet profiles",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D continuum point scatterers; lattice link",
+   "rigor": "numerical-statistical",
+   "error_control": "Comparison with ED; no bounds.",
+   "cost": "time-dependent simulation + ED",
+   "limitations": "Continuum point-scatterer model, not box-disorder lattice.",
+   "refs": [
+    {
+     "authors": "S. S. Shamailov, D. J. Brown, T. A. Haase, M. D. Hoogerland",
+     "title": "Anderson localisation in two dimensions: insights from Localisation Landscape Theory, exact diagonalisation, and time-dependent simulations",
+     "venue": "(journal not confirmed)",
+     "year": 2020,
+     "arxiv": "2003.00149",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Expanding 2D packets and discrete-continuum correspondences; useful for calibration.",
+   "related_ids": [
+    "s06-landscape"
+   ],
+   "keywords": [
+    "expansion",
+    "landscape",
+    "2D"
+   ]
+  },
+  {
+   "id": "g1-kuhn-delande-2d-speckle-diffusion",
+   "name": "Diffusion constant and weak localisation of matter waves in 2D speckle (Kuhn et al.; Delande-Orso)",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "Kuhn-Miniatura-Delande-Sigwarth-Muller derive the (Boltzmann) diffusion constant of matter waves in 2D disordered optical potentials as a function of microscopic parameters, estimate weak-localisation corrections and the localisation length (strong localisation experimentally accessible); Delande-Orso locate the 3D mobility edge numerically (transfer matrix). Together with Skipetrov et al. (3D BEC expansion with a self-consistent theory; localised density ~ power law rather than exponential) this gives the quantitative 'D(W), xi(W)' numbers for speckle-type, not box, disorder.",
+   "computes": "Boltzmann diffusion constant, mean free path, localisation length vs disorder parameters",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "2D/3D continuum speckle",
+   "rigor": "controlled-expansion",
+   "error_control": "Born/self-consistent estimates; not controlled against exact average.",
+   "cost": "analytic",
+   "limitations": "Continuum speckle; not square-lattice box disorder.",
+   "refs": [
+    {
+     "authors": "K. Kuhn, C. Miniatura, D. Delande, O. Sigwarth, C. A. Muller",
+     "title": "Localization of matter waves in two-dimensional disordered optical potentials",
+     "venue": "Phys. Rev. Lett. 95, 250403",
+     "year": 2005,
+     "arxiv": "cond-mat/0506371",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "search records confirm authors/venue"
+    },
+    {
+     "authors": "(authors recalled: Kuhn, Miniatura, Delande, Sigwarth, Muller)",
+     "title": "Coherent matter wave transport in speckle potentials",
+     "venue": "New J. Phys. 9, 161 (recalled)",
+     "year": 2007,
+     "arxiv": "cond-mat/0702183",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title/arXiv id seen in search"
+    },
+    {
+     "authors": "D. Delande, G. Orso",
+     "title": "Mobility edge for cold atoms in laser speckle potentials",
+     "venue": "Phys. Rev. Lett. 113, 060601",
+     "year": 2014,
+     "arxiv": "1403.3821",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id and journal ref seen in search results"
+    },
+    {
+     "authors": "S. E. Skipetrov, A. Minguzzi, B. A. van Tiggelen, B. Shapiro",
+     "title": "Anderson localization of a Bose-Einstein condensate in a 3D random potential",
+     "venue": "Phys. Rev. Lett. 100, 165301",
+     "year": 2008,
+     "arxiv": "0801.3631",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Numbers for D and xi for the nearest well-studied 2D disorder; shows the escape-problem parameter xi is exponentially large at weak disorder.",
+   "related_ids": [
+    "s11-expansion-bec-theory",
+    "s11-spectral-function-energy-resolved"
+   ],
+   "keywords": [
+    "speckle",
+    "diffusion constant",
+    "2D",
+    "Boltzmann"
+   ]
+  },
+  {
+   "id": "g1-lattice-2d-xi-and-D-numbers",
+   "name": "Tabulated/numerical localisation length xi(W) and diffusion constant D(W) for the 2D square-lattice Anderson model",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Transfer-matrix (MacKinnon-Kramer, Schreiber-Ottomeier, Kramer-MacKinnon review) give xi(W, E) for strips of width up to ~10^2; in 2D the band-centre ln xi scales as 1/W^2 (non-universal constants), i.e. exponentially large at weak disorder. Time evolution on 512 x 512 lattices extracts D from <r^2> = 2Dt (Markos lecture notes) at weak disorder. Papers recorded here are sources of numbers, not methods with error control; precise tabulated values were NOT retrieved in this sweep and must be pulled from the originals.",
+   "computes": "xi(W), D(W) numerical values",
+   "time_domain": "static-only",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D square lattice, box disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error of transfer-matrix (~1% typical, quoted in original papers; not verified here).",
+   "cost": "transfer matrix O(L^3 per length)",
+   "limitations": "Extrapolation to W small needs exp(c/W^2) formula whose constants are non-universal.",
+   "refs": [
+    {
+     "authors": "P. Markos",
+     "title": "Numerical analysis of the Anderson localization",
+     "venue": "Acta Phys. Slovaca 56, 561 (recalled)",
+     "year": 2006,
+     "arxiv": "cond-mat/0609580",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title and arXiv id seen; authorship/venue from memory"
+    },
+    {
+     "authors": "A. MacKinnon, B. Kramer",
+     "title": "One-parameter scaling of localization length and conductance in disordered systems",
+     "venue": "Phys. Rev. Lett. 47, 1546",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "B. Kramer, A. MacKinnon",
+     "title": "Localization: theory and experiment",
+     "venue": "Rep. Prog. Phys. 56, 1469",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "M. Schreiber, M. Ottomeier",
+     "title": "Localization of electronic states in 2D disordered systems",
+     "venue": "J. Phys.: Condens. Matter 4, 1959 (recalled)",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "P. A. Lee, T. V. Ramakrishnan",
+     "title": "Disordered electronic systems",
+     "venue": "Rev. Mod. Phys. 57, 287",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "pdf listed in search; details from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the length scales (mean free path l, xi ~ l exp(pi k l /2)-type) that fix the time scales of the benchmark; at weak W the box is smaller than xi so the escape probability follows diffusion for a long time.",
+   "related_ids": [
+    "s05-transfer-matrix-scaling"
+   ],
+   "keywords": [
+    "localisation length",
+    "diffusion constant",
+    "transfer matrix",
+    "2D"
+   ],
+   "extends": "s05-transfer-matrix-scaling"
+  },
+  {
+   "id": "g1-poepperl-memory-power-law-tails",
+   "name": "Memory effects: power-law relaxation tails in weakly localising 2D disordered systems",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Poepperl-Gornyi-Mirlin show that coupling between slow (diffusive) and fast modes yields a power-law decay of the even-odd density-wave imbalance in delocalised disordered 1D/2D systems with an exponent set by the transport law (diffusive/subdiffusive) and dimension, related to the density response function; numerics in 2D in the weak-localisation regime support it. Relevant as the diffusive-regime long-time-tail mechanism that precedes localisation.",
+   "computes": "relaxation of a density pattern; long-time tails",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D/2D disordered many-body (and weak-localisation single-particle) systems",
+   "rigor": "controlled-expansion",
+   "error_control": "Analytic scaling + numerics; no rigorous error.",
+   "cost": "analytic + numerics",
+   "limitations": "Delocalised phase only.",
+   "refs": [
+    {
+     "authors": "P. Poepperl, I. V. Gornyi, A. D. Mirlin",
+     "title": "Memory effects in the density-wave imbalance in delocalized disordered systems",
+     "venue": "(journal not confirmed)",
+     "year": 2022,
+     "arxiv": "2202.01485",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the form of the diffusive long-time tail of an averaged density observable in 2D.",
+   "related_ids": [
+    "s01-kirkpatrick-dorfman-tails",
+    "g1-altland-kicked-rotor-return"
+   ],
+   "keywords": [
+    "imbalance",
+    "memory",
+    "power-law tail"
+   ]
+  },
+  {
+   "id": "g1-szoldra-correlation-function-difference",
+   "name": "Correlation function difference (CFD) as a measure of locality of disordered time evolution",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Szoldra-Sierant-Lewenstein-Zakrzewski define the CFD between a local correlation function in a full chain of length L and in a restricted chain of length l < L. CFD spreads faster than transport but slower than the Lieb-Robinson cone in ergodic phases; it relaxes exponentially slowly in Anderson/MBL phases. It is a direct, numerically computable measure of the effect of removing the complement region, i.e. of how large a box must be to approximate the infinite-system averaged observable.",
+   "computes": "error induced by truncating the lattice to a sub-chain, as a function of time and distance",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D disordered XXZ chain (non-interacting limit = Anderson)",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical; no rigorous statement.",
+   "cost": "ED/ time evolution",
+   "limitations": "1D only.",
+   "refs": [
+    {
+     "authors": "T. Szoldra, P. Sierant, M. Lewenstein, J. Zakrzewski",
+     "title": "Tracking locality in time evolution of disordered systems",
+     "venue": "Phys. Rev. B 107, 054204",
+     "year": 2023,
+     "arxiv": "2211.11480",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Quantifies the truncation (locality) error that enters any finite-box computation of the escape problem.",
+   "related_ids": [
+    "s05-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "locality",
+    "truncation",
+    "1D"
+   ]
+  },
+  {
+   "id": "g1-janis-localization-time",
+   "name": "Self-consistent theory with a localisation time (Janis)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Janis argues (parquet-type, mean-field-like construction) that a new time scale tied to the polarizability diverges at the Anderson transition, and that the zero-frequency peak of the dynamical conductivity does not vanish at the transition but changes width. Statement about the crossover time in long-time asymptotics of propagating particles; uncontrolled.",
+   "computes": "localisation time, dynamical conductivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "mean-field-type theory, general d",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none",
+   "cost": "analytic",
+   "limitations": "Self-consistent theory; not tested against exact averaged dynamics.",
+   "refs": [
+    {
+     "authors": "V. Janis",
+     "title": "Anderson localization: a disorder-induced quantum bound state",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2412.02353",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page seen"
+    }
+   ],
+   "relevance_to_escape_problem": "A claimed crossover time to localisation; would set when the escape probability saturates.",
+   "related_ids": [
+    "s01-sctl"
+   ],
+   "keywords": [
+    "localisation time",
+    "self-consistent"
+   ]
+  },
+  {
+   "id": "g1-disordered-quantum-walk-return-diagnostics",
+   "name": "Disordered quantum walks (1D/2D): return probability, spread saturation and localisation",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Experiments and simulations of discrete-time coined quantum walks with static disorder: spreading sigma saturates (Anderson-like) instead of the ballistic sigma ~ t; the return probability p0 of the initial site measures an emergent centre peak and (in the clean Hadamard walk) decays ~ 1/t but stays finite with disorder. 2D disordered walks also localise. Rigorous dynamical localisation for 1D random quantum walks exists (see s04-unitary-qw).",
+   "computes": "return probability, spreading width, entanglement",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D/2D coined quantum walks with static disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error from realisation sampling only.",
+   "cost": "direct simulation",
+   "limitations": "No escape-from-region probability studied in the papers seen.",
+   "refs": [
+    {
+     "authors": "A. Schreiber et al.",
+     "title": "Decoherence and disorder in quantum walks: from ballistic spread to localization",
+     "venue": "(Phys. Rev. Lett. 2011 recalled)",
+     "year": 2011,
+     "arxiv": "1101.2638",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search listing; authors/venue from memory"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Disorder induced localization and enhancement of entanglement in one- and two-dimensional quantum walks",
+     "venue": "(journal not confirmed)",
+     "year": 2012,
+     "arxiv": "1212.5984",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search listing"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Coined quantum walks on the line: disorder, entanglement, and localization",
+     "venue": "(journal not confirmed)",
+     "year": 2023,
+     "arxiv": "2303.15978",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search listing; return probability p0 used as diagnostic"
+    }
+   ],
+   "relevance_to_escape_problem": "Walk analogue where the 'probability to leave a region' could be measured directly; no such study found.",
+   "related_ids": [
+    "s04-unitary-qw",
+    "s11-exp-quantum-walks-disorder"
+   ],
+   "keywords": [
+    "quantum walk",
+    "return probability",
+    "disorder"
+   ]
+  },
+  {
+   "id": "g1-dwell-time-ambiguity",
+   "name": "Dwell/sojourn times: definitions and ambiguity for time spent in a region",
+   "aliases": [],
+   "family": "other",
+   "summary": "Ramakrishna-Jayannavar review approaches to the time a particle or wave spends in a given region (Wigner delay, dwell time, quantum clocks) and conclude no single definition is settled and some give superluminal/negative values. For the benchmark this ambiguity does not arise if one asks for the projector expectation <P_outside>(t) of a fixed region, which is unambiguous; dwell-time statistics are a different (scattering) object.",
+   "computes": "conceptual",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "scattering setups",
+   "rigor": "heuristic",
+   "error_control": "none",
+   "cost": "none",
+   "limitations": "Not a time-domain probability.",
+   "refs": [
+    {
+     "authors": "S. A. Ramakrishna, A. M. Jayannavar",
+     "title": "How long does a quantum particle or wave stay in given region of space?",
+     "venue": "(journal not confirmed)",
+     "year": 2016,
+     "arxiv": "1612.05709",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Clarifies that 'stays inside region' = projector probability, not a dwell time.",
+   "related_ids": [],
+   "keywords": [
+    "dwell time",
+    "clocks"
+   ]
+  },
+  {
+   "id": "g1-nonlinear-2d-subdiffusion-contrast",
+   "name": "Subdiffusive spreading of nonlinear waves in 2D disorder (contrast: linear case is localised)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Numerical study of universal subdiffusion of nonlinear (Gross-Pitaevskii-type) waves in 2D with disorder; the linear problem is localised so any packet growth is nonlinearity-induced. Included as a contrast to the linear benchmark.",
+   "computes": "MSD growth exponents of nonlinear 2D packets",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D disordered nonlinear Schrodinger lattices",
+   "rigor": "numerical-statistical",
+   "error_control": "none",
+   "cost": "direct simulation",
+   "limitations": "Nonlinear; not the linear benchmark.",
+   "refs": [
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Universal subdiffusion of nonlinear waves in two dimensions with disorder",
+     "venue": "EPL 98, 60002",
+     "year": 2012,
+     "arxiv": "1203.3053",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title/arXiv id and EPL link seen in search listing"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast only.",
+   "related_ids": [
+    "s06-dnls-splitting"
+   ],
+   "keywords": [
+    "nonlinear",
+    "subdiffusion"
+   ]
+  },
+  {
+   "id": "g1-pure-point-time-average-constant",
+   "name": "Time-averaged return/escape = sum over eigenprojections (RAGE/Wiener) as the t -> infinity limit of the averaged channel",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "For a localised sample the time average of <P_outside>(t) equals sum_n |<n|psi0>|^2 (1 - <n|P_in|n>) - cross terms vanish for non-degenerate spectrum; the disorder average of this is the diagonal-ensemble value and is computed by ED; the departure at finite t is controlled by the dephasing between near-degenerate (Mott-resonant) pairs, so the approach to the t = infinity value has a ln-type tail (see Mott entries). No theorem gives the rate for averaged exterior probability in 2D.",
+   "computes": "t = infinity averaged exterior probability and its leading corrections",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Anderson model, localised phase",
+   "rigor": "heuristic",
+   "error_control": "none known for the correction; value itself exact in ED",
+   "cost": "ED",
+   "limitations": "Needs localisation (proved only in regimes); correction unproven.",
+   "refs": [
+    {
+     "authors": "M. Aizenman, A. Elgart, S. Naboko, J. H. Schenker, G. Stolz",
+     "title": "Moment analysis for localization in random Schrodinger operators",
+     "venue": "Invent. Math. 163, 343",
+     "year": 2006,
+     "arxiv": "math-ph/0308023",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abs page confirmed; exponential bounds on transition amplitudes in mean, dynamical localisation"
+    },
+    {
+     "authors": "D. Damanik, P. Stollmann",
+     "title": "Multi-scale analysis implies strong dynamical localization",
+     "venue": "(GAFA 11, 11 (2001) recalled)",
+     "year": 2001,
+     "arxiv": "math-ph/9912002",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen; authors/venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Frames the exact t -> infinity limit and shows which rigorous results (strong dynamical localisation) bound the early/uniform-in-time exterior probability.",
+   "related_ids": [
+    "s04-rage",
+    "s04-uniform-in-time-escape",
+    "s05-diagonal-ensemble"
+   ],
+   "keywords": [
+    "RAGE",
+    "diagonal ensemble",
+    "Mott resonance"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g1-f1",
+   "statement": "No paper was found (after ~25 targeted searches with varied phrasing: survival/return/escape/staying probability, wave-packet spreading, 2D Anderson, speckle expansion, quantum walks) that computes, bounds or tabulates the disorder-averaged probability that a particle started in a finite box of the 2D Anderson lattice is outside the box at time t, with error control. Related quantities (MSD, return probability, profiles) are studied numerically, but not this one.",
+   "status": "open",
+   "evidence": "Negative search result; closest items g1-mu-lemarie-2d-wavepacket-kpz, g1-dhar-survival-detection-nonhermitian, g1-miller-survival-disordered-cavity, g1-visuri-impurity-return-localization-length.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f2",
+   "statement": "Rigorous uniform-in-time bounds on the averaged exterior probability follow from strong dynamical localisation, but only where localisation is proven (large disorder / spectral edges, 1D all disorder); for the 2D Anderson model at weak disorder localisation is believed but not proven, and no quantitative (xi(W)-explicit) bound is available.",
+   "status": "open",
+   "evidence": "g1-pure-point-time-average-constant (AENSS, Damanik-Stollmann) and round-1 entries s04-weak-disorder-2d-open, s04-uniform-in-time-escape.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f3",
+   "statement": "The only rigorous long-time-tail statement for a disorder-averaged time correlator in the localised phase is Klein-Lenoble-Muller's bound C nu^2 (log 1/nu)^{d+2} on the ac-conductivity; the heuristic Mott value has (log)^{d+1}; the gap of one log power is open and no analogous theorem for averaged density (hence escape) correlators exists.",
+   "status": "partially-solved",
+   "evidence": "g1-mott-formula-rigorous; g1-mott-hybridization-heuristic (KLP, Ivanov et al.).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f4",
+   "statement": "Exact (non-heuristic) asymptotics of Mott-type resonance corrections are available only in 1D/quasi-1D (Berezinskii; Ivanov et al.); in d = 2 only strong-localisation heuristics exist.",
+   "status": "partially-solved",
+   "evidence": "g1-mott-hybridization-heuristic.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f5",
+   "statement": "Rigorous links between spectral dimensions and power-law decay of C(t) / return probability are exponent-level (liminf/limsup, time-averaged) and concern fixed operators; critical-point exponents D2/d are numerical (Huckestein et al.). For the localised 2D Anderson model there is no theorem or reliable numerics for the pre-asymptotic time dependence of the averaged return/escape probability.",
+   "status": "partially-solved",
+   "evidence": "g1-ketzmerick-correlation-dimension-dynamics; g1-huckestein-schweitzer-d2-return.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f6",
+   "statement": "Quantum first-detection statistics with Hamiltonian disorder: only fixed-sample, t -> infinity formulas (Thiel et al.) exist; an explicit statement in the literature (arXiv:2108.13047, 'Measurement induced quantum walks') calls the interplay of Anderson localisation with monitored walks an open question. The first-detection functional is nonlinear in the propagator, so is NOT a function of the disorder-averaged channel.",
+   "status": "open",
+   "evidence": "g1-thiel-dark-states-disorder; g1-friedman-first-detection; search hit 2108.13047 (not entered; statement as returned by search).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f7",
+   "statement": "Large-scale time-resolved 2D numerics (512x512, t ~ 10^3) exist only for strong disorder (W > ~18) where MSD saturates; at weak disorder xi ~ exp(c/W^2) exceeds feasible lattice sizes, so no fully converged numerics on the box-escape probability in the weak-disorder, diffusive-to-localised crossover are known to us.",
+   "status": "partially-solved",
+   "evidence": "g1-mu-lemarie-2d-wavepacket-kpz; g1-lattice-2d-xi-and-D-numbers.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f8",
+   "statement": "Analytic time-resolved formulas with weak-localisation corrections (one-loop 1 - 0.75 sqrt(t/t_L) for the kicked rotor; Altland, Tian-Kamenev-Larkin) are controlled only in an expansion in t/t_L and have not been benchmarked against exact averaged 2D Anderson lattice dynamics with error bars.",
+   "status": "partially-solved",
+   "evidence": "g1-altland-kicked-rotor-return.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f9",
+   "statement": "Survival probability in disordered open cavities has a non-perturbative analytic solution (Miller: exponential then log-normal) for diffusive cavities with a small contact; there is no analogue for a bulk region of a larger localising lattice or for the localised phase.",
+   "status": "partially-solved",
+   "evidence": "g1-miller-survival-disordered-cavity.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g1-f10",
+   "statement": "No rigorous error bound exists for truncating the lattice to a finite box when computing the averaged escape probability; locality is quantified only numerically (CFD in 1D) or via clean-system Lieb-Robinson bounds (round-1 s04/s05 entries).",
+   "status": "open",
+   "evidence": "g1-szoldra-correlation-function-difference; round-1 s05-lieb-robinson-truncation.",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: survival probability wave packet 2D Anderson averaged return probability",
+  "Klein Lenoble Muller Mott formula",
+  "Ketzmerick / Barbaroux-Combes-Montcho",
+  "quantum first detection disorder Anderson",
+  "Huckestein-Schweitzer return probability",
+  "expanding wave packet 2D speckle",
+  "Ivanov-Skvortsov-Ostrovsky-Fominov",
+  "Kirsch-Lenoble-Pastur",
+  "KPZ 2D Anderson wave packets",
+  "disordered quantum walk survival/escape",
+  "2D weak disorder logarithmic subdiffusion D(t)",
+  "MacKinnon Kramer xi(W) 2D",
+  "Shapiro/Skipetrov expansion",
+  "dwell time region",
+  "AENSS moment analysis",
+  "Mott/Berezinskii/Gorkov",
+  "long-time asymptotics averaged density correlation localised",
+  "time-dependent D(t) weak localisation (Altland, Tian-Kamenev-Larkin)",
+  "Lemarie glassy 2D",
+  "Thouless time / survival probability open cavity (Miller)",
+  "Kuhn/Delande 2D speckle",
+  "first detection with disorder (Thiel et al.)",
+  "arXiv abs pages fetched: 1612.05709, 1807.07744, 2306.08272, cond-mat/9805038, 2412.02353, 2202.01485, 1906.08112, 2211.11480, 2003.00149, 1410.8701, 1611.05676, cond-mat/9801245",
+  "Not done: Crossref pass, Zdetsis/Leadbeater/Eilmes-Roemer-Schreiber tables (not retrieved), Gor'kov-Dorokhov-Prigara, Scite/Consensus tools"
+ ]
+}

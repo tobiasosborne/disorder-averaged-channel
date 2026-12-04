@@ -1,0 +1,61 @@
+\nodehead{t-kernel}{Height kernel: spectrum and pinned volume ratio}{accepted}{\nref{w-volume}, \nref{l-bridge}, dictionary}
+\units{dimensionless: no energy or time scale enters; the height $\tau$ is $\log(JT)/\ell$ as in the dictionary}
+\provenance{REPORT11 \S1, items 1 to 4, and the one-page summary, lines 14 to 18}{REVIEW11 row A and \S6: correct as written (``the kernel communicates throughout its effective support and the pinned product has exactly $d$ factors of $1/2$'')}{the eigenvalues of this kernel were recomputed by the referee as a numerical evaluation of the closed-form kernel (Galerkin, 64 and 128 cells per unit, for $0.25\le\tau\le256$, no disorder sampling); see the table of \nref{t-wall}}
+\begin{statement}
+Let $\tau>0$ and put $\Xi=\min(\tau,(\tau+1)/2)$ and $I=[0,\Xi]$. Let $K=K_\tau$ be the integral operator on $L^2(I)$ with kernel
+\[
+K(y,y')=\tfrac12\,\mathbf 1_{\abs{y-y'}\le1}\,\mathbf 1_{y+y'\le\tau}.
+\]
+\begin{enumerate}
+\item[(a)] $K$ is compact and self-adjoint. Its top eigenvalue $\lambda(\tau)=\norm{K}$ is simple, it has an eigenfunction $\phi$ with $\norm{\phi}_2=1$ that is positive almost everywhere on $I$, and $-\lambda(\tau)$ is not an eigenvalue. Moreover $\min(1,\tau)/8\le\lambda(\tau)<1$.
+\item[(b)] $\lambda$ is continuous and strictly increasing in $\tau$, and $\lambda(c\tau)\ge c\,\lambda(\tau)$ for $0<c\le1$.
+\item[(c)] For $0<\tau\le1$, $\lambda(\tau)=\tau/\pi$ with eigenfunction $\cos(\pi y/(2\tau))$; in particular $\lambda(\tau)\to0$ as $\tau\downarrow0$.
+\item[(d)] (Pinned volumes.) Put $a=\min(1,\tau)/4$, $I_0=[0,a]$, $\delta=a^2/100$, $N=\lceil2\Xi\rceil+3$, $c_*=(\delta/4)^N\lambda(\tau)/2$ and $\psi=K(0,\cdot)$. For $d\ge2$, with $V_d(\tau)$ the excursion volume of the dictionary,
+\[
+2^{-d}V_d(\tau)=\ip{\psi}{K^{d-2}\psi},\qquad
+V_d(\infty)=\frac{2^d f^{\mathrm{step}}_d(0)}{d},\qquad
+\frac1{3\sqrt d}\le f^{\mathrm{step}}_d(0)\le\frac12,\tag{1}
+\]
+and, for all $d\ge2$,
+\[
+\frac{a\,c_*^2}{4}\,d\,\lambda(\tau)^{d-2}\ \le\ \frac{V_d(\tau)}{V_d(\infty)}\ \le\ 3d^{3/2}\norm{\psi}_2^2\,\lambda(\tau)^{d-2}.\tag{2}
+\]
+Consequently $\bigl(V_d(\tau)/V_d(\infty)\bigr)^{1/d}\to\lambda(\tau)$ as $d\to\infty$. For the free terminal height, $\lim_{n\to\infty}\bigl((K^n\mathbf 1)(0)\bigr)^{1/n}=\lambda(\tau)$, where $(K^n\mathbf 1)(0)$ is the normalized integral over $n$ steps from zero with free terminal height.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Spectral properties (a), (b), (c) hold.
+\step{2}{1} $K$ is compact and self-adjoint.
+\pf The kernel is symmetric and square integrable on $I\times I$.
+\step{2}{2} A nonnegative maximizer of the Rayleigh quotient is positive almost everywhere.
+\pf Taking absolute values does not decrease the Rayleigh quotient, so there is a nonnegative maximizer. Interior points below $\tau/2$ communicate through overlapping short intervals of admissible edges. Every interior point above that height can step into an open interval below it, since $y-1<\tau-y$. Thus positivity follows by iteration of the eigen-equation. For precision, the low interior can be covered by countably many overlapping intervals on each of which every pair is admissible. Positivity on a set of positive measure propagates through this cover and to the high interior.
+\step{2}{3} The top eigenvalue is simple and $-\lambda(\tau)$ is not an eigenvalue.
+\pf Equality in the absolute-value bound forces any real top eigenfunction to have a single sign, by the same communication; orthogonality then gives simplicity. A negative peripheral eigenfunction would have opposite signs across almost every admissible edge, impossible on a low interval square.
+\step{2}{4} $\lambda(\tau)<1$.
+\pf The row mass is at most one, strictly smaller near zero, so integration against the positive eigenfunction gives $\lambda<1$.
+\step{2}{5} $\lambda$ is strictly increasing and continuous.
+\pf Enlarging $\tau$ gives strict increase by the variational principle and simplicity and positivity on the larger support (the old eigenfunction extends by zero). Dominated convergence of the extended kernels in Hilbert--Schmidt norm gives continuity locally.
+\step{2}{6} $\lambda(c\tau)\ge c\lambda(\tau)$ for $0<c\le1$.
+\pf Dilation: the step cap relaxes in the rescaled coordinates.
+\step{2}{7} For $\tau\le1$, $\lambda(\tau)=\tau/\pi$.
+\pf Direct integration gives the strictly positive eigenfunction $\cos(\pi y/(2\tau))$ with eigenvalue $\tau/\pi$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$. The lower bound $\lambda\ge\min(1,\tau)/8=a/2$ is step $\langle1\rangle3$.
+\step{1}{2} (Proved input.) Formula (1) holds.
+\pf For $d\ge2$, $V_d(\infty)=2^df^{\mathrm{step}}_d(0)/d$, where $f^{\mathrm{step}}_d$ is the sum density of $d$ independent uniforms on $[-1,1]$. Rotation at the unique minimum of the bridge selects one of its $d$ rotations. Unimodality and variance $d/3$ give $1/(3\sqrt d)\le f^{\mathrm{step}}_d(0)\le1/2$ (\nref{l-bridge}, \nref{w-volume}). The identity $2^{-d}V_d(\tau)=\ip{\psi}{K^{d-2}\psi}$ is step $\langle1\rangle4$.
+\step{1}{3} Overlap with the top eigenfunction: $\lambda\ge a/2$ and $\ip{\mathbf 1_{I_0}}{\phi}\ge c_*$.
+\pf Put $a=\min(1,\tau)/4$, $I_0=[0,a]$, $\delta=a^2/100$, $N=\lceil2\Xi\rceil+3$, $c_*=(\delta/4)^N\lambda/2$. The clique $I_0^2$ gives $\lambda\ge a/2$. For the unit positive eigenfunction $\phi$, Cauchy--Schwarz gives $\norm{\phi}_\infty\le1/\lambda$, hence $\int\phi\ge\lambda$. At least $\lambda/2$ of this integral lies below $\Xi-\delta$. From any $x\le\Xi-\delta$ integrate the next step on the interval of length $\delta/2$ starting at $\max(0,x-1+\delta/2)$. It is admissible since $x\le\tau-\delta$ and $2x\le\tau+1-2\delta$. Until reaching $I_0$ these steps either drop by at least $1-\delta$ or enter $I_0$; there they stay. Consequently $K^N\mathbf 1_{I_0}\ge(\delta/4)^N$ below $\Xi-\delta$, and $\ip{\mathbf 1_{I_0}}{\phi}\ge c_*$.
+\step{1}{4} Pinned volumes: (2) and the root asymptotics.
+\pf With $\psi=K(0,\cdot)$, $2^{-d}V_d(\tau)=\ip{\psi}{K^{d-2}\psi}$. Use $\psi\ge\mathbf 1_{I_0}/2$ and kernel positivity. At even powers the spectral projection onto $\phi$ alone bounds the quadratic form below. At odd powers remove one step by $K\mathbf 1_{I_0}\ge(a/2)\mathbf 1_{I_0}$. Thus, including all $d\ge2$, (2) holds. This proves the claimed fixed-height exponential law with explicit prefactors. Free terminal height for $n$ steps from zero has normalized integral $(K^n\mathbf 1)(0)$ with the same $n$-th root $\lambda$, by the upper operator bound and comparison with $2^{-n-1}V_{n+1}(\tau)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$. Integer knots of fixed-dimensional volumes require no exclusions.
+\end{proof}
+\begin{remark}
+\emph{Check.} The eigenvalues of $K_\tau$ for $0.25\le\tau\le256$, and their agreement with $\tau/\pi$ for $\tau\le1$ (for example $0.07957747$ at $\tau=0.25$, $0.31830989$ at $\tau=1$), were evaluated numerically by the referee as a Galerkin discretization of the closed-form kernel with 64 and 128 cells per unit; no disorder was sampled. The table is in \nref{t-wall}. These are evaluations, not part of the proof.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement that $\lambda(\tau)$ increases ``from zero to one'' uses $\lambda(\tau)\to0$ at zero (part (c)) and $\lambda(\tau)\to1$ at infinity; the latter is not proved here: the referee records it as ``one at infinity by \S2'' (REVIEW11 \S6), and it follows from the lower bound $\lambda(\tau)\ge\sinc(\pi/L)$ of \nref{t-wall}, step 4. The pinned-volume ratio (2) is a deterministic statement about the volume $V_d(\tau)$; it contains no disorder.
+\end{remark}
+\begin{remark}
+\emph{Transcription note.} In the free-terminal comparison the referee writes the upper bound explicitly as $(K^n\mathbf 1)(0)\le\norm{\psi}_2\,\lambda^{n-1}\sqrt{\Xi}$ and the lower comparison from $K(0,\cdot)\le1$ as $(K^n\mathbf 1)(0)\ge2^{-n-1}V_{n+1}(\tau)$ (REVIEW11 \S6, last paragraph). The report does not display these two inequalities.
+\end{remark}

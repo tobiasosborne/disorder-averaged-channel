@@ -1,0 +1,66 @@
+\nodehead{k-fermi-element}{Individual Fermi-sea matrix elements with explicit constant}{accepted}{\nref{c-resolution}, dictionary}
+\units{$\sigma$-units: $G=(\widetilde H-z)^{-1}$ with dimensionless energy $E$ and height $\eta$; the cut is $E_0=\gamma/\sigma$}
+\provenance{REPORT8, \S3 steps 1 to 4 and 7 (lines 49 to 70 and 84), display (4), with display (3) quoted from REPORT6 \S3 (7), (7a); one page (lines 5, 19)}{REVIEW8 table rows ``\S3.1, REPORT6 (7)--(7a)'' and ``\S3.2--4, optimized axial multiplier, interior estimate, and projection bound (4)'': ``Correct as written''; row ``\S3.7, limits of projecting a whole band'': ``Correct as written''; row ``One page, scope of the projection estimate'': ``Correct with a stated repair''; \S2 (lines 52 to 58, 66)}{closed-form evaluations by the referee, 0.01527356836\ldots\ at $(d,n_0)=(11,4)$ and 0.000202874796\ldots\ at $(100,33)$; no simulation}
+\begin{statement}
+Work with Gaussian disorder, $h=J/\sigma>0$ arbitrary, $M=1/\sqrt{2\pi}$ (so $\pi M^2=1/2$), the dimensionless operator $\widetilde H$, $z=E+\ii\eta$ with $\eta>0$, $G=(\widetilde H-z)^{-1}$, and a site $x\ne o$ with $d=\abs{x-o}_\infty$. Let $\Omega$ be a real multiplier by a function of the coordinate that attains this separation, and let $\varkappa=\abs g/\sqrt{\det Y^\ast Y}$ be the normalized effective hopping of the two-endpoint formula of \nref{c-resolution}, where $Y=(Y_o,Y_x)$ are the two induced columns, with endpoint block $I_2$ and $(\widetilde H-z)Y$ supported on the endpoints, and $g$ is the endpoint coupling.
+
+(a) \emph{Quoted input.} For every deterministic upper bound $\varkappa_\ast$ on $\varkappa$,
+\[
+ \E\abs{G_{xo}}^2\le\frac{\pi^2M^2}{\eta}\,\frac{\varkappa_\ast^2}{\sqrt{\varkappa_\ast^2+\eta^2}}. \tag{1}
+\]
+(This is \nref{c-resolution} with the factor $\pi/\eta$, applied to the conditional bound before averaging the depleted lattice.)
+
+(b) \emph{Optimized axial multiplier.} Put $n_{\mathrm{even}}=\lceil(d+1)/2\rceil$, $n_{\mathrm{odd}}=\lfloor(d+1)/2\rfloor$ and $\hat\varkappa=\hat\varkappa_d=h/\sqrt{n_{\mathrm{even}}n_{\mathrm{odd}}}$. Then $\varkappa\le\hat\varkappa<2h/d$ for every $d\ge1$, every energy and every $\eta>0$. Among all nonnegative increments of sum one for the axial multiplier, $\hat\varkappa$ is the minimal commutator norm step (optimality for this step only).
+
+(c) \emph{Interior estimate.} Let $d\ge4$ and $n_0$ an integer with $1\le n_0<d/2$, and put $L=2h/(d-2n_0)$, $b_0=2h/n_0$. Then $\varkappa\le L\min\{1,(b_0/\eta)^2\}$ for all $\eta>0$.
+
+(d) \emph{Projection bound.} For $d\ge4$, every integer $1\le n_0<d/2$, every deterministic $\gamma$ and $E_0=\gamma/\sigma$, with $c=b_0\sqrt{L/\hat\varkappa}\ge\hat\varkappa$,
+\[
+ \boxed{\;\E\abs{\Sp_\gamma(x,o)}^2\le M^2\hat\varkappa^2\bigl[\tfrac52+\log(c/\hat\varkappa)\bigr]^2.\;} \tag{2}
+\]
+The expectation is over Gaussian disorder at the given strength $\sigma>0$. For every distance and every pair $x\ne o$ there is also the bound $\abs{\Sp_\gamma(x,o)}^2\le1/4$. The continuous minimum of $c$ over $n_0$ occurs at $n_0=d/3$; testing the two adjacent admissible integers gives the discrete optimum, and $c/\hat\varkappa$ stays bounded, so (2) is $O(h^2/d^2)$. At the benchmark $\sigma=2.309J$: $d=11$, $n_0=4$ gives a bound below $0.01528$, and $d=100$, $n_0=33$ gives a bound below $0.000203$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf This is \nref{c-resolution}, display (1), multiplied by $\pi/\eta$: the integrated conditional density $I_\eta=(\eta/\pi)\E_{o,x}\abs{G_{xo}}^2$, in which only the two independent endpoints are averaged, is bounded by $\pi M^2\varkappa^2/\sqrt{\varkappa^2+\eta^2}$, an increasing function of $\varkappa\ge0$. The endpoint columns lie in the domain of the dimensionless operator, and the finite-rank Schur complement works on the lattice at positive height. In the commutator identity (3) of \nref{c-resolution} (REPORT6 (7a)), $Y^T[\widetilde H,\Omega]Y=S_z^T\Omega_C-\Omega_CS_z$ with $S_z$ the residual endpoint matrix; the transpose uses reality and symmetry of the original operator even for complex spectral parameter, and subtracting the Hermitian projection of $Y_x$ onto $Y_o$ preserves the transpose pairing.
+\step{1}{2} Part (b).
+\step{2}{1} The axial commutator is a weighted path adjacency on $d+1$ vertices.
+\pf Assign the $d$ successive axial bond layers nonnegative coordinate increments of sum one, clipped outside the slab. The commutator norm is at most $h$ times the norm of the weighted path adjacency on $d+1$ vertices (unitary diagonal phases remove its skew signs). There is one independent chain per transverse coordinate and only edges on the slab are involved.
+\step{2}{2} Choice of the increments.
+\pf Partition $[0,1]$ into $n_{\mathrm{even}}$ equal even-vertex intervals and separately into $n_{\mathrm{odd}}$ equal odd-vertex intervals, in path order within each parity. Assign each overlap length to the corresponding edge. For $n_{\mathrm{even}}=n_{\mathrm{odd}}$ these form a matching. For $n_{\mathrm{even}}=n_{\mathrm{odd}}+1$ each positive overlap joins neighbours by interlacing the division points (odd interval $j$ overlaps precisely the even intervals $j$ and $j+1$ up to zero lengths).
+\step{2}{3} Norm of the weighted path.
+\pf Row and column sums of the parity block are $1/n_{\mathrm{even}}$ and $1/n_{\mathrm{odd}}$, so its norm is at most $1/\sqrt{n_{\mathrm{even}}n_{\mathrm{odd}}}$ by the Schur test. Testing normalized constant vectors in the block from odd to even sites gives the lower bound $1/\sqrt{n_{\mathrm{even}}n_{\mathrm{odd}}}$ for any choice of nonnegative increments of sum one. Hence $\varkappa\le\hat\varkappa$ with $\hat\varkappa$ the minimal value for this step. The norm bound also applies to compressions to open subgraphs.
+\step{2}{4} $\hat\varkappa<2h/d$.
+\pf $n_{\mathrm{even}}n_{\mathrm{odd}}>d^2/4$ for every $d\ge1$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Part (c).
+\step{2}{1} For every linear combination $y$ of the induced columns, $\eta\norm{wy}\le(2h/n_0)\norm y$, where $w$ equals one on $[n_0,d-n_0]$, vanishes outside $(0,d)$ and is linear on either ramp, the axial coordinate oriented from $0$ to $d$.
+\pf Any such $y$ has residual supported on the endpoints, so $(\widetilde H-z)wy=[\widetilde H,w]y$, and self-adjointness gives $\eta\norm{wy}\le\norm{(\widetilde H-z)wy}=\norm{[\widetilde H,w]y}$. The ramp slopes give row and column bounds $2h/n_0$, so $\norm{[\widetilde H,w]y}\le(2h/n_0)\norm y$.
+\step{2}{2} Use of the multiplier.
+\pf Place all increments of $\Omega$ uniformly on the $d-2n_0$ middle bonds. Both indices in its commutator then lie in the middle slab where $w=1$. Apply $\norm{wy}\le\min(1,b_0/\eta)\norm y$ to $Y_o$ and to the orthogonalized second column separately. Division by their product norm gives $\varkappa\le L\min(1,(b_0/\eta)^2)$ with $L=2h/(d-2n_0)$, $b_0=2h/n_0$. All multipliers are bounded and preserve the operator domain.
+\step{1}{4} Part (d): inequality (2).
+\step{2}{1} For $E_0=\gamma/\sigma$, $(\Sp_\gamma)_{xo}=-\pi^{-1}\int_0^\infty(\re G)_{xo}\,\dd\eta$ off the diagonal, with $\re G=(G+G^\ast)/2$ and $G$ at $z=E_0+\ii\eta$.
+\pf The scalar identity $\int_0^\infty\re(s-E_0-\ii\eta)^{-1}\,\dd\eta=(\pi/2)\sgn(s-E_0)$ gives the truncated real-part integral as a bounded spectral multiplier, uniformly bounded by $\pi/2$ before the prefactor, converging strongly to $(\pi/2)\sgn(\widetilde H-E_0)$ with value zero at the cut. With the prefactor $-1/\pi$ this is $-\tfrac12\sgn(\widetilde H-E_0)=\Sp_\gamma-\tfrac12$, whose off-diagonal entries are those of $\Sp_\gamma$; the cut projection vanishes almost surely at a deterministic cut. Reality gives $(\re G)_{xo}=\re(G_{xo})$. Spectral calculus is used for the truncated integrals and Minkowski in the disorder.
+\step{2}{2} In the norm $(\E\abs\cdot^2)^{1/2}$ the integrand (including $1/\pi$) is at most $M\min\{\sqrt{\hat\varkappa/\eta},\hat\varkappa/\eta,Lb_0^2/\eta^3\}$.
+\pf By (1) with $\varkappa_\ast=\hat\varkappa$ (part (b)) one has $\E\abs{G_{xo}}^2\le\pi^2M^2\hat\varkappa^2/(\eta\sqrt{\hat\varkappa^2+\eta^2})$, whose square root over $\pi$ is at most $M\sqrt{\hat\varkappa/\eta}$ for $\eta\le\hat\varkappa$ and at most $M\hat\varkappa/\eta$ for $\eta\ge\hat\varkappa$. With $\varkappa_\ast=L(b_0/\eta)^2$ (part (c)) the same bound gives $ML b_0^2/\eta^3$.
+\step{2}{3} Integration.
+\pf Here $L>\hat\varkappa$ and $b_0>\hat\varkappa$ for the permitted $n_0$, hence $c=b_0\sqrt{L/\hat\varkappa}\ge\hat\varkappa$. Split the integral at $\hat\varkappa$ and at $c$, where the second and third branches agree. On $(0,\hat\varkappa)$ the first branch gives $2M\hat\varkappa$; on $(\hat\varkappa,c)$ the second gives $M\hat\varkappa\log(c/\hat\varkappa)$; on $(c,\infty)$ the third gives $MLb_0^2/(2c^2)=M\hat\varkappa/2$. The sum is $M\hat\varkappa[\tfrac52+\log(c/\hat\varkappa)]$. This controls the improper integral in disorder $L^2$ as well as identifying its truncated limit. Squaring gives (2).
+\step{2}{4} Optimization of $n_0$.
+\pf Minimizing $c$ amounts to maximizing $n_0^2(d-2n_0)$, whose derivative is $2n_0(d-3n_0)$, so the continuous minimum is at $n_0=d/3$. Testing the two adjacent admissible integers gives the discrete optimum and keeps $c/\hat\varkappa$ bounded.
+\step{2}{5} The bound $1/4$.
+\pf Centering the projection, $\norm{\Sp_\gamma-I/2}=1/2$, so every off-diagonal entry has modulus at most $1/2$; it holds for every distinct pair.
+\step{2}{6} Benchmark values.
+\pf Evaluating the right side of (2) at $(d,n_0)=(11,4)$ and $(100,33)$ at $h=1/2.309$ gives $0.01527356836\ldots$ and $0.000202874796\ldots$, below $0.01528$ and $0.000203$ (closed form, referee).
+\qedstep{1}
+\pf Parts (a) to (c) are steps $\langle1\rangle1$ to $\langle1\rangle3$; part (d) is step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW8 (table, row ``One page, scope of the projection estimate'') required: specify that the expectation is over Gaussian disorder at every positive strength and that (2) is stated for $d\ge4$, with the separate bound $1/4$ available at shorter distances. The one-page sentence ``at every deterministic cut and every disorder, $\E\abs{P(x,o)}^2=O(h^2/d^2)$'' is therefore replaced by part (d): expectation over Gaussian disorder at every positive strength, $d\ge4$ for the explicit (2), and $\abs{\Sp_\gamma(x,o)}^2\le1/4$ at every distance. The statement is for the cut $\gamma$ fixed and deterministic.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Inequality (2) integrates the \emph{amplitude} over imaginary energy before squaring, so cancellations are retained. For the atomic sum the square comes first, the factor $\eta$ survives at atomic poles and the middle-slab estimate tends to its trivial branch as $\eta\downarrow0$; this is why (2) gives no improvement of the distance power of the atomic plateau and no summable central-band plateau bound (see \nref{k-plateau}). A staircase with many small jumps can have a small signed partial sum and a large sum of squared jumps, so resolving the jumps needs joint information on energy and distance. Summing $1/d$ over shells of size $8d$ supplies no tail control. In infinite volume the escape from a box is $1-\sum_{x\in B_R}\Pi_{xo}$, which contains continuous root mass; a decaying bound on the exterior atomic sum alone would not dispose of that mass. The commutator steps do not distinguish two from three dimensions, and the estimates and the middle-slab proof hold on higher-dimensional hypercubic lattices (two bounded-density endpoints and axial hopping enter separately); weak-disorder metallic behaviour in the standard three-dimensional model is a physical expectation, not an input theorem here. The optimality in part (b) refers to the axial multiplier norm step only.
+\end{remark}
+\begin{remark}
+\emph{Reading of the distance (the transcriber's).} The report defines $d=\norm{x-o}_\infty$ (one page, line 5) and builds the multiplier from ``the $d$ successive axial bond layers'' (\S3 step 2) and the ``axial coordinate oriented from $0$ to $d$'' (step 3). The statement above reads $\Omega$ as a function of the one coordinate in which $x-o$ has modulus $d$; the report does not spell out this identification. The referee's remark that the commutator ``has one independent chain per transverse coordinate and only edges on the slab'' (REVIEW8 line 54) is the justification for a general $x$ with $\norm{x-o}_\infty=d$.
+\end{remark}

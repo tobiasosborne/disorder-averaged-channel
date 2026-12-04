@@ -1,0 +1,71 @@
+\nodehead{l-volume}{Cut volume as an integer-knot spline}{accepted}{\nref{l-axial}, \nref{s-series}, \nref{s-coefficient}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT5 page one (second paragraph and table) and \S2, steps 1 to 5, displays (5) to (7)}{REVIEW5 table lines 13 to 15 and \S2 (lines 56 to 70): equality of cut volumes, finite spline, integer knots and Euler numbers, and the $d=2,3,4$ tables, all ``correct as written''}{referee exact polynomial and derivative recomputation (\texttt{review5\_scratch/check.out}, as cited in REVIEW5 line 70); exact slice integration for $d=2,3,4$}
+\begin{statement}
+Let $d\ge2$, $n=d-1$, and let $k_d$, $C_d$ be as in the dictionary: $k_d=2^{d-1}\pi(2\pi)^{-d/2}(d+1)^{-1/2}$ and $C_d(\tau)=k_dV_d(\tau)$, where for a real number $\tau$ the excursion volume $V_d(\tau)$ is the ordinary $n$-volume of
+$\{y_0=y_d=0,\ y_i\ge0,\ \abs{y_i-y_{i-1}}\le1,\ y_i+y_{i-1}\le\tau\ \text{on every edge}\}$ in the heights $y_1,\dots,y_n$.
+
+(a) \emph{Identification.} The volume of the pivot polytope $\{0<t_i<2,\ S_i>0,\ B_{ki}>0\}$ of the dictionary cut by $q<\tau$ is $V_d(\tau)$, so that the cut integral of \nref{l-axial} is $k_dV_d(\tau)$. For every $\tau>0$ the cut set has positive volume; $V_d(\tau)=0$ for $\tau\le0$; the essential maximum of $q$ is $d-1$, so $V_d(\tau)=V_d(\infty)$ for $\tau\ge d-1$ (the plateau volume of \nref{s-coefficient} (1)) and $V_d(\tau)<V_d(\infty)$ for $0<\tau<d-1$.
+
+(b) \emph{Spline.} $V_d$ is continuous, vanishes on $(-\infty,0]$, is constant on $[n,\infty)$, and on each $[j,j+1]$, $j=0,\dots,n-1$, it is a polynomial of degree at most $n$; the only possible knots are the integers $0,1,\dots,n$. For $0\le\tau\le1$, $V_d(\tau)=E_n\tau^n/n!$, where $E_n$ is the number of alternating permutations.
+
+(c) \emph{Finite sums.} Let $\mathcal R y\le b(\tau)$ be the rows $-y_i\le0$, $\pm(y_i-y_{i-1})\le1$, $y_i+y_{i-1}\le\tau$, with pinned endpoints, tautologies and duplicate rows omitted. For a positive rational $v$ consider the polytope $\{\mathcal R y\le b(v)\}$, enumerate its vertices (the feasible, distinct $n$-row solutions $\mathcal R_I^{-1}b_I(v)$ with nonzero determinant) and every nonempty face (the distinct nonempty vertex sets obtained by imposing equality on subsets of rows); for each face $F$ let $c_F$ be its mean vertex. Put
+\[
+ D(v)=\frac{1}{n!}\sum_{F_0\subsetneq\cdots\subsetneq F_n}
+ \left|\det(c_{F_1}-c_{F_0},\ldots,c_{F_n}-c_{F_0})\right| , \tag{1}
+\]
+the sum over strictly increasing flags of faces. For $j=0,\dots,n-1$ and $k=0,\dots,n$ put $v_{jk}=j+(k+1)/(n+2)$. Then, for $m=0,1,\dots,n$ and $j\le\tau\le j+1$, with one-sided derivatives at the ends of the interval taken from the indicated interval,
+\[
+ \tfrac{1}{k_d}C_d^{(m)}(\tau)=V_d^{(m)}(\tau)= m!\sum_{k=0}^n D(v_{jk})
+ \frac{\displaystyle\sum_{\substack{\Theta\subset\{0,\ldots,n\}\setminus\{k\}\\ \abs{\Theta}=n-m}}
+          \prod_{l\in \Theta}(\tau-v_{jl})}
+      {\displaystyle\prod_{l\ne k}(v_{jk}-v_{jl})}. \tag{2}
+\]
+Higher open-piece derivatives are zero; outside the intervals the spline is constant, zero on the left and $V_d(\infty)$ on the right, with zero derivatives.
+
+(d) \emph{Small $d$.} Here $k_2,k_3,k_4=1/\sqrt3,\ 1/\sqrt{2\pi},\ 2/(\pi\sqrt5)$, and $V_d(\tau)$ is
+\begin{center}\begin{tabular}{rccccc}
+$d$ & $\tau\le0$ & $0\le\tau\le1$ & $1\le\tau\le2$ & $2\le\tau\le3$ & $\tau\ge3$\\\hline
+2 & 0 & $\tau$ & 1 & 1 & 1\\
+3 & 0 & $\tau^2/2$ & $1-(2-\tau)^2/2$ & 1 & 1\\
+4 & 0 & $\tau^3/3$ & $\tau-2/3-(\tau-1)^3/6$ & $4/3-(3-\tau)^3/6$ & $4/3$
+\end{tabular}\end{center}
+The values and one-sided derivatives of $V_d$ at the knots are as follows, in the order value, slope, second, third derivative; ``$x/y$'' is left/right, and equal one-sided entries are printed once.
+\begin{center}\begin{tabular}{rrcccc}
+$d$ & knot & value & slope & second & third\\\hline
+2&0&0&0 / 1&0&0\\
+2&1&1&1 / 0&0&0\\
+3&0&0&0&0 / 1&0\\
+3&1&1/2&1&1 / $-1$&0\\
+3&2&1&0&$-1$ / 0&0\\
+4&0&0&0&0&0 / 2\\
+4&1&1/3&1&2 / 0&2 / $-1$\\
+4&2&7/6&1/2&$-1$&$-1$ / 1\\
+4&3&4/3&0&0&1 / 0
+\end{tabular}\end{center}
+\end{statement}
+\begin{proof}
+\step{1}{1} (The cut in bridge coordinates.) The cut integral of \nref{l-axial} for the full square and for the bare axial path are the same, and equal $k_dV_d(\tau)$; the further statements of (a) hold.
+\pf The marked proof gave exactly the same cut integral for the full square and for the bare axial path. Evaluate the latter using its eigenvector variables from \nref{s-series} (3). Write $u_0=1$, $u_d=r$, and $y_i=-\ell^{-1}\log\abs{u_i}$ internally. The limiting path measure is flat on positive excursions with steps in $[-1,1]$, with the endpoint log-ratio held of order one. There is a direct identity at the marked energy on this path,
+\[
+ g=\frac{h}{u_0u_d\displaystyle\sum_{i=1}^{d}(u_{i-1}u_i)^{-1}}. \tag{3}
+\]
+Indeed conjugate $\widetilde H-E$ on both sides by $\diag(u_i)$. The result is a path Laplacian with signed conductances $hu_{i-1}u_i$. Eliminating the interior adds the reciprocals of the conductances in series. Undoing the endpoint congruence gives (3). This works off the null sets of zero entries and singular minors. Except on ties of adjacent-height sums with different linear forms, the unique largest resistance sets the exponent $q=\max_i(y_i+y_{i-1})$. For $d=2$ the two sums are identically equal. Their coefficients in (3) add to a nonzero number except at $r=-1$, a null set. For $d>2$ the linear forms are distinct. With $u_d$ fixed, replacing its scaled log-height by zero gives the stated limit. The integrable envelope and forced-pair estimate in REPORT2 \S5.1 steps 5 to 7 (\nref{s-coefficient}) still apply after inserting the bounded indicator $\Sigma\abs{g}>1$. In pivot coordinates this same static indicator selects $q<\tau$ by steps 2 and 3 of that report. This proves equality of the two cut volumes, including at the knots by continuity. The bridge cut has positive volume for all $\tau>0$. Its essential maximum is $d-1$, since $y_i\le\min(i,d-i)$ and paths approaching that upper tent realize every neighbourhood of the maximum.
+\step{1}{2} (All dimensions by finite sums.) The volume at a positive rational argument is computed by the finite sum (1).
+\pf Here are exact arithmetic instructions for the spline which avoid divided differences with repeated heights. Use the rows $\mathcal R y\le b(\tau)$ consisting of $-y_i\le0$, $\pm(y_i-y_{i-1})\le1$, $y_i+y_{i-1}\le\tau$, with pinned endpoints. Omit tautologies and duplicate rows. At a positive rational argument $v$, enumerate the feasible, distinct $n$-row solutions $\mathcal R_I^{-1}b_I(v)$ with nonzero determinant. Enumerate the whole polytope and every nonempty face by imposing equality on each subset of rows and keeping the distinct nonempty vertex sets. For each face $F$ let $c_F$ be its mean vertex. Put $D(v)$ as in (1).
+This barycentric triangulation follows by coning from each face center to its triangulated boundary. The sum is finite and uses only the displayed integer matrix.
+\step{1}{3} (Integer knots.) The face flags are fixed on each open interval between consecutive integers, so (1) is a polynomial of degree at most $n$ there, and $V_d$ is continuous.
+\pf In an independent active system join adjacent interior variables when a tight edge relates them. Propagating along a component applies translations by $\pm1$ or reflection $x\mapsto\tau-x$. Full rank requires an anchor in each component, supplied by a prescribed value $0,1,\tau$ from a pinned coordinate or endpoint constraint, or two independent equations on one edge, forcing values $(\tau\pm1)/2$. The path has no other cycle. Thus coordinates are integer translates of $0,\tau$, or are $\tau/2$ plus an odd half-integer. A candidate vertex can change feasibility or incidence only when a row becomes tight. Substituting these three forms in a difference, a sum equal to $\tau$, or an endpoint constraint gives an identity, an impossibility, or an integer $\tau$. This last check uses that the difference of the two slopes in a difference equation, or the sum of the slopes minus one in a sum equation, belongs to $\{0,\pm1/2,\pm1\}$. When its magnitude is one the constant is integral. Hence on each successive open interval the face flags are fixed and (1) is polynomial of degree at most $n$. Determinants of full-dimensional flag simplices keep their signs. Continuity follows from dominated convergence away from the zero-volume boundary hyperplanes.
+\step{1}{4} (Values and one-sided derivatives; the small-$\tau$ formula.) Formula (2) holds, and $V_d(\tau)=E_n\tau^n/n!$ on $[0,1]$.
+\pf For $j=0,\dots,n-1$, $k=0,\dots,n$ put $v_{jk}=j+(k+1)/(n+2)$. The finite spline and its knot data through any order $m\le n$ are given by (2). At either endpoint use the indicated interval's side, including $m=0,1,2,3$ whenever $m\le n$. Higher open-piece derivatives are zero. Outside the intervals the spline is constant, zero on the left and the plateau volume \nref{s-coefficient} (1) on the right, with zero derivatives. Formula (2) is Lagrange interpolation differentiated explicitly. This somewhat larger finite sum only requires rational operations apart from $k_d$. For $0<\tau\le1$ divide by $\tau$, then complement the even coordinates in the unit cube. The adjacent-sum constraints become alternating order inequalities. Exactly $E_n$ of the $n!$ equal-volume order simplices obey them, proving the small-$\tau$ formula.
+\step{1}{5} (Small degrees and derivatives.) The tables of (d) hold.
+\pf For $d=3$ cut the unit square by $y_1+y_2\le\tau$. For $d=4$, conditioning on $\beta=y_2$ gives the volume $\int_0^\infty[\min(1,\tau-\beta)-(\beta-1)_+]_+^2\,\dd\beta$, which yields the cubics of the table. The normalizations $k_2,k_3,k_4$ are respectively $1/\sqrt3,1/\sqrt{2\pi},2/(\pi\sqrt5)$. The knot table lists $V_d$: value, left/right slope, left/right second derivative, left/right third derivative. Equal one-sided entries are printed once.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$: (a) is step $\langle1\rangle1$ (with the piecewise constancy beyond $d-1$ from the same step and the continuity of step $\langle1\rangle3$), (b) is steps $\langle1\rangle3$ and $\langle1\rangle4$, (c) is steps $\langle1\rangle2$ to $\langle1\rangle4$, and (d) is step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The referee recomputed the pieces and every left and right derivative entry of the knot table exactly (\texttt{review5\_scratch/check.out}, REVIEW5 lines 62 to 70), including the third-derivative changes from $2$ to $-1$ at $d=4$, $\tau=1$ and from $-1$ to $1$ at $d=4$, $\tau=2$. The plateau volumes $1,1,4/3$ agree with the central cube-slice formula \nref{s-coefficient} (1), and the plateau coefficients $k_dV_d(\infty)$ are $1/\sqrt3$, $1/\sqrt{2\pi}$ and $8/(3\pi\sqrt5)=0.3796066898224944\ldots$ (REVIEW5 line 70). This is exact computation for $d=2,3,4$; no check of the general-$d$ formulas (1), (2) by computer is recorded. The referee's own derivation of the $d=3$ and $d=4$ pieces integrates a fixed height (REVIEW5 line 62).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The identification in (a) is a statement about limits of integrals of the marked measure of \nref{l-axial} (the iterated limit $h\downarrow0$ at fixed $d$); it is not a statement at fixed $h$. The report states (2) for $m\le n$ and the knot tables only for $d=2,3,4$.
+\end{remark}

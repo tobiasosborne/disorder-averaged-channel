@@ -1,0 +1,964 @@
+{
+ "sector": "R2 - quantum information and quantum algorithms (gap-closing)",
+ "entries": [
+  {
+   "id": "r2qi-mixing-lemma-incoherent-error",
+   "name": "Mixing lemma: averaging over random implementations turns coherent error into incoherent error (quadratic diamond-norm gain)",
+   "aliases": [
+    "mixing unitaries"
+   ],
+   "family": "quantum-algorithm",
+   "summary": "If a unitary V is implemented by a random unitary U_j (drawn from a known distribution) whose ensemble average is much closer to V as a CHANNEL than each U_j is individually, then the diamond distance of the mixed channel E_j[U_j . U_j^dag] to V is controlled by second-order quantities in the error generator, not first-order ones. Hastings gives elementary bounds for when random choices make errors add incoherently (per-gate error ~1/sqrt(N) instead of 1/N); Campbell derives the mixed-unitary version in diamond distance and reports a quadratic reduction of the post-mixing noise. This is precisely the structure of a disorder average: a mixed-unitary channel compared to a reference channel.",
+   "computes": "bound on || E_v[U_v . U_v^dag] - V . V^dag ||_diamond in terms of moments (mean and variance) of the error generators",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "abstract finite-dim unitaries; gate sequences; transferable to any random-unitary channel",
+   "rigor": "theorem",
+   "error_control": "Diamond-norm bounds for the mixed channel vs target channel; leading term quadratic in the coherent error once the first moment of the error generator is removed (Campbell 2017, Hastings 2017). Exact constants not checked by me against the full texts.",
+   "cost": "Bound is dimension-free as stated for a fixed finite register but involves operator norms of the error generators; for an extensive lattice these norms grow with volume, so one must localise (light cone) before applying.",
+   "limitations": "Assumes the mean channel is known and the generator fluctuation is bounded in operator norm; error grows with time (like (sigma t)^2 for static noise).",
+   "refs": [
+    {
+     "authors": "M. B. Hastings",
+     "title": "Turning gate synthesis errors into incoherent errors",
+     "venue": "Quantum Inf. Comput. 17, 488",
+     "year": 2017,
+     "arxiv": "1612.01011",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "elementary bounds for incoherent addition under random implementation; seen in search results"
+    },
+    {
+     "authors": "E. T. Campbell",
+     "title": "Shorter gate sequences for quantum computing by mixing unitaries",
+     "venue": "Phys. Rev. A 95, 042306",
+     "year": 2017,
+     "arxiv": "1612.02689",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "mixing unitaries; diamond-distance gain; seen on arXiv abs result"
+    }
+   ],
+   "relevance_to_escape_problem": "Candidate to bound the disorder-averaged channel against the mean-field reference e^{-itH0}: with first-order term removed the error is second order in the potential fluctuation, giving ~ (sigma t)^2 type bound. Not directly usable for the escape probability on the full Z^2 lattice (norms extensive, time-growing), but usable after localising the evolution to a finite region by Lieb-Robinson truncation; would give only short times t << 1/sigma.",
+   "related_ids": [
+    "r2qi-qdrift-diamond-template",
+    "r2qi-lr-truncation-refinements"
+   ],
+   "keywords": [
+    "mixed unitary",
+    "diamond norm",
+    "incoherent error",
+    "coherent error"
+   ]
+  },
+  {
+   "id": "r2qi-qdrift-diamond-template",
+   "name": "qDRIFT-type diamond-norm analysis of an averaged random-unitary channel (template for E[U_v . U_v^dag] vs target)",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "qDRIFT samples exponentials of single Hamiltonian terms with probability proportional to term strength; the AVERAGED one-step channel agrees with the ideal evolution to first order, and the remainder of the step is bounded in diamond norm by second-moment quantities (lambda^2 t^2 / N per N steps, lambda = l1-norm of the term strengths), giving N = O(lambda^2 t^2 / eps). The transferable proof tool is: expand the averaged channel to first order in the time step, show the first moment equals the ideal generator, and bound the second moment of the generator. A follow-up analysis by Chen-Huang-Kueng-Tropp controls a single typical realisation by martingale concentration instead of the average. Composite variants (Hagan-Wiebe; Jin-Li) combine with Trotter and prove diamond-distance bounds for the hybrid channel.",
+   "computes": "diamond-norm distance between averaged random-circuit channel and ideal unitary channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dim Hamiltonians as sums of terms; random product formulas",
+   "rigor": "theorem",
+   "error_control": "|| E_channel - ideal ||_diamond <= O(lambda^2 t^2 / N) (Campbell 2019); high-probability single-realisation bounds (Chen et al. 2021); composite-channel diamond bounds (Hagan-Wiebe 2023).",
+   "cost": "Only elementary arithmetic on norms; classical sampling cost for estimating observables follows from the single-shot bound.",
+   "limitations": "Control is in terms of the l1 norm of generator strengths, which is extensive on a lattice; it is a statement about a random SEQUENCE of unitaries, not a single static random unitary (the static-disorder ensemble has only one random draw, not N independent ones, so the 1/N gain from independence is absent).",
+   "refs": [
+    {
+     "authors": "E. Campbell",
+     "title": "A random compiler for fast Hamiltonian simulation",
+     "venue": "Phys. Rev. Lett. 123, 070503",
+     "year": 2019,
+     "arxiv": "1811.08017",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search result; diamond-distance guarantee"
+    },
+    {
+     "authors": "C.-F. Chen, H.-Y. Huang, R. Kueng, J. A. Tropp",
+     "title": "Concentration for random product formulas",
+     "venue": "PRX Quantum 2, 040305",
+     "year": 2021,
+     "arxiv": "2008.11751",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "single-realisation concentration"
+    },
+    {
+     "authors": "M. Hagan, N. Wiebe",
+     "title": "Composite quantum simulations",
+     "venue": "Quantum 7, 1181",
+     "year": 2023,
+     "arxiv": "2206.06409",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Trotter+qDRIFT hybrid with diamond-distance bounds"
+    },
+    {
+     "authors": "Y. Jin, T. Li (as listed? first names not seen)",
+     "title": "A partially random Trotter algorithm for quantum Hamiltonian simulations",
+     "venue": "",
+     "year": 2021,
+     "arxiv": "2109.07987",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "authors credited as 'Jin and Li' in a search snippet; first names/venue not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Honest assessment: the QDRIFT proof template does not apply directly because static disorder is ONE random draw per realisation (no independent repetitions). The only transferable piece is the two-moment (first-order cancel, second-order bound) structure, same as the mixing lemma. Not a route to escape probability by itself.",
+   "related_ids": [
+    "r2qi-mixing-lemma-incoherent-error",
+    "r2qi-observable-sampling-cost-randomized"
+   ],
+   "keywords": [
+    "qDRIFT",
+    "random product formula",
+    "diamond norm",
+    "martingale"
+   ]
+  },
+  {
+   "id": "r2qi-observable-sampling-cost-randomized",
+   "name": "Sampling cost of estimating observables from randomised-circuit averages (multilevel Monte Carlo qDRIFT, tightness of composite qDRIFT)",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Recent work quantifies the statistical cost of estimating an expectation value from an average over random circuits: plain qDRIFT needs many independent circuits so total gate cost scales as eps^-3 for observable estimation, and a 2026 preprint reduces this by multilevel Monte Carlo. A further 2026 preprint states that composite qDRIFT (Trotter plus qDRIFT) is essentially tight in all parameters. Both are recorded here from search snippets only.",
+   "computes": "cost/variance of Monte Carlo estimator of an ensemble-averaged observable",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "random-circuit Hamiltonian simulation",
+   "rigor": "theorem",
+   "error_control": "Complexity statements only; not read in detail.",
+   "cost": "eps^-3 for naive qDRIFT per snippet",
+   "limitations": "Details unchecked.",
+   "refs": [
+    {
+     "authors": "(authors not captured)",
+     "title": "MLMC-qDRIFT (title not seen)",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2604.26865",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "seen only as a search snippet; title/authors not captured"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Optimal lower bounds for Hamiltonian simulation (title as seen in result list)",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2607.19852",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "snippet: composite qDRIFT essentially tight; details unchecked"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the right cost accounting if the disorder average were done by Monte Carlo over realisations: variance of the realisation-wise escape probability, not circuit randomness, would set the 1/sqrt(M) error. Only the framing transfers.",
+   "related_ids": [
+    "r2qi-qdrift-diamond-template"
+   ],
+   "keywords": [
+    "multilevel Monte Carlo",
+    "observable estimation",
+    "qDRIFT"
+   ]
+  },
+  {
+   "id": "r2qi-randomized-compiling-twirl",
+   "name": "Randomized compiling / Pauli twirling: averaged noise channel becomes a stochastic (random-unitary) Pauli channel",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Wallman and Emerson show that inserting random Pauli (twirling) gates per run makes the AVERAGE over runs of coherent errors a stochastic Pauli channel, so the expected noise is incoherent and its error accumulates linearly rather than quadratically-in-amplitude. A later paper reports the technique also tailors non-Markovian errors into local stochastic Pauli noise. The mathematics is again that of a mixed-unitary average whose first-moment structure is a known channel; the tool is the unitary 1-design (twirl) property.",
+   "computes": "averaged noise channel of randomised circuits",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubit circuits",
+   "rigor": "theorem",
+   "error_control": "Exact equivalence of the average to a Pauli channel for Markovian gate-independent error under the twirl; non-Markovian version reported in 2212.07500 (not read).",
+   "cost": "cheap",
+   "limitations": "Requires the randomisation to be controlled by the experimenter, which static disorder is not.",
+   "refs": [
+    {
+     "authors": "J. J. Wallman, J. Emerson",
+     "title": "Noise tailoring for scalable quantum computation via randomized compiling",
+     "venue": "Phys. Rev. A 94, 052325",
+     "year": 2016,
+     "arxiv": "1512.01098",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search result; PRA volume/page from memory"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Randomized compiling tailors non-Markovian errors (title not seen)",
+     "venue": "arXiv",
+     "year": 2022,
+     "arxiv": "2212.07500",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id seen in search snippet only"
+    },
+    {
+     "authors": "A. Hashim et al.",
+     "title": "Randomized compiling for scalable quantum computing on a noisy superconducting quantum processor",
+     "venue": "Phys. Rev. X 11, 041039",
+     "year": 2021,
+     "arxiv": "2010.00215",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "experiment; title seen, venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable: nothing to twirl in the Anderson model; mentioned as the precedent that a mixed-unitary average has a clean channel form when the ensemble is a group.",
+   "related_ids": [
+    "r2qi-mixing-lemma-incoherent-error"
+   ],
+   "keywords": [
+    "twirling",
+    "Pauli channel",
+    "randomized compiling"
+   ]
+  },
+  {
+   "id": "r2qi-random-unitary-markovianity-degree",
+   "name": "Non-Markovianity degree and divisibility of random-unitary (mixed-unitary) qubit/qudit dynamics",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "For dynamics of the form Lambda_t = sum_k p_k(t) U_k . U_k^dag (random unitary), Chruscinski and Wudarski characterise the degree of non-Markovianity (k-divisibility) in terms of local decoherence rates, and give a sufficient condition for absence of information backflow. The disorder-averaged channel of a Hamiltonian ensemble is a time-parametrised mixed-unitary channel with weights fixed by the ensemble, so these criteria apply to its divisibility. A separate random-matrix paper shows a non-Markov to Markov transition for a qubit coupled to a generic environment.",
+   "computes": "divisibility / information backflow of averaged channels",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubit and qudit random-unitary dynamics; random-matrix environments",
+   "rigor": "theorem",
+   "error_control": "Exact characterisation for random unitary qubit dynamics via decoherence rates (Chruscinski-Wudarski); linear-response analytic description for the random-matrix environment (Garrido-Gorin-Pineda); no quantitative diamond bounds.",
+   "cost": "closed form for qubits",
+   "limitations": "Qubit/Pauli-commuting-unitary case mainly; generalisation to a lattice channel is not available.",
+   "refs": [
+    {
+     "authors": "D. Chruściński, F. A. Wudarski",
+     "title": "Non-Markovianity degree for random unitary evolution",
+     "venue": "Phys. Rev. A 91, 012104",
+     "year": 2015,
+     "arxiv": "1408.1792",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "D. Chruściński, F. A. Wudarski",
+     "title": "Non-Markovian random unitary qubit dynamics",
+     "venue": "Phys. Lett. A 377, 1425 (venue from memory)",
+     "year": 2013,
+     "arxiv": "1212.2029",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title seen; authors/venue not confirmed in result"
+    },
+    {
+     "authors": "N. Garrido, T. Gorin, C. Pineda",
+     "title": "The transition from non-Markovian to Markovian dynamics for generic environments",
+     "venue": "Phys. Rev. A 93, 012113",
+     "year": 2016,
+     "arxiv": "1507.02529",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Tells whether the averaged single-particle channel can be written as a time-local master equation; does not compute the escape probability. Possible use: structural statement that the averaged channel is mixed-unitary hence unital, so the uniform state is stationary and the escape probability is bounded by 1 - |box|/|lattice|-type limits only for finite systems.",
+   "related_ids": [
+    "r2qi-hamiltonian-ensemble-designs"
+   ],
+   "keywords": [
+    "divisibility",
+    "unital",
+    "mixed unitary",
+    "random unitary"
+   ]
+  },
+  {
+   "id": "r2qi-hamiltonian-ensemble-designs",
+   "name": "Moment operators / unitary-design view of Hamiltonian ensembles (frame potential, diamond-norm distance of E_t from Haar moments)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "The disorder-averaged channel is the first moment operator E_H[U_t tensor U_t*] of the ensemble {e^{-itH}}. Recent work bounds how close the t-th moment operators of exponentiated random Hamiltonians (GUE, sums of random terms) are to Haar moments, with guarantees stated in diamond norm, and relates frame potential (2-norm of moment-operator difference) to diamond norm via dimension factors. This is a method for the long-time/chaotic limit of the averaged channel, not for localised systems.",
+   "computes": "distance between Hamiltonian-ensemble moment operators and Haar moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong (chaotic)",
+   "systems": "GUE-like and sums of random Hermitian terms; random circuits",
+   "rigor": "theorem",
+   "error_control": "Diamond-norm approximate-design guarantees (Chen et al. 2024); frame-potential to diamond-norm conversion costs dimension factors (Haferkamp-type, seen in 1905.12053 snippet).",
+   "cost": "poly in n for designs",
+   "limitations": "Haar-like limit only; irrelevant to Anderson-localised or integrable ensembles.",
+   "refs": [
+    {
+     "authors": "C.-F. Chen, J. Docter, M. Xu, A. Bouland, P. Hayden",
+     "title": "Efficient unitary T-designs from random sums",
+     "venue": "",
+     "year": 2024,
+     "arxiv": "2402.09335",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Random unitaries from Hamiltonian dynamics",
+     "venue": "",
+     "year": 2025,
+     "arxiv": "2510.08434",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search list only"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Unitary designs from statistical mechanics in random quantum circuits",
+     "venue": "",
+     "year": 2019,
+     "arxiv": "1905.12053",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen; authors not captured"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the infinite-time (Haar/uniform) endpoint of the averaged channel for chaotic ensembles; in 2D Anderson (localised, or diffusive at finite size) it only supplies a trivial long-time upper limit on box occupation if the ensemble were fully ergodic.",
+   "related_ids": [
+    "r2qi-random-unitary-markovianity-degree"
+   ],
+   "keywords": [
+    "unitary design",
+    "frame potential",
+    "GUE"
+   ]
+  },
+  {
+   "id": "r2qi-dd-rigorous-bounds-static-bath",
+   "name": "Rigorous dynamical-decoupling / spin-echo performance bounds for bounded static environments",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "For instantaneous pulses and bounded system-environment Hamiltonians, Uhrig and Lidar prove trace-norm bounds on the residual error of optimal (UDD) decoupling for pure dephasing as a function of pulse number N, and Xia-Uhrig extend to quadratic and nested DD. Because they hold for EVERY operator realisation of a bounded environment, they hold uniformly in a static classical disorder and hence bound the averaged dynamics (the average of a uniformly small error is small). A 2024 paper extends rigorous DD bounds to a two-level system coupled to a structured bosonic bath (unbounded).",
+   "computes": "worst-case (uniform in environment) error of refocused dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (bounded)",
+   "systems": "qubit + bounded environment; pure dephasing",
+   "rigor": "theorem",
+   "error_control": "Explicit trace-distance bounds decaying in the number of pulses; uniform over bounded environments.",
+   "cost": "cost = pulse number",
+   "limitations": "Requires control pulses; applies to a controlled refocusing protocol, not free Anderson dynamics; norm bounds scale with environment bound (extensive for a lattice).",
+   "refs": [
+    {
+     "authors": "G. S. Uhrig, D. A. Lidar",
+     "title": "Rigorous bounds for optimal dynamical decoupling",
+     "venue": "Phys. Rev. A 82, 012301 (venue from memory)",
+     "year": 2010,
+     "arxiv": "1002.1484",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title and authors seen in result"
+    },
+    {
+     "authors": "(Xia, Uhrig; first names not seen)",
+     "title": "Rigorous performance bounds for quadratic and nested dynamical decoupling",
+     "venue": "",
+     "year": 2011,
+     "arxiv": "1111.3289",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title and surnames seen; first names/venue unconfirmed"
+    },
+    {
+     "authors": "(Hahn, Burgarth, Lonigro; first names not seen)",
+     "title": "Efficiency of dynamical decoupling for (almost) any spin-boson model",
+     "venue": "",
+     "year": 2024,
+     "arxiv": "2409.15743",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in result"
+    }
+   ],
+   "relevance_to_escape_problem": "Does not apply: free Anderson dynamics has no refocusing control. Marginal use as a precedent for 'bound uniform in the environment realisation implies bound on the average'.",
+   "related_ids": [
+    "r2qi-quasi-static-noise-averaged-channel"
+   ],
+   "keywords": [
+    "dynamical decoupling",
+    "spin echo",
+    "Uhrig",
+    "trace-norm bound"
+   ]
+  },
+  {
+   "id": "r2qi-quasi-static-noise-averaged-channel",
+   "name": "Quasi-static noise in qubits as an averaged channel: Gaussian T2* decay, non-Gaussian corrections",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a qubit whose splitting is a static random variable, the averaged Ramsey signal is the characteristic function of the distribution of the splitting; Gaussian splitting gives Gaussian decay exp(-t^2/T2*^2). Off-diagonal elements decay while populations evolve coherently (static-noise ensemble paper). For non-Gaussian fluctuators (random telegraph / 1/f) with long correlation time, Bergli-Galperin-Altshuler provide a method valid for arbitrary working point and Ramon studies dynamical-decoupling signatures. Exact for commuting (pure dephasing) generators; non-commuting generators require perturbative or numerical treatment.",
+   "computes": "averaged qubit coherence / full averaged qubit channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "single qubit or non-interacting qubit arrays with classical static noise",
+   "rigor": "theorem",
+   "error_control": "Exact (characteristic function) for pure dephasing; no error bound for non-commuting case.",
+   "cost": "closed form",
+   "limitations": "Many-body or hopping (non-commuting) generators are out of scope.",
+   "refs": [
+    {
+     "authors": "(authors not captured)",
+     "title": "Protecting quantum coherences from static noise and disorder",
+     "venue": "",
+     "year": 2019,
+     "arxiv": "1911.11339",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "already cited elsewhere in db; title seen"
+    },
+    {
+     "authors": "L. Bergli, Y. M. Galperin, B. L. Altshuler",
+     "title": "Non-Gaussian noise with long correlation time: qubit decoherence (title not confirmed)",
+     "venue": "",
+     "year": 2006,
+     "arxiv": "cond-mat/0603575",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id and authors from search description; title not seen"
+    },
+    {
+     "authors": "(Ramon)",
+     "title": "Non-Gaussian signatures under dynamical decoupling from charge fluctuators (title not confirmed)",
+     "venue": "",
+     "year": 2015,
+     "arxiv": "1507.02352",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id and surname only"
+    }
+   ],
+   "relevance_to_escape_problem": "A one-site (or one-bond) toy: the averaged evolution of a single site in on-site disorder is exactly this dephasing channel only if hopping is switched off; with hopping it is not exact. Useful as a benchmark limit (t << 1/hopping).",
+   "related_ids": [
+    "r2qi-dd-rigorous-bounds-static-bath"
+   ],
+   "keywords": [
+    "T2*",
+    "inhomogeneous dephasing",
+    "quasi-static"
+   ]
+  },
+  {
+   "id": "r2qi-burgarth-strong-coupling-bounds",
+   "name": "Generalised adiabatic theorem / strong-coupling limits with nonperturbative error bounds",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Burgarth, Facchi, Nakazato, Pascazio, Yuasa prove a Kato-type adiabatic theorem for generators with isospectral structure covering both adiabatic and Zeno-type strong-coupling limits, with explicit nonperturbative error bounds; follow-ups 'Eternal adiabaticity' and 'One bound to rule them all' unify the bounds. Can be applied to evolution with a large (strong) static term and the effective dynamics in the dominant subspace, e.g. strong-disorder blocks, with norm-error O(1/gamma) in diamond-type norms for open generators.",
+   "computes": "effective dynamics and error bound in strong-coupling limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "strong",
+   "systems": "bounded generators; open-system generators",
+   "rigor": "theorem",
+   "error_control": "Explicit norm bounds on difference between true and effective dynamics (Quantum 3, 152).",
+   "cost": "analytic",
+   "limitations": "Not adapted to unbounded random potentials or extensive lattices; I did not read the bound statements.",
+   "refs": [
+    {
+     "authors": "D. Burgarth, P. Facchi, H. Nakazato, S. Pascazio, K. Yuasa",
+     "title": "Generalized adiabatic theorem and strong-coupling limits",
+     "venue": "Quantum 3, 152",
+     "year": 2019,
+     "arxiv": "1807.02036",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Eternal adiabaticity",
+     "venue": "Phys. Rev. A 103, 032214",
+     "year": 2021,
+     "arxiv": "2011.04713",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in result list"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "One bound to rule them all: from adiabatic to Zeno",
+     "venue": "",
+     "year": 2022,
+     "arxiv": "2111.08961",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title and id seen in list"
+    }
+   ],
+   "relevance_to_escape_problem": "Speculative: a strong-on-site-disorder (decoupled-site) limit with hopping as perturbation could get a rigorous bound on early-time escape probability; not shown in the literature I saw.",
+   "related_ids": [
+    "r2qi-dd-rigorous-bounds-static-bath"
+   ],
+   "keywords": [
+    "adiabatic theorem",
+    "Zeno",
+    "strong coupling",
+    "nonperturbative bound"
+   ]
+  },
+  {
+   "id": "r2qi-lr-power-law-hierarchy",
+   "name": "Light-cone hierarchy and tight Lieb-Robinson bounds for power-law interactions",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Tran et al. 2020 establish a hierarchy of linear light cones for power-law interactions with exponent alpha > 2d+1 (and other cutoffs), tight up to subalgebraic improvements, valid also for time-dependent Hamiltonians. Tran et al. 2019 derive an LR bound implying a tighter effective light cone and use it to generalise the Haah-Hastings-Kothari-Low simulation algorithm to power-law interactions (gate count better when alpha > 3D). Chen-Lucas give finite scrambling speed in 1D for large enough alpha; Guo et al treat strongly long-range systems. All are uniform over Hamiltonians in a norm class and hence hold for each disorder realisation with a uniform constant.",
+   "computes": "truncation/commutator norm bounds for local operators uniform in disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (uniform)",
+   "systems": "lattice spin and particle systems with power-law decay",
+   "rigor": "theorem",
+   "error_control": "Explicit bounds on ||[A(t),B]|| and simulation error eps (Tran et al. 2019/2020).",
+   "cost": "gate count poly-log for simulation",
+   "limitations": "Uses only norm bounds on couplings; no disorder-dependent improvement, so bound for iid unbounded potential is not available; the nearest-neighbour Anderson model is the short-range case already in the database.",
+   "refs": [
+    {
+     "authors": "M. C. Tran, C.-F. Chen, A. Ehrenberg, A. Y. Guo, A. Deshpande, Y. Hong, Z.-X. Gong, A. V. Gorshkov, A. Lucas",
+     "title": "Hierarchy of linear light cones with long-range interactions",
+     "venue": "Phys. Rev. X 10, 031009",
+     "year": 2020,
+     "arxiv": "2001.11509",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "M. C. Tran, A. Y. Guo, Y. Su, J. R. Garrison, Z. Eldredge, M. Foss-Feig, A. M. Childs, A. V. Gorshkov",
+     "title": "Locality and digital quantum simulation of power-law interactions",
+     "venue": "Phys. Rev. X 9, 031006",
+     "year": 2019,
+     "arxiv": "1808.05225",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "C.-F. Chen, A. Lucas",
+     "title": "Finite speed of quantum scrambling with long range interactions",
+     "venue": "Phys. Rev. Lett. 123, 250605",
+     "year": 2019,
+     "arxiv": "1907.07637",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Irrelevant for the nearest-neighbour Z^2 Anderson model (already short-range); only relevant if the hopping were long-range. Confirms that no disorder-dependent refinement exists in this family.",
+   "related_ids": [
+    "r2qi-lr-truncation-refinements"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "power-law",
+    "light cone"
+   ]
+  },
+  {
+   "id": "r2qi-lr-truncation-refinements",
+   "name": "Tightened Lieb-Robinson bounds for finite-range systems (Wang-Hazzard) and disorder-aware LR bounds",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Wang and Hazzard give LR bounds for finite-range interactions that decay faster at large distance and grow more slowly at short times than earlier exponential bounds, e.g. velocity bound min{4.27 sqrt(Jh), 15.1J, 12.1h} for the 2D transverse-field Ising model, with strong gains for large local Hilbert-space dimension. Disorder-aware bounds exist for specific models: zero-velocity LR from dynamical localisation (Hamza-Sims-Stolz; Abdul-Rahman-Sims-Stolz for disordered oscillators), disordered one-dimensional chains (Baldwin et al.), and a 2025 preprint on disordered TFIM LR correlation functions. None gives a bound for the d=2 Anderson model.",
+   "computes": "explicit locality/truncation constants",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-range lattice spin systems; some disordered chains",
+   "rigor": "theorem",
+   "error_control": "Explicit light-cone constants (Wang-Hazzard); disorder-averaged zero-velocity bounds for XY chain etc. (HSS).",
+   "cost": "analytic",
+   "limitations": "Wang-Hazzard bound depends on operator norms of local terms; unbounded local terms (Gaussian on-site potential, or many-body bosons) not covered; the Anderson particle sector has unbounded potential only for unbounded disorder distributions, whereas the single-particle hop term is bounded.",
+   "refs": [
+    {
+     "authors": "Z. Wang, K. R. A. Hazzard",
+     "title": "Tightening the Lieb-Robinson bound in locally interacting systems",
+     "venue": "PRX Quantum 1, 010303",
+     "year": 2020,
+     "arxiv": "1908.03997",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Zero-velocity Lieb-Robinson bounds for Weyl operators in disordered oscillator systems (title as described)",
+     "venue": "",
+     "year": 2018,
+     "arxiv": "1810.12769",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id and gist from search; title not exactly seen"
+    },
+    {
+     "authors": "(Mahoney, Lent)",
+     "title": "Disordered transverse-field Ising chains: Lieb-Robinson correlation function (title not seen)",
+     "venue": "",
+     "year": 2025,
+     "arxiv": "2512.22395",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id and surnames only"
+    }
+   ],
+   "relevance_to_escape_problem": "Single-particle sector: one can use the free-particle Combes-Thomas / LR bound already in the database; Wang-Hazzard refines constants for local-Hilbert-space-bounded models and could tighten the box-truncation size L(t) needed in a finite-region simulation of the escape probability. No disorder-dependent improvement for d=2 known: negative knowledge.",
+   "related_ids": [
+    "r2qi-lr-power-law-hierarchy",
+    "r2qi-mixing-lemma-incoherent-error"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "Wang Hazzard",
+    "dynamical localization"
+   ]
+  },
+  {
+   "id": "r2qi-stochastic-hamiltonian-sse-equivalences",
+   "name": "Stochastic Hamiltonians vs stochastic Schrodinger / Liouville equations: when the noise-averaged map equals an unravelled open-system map",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "A recent preprint clarifies the relations between stochastic-Hamiltonian (random modulation) dynamics, the stochastic Schroedinger equation and the stochastic Liouville equation and states conditions for their equivalence. Earlier work includes SSE with coloured (Ornstein-Uhlenbeck) Gaussian noise, randomized Hamiltonian Feynman integrals leading to Schroedinger-Ito equations, non-uniqueness of SSE unravellings of a given averaged state, and sampling-based treatment of quantum dynamics in noisy backgrounds. Static disorder is the zero-frequency (infinite correlation time) limit of these constructions.",
+   "computes": "representation of averaged channel as average over stochastic pure-state trajectories",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubits/continuum with stochastic Hamiltonian, Gaussian noise",
+   "rigor": "controlled-expansion",
+   "error_control": "No quantitative error bounds seen; equivalences are exact for Gaussian noise under stated conditions.",
+   "cost": "MC with M trajectories gives O(M^-1/2) statistical error",
+   "limitations": "Static (non-Markov, infinite correlation time) case is the least studied; Gaussian noise only.",
+   "refs": [
+    {
+     "authors": "(authors not captured)",
+     "title": "On the noisy road to open quantum dynamics: the place of stochastic Hamiltonians",
+     "venue": "",
+     "year": 2025,
+     "arxiv": "2510.10137",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in results"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Stochastic Schrödinger equations and memory",
+     "venue": "",
+     "year": 2010,
+     "arxiv": "1006.3647",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Randomized Hamiltonian Feynman integrals and Schroedinger-Ito stochastic equations",
+     "venue": "",
+     "year": 2010,
+     "arxiv": "1006.0640",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Quantum dynamics in noisy backgrounds: from sampling to dissipation and fluctuations",
+     "venue": "",
+     "year": 2015,
+     "arxiv": "1512.06456",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Sampling disorder realisations and averaging |psi(t)> trajectories is exactly this, with MC error 1/sqrt(M) controllable by Hoeffding for the bounded escape-probability observable (that bound is elementary and not new).",
+   "related_ids": [
+    "r2qi-quasi-static-noise-averaged-channel"
+   ],
+   "keywords": [
+    "stochastic Schrodinger equation",
+    "stochastic Liouville",
+    "noise as disorder"
+   ]
+  },
+  {
+   "id": "r2qi-experiments-anderson-quantum-simulators",
+   "name": "Analogue quantum-simulator experiments on Anderson localisation reporting disorder-averaged time-domain observables",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "Cold-atom experiments realise Anderson localisation with speckle or optical-lattice disorder and report time-resolved density profiles averaged over disorder realisations: 1D expansion of a BEC in a speckle waveguide (Billy et al.), 3D matter-wave localisation and mobility edge for fermions, a 2D observation of Anderson localisation of ultracold atoms with Gross-Pitaevskii comparison, and a 2026 preprint on a direct 3D transition observation. Error analysis is by statistical scatter over realisations and by comparison to numerics, not by rigorous bounds; energy-distribution broadening is the main systematic.",
+   "computes": "averaged density profile / expansion width vs time",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "cold atoms, speckle/lattice disorder",
+   "rigor": "experiment",
+   "error_control": "Statistical standard errors over realisations; systematic energy-broadening discussed; no rigorous bound.",
+   "cost": "n/a",
+   "limitations": "Interactions, finite temperature and energy-distribution broadening.",
+   "refs": [
+    {
+     "authors": "J. Billy et al.",
+     "title": "Direct observation of Anderson localization of matter-waves in a controlled disorder",
+     "venue": "Nature 453, 891",
+     "year": 2008,
+     "arxiv": "0804.1621",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Observation of two-dimensional Anderson localisation of ultracold atoms",
+     "venue": "",
+     "year": 2019,
+     "arxiv": "1911.04858",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in results; venue unconfirmed"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Three-dimensional Anderson localization of ultracold matter",
+     "venue": "Science 334, 66 (venue from memory)",
+     "year": 2011,
+     "arxiv": "1105.5368",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "ar5iv listing seen; authors not captured"
+    },
+    {
+     "authors": "(authors not captured)",
+     "title": "Direct observation of the 3D Anderson transition with ultracold atoms (title not confirmed)",
+     "venue": "",
+     "year": 2026,
+     "arxiv": "2602.07654",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "id and gist seen in search snippet"
+    }
+   ],
+   "relevance_to_escape_problem": "Directly relevant physically: the 2D experiment measures the quantity of interest (density leaving an initial region) as a disorder average, a benchmark for numerics; no error bound.",
+   "related_ids": [],
+   "keywords": [
+    "cold atoms",
+    "2D Anderson",
+    "experiment"
+   ]
+  },
+  {
+   "id": "r2qi-divide-conquer-1d-disordered",
+   "name": "Divide-and-conquer eigenfunction computation exploiting localisation (classical, cross-sector)",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Hernandez-Mula and Lauchli present a method for 1D disordered few-particle systems which exploits localisation of eigenfunctions to get linear cost in system size, up to a billion sites for single-particle spectra. Recorded because not in the database; belongs to the numerics sector.",
+   "computes": "all single-particle eigenfunctions of a realisation",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "1D, few particles",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous error bound.",
+   "cost": "linear in system size",
+   "limitations": "1D only.",
+   "refs": [
+    {
+     "authors": "L. Hernández-Mulà, A. M. Läuchli",
+     "title": "A divide-and-conquer algorithm for disordered and interacting few-particle systems in one dimension",
+     "venue": "",
+     "year": 2022,
+     "arxiv": "2211.13089",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Not 2D; the localisation-exploiting idea (truncate to local regions) is the numerical analogue of a light-cone truncation for escape probability.",
+   "related_ids": [],
+   "keywords": [
+    "localised eigenfunctions",
+    "numerics"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "r2qi-f1",
+   "statement": "As far as these searches found, no paper bounds the diamond distance between a disorder-averaged unitary channel E_v[e^{-itH_v} . e^{itH_v}] and a reference channel (mean-field unitary or Lindbladian) for a lattice Anderson-type ensemble; qDRIFT/mixing-lemma tools exist only for sequences of independent random unitaries.",
+   "status": "open",
+   "evidence": "Absence in 25 targeted searches; qDRIFT, Campbell, Hastings, CHKT refs in entries.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f2",
+   "statement": "The two-moment (first-order cancels, second-order bounded) argument of mixing-lemma papers transfers formally to any mixed-unitary channel, but gives errors ~ (sigma t)^2 with norms that are extensive in volume, so it needs light-cone localisation before it is useful.",
+   "status": "folklore",
+   "evidence": "Inference from Campbell/Hastings abstracts; no source states it for disorder.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f3",
+   "statement": "No disorder-dependent (non-uniform) Lieb-Robinson bound is known for the d=2 Anderson model; disorder-aware LR results are 1D spin chains (Hamza-Sims-Stolz, Baldwin et al., Toniolo et al.).",
+   "status": "open",
+   "evidence": "Search results for disordered LR bounds.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f4",
+   "statement": "Refinements of LR (Tran et al., Chen-Lucas, Wang-Hazzard) improve constants and long-range exponents uniformly in the Hamiltonian, not in the disorder distribution.",
+   "status": "partially-solved",
+   "evidence": "Entries r2qi-lr-power-law-hierarchy and r2qi-lr-truncation-refinements.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f5",
+   "statement": "Rigorous DD/spin-echo bounds are worst-case over bounded environments, so they trivially hold for averages, but they require control pulses and norm bounds extensive in volume.",
+   "status": "folklore",
+   "evidence": "Uhrig-Lidar, Xia-Uhrig.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f6",
+   "statement": "Non-Markovianity measures for averaged channels are characterised exactly only for random-unitary qubit/qudit dynamics with commuting-type structure; no result for averaged lattice channels.",
+   "status": "open",
+   "evidence": "Chruscinski-Wudarski.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f7",
+   "statement": "The averaged channel is the first moment operator of the Hamiltonian ensemble; approximate-design results address only chaotic/random-matrix ensembles at long times.",
+   "status": "partially-solved",
+   "evidence": "Chen et al. 2024.",
+   "year_checked": 2026
+  },
+  {
+   "id": "r2qi-f8",
+   "statement": "Quantum-simulator experiments report disorder-averaged time-domain observables but with statistical rather than certified error budgets; no resource estimate for the ensemble-in-superposition algorithm beyond Lutz-Trivedi-Cirac was found.",
+   "status": "open",
+   "evidence": "Searches on algorithms and experiments.",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "random unitary channel Hamiltonian ensemble non-Markovianity static disorder",
+  "qDRIFT Campbell diamond norm",
+  "Campbell mixing unitaries",
+  "Chen-Huang-Kueng-Tropp random product formulas",
+  "Childs-Ostrander-Su randomization",
+  "Hastings gate synthesis incoherent",
+  "Tran et al LR hierarchy",
+  "Chen-Lucas scrambling",
+  "Wang-Hazzard LR",
+  "disordered LR bounds",
+  "DD rigorous bounds quasi-static",
+  "quantum algorithm Anderson model ensemble",
+  "randomized compiling",
+  "SSE static noise Gaussian process",
+  "quasi-static noise T2* non-Gaussian",
+  "Chruscinski-Wudarski",
+  "Anderson localisation quantum simulator experiments",
+  "Burgarth adiabatic/Zeno bounds",
+  "Hamiltonian ensemble diamond-norm designs",
+  "composite qDRIFT/partially randomised",
+  "fetches: arXiv abs 2402.09335, 1507.02529, 2211.13089, 2208.05509",
+  "Tran et al power-law digital simulation",
+  "HHKL / Trotter light cone"
+ ]
+}

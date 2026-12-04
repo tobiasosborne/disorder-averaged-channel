@@ -1,0 +1,34 @@
+\nodehead{w-upper}{Upper bound on the axial path mass}{accepted}{\nref{w-volume}, \nref{w-congruence}, \nref{g-path}, dictionary}
+\units{both: energies and potentials in $\sigma$-units, the window $T$ in physical units}
+\provenance{REPORT9 \S3.1--3.4}{REVIEW9 \S3 (lines 43--47), Claim A: ``Correct as written''; the reviewer's own bookkeeping gives relative error at most $200d^{5/2}[\ell^{-1}+(1+\beta)\ell^{-4}]$, total less than $\ell^{-1/2}$}{none}
+\begin{statement}
+Let $h\le h_*=\exp[-\exp(10000)]$, $\ell=\log(1/h)$, $2\le d\le\ell^{1/1000}$, $n=d-1$, $K=\ell^{1/100}$, and $U_d=2^dh^dm_d(\pi/2)\ell^nV_d(\infty)$ with $m_d=(2\pi)^{-d/2}/\sqrt{d+1}$ (this is the $U_d$ of \nref{w-volume}). Consider the isolated tridiagonal path matrix $H_{\rm path}(w)$ on the sites $0,\dots,d$ (diagonal $w_i$, links $-h$) with the marked-energy measure of \nref{g-path}, restricted to $\abs E\le K$, $\abs{w_i}\le2K$. Then for all $0<h\le h_*$ and $2\le d\le\ell^{1/1000}$ its total mass (the \emph{path mass}) is at most $(1+\ell^{-1/2})U_d$. Consequently, combined with \nref{w-congruence}, the axial patch plateau is at most $(1+2\ell^{-1/2})U_d$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Exact density and the energy integral.
+\pf Proved input. For the isolated tridiagonal matrix, at every $h>0$, set $r_i=\epsilon_ie^{y_i}$, $s_i=\sum_{k\le i}y_k$, $s_0=0$, $\mathcal A=e^{s_d}/\sum_{i=0}^de^{2s_i}$. For each sign vector the exact density is
+\[
+ h^d\mathcal A\prod_{i=0}^d\rho(E+h\hat q_i)\,dE\,d^dy,\quad
+ \hat q=(r_1,1/r_1+r_2,\dots,1/r_{d-1}+r_d,1/r_d). \tag{1}
+\]
+Here $w_i=E+h\hat q_i$. This is \nref{g-path} (1), verified in REVIEW7 \S2. For every $\hat q$, integrating the Gaussian product over all $E$ costs at most $m_d=(2\pi)^{-d/2}/\sqrt{d+1}$ by completing the square; the reviewer: this gives $m_d\exp[-h^2\sum_i(\hat q_i-\bar{\hat q})^2/2]$, with $\bar{\hat q}$ the mean of the $\hat q_i$.
+\step{1}{2} Forced extreme pairs.
+\pf On the image used for the upper bound in \nref{w-congruence} (c)(vi), $\max\abs{\hat q_i}\le B=3K/h$. Keep this necessary condition while integrating out $E$ as in step $\langle1\rangle1$. Put $D_0=\log(2B)$ in this node only. A reciprocal magnitude $a=1/\abs{r_i}>2B$ forces $c=\abs{r_{i+1}}\in[a-B,a+B]$, and the reverse implication with $a,c$ exchanged holds for $c>2B$. The ends cannot give an unpaired extreme. Such adjacent pairs are disjoint since their two ratios have opposite log signs, the first negative and the next positive, both of modulus in log coordinates greater than $\log B$. For a specified pair its two log coordinates have area at most $8$, by integrating $2\int_{2B}^\infty(da/a)\log[(a+B)/(a-B)]\le8$. With $\mathcal A\le1$, the total log integral with an extreme is bounded per sign vector by
+\[
+ (2D_0)^d\{(1+8/(2D_0)^2)^d-1\}\le16d(2D_0)^{d-2}. \tag{2}
+\]
+This counts pair choices by subsets of the $d-1$ adjacent positions. Unpaired coordinates have length at most $2D_0$. This estimate retains the same factor of two per unrestricted log coordinate as the central slice. The referee: under $\max\abs{\hat q_i}\le B$, if either $a$ or $c$ exceeds $2B$ their terms have opposite signs and $\abs{a-c}\le B$; the area is bounded using the bound $4B/a$ on the log; outside the selected pairs each log is in $[-D_0,D_0]$; with $x=8/(2D_0)^2$, $dx\le1$ implies $(1+x)^d-1\le2dx$.
+\step{1}{3} The remaining cube.
+\pf In the remaining cube $\abs{y_i}\le D_0$, set $v=s_d$, $\beta=8\log\ell$. The part $\abs v>\beta/2$ costs at most $2e^{-\beta/2}(2D_0)^n$ since $\mathcal A\le1/(2\cosh v)$; use $v$ as last coordinate. At $\abs v\le\beta/2$, any internal $s_i>\beta$ costs at most $\beta e^{-3\beta/2}(2D_0)^n$ (the referee: then $\mathcal A\le e^{\beta/2-2\beta}$). On what remains, take the internal heights $\beta-s_i$ and pin their two endpoints to zero. At fixed $v$ this map has unit absolute Jacobian, and all their steps have size at most $D_0+2\beta$, including the last (the referee: pinning the ends changes the endpoint increments by at most $\beta$ and $3\beta/2$). Their volume is therefore bounded above by $(D_0+2\beta)^nV_d(\infty)$. Integrating the endpoint weight bound gives $\int dv/(2\cosh v)=\pi/2$.
+\step{1}{4} Conclusion.
+\pf Multiply by $2^dh^dm_d$. The leading upper bound becomes $U_d[(D_0+2\beta)/\ell]^n$. In particular $U_d=2^dh^dm_d(\pi/2)\ell^nV_d(\infty)$. Using \nref{w-volume} (2), the error divided by $U_d$ from the forced pairs and tails is at most
+\[
+ 100d^{5/2}(D_0/\ell)^d\,[\ell^{-1}+(1+\beta)e^{-\beta/2}]. \tag{3}
+\]
+Also $D_0+2\beta\le\ell+18\log\ell$. The ordinary power bound $(1+x)^n\le e^{nx}$ now shows that the path mass with $\abs E\le K$, $\abs{w_i}\le2K$ is at most $(1+\ell^{-1/2})U_d$ throughout the window. The referee: in the window the leading factor exceeds one by at most $36(d-1)\log\ell/\ell$ and the remaining relative error is at most $200d^{5/2}[\ell^{-1}+(1+\beta)\ell^{-4}]$; these sum to less than $\ell^{-1/2}$ at the stated onset and throughout the window. Combining with \nref{w-congruence} (the factor (4) there, and the excluded weight of part (b)) gives an axial patch plateau at most $(1+2\ell^{-1/2})U_d$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Bounds from the whole simplex of unconstrained pivot sums would have an exponentially larger volume here, which is why the heights are pinned and the volume is compared with $V_d(\infty)$. The compact-path estimate accumulates the factor $(1+18\log\ell/\ell)^{d-1}$; at fixed $h$ and $d\to\infty$ this grows without bound (see \nref{w-gluing}, part (b)).
+\end{remark}

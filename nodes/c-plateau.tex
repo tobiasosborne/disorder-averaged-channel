@@ -1,0 +1,33 @@
+\nodehead{c-plateau}{Disorder-averaged plateau bound per landing on the lattice}{accepted}{\nref{c-endpoint}, \nref{c-resolution}, \nref{s-remainder}, \nref{s-series}, dictionary}
+\units{$\sigma$-units (energy cutoff $K$ in units of $\sigma$; $h=J/\sigma$)}
+\provenance{REPORT6 \S3, step 6, display (7b) (lines 121 to 126); summary line 25}{REVIEW6, table row ``\S3.6, (7b) and the benchmark'': ``Correct as written''; \S1, lines 48 to 52; table row ``A configuration-wise version of (7b)'': ``Wrong''}{referee recomputation of the benchmark value $0.05224285681$ at $K=5.031437819$}
+\begin{statement}
+Let $v_x$ be independent standard Gaussians on $\Z^2$, $\widetilde H=\diag(v)-hA$, $h>0$ arbitrary. Let $x\ne o$ and $d=\abs{x-o}_\infty$. Then the \emph{disorder-averaged} plateau $\Pi_{xo}=\E\sum_E\abs{\ip{x}{\Sp_{\{E\}}o}}^2$ of the infinite lattice satisfies
+\[
+ \Pi_{xo}\le\inf_{K>4h}\Bigl\{\frac{2Kh}{d}+2\,\ee^{-(K-4h)^2/2}\Bigr\}. \tag{1}
+\]
+For example, at $h=1/2.309$ and $d=100$, the choice $K=4h+\sqrt{2\log(d/h)}=5.031437819$ gives $\Pi_{xo}\le0.05224285681<0.053$. For fixed $h$ the bound is of order $O_h(\sqrt{\log d}/d)$ as $d\to\infty$, per landing and uniformly over the other coordinate. The statement concerns the average $\Pi_{xo}=\E(\cdot)$; it is \emph{not} claimed sample by sample.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every $K>0$, the part of the Abel population $\mathcal P_\eta(x)$ coming from $E\in[-K,K]$ is at most $2Kh/d$.
+\pf By \nref{c-resolution} (1) and (3), $I_\eta(E)\le h/d$ for every sea and every $E$, $\eta>0$; integrate over $[-K,K]$ in \nref{c-endpoint} (3).
+\step{1}{2} For $K>4h$, the part of $\sum_{x'}\mathcal P_\eta(x')$ from $E\notin[-K,K]$ tends, as $\eta\downarrow0$, to a mass at most $2\ee^{-(K-4h)^2/2}$.
+\pf Outside $[-K,K]$ the sum over all landings is the Poisson-smoothed expected root spectral measure. As $\eta\downarrow0$ its exterior mass tends to the unsmoothed tail for deterministic $K$, since spectral averaging excludes endpoint atoms (REVIEW6, line 48). In the Gaussian model the tail is at most $2\ee^{-(K-4h)^2/2}$ for $K>4h$, uniformly in volume (\nref{s-remainder}, REPORT2 \S3 step 6). The single landing $x$ contributes at most the sum over all landings.
+\step{1}{3} $\lim_{\eta\downarrow0}\mathcal P_\eta(x)=\Pi_{xo}$: the Abel limit of a single landing agrees with its Ces\`aro plateau.
+\pf At fixed infinite volume the complex cross spectral measure has finite total variation. On its product with the conjugate measure, the Abel factor $2\eta/(2\eta+\ii(E-E'))$ and the Ces\`aro factor are bounded by one and both converge to the indicator of the energy diagonal. Dominated convergence gives the same sum of squared cross-atom weights for the two windows (at a degenerate atom the weight uses the full spectral projection). The sample population is bounded by one, so the expectation commutes with these limits (REVIEW6, line 50; \nref{s-series}). This order of steps needs neither localisation at the benchmark nor convergence of finite-volume static plateaus.
+\step{1}{4} Inequality (1).
+\pf Let $\eta\downarrow0$ in $\mathcal P_\eta(x)\le2Kh/d+(\text{exterior part})$ using steps $\langle1\rangle1$ to $\langle1\rangle3$, for each fixed $K>4h$. Optimising over fixed $K>4h$ is legitimate after taking the limit at each such $K$ (REVIEW6, line 50).
+\step{1}{5} The example and the rate.
+\pf At $h=1/2.309$, $d=100$, $K=4h+\sqrt{2\log(d/h)}$ the referee obtains $K=5.031437819$ and the value $0.05224285681$ (REVIEW6, line 50). The large-$d$ order $O_h(\sqrt{\log d}/d)$ is that of (1) with $K=4h+\sqrt{2\log(d/h)}$, per landing and uniform over the other coordinate (REPORT6 \S3.6; REVIEW6 \S4, line 88).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Withdrawn.} The samplewise reading of (1), a deterministic bound on the plateau of each realisation of the potential, is false (REVIEW6, table row ``A configuration-wise version of (7b)'': ``Wrong''; \S1, line 52). Referee's counterexample: on the full square lattice set $v_o=v_x=0$ and all sea potentials equal to $L>8h$. As $L\to\infty$ the projection onto the two-dimensional low spectral cluster converges in operator norm to the projection onto the two endpoints, by a gap resolvent estimate. The reflection exchanging the endpoints makes one eigenvector even and one odd, converging to the normalised symmetric and antisymmetric endpoint vectors. Their eigenvalues are distinct, because for $E<L-4h$ the depleted resolvent has a positive path expansion and $g(E)>0$, and the reflection makes the two diagonal Schur entries equal, so both parity equations cannot vanish at the same energy. Their combined contribution to the sample plateau $\Pi^{\mathrm{sample}}_{xo}(v)$ tends to $1/2$ (two distant equal wells below a constant sea). The averaged bound (1) stands (REVIEW6, table row on \S3.6).
+\end{remark}
+\begin{remark}
+\emph{Repair.} The referee requires quoting the rate for the integrated plateau as $O_h(\sqrt{\log d}/d)$ from (1); the bound $h/d$ of \nref{c-resolution} is for the conditional density $I_\eta(E)$ at each energy, not for $\Pi_{xo}$ (REVIEW6, table row on \S7.1; \S4, line 88). The statement above uses the repaired rate.
+\end{remark}
+\begin{remark}
+\emph{Scope.} A per-landing bound of order $1/d$ or $\sqrt{\log d}/d$ does not control the sum over the two-dimensional exterior $\{\abs{x}_\infty>R\}$, so no finite tail bound for the escape plateau follows (REPORT6 \S3.6, last sentence; \S7.1; REVIEW6, line 88). The missing ingredient is a summable tail, or a bound directly on the exterior projection. The report's judgment that this argument produces a useful full-spectrum infinite-volume plateau value at $\sigma=2.309J$ without a new spatial estimate has below $10\%$ odds is the author's subjective estimate (see \nref{c-open}).
+\end{remark}

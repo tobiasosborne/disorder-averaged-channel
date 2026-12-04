@@ -1,0 +1,225 @@
+{
+ "files": [
+  "raw2/T1_topup_exact_pde.json",
+  "raw2/T2_topup_numerics_priorart.json"
+ ],
+ "coverage": [
+  {
+   "id": "t1-bal-pinaud-accuracy-transport",
+   "status": "context",
+   "by": [],
+   "reason": "Numerical accuracy study of RTE vs 2D acoustic continuum waves; no method to run and no bound. The kinetic closure itself was run in M07."
+  },
+  {
+   "id": "t1-wigner-closure-defect",
+   "status": "context",
+   "by": [],
+   "reason": "Paraxial continuum statement that the averaged Wigner equation does not close; explains why M07/M08 truncations are uncontrolled, nothing to run."
+  },
+  {
+   "id": "t1-bourgain-z2-weak-disorder-ac",
+   "status": "context",
+   "by": [],
+   "reason": "Spectral-type theorem for decaying disorder on Z^2, unconfirmed statement, not about iid non-decaying disorder or time-domain quantities."
+  },
+  {
+   "id": "t1-sigal-soffer-velocity-bounds",
+   "status": "partly-tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Maximal-velocity (propagation) bounds are the Lieb-Robinson-type short-time bounds of M11; the minimal-velocity estimates were not evaluated, but they need spectral support away from thresholds and fail for localised states, so they are unlikely to give anything for the benchmark.",
+   "priority": "low"
+  },
+  {
+   "id": "t1-hierarchical-anderson-results",
+   "status": "context",
+   "by": [],
+   "reason": "Spectral results (pure point, Poisson) for the hierarchical/ultrametric model; no dynamics and not Z^2."
+  },
+  {
+   "id": "t1-kritchevski-valko-virag-critical-1d",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D transfer-matrix SDE scaling limit for critically decaying disorder; 1D structure and decaying (non-iid) potential."
+  },
+  {
+   "id": "t1-decaying-random-potential-localisation",
+   "status": "context",
+   "by": [],
+   "reason": "Persistence of dynamical localisation for decaying potentials, non-explicit constants, not the iid case; the iid fractional-moment bounds were covered in M11 and M23."
+  },
+  {
+   "id": "t1-erdos-hasler-random-magnetic",
+   "status": "context",
+   "by": [],
+   "reason": "Wegner estimate and edge localisation for random magnetic flux; different randomness type, no time-domain quantity."
+  },
+  {
+   "id": "t1-kubo-toyabe-mer-static-bath",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Closed form relies on a single spin in a frozen Gaussian field, a Gaussian integral over a finite-dimensional precession; no hopping lattice or uniform on-site disorder."
+  },
+  {
+   "id": "t1-dobrovitski-central-spin-numerics",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting central-spin/spin-bath numerics (many-body), not an exact disorder average."
+  },
+  {
+   "id": "t1-syk-quench-exact-largeN",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs all-to-all random couplings (melonic closure, interacting large N); no analogue for finite-dimensional Z^2 hopping. Kadanoff-Baym equations as such are in M28."
+  },
+  {
+   "id": "t1-survival-probability-quantum-chaos-reviews",
+   "status": "context",
+   "by": [],
+   "reason": "Phenomenology reviews of survival probability in interacting/chaotic systems; nothing to run."
+  },
+  {
+   "id": "t1-rmt-open-eigenvector-overlaps",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "0D non-Hermitian random-matrix ensembles for chaotic dots; no lattice geometry or locality."
+  },
+  {
+   "id": "t1-casati-open-survival-fractal",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Kicked-rotator quantum maps with absorption; time-dependent kicked dynamics, not static lattice disorder."
+  },
+  {
+   "id": "t1-cohen-energy-space-rmt-wavepackets",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Banded random-matrix surrogate in energy space; mean-field random matrices only."
+  },
+  {
+   "id": "t2-hubig-cirac-ipeps-disorder",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M20"
+   ],
+   "reason": "Ancilla purification of the disorder average with tensor-network compression is the M09/M20 core idea; iPEPS in 2D is a variant of the M20 low-rank compression."
+  },
+  {
+   "id": "t2-enss-lcrg-disordered-infinite",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M20"
+   ],
+   "reason": "Ancilla purification with DMRG-type compression is covered by M09/M20; the light-cone RG is a 1D infinite-chain implementation detail."
+  },
+  {
+   "id": "t2-ancilla-entanglement-growth",
+   "status": "tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "M20 measured entanglement growth across the disorder/space cuts of the ancilla state; gauge optimisation of purifications is a compression refinement of the same idea."
+  },
+  {
+   "id": "t2-vervoort-translation-invariant-average",
+   "status": "partly-tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "M20 uses the ancilla route; this statistically translation-invariant MPO averaging is a different formulation, but it is equilibrium-oriented and not shown for real time. Little expected gain beyond SeTN.",
+   "priority": "low"
+  },
+  {
+   "id": "t2-setn-statistics-encoded",
+   "status": "partly-tried",
+   "by": [
+    "M20",
+    "M27"
+   ],
+   "reason": "Ancilla compression (M20) and time-direction compression (M27) were tried; the distinct ingredient is analytic per-site averaging of the doubled forward/backward layer into a translation-invariant spatial transfer-matrix formulation. A calculation would contract this for 2D Anderson with uniform disorder and see how bond dimension grows with t. It may matter at weak disorder only.",
+   "priority": "medium"
+  },
+  {
+   "id": "t2-tempo-process-tensor-bath",
+   "status": "tried",
+   "by": [
+    "M27"
+   ],
+   "reason": "M27 is exactly TEMPO / process tensor / influence matrix applied to the static-bath averaged influence functional."
+  },
+  {
+   "id": "t2-transfer-tensor-method",
+   "status": "tried",
+   "by": [
+    "M19"
+   ],
+   "reason": "M19 covers the transfer-tensor method and extracted memory kernels."
+  },
+  {
+   "id": "t2-kropf-santra-static-noise",
+   "status": "tried",
+   "by": [
+    "M08",
+    "M28",
+    "M05"
+   ],
+   "reason": "Kropf's perturbative generalised master equation for static noise is the NZ/TCL/cumulant route (M08, M05) plus correlated projection operators (M28). Santra-Hauke exact result needs periodic-matrix Hamiltonians and does not apply to the lattice."
+  },
+  {
+   "id": "t2-lr-log-lightcone-liom",
+   "status": "tried",
+   "by": [
+    "M11",
+    "M23"
+   ],
+   "reason": "Zero-velocity/log light-cone bounds for non-interacting systems follow from dynamical localisation bounds, covered by M11 and M23; the LIOM-based version rests on assumptions that are unproven for 2D Anderson."
+  },
+  {
+   "id": "t2-anomalous-lr-gebert-lemm",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D XY chain (Jordan-Wigner free fermion) and droplet-spectrum XXZ structure; no 2D analogue. The generic zero-velocity bound from localisation is covered by M11."
+  },
+  {
+   "id": "t2-resampling-error-bars",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M10"
+   ],
+   "reason": "Statistical confidence intervals over disorder samples are in M01 (Hoeffding, empirical Bernstein) and M10 sampling; bootstrap is a heuristic variant of the same."
+  },
+  {
+   "id": "t2-large-deviation-sampling",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 stratified on resonances; importance/multicanonical sampling of disorder tails was not tried. Since the observable is bounded, Hoeffding already gives rigorous error control, so the gain is only variance reduction at large W or long t.",
+   "priority": "low"
+  },
+  {
+   "id": "t2-quantum-algos-disorder-pseudorandom",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs fault-tolerant quantum hardware and gives a single pseudorandom realisation, not an ensemble average; recorded as analysed only."
+  },
+  {
+   "id": "t2-exp-2d-anderson-point-scatterers",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "An experiment measuring stationary transmission, not a computation."
+  },
+  {
+   "id": "t2-dca-return-probability-soc",
+   "status": "tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "M21 covers DCA and typical-medium DCA; the SOC and return-probability diagnostic are model details, not a different core idea."
+  }
+ ]
+}

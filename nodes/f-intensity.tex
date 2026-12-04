@@ -1,0 +1,131 @@
+\nodehead{f-intensity}{Intensity integral and infinite-volume plateau formulas}{accepted}{\nref{f-density}, \nref{s-remainder}, \nref{in-rage}, \nref{in-averaging}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S7 items 1--5, displays (15), (16), the unnumbered population formula of item 1, and ``A limit involving only finite simplices, valid at the benchmark'' items 1--3, display (17)}{REVIEW3 \S7 (lines 121--127) and table line 29: ``Correct as written''; ``Spectral reconstruction, rank-one disintegration on the square-summability set, and a controlled growing window give the four identities''}{one identity check on a single $9\times9$ sample at $t=2.3$ (see the remark \emph{Check}); not a statement about the lattice}
+\begin{statement}
+(a) \emph{Finite patch, all times.} Let $\Lambda$ be a connected finite patch with $N$ sites, $H=-JA+\sigma\diag(v)$ with independent
+standard Gaussian $v_i$, and for $l$ in the open simplex $\Delta$ and $s\in\{\pm1\}^N$, $s_o=1$, let $u_i=s_i\sqrt{l_i}$,
+$\omega_i=J(Au)_i/u_i$, $\bar\omega=N^{-1}\sum_i\omega_i$, and let $w_s(l)$ be the term of the weight $w(l)$ of \nref{f-density}~(1)
+belonging to the sign vector $s$ (so $w=\sum_sw_s$). Put
+\begin{equation*}
+ K_s(l)=-JA+\diag\omega,\qquad K_su=0,\qquad\diag(u)K_s\diag(u)=\mathcal L(Ju_iu_j),
+\end{equation*}
+where $\mathcal L(Ju_iu_j)$ is the edge-weighted Laplacian with conductances $Ju_iu_j$. Then for every $t$
+\begin{equation*}
+ p_t(x)=\sum_s\int_\Delta w_s(l)\,u_xu_o\,[\cos(tK_s(l))]_{xo}\,\dd l.\tag{1}
+\end{equation*}
+In this expression the time average selects the rank-one kernel projector $uu^t$ almost everywhere. When the zero of $K_s$ is
+simple, $\prod_{\mu\ne0}\mu(K_s)=\treepoly_J(u)/\prod_il_i$ with $\treepoly_J(u)=\sum_{\mathfrak t}\prod_{\{i,j\}\in\mathfrak t}Ju_iu_j$.
+The weights of the nonzero spectral projections of the $K_s$ are signed and are not the positive plateau. Control of small
+denominators near a repeated zero is not obtained.
+
+(b) \emph{Infinite lattice.} Let $H$ be the disorder operator on its diagonal domain in $\ell^2(\Z^2)$ with the bounded hopping
+$-JA$. For each fixed $x$ the ordinary time average of $p_t(x)$ converges, and its limit is
+\begin{equation*}
+ \Pi^\infty_{xo}=\E\sum_{\mu\in\R}\abs{\langle x|\Sp_{\{\mu\}}(H)|o\rangle}^2.\tag{2}
+\end{equation*}
+The same holds for window averages. The escape plateau from the radius $R$ is $1-\sum_{\abs{x-o}_\infty\le R}\Pi^\infty_{xo}$;
+the mass missing in a sum of $\Pi^\infty_{xo}$ over all sites, if any, is the expected continuous spectral mass at the source.
+
+(c) \emph{Positive integral in infinite volume.} Delete the launch site, write $C=H^{(o)}$, let $\varphi=(H_{io})_{i\ne o}$ be its
+deterministic hopping column, and define the random measurable energy set
+\begin{equation*}
+ \mathcal G=\Bigl\{E:\int\abs{\mu-E}^{-2}\,\dd\langle\varphi,\Sp_\mu(C)\varphi\rangle<\infty\Bigr\}
+\end{equation*}
+(integration against the spectral measure of $\varphi$; the countable set of eigenvalues of $C$ is discarded in the Lebesgue integral
+below). On $\mathcal G$ put $r=-(C-E)^{-1}\varphi$ by spectral calculus, $m=\langle\varphi,(C-E)^{-1}\varphi\rangle$,
+$\mathcal U_o=1$, $\mathcal U_{i\ne o}=r_i$, $D=1+\norm r^2$. Then
+\begin{equation*}
+ \Pi^\infty_{xo}=\E_{V_{i\ne o}}\int_{\mathcal G}\rho_\sigma\bigl(E+m(E)\bigr)\,{\abs{\mathcal U_x(E)}^2\over D(E)}\,\dd E.\tag{3}
+\end{equation*}
+No disorder threshold, no localization and no completeness of the point spectrum is posited. On a finite patch $\mathcal G$ has
+full Lebesgue measure and (3) agrees with the real-energy conditional integration of \nref{s-remainder}.
+
+(d) \emph{Finite simplices only; valid at every $\sigma>0$.} For the open square $\Lambda_L=\{\abs{i-o}_\infty\le L\}$ put
+$T_L=(L+1)/(8eJ)$, use the weights $w_{s,L}$ and the operators $K_{s,L}$ of (a) on $\Lambda_L$, and set $\sinc(0)=1$,
+$\sinc(z)=\sin(z)/z$ elsewhere. Then for every $\sigma>0$ and every fixed $x$,
+\begin{equation*}
+ \Pi^\infty_{xo}=\lim_{L\to\infty}\sum_s\int_{\Delta_{\Lambda_L}}w_{s,L}(l)\,u_xu_o\,
+ [\sinc(T_LK_{s,L}(l))]_{xo}\,\dd l.\tag{4}
+\end{equation*}
+Moreover the finite-box replacement error on the time window $t\le T_L$ is at most $2^{-L}/(1-1/(2e))$. The same limit holds for
+retention in a fixed square and hence for its complement.
+\end{statement}
+\begin{proof}
+\step{1}{1} Formula (1) and the statements of (a) hold.
+\pf Keep the signs resolved in \nref{f-density}~(1), calling their individual weights $w_s(l)$. Form $K_s(l)$ as stated. The
+identity $\diag(u)K_s\diag(u)=\mathcal L(Ju_iu_j)$ is just the eigenvector equation at every vertex, including its diagonal part. To
+prove (1), expand the population in two spectral indices, keep one eigenpair fixed, and sum the other exactly. Subtracting the fixed
+eigenvalue from the reconstructed Hamiltonian leaves $K_s$, independent of the common energy integrated in \nref{f-density}~(1).
+The imaginary parts cancel by exchanging the two spectral indices. In this expression the time average selects the rank-one kernel
+projector $uu^t$ almost everywhere. In particular the matrix-valued signed pushforward of the \emph{nonzero} spectral projections of
+these explicit weighted graph Laplacians gives the full gap measure. The signed tree sum has a precise spectral meaning given by
+$\prod_{\mu\ne0}\mu(K_s)=\treepoly_J(u)/\prod_il_i$ when the zero is simple, by summing the principal cofactors. This cancellation
+near a repeated zero does not by itself control small densities in the denominator of \nref{f-density}~(1). The geometric task on a
+patch is thus to bound the nonzero spectrum \emph{with its projected weights} under the explicit $w_s$, rather than count angles
+with vanishing currents.
+\step{1}{2} Formula (2) holds.
+\pf Take the disorder operator on its diagonal domain with bounded hopping perturbation. For each fixed $x$, Wiener time averaging
+(\nref{in-rage}) of its scalar spectral measure gives (2). Indeed the bounded averaged exponential on the product of two
+finite-variation spectral measures tends to the indicator of equal energies. Only atoms charge the diagonal. This also applies to
+window averages. The plateau for escape is $1-\sum_{\abs{x-o}_\infty\le R}\Pi^\infty_{xo}$. The missing mass in a sum over all sites,
+if any, is the expected continuous spectral mass at the source. Fixed-time finite Dirichlet boxes converge by the absolute hopping
+expansion, so taking volume first and then averaging is legitimate. Passing \nref{f-density}~(1) directly through an exhaustion
+interchanges large time and large volume. \nref{s-remainder} supplies a sufficient fractional-moment regime for that interchange.
+There is no uniform probability measure on an infinite-dimensional unit sphere analogous to the finite Haar measure, and this work
+does not prove that the patch plateaus converge at the benchmark.
+\step{1}{3} Formula (3) holds.
+\step{2}{1} The joint measure of the source potential and the energy.
+\pf Condition on $C$ and denote the variable source potential by $V_o$ and its spectral measure at the source by $\mu^\circ_{V_o}$.
+Its scalar resolvent is $[V_o-z-\langle\varphi,(C-z)^{-1}\varphi\rangle]^{-1}$. Flat spectral averaging (\nref{in-averaging}) gives
+$\int\dd V_o\,\mu^\circ_{V_o}(\dd E)=\dd E$, by the normalized Poisson kernel in $V_o$ and Stieltjes inversion. More explicitly, for
+compact continuous $f(V_o)$, the averaged measure $\int f(V_o)\mu^\circ_{V_o}(\dd E)\,\dd V_o$ has bounded density since its Poisson
+regularization in $E$ is the convolution of $f$ with a normalized Poisson kernel in $V_o$, centered at
+$\re(z+\langle\varphi,(C-z)^{-1}\varphi\rangle)$ and with its imaginary part as width. On $\mathcal G$ the width tends to zero and the
+center tends to $E+m(E)$ by spectral calculus. Bounded convergence against energy tests, or differentiation of the bounded density,
+therefore identifies the joint measure $\dd V_o\,\mu^\circ_{V_o}(\dd E)$ over $\mathcal G$ as $\dd E\,\delta_{E+m(E)}(\dd V_o)$. This can be
+made simultaneous for a countable dense family of $f$. Flat spectral averaging also gives zero joint mass to the deleted operator's
+countable point spectrum.
+\step{2}{2} The eigenlines and the weight $1/D$.
+\pf An eigenstate with nonzero source entry, away from that countable set, must solve $(C-E)r=-\varphi$ after normalization at the
+source, so $E\in\mathcal G$ and $V_o=E+m(E)$. Conversely on this graph $\mathcal U$ is a square-summable eigenvector, in the operator
+domain because $Cr=Er-\varphi$. With $E$ outside the point spectrum of $C$ its eigenline is unique. In the source measure an atom
+carries source weight $1/D$. The conditional destination intensity is $\abs{\mathcal U_x}^2/D$. Thus (2) integrates destination
+intensity against the atomic source measure. Weight the joint law of step $\langle2\rangle1$ by $\rho_\sigma(V_o)$ to obtain (3). This
+argument does not posit localization or completeness of the point spectrum.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$. Formula (3) gives the energy distribution of square-summable responses from which to sample a normalized intensity.
+\step{1}{4} Formula (4) and the window estimate hold.
+\step{2}{1} The finite-patch average gives the sinc kernel.
+\pf Integrate the cosine identity (1) from zero to $T_L$ and divide by $T_L$. Functional calculus gives the sinc factor, including
+eigenvalue zero.
+\step{2}{2} Finite-box replacement.
+\pf Couple the finite patch to the lattice using the same potentials inside. In the interaction picture of the diagonal potential
+each missing path has at least $L+1$ hops. Extend the finite wavefunction by zero. Its difference in $\ell^2$ norm from the full
+state is at most $\sum_{n\ge L+1}(4Jt)^n/n!$ by the absolute path sum. For $t\le T_L$ the first term is at most $2^{-(L+1)}$ by the
+factorial bound, and the ratio of successive terms is at most $1/(2e)$. Cauchy--Schwarz bounds the $1$-norm (over sites) difference
+of the two populations by twice the wavefunction norm difference. Hence the finite geometric integral approximates the
+infinite-lattice average on that same time window with spatial error at most $2^{-L}/(1-1/(2e))$.
+\step{2}{3} Passage to the limit.
+\pf The infinite-volume finite-window averages converge componentwise by (2). This proves (4), also for retention in a fixed square
+and hence its complement. The exponential bound is for the finite-box replacement within the chosen window.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ are parts (a) to (d).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The convergence rate of the windows $T_L$ to the infinite-volume plateau at the benchmark is open. In (4) the
+nonzero eigenvalues of $K_{s,L}$ are retained at their window resolution; replacing the sinc by the kernel projection before taking
+the limit is the stronger interchange question and is not resolved. (4) does not prove that patch plateaus converge at the
+benchmark; REVIEW3 \S7 notes that (4) is established ``without requiring a benchmark error rate for the infinite-volume time
+average or convergence of the finite-patch static plateau by itself''. The referee also notes that the escape plateau at fixed
+radius is the complement of retention and includes any continuous root mass, so that a fixed-site plateau sum over exterior atoms
+alone would in general omit it. In (a) the weights of the nonzero spectral projections are signed (the report: ``this cancellation
+near a repeated zero does not by itself control small densities''). The good-set restriction matters on the infinite lattice.
+\end{remark}
+\begin{remark}
+\emph{Check.} The report (\S7.1, labelled N) tests (1) on one $9\times9$ patch sample at $t=2.3$: every $K_s$ is constructed from
+a sample eigenvector with its signs, and the reconstructed population $0.0496562743044$ agrees with direct sample propagation at the
+displayed precision. This is an identity check on one sampled system, evidence and not a result; the check file was not reproduced
+by the node writer.
+\end{remark}

@@ -1,0 +1,43 @@
+\nodehead{in-ko}{Kure\v{c}i\'c--Osborne stochastic-integral series}{input}{none}
+\units{not applicable: the statement is for a general Hamiltonian $H=H_0+\sum_jx_jD_j$ with $x_j$ Gaussian of standard deviation $\gamma$}
+\provenance{I.~Kure\v{c}i\'c and T.~J.~Osborne, \emph{Stochastic Integral Representation for the Dynamics of Disordered Systems}, arXiv:1809.04341 (v1, 12 Sep 2018); journal reference not verified}{not refereed here: an input}{full text of pages 1--8 (main text and supplementary material through display (75)) read from the local PDF \texttt{refs/Kurecic\_Osborne\_1809.04341.pdf}; pages 9--14 of the 14-page file not read}
+\begin{statement}
+Let $H(\mathbf x)=H_0+\sum_{j=1}^mx_jD_j$, where $H_0$ and $D_j$ are fixed (finite-dimensional) matrices and the $x_j$ are independent Gaussian random variables with density $g_\gamma(x)=e^{-x^2/(2\gamma^2)}/(\sqrt{2\pi}\,\gamma)$. Write $S(t)=\E_{\mathbf x}[e^{itH}]$ for the disorder-averaged propagator.
+
+(a) \emph{Single parameter.} For $H=A+xB$ with $A$, $B$ matrices and $x$ of standard deviation $\gamma$, the paper states that
+\[
+ S(t)=\int\mathcal T\exp\Bigl(\int_0^1K\,ds+\gamma t\int_0^1B\,dz\Bigr)\,d\mu,\qquad K=itA-\frac{\gamma^2t^2}{2}B^2, \tag{1}
+\]
+is an equality and not an approximation, where $\mathcal T$ is time ordering, $\mu$ is the path measure of the Brownian bridge $z_s=W_s-sW_{s=1}$ (so $B_1=0$), and the increment obeys
+\[
+ dz=-\frac{z}{1-s}\,ds+dW. \tag{2}
+\]
+Equivalently, $S$ solves the operator stochastic differential equation $dS=itAS\,ds+\gamma tBS\,dz$.
+
+(b) \emph{Several parameters.} For $H(\mathbf x)$ as above,
+\[
+ S(t)=\int\mathcal T\exp\Bigl(\int_0^1K\,ds+\gamma t\sum_{j=1}^m\int_0^1D_j\,dz_j\Bigr)d\mu(z),\quad K=itH_0-\frac{\gamma^2t^2}{2}\sum_{j=1}^mD_j^2, \tag{3}
+\]
+with $dz_j=-\frac{z_j}{1-s}ds+dW_j$ and $W_j$ independent Brownian motions.
+
+(c) \emph{Stochastic Dyson series.} Put $B(s)=e^{sK}Be^{-sK}$. Then $e^{-K}S(t)=\int\mathcal T\exp(\gamma t\int_0^1B(s)\,dz)\,d\mu(z)$, which is expanded in powers of the stochastic term $\gamma t\int B\,dz$ using the bridge covariance $\E[z(s)z(t)]=\min\{s(1-t),t(1-s)\}=C_{st}$ and the Wick theorem for the Gaussian $z$. To order $\gamma^2$,
+\[
+ e^{-K}S(t)=\mathbb I-\gamma^2t^2\int_0^1ds_1\int_0^{s_1}ds_2\,B(s_2)B(s_1)+\frac{\gamma^2t^2}{2}\int_0^1B(s)^2\,ds. \tag{4}
+\]
+The term of order $\gamma^0$ is $S_1(t)=e^{itA-\gamma^2t^2B^2/2}$. For the density operator $\rho(t)=\E[e^{-itH}\rho(0)e^{itH}]$ the leading term gives $\rho(t)\approx e^{\mathcal L}[\rho(0)]$ with the Lindblad-form generator $\mathcal L(X)=it[A,X]-\frac{\gamma^2t^2}{2}\{B,X\}+\gamma^2t^2BXB$.
+
+(d) \emph{Discretisation used in the derivation.} The derivation breaks $e^{itH}$ into $n$ pieces, introduces $x_1,\dots,x_n$ with delta-function constraints, and obtains a probability measure
+\[
+ d\mu=\sqrt{\frac{n(n\gamma^2)^{n-1}}{(2\pi)^{n-1}}}\,e^{-\frac{n\gamma^2}{2}\mathbf k^T\mathbf M\mathbf k}\,dk_1\cdots dk_{n-1},\qquad \mathbf M=2\mathbb I-P_{n-1}, \tag{5}
+\]
+where $P_{n-1}$ is the adjacency matrix of the path graph on $n-1$ vertices, with eigenvalues $\lambda_j=2-2\cos(\pi j/n)$ ($j=1,\dots,n-1$) and $\det\mathbf M=n$. The paper describes $\mu$ as the discretised equilibrium distribution of a free particle with $H=-\nabla^2$ on $[0,1]$ with vanishing Dirichlet boundary conditions.
+\end{statement}
+\begin{remark}
+\emph{Used by.} \nref{e-saddle}, \nref{e-split}, \nref{e-obstructions}, \nref{x-pl-ko}, \nref{x-am-strong}, \nref{x-bench} (the report cites displays (20)--(31) of the paper, the completing-the-square identity (44) of the supplement and the eigen-decomposition (69)--(72) of the supplement). Correspondence of numbering: (1) is the paper's (20) and (21), (2) its (22), (3) its (24)--(26), (4) its (29), (5) its (75) with (70).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is what the paper states. The paper's expansion is a series in the disorder strength $\gamma$; it says that the addition of fluctuations leads to a convergent series and that ``one can argue'' that the series is convergent, and gives no proof in the pages read. Convergence of the series is therefore not part of this input. The Cameron--Martin shift of the bridge, the shifted saddle and the variance-split parameter used in \nref{e-saddle}, \nref{e-split} and \nref{x-pl-ko} are the project's own constructions and are not statements of the paper. The paper's formula (3) of this node is written for independent Gaussian parameters with a common standard deviation $\gamma$; the paper remarks that the restriction to Gaussian disorder is not fundamental. In (c) the paper writes the covariance of the increments as $\E[dz(s)dz(t)]=(\delta(s-t)-1)\,ds\,dt$.
+\end{remark}
+\begin{remark}
+\emph{Check.} For the one-dimensional Anderson chain with periodic boundary conditions the paper obtains $X_0(t)=\frac1N\operatorname{tr}e^K\to e^{2it-\gamma^2t^2/2}J_0(2t)$ as $N\to\infty$, where $X(t)=\frac1N\E\operatorname{tr}e^{itH}$ and $J_0$ is the Bessel function, and, to second order in $\gamma$, $X(t)=e^{2it-\gamma^2t^2/2}\bigl[(1+\frac{\gamma^2t^2}{2})J_0(2t)-\frac{\gamma^2t}{4}\sin(2t)\bigr]$ as printed (its display (37)). The relative signs of the paper's displays (35), (36) and (37) were not reconciled here. The paper compares $X_0+X_2$ with numerical sampling of 100 samples on 30 sites in its Figure~1; this is sampled evidence in the source and is not used in this project.
+\end{remark}

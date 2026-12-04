@@ -1,0 +1,671 @@
+{
+ "sector": "U1 — user's chat session of 3-4 Dec 2026 (Kurečić–Osborne sequel): internal results and one external claim",
+ "entries": [
+  {
+   "id": "u1-lazy-walk-hafnian-series",
+   "name": "Lazy-walk / hafnian Taylor series for the full averaged channel (Gaussian disorder)",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Every matrix-unit entry of the averaged channel is written as a Taylor series in t whose coefficients are finite sums over 'lazy walks' on the product lattice (move ket, move bra, or stay). Each stay inserts the energy gap e_x - e_y; the Gaussian average of the stays is a hafnian of their integer Gram matrix, with opposite branches entering with a minus sign. Theorem 1 of the session's channel manuscript; register ID CH-1 in theory/REGISTER.md.",
+   "computes": "full averaged channel (all matrix elements, coherences included)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson model on Z^2, Z^3, iid Gaussian site energies (standard deviation W)",
+   "rigor": "theorem",
+   "error_control": "Explicit tail after degree L: sum over m+2n>L of (4d|J|t)^m (W^2 t^2)^n/(m! n!). Proof written in an internal manuscript; not independently checked.",
+   "cost": "finite integer arithmetic per coefficient; number of walks grows exponentially with degree",
+   "limitations": "Short times only: needs degree of order 4dJt + W^2t^2. Gaussian law only.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Averaged channel in two and three dimensions",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/channel/Anderson_Channel_2D_3D_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Theorem 1."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    }
+   ],
+   "relevance_to_escape_problem": "Certified short-time values of P_esc for Gaussian disorder; same reach as the benchmark's time-series and moment methods (M04, M17).",
+   "related_ids": [],
+   "keywords": [
+    "Taylor series",
+    "hafnian",
+    "Wick",
+    "lazy walk",
+    "exact channel"
+   ]
+  },
+  {
+   "id": "u1-kick-diagram-bessel-series",
+   "name": "Hopping-resummed Wick diagram series with shared momentum kicks; d-dimensional diagrams as products of 1D Bessel factors",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Duhamel expansion in the disorder about clean propagation, with every Wick pair represented as one momentum kick shared by the two paired insertions (on ket or bra). On Z^d each diagram is a single ordered-time integral of a product of d one-dimensional Bessel factors sharing the pairing and the times; the time integrals can be done as confluent divided differences (constant-term extraction). Theorems 2-4 of the session's channel manuscript; register IDs CH-2..CH-4.",
+   "computes": "full averaged channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle Anderson model on Z^2, Z^3, iid Gaussian site energies (standard deviation W)",
+   "rigor": "theorem",
+   "error_control": "Diamond-norm tail after N pairs: sum_{n>N} (2 W^2 t^2)^n/n!. Internal manuscript; arithmetic of the bound re-checked, proof not.",
+   "cost": "(2n-1)!! 4^n diagrams at order n; each a 2n-fold time integral",
+   "limitations": "Needs N of order 2W^2t^2 pairs; signed truncations can lose positivity. The session's fourth-order evaluation gives a negative return probability at W=1.5, t=2.5 in 2D.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Averaged channel in two and three dimensions",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/channel/Anderson_Channel_2D_3D_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Theorems 2, 3, 4."
+    },
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Computing the return probability in the Anderson model",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/time_observables/Anderson_Time_Domain.tex",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. W^2 and W^4 coefficients evaluated numerically."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    }
+   ],
+   "relevance_to_escape_problem": "Disorder perturbation theory with exact hopping; benchmark workers M05 and M29 ran the uniform-disorder analogue and found the same short reach.",
+   "related_ids": [],
+   "keywords": [
+    "Wick",
+    "Bessel",
+    "dimension lift",
+    "crossed diagrams",
+    "divided differences"
+   ]
+  },
+  {
+   "id": "u1-two-resolvent-site-factors",
+   "name": "Two-resolvent hopping expansion with exact one-site factors (any site law); single-erfcx rational-propagator sequence",
+   "aliases": [
+    "locator expansion with exact site factors"
+   ],
+   "family": "perturbative-diagrammatic",
+   "summary": "Expand both resolvents in the hopping and average site by site: a site visited a times by the upper walk and b times by the lower walk contributes a factor M_{a,b}(z,w) built from derivatives of the one-site Stieltjes transform g, with M_{1,1} = [g(w)-g(z)]/(z-w) (not g(z)g(w)). Fourier inversion with double poles gives the channel as a two-frequency integral valid for any iid site law, including laws without moments. For Gaussian disorder, replacing e^{-itH} by (1+itH/N)^{-N} removes both integrals and leaves one erfcx value per cutoff. Theorems F, E, R of the session's channel manuscript; register IDs CH-6, CH-7, CH-9.",
+   "computes": "full averaged channel; two-resolvent (retarded-advanced) average",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson model on Z^d with ANY iid site law (Theorem F); Gaussian for the erfcx form",
+   "rigor": "theorem",
+   "error_control": "Theorem F: truncation at total hopping order N costs at most e^{2 eta t}/(4 eta^2 t^2) sum_{h>N} C(h+3,3)(2d|J|/eta)^h, eta>2d|J|, independent of the law. Theorem E: diamond-norm error t^2 C/N + hopping tail. Internal manuscript; not independently checked.",
+   "cost": "walk sums grow exponentially with hopping order; high-order derivatives ill-conditioned",
+   "limitations": "Contour must sit at eta > 2d|J|, so the bound carries e^{2 eta t} with eta > 4 in 2D: short times only.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Averaged channel in two and three dimensions",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/channel/Anderson_Channel_2D_3D_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Theorems F, E, R."
+    }
+   ],
+   "relevance_to_escape_problem": "The only session formula that applies to the benchmark's uniform disorder as written. Locator-type expansion: expected reach t of order 1-2.",
+   "related_ids": [],
+   "keywords": [
+    "locator expansion",
+    "Stieltjes transform",
+    "Faddeeva",
+    "erfcx",
+    "two-frequency",
+    "any distribution"
+   ]
+  },
+  {
+   "id": "u1-hermite-kraus-truncation",
+   "name": "Hermite-chaos Kraus representation of the averaged channel with a completely positive truncation and diamond-norm tail",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "Expanding the sample unitary U_g(t) in the orthonormal Hermite basis of the Gaussian site variables gives Kraus operators K_nu = E[h_nu(g) U_g(t)] indexed by finitely supported multi-indices; explicit walk formulas for their matrix elements are given. Keeping total Gaussian degree below m yields a completely positive, trace-non-increasing map. Theorem K of the session's channel manuscript; register ID CH-8.",
+   "computes": "full averaged channel in Kraus form",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson model on Z^2, Z^3, iid Gaussian site energies (standard deviation W)",
+   "rigor": "theorem",
+   "error_control": "||Phi_t - Phi_{<m}||_diamond <= e^{m-lambda}(lambda/m)^m, lambda = W^2 t^2, m > lambda. Internal manuscript; arithmetic of the bound re-checked, proof not.",
+   "cost": "number of multi-indices at a given degree is infinite on the infinite lattice; needs a spatial cutoff as well",
+   "limitations": "Degree must exceed W^2 t^2 (about 21,800 at sigma = 2.31, t = 64).",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Averaged channel in two and three dimensions",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/channel/Anderson_Channel_2D_3D_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Theorem K."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    }
+   ],
+   "relevance_to_escape_problem": "Positivity-preserving truncation of the channel; the benchmark's polynomial-chaos run M09 worked in the same space numerically and certified only t <= 2.",
+   "related_ids": [],
+   "keywords": [
+    "Kraus",
+    "Hermite",
+    "polynomial chaos",
+    "complete positivity",
+    "diamond norm"
+   ]
+  },
+  {
+   "id": "u1-hermite-block-continued-fraction",
+   "name": "Block continued fraction for the Laplace transform of the averaged channel (Hermite Fock dilation)",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "On Hilbert-Schmidt kernels tensor Hermite Fock space the quenched Liouvillian is L = L_0 + W(B + B^*), where B raises the Hermite degree with the vector e_x - e_y (and vanishes on the diagonal x = y). The averaged channel is the vacuum compression of the unitary group generated by L, and its Laplace transform is the limit of the operator recursion R_n = [p + iL_0 + W^2 B_n^* R_{n+1} B_n]^{-1}. Theorem C of the session's channel manuscript; register ID CH-10. Same family as augmented-space recursion.",
+   "computes": "resolvent (Laplace transform) of the averaged channel",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle Anderson model on Z^2, Z^3, iid Gaussian site energies (standard deviation W)",
+   "rigor": "theorem",
+   "error_control": "Time domain: depth-N error at most sum_{j>N} (W^2 t^2)^j/j! (Hilbert-Schmidt induced norm). Laplace domain: operator-norm convergence at each Re p > 0, no rate uniform as p -> 0. Internal manuscript; arithmetic re-checked, proof not.",
+   "cost": "blocks are operators on the doubled lattice times degree-n Fock space",
+   "limitations": "No control at p -> 0, which is where the infinite-time value lives; finite-depth kernels need not be positive.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Averaged channel in two and three dimensions",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/channel/Anderson_Channel_2D_3D_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Theorem C."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    }
+   ],
+   "relevance_to_escape_problem": "Structural: shows the averaged channel is not a semigroup and that the infinite-time value is carried by the kernel of L. Starting point for the fixed-point idea recorded as lead L1 in theory/REGISTER.md.",
+   "related_ids": [],
+   "keywords": [
+    "continued fraction",
+    "augmented space",
+    "Fock space",
+    "Liouvillian",
+    "dilation",
+    "fixed point"
+   ]
+  },
+  {
+   "id": "u1-occupation-time-rank-expansion",
+   "name": "Occupation-time (shared-disorder walk) formula with Gaussian rank estimate; resonant-pair excursion law at strong disorder",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Expanding in the hopping and averaging Gaussian disorder exactly weights any family of walks by exp[-(W^2/2)||sum_i sigma_i l_i||^2], l_i the residence-time vectors (the integrated Kurecic-Osborne bridge). A Gaussian integration over r jump times shows that families visiting r+1 or more sites contribute at most (sqrt(2 pi) b D J/W)^r e^{b D J t}/sqrt(r+1). Consequences: return loss and neighbour transfer moments are given by an isolated resonant pair up to an explicit remainder; rare-event and typical-sample laws; transfer to distance r on Z is of order (J/W)^r; total probability beyond distance r is bounded on any bounded-degree graph. Session's Anderson manuscript, Prop. 1, Lemma 3, Theorems 4, 5A, 6; register IDs AM-1..AM-8.",
+   "computes": "moments of return loss and transfer probabilities; bound on probability beyond distance r",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "strong",
+   "systems": "single-particle Anderson model on bounded-degree graphs, Gaussian disorder",
+   "rigor": "theorem",
+   "error_control": "Explicit: remainder B_{b,r} = (sqrt(2 pi) b D eps)^r e^{b D a}/sqrt(r+1), eps = J/W, a = Jt. Internal manuscript; not independently checked.",
+   "cost": "analytic; isolated-cluster integrals of dimension r",
+   "limitations": "The e^{bDa} factor rules out any all-time statement. In 2D the bounds are non-trivial only for sigma above about 15-20.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Occupation times, resonant intervals, and the accuracy of the Brownian-bridge expansion",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/typeset/Anderson_Model_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Prop. 1, Lemma 3, Theorems 4, 5A, 6."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    },
+    {
+     "authors": "S. Johri, R. N. Bhatt",
+     "title": "Singular behavior of eigenstates in Anderson's model of localization",
+     "venue": "Phys. Rev. Lett. 109, 076402",
+     "year": 2012,
+     "arxiv": "1205.5096",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited by the 2026-12-04 chat session; existence not checked here. Resonant-pair mechanism; title and venue from memory."
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a rigorous escape ceiling P_esc(t;R) <= (8 sqrt(2 pi) J/W)^{R+1} e^{8t}/sqrt(R+2) for Gaussian disorder on Z^2, empty at benchmark strengths. Benchmark workers M14 and M25 did the numerical strong-disorder counterpart.",
+   "related_ids": [],
+   "keywords": [
+    "resonant pair",
+    "occupation time",
+    "strong disorder",
+    "rank estimate",
+    "excursion",
+    "rare events"
+   ]
+  },
+  {
+   "id": "u1-dressed-observable-time-window",
+   "name": "Local cutting and dressed-observable estimates giving polynomial time windows for local return loss at strong disorder",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Two arguments for the return loss at a site (and for local spin memory in the XXZ chain) whose error grows polynomially rather than exponentially in time. (i) Deleting a hopping edge with detuning d changes the unitary by at most C min(1, T/|d|); averaging over two distinct gaps gives an error (eps T)^2 log^2, valid for hopping times up to eps^{-alpha}, alpha < 1/2. (ii) A second-order dressed local observable that almost commutes with H away from small denominators extends the window to every alpha < 1. Session manuscripts, Theorem P and the dressing theorem; register IDs AM-11, AM-12.",
+   "computes": "moments of local return loss / local autocorrelation",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Anderson model on bounded-degree graphs; random-field XXZ chain; Gaussian fields",
+   "rigor": "theorem",
+   "error_control": "Additive error C_k (eps T)^2 [1+log(1/(eps T))]^2, respectively C eps sqrt(eps M l_eps); constants not explicit. Internal manuscript; not independently checked.",
+   "cost": "analytic",
+   "limitations": "Local observable only; fails at hopping times of order W/J; constants not explicit, so nothing to evaluate on a grid.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Occupation times, resonant intervals, and the accuracy of the Brownian-bridge expansion",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/typeset/Anderson_Model_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Appendix: Theorem P, dressed-observable theorem, Corollary (Anderson graphs)."
+    },
+    {
+     "authors": "W. De Roeck, F. Huveneers, B. Meeus, O. A. Prośniak",
+     "title": "Rigorous and simple results on very slow thermalization, or quasi-localization, of the disordered quantum chain",
+     "venue": "preprint",
+     "year": 2023,
+     "arxiv": "2308.08462",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited by the 2026-12-04 chat session; existence not checked here. Related quasi-locality results; title from memory."
+    }
+   ],
+   "relevance_to_escape_problem": "Closest thing in the session to a local-integral-of-motion argument; R = 0 only.",
+   "related_ids": [],
+   "keywords": [
+    "dressed observable",
+    "Schrieffer-Wolff",
+    "small denominators",
+    "time window",
+    "quasi-locality"
+   ]
+  },
+  {
+   "id": "u1-strong-disorder-dos-expansion",
+   "name": "Convergent strong-disorder expansion of the averaged density of states with absolute error on the whole real line (Gaussian)",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Fourier inversion of the closed-walk occupation-time series gives the averaged density of states as the Gaussian plus corrections in (J/W)^2; the first correction is a one-dimensional integral, and the tail is bounded uniformly in energy and in a complex strip. Also a bound on the connected spectral form factor, min(1, W^2 t^2/N). Session's Anderson manuscript, Props. 7, 8; register IDs AM-9, AM-10.",
+   "computes": "averaged density of states; normalised spectral form factor",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Anderson model on bounded-degree graphs, Gaussian disorder",
+   "rigor": "theorem",
+   "error_control": "C sum_{m>=M} sqrt(m+1) Q^m with Q = D eps e^{(eta+beta)^2/2}/beta < 1. Internal manuscript; not independently checked.",
+   "cost": "one-dimensional integrals",
+   "limitations": "One-particle quantity; no information on transport.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Occupation times, resonant intervals, and the accuracy of the Brownian-bridge expansion",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/typeset/Anderson_Model_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Props. 7, 8."
+    },
+    {
+     "authors": "M. Kaminaga",
+     "title": "(2026 preprint on convergent expansions for averaged local densities on regular trees)",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2605.00478",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited by the 2026-12-04 chat session; existence not checked here. Exact title not recorded in the session."
+    }
+   ],
+   "relevance_to_escape_problem": "Not an escape-probability method.",
+   "related_ids": [],
+   "keywords": [
+    "density of states",
+    "strong disorder",
+    "spectral form factor"
+   ]
+  },
+  {
+   "id": "u1-xxz-local-memory-moments",
+   "name": "Disorder moments of local spin memory in the random-field XXZ chain at strong disorder (resonant dimers, variance crossover)",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "For the infinite-temperature local autocorrelation of the random-field XXZ chain, all disorder moments of the memory loss are (2 eps/sqrt(pi)) I_k(tau, v) + O(eps^2), from an inclusion-exclusion over bond sets with a rank bound per extra bond. The mean is independent of the interaction at leading order; the variance has a crossover in lambda = Vt/2 between coefficients 3 pi/16 and 19 pi/128 (ratio 19/24). Typical samples have loss of order eps^2 with a heavy-tailed limit law. Session's interacting-chain manuscript; register IDs IC-1..IC-8.",
+   "computes": "moments and limit laws of a local autocorrelation over disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "strong",
+   "systems": "random-field XXZ chain, Gaussian fields, infinite temperature",
+   "rigor": "theorem",
+   "error_control": "O(eps^2) at fixed time; o(eps) on windows up to hopping time eps^{-alpha}, alpha < 1. Internal manuscript; not independently checked.",
+   "cost": "analytic",
+   "limitations": "No fixed-disorder infinite-time plateau; no statement on many-body localisation.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Local spin memory in the random-field XXZ chain",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/disorder_work/typeset/Interacting_Chain_full.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Whole manuscript."
+    },
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "parent method"
+    },
+    {
+     "authors": "Haldar, Scoquart, Alet, Laflorencie",
+     "title": "(resonances and peaks of the local autocorrelation in the random-field XXZ chain)",
+     "venue": "Phys. Rev. B 114, 024208",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "10.1103/q3r8-6vyt",
+     "url": "",
+     "verified": false,
+     "note": "cited by the 2026-12-04 chat session; existence not checked here. Exact title not recorded in the session."
+    }
+   ],
+   "relevance_to_escape_problem": "Different model (interacting chain).",
+   "related_ids": [],
+   "keywords": [
+    "XXZ",
+    "many-body",
+    "resonant dimer",
+    "autocorrelation",
+    "variance"
+   ]
+  },
+  {
+   "id": "u1-born-control-variate",
+   "name": "Control variate from the per-sample second-order (Born) term with exactly known disorder mean",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "For each disorder sample, compute the second-order-in-W contribution to the observable alongside the full propagation (three coupled Chebyshev recurrences), subtract it, and add back its exact analytic mean. The estimator is unbiased and removes all sample dependence through order W^3 on a bipartite lattice. Tested in the session on the return probability with Gaussian disorder in 2D and 3D; register ID TD-4.",
+   "computes": "any disorder-averaged observable estimated by sampling",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model, 2D and 3D, Gaussian disorder (tested); general in principle",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical (standard error of the adjusted mean). Measured variance ratios 169 (2D) and 231 (3D) at W = 0.35, t = 1; 14.7 and 17.7 at t = 2; 0.23 and 0.39 at W = 1.5, t = 2 (worse than plain sampling).",
+   "cost": "about 3x the work per sample plus one deterministic mean",
+   "limitations": "Gain disappears by W of order 1.5 (uniform width about 5) and t of order 2; the coefficient was fixed, not optimised.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Computing the return probability in the Anderson model",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/time_observables/Anderson_Time_Domain.tex",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Section 'Using the analytic average to accelerate sampling'; data control_2d.csv, control_3d.csv."
+    }
+   ],
+   "relevance_to_escape_problem": "Would cheapen weak-disorder short-time cells that sampling already handles; no help in the hard cells.",
+   "related_ids": [],
+   "keywords": [
+    "control variate",
+    "variance reduction",
+    "Born approximation",
+    "sampling"
+   ]
+  },
+  {
+   "id": "u1-continuum-gaussian-determinant-diagrams",
+   "name": "Continuum averaged channel with Gaussian-correlated disorder: every diagram's momentum integrals as a Gaussian determinant; white-noise limit of the first scattering coefficient",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "In the continuum with quadratic dispersion and Gaussian disorder covariance of range l, the phase of every Wick diagram is quadratic in the transferred momenta, so all momentum integrals are done exactly, leaving det(I + 2iQ/l^2)^{-d/2} and a sum of time integrals. The order-sigma^2 probability scattered out of the zero-momentum mode has the white-noise limit sigma^2 t/(4 kappa) in d = 2 and sigma^2 sqrt(t)/(sqrt(2) pi^{3/2} kappa^{3/2}) in d = 3. Convergence of the regularised averaged channels in trace norm on each input follows from strong resolvent convergence of the white-noise Anderson Hamiltonian. Chat-level derivation only; register IDs CT-1..CT-4.",
+   "computes": "full averaged channel in the continuum; scattering probabilities",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "continuum Anderson Hamiltonian on R^2, R^3 with Gaussian or white-noise potential",
+   "rigor": "controlled-expansion",
+   "error_control": "none stated for the truncated expansion; only term-by-term formulas and an existence statement for the limit",
+   "cost": "one n-by-n determinant per diagram and time configuration",
+   "limitations": "No manuscript. Interchange of the white-noise limit with the disorder expansion is open; order sigma^4 not computed.",
+   "refs": [
+    {
+     "authors": "Unpublished session manuscript (AI agents; user's chat session of 3-4 Dec 2026)",
+     "title": "Chat reply on infinite volume and the continuum",
+     "venue": "internal, sessions/2026-12-04_chat_session/raw/Anderson_Disorder_Session/chat/04_continuum.md",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "INTERNAL, UNPUBLISHED, not independently checked. Derivation sketched in chat only."
+    },
+    {
+     "authors": "A. Chouk, J. Gairing, N. Perkowski",
+     "title": "An invariance principle for the two-dimensional parabolic Anderson model with small potential",
+     "venue": "Stoch. PDE: Anal. Comp.",
+     "year": 2017,
+     "arxiv": "1609.02471",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited by the 2026-12-04 chat session; existence not checked here. Lattice-to-continuum resolvent convergence on the 2D torus, as described by the session."
+    }
+   ],
+   "relevance_to_escape_problem": "Continuum model; not the lattice benchmark.",
+   "related_ids": [],
+   "keywords": [
+    "continuum limit",
+    "white noise",
+    "Gaussian determinant",
+    "renormalisation"
+   ]
+  },
+  {
+   "id": "u1-openai-2d-pure-point-claim",
+   "name": "Claimed proof of almost-sure pure-point spectrum for the 2D Anderson model with uniform disorder at every disorder strength (OpenAI manuscript, Sept 2026)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "A manuscript dated 23 September 2026 in the repository openai/math states: for the nearest-neighbour Anderson operator on Z^2 with iid potentials uniform on [-h, h], for each fixed h > 0, almost surely the operator has pure-point spectral type with a complete orthonormal eigenbasis and spectrum [-4-h, 4+h]. Method as described: finite-torus scattering matrices with absorbing ports, rare resonant cells, a thinning hierarchy with a two-dimensional capacity argument forcing an affine scattering energy to vanish, a fixed-energy fractional-moment estimate, then Simon-Wolff rank-one averaging. The manuscript states it does not assert exponential eigenfunction decay, a bound uniform in energy, or dynamical localisation. Register section 9.",
+   "computes": "spectral type (static)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model on Z^2, uniform single-site law",
+   "rigor": "theorem",
+   "error_control": "No quantitative statement: no localisation length, no eigenfunction decay rate, no dynamical bound. STATUS: unverified claim. The repository describes its manuscripts as produced by an internal AI model, 'raw research data', about 42% of top-line results formalised in Lean; whether this one is formalised could not be established on 2026-12-04.",
+   "cost": "n/a",
+   "limitations": "Spectral statement only. If correct it implies sup_t P_esc(t;W,R) -> 0 as R -> infinity and P_esc(infinity) < 1 for every W > 0, without rates.",
+   "refs": [
+    {
+     "authors": "OpenAI",
+     "title": "Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder",
+     "venue": "OpenAI Math Release preprint (github.com/openai/math), 23 September 2026",
+     "year": 2026,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://github.com/openai/math/tree/main/preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026",
+     "verified": true,
+     "note": "Repository page, README and first four pages of paper.pdf read on 2026-12-04; local copy refs/OpenAI_2026-09-23_pure_point_spectrum_2D_Anderson.pdf. Existence verified; correctness NOT verified."
+    }
+   ],
+   "relevance_to_escape_problem": "This is exactly the benchmark model (h = W/2). Qualitative background for the north star; gives no number for any cell.",
+   "related_ids": [],
+   "keywords": [
+    "pure point spectrum",
+    "two dimensions",
+    "uniform disorder",
+    "all disorder strengths",
+    "Simon-Wolff",
+    "AI-generated proof"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "u1-f1",
+   "statement": "A proof of almost-sure pure-point spectrum for the 2D Anderson model with uniform disorder at every disorder strength has been claimed (OpenAI manuscript, 23 Sept 2026). It is unverified as of 2026-12-04, and it explicitly does not assert dynamical localisation, eigenfunction decay or any constant. Quantitative dynamical localisation at intermediate disorder in 2D (e.g. an explicit bound on the escape probability at W = 8) remains unavailable.",
+   "status": "disputed",
+   "evidence": "entry u1-openai-2d-pure-point-claim (page and first pages of the PDF read 2026-12-04)",
+   "year_checked": 2026
+  },
+  {
+   "id": "u1-f2",
+   "statement": "None of the exact representations of the Gaussian averaged channel derived in the 3-4 Dec 2026 session (Taylor/hafnian series, Wick diagram series, two-resolvent site-factor formula, Hermite Kraus form, block continued fraction) comes with an error bound uniform in time: every stated tail grows like e^{W^2 t^2}, e^{2 eta t} with eta > 2d|J|, or e^{bDJt}.",
+   "status": "open",
+   "evidence": "entries u1-lazy-walk-hafnian-series, u1-kick-diagram-bessel-series, u1-two-resolvent-site-factors, u1-hermite-kraus-truncation, u1-hermite-block-continued-fraction, u1-occupation-time-rank-expansion; the manuscripts state this themselves",
+   "year_checked": 2026
+  },
+  {
+   "id": "u1-f3",
+   "statement": "Whether the exact averaged channel of the Gaussian Anderson model on Z^2 or Z^3 collapses to a finite expression in classical special functions for generic J, W is open; the session found none and does not claim one.",
+   "status": "open",
+   "evidence": "entry u1-two-resolvent-site-factors (session manuscript, closing remarks of the first part)",
+   "year_checked": 2026
+  },
+  {
+   "id": "u1-f4",
+   "statement": "Low-order disorder perturbation theory with exact hopping fails for the 2D return probability already at W = 1.5 (Gaussian standard deviation), t = 2.5: the fourth-order value is -0.011 against 0.0608 +/- 0.0006 by sampling, while second order happens to be within 0.001.",
+   "status": "folklore",
+   "evidence": "entry u1-kick-diagram-bessel-series (session data time_observables/benchmark.csv)",
+   "year_checked": 2026
+  },
+  {
+   "id": "u1-f5",
+   "statement": "For the continuum white-noise Anderson channel, the interchange of the white-noise limit with the disorder expansion is not established, and the complete order-sigma^4 contribution has not been computed; the 3D first-order coefficient is non-analytic in t (square root), so the lattice Taylor series cannot be continued term by term.",
+   "status": "open",
+   "evidence": "entry u1-continuum-gaussian-determinant-diagrams (chat-level derivation)",
+   "year_checked": 2026
+  },
+  {
+   "id": "u1-f6",
+   "statement": "The strong-disorder finite-time theorems of the session (resonant-pair excursion law, dressed-observable windows) do not give a thermodynamic infinite-time return-loss coefficient, a localisation length or any all-time bound; the longest proven window is hopping time J t << W/J up to logarithms.",
+   "status": "open",
+   "evidence": "entries u1-occupation-time-rank-expansion, u1-dressed-observable-time-window",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Read the archived session in sessions/2026-12-04_chat_session/raw (transcript, three manuscripts, time-domain report and data)",
+  "Fetched github.com/openai/math preprint page, repository README and paper.pdf (first four pages read) on 2026-12-04",
+  "References marked 'cited by the session' were not looked up"
+ ]
+}

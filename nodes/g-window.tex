@@ -1,0 +1,124 @@
+\nodehead{g-window}{Uniform control of the axial marked mass on a slowly growing window}{accepted}{\nref{g-companion}, \nref{s-remainder}, \nref{s-rate}, \nref{s-distance}, \nref{s-coefficient}, \nref{l-axial}, \nref{l-volume}, dictionary}
+\units{both: energies in $\sigma$-units, window length through $JT$ (and $\sigma T=JT/h$)}
+\provenance{REPORT7 \S3, theorem and steps 1--8, display (6), lines 97--130; the report says on line 15 that the uniform argument ``is new and has not been separately refereed''}{REVIEW7, table rows for \S3.1--2, \S3.3--4, \S3.5--6, \S3.7--8: correct as written; \S1 ``Volume and localization'', ``Pivot chart and margin costs'', ``Elimination'', ``Companion and integration'', lines 23--41}{the referee's auxiliary run evaluated the bridge series and the static coefficient and enumerated small path counts; no numerical test of (1)}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder, $\ell=\log(1/h)$. Put $D_\ell=\lfloor10^{-3}\log\ell\rfloor$ and $\Theta_d=h^d\ell^{d-1}$. Let $2\le d\le D_\ell$ and $0\le\tau=\log(JT)/\ell\le d$, and let $\bar p_T(d,0)$ be the ordinary average over $[0,T]$ of the population at the axial landing $(d,0)$ launched from $o$. Let $C_d(\tau)=k_dV_d(\tau)$ of the dictionary: $k_d=2^{d-1}\pi/[(2\pi)^{d/2}\sqrt{d+1}]$ times the volume in $d-1$ nonnegative heights with pinned zero ends, steps bounded by one and every adjacent sum at most $\tau$, and $C_d(\infty)$ the uncut coefficient.
+
+\smallskip\noindent(a) There is $\ell_0$ such that for all $\ell\ge\ell_0$, all $d$ and all $\tau$ in the stated ranges, the absolute errors in the formulas
+\[
+ \bar p_T(d,0)/\Theta_d=C_d(\tau),\qquad \Pi_{(d,0),o}/\Theta_d=C_d(\infty) \tag{1}
+\]
+are each at most $\ell^{-1/10}$.
+
+\smallskip\noindent(b) For square escape (the four axial landings at distance $d$) divide by $4\Theta_d$ in (1): the errors in $\bar P_{d-1}(T)/(4\Theta_d)=C_d(\tau)$ and $P_{d-1}(\infty)/(4\Theta_d)=C_d(\infty)$ are each at most $\ell^{-1/10}$ under the same conditions.
+
+\smallskip\noindent(c) $C_d(\infty)\le k_d2^{d-1}\le4^d$, and for large $\ell$, $\Pi_{(d,0),o}/\Theta_d\le\ell^{1/500}$.
+
+The assertion is asymptotic with an explicit distance window and error power. It does not give a practical numerical onset value for $\ell$. The infinite-volume conclusion transfers the populations by step $\langle1\rangle1$ of the proof; it does not assert an operator-norm pole gap in an infinite cavity.
+\end{statement}
+\begin{proof}
+\step{1}{1} Volume and energy: finite patch, constants and localization.
+\step{2}{1} Constants and conventions.
+\pf Take $L=32(d+1)$, $N=(2L+1)^2$, with open boundaries. Throughout this proof $100^d\le\ell^{0.004606}$ and fixed polynomials in $d,N,\log\ell$ are $\ell^{o(1)}$, uniformly on this window. The Gaussian widening factor $2^{N/2}$ will be used only in an energy tail with a volume-dependent cutoff.
+\step{2}{2} The comparison of the infinite lattice with the patch.
+\pf For the volume comparison take $s=1/2$, $a_s=h^s\E\abs{v}^{-s}$ and $D_L\le4\cdot3^{L-1}a_s^L/(1-3a_s)$ in REPORT2 (6)--(7), that is \nref{s-remainder} (6) and \nref{s-rate} (1), with $K=4h+\sqrt{2L\ell}$. The expected boundary norm is bounded by the square root of REPORT2 (7) for escape beyond radius $L-1$ on the patch. Multiplication by $8JT$ bounds the projection-probability error by Duhamel. In REPORT2 (6) the square root of $D_L$ suffices for the static comparison.
+\step{2}{3} Size of the errors.
+\pf Since $JT\le h^{-d}$ both errors are $o(h^{d+1})$. This also works for the half-plane and diamond. No infinite-volume real-axis pole separation is assumed.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Bounds with volume dependence exposed.
+\step{2}{1} Fixed-energy endpoint integrand.
+\pf At fixed energy the endpoint integrand is at most $\min(1,\abs{g})$ times an absolute constant, both for the original Gaussian and one of variance two.
+\step{2}{2} Self-avoiding terms.
+\pf For a self-avoiding term of length $m$, interpolation at $s=1-1/\ell$ and successive pivot integrations bound its $s$-moment by $h^{sm}c_s^{m-1}$, $c_s\le1+2\norm{\rho}_\infty\ell\le2\ell$ for large $\ell$. There are at most $4^m$ terms. The unit-Jacobian pivot integrations work with an arbitrary fixed path in the full cavity.
+\step{2}{3} Energy tails.
+\pf For energy tails widen every Gaussian as in REPORT2 \S5, step 3 (\nref{s-distance}). This costs at most $2^{N/2}\exp[-(\abs{E}-4h)_+^2/4]$ under the joint integral. Summing the resulting geometric series starting at $m=d$, dividing by $\Theta_d$, and integrating $\abs{E}>K_1=4h+\sqrt{4N+40\log\ell}$ costs at most $100^d\ell^{-10}$ for large $\ell$. Indeed the length sum is bounded by an absolute multiple of $(8\ee)^d\Theta_d$ since $8\ee h\ell\to0$, and the factor $\ee^{-N}$ pays the entire widening cost.
+\step{2}{4} Compact interval and farther sites.
+\pf On the compact interval use the original densities throughout. There and in the widened tail combined, a sum starting at $d+1$ costs at most $h\ell^2$ in these same units, since its additional factor is $8\ee h\ell$, $K_1=O(1+d+\sqrt{\log\ell})$, and $100^d\le\ell^{0.004606}$. All exterior sites at distance \emph{greater} than $d$, including farther axial sites, therefore cost $o(\ell^{-1})$ in static units even after summing the $N$ sites. Finite-time cost is at most another factor $N$, by Cauchy--Schwarz on the spectral amplitude. The report cites for this step the square summation repair of REVIEW5 (\nref{l-axial}).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Compact pivot chart.
+\step{2}{1} Pivots and the coupling set.
+\pf For the unique axis route $\gamma$, take the pivots in REPORT2 \S5.1 (\nref{s-coefficient}), $g_*=h^d/\prod_{i=1}^np_i$, $n=d-1$. On $\abs{g-g_*}>\abs{g_*}/2$, $\min(1,\abs{g})\le3\min(1,\abs{g-g_*})$. The preceding longer-path bound controls this set. On the complement the endpoint integrand is bounded by $2\min(1,\abs{g_*})$ up to an absolute factor.
+\step{2}{2} Large pivots and choices.
+\pf A pivot of modulus $>1$ loses one $2\ell$ factor in the moment bound, by integrating its original potential in the same forward order. Summing choices costs at most $100^d(1+d+K_1)^3/\ell$ for sufficiently large $\ell$, since a single path pays at most $\ee^d2^{d-2}/\ell$ in scaled units per pivot choice before the energy integral (enlarging this bound by a fixed constant suffices also at $d=2$).
+\step{2}{3} Small pivots: the logarithmic chart.
+\pf With $p_i=\pm h^{t_i}$, $t_i>0$, the pivot Jacobian times $\abs{g_*}$ is exactly $\Theta_d$ per unit $t$-volume. The scaled integrand integrated in $r$ is bounded by an absolute constant times $\min(1,\ee^{-\ell(\sum t_i-d)})$ on the retained coupling set, times the off-path density. This follows using the two endpoint bounds before changing the pivots.
+\step{2}{4} Dropping large $\sum t_i$.
+\pf Dropping $\sum t_i>d+1$ costs $\ee^{-\ell/2+o(\ell)}$, by integration over simplex slices of volume density $u^{n-1}/(n-1)!$.
+\step{2}{5} Sea sites near the energy.
+\pf Remove off-path onsite values within $\ee^{-\ell^{1/4}}$ of $E$. Their conditional original Gaussian probability at fixed $E,t$ in this majorant is at most $2N\norm{\rho}_\infty\ee^{-\ell^{1/4}}$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{4} Margins and their cost.
+\step{2}{1} The strips.
+\pf Use $\delta=\ell^{-1/4}$, $S_i=i-\sum_{j\le i}t_j$, $S_0=0$, $q=S_n$, $B_{ki}=q+S_i-S_k-S_{k-1}$ for $1\le k\le i\le n$. Discard strips of width $\delta$ in the \emph{value} of each affine form about $t_i=0,2$, $\sum t_i=d$, $S_i=0$ ($i\ge1$), $B_{ki}=0$, $B_{ki}=B_{li}$ ($k\ne l$), and $q=\tau$, omitting identities.
+\step{2}{2} Volume of a strip.
+\pf In the retained simplex $\sum t_i<d+1$ each strip has volume at most $2\delta(d+1)^{n-1}/(n-1)!\le2\delta\ee^{d+1}$. Integrate in a coordinate with integer coefficient of modulus at least one. Its projection onto the other coordinates lies in the lower-dimensional simplex. The entire retained simplex likewise has volume at most $\ee^{d+1}$. Keeping this factorial permits $d$ of order $\log\ell$. There are fewer than $10(d+1)^4$ strips.
+\step{2}{3} Ratio cutoff.
+\pf Restrict also $\ell^{-2}\le\abs{r}\le\ell^2$, which costs $O(\ell^{-2})$ per unit $t$-volume after the coupling comparison, using $D(r)\ge1+r^2$.
+\step{2}{4} Total discarded weight.
+\pf Multiplying by the pivot signs, $2K_1$ and the volume bounds leaves total discarded weight at most $\Theta_d\ell^{-6/25}$ for large $\ell$. Indeed the strip contribution divided by $\Theta_d$ is bounded by a fixed polynomial in $d,K_1$ times $(2\ee)^d\ell^{-1/4}$. Every other explicit cutoff in steps 2--4 is smaller than $100^d\ell^{-1/4}$ times a fixed polynomial in $d,K_1,\log\ell$. The slack $1/4-6/25=0.01$ pays these prefactors.
+\step{2}{5} The limiting integral.
+\pf These same geometric strips can be removed from the limiting flat pivot integral at that cost, including for varying $\tau$.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{5} Explicit growth of elimination losses.
+\step{2}{1} Elimination of the off-path block and the initial link bounds.
+\pf Here are details essential to using a growing $d$. Eliminate the off-path block first. Its inverse has norm at most $2\ee^{\ell^{1/4}}$, by the Neumann series in $4h\ee^{\ell^{1/4}}$. An induced link between path indices $i<k$ is bounded by $\Omega_0h^{k-i}$ with $\Omega_0=(16\ee^{\ell^{1/4}})^{d+3}$. This follows by summing walks of length at least $k-i$ with at most $4^m$ choices at length $m$. The nearest link differs from $h$ by at most $\Omega_0h^2$, and the diagonal shifts are at most $\Omega_0h^2$.
+\step{2}{2} Right-to-left elimination.
+\pf Eliminate internal pivots from right to left, initially tracking only links strictly to the left of the eliminated suffix, \emph{excluding the distinguished right endpoint}. As long as $t_j<2-\delta$, an update to a surviving $i<k<j$ is bounded by $\Omega^2h^{k-i+2(j-k)-t_j}$, hence gains at least $h^\delta$ beyond $h^{k-i}$. A diagonal update costs at most $\Omega^2h^\delta$. We can use $\Omega_{m+1}=2\Omega_m^2$ as coefficient envelope at each elimination. In particular
+\[
+ \log(2\Omega_d)\le2^d\log(2\Omega_0),\qquad
+ \Upsilon_d=(4(d+1)\Omega_d)^{10(d+1)^2},\qquad \log\Upsilon_d=o(\ell^{1/2}).\tag{2}
+\]
+\step{2}{3} Left links.
+\pf All left nearest links are $h[1+O(d\Omega_d^2h^\delta)]$.
+\step{2}{4} Right links.
+\pf Initial right links obey the same length bound before suffix elimination. Their updates expand over at most $2^d$ increasing chains of left links and a final link to the right endpoint, with denominators at the visited suffix indices. The chain using every intervening index has coefficient $1+O(d^2\Omega_d^2h^\delta)$ relative to its signed nearest-link monomial. Each skipped index loses at least one amplification $h^{-\delta}$. Thus the relative error in the right link from $i$ compared to $h^{d-i}/\prod_{j>i}^{n}p_j$ is bounded by $\Upsilon_dh^\delta$ for all sufficiently large $\ell$.
+\step{2}{5} Forward substitution and products.
+\pf The same chain count applies to forward substitution between any two internal indices. Products of up to $2d+2$ left-link coefficients and their chain multiplicities, or products of two such chain sums, are all absorbed by the displayed $\Upsilon_d$. This argument only needs the length bound on non-nearest links.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{6} Good mass and the companion.
+\step{2}{1} Large $\sum t_i$.
+\pf If $\sum t_i>d+\delta$, the pivot cap makes its contribution negligible.
+\step{2}{2} Some $t_j>2+\delta$.
+\pf Choose the rightmost such index. The reconstructed potential at $j-1$ diverges by at least $h^{-\delta}/4$ in magnitude for large $\ell$, from the squared nearest link divided by $p_j$. All previous shifts there are small, and $\abs{p_{j-1}}\le1$ for an interior index. At the left endpoint the extra term $gr$ is small since $\sum t_i<d-\delta$ and we are on the retained coupling set. The Gaussian kills this piece.
+\step{2}{3} Negative source exponent.
+\pf For all $0<t_i<2$ off the strips, forward substitution of left and right sources gives the left amplitude exponent $S_i$ and right-injection exponents $B_{ki}$. Indeed each forward chain divides at the arrival indices and the right link from $k$ has numerator $h^{d-k}$ divided by the pivots strictly to its right. Multiplying it by $1/p_k$ and the forward chain $k\to i$ gives $h^{B_{ki}}$ in modulus. The smallest right exponent is separated from its competitors by $\delta$. Therefore a negative source exponent produces a source column component at least $h^{-\delta}/2$ for large $\ell$. Its integrated contribution is suppressed even when two source columns have opposite signs, by $\int\dd r/[1+r^2+(a+br)^2]=\pi/\sqrt{1+a^2+b^2}$.
+\step{2}{4} All source exponents positive.
+\pf When all source exponents are positive, both columns have norm $\le\ee^{-\ell^{3/4}/2}$ for sufficiently large $\ell$, using step $\langle1\rangle5$ and off-path reconstruction (which includes a direct $O(h\ee^{\ell^{1/4}})$ endpoint source). The internal potentials approach $E$ with errors bounded by $h^\delta\Upsilon_d$, by the diagonal updates and $\abs{p_i}\le h^\delta$. The scaled cavity inverse also tends to zero this fast up to polynomial factors. In its axis factorization $G_{\rm axis}=\Psi\,{\rm diag}(1/p_k)\Psi^T$, the entry $\Psi_{ik}$, $i\ge k$, is bounded by $\Upsilon_dh^{S_i-S_k}$. Each exponent of $\abs{g}G_{{\rm axis},ij}$ is $1+q+S_i+S_j-2S_k-t_k=B_{ki}+S_j\ge2\delta$. Reconstruction of the off-axis block uses two factors of at most $1+8h\ee^{\ell^{1/4}}$ and the direct off-axis inverse times $\abs{g}$. Here $q=S_n\ge\delta$. The factor $\Upsilon_d^2$ and all matrix dimensions are absorbed by the exponential margin. The nearest-chain comparison gives $g/g_*=1+O(\Upsilon_dh^\delta)$ \emph{throughout} this good pivot region, so that the retained coupling restriction is automatic when restoring its flat limiting integral.
+\step{2}{5} The pencil and the companion.
+\pf For clarity, in the interval $\abs{z}\le4\ell^2+4$ of the real pencil of \nref{g-companion}, the perturbation norm is $\le2(4\ell^2+4)\norm{W}^2$ once $(4\ell^2+4)\abs{g}\norm{G}\le1/2$. The two eigenvalues of $\Mend(r)-zI$ are $-z,m-z$ with $m=r+1/r$, $\abs{m}\ge2$. Bracketing the latter root by twice the perturbation norm gives a real companion near $m$ by continuity. Its endpoint direction and cavity norm differ exponentially little from those of the orthogonal endpoint vector with zero cavity part. Completeness bounds the residual $\sum\abs{b_k}$ by Cauchy--Schwarz on the remaining endpoint spectral weights. Division by $\abs{b_j}$ costs at most $3\ell^2$.
+\step{2}{6} The good row.
+\pf Thus the good row equals $1-\sinc(\sigma T\abs{gz})$ with exponentially small absolute error. It tends uniformly to the cut $\one_{q<\tau}$ off the discarded strip since $\sigma T\abs{g_*}=\ee^{\ell(\tau-q)}$. This argument uses the true gap also on the rapidly oscillating side.
+\qedstep{6}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{7} Integration and the range law; proof of (1).
+\step{2}{1} Replacement by flat densities.
+\pf On good marks replace the interior and endpoint densities by $\rho(E)$, the norm denominator by $1+r^2$ and $\abs{g/g_*}$ by one. The bounded Gaussian derivative gives exponentially small absolute error including the $O(d)$ density replacements, after the volume and tail estimates above.
+\step{2}{2} The limiting integral and the identification of the volume.
+\pf The limiting integral is $2^n\pi\int\rho(E)^{d+1}\dd E=k_d$ times the contributing pivot volume cut at $q=\tau$, or the uncut volume for the plateau. For \emph{each integer} $d$ the identity of this pivot volume with the stated excursion volume is exact by REPORT5 \S2.1 (\nref{l-volume}), obtained by evaluating the same fixed-dimensional path integral in two charts. Using this combinatorial identity at changing $d$ needs no finite-disorder path error estimate.
+\step{2}{3} Size of the uncut coefficient.
+\pf The uncut coefficient is at most $k_d2^{d-1}$ since each next height ranges over at most two units. In particular $\Pi/\Theta_d\le\ell^{1/500}$ for large $\ell$, using $k_d2^{d-1}\le4^d$ and the static error estimates.
+\step{2}{4} Bad rows.
+\pf Bad marked mass in units $\Theta_d$ is at most $2\ell^{-6/25}$ by steps 2--6. On the patch $p^K_T\le N\Pi$, so the bad-row contribution is at most $\Theta_d\ell^{-0.119+o(1)}$ by \nref{g-companion}.
+\step{2}{5} Conclusion.
+\pf All factors including the square-to-site comparison fit in the stated $\ell^{-1/10}$ allowance for large $\ell$. This proves (1), and with the square-to-site comparison the statement (b).
+\qedstep{7}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{8} Part (c) and the transfer to the infinite lattice.
+\pf (c) is the bound of step $\langle2\rangle3$ of $\langle1\rangle7$. The infinite-volume conclusion transfers the populations by step $\langle1\rangle1$; it does not assert an operator-norm pole gap in an infinite cavity.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The report states (line 15) that this uniform argument ``is new and has not been separately refereed'' (by the author). REVIEW7 reviews it in its \S1 and marks each part ``correct as written''; the status of this node follows NODEMAP.
+
+\emph{Scope.} The statement is asymptotic in $\ell$ on the window $2\le d\le D_\ell=\lfloor10^{-3}\log\ell\rfloor$. The onset value of $\ell$ is not given, and the window grows extremely slowly. The passage from (1) to the escape-to-plateau ratio in the joint limit is the node \nref{g-joint}; the report's step 8 (``Divide by the uncut coefficient \dots'') is recorded there. The uncut coefficient of (1) obeys the iterated-limit asymptotics \nref{s-coefficient} (2) (REPORT2 (14)), recorded in \nref{g-joint}.
+
+\emph{Referee detail.} REVIEW7 \S1 adds: $L=32(d+1)$ gives $N=O((d+1)^2)$; $s=1/2$ gives $D_L\le C(3c_{1/2})^Lh^{L/2}$ and a bounded unrestricted walk sum; the two terms in REPORT2 (7) (\nref{s-rate} (1)) are bounded by $O(\sqrt K\,D_L^{1/2})$ and $O(h^{L/2})$; even with $JT=h^{-d}$ the first term has hopping power $L/4-d=7d+8$ before the $\ee^{O(L)}$ and polynomial factors; $\log\Upsilon_d=O((d+1)^32^d(1+\ell^{1/4}))$ and hence $\log\Upsilon_d\le\ell^{1/4+0.001\log2+o(1)}=o(\ell^{1/2})$; the strips cost at most $\ell^{-1/4}(2\ee)^d\ell^{o(1)}$; $0.001\log100<0.01$, so the required $\ell^{-6/25}$ allowance holds; the pencil derivative on the real interval is $-I-W^T(I-gzG)^{-2}W\preceq-I$, which verifies that the crossing is unique locally. For the Abel volume comparison the time integral is truncated at $t/T=(d+2)\ell$, at a cost of at most $2h^{d+2}$ in the difference of the two populations and a factor $(d+2)\ell$ in the Duhamel estimate. REVIEW5 supplies the square summation repair (the four sites at $\ell^1$-distance $d$ are the only exceptions to $\abs{x}_1\ge d+1$ among the exterior sites), see \nref{l-axial}.
+
+\emph{Check.} Not numerical. The referee's auxiliary run did not test (1) (it evaluated the bridge series and the static coefficient and enumerated small path counts); the exponent bookkeeping listed above is the referee's own analytic check.
+\end{remark}

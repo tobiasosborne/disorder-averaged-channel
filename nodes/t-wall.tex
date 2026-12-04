@@ -1,0 +1,89 @@
+\nodehead{t-wall}{Large-height expansion of the kernel eigenvalue with wall corrections}{accepted}{\nref{t-kernel}, dictionary}
+\units{dimensionless: one-dimensional uniform steps and the height kernel of \nref{t-kernel}}
+\provenance{REPORT11 \S2, items 1 to 4, display (3) of the one page (lines 14 to 18)}{REVIEW11 row B and \S5: correct as written (``the two exit-payoff correctors cancel the linear boundary defects and the quasimode has sufficient overlap with the top eigenfunction'')}{numerical evaluation of the closed-form kernel, no disorder sampling: $a_0\simeq0.297952$, $a_1=0.5$, and $\lambda(\tau)$ for $0.25\le\tau\le256$ (table in the Check remark)}
+\begin{statement}
+\emph{Walls.} Let $\xi_1,\xi_2,\dots$ be independent uniform on $[-1,1]$ and $X_n=x+\xi_1+\dots+\xi_n$. For wall $0$ the start is $x\ge0$ and the walk is stopped at the first $n$ with $X_n<0$. For wall $1$ the start is $x\ge-1/2$ and the walk is stopped at the first $n$ with $(X_{n-1}+X_n)/2<0$. Write $m_j(x)=\E_xX_{\mathrm{stop}}$ for the endpoint $X_{\mathrm{stop}}$ at this first killing, $j=0,1$, and $P_j$ for the killed step operator of wall $j$.
+\begin{enumerate}
+\item[(a)] The stopping time is almost surely finite, $\abs{m_j(x)}\le3/2$, and $x-m_j(x)$ is harmonic for the killed step.
+\item[(b)] Put $q=1-10^{-6}$. Let $\mathcal P$ be the transition of the undershoot over descending levels two units apart (defined in step 2 below), on $[0,1]$. Then $\mathcal P$ has a unique invariant probability $\nu$ and the limit $a_j=-\lim_{x\to\infty}m_j(x)$ exists, with
+\begin{gather*}
+a_j=-\int m_j(2-z)\,\dd\nu(z),\qquad\abs{a_j}\le\tfrac32,\\
+\abs{m_j(x)+a_j}\le3\,q^{\max(0,\lfloor(x-2)/2\rfloor)}\quad(x\ge2).\tag{1}
+\end{gather*}
+\item[(c)] Let $L=\tau/2\ge10^{12}$, $k=\pi/(L+a_0+a_1)$ and $\mu=\sin k/k$. Then $\lambda(\tau)\ge\sinc(\pi/L)$, in particular $\lambda(\tau)\to1$ as $\tau\to\infty$, and
+\[
+\abs{\lambda(\tau)-\mu}\le10^{13}k^3/\sqrt L,\qquad
+-\log\lambda(\tau)=\frac{\pi^2}{6(L+a_0+a_1)^2}+O(L^{-7/2}),\tag{2}
+\]
+where the remainder is absolute; for example $10^{16}L^{-7/2}$ is an admissible bound. In powers of $\tau$ the first two terms are $2\pi^2/(3\tau^2)-8\pi^2(a_0+a_1)/(3\tau^3)$.
+\end{enumerate}
+The display (2) is display (3) of the one page of REPORT11; it is referred to elsewhere as the expansion of $-\log\lambda(\tau)$ of this node.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the endpoint is well defined, bounded, and $x-m_j(x)$ is harmonic.
+\step{2}{1} Stopping occurs almost surely.
+\pf A centered bounded-increment walk exits every finite interval almost surely (runs of positive steps suffice), and optional stopping on exiting $[-2,D]$ bounds the probability of exiting above by $(x+3)/(D+2)$; now take $D\to\infty$. Passing below $-2$ entails killing by either rule.
+\step{2}{2} $\abs{m_j(x)}\le3/2$ and $x-m_j(x)$ is harmonic for its killed step.
+\pf Its absolute value is at most $3/2$. The function $x-m_j(x)$ is harmonic for its killed step by the first-step identity.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} Part (b): the constants $a_j$.
+\step{2}{1} The undershoot transition dominates a multiple of a uniform probability.
+\pf At a first descent through a level, the undershoot is in $[0,1]$. From such a position descend to the level two units lower, and denote the undershoot transition by $\mathcal P$. The starting distance to the new level is $r\in[1,2]$. Three increments each within $.03$ of $(.45-r)/3$ keep the walk above this level and end in $[.36,.54]$ relative to it. One further increment gives density at least $1/2$ on undershoots in $[0,1/4]$ conditional on these three. Thus $\mathcal P$ dominates $10^{-6}$ times the uniform probability on that interval.
+\step{2}{2} Contraction and the invariant probability.
+\pf Subtracting the common measure gives total-variation contraction by $q=1-10^{-6}$, hence a unique invariant probability $\nu$ (iterate in total variation).
+\step{2}{3} Formula (1).
+\pf Descend successively through the levels $2+2k,\ldots,2$, starting with the highest one below the initial position. No kill occurs beforehand. This gives both an integral definition of the correction and an error bound for starting far from the wall. The expectations themselves are ordinary sums of bounded exit-position integrals, specified by the first-exit events. In particular $\abs{a_j}\le3/2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Residual of the quasimode: with $L\ge10^{12}$, $k=\pi/(L+a_0+a_1)$, $\mu=\sin k/k$, $e_j(x)=-m_j(x)-a_j$ and
+\[
+\Psi(x)=\sin(k(x+a_0))+k\,e_0(x)+k\,e_1(L-x)\quad\text{on }[0,L+1/2],
+\]
+one has $\norm{(K-\mu)\Psi}_2\le10^5k^3$, where $K=K_\tau$, $\tau=2L$, is the kernel of \nref{t-kernel}.
+\step{2}{1} Behaviour of the sine part.
+\pf On the full line convolution multiplies the sine by $\mu$; at the right boundary it is exactly $\sin(k(L-x+a_1))$.
+\step{2}{2} Cancellation of the linear boundary defects.
+\pf Each one-wall operator applied to $e_j$ minus $e_j$ cancels the corresponding defect of the linear function $x+a_j$. On a killed transition the linear and sine terms differ by at most $64k^3$, since the wall-coordinate endpoint plus $a_j$ has absolute value at most $4$. These defects live in strips of length at most $2$ at each end.
+\step{2}{3} The interior error.
+\pf In the interior the only error for the two correctors is $k(1-\mu)(e_0+e_1)$. Their individual $L^2$ norms are bounded by $10^4$ by step $\langle1\rangle2$ and a geometric sum.
+\step{2}{4} Truncation of a corrector at the opposite boundary.
+\pf Truncating a corrector at the opposite boundary costs at most $3kq^{\lfloor(L-5)/2\rfloor}$ per unit-length edge strip (also for the midpoint test). The last exponential is below $k^2$ throughout the stated range.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ give $\norm{(K-\mu)\Psi}_2\le10^5k^3$.
+\step{1}{4} Projection of the residual on the top eigenfunction, and part (c).
+\step{2}{1} The residual is projected on the \emph{top} eigenfunction $\phi$ of $K$.
+\pf Zero extension of the positive sine on $[0,L]$ shows $\lambda\ge\sinc(\pi/L)$: edges with both endpoints there pass the sum test and dropping the negative continuation increases convolution.
+\step{2}{2} Sup norm and integral of $\phi$.
+\pf With $n=\lfloor L^2\rfloor$, kernel domination by unrestricted convolution gives $\norm{\phi}_\infty\le\lambda^{-n}\norm{\zeta_n}_2\le100/\sqrt L$, where $\zeta_n$ is the density of a sum of $n$ uniform steps on $[-1,1]$. For details, $\lambda^{-n}\le6$ by the Taylor bound; Plancherel bounds $\norm{\zeta_n}_2^2=(2\pi)^{-1}\int\abs{\sinc t}^{2n}\dd t\le4/\sqrt n$. Use $\ee^{-t^2/7}$ on $[-1,1]$, $.85$ on $1\le\abs t\le2$ and $1/\abs t$ outside. Hence $\int\phi\ge\sqrt L/100$.
+\step{2}{3} Lower bound on $\ip\Psi\phi$.
+\pf Removing strips of width $10^{-5}L$ at both ends leaves at least $.007\sqrt L$ in the integral. The sine is at least $2\cdot10^{-5}$ there for the stated $L$ (its argument near the left cutoff is $\pi\,10^{-5}+O(1/L)$), and at least $-10k$ elsewhere. The two correctors cost at most $2\cdot10^4k$ in the projection. These bounds give $\ip\Psi\phi\ge10^{-8}\sqrt L$.
+\step{2}{4} Conclusion.
+\pf Consequently $\abs{\lambda-\mu}\le10^{13}k^3/\sqrt L$. Taylor expansion gives (2), for example with absolute remainder $10^{16}L^{-7/2}$. In powers of $\tau$ the first two terms are $2\pi^2/(3\tau^2)-8\pi^2(a_0+a_1)/(3\tau^3)$. The limit $\lambda(\tau)\to1$ follows from $\lambda\ge\sinc(\pi/L)$.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Parts (a), (b), (c) are steps $\langle1\rangle1$, $\langle1\rangle2$, and steps $\langle1\rangle3$, $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The constants and the kernel were evaluated by the referee as numerical evaluations of the closed-form kernel; no disorder was sampled (REVIEW11 \S5). The kernel was discretized by uniform cells, integrating the polygonal intersection of each cell pair with the kernel inequalities exactly (full, half and quarter cell-pair areas occur on the grids used), and the symmetric piecewise-constant Galerkin operator was diagonalized, with 64 and 128 cells per unit, after mesh refinement and two-grid extrapolation. Wall $0$: the Galerkin equation for $m_0$ was solved with holding for jumps past a far right endpoint; widths 8, 16 and 24 and 64 to 512 cells per unit give $a_0\simeq0.297952$. At width 24 the two finest raw values are $0.2979527943$ and $0.2979523413$, and the extrapolation gives $0.2979521903$. This is a numerical estimate with a far-boundary and mesh check, with no certified error for the extrapolated digits. Wall $1$: the numerical value is $0.5$ and it is exact: conditional on killing from a site $x\in[-1/2,1/2)$ the next endpoint is uniform on $[x-1,-x]$, with mean $-1/2$ for each such $x$; conditioning on the history before the killing step and summing gives $m_1(x)=-1/2$ everywhere in the wall domain, so $a_1=1/2$ and $e_1\equiv0$ (REVIEW11 \S5). This also verifies that the correction uses the exit endpoint, as opposed to the midpoint. This derivation is the referee's; the report defines $a_1$ only through (1). The numerical eigenvalues are as follows. For $\tau\le1$ the numerical value agrees with the exact $\tau/\pi$ to the digits shown ($0.07957747$, $0.15915494$, $0.31830989$). The shifted term is $\pi^2/(6(L+a_0+a_1)^2)$ of (2) with $L=\tau/2$.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrr}
+$\tau$ & numerical $\lambda$ & numerical $-\log\lambda$ & $2\pi^2/(3\tau^2)$ & shifted term\\\hline
+0.25 & 0.07957747 & 2.5310242 &  & \\
+0.5 & 0.15915494 & 1.8378771 &  & \\
+1 & 0.31830989 & 1.1447299 &  & \\
+1.5 & 0.46362431 & 0.7686807 &  & \\
+2 & 0.57443549 & 0.5543675 &  & \\
+4 & 0.80408654 & 0.2180484 &  & \\
+8 & 0.93015610 & 0.072402861 & 0.102808379 & 0.071455665\\
+16 & 0.97888846 & 0.021337571 & 0.025702095 & 0.021251290\\
+32 & 0.99418081 & 0.0058361860 & 0.0064255237 & 0.0058295605\\
+64 & 0.99847154 & 0.0015296288 & 0.0016063809 & 0.0015291674\\
+128 & 0.99960828 & 0.00039179575 & 0.00040159523 & 0.00039176527\\
+256 & 0.99990084 & 0.000099160604 & 0.00010039881 & 0.000099158644
+\end{tabular}\end{center}
+The absolute residual of the shifted term drops from about $6.63\times10^{-6}$ at $\tau=32$ to $1.96\times10^{-9}$ at $\tau=256$. It is consistent with the proved error order, but these tests do not establish that order or certify a further term. The table is a numerical evaluation, not a proof; for $\tau<2\cdot10^{12}$ the proved statement (c) does not apply, so the table values at $\tau\le256$ are checks of the formula's form only.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Statement (c) is for $L=\tau/2\ge10^{12}$ and for a deterministic operator; $a_0,a_1$ are the constants defined by the limits in (b). The one page of the report compares the leading term $2\pi^2/(3\tau^2)$ of (2) with the bridge exponent $\pi^2/(2z^2d)$ at $z=\sqrt3\,\tau/(2\sqrt d)$. As the referee specifies (REVIEW11 \S7, row G), this comparison matches leading coefficients per unit distance only: the bridge law has the fixed-distance disorder coefficient first, then $d\to\infty$ at fixed $\tau_d/\sqrt d=\xi>0$, then small $\xi$, with leading exponential $\ee^{-\pi^2/(2z^2)}$, $z=\sqrt3\,\xi/2$ by Poisson summation; it does not justify a joint small-$z$ use of the bridge convergence. For the lattice rate correction the order of limits is the spatial limit first, then $h\downarrow0$ at fixed $\tau>0$, then $\tau\to\infty$; formula (2) alone gives no equivalent for arbitrarily large time at one fixed disorder.
+\end{remark}

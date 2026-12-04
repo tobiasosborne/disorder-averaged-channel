@@ -1,0 +1,44 @@
+\nodehead{h-direct}{Direct spatial bound at sigma over J equal 21 and bracket on the spatial rate}{accepted}{\nref{h-certificate}, \nref{h-bands}, \nref{h-return-lower}, \nref{h-floor}, \nref{s-rate}, \nref{s-remainder}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S6 step 4 (line 180) and \S7 steps 1 and 2 (lines 182 to 191); scoreboard rows at 21 and the row S3 (line 11)}{REVIEW4 \S5 paragraph ``Disorder 21'' (line 99), \S6 (lines 115 to 117) and verdict table rows 14 and 16: ``Correct as written''; ``The relaxed walk count and static band integrals give $P_{10}<.001949$ and $\Pi_0>.00897$''; ``The tilted matrix has a positive supersolution, and arbitrarily narrow bands suffice for the upper rate''}{exact integer and rational arithmetic: \texttt{side.py} (output \texttt{side.out}, every distance and tilt) and \texttt{summary.py}. The referee reran the spatial computation (\texttt{review4\_scratch/side.out}): upper values for $d=11$ and $5$ are $.00194855968$ and $.272656391$ rounded upward; the tilt computation gives $\max(Mv)_i/v_i\le.9997961<1$ (\texttt{side.out}) and the independent upper-rate value $5.86864358116\ldots$ (\texttt{independent.out}). The node writer did not rerun anything}
+\begin{statement}
+Let $\sigma/J=21$, $h=1/21$, $s=6/7$, and let $\alpha=\alpha(h)$, $\Gamma_h=ch^s/\alpha$ be the edge weight and first-hop factor (4) of \nref{h-certificate} built from the $11.90$ row of its table; then $\alpha<.256225$ and $\Gamma_h<1.623473$. Let $D_d$ denote the sum of $\alpha^{\abs\gamma}$ over vertex-self-avoiding paths $\gamma$ from $o$ ending at $\abs x_\infty\ge d$ (\nref{s-remainder}).
+
+\textbf{(a)} $P_{10}(\infty)<.001949$ and $P_4(\infty)<.2727$; consequently $\Pi_{oo}\ge(1-.2727)/81>.00897$.
+
+\textbf{(b) Lower rate.} Let $\mathsf M$ be the $20\times20$ transition matrix of the relaxation of self-avoiding walks that remembers the heading and a signed run of at most two equal nonzero quarter-turns (reversal forbidden), and let $\mathsf M_\vartheta$ be $\mathsf M$ with each transition weighted by $\alpha\vartheta^{\Delta x_1}$ ($\alpha$ the edge weight of the $21$ certificate as used in the report's computation; the report does not state the rational value used, see the remark). For $\vartheta=2.26$, iterating $v\leftarrow\one+\mathsf M_\vartheta v$ $35$ times from $v=\one$ gives $\max_i(\mathsf M_\vartheta v)_i/v_i<.999797$ by rational arithmetic. Consequently the tilted susceptibility is finite and
+\[
+ \liminf_{R\to\infty}\frac{-\log P_R(\infty)}{R+1}\ge\log2.26=.8153648\ldots
+\]
+
+\textbf{(c) Upper rate.} With $\upsilon=2+\sqrt{2/\pi}/h$,
+\[
+ \limsup_{R\to\infty}\frac{-\log P_R(\infty)}{R+1}\le2\log\frac{\upsilon+\sqrt{\upsilon^2+4}}2,\tag{2}
+\]
+and at $\sigma/J=21$ the right side is at most $5.868644$ (the report's scoreboard writes $5.86865$). Hence the liminf and limsup of the inverse rate are bracketed by $[\log2.26,\ 5.86865]$, with endpoint ratio below $7.20$. No limiting rate and not the ratio-two target follows.
+\end{statement}
+\begin{proof}
+\step{1}{1} The relaxed walk count.
+\pf Remember the heading and a signed run of at most two equal nonzero quarter-turns. Reversal is forbidden and a third equal turn would close a unit square. This 20-state relaxation bounds all self-avoiding walks (the report's \texttt{side.py}).
+\step{1}{2} The exterior sum.
+\pf Propagate its displacement along one coordinate for lengths $1$ through $110$ with integer counts. For larger length the \emph{whole exterior} costs at most $(4/3)(3\alpha)^{111}/(1-3\alpha)$. For the finite part add the four half-spaces. This gives the resulting $D_d$.
+\step{1}{3} Escape and return at 21: part (a).
+\pf On $\abs E\le1.8$ use the resulting $D_d$ times $2(1.8)\rho(0)g_s\Gamma_h$ from the root-integrand bound of \nref{h-bands}, with $g_s=(s/2)^{s/2}(1-s/2)^{1-s/2}$. On $1.8\le\abs E\le8$ use \nref{h-bands} (2) for each side (the second band $(e,s,\chi)=(1.8,3/4,.78)$ of the table there), and add at most $2\ee^{-(8-4h)^2/2}$ above $8$. These separate \emph{static} spectral populations add without an amplitude cross term. This gives $P_{10}<.001949$. The same calculation gives $P_4<.2727$, hence $\Pi_{oo}\ge(1-.2727)/81>.00897$ by the positive-kernel inequality ($\mathcal F(o,x)\le\mathcal F(o,o)$, \nref{h-return-lower}, summed over the $81$ sites of $B_4$).
+\step{1}{4} Part (b).
+\pf Weight each transition of the 20-state matrix by $\alpha\vartheta^{\Delta x_1}$. For $\vartheta=2.26$, iterating $v\leftarrow\one+\mathsf M_\vartheta v$ $35$ times starting at one gives $\max(\mathsf M_\vartheta v)_i/v_i<.999797$ by rational arithmetic. Thus the tilted susceptibility is finite and the unweighted exterior has rate at least $\log2.26=.8153648\ldots$. The polynomial factor from choosing the energy cutoff in (7) of REPORT2 (\nref{s-rate} (1)) does not affect the liminf.
+\step{1}{5} Part (c).
+\step{2}{1} Every interval $(-K,K)$, however narrow, has positive expected root spectral mass.
+\pf For a direct proof use a cutoff zero-energy plane wave of the clean lattice with unit norm and hopping residual below $K/3$ in a sufficiently large square. Its support has all $\abs{v_i}<K/3$ with positive probability. Its spectral measure then charges the interval, by the squared residual bound. If the expected root mass vanished there, translation invariance would force zero projection on every basis vector almost surely.
+\step{2}{2} The limit.
+\pf Apply \nref{h-floor} (a), in its form with an arbitrary positive mass (only the positivity of the mass is needed), then send $K\downarrow0$ \emph{after} taking the limsup in $R$. Here $b_0^{R+1}$ is the dominant factor of $Z_*$ and $a_0\to\upsilon$ as $K\downarrow0$; this gives (2). At $21$ the right side is $5.868644$ or less.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The earlier admissible tilts $2.20$ and $2.25$ and the failed supersolutions at $2.27$ and $2.30$ are recorded in \texttt{side.out}. The report writes the weight as $az^{\Delta x_1}$ with $a$ the edge weight of the $21$ certificate; it does not state the rational value of the edge weight used in the tilt computation. The reading $\alpha<.256225$ (the bound of (a)) is the writer's and is not used in the statement; the statement (b) is the report's computation with the report's weight. The statements concern probability of escape $P_R(\infty)$ at one disorder; (b) and (c) are bounds on liminf and limsup only, and neither a limiting rate nor the ratio-two target follows.
+\end{remark}
+\begin{remark}
+\emph{Check.} The numbers $.001949$, $.2727$, $\max(\mathsf Mv)_i/v_i<.999797$ are exact (integer or rational) evaluations rerun by the referee (header); the upper-rate value is a closed-form evaluation ($5.86864358116\ldots$). These verify inequalities. The tilt condition shows a positive supersolution; it does not prove a rate.
+\end{remark}

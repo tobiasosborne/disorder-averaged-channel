@@ -1,0 +1,257 @@
+\nodehead{x-ic-xxz}{Random-field XXZ chain: local memory loss, bond expansion, crossover and typical samples}{draft}{\nref{x-am-strong}, \nref{in-ko}, dictionary}
+\units{units of $\lvert J\rvert$ (with $\hbar=1$), restored in the statements as stated}
+\provenance{REGISTER \S4 rows IC-1 to IC-8; session manuscript \texttt{typeset/Interacting\_Chain\_full.md} (sections 1 to 6, the appendix on the polynomial window, the section on the weak-interaction crossover, and the section on typical samples)}{not refereed}{none stated for any of the eight rows}
+\begin{statement}
+\emph{Setting (all parts).} This node concerns another model: an open chain of interacting spinless fermions, equivalently the random-field XXZ chain, with Gaussian site fields. It is not the single-particle Hamiltonian $-JA+\sigma\diag(v_y)$ of the rest of the project, and none of the rows below is a statement about that Hamiltonian; the single-particle strong-disorder results of \nref{x-am-strong} are the corresponding one-particle statements, and the chain is cited in the register as lying outside the north star but inside the wider project. In units of $\lvert J\rvert$, with the sign of the hopping gauged away,
+\[
+H=\sum_x\phi_xn_x+2v\sum_xn_xn_{x+1}+\sum_x\bigl(c_x^\dagger c_{x+1}+c_{x+1}^\dagger c_x\bigr),\qquad \phi_x=v_x/h,
+\]
+where the $v_x$ are independent standard real Gaussians, $h=\lvert J\rvert/\sigma>0$ (so $\phi_x\sim N(0,h^{-2})$ iid, the field coefficient multiplying $n_x$), $a=\lvert J\rvert\lvert t\rvert$ and $v=V/(2\lvert J\rvert)$ (here bare $v$ is the interaction parameter; no potential appears without a site index). Replacing $n_xn_{x+1}$ by $(n_x-\tfrac12)(n_{x+1}-\tfrac12)$ leaves the bulk formulas unchanged when both spectator sites are present; at open ends the two forms may differ. A field multiplying a Pauli matrix requires a conversion. Take an open chain with a marked bulk site $0$, $Z=2n_0-1$, and the normalised full trace $\langle A\rangle=2^{-L}\operatorname{tr}A$ over the $L$ sites. The random local memory loss is $Y=1-\langle\ee^{\ii aH}Z\ee^{-\ii aH}Z\rangle$, $0\le Y\le2$; its moments average the same disorder realisation across all copies. Bond $x$ is $(x,x+1)$. For integers $k\ge1$ put
+\begin{gather*}
+p_a(u)=\frac{\sin^2(a\sqrt{1+u^2})}{1+u^2},\\
+g(u)=\tfrac14p_a(u-v)+\tfrac12p_a(u)+\tfrac14p_a(u+v),\qquad I_k(a,v)=\int_{\R}g(u)^k\,\dd u
+\end{gather*}
+(here $p_a(\cdot)$ has a real-line argument and is not the population $p_t(x)$ of the dictionary).
+
+\emph{(a) Bulk moments.} For a single retained bond $x$ touching $0$, with one spectator site on each side, $Y=g(u)$ exactly, where $u=(\phi_x-\phi_{x+1})/2$ has density $h\ee^{-h^2u^2}/\sqrt\pi$; consequently
+\[
+\mathcal A(\{x\})=\frac h{\sqrt\pi}\int_{\R}\ee^{-h^2u^2}g(u)^k\,\dd u, \tag{1}
+\]
+with $\mathcal A$ defined in part (b). At fixed $k,v,a$, uniformly over open chains containing the sites $-2,\dots,2$ and in the thermodynamic limit,
+\[
+\E Y^k=\frac{2h}{\sqrt\pi}\,I_k(a,v)+O_{k,v,a}(h^2). \tag{2}
+\]
+At $a=0$ both sides vanish exactly; at $a>0$ the coefficient is positive. Moreover $\E Y^k=\frac{2h}{\sqrt\pi}I_k(a,v)+o(h)$ uniformly for $0\le a\le c\log(1/h)$ whenever $c<1/(4k)$. The register's row also lists longer windows ($a\le h^{-\alpha}$ with $\alpha<\tfrac12$ by local cutting and with $\alpha<1$ by dressing the local spin); these are the statements (k) and (l) of \nref{x-am-strong} and are not proved in this node. [IC-1]
+
+\emph{(b) Inclusion--exclusion over bond sets.} For a set $\mathcal T$ of bonds let $H_{\mathcal T}$ keep all diagonal terms and only the hops on $\mathcal T$, $\mathcal M(\mathcal T)=\E Y(H_{\mathcal T})^k$ and $\mathcal A(S)=\sum_{\mathcal T\subseteq S}(-1)^{\abs S-\abs{\mathcal T}}\mathcal M(\mathcal T)$. In every finite open chain, for a set $B$ of bonds and $r=\abs S\ge1$,
+\[
+\mathcal M(B)=\sum_{S\subseteq B}\mathcal A(S),\qquad
+\abs{\mathcal A(S)}\le2^k\bigl(2kr\sqrt{2\pi}\,h\bigr)^r\ee^{2kra}, \tag{3}
+\]
+and $\mathcal M(\varnothing)=0$. A coefficient $\mathcal A(S)$ can be non-zero only if $S$ contains bond $-1$ or bond $0$ and successive sorted bond indices of $S$ have gaps at most $2$. Thus at rank $r$ there are at most $2r\,2^{r-1}$ candidates, regardless of the chain length. [IC-2]
+
+\emph{(c) Locality and rank truncation.} \emph{Lemma.} Let $\beta_v=1+2\lvert v\rvert$. Restricting the chain to $[-m_0,m_0]$ intersected with its original sites changes the norm of $Z(a)=\ee^{\ii aH}Z\ee^{-\ii aH}$ by at most
+\[
+\sum_{m>m_0}\frac{(4\beta_va)^m}{m!}, \tag{4}
+\]
+uniformly in the on-site fields and in every choice of deleted hopping edges; moment errors are at most $k2^{k-1}$ times this norm tail. \emph{Proposition.} At fixed $a,v,k$ and every fixed $m\ge1$, with supports ranging over the original chain,
+\[
+\mathcal M(B)=\sum_{1\le\abs S\le m}\mathcal A(S)+O_{m,k,a,v}(h^{m+1}). \tag{5}
+\]
+In the regime $a\le c\,D_h$, $D_h=\log(1/h)$, the error after retaining the singleton terms is $o(h)$ whenever $c<1/(4k)$. [IC-3]
+
+\emph{(d) Mean and variance.} The leading mean is independent of the interaction $v$. At fixed positive time,
+\[
+\Var Y=\frac{2h}{\sqrt\pi}I_2(a,v)+O_{v,a}(h^2), \tag{6}
+\]
+and for every $v\ne0$,
+\[
+\tfrac38\int p_a^2<I_2(a,v)<\int p_a^2. \tag{7}
+\]
+The lower bound is attained in the limit $\abs v\to\infty$ at the level of these coefficients. [IC-4]
+
+\emph{(e) Second-order coefficient.} Let
+\[
+\mathcal S_2=\{(-3,-1),(-2,-1),(-1,0),(-1,1),(-2,0),(0,1),(0,2)\},
+\]
+each pair naming two bond indices. At fixed $v,k,a>0$ and for a bulk site far enough from the ends to include the sites $-4,\dots,4$, there are finite real coefficients $\omega_S=\lim_{h\downarrow0}h^{-2}\mathcal A(S)$, defined by a convergent formula (the proof), with
+\[
+\E Y^k=\frac{2h}{\sqrt\pi}I_k(a,v)+h^2\Bigl[\sum_{S\in\mathcal S_2}\omega_S-2\cdot\one_{k=1}\Bigr]+o(h^2). \tag{8}
+\]
+No sign assumption about the pair coefficients is used. More generally each individual fixed support has a leading scaled limit $\omega_S^{(r)}=\lim_{h\downarrow0}h^{-r}\mathcal A(S)$, which may be zero; at higher orders subleading terms of the lower-rank supports also contribute. The coefficients $\omega_S$ are defined but not evaluated numerically. [IC-5]
+
+\emph{(f) Dephased limits.} Write the shifts as $g(u)=\sum_cw_cp_a(u+c)$ with merged coincident shifts (for $v=0$ the single weight is $1$), $c$ running over $\{-v,0,v\}$. For fixed $v$,
+\[
+\lim_{a\to\infty}I_1=\frac\pi2,\qquad
+\lim_{a\to\infty}I_2=\frac{3\pi}{16}\sum_cw_c^2+\sum_{c\ne c'}w_cw_{c'}\frac{\pi}{2[4+(c-c')^2]}, \tag{9}
+\]
+the pair sum being over ordered pairs. For $v\ne0$ the right side of the second formula equals $\frac{9\pi}{128}+\frac\pi{4(4+v^2)}+\frac\pi{16(4+4v^2)}$; at $v=0$ it equals $3\pi/16$, and the $v\ne0$ expression tends to $19\pi/128$ as $v\to0$. These are the two orders of limits ($v\to0$ after $a\to\infty$ versus $v=0$ first), which resolve or merge the shifted frequencies differently. [IC-6]
+
+\emph{(g) Weak-interaction crossover in the variance.} Assume that the leading-order statement $\E Y^2=\frac{2h}{\sqrt\pi}I_2(a,v)+o(h)$, with a remainder uniform for $\abs v$ in bounded sets, holds in the window $h(1+a)[1+\log(1/h)]\to0$ (this is the content of the dressed-observable theorem, statement (l) of \nref{x-am-strong}, which is not proved here), and that $(\E Y)^2=O(h^2)$ there. Let $h\to0$, $a\to\infty$, $v\to0$ and $av\to\lambda\in\R$ with $h(1+a)[1+\log(1/h)]\to0$ (allowing $a\le h^{-\alpha}$ for each fixed $\alpha<1$). Then in the bulk
+\[
+\frac{\Var Y}{h}\longrightarrow\frac2{\sqrt\pi}\,B(\lambda),\qquad
+B(\lambda)=\frac14\int_{-1}^1\sqrt{1-x^2}\Bigl(1+\tfrac12\cos^4(\lambda x)\Bigr)\dd x. \tag{10}
+\]
+In particular $B(0)=3\pi/16$ and $\lim_{\abs\lambda\to\infty}B(\lambda)=19\pi/128$; these are successive limits of the crossover law, and their ratio is $19/24$. The scaling variable has the physical magnitude $\abs\lambda=\abs{Vt}/2$ before the limit. [IC-7]
+
+\emph{(h) Typical samples.} Couple all disorder strengths by $\phi_x=v_x/h$ with the same standard Gaussians $v_x$, and for each bond $i$ incident to $0$ put $\Delta_i=v_x-v_{x+1}$ (same left-to-right orientation); the two gaps have variances $2$ and covariance $-1$. Let $\Theta_i$ be independent uniform angles on $[0,2\pi)$, independent of the gaps. At fixed $a>0$ and fixed $v$, in the bulk,
+\[
+\frac{Y}{h^2}\Longrightarrow\mathcal X=\sum_{i\text{ incident}}\frac{2\bigl[1-\cos\Theta_i\cos^2(va)\bigr]}{\Delta_i^2}, \tag{11}
+\]
+a law with infinite mean, whose upper tail satisfies
+\[
+\lim_{s\to\infty}\sqrt s\,\Prob(\mathcal X>s)=\frac2{\sqrt\pi}\,\E\sqrt{2\bigl[1-\cos\Theta\cos^2(va)\bigr]}. \tag{12}
+\]
+The mean of the unscaled loss is of order $h$, while its typical scale is $h^2$. [IC-8]
+\end{statement}
+\begin{proof}
+\noindent\emph{Part (a): singleton evaluation (1).}
+\step{1}{1} The two-level problem.
+\pf The states $00$ and $11$ of the bond do not move. In the singly occupied sector fix the two neighbouring static occupations $n_\ell,n_r$. The off-diagonal matrix element is $1$ and half the diagonal difference is $u+v(n_\ell-n_r)$. Direct exponentiation of the two-level Hamiltonian gives the transfer probability $p_a(u+v(n_\ell-n_r))$.
+\step{1}{2} The average over spectators and the field.
+\pf Half of the initial full-trace states are singly occupied. This factor cancels the $2$ in the memory/transition identity of part (b), step $\langle1\rangle1$. The spectator difference $n_\ell-n_r$ has probabilities $1/4,1/2,1/4$ for its values $-1,0,1$. Thus one first averages over spectators to get $g(u)$ and then raises to the $k$-th power. The field half-difference has density $h\ee^{-h^2u^2}/\sqrt\pi$. This proves $Y=g(u)$ and (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (a): proof of (2) and of the window.}
+\step{1}{1} Singletons not touching $0$ vanish; flattening.
+\pf All singletons other than the two touching $0$ vanish by part (b). For fixed $v$, $0\le g(u)\le C_v/(1+u^2)$ uniformly in time. Using $1-\ee^{-x}\le\min(1,x)$ and splitting at $\abs u=1/h$, replacing the Gaussian by $1$ in (1) costs $O_v(h^2)$, uniformly in $a$. For $k\ge2$, $\int u^2g(u)^k\dd u<\infty$ and the cost is $O_{k,v}(h^3)$.
+\step{1}{2} Conclusion.
+\pf Add the two contributions and apply part (c) for the fixed-time and growing-time claims from paths. Non-negativity, and the fact that $p_a$ is continuous and positive on some interval for $a>0$, give strict positivity. The lemma of part (c) permits the thermodynamic limit.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (b).}
+\step{1}{1} Express the memory as a transition probability.
+\pf In the occupation basis let $z_\eta\in\{-1,1\}$ denote the initial local spin and $U=\ee^{-\ii aH_{\mathcal T}}$. Unitarity gives $Y(H_{\mathcal T})=2\cdot2^{-L}\sum_{\eta,\xi:\,z_\xi\ne z_\eta}\abs{U_{\xi\eta}}^2$. Hence $0\le Y\le2$. In the $k$-th power there are $k$ independent uniformly sampled initial configurations and $k$ copies of the final-flip indicator. There is one shared field vector.
+\step{1}{2} Represent the evolution by paths at common ordered times.
+\step{2}{1} The histories.
+\pf Expand the diagonal interaction-picture propagators, or equivalently expand the hopping part of the Liouville evolution on the tensor product of the $k$ ket--bra pairs. A history of length $n$ specifies, at ordered times $0<s_1<\dots<s_n<a$, a replica, ket or bra, and a bond at each event. Each event exchanges the two occupations when allowed and otherwise gives zero. Given initial configurations these data determine the entire history and the final endpoints. The final trace keeps histories ending in equal ket and bra configurations within every replica, with local flips as in step $\langle1\rangle1$. Each hopping matrix element in absolute value is at most $1$.
+\step{2}{2} The Gaussian kernel.
+\pf On the time intervals, let $q(s)=\sum_\varsigma(n_{\eta_\varsigma(s)}-n_{\xi_\varsigma(s)})$ be the vector of total ket minus bra occupations, the sum over replicas $\varsigma$. Its jumps are $\mathsf b_j=\pm(e_x-e_{x+1})$ on the used bonds. Both endpoints have $q=0$. Integration by parts gives $\int_0^aq(s)\dd s=-\sum_j\mathsf b_js_j$. The Gaussian characteristic function therefore multiplies each path by $\exp[-\tfrac1{2h^2}\norm{\sum_j\mathsf b_js_j}_2^2]$. The remaining diagonal interaction contributes a continuous phase of modulus $1$, with exponent linear in the interval lengths. This occupation-time Gaussian is the characteristic-function counterpart of the Gaussian disorder/bridge method of \nref{in-ko}. The construction uses quenched replicas even for the second moment.
+\step{2}{3} Inclusion--exclusion.
+\pf At finite volume the Dyson series converges absolutely, bounded by the exponential series with parameter $2k\abs{\mathcal T}a$. Inclusion--exclusion therefore retains exactly the histories whose set of used bonds equals $S$. Boolean inversion gives the first identity in (3), and $\mathcal M(\varnothing)=0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Integrate $r$ independent event times.
+\step{2}{1} The incidence matrix.
+\pf The incidence vectors of distinct edges of an open chain are independent: eliminate a leaf of each non-empty forest component, then repeat. Choose one event per bond, with event-time variables $\mathbf y\in\R^r$ and incidence matrix $B_S$ of the signed chosen columns. The rank is exactly $r$, including for shared disorders across replicas. Some $r\times r$ minor is a non-zero integer, so Cauchy--Binet gives $\det(B_S^{\mathsf T}B_S)\ge1$.
+\step{2}{2} The Gaussian integral.
+\pf Holding the remaining event times fixed and extending the $\mathbf y$-domain to $\R^r$, the integral of the Gaussian is at most $(\sqrt{2\pi}\,h)^r/\sqrt{\det(B_S^{\mathsf T}B_S)}$, by shifting and diagonalising the quadratic form. The other $n-r$ ordered times occupy a simplex of volume $a^{n-r}/(n-r)!$.
+\step{2}{3} Summation.
+\pf Summing over at most $(2kr)^n$ event words, the normalised initial weights sum to $1$. The factor $2^k$ comes from step $\langle1\rangle1$. Sum the preceding bound over $n\ge r$ to get the second inequality in (3).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Determine which supports survive.
+\step{2}{1} Supports not touching the origin.
+\pf If no chosen bond touches $0$, $n_0$ commutes with $H_{\mathcal T}$ for every $\mathcal T\subseteq S$. Thus $\mathcal A(S)=0$.
+\step{2}{2} Large gaps.
+\pf If successive bond indices differ by at least $3$, at least one site between the two hopping pieces has no incident allowed hop. Its occupation is conserved for every subset $\mathcal T$. Condition on that occupation. The remaining Hamiltonians on opposite sides commute and act on separate factors, since the interactions are nearest-neighbour and diagonal. The local memory in the full normalised trace is independent of all hopping choices on the opposite side. The two values of the conditioned occupation are weighted equally for all those choices. Pairing subsets in the Boolean sum cancels $\mathcal A(S)$.
+\step{2}{3} Counting.
+\pf Choose one of the two anchor bonds, its position in the sorted list, and one of two gaps between each consecutive pair. This bounds the number of supports by $2r\,2^{r-1}$. The diagonal interaction can connect two hopping intervals separated by one missing edge, which explains the allowed gap of $2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (c).}
+\step{1}{1} The lemma (4).
+\step{2}{1} The truncated evolutions.
+\pf Let $Z^{(m)}(a)$ be the centred radius-$m$ truncated evolution of $Z$ and $\Delta Z^{(m)}=Z^{(m)}-Z^{(m-1)}$. Duhamel's formula compares the evolutions with an integral of $[H_m-H_{m-1},Z^{(m-1)}(s)]$ conjugated by unitary evolution. The new on-site terms commute. At most two boundary bonds remain, each of norm at most $\beta_v$.
+\step{2}{2} Induction.
+\pf For $m\ge2$ those bonds commute with $Z^{(m-2)}(s)$. Therefore $\norm{\Delta Z^{(m)}(a)}\le4\beta_v\int_0^a\norm{\Delta Z^{(m-1)}(s)}\dd s$. The initial case is $\norm{\Delta Z^{(1)}(a)}\le4\beta_va$. Induction and telescoping give the claim, including when a radius meets an open endpoint. The convergent tail defines the infinite-volume dynamics of this observable, and moment errors are at most $k2^{k-1}$ times that norm tail.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The proposition at fixed time.
+\step{2}{1} Reduction to a box.
+\pf Take $m_0=\lceil(m+3)D_h/\log D_h\rceil$ for sufficiently large $D_h$. The factorial bound and $n!\ge(n/\ee)^n$ make the tail $o(h^{m+1})$. Every anchored support of size at most $m+1$ lies within a fixed distance of $0$, including its exterior spectator sites. Once the box contains these sites, its coefficient agrees with the full-chain coefficient. This also covers a clipped box with original open endpoints.
+\step{2}{2} The remaining ranks.
+\pf For exactly $m+1$ bonds, the support count and (3) give $O(h^{m+1})$. For the rest put $b\le2m_0$ equal to the number of box bonds. Since $\binom br\le(\ee b/r)^r$, the sum of absolute contributions at rank $r$ is bounded by $2^k[C_kbh\ee^{2ka}]^r$, with $C_k=2\ee k\sqrt{2\pi}$. The geometric tail beginning at $m+2$ is $o(h^{m+1})$. This proves (5).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} The logarithmic window.
+\pf For $a\le cD_h$ take instead $m_0=\lceil KD_h\rceil$. For $K>4\ee\beta_vc$ sufficiently large that $K\log[K/(4\ee\beta_vc)]>2$, the factorial tail is $o(h)$. The geometric tail from rank two is $O(D_h^2h^{2-4kc})=o(h)$ at the stated $c$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (d).}
+\step{1}{1} The mean and the upper bound.
+\pf Integrating translations gives $I_1=\int p_a$, independent of $v$. The square of the mean has order $h^2$, which gives (6) with (2) at $k=2$. Jensen's inequality for the three weights gives the upper bound $I_2<\int p_a^2$. Equality would imply, by continuity, invariance of the non-zero decaying function $p_a$ under translation by $v\ne0$, which is impossible.
+\step{1}{2} The lower bound.
+\pf Squaring $g$, the diagonal weights sum to $3/8$. All cross integrals are strictly positive, since the functions are positive except on discrete sets. As $\abs v\to\infty$ those overlaps vanish by square-integrability and approximation by compactly supported functions.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (e).}
+\step{1}{1} Take the individual-support limit.
+\step{2}{1} Parametrisation.
+\pf In each path from part (b), denote the unchosen ordered times by $\mathbf s$ and the chosen times by $\mathbf y$. Every column belongs to the range of $B_S$, so there is a unique linear $\mathbf y_0(\mathbf s)$ making $\sum_j\mathsf b_js_j=B_S(\mathbf y-\mathbf y_0(\mathbf s))$. Let $\Phi(\mathbf s,\mathbf y)$ be the remaining path weight, including hopping signs and the interaction phase, extended continuously by its linear phase formula beyond the simplex. The discrete indicators and matrix elements are fixed for the given word and configurations.
+\step{2}{2} Scaling.
+\pf Substitute $\mathbf y=\mathbf y_0(\mathbf s)+h\mathbf z$. For fixed $\mathbf s,\mathbf z$, membership in the open simplex stabilises as $h\downarrow0$, since each defining inequality is affine in $h$. Write $\chi(\mathbf s,\mathbf z)$ for this limiting indicator. Explicitly, a strictly violated base inequality gives $0$; a strictly satisfied one imposes no condition; a base equality requires that its first-order change point into the open simplex. This definition retains contributions from one-sided Gaussian limits at coincident event times.
+\step{2}{3} The limit.
+\pf The limiting scaled contribution of that word, before the normalised initial-state sum and the factor $2^k$, is
+\[
+\int_{0<s_1<\dots<s_{n-r}<a}\dd\mathbf s\;\Phi(\mathbf s,\mathbf y_0(\mathbf s))\int_{\R^r}\ee^{-\norm{B_S\mathbf z}^2/2}\chi(\mathbf s,\mathbf z)\,\dd\mathbf z .
+\]
+For $n=r$ the outer integral denotes evaluation. Dominated convergence follows from the Gaussian bound of part (b) on this product domain. That same bound, divided by $h^r$, is summable over words and orders at fixed $a,r,k$. Summing the displayed formula with the original trace weights gives $\omega_S^{(r)}$. Reality follows from the finite-$h$ identity. Truncating at order $n_{\max}\ge r$ incurs at most $2^k(2kr\sqrt{2\pi})^r\sum_{j>n_{\max}-r}(2kra)^j/j!$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Evaluate the singleton density correction.
+\step{2}{1} The integral.
+\pf For $k\ge2$ the correction is $O(h^3)$ per singleton by part (a). For $k=1$ and fixed shift $c\in\{0,v,-v\}$, put $y=hu$. Then
+\[
+h^{-1}\int(1-\ee^{-h^2u^2})p_a(u+c)\,\dd u=\int\frac{1-\ee^{-y^2}}{h^2+(y+hc)^2}\sin^2\Bigl(a\sqrt{1+(y/h+c)^2}\Bigr)\dd y .
+\]
+\step{2}{2} The limit.
+\pf The integrand is bounded by an integrable constant multiple of $(1-\ee^{-y^2})/y^2$, because $y^2\le C_c[h^2+(y+hc)^2]$. On compact sets bounded away from $0$ the phase is $a(\abs y/h+c\,\sgn y)+o(1)$ uniformly. The oscillating cosine in the double-angle formula integrates to zero by the Riemann--Lebesgue lemma. Approximation by such compact sets gives the limit $\tfrac12\int(1-\ee^{-y^2})/y^2\,\dd y=\sqrt\pi$, by integration by parts. With the factor in (1), each singleton contributes $-h^2+o(h^2)$ beyond its leading term.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Conclusion.
+\pf At rank two part (b) lists exactly the seven candidates displayed. All rank-three and higher terms together are $O(h^3)$ by (5). Apply steps $\langle1\rangle1$ and $\langle1\rangle2$ to finish (8); the two singletons contribute the $-2$ for $k=1$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (f).}
+\step{1}{1} Vanishing of the oscillatory integrals.
+\pf Expand the trigonometric factors into cosines. Each non-constant phase is a multiple of $\omega_c(u)=\sqrt{1+(u+c)^2}$ or a sum or difference of two such functions. A difference for distinct shifts is non-constant because $\omega_c'(u)=(u+c)/\sqrt{1+(u+c)^2}$ is strictly increasing as a function of its argument. A sum is non-constant from its growth at infinity. On any compact interval the derivative of each non-constant real-analytic phase has finitely many zeros. Discard arbitrarily small neighbourhoods of them and the far tails of the integrable amplitude; changing variables on the remaining monotone intervals and applying Riemann--Lebesgue shows the oscillatory integrals vanish.
+\step{1}{2} Surviving averages.
+\pf The surviving averages of $\sin^2$, $\sin^4$ and the cross product at distinct shifts are $1/2$, $3/8$, $1/4$, respectively. Use $\int f=\pi$, $\int f^2=\pi/2$ and $\int f(u+c)f(u+c')\dd u=2\pi/[4+(c-c')^2]$, where $f(u)=1/(1+u^2)$; the last follows from $\hat f(s)=\pi\ee^{-\abs s}$ and Fourier inversion. Substituting the weights yields (9).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (g).}
+\step{1}{1} Reduction.
+\pf By the hypothesis, the uniform leading-order statement applies with uniform constants on bounded sets of $v$, as seen in the bounds on the commutators and on the translated Lorentzians, and the square of the mean is $O(h^2)$ in the stated time regime. It suffices to calculate the limit of $\int g_{a,v}^2$.
+\step{1}{2} The phase and amplitude.
+\pf Write $r(u)=\sqrt{1+u^2}$. With weights $1/4,1/2,1/4$ at shifts $c=-1,0,1$ times $v$, replace $r(u+cv)$ by $r(u)+cv\,r'(u)$ in the phase of $p_a$. Since $\abs{r''}\le1$ and $av^2\to0$, the phase error tends uniformly to zero. The amplitude $r(u+cv)^{-2}$ can be replaced by $r(u)^{-2}$ with error tending pointwise to zero and with a common bound $C/(1+u^2)$. The same bound on the resulting squared functions gives convergence of the integrated error by dominated convergence. The remaining integrand is the square of $\frac1{2r(u)^2}[1-\cos^2(\lambda r'(u))\cos(2ar(u))]$. Here the sine terms at opposite shifts cancel and $[1+\cos(2s)]/2=\cos^2s$.
+\step{1}{3} The averaged square.
+\pf In the square, the terms with $\cos(2ar)$ and $\cos(4ar)$ integrate to zero in the limit. On each half-line the substitution $y=r(u)$ takes the integrable coefficients to integrable densities on $[1,\infty)$, so the Riemann--Lebesgue lemma applies even at the stationary point $u=0$. Replacing $\cos^2(2ar)$ by its mean $1/2$ leaves $[1+\cos^4(\lambda r')/2]/(4r^4)$. Put $x=r'(u)=u/r(u)$, so $\dd u/r(u)^4=\sqrt{1-x^2}\,\dd x$. This is (10).
+\step{1}{4} The two values.
+\pf The integral of $\sqrt{1-x^2}$ is $\pi/2$. At zero the fourth power is one. At large $\abs\lambda$ its constant Fourier coefficient is $3/8$, and all the other coefficients integrate to zero by the same lemma. The two stated values and their ratio follow.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (h).}
+\step{1}{1} Use the dressed spin with sample-dependent bounds.
+\pf Put $\delta_i=\Delta_i/h$ for the gap in hopping units, $\mathsf D_0=\sum_x\phi_xn_x$, $\mathsf V=2v\sum_xn_xn_{x+1}$, $\mathfrak T=\sum_b\mathfrak T_b$ the hopping, $\Gamma_i=c_x^\dagger c_{x+1}$ and $\mathfrak T_i=\Gamma_i+\Gamma_i^\dagger$ for $i=(x,x+1)$. Let $\Omega_i=\delta_i+2v(n_{x-1}-n_{x+2})$ (a missing spectator occupation counted as zero) and $\varepsilon_i=\pm1$ according as $0$ is the left or right endpoint of $i$. The dressing operators of the dressed-observable construction are $\mathsf p_i=2\varepsilon_i\Omega_i^{-1}\mathfrak T_i$ (first order) and the Hermitian bounded-support operators $\mathsf q_{ij}$ with $[\mathsf D_0,\mathsf q_{ij}]=-[\mathfrak T_j,\mathsf p_i]$ (second order), with $\mathsf Q_\ast=Z+\sum_i\mathsf p_i+\sum_{ij}\mathsf q_{ij}$; their construction, from the identities $[\mathsf D_0+\mathsf V,\Gamma_i]=\Omega_i\Gamma_i$ and $[\mathfrak T_i,Z]=-2\varepsilon_i(\Gamma_i-\Gamma_i^\dagger)$, is that of part (l) of \nref{x-am-strong}. Almost surely every gap and every two-edge signed combination in that construction is non-zero on the fixed finite neighbourhood of the root. Hence $\mathsf p_i=2\varepsilon_ih\,\mathfrak T_i/\Delta_i+O_v(h^2)$, $\mathsf q_{ij}=O(h^2)$ and $[H,\mathsf Q_\ast]=O(h^2)$ in operator norm, with sample constants. At fixed time, $Z(a)-Z=\sum_i[\mathsf p_i-\mathsf p_i(a)]+O_{\mathrm{sample},a,v}(h^2)$. All sample constants here involve only finitely many local Gaussian variables and are independent of chain length.
+\step{1}{2} Compute the leading operator with diagonal evolution.
+\pf Delete all hopping edges incident to the endpoints and the two spectator sites of bond $i$. The deletion bound of part (l) of \nref{x-am-strong} gives a unitary-norm error $O_{\mathrm{sample}}(h)$ at fixed time, hence an $O_{\mathrm{sample}}(h^2)$ error in the evolution of $\mathsf p_i$. In the cut Hamiltonian all four occupations are static. Its evolution of $\Gamma_i$ is exactly $\ee^{\ii a\Omega_i}\Gamma_i$, since the coefficient $\Omega_i=\Delta_i/h+2v(n_{x-1}-n_{x+2})$ commutes with the cut Hamiltonian. Denote the resulting evolution of $\mathfrak T_i$ by $\mathfrak T_i^{\mathrm D}(a)$. Step $\langle1\rangle1$ becomes $Z(a)-Z=2h\sum_i\varepsilon_i[\mathfrak T_i-\mathfrak T_i^{\mathrm D}(a)]/\Delta_i+O_{\mathrm{sample}}(h^2)$.
+\step{1}{3} Take the squared normalised Hilbert--Schmidt norm.
+\pf Different bonds are orthogonal in the trace, because their individual occupation changes cannot cancel. In the singly occupied sector of bond $i$ the diagonal entries of $(\mathfrak T_i-\mathfrak T_i^{\mathrm D}(a))^2$ are $2[1-\cos(a\Omega_i)]$; the other sector contributes zero. The singly occupied sector has normalised weight $1/2$. Averaging the two independent spectator bits multiplies the complex phase $\ee^{\ii a\Delta_i/h}$ by $\cos^2(va)$. The trace identity $Y=\tfrac12\langle(Z(a)-Z)^2\rangle$ gives, almost surely,
+\[
+h^{-2}Y=\sum_i\frac{2\bigl[1-\cos(a\Delta_i/h)\cos^2(va)\bigr]}{\Delta_i^2}+O_{\mathrm{sample}}(h).
+\]
+The almost-sure remainder makes no integrable-majorant claim near resonances.
+\step{1}{4} Average the rapid phases in distribution.
+\pf For any non-zero integer two-vector $m$, the vector $m$ is a non-zero frequency direction in the two-dimensional Gaussian gap space, which has a non-singular joint density. For each bounded continuous test function of the gaps, Riemann--Lebesgue applied to its product with that density shows the mixed Fourier moment at $am/h$ tends to zero. The zero Fourier mode is the original Gaussian marginal. Trigonometric approximation on the phase torus and tightness of the Gaussian gaps imply joint weak convergence to the stated gaps and independent uniform phases. The mapping in step $\langle1\rangle3$ is continuous except at gaps equal to zero, a null set. This proves (11), with the same argument for the thermodynamic limit by the volume-uniform bounds.
+\step{1}{5} Evaluate the tail.
+\pf For one term $\mathcal C/\Delta^2$, $\mathcal C=2[1-\cos\Theta\cos^2(va)]\in[0,4]$ is independent of the gap. Its centred Gaussian gap density at zero is $1/(2\sqrt\pi)$, so $\sqrt s\,\Prob(\mathcal C/\Delta^2>s)\to\E\sqrt{\mathcal C}/\sqrt\pi$ by bounded convergence. Both terms exceeding $\eta's$ has probability $O_{\eta'}(s^{-1})$ from boundedness of the joint gap density. If their sum exceeds $s$, either one term exceeds $(1-\eta')s$ or both exceed $\eta's$, for $0<\eta'<1/2$. Bound below by the union of the one-term events at $s$, then let $\eta'\downarrow0$ in the upper bound. This proves (12) and the infinite mean.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Grade of the register (its own definition): P means a proof written out in a session manuscript (hierarchical steps), produced by AI agents in that session, not independently checked by the register's author unless also marked A or N. All eight rows IC-1 to IC-8 have grade P and no other check (``none stated''). The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). The proofs above are transcribed from the manuscript with its steps unchanged except for the renamings of \texttt{consolidation/rename/x.md}. The register places the chain outside the north star but inside the wider project, and records the session's own verdict that the strongest result overall is ``a quantitative distinction between typical samples and the rare samples that dominate the disorder average'' (rows IC-1, IC-8), and that the $19/24$ variance crossover is a testable prediction.
+\end{remark}
+\begin{remark}
+\emph{Check (arithmetic).} The closed form in (9) is consistent with the weights $1/4,1/2,1/4$ at shifts $-v,0,v$: $\sum w_c^2=3/8$ gives $9\pi/128$; the four ordered pairs at distance $\abs v$ with $w_cw_{c'}=1/8$ give $\pi/[4(4+v^2)]$; the two ordered pairs at distance $2\abs v$ with $w_cw_{c'}=1/16$ give $\pi/[16(4+4v^2)]$; at $v\to0$ the sum is $(9+8+2)\pi/128=19\pi/128$, and $B(0)=3\pi/16$, $B(\infty)=19\pi/128$ give the ratio $19/24$. The manuscript's remark on the time-averaged isolated-bond autocorrelation at $u=0$, $v=1$ is consistent with (1): the time average of $g(0)$ is $\frac14\cdot\frac14+\frac12\cdot\frac12+\frac14\cdot\frac14=\frac38$ and $1-\frac38=\frac58$, the value $5/8$ that the manuscript identifies with the bulk Heisenberg value of the literature it cites. These are checks of the displayed formulas by hand and are not part of the register.
+\end{remark}
+\begin{remark}
+\emph{Dependence between nodes.} The window statements of part (a) beyond $c\log(1/h)$ (local cutting, dressing) and the dressing construction used in parts (g) and (h) belong to \nref{x-am-strong}, which proves them for the chain as well as for the single particle. Conversely the infinite-volume statement of that node uses the factorial locality lemma (4) of part (c), whose proof above does not use \nref{x-am-strong}.
+\end{remark}
+\begin{remark}
+\emph{Transcriber's hypothesis in (g) and identification in (h).} The manuscript states the crossover (10) with the sentence ``assume $h(1+a)[1+\log(1/h)]\to0$'' and says that formula (P2) applies with uniform constants on bounded sets of $v$, that ``the dressed-observable proof is uniform on bounded sets of $v$'' and that the squared mean is $O(h^2)$ in the stated time regime. It has no separate hypothesis. The explicit hypothesis in part (g) (the leading-order statement $\E Y^2=\frac{2h}{\sqrt\pi}I_2+o(h)$ with remainder uniform for $\abs v$ in bounded sets, and $(\E Y)^2=O(h^2)$) is the transcriber's rewriting of those sentences, made so that the statement does not claim more than \nref{x-am-strong} (l) states (that statement gives constants depending on $\abs{V/J}$, not an explicit uniformity). It weakens the statement and is not the manuscript's wording. In part (h), step $\langle1\rangle2$, the manuscript says only ``the previous deletion bound''; the transcriber identified it with the edge-deletion estimate of part (l) of \nref{x-am-strong}, which is the deletion estimate of the manuscript's preceding dressing section.
+\end{remark}
+\begin{remark}
+\emph{Not transcribed.} The manuscript also contains (i) the comparison with the random-field XXZ literature, resonance weights and rigorous quasi-locality and slow-relaxation results, which makes no claim of this node; (ii) a sources paragraph restating the method of \nref{in-ko} and the locality argument of Nachtergaele, Ogata and Sims; (iii) the statement that the estimates concern the normalised full trace and an open nearest-neighbour chain, that independence of incidence vectors changes on a cycle, and that they give neither a fixed-disorder infinite-time plateau nor localisation of the full many-body dynamics; (iv) the rare-event distribution (P4) and the cutting estimate (P1), (P2) of the appendix, which are the models of part (k) of \nref{x-am-strong} (the chain case is transcribed there); (v) the remark that the proof of the dressed theorem works at $v=0$ and does not reach $a\sim h^{-1}$. Also not transcribed: (vi) the paragraph after (9) that the time-averaged memory of a single bond is $\bar g=\frac12\sum_cw_cf(u+c)$ and that $\lim_{a\to\infty}\int g^2-\int\bar g^2=(\pi/16)\sum_cw_c^2$; (vii) the closing remark of the crossover section on the ``approximately 21 percent change'' as a prediction for the instantaneous infinite-temperature variance; (viii) the remark on cutoffs and frequency denominators. In (e) the manuscript calls the coefficients ``finite computable'' reals; the node says ``finite real'' and ``defined but not evaluated numerically''. Items (iii) and (v) are limitations the manuscript states and are not additional claims.
+\end{remark}
+\begin{remark}
+\emph{Sampled evidence.} None. The statements of this node are analytic; no number in the register rows IC-1 to IC-8 was obtained by sampling.
+\end{remark}

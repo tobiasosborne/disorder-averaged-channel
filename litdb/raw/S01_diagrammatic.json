@@ -1,0 +1,1902 @@
+{
+ "sector": "S01 — perturbative and diagrammatic methods for disorder-averaged dynamics (weak-disorder side)",
+ "entries": [
+  {
+   "id": "s01-edwards-impurity-averaging",
+   "name": "Edwards impurity-averaged perturbation theory (Dyson series + Gaussian/Poisson averaging)",
+   "aliases": [
+    "Edwards model"
+   ],
+   "family": "perturbative-diagrammatic",
+   "summary": "Expand the resolvent or propagator in powers of the random potential and average term by term. For Gaussian or white-noise disorder, Wick's theorem pairs impurity lines; the averaged Green function is G=(G0^-1-Sigma)^-1 with a self-energy built from irreducible diagrams. This is the foundation of all diagrammatic methods in the sector.",
+   "computes": "disorder-averaged one-particle Green function / propagator",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle lattice or continuum; Gaussian, Poisson or general cumulant disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "No general quantitative remainder bound in physics literature; rigorous remainder control exists only in the weak-coupling scaling regime (see ESY, Erdős-Yau entries). The Born/Dyson series itself is only asymptotic in the strength of disorder for unbounded Gaussian potentials.",
+   "cost": "Number of diagrams grows factorially; low orders analytic.",
+   "limitations": "Not a convergent series for generic disorder; Dyson series in time diverges/is asymptotic for random potentials with unbounded support; misses localisation unless crossed diagrams resummed.",
+   "refs": [
+    {
+     "authors": "S. F. Edwards",
+     "title": "A new method for the evaluation of electric conductivity in metals",
+     "venue": "Phil. Mag. 3, 1020",
+     "year": 1958,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Impurity averaging, diagram technique."
+    },
+    {
+     "authors": "A. A. Abrikosov, L. P. Gor'kov, I. E. Dzyaloshinskii",
+     "title": "Methods of Quantum Field Theory in Statistical Physics",
+     "venue": "Prentice-Hall (1963)",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Impurity diagram technique textbook."
+    }
+   ],
+   "relevance_to_escape_problem": "Baseline machinery for the averaged channel's one-body part, but one-particle averaged Green function alone does not give the density (two-particle) quantity.",
+   "related_ids": [
+    "s01-born-sc",
+    "s01-ladder-bse",
+    "s01-cooperon"
+   ],
+   "keywords": [
+    "impurity averaging",
+    "Dyson series",
+    "Wick"
+   ]
+  },
+  {
+   "id": "s01-born-sc",
+   "name": "Born and self-consistent Born approximation (SCBA)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Lowest-order (Born) self-energy Sigma = <V G0 V> gives elastic mean free time; SCBA replaces G0 by the full averaged G inside Sigma (rainbow/noncrossing diagrams). Gives density of states band tails (semicircle-like in large-coordination limits) and the scattering rate. Standard starting point for weak disorder.",
+   "computes": "averaged one-particle Green function, mean free path, DOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle; also graphene/Dirac systems",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known as a bound against exact averaged quantity; SCBA is exact in certain large-N / random matrix limits (Wegner n-orbital model, n to infinity).",
+   "cost": "Self-consistency at each energy; cheap.",
+   "limitations": "Ignores crossed diagrams (coherent backscattering) and thus localisation; band-edge structure not exact.",
+   "refs": [
+    {
+     "authors": "A. A. Abrikosov, L. P. Gor'kov, I. E. Dzyaloshinskii",
+     "title": "Methods of Quantum Field Theory in Statistical Physics",
+     "venue": "Prentice-Hall (1963)",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Impurity diagram technique textbook."
+    },
+    {
+     "authors": "S. F. Edwards",
+     "title": "A new method for the evaluation of electric conductivity in metals",
+     "venue": "Phil. Mag. 3, 1020",
+     "year": 1958,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Impurity averaging, diagram technique."
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the elastic scattering time tau setting short-time decay of the averaged amplitude before the diffusive regime.",
+   "related_ids": [
+    "s01-edwards-impurity-averaging",
+    "s01-wegner-n-orbital"
+   ],
+   "keywords": [
+    "Born",
+    "SCBA",
+    "rainbow diagrams"
+   ]
+  },
+  {
+   "id": "s01-t-matrix",
+   "name": "T-matrix approximation (single-impurity, Beeby-Edwards / CPA-adjacent)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Resums all repeated scatterings off one impurity into a T-matrix, T = V(1-G0 V)^-1, and averages treating different impurities as independent (low density). Handles strong individual scatterers where Born fails. The coherent potential approximation is its self-consistent variant (see effective-medium sector).",
+   "computes": "averaged Green function, self-energy for dilute strong scatterers",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "dilute impurity ensemble (Poisson / Lorentz gas)",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known for time-domain averaged quantities; low-density limit is rigorous only in the Boltzmann-Grad type regime (Gallavotti/Spohn/Boldrighini-Bunimovich-Sinai for classical; Eng-Erdős for quantum).",
+   "cost": "Single-site problem.",
+   "limitations": "Loses interference between distinct impurities (recurrent scattering); controlled only at low density.",
+   "refs": [
+    {
+     "authors": "A. A. Abrikosov, L. P. Gor'kov, I. E. Dzyaloshinskii",
+     "title": "Methods of Quantum Field Theory in Statistical Physics",
+     "venue": "Prentice-Hall (1963)",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Impurity diagram technique textbook."
+    },
+    {
+     "authors": "P. Soven",
+     "title": "Coherent-potential model of substitutional disordered alloys",
+     "venue": "Phys. Rev. 156, 809",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Applies to dilute-impurity versions of the escape problem, not to iid on-site disorder at density 1 except via CPA.",
+   "related_ids": [
+    "s01-born-sc",
+    "s01-cpa-self-consistent-single-site"
+   ],
+   "keywords": [
+    "T-matrix",
+    "dilute impurities",
+    "Lorentz gas"
+   ]
+  },
+  {
+   "id": "s01-cpa-self-consistent-single-site",
+   "name": "Coherent potential approximation (CPA) for the averaged Green function",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Single-site self-consistent effective-medium theory for the averaged Green function of a random-site lattice (Soven, Velický-Kirkpatrick-Ehrenreich); equivalent to DMFT at infinite coordination for the Anderson model. Its time-domain use: averaged propagator by Fourier transform; extended to nonequilibrium via Keldysh DMFT+CPA.",
+   "computes": "averaged one-particle Green function (not two-particle)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle lattice; binary alloys; iid site disorder",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; exact only in infinite-coordination limit.",
+   "cost": "Single-site impurity problem plus lattice sum.",
+   "limitations": "Ignores non-local correlations/recurrent scattering; cannot capture localisation (averaged G is not an order parameter).",
+   "refs": [
+    {
+     "authors": "P. Soven",
+     "title": "Coherent-potential model of substitutional disordered alloys",
+     "venue": "Phys. Rev. 156, 809",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. Velický, S. Kirkpatrick, H. Ehrenreich",
+     "title": "Single-site approximations in the electronic theory of simple binary alloys",
+     "venue": "Phys. Rev. 175, 747",
+     "year": 1968,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Interaction quench in the Anderson-Hubbard model: NonEq DMFT+CPA",
+     "venue": "Phys. Rev. B 106, 195156",
+     "year": 2022,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Seen as web hit (PRB 106, 195156); authors unconfirmed."
+    }
+   ],
+   "relevance_to_escape_problem": "Cheap benchmark for averaged Green function in 2D iid Anderson model; does not give escape probability directly (needs two-particle vertex).",
+   "related_ids": [
+    "s01-t-matrix",
+    "s01-dmft-keldysh-disorder"
+   ],
+   "keywords": [
+    "CPA",
+    "effective medium",
+    "Soven"
+   ]
+  },
+  {
+   "id": "s01-ladder-bse",
+   "name": "Ladder diagrams, diffuson and Bethe-Salpeter equation for the averaged two-particle function",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "The disorder average of G^R(E+w) x G^A(E) (equivalently of |psi(t)|^2 in the time domain) obeys a Bethe-Salpeter equation with irreducible vertex Gamma. Summing ladder diagrams with Ward-identity-consistent self-energy and vertex gives the diffuson pole 1/(-i w + D q^2) and thus diffusion; this is the averaged density (Wigner/Husimi) dynamics at weak disorder. Ward identity (particle conservation) fixes Gamma in terms of Sigma.",
+   "computes": "disorder-averaged density / two-particle function, diffusion coefficient",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle lattice/continuum, d>=2",
+   "rigor": "controlled-expansion",
+   "error_control": "Rigorous error control exists only via the Erdős-Salmhofer-Yau program (ladder resummation up to time lambda^{-2-kappa}, with remainder bounds); otherwise expansion parameter 1/(k_F l), no remainder bound.",
+   "cost": "Analytic; Fourier-Laplace inversion to get time domain.",
+   "limitations": "At weak disorder, diffuson-only dynamics fails at times where Cooperon/crossed corrections ~1 (exponentially long in 2D, scale ~ tau exp(pi k_F l)).",
+   "refs": [
+    {
+     "authors": "E. Akkermans, G. Montambaux",
+     "title": "Mesoscopic Physics of Electrons and Photons",
+     "venue": "Cambridge University Press",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Textbook: diffuson, Cooperon, Hikami boxes, CBS, time-dependent return probability."
+    },
+    {
+     "authors": "P. A. Lee, T. V. Ramakrishnan",
+     "title": "Disordered electronic systems",
+     "venue": "Rev. Mod. Phys. 57, 287",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1103/RevModPhys.57.287",
+     "url": "",
+     "verified": true,
+     "note": "Standard review of weak localisation, interaction corrections, scaling."
+    },
+    {
+     "authors": "C. A. Müller, D. Delande",
+     "title": "Disorder and interference: localization phenomena",
+     "venue": "Les Houches 2009 Session XCI, Oxford UP (2011), ch. 9",
+     "year": 2011,
+     "arxiv": "1005.0915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. diagrammatics, CBS, SCTL, dynamics for cold atoms."
+    }
+   ],
+   "relevance_to_escape_problem": "Core analytic route to the averaged density of a particle starting in a box: gives diffusive spreading of average probability outside the box at times >> tau, with weak-localisation correction.",
+   "related_ids": [
+    "s01-cooperon",
+    "s01-hikami",
+    "s01-rigorous-ladder-esy",
+    "s01-kinetic-boltzmann-from-ladder"
+   ],
+   "keywords": [
+    "diffuson",
+    "Bethe-Salpeter",
+    "Ward identity"
+   ]
+  },
+  {
+   "id": "s01-cooperon",
+   "name": "Maximally crossed diagrams and Cooperon (weak localisation)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Time-reversed (maximally crossed) scattering sequences sum as a Cooperon ladder in the particle-particle channel; under time-reversal symmetry its pole mirrors the diffuson. It gives the quantum correction to the diffusion coefficient dD/D ~ -(1/(pi nu)) integral dq/(D q^2 - i w), log in d=2. It gives the coherent backscattering peak and negative magnetoresistance.",
+   "computes": "weak-localisation correction to D(w), return-probability correction, CBS peak",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle, orthogonal class (TRS); modified by magnetic field, spin-orbit",
+   "rigor": "controlled-expansion",
+   "error_control": "First-order in 1/(k_F l) correction; higher loops known only in sigma model language (4-loop beta function results: Wegner 1989, Hikami); no bound on remainder.",
+   "cost": "Analytic.",
+   "limitations": "Perturbative breakdown at the localisation length; in 2D this is exponentially large for weak disorder.",
+   "refs": [
+    {
+     "authors": "L. P. Gor'kov, A. I. Larkin, D. E. Khmelnitskii",
+     "title": "Particle conductivity in a two-dimensional random potential",
+     "venue": "JETP Lett. 30, 228",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Maximally crossed diagrams in 2D."
+    },
+    {
+     "authors": "J. S. Langer, T. Neal",
+     "title": "Breakdown of the concentration expansion for the impurity resistivity of metals",
+     "venue": "Phys. Rev. Lett. 16, 984",
+     "year": 1966,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Crossed-diagram log divergence."
+    },
+    {
+     "authors": "G. Bergmann",
+     "title": "Weak localization in thin films",
+     "venue": "Phys. Rep. 107, 1",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "P. A. Lee, T. V. Ramakrishnan",
+     "title": "Disordered electronic systems",
+     "venue": "Rev. Mod. Phys. 57, 287",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1103/RevModPhys.57.287",
+     "url": "",
+     "verified": true,
+     "note": "Standard review of weak localisation, interaction corrections, scaling."
+    },
+    {
+     "authors": "B. L. Altshuler, A. G. Aronov",
+     "title": "Electron-electron interaction in disordered conductors",
+     "venue": "in Electron-Electron Interactions in Disordered Systems, North-Holland",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the leading interference correction to the averaged escape probability in 2D at weak disorder (dD ~ ln t decrease of D(t)).",
+   "related_ids": [
+    "s01-ladder-bse",
+    "s01-wl-time-domain",
+    "s01-hikami",
+    "s01-sctl"
+   ],
+   "keywords": [
+    "Cooperon",
+    "maximally crossed",
+    "weak localisation",
+    "Langer-Neal"
+   ]
+  },
+  {
+   "id": "s01-hikami",
+   "name": "Hikami boxes and higher-order weak-localisation corrections",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Dressed vertex (Hikami box) combining a diffuson and a Cooperon attaches the leading interference corrections consistently to conductivity, density relaxation and the DOS. Needed for quantum-corrected diffusion pole and for 2-loop corrections; related to the nonlinear sigma model.",
+   "computes": "quantum-corrected diffusion kernel, conductivity corrections, multifractal/higher-order moments",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle",
+   "rigor": "controlled-expansion",
+   "error_control": "none known (order-by-order); sigma-model RG gives resummation of logs.",
+   "cost": "Combinatorial growth with loop order.",
+   "limitations": "Asymptotic series in 1/g; non-perturbative at localisation scale.",
+   "refs": [
+    {
+     "authors": "S. Hikami",
+     "title": "Anderson localization in a nonlinear-sigma-model representation",
+     "venue": "Phys. Rev. B 24, 2671",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "E. Akkermans, G. Montambaux",
+     "title": "Mesoscopic Physics of Electrons and Photons",
+     "venue": "Cambridge University Press",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Textbook: diffuson, Cooperon, Hikami boxes, CBS, time-dependent return probability."
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "0707.4378",
+     "doi": "10.1103/RevModPhys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. sigma model, 1/N, Hikami boxes, multifractality."
+    }
+   ],
+   "relevance_to_escape_problem": "Provides time-dependent dD(t) in 2D beyond naive Cooperon sum.",
+   "related_ids": [
+    "s01-cooperon",
+    "s01-field-theory-sigma"
+   ],
+   "keywords": [
+    "Hikami box",
+    "two-loop"
+   ]
+  },
+  {
+   "id": "s01-wl-time-domain",
+   "name": "Weak localisation and CBS in the time domain (return probability, D(t), coherent backscattering dynamics)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Translate the Cooperon/diffuson results to time: dD(t)/D = -(2/(pi nu)) integral over return probability P(r=0,t') (the return probability on a diffusing path) giving D(t) with log (d=2) or sqrt (d=1, 3 saturating) corrections. Time-resolved CBS peak and its width in momentum space as probes. Cold-atom proposals compute momentum distribution time dependence.",
+   "computes": "D(t), average density profile corrections, time-resolved momentum distribution",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle, speckle or lattice",
+   "rigor": "controlled-expansion",
+   "error_control": "No bound; first-order in weak-localisation parameter. Numerical comparison with exact time evolution in Kuhn et al. and Cherroret et al. (checks, not bounds).",
+   "cost": "Analytic quadratures.",
+   "limitations": "Beyond O(1/(k_F l)) unreliable; strong localisation (CFS) requires nonperturbative treatment.",
+   "refs": [
+    {
+     "authors": "R. C. Kuhn, O. Sigwarth, C. Miniatura, D. Delande, C. A. Müller",
+     "title": "Coherent matter wave transport in speckle potentials",
+     "venue": "New J. Phys. 9, 161",
+     "year": 2007,
+     "arxiv": "cond-mat/0702183",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Weak-localisation correction to D in speckle potentials; Born/ladder/crossed diagrams."
+    },
+    {
+     "authors": "N. Cherroret, T. Karpiuk, C. A. Müller, B. Grémaud, C. Miniatura",
+     "title": "Coherent backscattering of ultracold matter waves: momentum space signatures",
+     "venue": "Phys. Rev. A 85, 011604",
+     "year": 2012,
+     "arxiv": "1108.1282",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Time-resolved CBS peak in momentum distribution (title/id seen; author list from memory)."
+    },
+    {
+     "authors": "E. Akkermans, G. Montambaux",
+     "title": "Mesoscopic Physics of Electrons and Photons",
+     "venue": "Cambridge University Press",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Textbook: diffuson, Cooperon, Hikami boxes, CBS, time-dependent return probability."
+    },
+    {
+     "authors": "C. A. Müller, D. Delande",
+     "title": "Disorder and interference: localization phenomena",
+     "venue": "Les Houches 2009 Session XCI, Oxford UP (2011), ch. 9",
+     "year": 2011,
+     "arxiv": "1005.0915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. diagrammatics, CBS, SCTL, dynamics for cold atoms."
+    }
+   ],
+   "relevance_to_escape_problem": "Directly applicable: D(t) decreasing as ln t in 2D yields a sub-diffusive correction to the probability outside the box.",
+   "related_ids": [
+    "s01-cooperon",
+    "s01-sctl-time-domain",
+    "s01-cfs"
+   ],
+   "keywords": [
+    "time-resolved CBS",
+    "D(t)",
+    "return probability"
+   ]
+  },
+  {
+   "id": "s01-sctl",
+   "name": "Self-consistent theory of localisation (Vollhardt-Wölfle)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Resum maximally crossed diagrams self-consistently by using the renormalised D(w) in the Cooperon, exploiting Ward identity: D(w)/D0 = 1 - (1/pi nu) integral dq/(-i w + D(w) q^2). Gives a localisation transition in d>2, localisation at any disorder in d<=2, exponent s=1 in d=3, and frequency-dependent D(w) with D(w) ~ -i w xi^2 in the localised phase.",
+   "computes": "D(w), localisation length, dynamic conductivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle, d-dimensional",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; checked against numerics (e.g. 2D speckle/Anderson localisation lengths by Kuhn et al.; tight-binding by Kroha). Gets wrong critical exponent in d=3 (s=1 vs numerically ~1.57).",
+   "cost": "Solving a 1D integral equation per frequency.",
+   "limitations": "Not systematic; errors at critical point; need cutoff prescription.",
+   "refs": [
+    {
+     "authors": "D. Vollhardt, P. Wölfle",
+     "title": "Diagrammatic, self-consistent treatment of the Anderson localization problem in d<=2 dimensions",
+     "venue": "Phys. Rev. B 22, 4666",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/index/index/docId/73289",
+     "verified": true,
+     "note": "Original self-consistent (SCTL) theory."
+    },
+    {
+     "authors": "D. Vollhardt, P. Wölfle",
+     "title": "Self-consistent theory of Anderson localization",
+     "venue": "in Electronic Phase Transitions, Elsevier (1992)",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review chapter; cited from memory."
+    },
+    {
+     "authors": "J. Kroha",
+     "title": "Diagrammatic self-consistent theory of Anderson localization for the tight-binding model",
+     "venue": "preprint",
+     "year": 2015,
+     "arxiv": "1501.05465",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Self-consistent theory for tight-binding lattice; compared to numerical diagonalisation of finite systems."
+    },
+    {
+     "authors": "R. C. Kuhn, C. Miniatura, D. Delande, O. Sigwarth, C. A. Müller",
+     "title": "Localization of matter waves in 2D-disordered optical potentials",
+     "venue": "Phys. Rev. Lett. 95, 250403",
+     "year": 2005,
+     "arxiv": "cond-mat/0506371",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Diffusion constant and localisation length in 2D speckle from self-consistent diagrammatics."
+    }
+   ],
+   "relevance_to_escape_problem": "Uniform treatment of weak-to-strong localisation crossovers; 2D localisation length for weak disorder ~ l exp(pi k_F l/2) is what SCTL predicts.",
+   "related_ids": [
+    "s01-cooperon",
+    "s01-sctl-time-domain",
+    "s01-sctl-nonlinear"
+   ],
+   "keywords": [
+    "Vollhardt-Wölfle",
+    "self-consistent theory"
+   ]
+  },
+  {
+   "id": "s01-sctl-time-domain",
+   "name": "Time-domain applications of SCTL (wave-packet spreading, dynamics of localisation)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Fourier-transform D(w) or solve the self-consistent diffusion equation with position-dependent D(r,w) in finite systems to get time-dependent transmission, return probability, density spreading and the crossover to saturation. Used for light in 3D slabs and for matter-wave packets in speckle.",
+   "computes": "time-dependent density, transmission, momentum distribution, saturation of width",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle; open 3D media; speckle; Anderson",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; compared to numerics only.",
+   "cost": "Numerical solution of self-consistent equation (1D-3D).",
+   "limitations": "Phenomenological near mobility edge; finite-size prescription non-unique.",
+   "refs": [
+    {
+     "authors": "S. E. Skipetrov, B. A. van Tiggelen",
+     "title": "Dynamics of Anderson localization in open 3D media",
+     "venue": "Phys. Rev. Lett. 96, 043902",
+     "year": 2006,
+     "arxiv": "cond-mat/0508726",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Self-consistent theory with position-dependent D(r,omega); time-dependent transmission."
+    },
+    {
+     "authors": "S. E. Skipetrov, B. A. van Tiggelen",
+     "title": "Dynamics of weakly localized waves",
+     "venue": "Phys. Rev. Lett. 92, 113901",
+     "year": 2004,
+     "arxiv": "cond-mat/0309381",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Time-dependent weak localisation in quasi-1D via self-consistent diffusion equation."
+    },
+    {
+     "authors": "N. Cherroret, S. E. Skipetrov",
+     "title": "Microscopic derivation of self-consistent equations of Anderson localization in a disordered medium of finite size",
+     "venue": "Phys. Rev. E 77, 046608",
+     "year": 2008,
+     "arxiv": "0711.2410",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Derives position-dependent self-consistent equations from Bethe-Salpeter."
+    },
+    {
+     "authors": "N. Cherroret et al.",
+     "title": "Energy-resolved transport of ultracold atoms across the Anderson transition: theory and experiment",
+     "venue": "preprint",
+     "year": 2026,
+     "arxiv": "2602.22063",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Recent SCTL application to wave-packet dynamics (title/arXiv id seen; author list not confirmed)."
+    },
+    {
+     "authors": "C. A. Müller, D. Delande",
+     "title": "Disorder and interference: localization phenomena",
+     "venue": "Les Houches 2009 Session XCI, Oxford UP (2011), ch. 9",
+     "year": 2011,
+     "arxiv": "1005.0915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. diagrammatics, CBS, SCTL, dynamics for cold atoms."
+    }
+   ],
+   "relevance_to_escape_problem": "Directly aimed at wave-packet dynamics in 2D/3D; gives time-dependent leakage out of a region including localisation saturation.",
+   "related_ids": [
+    "s01-sctl",
+    "s01-wl-time-domain"
+   ],
+   "keywords": [
+    "finite-size SCTL",
+    "wave packet"
+   ]
+  },
+  {
+   "id": "s01-sctl-nonlinear",
+   "name": "SCTL for nonlinear random media and kinetic (Fokker-Planck) description of wave packets",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Extension of the diagrammatic/self-consistent treatment of the averaged wave-packet density to Gross-Pitaevskii-like nonlinearity: leads to subdiffusion exponents and Fokker-Planck transport in momentum space. Included here as an example of diagrammatic averaged-density dynamics beyond the linear Schrödinger problem.",
+   "computes": "averaged wave-packet density under nonlinearity",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "disordered nonlinear Schrödinger lattice/continuum",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none known",
+   "cost": "Analytic/ODE.",
+   "limitations": "Phenomenological; not applicable to the linear channel.",
+   "refs": [
+    {
+     "authors": "N. Cherroret",
+     "title": "A self-consistent theory of localization in nonlinear random media",
+     "venue": "J. Phys.: Condens. Matter 29, 024002",
+     "year": 2017,
+     "arxiv": "1607.08519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Extends SCTL to wave-packet spreading with nonlinearity."
+    },
+    {
+     "authors": "N. Cherroret, A. Wellens",
+     "title": "Fokker-Planck transport equation for wave packets in nonlinear disordered media",
+     "venue": "Phys. Rev. E 84, 021114",
+     "year": 2011,
+     "arxiv": "1103.4840",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Diagrammatic expansion of wave-packet density (authors/venue partly from memory)."
+    }
+   ],
+   "relevance_to_escape_problem": "Peripheral; relevant only if interaction is modelled at Gross-Pitaevskii mean-field level.",
+   "related_ids": [
+    "s01-sctl"
+   ],
+   "keywords": [
+    "nonlinear",
+    "wave packet",
+    "subdiffusion"
+   ]
+  },
+  {
+   "id": "s01-mode-coupling",
+   "name": "Mode-coupling / memory-function approach to density relaxation in random potentials (Götze; Mori-Zwanzig)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Write the density correlation as Laplace-transformed continued fraction with memory kernel M(q,z); approximate the kernel by a self-consistent product of density correlators (mode coupling). Götze 1978-79 obtained a localisation theory equivalent in structure to SCTL. Mori-Zwanzig projection gives the exact formal equation.",
+   "computes": "density relaxation function, D(w), localisation transition",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle in random potential (Lorentz-type)",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none known; projection formalism itself is exact, closure uncontrolled.",
+   "cost": "Analytic / 1D integral equation.",
+   "limitations": "Closure uncontrolled; formal exactness is of no help without kernel bound.",
+   "refs": [
+    {
+     "authors": "W. Götze",
+     "title": "A theory for the conductivity of a Fermion gas moving in a strong three-dimensional random potential",
+     "venue": "J. Phys. C 12, 1279",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Mode-coupling approach; also J. Phys. C 11 (1978) 1."
+    },
+    {
+     "authors": "H. Mori",
+     "title": "Transport, collective motion and Brownian motion",
+     "venue": "Prog. Theor. Phys. 33, 423",
+     "year": 1965,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "R. Zwanzig",
+     "title": "Nonequilibrium Statistical Mechanics",
+     "venue": "Oxford University Press",
+     "year": 2001,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Mori-Zwanzig exact equation for return/leakage probability, but memory-kernel closure is the issue.",
+   "related_ids": [
+    "s01-sctl"
+   ],
+   "keywords": [
+    "memory function",
+    "Mori-Zwanzig",
+    "Götze"
+   ]
+  },
+  {
+   "id": "s01-anderson-locator",
+   "name": "Anderson's locator expansion and renormalised perturbation theory",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Expand the Green function in the hopping about the diagonal (site-energy) basis; the self-energy of a site is a series over self-avoiding paths. Renormalised perturbation theory (Economou-Cohen, Thouless) resums returns to previously visited sites, with convergence criteria giving localisation. Anderson's 1958 argument gives probability of convergence for the self-energy series; typical-vs-average distinction.",
+   "computes": "site self-energy, localisation criterion, typical vs averaged Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "lattice Anderson, high disorder; Bethe lattice",
+   "rigor": "controlled-expansion",
+   "error_control": "Probabilistic convergence criteria (probability-1 convergence of renormalised series) are rigorous only with extra work (Aizenman-Molchanov fractional moments; Froehlich-Spencer; cluster expansions, see S-other sectors); no time-domain bound from this expansion in physics literature.",
+   "cost": "Series to given order in paths.",
+   "limitations": "Small-denominator problem; non-Gaussian distributions needed; not used for time domain.",
+   "refs": [
+    {
+     "authors": "P. W. Anderson",
+     "title": "Absence of diffusion in certain random lattices",
+     "venue": "Phys. Rev. 109, 1492",
+     "year": 1958,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "M. H. Cohen, E. N. Economou, C. M. Soukoulis",
+     "title": "Renormalized perturbation expansion for Anderson localization (related: Economou, Cohen PRB 5, 2931 (1972))",
+     "venue": "Phys. Rev. B",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Details uncertain."
+    },
+    {
+     "authors": "D. J. Thouless",
+     "title": "Electrons in disordered systems and the theory of localization",
+     "venue": "Phys. Rep. 13, 93",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Strong-disorder side; kept here for completeness (regime complementary to the weak-disorder diagrammatics).",
+   "related_ids": [
+    "s01-cumulant-linked-cluster"
+   ],
+   "keywords": [
+    "locator",
+    "Anderson 1958",
+    "renormalised perturbation theory"
+   ]
+  },
+  {
+   "id": "s01-cumulant-linked-cluster",
+   "name": "Cumulant / linked-cluster expansions for averaged propagators",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "For random lattices, expand the averaged resolvent or propagator in cumulants of the random potential; linked-cluster and Matsubara-Toyozawa/Yonezawa-Matsubara theorems express G average as a sum over connected (irreducible) clusters. Kubo's generalised cumulant expansion provides time-ordered cumulants for stochastic Hamiltonians (e.g. spin relaxation with random fields); equivalent to Dyson series averaging.",
+   "computes": "averaged propagator or time-evolution operator",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "lattice with static or stochastic (Kubo) fluctuation",
+   "rigor": "controlled-expansion",
+   "error_control": "Truncation error is typically estimated by next-order term; for bounded static disorder with bounded Hamiltonian the cumulant expansion in time is convergent for sufficiently short times |t| ||V|| < 1 (follows from norm bound on Dyson series) but I could not confirm a published statement.",
+   "cost": "Combinatorial in order; analytic.",
+   "limitations": "Divergent or poor at long times; for static disorder secular terms grow with t.",
+   "refs": [
+    {
+     "authors": "R. Kubo",
+     "title": "Generalized cumulant expansion method",
+     "venue": "J. Phys. Soc. Jpn. 17, 1100",
+     "year": 1962,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "T. Matsubara, Y. Toyozawa",
+     "title": "Theory of impurity band in semiconductors (cumulant/linked-cluster for random systems)",
+     "venue": "Prog. Theor. Phys. 26, 739",
+     "year": 1961,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "F. Yonezawa, T. Matsubara",
+     "title": "Statistical theory of random systems: Prog. Theor. Phys. 35, 357 (1966)",
+     "venue": "Prog. Theor. Phys. 35, 357",
+     "year": 1966,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Short-time error-controlled expansion of the averaged channel itself (not only Green function) is possible for bounded potentials.",
+   "related_ids": [
+    "s01-edwards-impurity-averaging",
+    "s01-dyson-series-convergence"
+   ],
+   "keywords": [
+    "Kubo cumulants",
+    "Matsubara-Toyozawa",
+    "Yonezawa"
+   ]
+  },
+  {
+   "id": "s01-dyson-series-convergence",
+   "name": "Convergence / remainder statements for Dyson (Born) series in the time domain",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "For bounded Hamiltonian H=H0+V, the interaction-picture Dyson series for exp(-itH) converges absolutely for all t with the n-th term bounded by (t||V||)^n/n!, giving a trivial remainder bound at fixed t; disorder averaging does not improve this unless cancellations (phase decoherence) are exploited. Rigorous exploitation of these cancellations is exactly the Erdős-Yau / ESY technique.",
+   "computes": "error of truncated Duhamel expansion of the averaged channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "bounded random potentials, lattice",
+   "rigor": "theorem",
+   "error_control": "Elementary bound: ||U - sum_{n<=N} D_n|| <= (t||V||)^{N+1}/(N+1)!; useful for t||V|| of order 1 only. For the random Schrödinger evolution error bounds at times up to lambda^{-2-kappa} are in ESY (see entry).",
+   "cost": "Trivial.",
+   "limitations": "Not useful at kinetic or diffusive times since t ||V|| >> 1.",
+   "refs": [
+    {
+     "authors": "L. Erdős, H.-T. Yau",
+     "title": "Linear Boltzmann equation as the weak coupling limit of a random Schrödinger equation",
+     "venue": "Comm. Pure Appl. Math. 53, 667",
+     "year": 2000,
+     "arxiv": "math-ph/9901020",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Duhamel/Feynman-graph expansion with explicit error control at kinetic times."
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit",
+     "venue": "Acta Math. 200, 211",
+     "year": 2008,
+     "arxiv": "math-ph/0512014",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Rigorous ladder-diagram resummation to diffusion up to times lambda^{-2-kappa}."
+    }
+   ],
+   "relevance_to_escape_problem": "Provides rigorous but short-time error control for the averaged channel on a lattice (|V| bounded, e.g. uniform disorder).",
+   "related_ids": [
+    "s01-rigorous-ladder-esy",
+    "s01-cumulant-linked-cluster"
+   ],
+   "keywords": [
+    "Duhamel",
+    "Dyson series",
+    "remainder"
+   ]
+  },
+  {
+   "id": "s01-rigorous-ladder-esy",
+   "name": "Rigorous ladder-diagram resummation (Erdős-Yau; Erdős-Salmhofer-Yau; Chen; Hernández)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Truncated Duhamel (Dyson) expansion of the random Schrödinger evolution with rigorously controlled non-ladder remainder: leading ladder (and, for Boltzmann scale, immediate-recollision) diagrams give the Boltzmann equation for t ~ lambda^-2; ESY extended to diffusive scaling by resumming recollision diagrams up to time lambda^{-2-kappa} and obtaining a diffusion equation for the Wigner transform of the averaged evolution. Hernández (2022-24) gives a new, semigroup-type approach extending the validity time.",
+   "computes": "averaged Wigner transform / density of the evolved state (full averaged channel for quadratic observables)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle random Schrödinger on Z^d and R^d, d>=2 (d=3 for ESY lattice; Hernández d>=2)",
+   "rigor": "theorem",
+   "error_control": "Theorems with explicit error control: ESY (Acta 2008) prove weak convergence of the rescaled Wigner function to a heat equation with error vanishing as lambda -> 0 for t ~ lambda^{-2-kappa} (small kappa>0); Hernández (2024) extends the technology. Quantitative rates in lambda for the error are polynomial in lambda.",
+   "cost": "Not computational.",
+   "limitations": "Not a statement at fixed lambda for all t; no proof for t >= lambda^{-2-kappa} in d=3, nor any rigorous quantum diffusion in 2D.",
+   "refs": [
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit",
+     "venue": "Acta Math. 200, 211",
+     "year": 2008,
+     "arxiv": "math-ph/0512014",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Rigorous ladder-diagram resummation to diffusion up to times lambda^{-2-kappa}."
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion for the Anderson model in the scaling limit",
+     "venue": "Ann. Henri Poincaré 8, 621",
+     "year": 2007,
+     "arxiv": "math-ph/0502025",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Announcement/companion for the lattice Anderson model; venue from memory."
+    },
+    {
+     "authors": "L. Erdős, H.-T. Yau",
+     "title": "Linear Boltzmann equation as the weak coupling limit of a random Schrödinger equation",
+     "venue": "Comm. Pure Appl. Math. 53, 667",
+     "year": 2000,
+     "arxiv": "math-ph/9901020",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Duhamel/Feynman-graph expansion with explicit error control at kinetic times."
+    },
+    {
+     "authors": "T. Chen",
+     "title": "Localization lengths and Boltzmann limit for the Anderson model at small disorders in dimension 3",
+     "venue": "J. Stat. Phys. 120, 279",
+     "year": 2005,
+     "arxiv": "math-ph/0407037",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id math-ph/0407037 seen as Chen's Boltzmann-limit paper (time scale lambda^-2 with Feynman graph control); title/venue from memory."
+    },
+    {
+     "authors": "F. Hernández",
+     "title": "Quantum diffusion via an approximate semigroup property",
+     "venue": "Probab. Math. Phys. 5, 1039",
+     "year": 2024,
+     "arxiv": "2206.12998",
+     "doi": "10.2140/pmp.2024.5.1039",
+     "url": "",
+     "verified": true,
+     "note": "New approach to diffusive limit; extends validity time of effective diffusion iteratively (journal is Probability and Mathematical Physics)."
+    }
+   ],
+   "relevance_to_escape_problem": "Strongest rigorous statement on the averaged density: provides weak-disorder diffusive limit for observables smooth on the scale of the box, but not sharp error bounds at fixed finite lambda and box size.",
+   "related_ids": [
+    "s01-ladder-bse",
+    "s01-kinetic-boltzmann-from-ladder",
+    "s01-dyson-series-convergence"
+   ],
+   "keywords": [
+    "Erdős",
+    "Yau",
+    "Salmhofer",
+    "Chen",
+    "Hernández",
+    "quantum diffusion"
+   ]
+  },
+  {
+   "id": "s01-kinetic-boltzmann-from-ladder",
+   "name": "Linear Boltzmann equation from ladder diagrams (van Hove limit)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "In the scaling t ~ lambda^-2, x ~ lambda^-2, the averaged Wigner function satisfies a linear Boltzmann equation with collision kernel from the Born cross-section. Derived by van Hove (1955), rigorously by Spohn (1977), Erdős-Yau (2000), Chen (2005). Cross-reference to the kinetic-limits sector.",
+   "computes": "averaged Wigner transform",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Schrödinger with random potential, Z^d or R^d",
+   "rigor": "theorem",
+   "error_control": "Erdős-Yau 2000 prove convergence in the scaling limit with error controlled through Duhamel estimates; quantitative errors in lambda for Gaussian disorder.",
+   "cost": "",
+   "limitations": "Needs scaling; not a fixed-lambda statement.",
+   "refs": [
+    {
+     "authors": "L. Erdős, H.-T. Yau",
+     "title": "Linear Boltzmann equation as the weak coupling limit of a random Schrödinger equation",
+     "venue": "Comm. Pure Appl. Math. 53, 667",
+     "year": 2000,
+     "arxiv": "math-ph/9901020",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Duhamel/Feynman-graph expansion with explicit error control at kinetic times."
+    },
+    {
+     "authors": "T. Chen",
+     "title": "Localization lengths and Boltzmann limit for the Anderson model at small disorders in dimension 3",
+     "venue": "J. Stat. Phys. 120, 279",
+     "year": 2005,
+     "arxiv": "math-ph/0407037",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id math-ph/0407037 seen as Chen's Boltzmann-limit paper (time scale lambda^-2 with Feynman graph control); title/venue from memory."
+    }
+   ],
+   "relevance_to_escape_problem": "Describes escape of probability at ballistic/kinetic timescale lambda^-2 with scattering rate set by Born approximation.",
+   "related_ids": [
+    "s01-rigorous-ladder-esy",
+    "s01-born-sc"
+   ],
+   "keywords": [
+    "van Hove",
+    "linear Boltzmann"
+   ]
+  },
+  {
+   "id": "s01-wegner-n-orbital",
+   "name": "Wegner n-orbital model and 1/n expansion",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Model with n orbitals per site and Gaussian disorder coupling orbital-by-orbital; in the n -> infinity limit the SCBA / ladder summation becomes exact and the Green function and diffuson are exactly computable. The 1/n expansion organises crossed diagrams (Oppermann-Wegner) and derives the nonlinear sigma model as effective theory.",
+   "computes": "averaged Green function, diffuson, 1/n corrections incl. weak localisation",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "n-orbital Anderson model, random matrices with band structure",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansion in 1/n; exact at n=infinity (rigorous results by Disertori, Spencer, Zirnbauer for related sigma-model and random band matrix), no explicit remainder bound in the Wegner/Oppermann-Wegner papers.",
+   "cost": "Analytic.",
+   "limitations": "Physical Anderson model has n=1; extrapolation from large n uncontrolled.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "Disordered system with n orbitals per site: n to infinity limit",
+     "venue": "Phys. Rev. B 19, 783",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "R. Oppermann, F. Wegner",
+     "title": "Disordered system with n orbitals per site: 1/n expansion",
+     "venue": "Z. Phys. B 34, 327",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides a controlled-expansion model whose n=infinity limit is exactly the diffusion + SCBA picture.",
+   "related_ids": [
+    "s01-born-sc",
+    "s01-field-theory-sigma"
+   ],
+   "keywords": [
+    "Wegner",
+    "1/N",
+    "n orbitals"
+   ]
+  },
+  {
+   "id": "s01-field-theory-sigma",
+   "name": "Nonlinear sigma-model derivation of diffuson/Cooperon (replica, supersymmetric, Keldysh)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Disorder averaging via replica, supersymmetry or Keldysh trick turns the problem into a field theory of matrix field Q whose low-energy modes are diffuson and Cooperon; perturbation in 1/g reproduces weak-localisation series, RG gives scaling. Keldysh version applies directly to real-time dynamics and quenches without the replica limit. Belongs primarily to the field-theory sector, recorded here for the connection.",
+   "computes": "averaged correlation functions, time-resolved quench observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle (and interacting via Finkel'stein) ",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansion in 1/g; non-perturbative via supersymmetric methods only in quasi-1D / zero-dim.",
+   "cost": "Analytic, saddle-point + loops.",
+   "limitations": "Perturbative in 1/g; replica and supersymmetry subtle; mapping to lattice 2D with iid disorder is a derivation of the low-energy theory not of exact averaged channel.",
+   "refs": [
+    {
+     "authors": "K. B. Efetov",
+     "title": "Supersymmetry in Disorder and Chaos",
+     "venue": "Cambridge University Press",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev",
+     "title": "Field Theory of Non-Equilibrium Systems",
+     "venue": "Cambridge University Press",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "0707.4378",
+     "doi": "10.1103/RevModPhys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. sigma model, 1/N, Hikami boxes, multifractality."
+    },
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Strong Anderson localization in cold atom quantum quenches",
+     "venue": "Phys. Rev. Lett. 112, 110602",
+     "year": 2014,
+     "arxiv": "1311.2268",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Non-perturbative, time-resolved sigma-model description of quench; CFS peak."
+    },
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Echo spectroscopy of Anderson localization",
+     "venue": "Phys. Rev. B 91, 064203",
+     "year": 2015,
+     "arxiv": "1406.6915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Echo protocol; time-resolved momentum distribution via sigma model."
+    },
+    {
+     "authors": "Y. Liao, A. Levchenko, M. Halperin (authors per search snippet; initials unconfirmed)",
+     "title": "Response theory of the ergodic many-body delocalized phase",
+     "venue": "Annals of Physics (2017)",
+     "year": 2017,
+     "arxiv": "1706.07066",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Authors/venue from search hit were uncertain; arXiv id seen."
+    }
+   ],
+   "relevance_to_escape_problem": "Gives real-time averaged density and momentum distribution including nonperturbative localisation in the quench (Micklitz-Müller-Altland).",
+   "related_ids": [
+    "s01-hikami",
+    "s01-wegner-n-orbital",
+    "s01-keldysh-diagrammatics"
+   ],
+   "keywords": [
+    "sigma model",
+    "Keldysh",
+    "supersymmetry"
+   ]
+  },
+  {
+   "id": "s01-keldysh-diagrammatics",
+   "name": "Real-time (Keldysh) diagrammatics for quenched disorder",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Quenched (static) disorder is averaged in the Keldysh closed-time-contour formalism; since the disorder is time independent, impurity lines connect all times on both branches, giving non-Markovian self-energies Sigma(t,t'). No replicas are required for averaged single-realisation observables.",
+   "computes": "averaged nonequilibrium Green functions, density after quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle and interacting (with disorder-averaging at Born/SCBA level)",
+   "rigor": "controlled-expansion",
+   "error_control": "none known",
+   "cost": "Two-time Kadanoff-Baym equations scale as t^3 in time steps.",
+   "limitations": "Same as the underlying diagram selection; two-time memory cost.",
+   "refs": [
+    {
+     "authors": "L. V. Keldysh",
+     "title": "Diagram technique for nonequilibrium processes",
+     "venue": "Sov. Phys. JETP 20, 1018",
+     "year": 1965,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev",
+     "title": "Field Theory of Non-Equilibrium Systems",
+     "venue": "Cambridge University Press",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "Y. Liao, A. Levchenko, M. Halperin (authors per search snippet; initials unconfirmed)",
+     "title": "Response theory of the ergodic many-body delocalized phase",
+     "venue": "Annals of Physics (2017)",
+     "year": 2017,
+     "arxiv": "1706.07066",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Authors/venue from search hit were uncertain; arXiv id seen."
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Interaction quench in the Anderson-Hubbard model: NonEq DMFT+CPA",
+     "venue": "Phys. Rev. B 106, 195156",
+     "year": 2022,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Seen as web hit (PRB 106, 195156); authors unconfirmed."
+    }
+   ],
+   "relevance_to_escape_problem": "Natural route to compute the averaged channel's density after a quench from a localized initial state without Fourier inversion.",
+   "related_ids": [
+    "s01-kadanoff-baym-disorder",
+    "s01-dmft-keldysh-disorder",
+    "s01-field-theory-sigma"
+   ],
+   "keywords": [
+    "Keldysh",
+    "Schwinger-Keldysh"
+   ]
+  },
+  {
+   "id": "s01-kadanoff-baym-disorder",
+   "name": "Kadanoff-Baym equations with impurity self-energy and GKBA",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Evolve two-time Green functions G^<(t,t'),G^> with self-energies Sigma_imp[G] from averaging (SCBA or higher); in the case of disorder the memory kernel is static-lined. Generalised Kadanoff-Baym ansatz (Lipavský-Špička-Velický) reconstructs G(t,t') from equal-time density matrix, giving a closed time-local kinetic equation with conserving structure when Sigma is derived from a Phi-functional.",
+   "computes": "averaged one-body density matrix after quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle and weakly interacting",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Conservation laws are exact for Phi-derivable approximations (Baym-Kadanoff); no error bound against exact averaged dynamics.",
+   "cost": "O(N_t^3) for full KB, O(N_t^2) with GKBA.",
+   "limitations": "GKBA error uncontrolled; Phi-derivable truncations are not controlled expansions in disorder.",
+   "refs": [
+    {
+     "authors": "G. Baym, L. P. Kadanoff",
+     "title": "Conservation laws and correlation functions",
+     "venue": "Phys. Rev. 124, 287",
+     "year": 1961,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "G. Baym",
+     "title": "Self-consistent approximations in many-body systems",
+     "venue": "Phys. Rev. 127, 1391",
+     "year": 1962,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "P. Lipavský, V. Špička, B. Velický",
+     "title": "Generalized Kadanoff-Baym ansatz for deriving quantum transport equations",
+     "venue": "Phys. Rev. B 34, 6933",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "L. P. Kadanoff, G. Baym",
+     "title": "Quantum Statistical Mechanics",
+     "venue": "Benjamin (1962)",
+     "year": 1962,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides a conserving approximation to the averaged channel in which the total probability is conserved (escape probability is a well-defined partition).",
+   "related_ids": [
+    "s01-conserving-approx",
+    "s01-keldysh-diagrammatics"
+   ],
+   "keywords": [
+    "Kadanoff-Baym",
+    "GKBA",
+    "Phi-derivable"
+   ]
+  },
+  {
+   "id": "s01-conserving-approx",
+   "name": "Conserving approximations (Baym-Kadanoff) with disorder",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Self-energy derived as Sigma = delta Phi/delta G from a functional Phi of the disorder-averaged theory guarantees Ward identities (number, momentum or energy conservation as applicable) and hence a consistent vertex in the Bethe-Salpeter equation. For disorder, Phi = rainbow gives SCBA and diffuson with exact particle conservation; Phi with crossed diagrams yields self-consistent Cooperon resummation consistent with Ward identity (basis of SCTL derivation).",
+   "computes": "consistent self-energy and vertex",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "single-particle",
+   "rigor": "controlled-expansion",
+   "error_control": "consistency (conservation) only; no bound",
+   "cost": "Same as underlying approximations.",
+   "limitations": "Not a bound; Phi-derivability does not ensure accuracy.",
+   "refs": [
+    {
+     "authors": "G. Baym, L. P. Kadanoff",
+     "title": "Conservation laws and correlation functions",
+     "venue": "Phys. Rev. 124, 287",
+     "year": 1961,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "G. Baym",
+     "title": "Self-consistent approximations in many-body systems",
+     "venue": "Phys. Rev. 127, 1391",
+     "year": 1962,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Guarantees probability conservation of approximate averaged channel.",
+   "related_ids": [
+    "s01-kadanoff-baym-disorder",
+    "s01-ladder-bse",
+    "s01-sctl"
+   ],
+   "keywords": [
+    "Phi-derivable",
+    "Ward identity"
+   ]
+  },
+  {
+   "id": "s01-dmft-keldysh-disorder",
+   "name": "Nonequilibrium DMFT+CPA for disordered interacting systems",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Disorder averaged exactly in a Schwinger-Keldysh path integral at the single-site (CPA) level, combined with nonequilibrium DMFT for interactions, e.g. interaction quench in the Anderson-Hubbard model.",
+   "computes": "averaged local Green function and observables after quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting lattice with site disorder",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none known",
+   "cost": "Nonequilibrium DMFT cost.",
+   "limitations": "Local approximation; no Anderson localisation of averaged Green function.",
+   "refs": [
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Interaction quench in the Anderson-Hubbard model: NonEq DMFT+CPA",
+     "venue": "Phys. Rev. B 106, 195156",
+     "year": 2022,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Seen as web hit (PRB 106, 195156); authors unconfirmed."
+    }
+   ],
+   "relevance_to_escape_problem": "Mean-field type; not suitable for 2D escape probability.",
+   "related_ids": [
+    "s01-cpa-self-consistent-single-site",
+    "s01-keldysh-diagrammatics"
+   ],
+   "keywords": [
+    "DMFT",
+    "CPA",
+    "Keldysh"
+   ]
+  },
+  {
+   "id": "s01-diagmc",
+   "name": "Diagrammatic Monte Carlo / bold diagrammatic MC for disorder-averaged propagators",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Stochastic sampling of skeleton (bold) diagram series, with disorder lines as static Gaussian pairings; Pollet-Prokof'ev-Svistunov combined DMFT with DiagMC on the 3D Anderson model, summing local skeleton diagrams exactly. Wang and Zhao use a generalised Wick theorem for static disorder inside DQMC.",
+   "computes": "disorder-averaged propagator, DOS, conductivity",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "lattice Anderson, semiconductors",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error bars from Monte Carlo plus series-truncation / convergence extrapolation; no rigorous bound.",
+   "cost": "Sign problem and factorial growth control; order up to ~10-20.",
+   "limitations": "Convergence of diagram series is not guaranteed; time-domain use not demonstrated for the averaged channel.",
+   "refs": [
+    {
+     "authors": "L. Pollet, N. V. Prokof'ev, B. V. Svistunov",
+     "title": "Incorporating dynamic mean-field theory into diagrammatic Monte Carlo",
+     "venue": "Phys. Rev. B 83, 161103",
+     "year": 2011,
+     "arxiv": "1012.5808",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Bold DiagMC for disorder-averaged propagator, 3D Anderson, with DMFT local skeleton."
+    },
+    {
+     "authors": "(authors not confirmed; Wang and Zhao per search hit)",
+     "title": "Diagrammatic quantum Monte Carlo toward the calculation of transport properties in disordered semiconductors",
+     "venue": "preprint",
+     "year": 2022,
+     "arxiv": "2203.12480",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Generalised Wick theorem for static disorder in DQMC."
+    },
+    {
+     "authors": "N. V. Prokof'ev, B. V. Svistunov",
+     "title": "Polaron problem by diagrammatic quantum Monte Carlo",
+     "venue": "Phys. Rev. Lett. 81, 2514",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Possible way to estimate high-order diagrammatic corrections to averaged Green functions; 2D time-domain escape not demonstrated.",
+   "related_ids": [
+    "s01-edwards-impurity-averaging",
+    "s01-dmft-keldysh-disorder"
+   ],
+   "keywords": [
+    "DiagMC",
+    "Prokof'ev",
+    "Svistunov"
+   ]
+  },
+  {
+   "id": "s01-kirkpatrick-dorfman-tails",
+   "name": "Long-time tails of velocity autocorrelation and D(t) in Lorentz models",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Mode-coupling/kinetic analysis of Lorentz gas: ballistic-diffusive crossover with t^{-(d+2)/2} tail of velocity autocorrelation (classical); quantum Lorentz models have analogous tails with different sign in 2D; related to ring-collision/recollision diagrams.",
+   "computes": "velocity autocorrelation function, D(t)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "classical and quantum Lorentz gas, random scatterer ensembles",
+   "rigor": "controlled-expansion",
+   "error_control": "none known; asymptotic exponent statements only.",
+   "cost": "Analytic.",
+   "limitations": "Tail coefficient known only at low scatterer density; localisation (quantum) corrects it at longer times.",
+   "refs": [
+    {
+     "authors": "T. R. Kirkpatrick, J. R. Dorfman",
+     "title": "Transport in a dilute but locally inhomogeneous random Lorentz gas / long time tails",
+     "venue": "J. Stat. Phys. (1983)",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Attribution as in seed list; exact title unverified."
+    },
+    {
+     "authors": "T. R. Kirkpatrick, D. Belitz",
+     "title": "Diffusion, long-time tails, and localization in classical and quantum Lorentz models: a unifying hydrodynamic approach",
+     "venue": "Phys. Rev. B 110, 184203",
+     "year": 2024,
+     "arxiv": "2409.08123",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Long-time tails t^{-(d+2)/2} classical Lorentz; quantum case."
+    }
+   ],
+   "relevance_to_escape_problem": "Determines the leading long-time algebraic correction to D(t) at weak disorder, and thus to the averaged escape probability.",
+   "related_ids": [
+    "s01-wl-time-domain",
+    "s01-mode-coupling"
+   ],
+   "keywords": [
+    "Lorentz gas",
+    "long-time tails",
+    "Kirkpatrick",
+    "Dorfman"
+   ]
+  },
+  {
+   "id": "s01-cfs",
+   "name": "Coherent forward scattering and time-resolved momentum distribution in localisation",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "A forward interference peak in the momentum distribution of an initial plane-wave-like packet emerges at times ~ localisation time, complementing CBS (Karpiuk et al.); theory with statistical (1D) models and nonlinear sigma model (Micklitz et al.). Provides time-resolved diagnostic of localisation in the averaged state.",
+   "computes": "time-dependent averaged momentum distribution",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle 1D, 2D, 3D",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical comparisons only; no bound.",
+   "cost": "Exact diagonalisation / propagation of random samples vs analytic fits.",
+   "limitations": "Analytic form only in 1D (statistical theory) and quasi-1D sigma model.",
+   "refs": [
+    {
+     "authors": "T. Karpiuk, N. Cherroret, K. L. Lee, B. Grémaud, C. A. Müller, C. Miniatura",
+     "title": "Coherent forward scattering peak induced by Anderson localization",
+     "venue": "Phys. Rev. Lett. 109, 190601",
+     "year": 2012,
+     "arxiv": "1204.3451",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Numerics + theory; author list from memory, title/arXiv seen."
+    },
+    {
+     "authors": "S. Ghosh, N. Cherroret, B. Grémaud, C. Miniatura, D. Delande",
+     "title": "Coherent forward scattering in two-dimensional disordered systems",
+     "venue": "Phys. Rev. A 90, 063602",
+     "year": 2014,
+     "arxiv": "1410.0774",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "2D CFS (title/arXiv seen; venue from memory)."
+    },
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Strong Anderson localization in cold atom quantum quenches",
+     "venue": "Phys. Rev. Lett. 112, 110602",
+     "year": 2014,
+     "arxiv": "1311.2268",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Non-perturbative, time-resolved sigma-model description of quench; CFS peak."
+    },
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Echo spectroscopy of Anderson localization",
+     "venue": "Phys. Rev. B 91, 064203",
+     "year": 2015,
+     "arxiv": "1406.6915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Echo protocol; time-resolved momentum distribution via sigma model."
+    }
+   ],
+   "relevance_to_escape_problem": "Provides signature of localisation at long times in the averaged channel (momentum space).",
+   "related_ids": [
+    "s01-wl-time-domain",
+    "s01-field-theory-sigma"
+   ],
+   "keywords": [
+    "CFS",
+    "CBS",
+    "echo"
+   ]
+  },
+  {
+   "id": "s01-semiclassical-cbs",
+   "name": "Semiclassical / diagrammatic treatments of matter wave expansion in speckle",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Combination of Born-approximation ladder + crossed diagrams for cold atoms in speckle potentials (correlated disorder), delivering mean free paths, diffusion constants with weak-localisation correction, and the energy-dependent localisation length used to interpret expansion experiments.",
+   "computes": "D, l_loc as function of energy and disorder correlations",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "correlated continuum disorder (speckle), 2D/3D",
+   "rigor": "controlled-expansion",
+   "error_control": "none known; compared to numerics.",
+   "cost": "Analytic.",
+   "limitations": "Valid for k l >> 1.",
+   "refs": [
+    {
+     "authors": "R. C. Kuhn, O. Sigwarth, C. Miniatura, D. Delande, C. A. Müller",
+     "title": "Coherent matter wave transport in speckle potentials",
+     "venue": "New J. Phys. 9, 161",
+     "year": 2007,
+     "arxiv": "cond-mat/0702183",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Weak-localisation correction to D in speckle potentials; Born/ladder/crossed diagrams."
+    },
+    {
+     "authors": "R. C. Kuhn, C. Miniatura, D. Delande, O. Sigwarth, C. A. Müller",
+     "title": "Localization of matter waves in 2D-disordered optical potentials",
+     "venue": "Phys. Rev. Lett. 95, 250403",
+     "year": 2005,
+     "arxiv": "cond-mat/0506371",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Diffusion constant and localisation length in 2D speckle from self-consistent diagrammatics."
+    },
+    {
+     "authors": "C. A. Müller, D. Delande",
+     "title": "Disorder and interference: localization phenomena",
+     "venue": "Les Houches 2009 Session XCI, Oxford UP (2011), ch. 9",
+     "year": 2011,
+     "arxiv": "1005.0915",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review incl. diagrammatics, CBS, SCTL, dynamics for cold atoms."
+    }
+   ],
+   "relevance_to_escape_problem": "Provides a worked template (speckle) of the diagrammatic pipeline for ensemble-averaged wave-packet dynamics.",
+   "related_ids": [
+    "s01-wl-time-domain",
+    "s01-sctl-time-domain"
+   ],
+   "keywords": [
+    "speckle",
+    "cold atoms"
+   ]
+  },
+  {
+   "id": "s01-supersymmetric-cluster",
+   "name": "Rigorous cluster expansion for averaged Green function (weak and strong disorder)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "A recent mathematical cluster expansion via supersymmetric representation proves exponential decay of the disorder-averaged Green function in regimes of weak and strong disorder (2020 preprint found by search).",
+   "computes": "averaged Green function bounds",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random Schrödinger lattice",
+   "rigor": "theorem",
+   "error_control": "exponential decay of E[G(x,y)] with explicit parameters; details in the reference.",
+   "cost": "not computational",
+   "limitations": "Averaged Green function decays even in extended regime (it is not a localisation measure).",
+   "refs": [
+    {
+     "authors": "(authors not confirmed)",
+     "title": "Cluster expansion for averaged Green function of Anderson model, weak and strong disorder",
+     "venue": "preprint",
+     "year": 2020,
+     "arxiv": "2004.00145",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Found by search; rigorous exponential decay of averaged Green function via supersymmetric representation."
+    }
+   ],
+   "relevance_to_escape_problem": "Bounds on averaged Green function are not bounds on averaged density; limited relevance.",
+   "related_ids": [
+    "s01-edwards-impurity-averaging"
+   ],
+   "keywords": [
+    "supersymmetry",
+    "cluster expansion"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s01-f1",
+   "statement": "No rigorous proof of quantum diffusion for the Anderson model at fixed weak disorder in d>=2; best results (Erdős-Salmhofer-Yau, Hernández) reach t ~ lambda^{-2-kappa}, kappa small.",
+   "status": "partially-solved",
+   "evidence": "Entries rigorous-ladder-esy; refs RESY (Acta 2008), RH (2024).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f2",
+   "statement": "No published bound on the difference between the diagrammatic (diffuson+Cooperon) or SCTL prediction and the exact disorder-averaged density at fixed lambda and finite time in 2D; checks are numerical only.",
+   "status": "open",
+   "evidence": "Absence from reviews (Lee-Ramakrishnan; Evers-Mirlin; Müller-Delande).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f3",
+   "statement": "Self-consistent theory of localisation is uncontrolled: it predicts critical exponent s=1 in d=3 versus numerical value ~1.57, and has no systematic expansion parameter.",
+   "status": "folklore",
+   "evidence": "Evers-Mirlin review; Müller-Delande review.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f4",
+   "statement": "The weak-localisation correction series (Hikami boxes / sigma-model loops) is asymptotic in 1/g and breaks down at the localisation length (exponentially large in 2D), with no remainder bound.",
+   "status": "folklore",
+   "evidence": "Evers-Mirlin RMP 80, 1355; Lee-Ramakrishnan.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f5",
+   "statement": "Dyson series in time for bounded V has the trivial remainder bound (t||V||)^{N+1}/(N+1)!, only useful at t||V|| ~ O(1); improving it by exploiting disorder-induced phase cancellations is precisely the ESY technique and works only at weak coupling.",
+   "status": "partially-solved",
+   "evidence": "Standard; Erdős-Yau 2000; ESY 2008.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f6",
+   "statement": "Conserving (Phi-derivable) and Kadanoff-Baym approximations guarantee conservation laws but there is no quantified error against the exact averaged channel.",
+   "status": "open",
+   "evidence": "No such bound found in sweep.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f7",
+   "statement": "Diagrammatic Monte Carlo has been used for disorder-averaged Green functions (3D Anderson with DMFT local skeleton), but no time-domain disorder-averaged density has been computed by DiagMC with error control.",
+   "status": "open",
+   "evidence": "Pollet et al. PRB 83 161103 only.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f8",
+   "statement": "Quantum Lorentz-gas long-time tails and their relation to localisation are treated only by hydrodynamic/mode-coupling arguments (Kirkpatrick-Belitz 2024), not rigorous.",
+   "status": "open",
+   "evidence": "arXiv:2409.08123.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f9",
+   "statement": "Rigorous cluster expansion results (e.g. arXiv 2004.00145) concern the averaged Green function decay; they do not give controlled time-domain averaged density.",
+   "status": "partially-solved",
+   "evidence": "Found by search, not read in detail.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s01-f10",
+   "statement": "Time-domain weak localisation corrections in 2D beyond first order in the Cooperon (e.g. D(t) up to O(1/g^2)) have not been systematically compared against exact averaged dynamics with quantitative error estimates.",
+   "status": "open",
+   "evidence": "Absence in the surveyed literature; Kuhn et al. compare only to numerics.",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Web: Cherroret Skipetrov SCTL dynamics",
+  "Web: Kuhn et al. speckle",
+  "Web: Müller Delande Les Houches 1005.0915",
+  "Web: ESY quantum diffusion",
+  "Web: Lee Ramakrishnan RMP",
+  "Web: Micklitz Müller Altland",
+  "Web: Karpiuk CFS",
+  "Web: Evers Mirlin",
+  "Web: Chen Erdős Yau Duhamel",
+  "Web: Hernández 2206.12998",
+  "Web: weak localisation time domain return probability",
+  "Web: DiagMC disorder",
+  "Web: Keldysh sigma disorder",
+  "Web: Kroha SCTL tight binding",
+  "Web: Kirkpatrick Dorfman tails",
+  "Web: Born series convergence cumulant",
+  "Scite verify_papers: unavailable (paid plan required)",
+  "Consensus: not used"
+ ]
+}

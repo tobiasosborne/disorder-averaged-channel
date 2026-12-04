@@ -1,0 +1,63 @@
+\nodehead{f-density}{Positive plateau density on connected patches}{accepted}{\nref{s-series}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S5 items 1--3, display (12); one-page summary display (4) for the form of $\Pi_{xo}$}{REVIEW3 \S4 (lines 81--83) and table line 18: ``Correct as written''; ``The area formula with multiplicity gives the positive expected counting density''}{none new in this report (the numerical check of the log-coordinate density is in REPORT2 \S2, see \nref{s-series})}
+\begin{statement}
+Let $\Lambda$ be a connected finite patch with $N$ sites and adjacency $A$, $H=-JA+\sigma\diag(v)$ with independent standard
+Gaussian $v_i$, any $J>0$ and $\sigma>0$, and let $o,x$ be sites. Let $\Delta$ be the probability simplex, with $\dd l$ Lebesgue
+measure in dropped coordinates.
+
+(a) Almost surely the eigenvalues of $H$ are simple and the eigenvectors have full support.
+
+(b) For $l$ in the open simplex $\Delta$ and $s\in\{\pm1\}^N$ with $s_o=1$ put $u_i=s_i\sqrt{l_i}$, $\omega_i=J(Au)_i/u_i$,
+$\bar\omega=N^{-1}\sum_i\omega_i$, and
+$\treepoly_J(u)=\sum_{\mathfrak t}\prod_{\{i,j\}\in\mathfrak t}Ju_iu_j$, the sum over the spanning trees $\mathfrak t$ of $\Lambda$
+($\treepoly_J(u)=J^{N-1}\treepoly(u)$ in the dictionary's normalization). Define $w$ and the plateau by
+\begin{equation*}
+\begin{aligned}
+ &\Pi_{xo}=\int_\Delta l_xl_o\,w(l)\,\dd l,\\
+ &w(l)=\frac{\displaystyle\sum_{s:\,s_o=1}\abs{\treepoly_J(u)}\exp\Bigl[-\sum_i(\omega_i-\bar\omega)^2/(2\sigma^2)\Bigr]}
+ {2^{N-1}\sqrt N\,(2\pi\sigma^2)^{(N-1)/2}\,(\prod_il_i)^2},
+\end{aligned}\tag{1}
+\end{equation*}
+where $\Pi_{xo}=\E\sum_ju_j(x)^2u_j(o)^2$ is the plateau of the dictionary (the sum over the eigenvectors $u_j$ of $H$).
+The density $w$ is the expected \emph{counting} density of eigenvector intensities (total mass $N$); it is independent of $t$,
+and it holds for all $\sigma>0$ and $J>0$. It gives $\int l_ow\,\dd l=1$ by completeness, and $\Pi_{xo}>0$ at every landing $x$.
+It is not the marginal of uniformly distributed wavefunctions conditioned on matching.
+\end{statement}
+\begin{proof}
+\step{1}{1} Almost surely the eigenvalues are simple and the eigenvectors have full support (part (a)).
+\pf On a connected patch generic Gaussian potentials give simple eigenvalues and full-support eigenvectors. For simplicity use
+the nonzero discriminant on a diagonal with widely separated entries. For absence of nodes, the characteristic determinant in
+independent diagonal variables is irreducible on a connected graph. Its multi-affineness partitions the variables of any two
+factors, and the coefficient missing one variable is zero while that missing two adjacent variables is $-J^2$, excluding edges
+across a factor partition (normalize both leading monomials). With $V_i\mapsto V_i-E$ this remains true after adjoining $E$. The
+characteristic polynomials for the patch and a deleted vertex have no common factor in $E$ over the rational function field in the
+potentials, by monicity and Gauss's lemma. A nodal eigenvector would give them a common eigenvalue. The exceptional resultant has
+zero probability. This argument also explains why phases on a fixed, generic sample can be represented by real signs (the
+parallel derivation is in \nref{s-series}).
+\step{1}{2} The plateau is a sum over equal spectral levels weighted by $l_xl_o$, with the density $w$ of (1).
+\pf Time averaging at fixed sample selects equal \emph{spectral} levels. For $l$ in the open simplex, fix $s_o=1$, set
+$u_i=s_i\sqrt{l_i}$, $\omega_i=J(Au)_i/u_i$, and $\treepoly_J(u)=\sum_{\mathfrak t}\prod_{\{i,j\}\in\mathfrak t}Ju_iu_j$ over
+spanning trees. The probability kernel (1) uses the expected \emph{counting} measure of eigenvector intensities (mass $N$). This is
+independent of $t$ and applies for all $\sigma>0$, $J>0$. The root sign only fixes the double cover. The same $w$ works for the
+entire matrix. It gives $\int l_ow\,\dd l=1$ by completeness, as well as positivity at every landing. It is not the marginal of
+uniformly distributed wavefunctions conditioned on matching.
+\step{1}{3} The Jacobian and the Gaussian integration give the stated weight $w$, and the area formula proves (1).
+\pf To verify the Jacobian, write $z_i=\log\abs{u_i/u_o}$, $i\ne o$. The map $(E,z,s)\mapsto V_i=E+\omega_i$ counts each simple
+full-support eigenpair once. Multiply differential row $i$ by $l_i$. Its energy column is $l_i$. The other columns are columns of
+minus the Laplacian with signed conductances $Ju_iu_j$. Cofactor expansion and the matrix-tree theorem give absolute Jacobian
+$\abs{\treepoly_J}/\prod_il_i$, since $\sum_il_i=1$. Also $\dd z=\dd l/(2^{N-1}\prod_il_i)$ by differentiating log odds. The
+common-energy Gaussian integral yields the remaining factor
+$\ee^{-\sum(\omega_i-\bar\omega)^2/(2\sigma^2)}/[\sqrt N(2\pi\sigma^2)^{(N-1)/2}]$. The area formula with multiplicity proves (1),
+including integrability at the boundary. The log-coordinate version and an independent numerical check already appear in
+\nref{s-series}. Thus summing the orbital residues identifies a closed positive density for the plateau. It does not impose a
+further pointwise restriction on the two residence simplexes.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$. Positivity of $\Pi_{xo}$ at every landing follows from the full support of
+the eigenvectors in $\langle1\rangle1$ (REVIEW3 \S4: ``each landing plateau on a connected patch is strictly positive by full support'').
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is for a fixed connected finite patch. Passing (1) directly through an exhaustion would interchange
+large time and large volume (see \nref{f-intensity}); the report does not prove that patch plateaus converge at the benchmark.
+The referee records that the total mass of $w$ is $N$ and $\int l_ow=1$ by completeness (REVIEW3 \S4).
+\end{remark}

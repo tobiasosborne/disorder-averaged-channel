@@ -1,0 +1,264 @@
+\nodehead{n-exp1}{Half-plane populations on open Gaussian squares: sampled experiment}{numerics}{none}
+\units{physical units, with $J$ the hopping; energies in units of $J$, times as $JT$, disorder as $\sigma/J$}
+\provenance{EXP1.md and exp1/ (scripts, raw data and results under \texttt{theory/large\_t/exp1/})}{not refereed}{sampled; the tables are copied from EXP1.md, nothing is recomputed here}
+\begin{statement}
+Everything below is a sampled numerical result: it holds for the fields drawn and for the finite open patches used, and it is evidence, not a theorem.
+
+\medskip\noindent\textbf{(a) What was computed.} The Hamiltonian is $H=-JA+\sigma\,\diag(v)$ (EXP1 writes $H=-A+\sigma\,\diag(g)$, that is $J=1$ and $v_x=g_x$), with $v_x$ independent standard normal variables, on an open (Dirichlet) square patch of odd side with the launch site $o$ at the centre. Each field was diagonalized in float64 (dense LAPACK DSYEVD); all eigenpairs entered. For each field the populations in the four half-planes at distance $d$ were averaged; a corner can contribute to two of the four half-planes. Four disorders were sampled, each with its own patch side and its own distinct seeds:
+\begin{center}\small\begin{tabular}{cccc}
+$\sigma/J$ & side & independent fields & largest stored $d$\\\hline
+6 & 33 & 1,024 & 12\\
+4 & 43 & 512 & 16\\
+3 & 53 & 240 & 19\\
+2.309 & 81 & 40 & 26
+\end{tabular}\end{center}
+The total is 1,816 independent fields. The margins of the patch beyond the farthest stored plane are 4, 5, 7 and 14 sites, in descending order of disorder. Each field was generated on a common $105\times105$ coordinate grid and cropped to the requested side; the patch comparisons of part (f) reuse the central disorder exactly.
+
+\smallskip\noindent\textbf{(b) The estimator.} Here $\bar Q_d(T)$ denotes the ordinary-window (Ces\`aro) average of the half-plane population and $Q_d(\infty)$ the plateau, the diagonal-ensemble value (EXP1 writes $Q_d(T)$ for $\bar Q_d(T)$). The estimate of $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ is the sample mean Ces\`aro population divided by the sample mean diagonal-ensemble population. Let $G_d$ be the Gram matrix of the site vectors $(u_i(o)u_i(x))_i$ ($u_i$ the eigenvectors), each site weighted by one quarter times the number of the four half-planes it belongs to. For $i<j$ the signed weight $2(G_d)_{ij}$ was deposited linearly between neighbouring grid nodes in $\log_{10}((E_j-E_i)/J)$, with spacing $0.005$ dex; the diagonal plateau is kept separately. The population $\bar Q_d(T)$ is reconstructed by applying $\sinc((E_j-E_i)T)$ to the binned weights and adding the plateau. The $\ln(JT)$ grid runs from $-7$ to $23.02$ in steps of $0.02$ and contains the exact late decades $10^6$ to $10^{10}$. $T_f(d)$ is the first upward crossing of the level $f$ on this grid, interpolated linearly in $\ln(JT)$. All errors are one standard error from 2,400 bootstrap resamples. At $\sigma/J=6,4,3$ blocks of four independent fields were resampled, at $2.309$ single fields. A draw uses the same block multiplicities at every $d$, for the three fractions, and for each member of a paired patch comparison; the four directions of a field stay together.
+
+\smallskip\noindent\textbf{(c) Plateau decay.} The local plateau decay is $\ln[Q_{d-1}(\infty)/Q_d(\infty)]$, with a paired bootstrap error. The summary rate is the slope of an unweighted linear fit of $\ln Q_d(\infty)$ over the fit interval, and the factor per step is $\ee^{-\mathrm{rate}}$. The precision range is the longest initial sequence of distances whose bootstrap relative plateau error is at most $10\%$. For comparison, $P_{10}$ is the population outside the centred square of sup-norm radius $10$, computed directly for the open data; the reference averages over translated launches on a periodic $47\times47$ square with six independent fields per disorder. (The sum $4Q_{11}(\infty)$ counts the four corner regions twice, so $P_{10}$ is the comparable observable.)
+
+\begin{center}\small\begin{tabular}{ccccccc}
+$\sigma/J$ & side & fields & stored $d$ & $\le10\%$ SE & fit $d$ & log decay per step\\\hline
+6 & 33 & 1,024 & 1--12 & 1--10 & 4--10 & $0.538\pm0.013$\\
+4 & 43 & 512 & 1--16 & 1--16 & 4--16 & $0.281\pm0.005$\\
+3 & 53 & 240 & 1--19 & 1--19 & 4--19 & $0.174\pm0.002$\\
+2.309 & 81 & 40 & 1--26 & 1--26 & 4--26 & $0.092\pm0.002$
+\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{ccccc}
+$\sigma/J$ & open return & 47 torus return & open $P_{10}$ & 47 torus $P_{10}$\\\hline
+6 & $0.4189\pm0.0077$ & $.4233\pm.0040$ & $0.00229\pm0.00025$ & $.00227\pm.00018$\\
+4 & $0.2692\pm0.0091$ & $.2521\pm.0031$ & $0.03602\pm0.00181$ & $.0389\pm.0022$\\
+3 & $0.1519\pm0.0114$ & --- & $0.15201\pm0.00607$ & ---\\
+2.309 & $0.0515\pm0.0117$ & $.0778\pm.0022$ & $0.41594\pm0.02062$ & $.333\pm.010$
+\end{tabular}\end{center}
+On the fit intervals the mean step multipliers are $0.584$, $0.755$, $0.841$ and $0.912$ in descending order of disorder. At $\sigma/J=6$ the plateau passes the $10\%$ cutoff through $d=10$; the relative errors at $d=11,12$ are $11.1\%$ and $13.1\%$. The other three cells reach their stored distance caps with relative errors $7.1\%$, $4.9\%$ and $6.6\%$. At $\sigma/J=6$ and $4$ the open-square $P_{10}$ differs from its side-47 reference by at most about one combined standard error. At $\sigma/J=2.309$ the open side-81 escape is $0.416(21)$, against $0.333(10)$ on the periodic side-47 reference; the earlier periodic series reaches $0.393(5)$ by side 75.
+
+\smallskip\noindent\textbf{(d) Plateaux and crossing times.} For each disorder the following tables give $Q_d(\infty)$, the local decay $\ln(Q_{d-1}/Q_d)$ and $\ln(JT_f)$ at $f=1/4,1/2,3/4$, with one standard error. An asterisk marks a distance outside the precision range of (c). The last stored distance also reflects the patch margin and the compute budget.
+
+\centerline{\small $\sigma/J=6$, side 33, 1,024 fields}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rccccc}
+$d$ & $Q_d(\infty)$ & $\ln(Q_{d-1}/Q_d)$ & $\ln(JT_{1/4})$ & $\ln(JT_{1/2})$ & $\ln(JT_{3/4})$\\\hline
+1 & $0.2209\pm0.0031$ & --- & $-0.553\pm0.008$ & $0.197\pm0.014$ & $1.376\pm0.040$\\
+2 & $0.09819\pm0.002$ & $0.811\pm0.011$ & $0.733\pm0.016$ & $1.706\pm0.033$ & $2.874\pm0.050$\\
+3 & $0.04885\pm0.0012$ & $0.698\pm0.013$ & $1.603\pm0.030$ & $2.630\pm0.041$ & $3.818\pm0.059$\\
+4 & $0.02487\pm0.00081$ & $0.675\pm0.014$ & $2.321\pm0.039$ & $3.362\pm0.054$ & $4.587\pm0.083$\\
+5 & $0.01373\pm0.00054$ & $0.594\pm0.017$ & $2.872\pm0.041$ & $3.901\pm0.067$ & $5.200\pm0.130$\\
+6 & $0.007804\pm0.00038$ & $0.565\pm0.022$ & $3.343\pm0.050$ & $4.365\pm0.099$ & $5.781\pm0.197$\\
+7 & $0.004681\pm0.00028$ & $0.511\pm0.022$ & $3.691\pm0.066$ & $4.825\pm0.127$ & $6.367\pm0.273$\\
+8 & $0.002746\pm0.00018$ & $0.533\pm0.027$ & $4.068\pm0.086$ & $5.215\pm0.128$ & $6.670\pm0.264$\\
+9 & $0.001704\pm0.00013$ & $0.477\pm0.023$ & $4.428\pm0.087$ & $5.544\pm0.163$ & $7.247\pm0.263$\\
+10 & $0.000932\pm8.1\cdot10^{-5}$ & $0.604\pm0.055$ & $4.711\pm0.102$ & $6.065\pm0.238$ & $7.659\pm0.204$\\
+11$^\ast$ & $0.000601\pm6.7\cdot10^{-5}$ & $0.438\pm0.037$ & $5.110\pm0.163$ & $6.506\pm0.321$ & $7.950\pm0.214$\\
+12$^\ast$ & $0.000343\pm4.5\cdot10^{-5}$ & $0.561\pm0.058$ & $5.228\pm0.201$ & $6.623\pm0.387$ & $7.991\pm0.223$\\
+\end{tabular}\end{center}
+\centerline{\small $\sigma/J=4$, side 43, 512 fields}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rccccc}
+$d$ & $Q_d(\infty)$ & $\ln(Q_{d-1}/Q_d)$ & $\ln(JT_{1/4})$ & $\ln(JT_{1/2})$ & $\ln(JT_{3/4})$\\\hline
+1 & $0.3011\pm0.0042$ & --- & $-0.466\pm0.008$ & $0.288\pm0.016$ & $1.505\pm0.036$\\
+2 & $0.1798\pm0.0033$ & $0.516\pm0.008$ & $0.787\pm0.015$ & $1.787\pm0.028$ & $3.144\pm0.053$\\
+3 & $0.1166\pm0.0026$ & $0.434\pm0.008$ & $1.648\pm0.022$ & $2.724\pm0.035$ & $4.088\pm0.056$\\
+4 & $0.07968\pm0.0021$ & $0.381\pm0.007$ & $2.301\pm0.026$ & $3.411\pm0.040$ & $4.773\pm0.056$\\
+5 & $0.05585\pm0.0016$ & $0.355\pm0.008$ & $2.835\pm0.028$ & $3.953\pm0.044$ & $5.304\pm0.059$\\
+6 & $0.04016\pm0.0013$ & $0.330\pm0.007$ & $3.300\pm0.034$ & $4.431\pm0.049$ & $5.743\pm0.059$\\
+7 & $0.02991\pm0.001$ & $0.295\pm0.007$ & $3.688\pm0.038$ & $4.809\pm0.047$ & $6.057\pm0.065$\\
+8 & $0.02239\pm0.00087$ & $0.290\pm0.008$ & $4.026\pm0.039$ & $5.139\pm0.051$ & $6.338\pm0.077$\\
+9 & $0.01682\pm0.0007$ & $0.286\pm0.009$ & $4.333\pm0.046$ & $5.431\pm0.058$ & $6.609\pm0.094$\\
+10 & $0.01281\pm0.00059$ & $0.272\pm0.009$ & $4.602\pm0.052$ & $5.703\pm0.067$ & $6.874\pm0.104$\\
+11 & $0.009956\pm0.0005$ & $0.252\pm0.009$ & $4.823\pm0.058$ & $5.917\pm0.074$ & $7.084\pm0.128$\\
+12 & $0.007601\pm0.00041$ & $0.270\pm0.010$ & $5.037\pm0.061$ & $6.106\pm0.079$ & $7.235\pm0.148$\\
+13 & $0.005743\pm0.00033$ & $0.280\pm0.016$ & $5.254\pm0.061$ & $6.325\pm0.088$ & $7.464\pm0.206$\\
+14 & $0.004432\pm0.00028$ & $0.259\pm0.011$ & $5.436\pm0.065$ & $6.500\pm0.096$ & $7.763\pm0.252$\\
+15 & $0.003385\pm0.00022$ & $0.269\pm0.014$ & $5.584\pm0.067$ & $6.612\pm0.099$ & $7.957\pm0.265$\\
+16 & $0.002542\pm0.00018$ & $0.287\pm0.014$ & $5.681\pm0.075$ & $6.701\pm0.112$ & $8.163\pm0.259$\\
+\end{tabular}\end{center}
+\centerline{\small $\sigma/J=3$, side 53, 240 fields}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rccccc}
+$d$ & $Q_d(\infty)$ & $\ln(Q_{d-1}/Q_d)$ & $\ln(JT_{1/4})$ & $\ln(JT_{1/2})$ & $\ln(JT_{3/4})$\\\hline
+1 & $0.3739\pm0.0056$ & --- & $-0.397\pm0.009$ & $0.367\pm0.018$ & $1.635\pm0.039$\\
+2 & $0.2732\pm0.0054$ & $0.314\pm0.007$ & $0.821\pm0.013$ & $1.858\pm0.029$ & $3.323\pm0.037$\\
+3 & $0.2091\pm0.005$ & $0.267\pm0.006$ & $1.671\pm0.020$ & $2.810\pm0.027$ & $4.293\pm0.037$\\
+4 & $0.1664\pm0.0045$ & $0.229\pm0.005$ & $2.317\pm0.020$ & $3.472\pm0.028$ & $4.888\pm0.036$\\
+5 & $0.135\pm0.0041$ & $0.209\pm0.005$ & $2.806\pm0.021$ & $3.988\pm0.028$ & $5.328\pm0.037$\\
+6 & $0.1108\pm0.0036$ & $0.197\pm0.004$ & $3.218\pm0.023$ & $4.379\pm0.028$ & $5.656\pm0.038$\\
+7 & $0.09176\pm0.0032$ & $0.189\pm0.004$ & $3.584\pm0.025$ & $4.688\pm0.031$ & $5.916\pm0.043$\\
+8 & $0.07661\pm0.0028$ & $0.180\pm0.003$ & $3.883\pm0.026$ & $4.959\pm0.032$ & $6.157\pm0.046$\\
+9 & $0.06434\pm0.0025$ & $0.175\pm0.003$ & $4.147\pm0.025$ & $5.200\pm0.032$ & $6.368\pm0.044$\\
+10 & $0.05411\pm0.0021$ & $0.173\pm0.003$ & $4.377\pm0.023$ & $5.425\pm0.030$ & $6.549\pm0.040$\\
+11 & $0.04574\pm0.0019$ & $0.168\pm0.003$ & $4.578\pm0.023$ & $5.610\pm0.029$ & $6.709\pm0.042$\\
+12 & $0.03877\pm0.0016$ & $0.166\pm0.004$ & $4.760\pm0.023$ & $5.770\pm0.030$ & $6.855\pm0.039$\\
+13 & $0.03285\pm0.0014$ & $0.166\pm0.004$ & $4.928\pm0.022$ & $5.913\pm0.030$ & $6.972\pm0.040$\\
+14 & $0.02788\pm0.0012$ & $0.164\pm0.003$ & $5.080\pm0.023$ & $6.048\pm0.031$ & $7.092\pm0.044$\\
+15 & $0.02362\pm0.0011$ & $0.166\pm0.004$ & $5.213\pm0.023$ & $6.161\pm0.034$ & $7.204\pm0.049$\\
+16 & $0.01995\pm0.00092$ & $0.169\pm0.005$ & $5.335\pm0.024$ & $6.275\pm0.035$ & $7.319\pm0.054$\\
+17 & $0.01676\pm0.00079$ & $0.174\pm0.004$ & $5.445\pm0.025$ & $6.382\pm0.036$ & $7.426\pm0.054$\\
+18 & $0.014\pm0.00067$ & $0.180\pm0.005$ & $5.534\pm0.027$ & $6.467\pm0.037$ & $7.494\pm0.056$\\
+19 & $0.01159\pm0.00056$ & $0.189\pm0.004$ & $5.623\pm0.030$ & $6.555\pm0.040$ & $7.560\pm0.058$\\
+\end{tabular}\end{center}
+\centerline{\small $\sigma/J=2.309$, side 81, 40 fields}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rccccc}
+$d$ & $Q_d(\infty)$ & $\ln(Q_{d-1}/Q_d)$ & $\ln(JT_{1/4})$ & $\ln(JT_{1/2})$ & $\ln(JT_{3/4})$\\\hline
+1 & $0.4424\pm0.007$ & --- & $-0.356\pm0.011$ & $0.365\pm0.034$ & $1.707\pm0.086$\\
+2 & $0.375\pm0.009$ & $0.165\pm0.009$ & $0.824\pm0.030$ & $1.946\pm0.057$ & $3.529\pm0.060$\\
+3 & $0.3259\pm0.0099$ & $0.140\pm0.009$ & $1.692\pm0.038$ & $2.908\pm0.043$ & $4.383\pm0.066$\\
+4 & $0.2876\pm0.011$ & $0.125\pm0.007$ & $2.329\pm0.034$ & $3.522\pm0.040$ & $4.980\pm0.057$\\
+5 & $0.256\pm0.01$ & $0.117\pm0.006$ & $2.813\pm0.033$ & $3.992\pm0.038$ & $5.426\pm0.056$\\
+6 & $0.2298\pm0.01$ & $0.108\pm0.004$ & $3.181\pm0.031$ & $4.346\pm0.039$ & $5.742\pm0.063$\\
+7 & $0.208\pm0.0094$ & $0.100\pm0.003$ & $3.515\pm0.028$ & $4.653\pm0.042$ & $6.015\pm0.065$\\
+8 & $0.1879\pm0.0089$ & $0.102\pm0.004$ & $3.785\pm0.027$ & $4.914\pm0.042$ & $6.238\pm0.056$\\
+9 & $0.1699\pm0.0084$ & $0.100\pm0.004$ & $4.021\pm0.029$ & $5.141\pm0.040$ & $6.415\pm0.049$\\
+10 & $0.1544\pm0.0079$ & $0.096\pm0.003$ & $4.234\pm0.032$ & $5.333\pm0.039$ & $6.575\pm0.047$\\
+11 & $0.1408\pm0.0074$ & $0.092\pm0.003$ & $4.427\pm0.035$ & $5.501\pm0.039$ & $6.724\pm0.042$\\
+12 & $0.1282\pm0.0069$ & $0.093\pm0.003$ & $4.611\pm0.036$ & $5.657\pm0.041$ & $6.843\pm0.039$\\
+13 & $0.1172\pm0.0065$ & $0.090\pm0.003$ & $4.771\pm0.036$ & $5.800\pm0.042$ & $6.949\pm0.038$\\
+14 & $0.1076\pm0.0061$ & $0.086\pm0.002$ & $4.909\pm0.036$ & $5.925\pm0.043$ & $7.046\pm0.038$\\
+15 & $0.09872\pm0.0057$ & $0.086\pm0.002$ & $5.044\pm0.035$ & $6.049\pm0.041$ & $7.142\pm0.035$\\
+16 & $0.0905\pm0.0053$ & $0.087\pm0.002$ & $5.167\pm0.033$ & $6.156\pm0.038$ & $7.230\pm0.034$\\
+17 & $0.08293\pm0.0049$ & $0.087\pm0.002$ & $5.272\pm0.030$ & $6.247\pm0.037$ & $7.310\pm0.033$\\
+18 & $0.07595\pm0.0046$ & $0.088\pm0.002$ & $5.370\pm0.029$ & $6.337\pm0.037$ & $7.386\pm0.032$\\
+19 & $0.06947\pm0.0042$ & $0.089\pm0.002$ & $5.460\pm0.030$ & $6.423\pm0.035$ & $7.458\pm0.033$\\
+20 & $0.06357\pm0.0039$ & $0.089\pm0.002$ & $5.548\pm0.030$ & $6.501\pm0.035$ & $7.523\pm0.033$\\
+21 & $0.05804\pm0.0036$ & $0.091\pm0.002$ & $5.626\pm0.030$ & $6.576\pm0.036$ & $7.588\pm0.036$\\
+22 & $0.05301\pm0.0033$ & $0.091\pm0.002$ & $5.705\pm0.029$ & $6.650\pm0.036$ & $7.653\pm0.039$\\
+23 & $0.0484\pm0.0031$ & $0.091\pm0.002$ & $5.774\pm0.029$ & $6.714\pm0.037$ & $7.714\pm0.041$\\
+24 & $0.04413\pm0.0029$ & $0.092\pm0.002$ & $5.837\pm0.031$ & $6.770\pm0.038$ & $7.768\pm0.042$\\
+25 & $0.04008\pm0.0026$ & $0.096\pm0.002$ & $5.900\pm0.033$ & $6.828\pm0.038$ & $7.826\pm0.043$\\
+26 & $0.03639\pm0.0024$ & $0.097\pm0.002$ & $5.963\pm0.035$ & $6.879\pm0.039$ & $7.873\pm0.044$\\
+\end{tabular}\end{center}
+
+\smallskip\noindent\textbf{(e) Fits of the half-time against distance.} With $y_d=\ln(JT_{1/2}(d))$, fits were made from $d=4$ through the precision cutoff of (c), with intercept $a$ and coefficient $b$ of the distance term $s(d)$ of the table. The smallest distances were included as a sensitivity check, together with a fit starting at $d=7$ where enough distances are available. The fitting covariance comes from the joint bootstrap and retains $95\%$ of the off-diagonal covariance, with the original variances on the diagonal. For the free power, $-2\le\chi\le3$ was searched in increments of $0.005$, with the continuous log basis at $\chi=0$. RSS is the sum of squared residuals in $\ln(JT)$ at the generalized least-squares coefficients; GLS RSS uses the regularized covariance. Each $p$ is a centred-bootstrap goodness-of-fit probability, computed by refitting the model to a draw under its fitted null. The four flexible fixed-shape candidates ($d^{1/3}$, $\sqrt d$, $d$, $\ln d$) use a within-cell Bonferroni threshold of $0.05/4=0.0125$ for exclusions. The fixed slope $2\ln d$ and the free power are supplementary. The symbol $\sim0.00042$ is the bootstrap probability floor $1/2401$.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrr}
+$\sigma/J$ & distance term & $a$ & $b$ & $\hat\chi$ & RSS & GLS RSS & $p$\\\hline
+6 & $d^{1/3}$ & $-3.769$ & $4.491$ & --- & $0.02684$ & $1.896$ & $0.763$\\
+6 & $\sqrt d$ & $-1.152$ & $2.256$ & --- & $0.01251$ & $1.732$ & $0.800$\\
+6 & $d$ & $1.481$ & $0.470$ & --- & $0.05392$ & $6.062$ & $0.161$\\
+6 & $\ln d$ & $-0.250$ & $2.605$ & --- & $0.1129$ & $4.384$ & $0.329$\\
+6 & $2\ln d$ (fixed slope) & $0.617$ & $2.000$ & --- & $1.32$ & $19.25$ & $0.0033$\\
+6 & Free power & $-1.735$ & $2.730$ & $0.450$ & $0.01502$ & $1.7$ & $0.661$\\
+4 & $d^{1/3}$ & $-2.710$ & $3.860$ & --- & $0.2287$ & $36.85$ & $\sim0.00042$\\
+4 & $\sqrt d$ & $-0.244$ & $1.838$ & --- & $0.413$ & $65.24$ & $\sim0.00042$\\
+4 & $d$ & $2.244$ & $0.314$ & --- & $1.149$ & $207.2$ & $\sim0.00042$\\
+4 & $\ln d$ & $0.006$ & $2.448$ & --- & $0.02478$ & $9.31$ & $0.111$\\
+4 & $2\ln d$ (fixed slope) & $0.745$ & $2.000$ & --- & $1.411$ & $60.31$ & $\sim0.00042$\\
+4 & Free power & $31.778$ & $-32.152$ & $-0.090$ & $0.02276$ & $8.125$ & $0.100$\\
+3 & $d^{1/3}$ & $-0.934$ & $2.883$ & --- & $0.2149$ & $206$ & $\sim0.00042$\\
+3 & $\sqrt d$ & $1.077$ & $1.311$ & --- & $0.3584$ & $334.4$ & $\sim0.00042$\\
+3 & $d$ & $3.090$ & $0.197$ & --- & $1.034$ & $866$ & $\sim0.00042$\\
+3 & $\ln d$ & $0.759$ & $2.005$ & --- & $0.03796$ & $42.26$ & $\sim0.00042$\\
+3 & $2\ln d$ (fixed slope) & $0.767$ & $2.000$ & --- & $0.03634$ & $42.3$ & $\sim0.00042$\\
+3 & Free power & $13.223$ & $-13.691$ & $-0.245$ & $0.004526$ & $6.146$ & $0.274$\\
+2.309 & $d^{1/3}$ & $-0.163$ & $2.412$ & --- & $0.9175$ & $163.9$ & $\sim0.00042$\\
+2.309 & $\sqrt d$ & $1.639$ & $1.048$ & --- & $1.56$ & $272.5$ & $\sim0.00042$\\
+2.309 & $d$ & $3.462$ & $0.132$ & --- & $4.33$ & $717.4$ & $\sim0.00042$\\
+2.309 & $\ln d$ & $1.065$ & $1.802$ & --- & $0.1404$ & $28.86$ & $\sim0.00042$\\
+2.309 & $2\ln d$ (fixed slope) & $0.583$ & $2.000$ & --- & $0.4107$ & $75.57$ & $\sim0.00042$\\
+2.309 & Free power & $13.836$ & $-13.792$ & $-0.210$ & $0.004973$ & $5.131$ & $0.500$\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item[$\sigma/J=6$, $d=4$--$10$.] All four flexible fixed forms survive, with $p=0.161$--$0.800$. The free-power estimate is $\hat\chi=0.450$ with a $95\%$ bootstrap interval $[-0.075,0.960]$. The fixed diffusive slope gives $p=0.0033$. Including $d=1$--$3$ changes the fixed-form tests, and restricting to $d=7$--$10$ again leaves all four flexible forms compatible.
+\item[$\sigma/J=4$, $d=4$--$16$.] The log law has $b=2.448\pm0.062$ and $p=0.111$. The cube-root, square-root and linear laws each reach the bootstrap probability floor $1/2401$. At $d=7$--$16$ the log law still survives ($p=0.052$) and the other three still fail at $0.0125$. Starting at $d=1$ excludes the log law too ($p=0.00125$). The free-power estimate is $-0.090$ with interval $[-0.240,0.065]$.
+\item[$\sigma/J=3$, $d=4$--$19$.] All fixed laws reach the bootstrap floor. The fitted log slope is $2.005\pm0.025$, but the residuals fail the goodness-of-fit test. The negative free exponent, $-0.245$ with interval $[-0.325,-0.170]$, captures stronger downward curvature on this window; its $p$ is $0.274$. The fixed-law exclusions persist starting at $d=7$.
+\item[$\sigma/J=2.309$, $d=4$--$26$.] All fixed laws reach the bootstrap floor, including the log law with $b=1.802\pm0.028$. Starting at $d=7$ still excludes them. The free estimate is $-0.210$ with interval $[-0.290,-0.135]$; its $p$ is $0.500$ with the $5\%$ covariance shrinkage, $0.578$ with $10\%$ and $0.0025$ without shrinkage.
+\end{itemize}
+The four-way fixed-shape classifications on the primary windows are unchanged when $0\%$ or $10\%$ shrinkage is used. The intervals for $\chi$ are percentile intervals, conditional on the specified patch, distances and covariance estimate. A negative fitted $\chi$ describes curvature over the finite window.
+
+\smallskip\noindent\textbf{(f) Curve shape against the Brownian-bridge law.} The collapse variable is $x=(\ln(JT)-a)/\sqrt d$ with the fitted half-time intercept $a$. The overlay is $F(z_{1/2}x/b)$ with the fitted half-time slope $b$, where $F$ is the bridge CDF supplied in EXP1,
+\[
+ F(z)=\sum_{j\in\Z}(1-4j^2z^2)\,\ee^{-2j^2z^2}. \tag{1}
+\]
+Its three quartile locations are $1.054930$, $1.223488$ and $1.420467$, which give the width ratio $r_F=1.168611$ under any common affine log-time rescaling. With $w_-=y_{1/2}-y_{1/4}$ and $w_+=y_{3/4}-y_{1/2}$ (all $y_f=\ln(JT_f(d))$), collapse was tested through the two quartile widths: for a collapsed family $w_\pm/d^\chi$ are independent of $d$, and each width was tested across distances with the bootstrap covariance. This is a necessary shape check over the central half of the rise. The contrast $w_+-r_Fw_-$ was tested, and each width was tested against the median-fitted bridge overlay. The strict joint-limit normalization has zero intercept and $b=1.412762\ln(\sigma/J)$. Each entry below is the pair of $p$-values for the lower and the upper width ($w_-/w_+$).
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{lcccc}
+$\sigma/J$ & constant widths & $d^{1/3}$ & $d^{1/2}$ & $d$\\\hline
+6 & $0.091/0.020$ & $0.032/0.384$ & $0.0029/0.081$ & $\sim0.00042/\sim0.00042$\\
+4 & $0.852/0.069$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$\\
+3 & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$\\
+2.309 & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042/\sim0.00042$
+\end{tabular}\end{center}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}
+$\sigma/J$ & bridge width ratio ($p$) & median-fitted bridge ($w_-/w_+$) & strict bridge median ($p$)\\\hline
+6 & $0.032$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042$\\
+4 & $0.303$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042$\\
+3 & $\sim0.00042$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042$\\
+2.309 & $0.056$ & $\sim0.00042/\sim0.00042$ & $\sim0.00042$
+\end{tabular}\end{center}
+At the threshold $0.01$ at least one width fails the square-root collapse test in every cell. Each median-fitted bridge width is rejected at the bootstrap floor in all four cells; the width ratio by itself has less discriminatory power. The cell $\sigma/J=4$ has approximately constant log-time widths ($p=0.852$ and $0.069$), consistent with a translation of the central part of the rise along the log-time axis. The median-fitted Brownian-bridge curve therefore fails the quartile-width tests at all four disorders.
+
+\smallskip\noindent\textbf{(g) Patch-size comparisons (paired, same central disorder).} The three tables give, for the small and the large patch, the mean of the stated observable, the paired difference (large minus small) with its paired bootstrap error, and the paired shift of the half-time $\ln(JT_{1/2})$ where it was computed. Here return is the population at $o$, escape10 is $P_{10}$ and the rows $d$ are $Q_d(\infty)$.
+\smallskip
+
+\centerline{\small Sides 33 and 45, 192 paired fields ($\sigma/J=6$)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{lcccc}
+obs./$d$ & small & large & large minus small & $\Delta\ln(JT_{1/2})$\\\hline
+return & 0.40777 & 0.40826 & $0.000484\pm0.00047$ & ---\\
+escape10 & 0.0019664 & 0.001448 & $-0.000518\pm0.00068$ & ---\\
+1 & 0.22373 & 0.22349 & $-0.000235\pm0.00026$ & $-0.002\pm0.002$\\
+5 & 0.013049 & 0.01282 & $-0.00023\pm0.00031$ & $-0.035\pm0.051$\\
+10 & 0.0007558 & 0.00064528 & $-0.000111\pm0.00018$ & $-0.567\pm0.541$\\
+11 & 0.00050599 & 0.00039779 & $-0.000108\pm0.00017$ & $-0.741\pm0.576$\\
+12 & 0.00024331 & 0.00022914 & $-1.42\cdot10^{-5}\pm6.6\cdot10^{-5}$ & $-0.703\pm0.610$
+\end{tabular}\end{center}
+\centerline{\small Sides 65 and 81, 40 paired fields ($\sigma/J=2.309$)}
+\begin{center}\small\begin{tabular}{lcccc}
+obs./$d$ & small & large & large minus small & $\Delta\ln(JT_{1/2})$\\\hline
+return & 0.052041 & 0.051454 & $-0.000586\pm0.00027$ & ---\\
+escape10 & 0.39696 & 0.41594 & $0.01898\pm0.0028$ & ---\\
+1 & 0.44124 & 0.44237 & $0.001136\pm0.00028$ & $0.004\pm0.001$\\
+5 & 0.24987 & 0.25597 & $0.006099\pm0.0011$ & $0.056\pm0.010$\\
+10 & 0.14504 & 0.15439 & $0.009348\pm0.0013$ & $0.128\pm0.018$\\
+11 & 0.13101 & 0.14075 & $0.009742\pm0.0013$ & $0.138\pm0.018$\\
+12 & 0.11811 & 0.12825 & $0.01013\pm0.0013$ & $0.153\pm0.019$\\
+16 & 0.079099 & 0.0905 & $0.0114\pm0.0013$ & $0.215\pm0.022$\\
+20 & 0.05127 & 0.063571 & $0.0123\pm0.0012$ & $0.273\pm0.029$\\
+26 & 0.022568 & 0.036392 & $0.01382\pm0.0011$ & $0.349\pm0.057$
+\end{tabular}\end{center}
+\centerline{\small Sides 81 and 91, 12 paired fields ($\sigma/J=2.309$; diagonal ensemble only)}
+\begin{center}\small\begin{tabular}{lccc}
+obs./$d$ & small & large & large minus small\\\hline
+return & 0.065681 & 0.065399 & $-0.000282\pm0.00025$\\
+escape10 & 0.41508 & 0.42486 & $0.009773\pm0.0035$\\
+1 & 0.43455 & 0.43499 & $0.000442\pm0.00031$\\
+5 & 0.25312 & 0.25563 & $0.002505\pm0.0013$\\
+10 & 0.15373 & 0.15746 & $0.003732\pm0.0016$\\
+11 & 0.13996 & 0.14398 & $0.004014\pm0.0017$\\
+12 & 0.12762 & 0.1319 & $0.004272\pm0.0017$\\
+16 & 0.089464 & 0.094646 & $0.005182\pm0.0016$\\
+20 & 0.062521 & 0.06811 & $0.005589\pm0.0016$\\
+26 & 0.03575 & 0.041557 & $0.005807\pm0.0016$
+\end{tabular}\end{center}
+At $\sigma/J=6$ the side-45 repeat has margin 10. For $d=1$--$5$ the absolute paired plateau shifts plus one paired standard error are smaller than the primary cell's one-standard-error bars. At $d=8,9$ the point shifts are smaller than the primary errors, with paired uncertainty comparable to or larger than those errors. At $d=10$ the shift is $-1.11(1.78)\times10^{-4}$, against the primary standard error $8.1\times10^{-5}$. The check leaves the outermost fitted distances unresolved for volume effects, even though their sampling precision meets the cutoff.
+
+At $\sigma/J=2.309$ the 40 matched side-65 and side-81 fields show that the plateau rises by $24.0\%$ at $d=20$ and $61.3\%$ at $d=26$, with paired errors of $2.3$ and $5.0$ percentage points when scaled by the side-65 means. The corresponding median log-time shifts are $+0.273\pm0.029$ and $+0.349\pm0.057$. On $d=4$--$20$, with unweighted fits on just these matched fields, the log slope rises from $1.693$ to $1.839$, a paired change of $0.146\pm0.014$. The fitted time law is sensitive to the artificial boundary.
+
+The side-91 repeat, with margin 19 at $d=26$, used the first 12 matched benchmark fields. Relative to their side-81 means, $Q_{20}(\infty)$ rises by $8.9\%$ with a paired error of $2.5$ percentage points and $Q_{26}(\infty)$ by $16.2\%$ with an error of $4.3$ points. The absolute shifts $0.00559\pm0.00155$ and $0.00581\pm0.00156$ exceed the primary sampling errors at both distances. The benchmark plateau still changes materially beyond side 81.
+\end{statement}
+\begin{remark}
+\textbf{Dominant gaps.} For the field-by-field dominant gap, EXP1 uses the exact gap of the off-diagonal pair maximizing $\abs{2(G_d)_{ij}}$ (before gap binning), weighted by the field's own $Q_d(\infty)$. Columns: plateau standard error (SE); largest-field share (share); effective sample size (ESS); quantiles of the weighted dominant gap; dominant pair negative (neg.); mean dominant $\abs{w}/Q$. The largest-field share is $\max_sQ_{d,s}/\sum_sQ_{d,s}$ and the effective sample size is $(\sum_sQ_{d,s})^2/\sum_sQ_{d,s}^2$, with the field as the independent unit. The mean dominant $\abs{w}/Q$ uses plateau weights and the same factor-of-two weight as the spectrum.
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{cccccccc}
+$\sigma/J$ & $d$ & SE & share & ESS & gap $\log_{10}$ (10, 50, 90\%) & neg. & $\abs{w}/Q$\\\hline
+6 & 1 & 1.4\% & 0.2\% & 847.0 & $-1.27,\, -0.11,\, 0.40$ & 100\% & 0.27\\
+6 & 5 & 3.9\% & 1.5\% & 377.8 & $-2.93,\, -1.68,\, -0.98$ & 100\% & 0.46\\
+6 & 10 & 8.7\% & 3.8\% & 109.3 & $-3.58,\, -2.55,\, -1.69$ & 100\% & 0.67\\
+6 & 12 & 13.1\% & 5.4\% & 55.3 & $-3.72,\, -2.83,\, -1.80$ & 100\% & 0.75\\
+4 & 1 & 1.4\% & 0.3\% & 457.6 & $-1.62,\, -0.24,\, 0.38$ & 100\% & 0.14\\
+4 & 5 & 2.9\% & 0.7\% & 337.2 & $-2.90,\, -1.83,\, -1.06$ & 100\% & 0.23\\
+4 & 10 & 4.6\% & 1.6\% & 226.3 & $-3.56,\, -2.47,\, -1.66$ & 100\% & 0.35\\
+4 & 16 & 7.1\% & 2.8\% & 134.1 & $-3.89,\, -2.78,\, -2.15$ & 100\% & 0.51\\
+3 & 1 & 1.5\% & 0.5\% & 226.4 & $-1.95,\, -0.29,\, 0.31$ & 100\% & 0.08\\
+3 & 5 & 3.0\% & 0.7\% & 198.7 & $-2.93,\, -2.03,\, -1.31$ & 100\% & 0.11\\
+3 & 10 & 3.9\% & 0.9\% & 182.5 & $-3.41,\, -2.48,\, -1.82$ & 100\% & 0.15\\
+3 & 19 & 4.9\% & 1.5\% & 160.5 & $-3.73,\, -2.87,\, -2.30$ & 100\% & 0.24\\
+2.309 & 1 & 1.6\% & 2.7\% & 39.6 & $-2.46,\, -0.59,\, 0.25$ & 100\% & 0.03\\
+2.309 & 5 & 4.1\% & 3.2\% & 37.5 & $-3.20,\, -2.12,\, -1.20$ & 100\% & 0.05\\
+2.309 & 10 & 5.1\% & 3.6\% & 36.2 & $-3.46,\, -2.62,\, -1.82$ & 100\% & 0.05\\
+2.309 & 26 & 6.6\% & 4.4\% & 34.0 & $-4.21,\, -3.27,\, -2.24$ & 100\% & 0.08\\
+\end{tabular}\end{center}
+At $\sigma/J=6$ the median dominant gap shifts from $10^{-1.47}J$ at $d=4$ to $10^{-2.55}J$ at $d=10$. At the respective last precise distances the mean magnitude of the dominant pair divided by the ensemble plateau is $0.67$, $0.51$, $0.24$ and $0.075$ in descending order of disorder. The broad range of pair weights at the benchmark makes the full signed sum particularly important.
+\end{remark}
+\begin{remark}
+\textbf{Scope.} All numbers are sampled and conditional on the fields drawn and on the finite open patch specified in (a); the stated errors are bootstrap standard errors conditional on these fields and this patch. In particular a small error estimate can miss rare fields that would materially change a far-tail mean. The data are not evidence for a lattice statement or for fixed-disorder asymptotics. The measured weak-disorder tail depends on the boundary and the patch margin: at $\sigma/J=2.309$, going from side 65 to side 81 raises the plateau at $d=26$ by $61.3\%$ and moves the median log-time by $+0.349\pm0.057$, going from side 81 to side 91 raises it by $16.2\%$ on 12 fields, and the fitted log slope on $d=4$--$20$ changes from $1.693$ to $1.839$. The benchmark cell $\sigma/J=2.309$, with 40 fields, therefore does not give a patch-independent plateau or time law. At $\sigma/J=6$ the size check leaves the outermost fitted distances unresolved for volume effects. The tests refer to the measured patch and distances; correlation between distances, finite-volume changes and the choice of the lower fit cutoff matter for interpreting them. The negative fitted $\chi$ describes curvature over a finite window only. The fixed-form classifications are four-way selections among the candidates on the primary windows; they do not identify an asymptotic law, and at $\sigma/J=6$ the four flexible forms cannot be distinguished. EXP1 concludes that the sampled squares separate several finite-distance forms that the earlier strips could not separate, that the amount of curvature varies across disorders, and that matching the median law does not ensure the bridge curve's shape; EXP1 describes the data as establishing finite-square crossing behaviour and plateaux on the measured ranges only (here: values sampled on these patches), and says that extrapolating to fixed-disorder asymptotics would require extending both the distance range and the paired size checks. The report was not refereed.
+\end{remark}
+\begin{remark}
+\textbf{Check.} Comparison with the earlier periodic references (\nref{s-numerics}, REPORT2): at $\sigma/J=6$ and $4$ the open-square $P_{10}$ agrees with the periodic side-47 value to about one combined standard error; at $\sigma/J=2.309$ the open side-81 value $0.416(21)$ is above the periodic side-47 value $0.333(10)$, and the earlier periodic series reaches $0.393(5)$ at side 75, so the open and the periodic values differ at these sizes and neither family is a statement about the limit of large patches. The earlier finite-strip experiment (\nref{g-strip}) used importance sampling at much stronger disorder and had an effective sample size of $1.85$ in its farthest cell; EXP1 uses ordinary samples on square patches. EXP1 cites explicitly only the strip experiment and the periodic size series; it makes no separate numerical comparison with the statements of \nref{w-crossing} and \nref{w-window}, although the distance laws fitted in (e) are candidates for the time law those nodes concern; for this reason the node does not list them as dependencies, the statement above citing no node. Numerical checks reported in EXP1: an unbinned audit on four independent $15\times15$ fields, six distances and ten times has maximum difference $4.97\cdot10^{-4}$ between the binned and unbinned mean fractions; doubling the gap-bin spacing moves any reported log crossing by at most $3.91\cdot10^{-4}$ and doubling the log-time step by at most $1.36\cdot10^{-3}$; all mean curves have one upward crossing of each target and all bootstrap draws have an observed first crossing; the independent Gram diagonal and site-diagonal calculations agree to $1.1\cdot10^{-14}$ in relative error; the largest relative $T=0$ sum-rule residual is $6.43\cdot10^{-13}$; the dense and band LAPACK drivers agree to $1.49\cdot10^{-13}$ in absolute population on a side-65 diagonal comparison. For $T\ge10^8/J$ each field's finite-spectrum remainder was bounded by $\sum_{i<j}2\abs{(G_d)_{ij}}\min(1,1/(10^8\abs{E_j-E_i}/J))$; averaged and divided by the ensemble plateau this is at most $4.39\cdot10^{-5}$ over all primary distances, and the largest observed $\abs{f_d(T)-1}$ on the primary curves is $7.03\cdot10^{-6}$ at $JT=10^8$ and $1.35\cdot10^{-7}$ at $JT=10^{10}$. These checks concern the numerical implementation (identities and discretization), not the sampling error or the patch dependence.
+\end{remark}

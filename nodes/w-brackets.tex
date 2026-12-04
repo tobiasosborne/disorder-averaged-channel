@@ -1,0 +1,76 @@
+\nodehead{w-brackets}{Spatial inverse-rate brackets at fixed disorder}{accepted}{\nref{s-remainder}, \nref{s-rate}, \nref{s-cesaro}, \nref{g-bounds}, \nref{k-weak-tail}, dictionary}
+\units{$\sigma$-units (energies in units of $\sigma$; the plateau $Q_d(\infty)$ is dimensionless; the time bound in part (c) is for the dimensionless $JT$)}
+\provenance{REPORT9 page one (lines 30--36), \S6.1--6.6, displays (2), (6)--(9)}{REVIEW9 Claim C (line 5) and \S6 (lines 84--96): ``Correct as written''; the reviewer's remark (line 86) that REPORT8 F3 explains the scalar moment loss but does not evaluate the fixed-disorder base}{the referee's independent exact check verifies the rank-one deletion identity and the buffer separation on an interior segment (\texttt{review9\_scratch/check\_identities.py}, \texttt{.out}); no sampling}
+\begin{statement}
+Let $0<h\le e^{-6}$ be fixed, $\ell=\log(1/h)$, $M=1/\sqrt{2\pi}$, and for integers $d\ge2$ let $Q_d(\infty)$ be the half-plane plateau on the infinite lattice. Let $r_-=\liminf_{d\to\infty}-d^{-1}\log Q_d(\infty)$ and $r_+=\limsup_{d\to\infty}-d^{-1}\log Q_d(\infty)$.
+
+(a) \emph{Brackets.} With the bases $b_\pm(h)$ below,
+\[
+ -\log b_+(h)\le r_-\le r_+\le-\log b_-(h). \tag{1}
+\]
+Here, with $a=eh(1+2M\ell)$ ($a<0.04$),
+\[
+ b_+=\frac{2a}{1-2a+\sqrt{1-4a}}, \tag{2}
+\]
+$b_+\le6h\ell$, $b_+/(h\ell)\to2eM$ as $h\downarrow0$ (also $b_+/a<1.09$ and $b_+/(h\ell)<2.87$), and
+\[
+ b_-=\mathcal A_h(\eta)^2\,2cMh\ell\,\exp[-2h^{2-2c}-4\epsilon], \tag{3}
+\]
+with $c=\tfrac12-1/\sqrt\ell$, $\eta=h^2e^{\sqrt\ell}$, $\epsilon=e^{-\sqrt\ell/2}$ and $\mathcal A_h(\eta)=\E\,g^2/(\abs g+\eta+4h^2/\eta)^2$, $g\sim N(0,1)$. One has $b_-\ge10^{-5}h\ell$ (the referee gets $>5\times10^{-5}h\ell$), $b_-/(h\ell)\to M$ as $h\downarrow0$, and, with $\varsigma=\eta+4h^2/\eta$, $\mathcal A_h(\eta)\ge(1-2M\sqrt\varsigma)/(1+\sqrt\varsigma)^2$.
+
+(b) \emph{Consequences.} Both inverse rates equal $\ell-\log\ell+O(1)$, with additive error between $-\log6$ and $\log10^5$ throughout $0<h\le e^{-6}$;
+\[
+ \frac{r_+}{r_-}\le1+\frac{\log(6\cdot10^5)}{\ell-\log\ell-\log6},\qquad
+ \limsup_{h\downarrow0}(r_+-r_-)\le\log(2e). \tag{4}
+\]
+Neither inequality exchanges the order of the spatial and disorder limits.
+
+(c) \emph{Time.} For each $0<f<1$, with $T_f(d)$ the first crossing of the fraction $f$ for the half-plane, $\limsup_{d\to\infty}d^{-1}\log(JT_f(d))\le-\log b_-$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The upper base: $r_-\ge-\log b_+$ with $b_+$ as in (2).
+\pf Take $s=1-1/\ell$ and $a=eh(1+2M\ell)$; thus $c_sh^s\le a<0.04$ (\nref{s-remainder}). Weight all walks by $e^{\theta x_1}$. The unrestricted sum over length $m$ is $[a(2+2\cosh\theta)]^m$. On an axial half-plane the unweighted tail therefore has the additional bound $e^{-\theta d}/[1-a(2+2\cosh\theta)]$ at every positive $\theta$ with denominator positive. Use REPORT2 \S4.1 (\nref{s-rate}) with the half-plane site projection, choosing the energy cutoff $4h+\sqrt{2\theta d}$. Letting $\theta$ increase to its endpoint gives $r_-\ge-\log b_+$ with $b_+$ as in (2). In particular $b_+\le6h\ell$ and $b_+/(h\ell)\to2eM$. This is the scalar-walk side of the estimate; REPORT8 F3 and REVIEW8 F3 (\nref{k-weak-tail}) explain its constant loss. The referee: $a=e^{1-\ell}(1+2M\ell)<.04$ because it decreases on $\ell\ge6$; the \nref{s-rate} (1) proof works with this half-plane projection and gives $O_{h,\theta}((1+\sqrt d)e^{-\theta d})$, hence $r_-\ge\theta$ for each admissible tilt; solving $a(2+b+b^{-1})=1$ gives the limiting $b=e^{-\theta}$ in (2); $b_+/a<1.09$ for $a<.04$, so $b_+/(h\ell)\le1.09e(1/6+2M)<2.87<6$; as $h\downarrow0$, $b_+\sim a\sim2eMh\ell$; REPORT8 F3 explains the scalar moment loss, $e/2$ relative to the iterated-limit bulk coefficient $4M$, but does not evaluate the fixed-disorder base.
+\step{1}{2} A reverse inequality for deleting buffer sites.
+\pf It holds on every finite induced patch, for any $h>0$, $\eta>0$, at $z=\ii\eta$. If $j$ is distinct from both endpoints and $G'$ denotes the resolvent with $j$ deleted, then, conditional on all other potentials,
+\[
+ \E_j\abs{G_{0x}}^2\ge\mathcal A_h(\eta)\abs{G'_{0x}}^2,\qquad
+ \mathcal A_h(\eta)=\E\frac{g^2}{(\abs g+\eta+4h^2/\eta)^2},\quad g\sim N(0,1). \tag{5}
+\]
+Indeed $G_{0x}=G'_{0x}+c'/(v_j-\zeta)$ with $\abs\zeta\le\eta+4h^2/\eta$, by Schur complementation, $\|G'\|\le1/\eta$, and the squared norm of the coupling vector at most $4h^2$. Replace the squared denominator by its upper bound. The numerator is $\abs{G'_{0x}v_j+c'-\zeta G'_{0x}}^2$; its linear term integrates to zero against the remaining even weight. This argument also covers $G'_{0x}=0$. Delete the two rows immediately above and below the segment and its two end neighbours in the axial direction, a total of $2d+4$ sites (only the $d+1$ sites directly above or below are needed in each row). Iterating (5) lower bounds the expected squared resolvent by $\mathcal A_h(\eta)^{2d+4}$ times that of the isolated path. No restriction is placed on other disorder variables. The referee: if the real column of couplings to $j$ is $\mathsf b$, the inverse on the remaining block changes by $(G'\mathsf b)(\mathsf b^tG')/(v_j-\zeta)$ with $\zeta=\ii\eta+\mathsf b^tG'\mathsf b$ (a transpose, since the resolvent is complex symmetric); with $\alpha=G'_{0x}$ and $\beta'=c'-\zeta\alpha$ the numerator is $\abs{\alpha v_j+\beta'}^2$; replacing the denominator by $(\abs{v_j}+\eta+4h^2/\eta)^2$ leaves an even Gaussian-weighted measure, so the $2v_j\re(\alpha\bar\beta')$ term vanishes and the nonnegative constant term may be dropped; the buffer consists of the $2(d+1)$ sites directly above or below the segment and its two external axial neighbours, which in the chosen patch are distinct and exhaust the external nearest neighbours, so that iteration isolates the segment.
+\step{1}{3} A path box.
+\pf On the isolated path choose $c=\tfrac12-1/\sqrt\ell$, $\eta=h^2e^{\sqrt\ell}$, $\epsilon=e^{-\sqrt\ell/2}$. Parametrize a set of its physical potentials by a real solution at energy zero with $u_{-1}=0$, $u_0=1$ and
+\[
+ u_i=\pm e^{s_i},\quad0\le s_i\le c\ell\ (1\le i\le d+1),\qquad
+ v_i=h(u_{i+1}+u_{i-1})/u_i\ (0\le i\le d).
+\]
+The final value $u_{d+1}$ is free. There is no imposed eigenvalue. Forward recurrence uniquely reconstructs every $u_i$, so all sign sheets are disjoint up to boundaries. The absolute Jacobian from the $s_i$'s to the potentials is triangular with product $h^{d+1}\abs{u_{d+1}}\ge h^{d+1}$. Since $\abs{v_i}\le2h^{1-c}$, the Gaussian probability of this set is at least
+\[
+ [\,2cMh\ell\,e^{-2h^{2-2c}}\,]^{d+1}. \tag{6}
+\]
+Integration over a full interval of log amplitudes at every site provides the $\ell$ in this bound. The referee: the sheets are disjoint since $u_{i+1}=(v_i/h)u_i-u_{i-1}$ with the given initial data; the diagonal derivatives of $v_i$ with respect to $s_{i+1}$ are $hu_{i+1}/u_i$, so their absolute product telescopes to $h^{d+1}\abs{u_{d+1}}$; each $\abs{u_i}$ lies between $1$ and $h^{-c}$ for $i\ge0$, giving the bound on the detunings and the lower Gaussian density entering (6); the last amplitude is a free endpoint of the recurrence rather than a boundary eigenvalue condition.
+\step{1}{4} A positive-width recurrence.
+\pf On every one of these paths let $U_{-1}=0$, $U_0=1$ be the forward solution at $\ii\eta$ at the same physical potentials, and write $z_i=U_i/u_i$ for $i\ge0$. Put $I_{-1}=0$ and $I_i=u_iu_{i+1}(z_{i+1}-z_i)$. Subtraction of the two recurrences gives
+\[
+ I_i=I_{i-1}-\ii(\eta/h)u_i^2z_i,\qquad z_{i+1}=z_i+I_i/(u_iu_{i+1}), \tag{7}
+\]
+where $\ii=\sqrt{-1}$. The coefficients obey $(\eta/h)u_i^2\le\epsilon^2$ and $\abs{1/(u_iu_{i+1})}\le1$. Thus the maximum norm of $(z_{i+1},I_i/\epsilon)$ grows by at most $1+\epsilon+\epsilon^2\le e^{2\epsilon}$ per step, starting at norm one. The determinant recurrence gives $\abs{\det(H_{\rm path}-\ii\eta)}=h^{d+1}\abs{U_{d+1}}$, while the absolute endpoint cofactor is $h^d$. Consequently
+\[
+ \abs{G^{\rm path}_{0d}(\ii\eta)}^2\ge h^{2c-2}e^{-4\epsilon(d+1)} \tag{8}
+\]
+throughout (6). This deterministic inequality at \emph{positive} resolution continues to hold as $d\to\infty$ with $h$ fixed. The referee: subtracting the real and shifted recurrences gives the stated current difference, including the negative imaginary term; since $(\eta/h)h^{-2c}=\epsilon^2$, writing the current in units $\epsilon$ gives the two max-norm bounds $1+\epsilon$ for its update and $1+\epsilon+\epsilon^2$ for the log-ratio variable update; starting from $z_0=1$, $I_{-1}=0$ gives $\abs{U_{d+1}}\le h^{-c}e^{2\epsilon(d+1)}$; the determinant equals $h^{d+1}U_{d+1}$ up to sign and the end-to-end cofactor has modulus $h^d$, and their ratio squared yields (8).
+\step{1}{5} The plateau floor on a patch and the bound $b_-$.
+\pf On an $N$-site patch the spectral expansion and Cauchy--Schwarz give $\sum_jb_j^2\ge(\eta^2/N)\abs{G_{0x}(\ii\eta)}^2$ sample by sample. Combining steps $\langle1\rangle2$ to $\langle1\rangle4$ gives the full-patch plateau floor
+\[
+ \Pi^{\rm patch}_{(d,0),0}\ \ge\ \frac{\eta^2h^{2c-2}\mathcal A_h(\eta)^2}{N}\,b_-^{d+1}, \tag{9}
+\]
+with $b_-$ as in (3). In the full range here $c>.09$, $\epsilon<.30$, $\eta+4h^2/\eta<.35$, and $\mathcal A_h(\eta)\ge2\rho(2)/(1+.35)^2>1/20$ by restricting to $1\le\abs g\le2$. These bounds give $b_-\ge10^{-5}h\ell$. As $h\downarrow0$, dominated convergence in (5) gives $\mathcal A_h(\eta)\to1$ and hence $b_-/(h\ell)\to M$. For an explicit estimate, putting $\varsigma=\eta+4h^2/\eta$, one has $\mathcal A_h(\eta)\ge(1-2M\sqrt\varsigma)/(1+\sqrt\varsigma)^2$ by cutting at $\abs g=\sqrt\varsigma$. The referee: $\abs{G_{0x}}^2\le(N/\eta^2)\sum_jb_j^2$ almost surely from $\abs{E_j-\ii\eta}^{-2}\le\eta^{-2}$; with the buffer power $2d+4$ and the event and recurrence powers $d+1$ this yields (9), leaving $\mathcal A_h(\eta)^2$ in the prefactor; for $\ell\ge6$, $c>.09$, $\epsilon<.30$ and $\varsigma=e^{-2\ell+\sqrt\ell}+4e^{-\sqrt\ell}<.35$; $h^{2-2c}=e^{-\ell-2\sqrt\ell}\le e^{-6}$, so the printed constants give $b_-/(h\ell)>5\times10^{-5}$, more than needed; the explicit estimate follows by restricting to $\abs g\ge\sqrt\varsigma$, whose complement has probability at most $2M\sqrt\varsigma$.
+\step{1}{6} The lattice, (1), (4) and the time bound.
+\pf For the lattice choose $L=100(d+1)$ and use (9) in the centered open square. In \nref{s-remainder} (6) take $s=1/2$, $D_L\le4(6\sqrt h)^L/(1-6\sqrt h)$, $X\le1+4(2\sqrt h)/(1-6\sqrt h)$, and the energy cutoff $4h+\sqrt{2L\ell}$. For fixed $h$ the two errors have inverse rates at least $100\ell$ and $50(\ell/2-\log6)$ per unit $d$. Both strictly exceed $\ell-\log\ell+\log10^5$ for $\ell\ge6$. The dimension factor in (9) is polynomial in $d$. Hence subtraction of the volume error preserves its exponential rate in the lattice axial plateau, and the half-plane contains that site. This proves $r_+\le-\log b_-$, and with step $\langle1\rangle1$ the bracket (1). In particular (4) holds. For time, at fixed $0<h\le e^{-6}$, division of the absolute Ces\`aro error from REPORT7 \S5.2 (\nref{g-bounds}) by (9) with this volume comparison also gives $\limsup_dd^{-1}\log(JT_f(d))\le-\log b_-$ for each $0<f<1$. The same absolute error applies to the half-plane by finite-box truncation and the finite-patch eigenvalue-spacing estimate uniform over site projections in REPORT2 \S6 (\nref{s-cesaro}). The referee: at $L=100(d+1)$ the two errors in \nref{s-remainder} (6) have the printed rates up to polynomial factors, each exceeding $\ell-\log\ell+\log10^5$ already at $\ell=6$ with margin increasing; subtracting these errors leaves $Q_d(\infty)\ge C_hd^{-2}b_-^d$ for large $d$, with $C_h>0$, from which the rate and ratio claims follow, including the limiting upper bound $\log(2e)$ on the difference of the two inverse rates; for time use the projection-uniform \nref{s-cesaro} (1) at $S=\sigma T=b_-^{-d}d^{17/2+\alpha}$ with $\alpha>0$, the relative error being $O_{h,\alpha}(d^{-\alpha})$ (the extra $d^2$ comes from the explicit patch floor); continuity and a positive plateau give a first crossing no later than this time for every fixed $f\in(0,1)$, and taking the log of $JT=hS$ gives the claimed coefficient; the uniform spacing argument applies in the entire disorder range.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Both inequalities of (4) are at fixed $h$ and do not exchange the order of the spatial and disorder limits. The bases are not sharp: the factor between $b_+$ and $b_-$ tends to $2e$. Existence of the rate, the sharp base and the power prefactor at fixed disorder are not proved (partial progress on the program item L3); see \nref{w-gluing} and \nref{w-conjectures}. The lower bound includes the cost of the sites adjoining the path in a full two-dimensional patch (the buffer of $2d+4$ sites in step $\langle1\rangle2$); it pays a constant per buffer site.
+
+\emph{Check.} The referee's independent exact rational computation verifies the rank-one deletion identity underlying (5) and the separation of the buffer on an interior segment; it does not verify the inequalities. The statement is for the infinite lattice; the small patches of the check are not evidence about it.
+\end{remark}

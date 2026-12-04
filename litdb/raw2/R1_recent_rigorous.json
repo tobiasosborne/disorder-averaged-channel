@@ -1,0 +1,739 @@
+{
+ "sector": "R1 — recent rigorous / mathematical physics (2022-2026)",
+ "entries": [
+  {
+   "id": "r1-dyson-tail-bounds",
+   "name": "Tail bounds for the Dyson series of random Schrödinger equations (no diagrams)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Controls the individual terms of the Duhamel/Dyson series of the random Schrödinger evolution on Z^d and R^d (d>=2) up to times lambda^{-2+eps} using the non-commutative Khintchine inequality and pointwise dispersive estimates, avoiding Feynman-diagram enumeration. Corollaries: frequency localisation and spatial delocalisation of approximate eigenfunctions (Schlag-Shubin-Wolff, T. Chen type), and Floquet states of time-periodic potentials.",
+   "computes": "tail bounds on Dyson-series terms (moments of the propagator); input to kinetic/diffusive limits",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^d and continuum R^d, d>=2; Floquet",
+   "rigor": "theorem",
+   "error_control": "High-probability tail bounds on the terms of the Dyson series, times up to lambda^{-2+eps}, d>=2; explicit formulas/constants not seen on abstract page (needs full paper).",
+   "cost": "elementary; no diagram enumeration",
+   "limitations": "Only up to lambda^{-2+eps}, i.e. kinetic scale, not diffusive scale lambda^{-2-kappa}; bounds on terms, not on the averaged channel itself.",
+   "refs": [
+    {
+     "authors": "A. Black, R. Drogin, F. Hernández",
+     "title": "Tail bounds for the Dyson series of random Schrödinger equations",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2502.02566",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract page fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a short-time (kinetic scale) error-controlled handle on the averaged propagator in 2D; building block of the 2506.06468 diffusive result.",
+   "related_ids": [
+    "r1-self-consistent-resolvent-diffusion"
+   ],
+   "keywords": [
+    "Dyson series",
+    "Khintchine",
+    "dispersive",
+    "lambda^{-2+eps}"
+   ]
+  },
+  {
+   "id": "r1-self-consistent-resolvent-diffusion",
+   "name": "Self-consistent-equation (random-matrix style) approach to quantum diffusion; lecture notes and block-model follow-ups",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Hernández and collaborators replace diagrammatic expansion by self-consistent equations for the resolvent R(z) plus new ell^p->ell^q resolvent bounds controlling recollisions. 2506.06468 (Black-Drogin-Hernández, already in raw2/T3): Anderson model on Z^d, d>=2, Gaussian noise, small coupling lambda; diffusive scaling limit for resolvent entries at Im z ~ lambda^{2+kappa_d}, kappa_d>0, with high probability; quantum diffusion only in a TIME-AVERAGED sense for the propagator; first such result for d=2; no explicit rate seen on abstract page; v2 corrected kappa_d in high d. 2511.04380 are lecture notes (Sorbonne PDE and Probability summer school June 2025) presenting a simplified self-contained version. Fu (2611.00598) applies the method to the block Anderson model on the torus (Z/LZ)^d, d>=2, with GOE blocks W^d x W^d: entrywise local law, spatial scaling limit for squared resolvent entries, time-averaged dynamical delocalisation for C(lambda+W/lambda)<=T<=lambda^{1+kappa^BA_d-delta}, spreading scale sqrt((lambda^3+lambda W)T), crossover at W~lambda^2.",
+   "computes": "resolvent entries / time-averaged quantum diffusion of propagator; localisation-length lower bounds",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model Z^d d>=2 (Gaussian); block Anderson model on torus",
+   "rigor": "theorem",
+   "error_control": "High-probability statements; time-averaged only; Im z ~ lambda^{2+kappa_d} (time scale ~ lambda^{-2-kappa_d}); no explicit error rate on abstract pages. Fu: explicit polynomial window for T.",
+   "cost": "polynomial in volume (block model)",
+   "limitations": "Gaussian disorder; time-averaged (not pointwise in t) diffusion; does not reach time lambda^{-2-kappa} for arbitrary kappa; no statement for non-Gaussian single-site laws on abstract; infinite-volume escape probability at fixed t not directly given.",
+   "refs": [
+    {
+     "authors": "F. Hernández",
+     "title": "Lecture notes on Quantum Diffusion and Random Matrix Theory",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2511.04380",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "co-developed with Black and Drogin"
+    },
+    {
+     "authors": "H. Fu",
+     "title": "Quantum Diffusion and the Block-Size Crossover in the Block Anderson Model",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2611.00598",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract page fetched; 117pp"
+    },
+    {
+     "authors": "A. Black, R. Drogin, F. Hernández",
+     "title": "Self-consistent equations and quantum diffusion for the Anderson model",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2506.06468",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract re-fetched this session; see sector summary"
+    }
+   ],
+   "relevance_to_escape_problem": "Best available rigorous 2D statement on the averaged dynamics (time-averaged diffusion at times lambda^{-2-kappa_2}), but only at weak coupling, Gaussian noise, and not as a pointwise-in-t error bound for the escape probability.",
+   "related_ids": [
+    "r1-dyson-tail-bounds"
+   ],
+   "keywords": [
+    "quantum diffusion",
+    "self-consistent equation",
+    "resolvent",
+    "d=2",
+    "block Anderson"
+   ]
+  },
+  {
+   "id": "r1-rbso-t-expansion",
+   "name": "T-expansion with coupling renormalisation for random block Schrödinger operators (d>=7)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Yang-Yin study H=V+lambda Psi on the d-torus, V iid W^d x W^d GUE blocks: block Anderson, Anderson orbital and Wegner orbital models. For d>=7, W>=L^eps and a lower bound on lambda they prove bulk-eigenvector delocalisation, QUE and a quantum-diffusion estimate for the Green's function, via the T-expansion/self-energy renormalisation of Yang-Yau-Yin plus a new 'coupling renormalisation'. Together with localisation at small lambda (arXiv 1608.02922) this gives a rigorous localisation-delocalisation transition.",
+   "computes": "Green's function quantum diffusion profile (T-matrix)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "random block Schrödinger operators d>=7",
+   "rigor": "theorem",
+   "error_control": "Local-law-type error with high probability, polynomial in L; explicit exponents in the paper only.",
+   "cost": "polynomial",
+   "limitations": "d>=7 and Gaussian (GUE) blocks; scalar Anderson model not covered.",
+   "refs": [
+    {
+     "authors": "F. Yang, J. Yin",
+     "title": "Delocalization of a general class of random block Schrödinger operators",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2501.08608",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Methodological template (T-expansion) for diffusion in the Anderson-type setting but dimension and block structure exclude the scalar 2D model.",
+   "related_ids": [
+    "r1-rbso-2d-localization-length"
+   ],
+   "keywords": [
+    "T-expansion",
+    "block Anderson",
+    "Wegner orbital",
+    "quantum diffusion"
+   ]
+  },
+  {
+   "id": "r1-rbso-2d-localization-length",
+   "name": "Delocalization/QUE and localization-length bounds for block Anderson / Wegner orbital models in d=1,2",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Truong-Yang-Yin: block Anderson and Wegner orbital models on the torus in d=1,2 with W>=L^delta, lambda >> W^{-d/2}. d=2: delocalisation and QUE of bulk eigenvectors; with the earlier localisation result for lambda << W^{-d/2} (1608.02922) this gives the transition at lambda ~ W^{-d/2}. d=1: localisation length at least of order (W lambda)^2 (believed but not proven sharp).",
+   "computes": "eigenvector delocalisation, localisation length bounds",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "block models on 2D and 1D torus",
+   "rigor": "theorem",
+   "error_control": "Lower bounds on localisation length; explicit scale W^{-d/2} for the transition.",
+   "cost": "polynomial",
+   "limitations": "Gaussian block structure; static eigenvector statements, no time-domain bound.",
+   "refs": [
+    {
+     "authors": "S. K. Truong, F. Yang, J. Yin",
+     "title": "On the localization length of finite-volume random block Schrödinger operators",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2503.11382",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest rigorous 2D delocalisation result for Anderson-like models, but only for blocks of growing size.",
+   "related_ids": [
+    "r1-rbso-t-expansion"
+   ],
+   "keywords": [
+    "localization length",
+    "d=2",
+    "block"
+   ]
+  },
+  {
+   "id": "r1-band-localization-W2",
+   "name": "Sharp localisation of 1D random band matrices at W^2 << n",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Drogin proves that for general n x n random band matrices with bandwidth W << n^{1/2}, eigenvectors are w.h.p. exponentially localised at scale W^2; together with Yau-Yin 2501.01718 and Erdős-Riabov 2506.06441 (delocalisation for W >> n^{1/2}) this establishes the conjectured localisation-delocalisation transition at W ~ sqrt(n) for a large class of models.",
+   "computes": "eigenvector localisation scale",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "1D random band matrices",
+   "rigor": "theorem",
+   "error_control": "Exponential decay at scale W^2 w.h.p.; abstract gives no further constants.",
+   "cost": "—",
+   "limitations": "1D only; static, not dynamical.",
+   "refs": [
+    {
+     "authors": "R. Drogin",
+     "title": "Localization of One-Dimensional Random Band Matrices",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2508.05802",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Sets the sharp 1D benchmark; no 2D analogue.",
+   "related_ids": [],
+   "keywords": [
+    "band matrices",
+    "W^2",
+    "localization"
+   ]
+  },
+  {
+   "id": "r1-pduc-bernoulli-localization",
+   "name": "Probabilistic discrete unique continuation for Anderson-Bernoulli localisation near the band edge (d>=2)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Localisation (spectral, via Fröhlich-Spencer / Bourgain-Kenig multiscale analysis) for Bernoulli potentials, where spectral averaging and Wegner estimates fail, by replacing them with quantitative (probabilistic) unique continuation. Ding-Smart: 2D near the bottom of the spectrum; Li-Zhang: 3D with a deterministic discrete UCP, Duke Math J. 171(2) 2022; Li: 2D large disorder outside finitely many energies (as reported in search results); Li-Liu-Zhang (Sept 2026): all dimensions d>=2 near the bottom, with a probabilistic discrete unique continuation principle proved by a bootstrap and adaptive revealing of the potential, solving a problem left open by Bourgain-Kenig.",
+   "computes": "static localisation (hence dynamical localisation consequences via standard MSA)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any (edge or large disorder)",
+   "systems": "Bernoulli Anderson model on Z^d, d>=2",
+   "rigor": "theorem",
+   "error_control": "Qualitative localisation near spectral edge; error constants not explicit in abstracts.",
+   "cost": "—",
+   "limitations": "Only band edge (or finitely many exceptional energies at large disorder); no result at fixed weak disorder in the bulk of the 2D band; no time-domain error bound.",
+   "refs": [
+    {
+     "authors": "J. Ding, C. K. Smart",
+     "title": "Localization near the edge for the Anderson Bernoulli model on the two dimensional lattice",
+     "venue": "Invent. Math. 219(2), 467-506",
+     "year": 2020,
+     "arxiv": "1809.09041",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen via search result"
+    },
+    {
+     "authors": "L. Li, L. Zhang",
+     "title": "Anderson-Bernoulli localization on the three-dimensional lattice and discrete unique continuation principle",
+     "venue": "Duke Math. J. 171(2)",
+     "year": 2022,
+     "arxiv": "1906.04350",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen via search result"
+    },
+    {
+     "authors": "L. Li",
+     "title": "Anderson-Bernoulli localization with large disorder on the 2D lattice",
+     "venue": "(arXiv)",
+     "year": 2020,
+     "arxiv": "2002.11580",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title as paraphrased from search result: Bernoulli model on Z^2 with large disorder, localisation outside a small neighbourhood of finitely many energies; exact title not seen"
+    },
+    {
+     "authors": "L. Li, S. Liu, L. Zhang",
+     "title": "Localization near the edge for the lattice Anderson-Bernoulli model on general dimension",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2609.30209",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract fetched"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous localisation exists in 2D only at the band edge or large disorder; weak-disorder bulk 2D localisation (needed for a localisation-based escape bound) remains open.",
+   "related_ids": [
+    "r1-hurtado-nonstationary"
+   ],
+   "keywords": [
+    "Anderson-Bernoulli",
+    "unique continuation",
+    "Ding-Smart"
+   ]
+  },
+  {
+   "id": "r1-hurtado-nonstationary",
+   "name": "Localisation for non-stationary Anderson models near band bottom (2D and 3D)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Hurtado drops the identical-distribution assumption of Ding-Smart: potentials need only a uniform bound on essential range and a uniform positive variance lower bound; recovers unique continuation and Wegner-type resonance estimates via Bernoulli decompositions on Z^2 (2405.10636, published CMP 2026 per Springer link s00220-026-05559-8 seen in search), and in 3D (2603.17810) using the Li-Zhang unique continuation theorem.",
+   "computes": "static localisation near the bottom of spectrum",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any (band bottom)",
+   "systems": "non-stationary random potentials on Z^2, Z^3",
+   "rigor": "theorem",
+   "error_control": "Qualitative; Wegner estimate polynomial.",
+   "cost": "—",
+   "limitations": "Only near spectral bottom.",
+   "refs": [
+    {
+     "authors": "O. Hurtado",
+     "title": "Localization and unique continuation for non-stationary Schrödinger operators on the 2D lattice",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2405.10636",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "O. Hurtado",
+     "title": "Localization for non-stationary Anderson models in three dimensions",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2603.17810",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant if disorder is spatially inhomogeneous.",
+   "related_ids": [
+    "r1-pduc-bernoulli-localization"
+   ],
+   "keywords": [
+    "non-stationary",
+    "Wegner"
+   ]
+  },
+  {
+   "id": "r1-singular-potentials-survey",
+   "name": "Survey: random Schrödinger operators with singular single-site distributions",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Kwan surveys localisation theory for Hölder-continuous distributions (quantitative Wegner + MSA) and Bernoulli-type atomic distributions (quantitative unique continuation replacing spectral averaging), lattice and continuum.",
+   "computes": "survey of static localisation methods",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice and continuum",
+   "rigor": "theorem",
+   "error_control": "none (survey)",
+   "cost": "—",
+   "limitations": "—",
+   "refs": [
+    {
+     "authors": "T. Kwan",
+     "title": "Random Schrödinger operator with singular potentials",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2511.03183",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Entry point to the literature on localisation without absolute continuity.",
+   "related_ids": [
+    "r1-pduc-bernoulli-localization"
+   ],
+   "keywords": [
+    "survey"
+   ]
+  },
+  {
+   "id": "r1-localization-landscape",
+   "name": "Localisation landscape / effective potential 1/u (Filoche-Mayboroda; Arnold-David-Filoche-Jerison-Mayboroda)",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "For L=-div A grad + V, the landscape u solving Lu=1 defines an effective potential 1/u whose wells host low-energy eigenfunctions and whose barriers give exponential decay; the domain decomposes into nearly independent subregions with global eigenfunctions exponentially close to subregion eigenfunctions. Predicts localisation sites and low-energy eigenvalues. A 2022 magnetic extension exists (arXiv 2210.02646, title 'Magnetic Schrödinger Operators' seen in result list, authors not seen).",
+   "computes": "eigenfunction localisation regions, eigenvalue counting (static)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any (low energy)",
+   "systems": "continuum and discrete elliptic operators with rough potential",
+   "rigor": "theorem",
+   "error_control": "Deterministic rigorous estimates for eigenfunctions in terms of u; no time-domain statement found; no search hit linking it to Schrödinger dynamics.",
+   "cost": "one linear solve",
+   "limitations": "Deterministic, low-energy; no probabilistic dynamical bound found in searches.",
+   "refs": [
+    {
+     "authors": "D. N. Arnold, G. David, M. Filoche, D. Jerison, S. Mayboroda",
+     "title": "Localization of eigenfunctions via an effective potential",
+     "venue": "Comm. PDE (2019)",
+     "year": 2019,
+     "arxiv": "1712.02419",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "Could give deterministic per-realisation confinement estimates; not an averaged-channel method.",
+   "related_ids": [],
+   "keywords": [
+    "landscape",
+    "effective potential"
+   ]
+  },
+  {
+   "id": "r1-validated-cocycle-gaps",
+   "name": "Computer-validated spectral gaps for quasi-periodic Schrödinger operators (Almost Mathieu, critical)",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Figueras-Puig prove, with interval arithmetic, that the first 8 gaps (omega=(sqrt5-1)/2) or 12 gaps (omega=e-2) of the critical Almost Mathieu operator are open, with rigorous gap-size bounds, via a dynamical approach (conjugating to a hyperbolic cocycle) and a spectral approach (validated eigenvalues of periodic approximants).",
+   "computes": "spectral gaps (static)",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "1D quasi-periodic Schrödinger operator (deterministic, not random)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Interval-arithmetic rigorous enclosures of gap edges.",
+   "cost": "modest",
+   "limitations": "Deterministic quasi-periodic, not random disorder; no dynamics.",
+   "refs": [
+    {
+     "authors": "J.-Ll. Figueras, J. Puig",
+     "title": "Computer Validation of Open Gaps for the Almost Mathieu Operator with Critical Coupling",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2410.18536",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Shows validated numerics is feasible for Schrödinger cocycles; no random 2D analogue found.",
+   "related_ids": [
+    "r1-validated-lyapunov"
+   ],
+   "keywords": [
+    "computer-assisted proof",
+    "interval arithmetic"
+   ]
+  },
+  {
+   "id": "r1-validated-lyapunov",
+   "name": "Rigorous enclosure of Lyapunov exponents of stochastic flows (computer-assisted)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Breden-Chu-Lamb-Rasmussen combine computer-assisted proofs, the adjoint method and ergodicity of diffusions to give certified upper and lower bounds on Lyapunov exponents of stochastic flows, without perturbative assumptions beyond hypoellipticity. Not for quantum random operators, but the same certified-enclosure paradigm could apply to Lyapunov exponents of random Schrödinger cocycles (1D).",
+   "computes": "certified Lyapunov exponent intervals",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "stochastic differential equations/flows",
+   "rigor": "rigorous-numerics",
+   "error_control": "Certified intervals for the Lyapunov exponent.",
+   "cost": "PDE solves with validation",
+   "limitations": "Stochastic flows, not quantum lattice systems.",
+   "refs": [
+    {
+     "authors": "M. Breden, H. Chu, J. S. W. Lamb, M. Rasmussen",
+     "title": "Rigorous enclosure of Lyapunov exponents of stochastic flows",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2411.07064",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Template only; no known certified 2D Anderson computation.",
+   "related_ids": [
+    "r1-validated-cocycle-gaps"
+   ],
+   "keywords": [
+    "certified numerics",
+    "Lyapunov"
+   ]
+  },
+  {
+   "id": "r1-finite-time-davies-random-matrix",
+   "name": "Finite-time Davies generator with explicit error bounds from ETH random-matrix model",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Chen-Brandão derive a finite-time version of Davies' generator, with explicit error bounds, for a system weakly coupled to a periodically refreshed bath of quasi-free fermions, modelling energy-basis operators as independent random matrices in a near-diagonal band. Gives quantum expanders at nearby eigenstates and a classical random walk on eigenstates. The randomness is in an ETH model of the operator, not static disorder in H.",
+   "computes": "reduced open-system dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "n/a",
+   "systems": "chaotic many-body system + bath; ETH random matrices",
+   "rigor": "theorem",
+   "error_control": "Explicit error bounds for finite-time Davies generator (constants in paper).",
+   "cost": "—",
+   "limitations": "Randomness is an ETH assumption; refreshed bath; not an average over disorder realisations of a unitary.",
+   "refs": [
+    {
+     "authors": "C.-F. Chen, F. G. S. L. Brandão",
+     "title": "Fast Thermalization from the Eigenstate Thermalization Hypothesis",
+     "venue": "arXiv preprint",
+     "year": 2021,
+     "arxiv": "2112.07646",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "v3 March 2023"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest rigorous 'random matrices -> Lindbladian with error bound' derivation, but different structure than E[U rho U^dag].",
+   "related_ids": [
+    "r1-davies-rigorous-bounds"
+   ],
+   "keywords": [
+    "Davies",
+    "ETH",
+    "error bounds"
+   ]
+  },
+  {
+   "id": "r1-davies-rigorous-bounds",
+   "name": "Rigorous error bounds for Redfield/Davies/coarse-grained master equations",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Mozgunov-Lidar place rigorous error bounds on the Redfield, Davies and coarse-grained (Lindblad-form) master equations, giving a completely positive master equation valid for arbitrary driving and small level spacing. Background for any claim that an averaged channel is approximately a Lindblad semigroup.",
+   "computes": "reduced dynamics of a system coupled to a bath",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak coupling",
+   "systems": "system-bath models",
+   "rigor": "theorem",
+   "error_control": "Rigorous error bounds on the three master equations (details in paper).",
+   "cost": "—",
+   "limitations": "System-bath, not disorder average.",
+   "refs": [
+    {
+     "authors": "E. Mozgunov, D. Lidar",
+     "title": "Completely positive master equation for arbitrary driving and small level spacing",
+     "venue": "Quantum 4, 227 (2020)",
+     "year": 2020,
+     "arxiv": "1908.01095",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title/venue seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "Only analogy; no rigorous Lindbladian-with-error-bound result for E[U rho U^dag] with static disorder was found.",
+   "related_ids": [
+    "r1-finite-time-davies-random-matrix"
+   ],
+   "keywords": [
+    "Redfield",
+    "Davies"
+   ]
+  },
+  {
+   "id": "r1-heavy-tail-1d-localization",
+   "name": "Localisation for 1D Anderson models with heavy tails (random matrix products)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Proof of localisation for 1D Anderson models with heavy-tailed disorder using uniform large-deviation estimates for random matrix products with multiscale analysis (arXiv 2505.09079; authors not seen in tool results).",
+   "computes": "static localisation 1D",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D Anderson, heavy tails",
+   "rigor": "theorem",
+   "error_control": "qualitative",
+   "cost": "—",
+   "limitations": "1D.",
+   "refs": [
+    {
+     "authors": "(authors not seen)",
+     "title": "Localization for heavy tailed Anderson models",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2505.09079",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title and abstract excerpt seen in search result only"
+    }
+   ],
+   "relevance_to_escape_problem": "Irrelevant to 2D except as a measure of recent progress on unbounded disorder.",
+   "related_ids": [],
+   "keywords": [
+    "heavy tails"
+   ]
+  },
+  {
+   "id": "r1-quantum-diffusion-band-high-prob",
+   "name": "Quantum diffusion in a random band matrix model: convergence in high probability",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Paper titled 'Convergence in High Probability of the Quantum Diffusion in a Random Band Matrix Model' (arXiv 1808.07106), upgrading the earlier Erdős-Knowles quantum diffusion (in expectation) for band matrices to high probability; authors not confirmed in tool results.",
+   "computes": "propagator diffusion for band matrices",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "n/a",
+   "systems": "random band matrices",
+   "rigor": "theorem",
+   "error_control": "high-probability statement",
+   "cost": "—",
+   "limitations": "band matrices only",
+   "refs": [
+    {
+     "authors": "(authors not seen)",
+     "title": "Convergence in High Probability of the Quantum Diffusion in a Random Band Matrix Model",
+     "venue": "arXiv preprint",
+     "year": 2018,
+     "arxiv": "1808.07106",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title seen in search results only"
+    }
+   ],
+   "relevance_to_escape_problem": "Band-matrix analogue of the averaged-dynamics diffusion statement.",
+   "related_ids": [],
+   "keywords": [
+    "band matrix",
+    "quantum diffusion"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "r1-f1",
+   "statement": "As of the abstracts read (Black-Drogin-Hernández 2506.06468, v2), quantum diffusion for the Anderson model on Z^2 is proven only in a time-averaged sense, for Gaussian noise, at small lambda, on times up to lambda^{-2-kappa_2} with an unspecified kappa_2>0; no explicit error rate or pointwise-in-t statement appears in the abstract.",
+   "status": "partially-solved",
+   "evidence": "2506.06468 abstract (fetched)",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f2",
+   "statement": "No proof of Anderson localisation in 2D at weak disorder in the bulk of the spectrum was found; rigorous 2D results cover large disorder and band edges (Ding-Smart; Li; Hurtado non-stationary; Li-Liu-Zhang all d>=2 near the bottom, Sept 2026). Search results state no rigorous proof of delocalisation in finite dimension exists either.",
+   "status": "open",
+   "evidence": "1809.09041, 2405.10636, 2609.30209; search-result statements",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f3",
+   "statement": "Random-band-matrix analogues are now essentially settled in 1D (delocalisation W>>sqrt N, Yau-Yin 2501.01718, Erdős-Riabov 2506.06441; localisation W<<sqrt N, Drogin 2508.05802) and lower-bounded in 2D (localisation length >= exp(W^{1-eps}), Lai-Yang 2609.24426), but these are static eigenvector statements for Gaussian-type models, not time-domain error bounds for the Anderson model.",
+   "status": "partially-solved",
+   "evidence": "abstracts fetched",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f4",
+   "statement": "Quantum diffusion with a T-expansion at d>=7 for block models (Yang-Yin 2501.08608, Xu-Yang-Yau-Yin 2207.14533 for band matrices d>=7); in d=2 only delocalisation/QUE and localisation-length bounds for block models (Truong-Yang-Yin 2503.11382). No diffusion statement for the scalar 2D Anderson model beyond the time-averaged one.",
+   "status": "partially-solved",
+   "evidence": "abstracts fetched / search result",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f5",
+   "statement": "No rigorous result was found that approximates the disorder-averaged unitary channel E[U rho U^dag] by a Lindblad semigroup with an error bound for lattice Hamiltonians with static disorder. Only short-time/weak-disorder expansions (Erpelding-Braemer-Gärttner 2507.09614 gives validity t << (3/(4 sigma^2 (N-1)))^{1/3} per search snippet) and a sampled-Lindbladian algorithm paper (2601.06298, O(t^2) error claim per search snippet, not in fetched abstract) exist.",
+   "status": "open",
+   "evidence": "search snippets; 2507.09614 abstract fetched (no bound on abstract page)",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f6",
+   "statement": "No computer-assisted proof for random (as opposed to quasi-periodic) Schrödinger operators or for disorder-averaged dynamics was found; the validated-numerics literature touches Almost Mathieu gaps (2410.18536) and Lyapunov exponents of stochastic flows (2411.07064).",
+   "status": "open",
+   "evidence": "two searches",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f7",
+   "statement": "No theorem was found that uses the localisation landscape (Filoche-Mayboroda; Arnold et al.) for time-evolution bounds; the landscape results are static eigenfunction localisation.",
+   "status": "open",
+   "evidence": "one search",
+   "year_checked": 2026
+  },
+  {
+   "id": "r1-f8",
+   "statement": "No new quantitative fractional-moment dynamical-localisation papers from 2023-2026 surfaced in one targeted search (results were pre-2020).",
+   "status": "disputed",
+   "evidence": "search log; low confidence (single query)",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: quantum diffusion random band matrices Yang Yau Yin Dubova",
+  "WebSearch: Anderson Bernoulli 2D Ding Smart Li Zhang",
+  "WebSearch: Lindblad from random Hamiltonian disorder average error bound",
+  "WebSearch: computer-assisted proof random Schrödinger Anderson",
+  "WebSearch: Xu Yang Yau Yin high dimensions band",
+  "WebSearch: Erdős Riabov band matrices",
+  "WebSearch: Anderson localization 2D all disorder proof",
+  "WebSearch: localization landscape dynamics",
+  "WebSearch: Hernández Drogin Black follow-ups",
+  "WebSearch: Wegner orbital Fan Yang Yin",
+  "WebSearch: dynamical localization fractional moment 2023-24",
+  "WebSearch: weak coupling master equation random matrix Davies error bound",
+  "WebSearch: computer-assisted Lyapunov cocycle",
+  "WebSearch: Anderson-Bernoulli Li Zhang follow-ups",
+  "WebSearch: disorder-averaged channel Lindbladian error",
+  "WebSearch: Chen Schlein Hernández time scale",
+  "WebSearch: 2D localisation claim 2026",
+  "WebFetch abs pages: 2506.06468,2412.15207,2503.07606,2501.01718,2601.06298,2206.12998,2405.10636,2506.06441,2609.24426,2507.11945,2502.02566,2611.00598,2508.05802,2501.08608,2503.11382,2511.04380,2603.17810,2609.30209,2511.03183,2507.09614,2410.18536,2411.07064,2112.07646",
+  "arxiv.org/a/hernandez_f_2 -> 404",
+  "Not searched: Consensus/Scite; Dumaz-Labbé; high-contrast media 2512.02568; 2105.00023; 2505.20064"
+ ]
+}

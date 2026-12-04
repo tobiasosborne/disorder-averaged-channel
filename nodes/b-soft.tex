@@ -1,0 +1,96 @@
+\nodehead{b-soft}{One-sided plateau lower bound with the soft step width}{accepted}{\nref{b-inputs}, \nref{b-walk}, \nref{g-path}, \nref{g-joint}, \nref{in-averaging}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S6, steps 1--8, displays (8)--(11); one-page lines 11--16 and 18}{REVIEW10, table rows B and D: B ``Correct as written''; D ``Correct with a stated repair'' (full soft-step normaliser retained under the subinterval restriction; REVIEW10 \S3 lines 83--107, \S5 lines 135--139)}{analytic; the identities used (Schur reconstruction, signed cofactors, anchored form) verified exactly on $6\times3$ and $7\times5$ patches (identities only)}
+\begin{statement}
+Energies are in $\sigma$-units; index $0$ denotes the site $o$. Let $M=1/\sqrt{2\pi}$, $\ell=\log(1/h)$, $\gamma$ Euler's constant, and
+\[
+ Z_h=K_0(h^2)=\int_{\R}\exp[-h^2\cosh(2y)]\,\dd y .
+\]
+Let $h$ lie in the range of the one-page theorem, $0<h\le\exp[-\exp(10000)]$. Let $Y_i$ be independent increments with density $\ee^{-h^2\cosh(2y)}/Z_h$, $\varsigma_i=Y_1+\dots+Y_i$, $\varsigma_0=0$, and $\mathcal W=\ee^{\varsigma_d}/\sum_{j=0}^d\ee^{2\varsigma_j}\le1$.
+\begin{enumerate}
+\item[(a)] \emph{Joint-limit lower bound.} Along every sequence $h\downarrow0$, $d\to\infty$, $d\le h^{-1/1000}$,
+\begin{equation*}
+ \liminf\ \frac{Q_d(\infty)}{\displaystyle\frac{\sqrt{3\pi/8}}{\ell d^2}\bigl[2MhZ_h\bigr]^d}\ \ge\ 1. \tag{1}
+\end{equation*}
+\item[(b)] \emph{Explicit version.} For $2\le d\le h^{-1/1000}$,
+\begin{equation*}
+ Q_d(\infty)\ge\bigl(1-10^8(d+1)^2h^{1/4}\bigr)\frac{(2MhZ_h)^d}{\sqrt{d+1}}
+ \bigl[\E\mathcal W-2dh^{1/8}\bigr]-h^{2d}. \tag{2}
+\end{equation*}
+\item[(c)] \emph{Necessary condition on the width correction.} $Z_h=2\ell+\log2-\gamma+O(h^4(1+\ell))$ (\nref{g-path}). The report does not display the candidate law. Take it in the following form, in which the base is the referee's formulation (REVIEW10 line 107, ``a candidate base $4Mh\ell(1+c_0/\ell+o(1/\ell))$'') and the factor $\mathcal A(h)\,d^{-2}$ is that of the proposed form of REPORT10 \S7.1: suppose that, along every joint sequence $h\downarrow0$, $d\to\infty$, $d\le\ell^c$ for some $c>1$, $Q_d(\infty)\sim\mathcal A(h)\,d^{-2}[4Mh\ell(1+c_0/\ell+o(1/\ell))]^d$ holds. Then
+\begin{equation*}
+ c_0\ge(\log2-\gamma)/2. \tag{3}
+\end{equation*}
+More generally, if $d/\ell\to\varpi\in(0,\infty)$, the $\liminf$ of $Q_d(\infty)$ relative to the uncorrected large-$d$ equivalent is at least $\exp[\varpi(\log2-\gamma)/2]$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The sea estimate: use the square of radius $100(d+1)$ and fix a deterministic real marked energy $E$. With probability at least $1-10^6(d+1)^2h^{1/4}$ over the sea outside the segment, the block of the sea has inverse norm at most $2h^{-1/4}$ and all segment Schur corrections obey
+\begin{equation*}
+ \abs{\chi_{ij}(E)}\le h^{3/2}(256h)^{\abs{i-j}}. \tag{4}
+\end{equation*}
+\pf For the norm, exclude any sea potential within $2h^{1/4}$ of $E$, then use the hopping norm $4h$. For (4), before making this exclusion, expand the sea resolvent between the two neighbour sets by \nref{b-inputs} (a) at exponent $1/2$. Each route with $l$ edges including both external hops costs at most $h^{l/2}2^{l-1}$, has $l\ge k+2$, $k=\abs{i-j}$, and there are at most $4^l$ choices. This holds also on the diagonal, where the sea vertices within each expansion are distinct. Markov's inequality at the square root of the threshold in (4) gives at most $128h^{1/4}2^{-k}$. Sum over entries and add the detuning exclusion. This independently checks the sea estimate used in REPORT9 \S7. No weight on the sea has yet been imposed.
+\step{1}{2} The good event. Let
+\begin{equation*}
+ \mathcal G=\bigl\{\,\abs{\varsigma_j-\varsigma_i}\le(j-i)(\ell-\log512)+\ell/8\quad(0\le i<j\le d)\,\bigr\}. \tag{5}
+\end{equation*}
+Then $\Prob(\mathcal G^c)\le2dh^{1/8}$.
+\pf $Z_h\ge\ell$ by integration on $[-\ell,\ell]$ and $1-\ee^{-x}\le x$, and $h\E\ee^{\pm Y}\le\sqrt{\pi/2}/Z_h$ by substituting $v=h\ee^y$ on the full real line for the positive moment. Exponential Markov and the union bound cost at most $2dh^{1/8}\sum_{k\ge1}(512\sqrt{\pi/2}/Z_h)^k$. The additive allowance $\ell/8$ in this estimate is spent only twice for any given bypass, even if it skips almost the entire segment.
+\step{1}{3} Construction on $\mathcal G$. Prescribe the segment amplitudes $u_0=1$, $u_i=\pm\ee^{\varsigma_i}$, $1\le i\le d$, with all signs free. Set all physical segment potentials by $\Psi(E)u=0$, where $\Psi(E)$ is the sea Schur matrix for $\widetilde H-E$. The bare potentials are $w_i=E+h\sum_{j\sim i,\,j\in\mathcal P}u_j/u_i$.
+\step{2}{1} $\abs{v_i-w_i}\le4h^{11/8}$ and $\abs{w_i-E}\le2h^{-1/8}$.
+\pf By (4), since $\abs{u_j/u_i}\le h^{-1/8}(512h)^{-k}$ at distance $k$.
+\step{2}{2} The cofactor of this physical segment has modulus at least $h^d(1-h)^d$.
+\pf $\Upsilon\Psi(E)\Upsilon$ (with $\Upsilon=\diag(u_i)$) has row sums zero, so it is a signed weighted Laplacian. Fix one vertex at zero in its quadratic form; differences on the $d$ nearest bonds are now independent coordinates with absolute Jacobian one. As in \nref{b-walk} step $\langle1\rangle6$, the absolute relative form error in the nearest-bond conductance metric is at most
+\begin{equation*}
+ \sum_{k\ge1}k^2h^{3/2}(256h)^kh^{-1}(512h)^{-(k-1)}h^{-1/4}\le10^4h^{5/4}\le h. \tag{6}
+\end{equation*}
+Here the two subintervals from $i$ to $r$ and from $r+1$ to $j$ supply the two allowances. The normalized form is within $h$ in norm of a diagonal sign matrix, so its absolute determinant is at least $(1-h)^d$. Undoing normalization multiplies by $\prod_{i<d}h\abs{u_iu_{i+1}}$. In a row-sum-zero symmetric matrix with a nonzero reduced determinant, every signed cofactor equals this reduced determinant, by the adjugate identity and the one-dimensional constant nullspace. Undoing $\Upsilon$ on the endpoint minor cancels all amplitude factors, giving the asserted cofactor bound.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} The mark density.
+\step{2}{1} Average first over the last physical potential at fixed sea and other segment potentials. The resulting plateau density in $E$ has the observable the squared \emph{normalized} amplitude at zero.
+\pf The eigenvalue derivative is the squared normalized amplitude at the last site (root spectral averaging, \nref{in-averaging}).
+\step{2}{2} On the constructed states this observable is at least $(1+64h^{3/2})^{-1}/\sum_{i=0}^du_i^2$.
+\pf By the sea inverse bound.
+\step{2}{3} At fixed $E$ the Jacobian for $(\varsigma_1,\dots,\varsigma_d)\mapsto(v_0,\dots,v_{d-1})$ is $\abs{\operatorname{cof}_{0d}\Psi(E)}\abs{u_d}$.
+\pf By differentiating the first $d$ rows as in \nref{b-walk} step $\langle1\rangle4$. The cofactor guarantees uniqueness for fixed earlier potentials and $u_0=1$; it does not depend on $v_d$.
+\step{2}{4} The solved last-site density is included in the product of all $d+1$ Gaussian densities. For $\abs E\le h^{-1/6}$ their ratio to the bare product is at least $\exp[-16(d+1)h^{11/8-1/6}]$.
+\pf By step $\langle1\rangle3$.
+\qedstep{2}
+\pf Thus the mark density on these signs and heights bounds the bare-chain density from below with an explicit multiplier. The comparison is made before integrating the common energy, and uses the norm of the reconstructed physical state.
+\step{1}{5} The bare product and the sign sum. In the bare product write $q_i=(w_i-E)/h$.
+\step{2}{1} Completing the common-energy square gives $M^d/\sqrt{d+1}$ times $\exp[-h^2\sum q_i^2/2+h^2(\sum q_i)^2/(2(d+1))]$.
+\step{2}{2} Its conditional Gaussian common energy has mean of magnitude at most $2h^{-1/8}$ and variance $1/(d+1)$, so the energy cut loses at most the relative fraction $2\exp[-(d+1)h^{-1/3}/8]$.
+\step{2}{3} Drop the positive exponent. Sum the remaining term over the signs of the ratios: this gives $2^d\prod_i\ee^{-h^2\cosh(2Y_i)}\prod_{i<d}\cosh(h^2\ee^{Y_{i+1}-Y_i})$, as the adjacent sign products are independent uniform signs. Drop the coshes.
+\step{2}{4} The surviving height weight is $\mathcal W=\ee^{\varsigma_d}/\sum_{j=0}^d\ee^{2\varsigma_j}\le1$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{6} Proof of (2).
+\pf Combining steps $\langle1\rangle1$ to $\langle1\rangle5$, and (for the volume error) \nref{b-inputs} (c) with $K=4h+\sqrt{2L\ell}$, gives the explicit bound for $2\le d\le h^{-1/1000}$. For the volume error, $L=100(d+1)$, $8\sqrt h\le h^{.49}$; the square-root boundary tail costs $h^{.245L}$ times the prefactor in \nref{b-inputs} (c), which is at most $10^5(L+1)(1+\sqrt\ell)$. All losses before this subtraction are multiplicative, except for removing $\mathcal G^c$ under the independent reference steps.
+\step{1}{7} The cyclic inequality $\E\mathcal W\ge d^{-1}\E[1/(2\cosh\varsigma_d)]$.
+\pf For any cyclically exchangeable increments and $v=\varsigma_d$, set $\pi_k=\ee^{2\varsigma_k}/\sum_{j<d}\ee^{2\varsigma_j}$ for $0\le k<d$. Under rotation after index $k$ the weight is $\ee^v\pi_k/[(1+\ee^{2v})\pi_k+\sum_{j>k}^{d-1}\pi_j+\ee^{2v}\sum_{j<k}\pi_j]\ge\pi_k/(2\cosh v)$. Averaging over rotations gives the inequality (REVIEW10 \S3 line 103: the rotation is used after the good-event loss has been paid, so no cyclic invariance of $\mathcal G$ is required).
+\step{1}{8} The local limit: for the independent reference of step $\langle1\rangle2$ the density $\phi_d$ of $\varsigma_d$ at bounded $v$ satisfies $\ell\sqrt d\,\phi_d(v)\to\sqrt{3/(2\pi)}$ uniformly there.
+\step{2}{1} The density of $Y/\ell$ tends in $L^1$ to the uniform density on $[-1,1]$.
+\pf The missing unnormalized mass inside $[-\ell,\ell]$ is at most $h^2\sinh(2\ell)\le1/2$, and the tails at $\ell+x$ and its negative are bounded by $\ee^{-\ee^{2x}/2}$ for $x\ge0$. This gives convergence of the variance to $1/3$ and a bounded fourth moment as well.
+\step{2}{2} Total variation of the scaled density is at most $2\ell/Z_h\le2$.
+\pf In Fourier inversion its characteristic function is therefore bounded by $2/\abs t$, converges uniformly to $\sin(t)/t$, and from the symmetric Taylor expansion is bounded in modulus by $\ee^{-t^2/12}$ in a fixed neighbourhood of zero for sufficiently small $h$.
+\step{2}{3} Split the Fourier integral at that neighbourhood and at $\abs t=4$.
+\pf The middle interval is exponentially small in $d$, the far integral is bounded by $8\cdot2^{-d}/(d-1)$, and rescaling $t=u/\sqrt d$ at zero gives the stated limit by Gaussian domination.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{9} Proof of (1).
+\pf Integration over bounded $v$, then exhaustion, gives $\liminf\ell d^{3/2}\E\mathcal W\ge\sqrt{3\pi/8}$, by $\langle1\rangle7$, $\langle1\rangle8$ and $\int_\R(2\cosh v)^{-1}\dd v=\pi/2$. The discarded $2dh^{1/8}$ is $o(1/(\ell d^{3/2}))$ throughout our window. Equation (2) proves (1).
+\step{1}{10} Proof of (3).
+\pf By the Bessel expansion $Z_h=2\ell+\log2-\gamma+O(h^4(1+\ell))$ (\nref{g-path}), (1) gives a necessary condition on any candidate law with the stated width expansion and a window containing every $d\to\infty$ up to $\ell^c$, $c>1$. Its prefactor must satisfy $\mathcal A(h)\sim\sqrt{3\pi/8}/\ell$ by the refereed slow joint limit \nref{g-joint} (1) at, for instance, $d=\lfloor\sqrt{\log\ell}\rfloor$, and the candidate expansion. Use (1) at $d=\lfloor\ell\rfloor$ to get (3). More generally if $d/\ell\to\varpi\in(0,\infty)$, the full $Z_h$ expansion gives $(Z_h/(2\ell))^d\to\exp[\varpi(\log2-\gamma)/2]$, so the $\liminf$ relative to the uncorrected large-$d$ equivalent is at least $\exp[\varpi(\log2-\gamma)/2]$.
+\qedstep{1}
+\pf Steps $\langle1\rangle9$ and $\langle1\rangle10$ (with (2) from $\langle1\rangle6$).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW10 \S5 requires the wording of the one-page text to say that the proof keeps the \emph{full} normaliser $Z_h=K_0(h^2)$ and then pays for the exceptional increments under the product law. By (5) with $j=i+1$ the retained log steps satisfy $\abs Y\le9\ell/8-\log512$. The former cutoff $\abs Y\le\ell+\log4$ would bound $h\ee^{\abs Y}$ by a fixed constant and discard a nonzero constant of the step-width expansion; the present estimate incurs no such step-width loss. The statement above, with $Z_h$ and not a truncation of it, is the repaired version. The result is one-sided: no matching upper bound is proved.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (1) is a $\liminf$ on the joint window $d\le h^{-1/1000}$, polynomial in $1/h$; the wide-window two-sided equivalent, the exact value of the lattice width correction $c_0$ and the corresponding second statement on those windows are open. Condition (3) only constrains a candidate: the isolated path has $c_0=(\log2-\gamma)/2$ for its zero-marked-energy rate (\nref{b-chain}), but neither this value nor the bridge diffusivity is identified for the lattice; equality of the lattice coefficient with the isolated-chain value would require an upper estimate (REVIEW10 \S3 line 107). The report does not display the candidate law of (c); the base $4Mh\ell(1+c_0/\ell+o(1/\ell))$ is the referee's (REVIEW10 line 107) and the factor $\mathcal A(h)d^{-2}$ is that of REPORT10 \S7.1; the report itself speaks only of ``the proposed expansion'' (one page) and ``the stated width expansion'' (\S6.8). \S6.1 says ``For the same $h$ as in (1)'' before ``along every sequence $h\downarrow0$''; the one-page text states the sequences without this qualifier. The statement reads it as the range of \nref{b-bracket} (1); this reading is the transcriber's. The window of the candidate law in (c) is the report's: ``a window containing every $d\to\infty$ up to $\ell^c$, $c>1$'' (\S6.8).
+\end{remark}
+\begin{remark}
+\emph{Check.} The identities used (Schur reconstruction, signed cofactors, both coordinate Jacobians, the anchored form) were verified exactly on $6\times3$ (author) and $7\times5$ (referee) patches; these are identity checks, not checks of the inequalities. The referee's additional checks: the missing central mass is at most $h^2\sinh(2\ell)\le1/2$ so $Z_h\ge\ell$; $h^2\cosh(2y)=(v^2+h^4/v^2)/2$ for $v=h\ee^y$; a displacement of length $k$ fails its threshold with probability at most $2h^{1/8}(512\sqrt{\pi/2}/Z_h)^k$; the form-error sum is at most $512h^{5/4}\sum_{k\ge1}k^22^{-k}=3072h^{5/4}\le h$; the singular values of the bond matrix lie in $[1-h,1+h]$ on every sign sheet; the sum of the individual relative losses is at most $10^8(d+1)^2h^{1/4}$ on $2\le d\le h^{-1/1000}$; if the bracket in (2) is negative, (2) holds by positivity; $h^{2d}/B_d\to0$. The bad-event loss after scaling is at most $2\ell h^{1/8-5/2000}$.
+\end{remark}

@@ -1,0 +1,89 @@
+\nodehead{h-floor}{Positive explicit lower bounds on the escape plateau}{accepted}{\nref{s-rate}, dictionary}
+\units{both: $\sigma$-units throughout, except part (d), where $J$-units are used locally ($z=Jt$, $w=\sigma/J$) as in the report}
+\provenance{REPORT4 \S5 steps 4 to 7 (lines 138 to 164)}{REVIEW4 \S4, paragraphs ``Directed escape floor'', ``Polynomial test'', ``Whole-column bounds'' (lines 81 to 89) and verdict table rows 11 and 12: ``Correct as written''}{exact finite sums and closed-form evaluations, no sampling: \texttt{probabilities.py}, \texttt{polynomial\_escape.py}, \texttt{column.py}, \texttt{column\_moments.py} with their \texttt{.out} files. The referee reran them (\texttt{review4\_scratch/probabilities.out}, \texttt{polynomial\_escape.out}, \texttt{column.out}, \texttt{column\_moments.out}, \texttt{independent.out}); at $Jt=1.62$ the fixed-parameter interval calculation gives $1.108414202578\ldots\times10^{-15}$; in every row the chosen time and degree were checked against the displayed lower decimal by interval comparisons; both polynomial-test floors round down from the computed ratios. The node writer did not rerun anything}
+\begin{statement}
+Let $R\ge0$, $d=R+1$, $N=(2R+1)^2$, $h=J/\sigma$, and let $P_R(\infty)$ be the escape plateau. Write $\widetilde H$ for the Hamiltonian in $\sigma$-units.
+
+\textbf{(a) Directed floor.} Let $a>0$, $b>2h$, $K=a+b$. The expected root spectral mass of $[-K,K]$ is at least $m_0=2a\rho(a)(1-4h^2/b^2)$. Put $a_0=2+(K+\sqrt{2/\pi})/h$, $b_0=(a_0+\sqrt{a_0^2+4})/2$ and $Z_*=(1+1/b_0)b_0^{R+1}(1+8b_0/(b_0-1)^2)$. Then, with no assumption on the central spectral type,
+\[
+ P_R(\infty)\ge\frac{m_0/3}{1+(3Z_*/(2m_0))^2}.\tag{1}
+\]
+
+More generally the proof of (1) uses $m_0$ only as a lower bound for the expected root spectral mass of $[-K,K]$: (1) holds with $m_0$ replaced by any positive lower bound $m$ of that mass, for any $K>0$ (with $Z_*$ defined with this $K$). Only the positivity of $m$ is needed (report \S7 step 2: ``Apply \S5.4 with that positive mass (only its positivity is needed)'').
+
+\textbf{(b) Polynomial test.} For every monic polynomial $\mathcal P$ of degree $d$, with $\mathcal E_{\mathcal P}=\E\norm{\mathcal P(\widetilde H)\delta_o}^2$,
+\[
+ P_R(\infty)\ge4h^{2d}/\bigl[(N^{1/3}+4^{1/3})^3\mathcal E_{\mathcal P}\bigr].\tag{2}
+\]
+For $\mathcal P=\mathrm{He}_d$ (probabilists' Hermite polynomial), $\mathcal E_{\mathcal P}$ is at most
+\[
+ \sum_{\substack{0\le n\le2d\\ n\ \mathrm{even}}}\binom n{n/2}^2\frac{h^n}{n!}
+ \sum_{j=\max(0,n-d)}^{\min(n,d)}\binom nj\frac{(d!)^2}{\sqrt{(d-j)!\,(d-n+j)!}}.\tag{3}
+\]
+At $\sigma/J=4$ and $2.309$ this improves the lower endpoints of (a) from $1.94\cdot10^{-26}$ and $1.99\cdot10^{-24}$ to $2.58\cdot10^{-25}$ and $1.45\cdot10^{-21}$.
+
+\textbf{(c) Localisation-free comparison.} For every $t$, $P_R(t)\le(N^{1/3}+1)^3P_R(\infty)$. Hence any rigorously established finite-time lower bound for $P_R(t)$ gives a lower bound for $P_R(\infty)$.
+
+\textbf{(d) Whole-column bounds.} In $J$-units ($z=Jt$, $w=\sigma/J$, $d=R+1$): (i) the norm of the sum of all itineraries other than the straight horizontal one to landing column $d$ is at most
+\[
+ \sum_{k\ge1}\frac{z^{d+2k}}{k!(d+k)!}\le\frac{z^d}{d!}\bigl[\exp(z^2/(d+1))-1\bigr].\tag{4}
+\]
+(ii) The straight itinerary, projected against the clean vertical propagation of $\delta_o$, has real part equal to its simplex factor $z^d/d!$ times $\E\cos(zY)$, with $Y=\sum_{j=0}^dl_jX_j$ ($l$ uniform on the simplex, $X_j$ as in step $\langle1\rangle12$), and $\E\cos(zY)\ge1-w^2z^2/(d+2)$. (iii) For even $n\le14$,
+\[
+ \frac{\E Y^n}{n!}=\frac{d!}{(d+n)!}[u^n]\int_{-\pi}^{\pi}\Bigl(\sum_{j=0}^nu^j\E[X_0^j\mid p]\Bigr)^{d+1}\frac{\dd p}{2\pi}.\tag{5}
+\]
+(iv) Using Taylor's cosine polynomial through degree $4j+2$ as a lower bound on the whole real line, subtracting (4) before squaring, and both columns $\pm d$, one obtains at the benchmark ($\sigma/J=2.309$, $R=10$) with $Jt=1.62$ that $P_{10}(\infty)>1.10\cdot10^{-15}$, and for $R=10$ the escape lower endpoints
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrrr}
+$\sigma/J$ & 21 & 12 & 6 & 4 & 2.309\\\hline
+$P_{10}(\infty)\ge$ & $6.32\cdot10^{-34}$ & $1.14\cdot10^{-28}$ & $1.78\cdot10^{-22}$ & $2.97\cdot10^{-19}$ & $1.10\cdot10^{-15}$
+\end{tabular}}\end{center}
+(each from the degree-14 calculation, at times and degrees chosen in the report's script \texttt{column\_moments.py}, not listed in the report except $Jt=1.62$ at the benchmark).
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the spectral mass of $[-K,K]$.
+\pf The root spectral measure has conditional mean $v_o$ and variance $4h^2$; on $\abs{v_o}\le a$ Chebyshev puts at least $1-4h^2/b^2$ of its mass in $[-K,K]$, and the density has minimum $\rho(a)$ on $[-a,a]$, which gives $m_0=2a\rho(a)(1-4h^2/b^2)$ for $K=a+b$, $b>2h$.
+\step{1}{2} Directed substitution.
+\pf For each site inside $B_R$ perform the directed substitution of REPORT2 (8) (\nref{s-rate} (2)) toward its nearest exterior side. The absolute coefficient sum $Z_i$ bounds $\abs{\psi(i)}/\norm{\one_{B_R^c}\psi}$ simultaneously for every band eigenvector $\psi$. On any directed path each diagonal random variable appears in a new column.
+\step{1}{3} Mean coefficient sums.
+\pf With $a_0=2+(K+\sqrt{2/\pi})/h$ and $b_0=(a_0+\sqrt{a_0^2+4})/2$, the mean coefficient sum obeys the recursion with upper coefficients $a_0,1$, initial termination values one at distances $0$ and $-1$. At distance one its bound is $a_0+1\le b_0+1$, hence at distance $d$ it is at most $(1+1/b_0)b_0^d$.
+\step{1}{4} Summing over the interior gives $\E Z\le Z_*$ for $Z=\sum_iZ_i$.
+\pf Summing $(1+1/b_0)b_0^{\mathrm{dist}}$ over the interior gives $\E Z\le Z_*=(1+1/b_0)b_0^{R+1}(1+8b_0/(b_0-1)^2)$.
+\step{1}{5} On $Z\le3Z_*/(2m_0)$ every band atom has exterior fraction at least $1/[1+(3Z_*/(2m_0))^2]$.
+\pf $Z$ bounds the whole interior norm relative to the exterior. All continuous root mass counts as escape.
+\step{1}{6} (1) holds.
+\pf Markov leaves at least $m_0/3$ in expected band mass on the event $Z\le3Z_*/(2m_0)$. This proves the first positive lower endpoints with no assumption on central spectral type.
+\step{1}{7} Part (b): the amplitude identity and the good/bad decomposition.
+\pf Let $u$ be the normalised sum of the four axial sites at distance $d$. For any monic polynomial $\mathcal P$ of degree $d$, $\abs{\ip u{\mathcal P(\widetilde H)\delta_o}}=2h^d$ by the unique shortest axial paths. For a sample write $\psi_E=\Sp_{\{E\}}\delta_o/\sqrt{m_E}$ with $m_E=\norm{\Sp_{\{E\}}\delta_o}^2>0$. Call an atom good if $\norm{\one_{B_R}\psi_E}^2\ge\beta$.
+\step{1}{8} Cauchy--Schwarz on the two parts.
+\pf On good atoms Cauchy--Schwarz bounds the test amplitude by the square root of the sample escape times $(\sum_{\mathrm{good}}\abs{\mathcal P(E)}^2)^{1/2}$. The last squared factor is at most $\beta^{-1}\sum_{i\in B_R}\norm{\mathcal P(\widetilde H)\delta_i}^2$, by Bessel. The squared norm of the remaining source (including continuous spectrum) is at most the sample escape divided by $1-\beta$. Pair it with $\mathcal P(\widetilde H)u$, whose expected squared norm is at most $4\mathcal E_{\mathcal P}$ by spatial stationarity and Cauchy--Schwarz.
+\step{1}{9} (2) holds.
+\pf Cauchy--Schwarz in the disorder and optimisation in $\beta$ give (2). (Referee's form: $2h^d\le\sqrt{\mathcal E_{\mathcal P}P_R(\infty)}\,[\sqrt{N/\beta}+2/\sqrt{1-\beta}]$, whose squared minimum over $\beta$ is $(N^{1/3}+4^{1/3})^3$.)
+\step{1}{10} The bound (3) for $\mathcal P=\mathrm{He}_d$.
+\step{2}{1} The heat-kernel expansion.
+\pf Expand the diagonal heat kernel in hopping on a finite patch. A closed $n$-hop word contributes $(h\zeta)^n/n!$ times the simplex average of $\exp(\zeta^2\mathsf v/2)$, where $0\le\mathsf v\le1$ is the sum of squared residence fractions. Only even $n$ occur. Extracting polynomial moments gives the same sum with $\E[(\mathcal P^2)^{(n)}(\sqrt{\mathsf v}\,\mathsf g)]$ at each word, $\mathsf g$ standard normal. All terms for this moment are finite and depend only on a fixed neighbourhood.
+\step{2}{2} A Mehler bound.
+\pf For $0\le\mathsf v\le1$, $\E\mathrm{He}_k(\sqrt{\mathsf v}\,\mathsf g)^2\le k!$: Gaussian integration of the diagonal Mehler generating function gives $[(1-y)(1+(1-2\mathsf v)y)]^{-1/2}$, whose coefficient moduli are at most those of $(1-y)^{-1}$.
+\step{2}{3} Assembly.
+\pf Leibniz, the Hermite derivative and Cauchy--Schwarz bound $\mathcal E_{\mathcal P}$ by (3). The walk count follows by taking the sum and difference of the two lattice coordinates, which each make independent sign steps (the closed-walk count is the squared binomial $\binom n{n/2}^2$).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$. The numerical improvement at $4$ and $2.309$ is the evaluation of (2) and (3) in \texttt{polynomial\_escape.py}.
+\step{1}{11} Part (c).
+\pf In the preceding good/bad decomposition the number of good orthonormal vectors is at most $N/\beta$. Their evolved exterior norm is at most $\sqrt{N/\beta}$ times the square root of the sample escape by Cauchy--Schwarz. The bad part costs at most $1/\sqrt{1-\beta}$ times that same square root. Optimise $\beta$ and average: $P_R(t)\le(N^{1/3}+1)^3P_R(\infty)$.
+\step{1}{12} Part (d)(i) and (ii): expansion in the horizontal hoppings.
+\pf Use $J$ units for the rest of this step, $z=Jt$, $w=\sigma/J$. Expand solely in the two horizontal hoppings, leaving the full one-dimensional vertical Hamiltonian in each independent column propagator. For landing column $d$ the straight horizontal itinerary has $d$ steps and simplex factor $\ii^dz^d/d!$. The norm of the sum of all longer itineraries is at most (4); all intermediate vertical propagators have norm one. The straight itinerary visits distinct columns. Conditional on the simplex fractions $l$, its expected operator is the product of the independent, translation-invariant averaged single-column unitaries at times $zl_j$. Project its output against the clean vertical propagation of $\delta_o$ for time $z$. The aligned real part divided by its simplex factor is $\E\cos(zY)$, where $Y=\sum_{j=0}^dl_jX_j$. At a common uniformly distributed vertical momentum $p$, the independent $X_j$ have the averaged single-column spectral law, shifted by its mean $-2\cos p$. Their variance is exactly $w^2$, since the deterministic hopping has that plane wave as an eigenvector and the centred diagonal variance is $w^2$. One rigorous construction uses vertical periodic columns of increasing length and normalised Bloch vectors; take their averaged momentum after the calculation. All fixed-order Laurent moments stabilise and the fixed-time dynamics converges by the hopping-series bound. It follows already that $\E\cos(zY)\ge1-w^2z^2/(d+2)$ by the simplex second moment.
+\step{1}{13} Combination.
+\pf Use both disjoint columns $\pm d$, Jensen for the norm of the expected output, and the good/bad bound of step $\langle1\rangle11$. This gives the intermediate cell values of \texttt{column.py} (output \texttt{column.out}).
+\step{1}{14} Part (d)(iii) and (iv): finite-sum refinement.
+\pf For even $n\le14$ the Dirichlet integral gives (5). The centred single-column moments are finite Laurent polynomials in $\ee^{\ii p}$: apply the one-dimensional hopping and the Gaussian Hermite recurrence of the report's \S6.3, $v\,\mathrm{He}_n=\mathrm{He}_{n+1}+n\mathrm{He}_{n-1}$, to a site delta, extract the Hermite constant terms, Fourier transform and centre by adding $2\cos p$. The final integral is just a Laurent constant term. At degree 14 these are integer sums after clearing the rational value of $w$. Taylor's cosine polynomial through degree $4j+2$ bounds cosine from below on the entire real line (induct by integrating the alternating second-derivative inequalities from zero). Subtract the longer-itinerary bound (4) before squaring the positive lower estimate. At the benchmark $Jt=1.62$ gives $P_{10}(\infty)>1.10\cdot10^{-15}$. Every scoreboard cell improves on its preceding lower floor. This uses full random vertical propagation on each column and includes a norm bound on every discarded horizontal return.
+\qedstep{1}
+\pf Parts (a) to (d) follow from steps $\langle1\rangle1$ to $\langle1\rangle14$.
+\end{proof}
+\begin{remark}
+\emph{Assembled display.} The display (1) is not displayed in the report. It is assembled from the report's step 4: the mass $m_0$; ``every band atom has exterior fraction at least $1/[1+(3z/(2m_0))^2]$'' on $Z\le3z/(2m_0)$ (here $Z_*$ for $z$); ``All continuous root mass counts as escape''; ``Markov leaves at least $m_0/3$ in expected band mass on that event''. The product is the writer's combination of these statements. The report does not give the radius $R$ of the two improved endpoints in (b) ($1.94\cdot10^{-26}\to2.58\cdot10^{-25}$ at $4$, $1.99\cdot10^{-24}\to1.45\cdot10^{-21}$ at $2.309$); the scoreboard uses $R=10$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report states the three ingredients of (a) (the mass $m_0$, the exterior fraction on $Z\le3z/(2m_0)$, and the Markov step) but not the product (1); (1) is their combination as the report describes it (Markov leaves $m_0/3$, the exterior fraction is at least $1/[1+(3z/(2m_0))^2]$). In (d) the final assembly of the displayed ingredients into the listed endpoints is carried out by the report's script, and only $Jt=1.62$ is quoted. In step $\langle1\rangle12$ the report writes $l_j$ for simplex fractions and uses $l$ as a radius elsewhere; $\mathrm{He}_d$ is evaluated at $\widetilde H$. The numbers $1.94\cdot10^{-26}$ and $1.99\cdot10^{-24}$ are the report's earlier endpoints of (a) at $\sigma/J=4$ and $2.309$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Every number in (b) and (d) is an exact finite sum or closed-form evaluation (no sampling), reproduced by the referee as stated in the header, who also checked the recurrence $Z_d\le a_0Z_{d-1}+Z_{d-2}$ with termination at $0$ and $-1$ (the proposed bound holds at distances $0$ and $1$, hence at all greater distances by induction), the sum $1+8\sum_{j\ge1}jb_0^{-j}=1+8b_0/(b_0-1)^2$, and the Mehler coefficient comparison. These verify inequalities.
+\end{remark}

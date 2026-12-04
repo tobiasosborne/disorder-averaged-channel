@@ -1,0 +1,2016 @@
+{
+ "sector": "S06 — numerical analysis / UQ methods for expectations over random coefficients",
+ "entries": [
+  {
+   "id": "s06-mc-hoeffding",
+   "name": "Plain Monte Carlo over disorder with Hoeffding / Chernoff confidence intervals",
+   "aliases": [
+    "brute-force sampling"
+   ],
+   "family": "stochastic-numerics-uq",
+   "summary": "Draw N iid disorder realisations omega_i, solve the deterministic dynamics for each, and average a bounded observable (e.g. escape probability in [0,1]). Because the per-sample quantity is bounded, Hoeffding's inequality gives a non-asymptotic, distribution-free confidence interval P(|mean - E| > eps) <= 2 exp(-2 N eps^2). No smoothness or analyticity of the map omega -> observable is required.",
+   "computes": "any disorder-averaged expectation of a bounded observable, e.g. E[<P_outside(t)>]; also matrix elements of the averaged channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any single-particle or many-body system for which a single realisation can be propagated",
+   "rigor": "theorem",
+   "error_control": "Rigorous: for observable in [a,b], N >= (b-a)^2 log(2/delta)/(2 eps^2) samples give |error|<=eps with prob >=1-delta, uniformly in t and in system size. Error is exactly the statistical error only if each realisation is solved exactly; the deterministic discretisation error must be added separately.",
+   "cost": "O(eps^-2 log(1/delta)) realisations, each costing one full propagation; independent of disorder dimension (volume) and of t apart from per-sample cost.",
+   "limitations": "Slow 1/sqrt(N) rate; bound is worst-case (ignores small variance); does not exploit regularity. Per-sample solves must themselves be certified.",
+   "refs": [
+    {
+     "authors": "W. Hoeffding",
+     "title": "Probability inequalities for sums of bounded random variables",
+     "venue": "J. Amer. Statist. Assoc. 58, 13",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "10.1080/01621459.1963.10500830",
+     "url": "",
+     "verified": false,
+     "note": "Hoeffding inequality (cited from memory)"
+    }
+   ],
+   "relevance_to_escape_problem": "Baseline method with a fully rigorous error bar for the disorder-averaged escape probability at any t; the benchmark against which all other methods should be compared.",
+   "related_ids": [
+    "s06-bernstein",
+    "s06-mom",
+    "s06-qmc-lattice"
+   ],
+   "keywords": [
+    "Monte Carlo",
+    "Hoeffding",
+    "confidence interval",
+    "non-asymptotic"
+   ]
+  },
+  {
+   "id": "s06-bernstein",
+   "name": "Variance-adaptive bounds: Bernstein, empirical Bernstein (Maurer-Pontil), Bennett",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Replace Hoeffding by Bernstein-type inequalities that depend on the variance of the observable, giving error ~ sigma sqrt(2 log(2/d)/N) + R log(2/d)/(3N). The empirical Bernstein bound of Audibert-Munos-Szepesvari and Maurer-Pontil substitutes the sample variance for the unknown variance, giving a fully computable, rigorous, data-dependent confidence interval.",
+   "computes": "disorder expectation of bounded observable with a-posteriori certified error",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any",
+   "rigor": "theorem",
+   "error_control": "Rigorous non-asymptotic: with prob >= 1-d, |mean - E| <= sqrt(2 V_N log(3/d)/N) + 3 R log(3/d)/N (Maurer-Pontil, V_N sample variance, R range). Far tighter than Hoeffding when the escape probability is near 0 or 1 (variance small).",
+   "cost": "same as plain MC; sample variance is free.",
+   "limitations": "Still 1/sqrt(N) at best; a-posteriori only; constants matter in practice.",
+   "refs": [
+    {
+     "authors": "A. Maurer, M. Pontil",
+     "title": "Empirical Bernstein bounds and sample-variance penalization",
+     "venue": "COLT 2009",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "empirical Bernstein inequality; arXiv id not confirmed in this session"
+    },
+    {
+     "authors": "J.-Y. Audibert, R. Munos, C. Szepesvari",
+     "title": "Exploration-exploitation tradeoff using variance estimates in multi-armed bandits",
+     "venue": "Theoret. Comput. Sci. 410, 1876",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "empirical Bernstein stopping; from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a computable certified error bar on a disorder-averaged escape probability from a finite ensemble; the relevant tool when the true escape probability is small.",
+   "related_ids": [
+    "s06-mc-hoeffding",
+    "s06-mom"
+   ],
+   "keywords": [
+    "empirical Bernstein",
+    "variance",
+    "concentration"
+   ]
+  },
+  {
+   "id": "s06-mom",
+   "name": "Median-of-means and sub-Gaussian mean estimators for heavy-tailed observables",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Split the N disorder samples into k blocks, average each block, and return the median of block means. Achieves sub-Gaussian deviation with only a finite-variance assumption, giving non-asymptotic confidence intervals for E[X] when the observable (e.g. unbounded moments, localisation lengths, Green's function entries near the spectrum) has heavy tails due to rare resonances.",
+   "computes": "disorder expectation of heavy-tailed quantities (Green's function moments, time-averaged moments of position)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any (heavy tails at strong disorder / near resonances)",
+   "systems": "any",
+   "rigor": "theorem",
+   "error_control": "Rigorous: with prob >=1-d, |MoM - E| <= C sigma sqrt(log(1/d)/N), using only finite variance (Lugosi-Mendelson survey).",
+   "cost": "Same as MC.",
+   "limitations": "Requires a variance bound; constants; for bounded observables (escape probability) it is not needed.",
+   "refs": [
+    {
+     "authors": "G. Lugosi, S. Mendelson",
+     "title": "Mean estimation and regression under heavy-tailed distributions: a survey",
+     "venue": "Found. Comput. Math. 19, 1145",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1007/s10208-019-09427-x",
+     "url": "",
+     "verified": true,
+     "note": "survey of median-of-means and sub-Gaussian estimators; DOI confirmed via Crossref"
+    }
+   ],
+   "relevance_to_escape_problem": "Useful for unbounded observables such as second moment of position; not needed for escape probability which is bounded.",
+   "related_ids": [
+    "s06-mc-hoeffding",
+    "s06-bernstein"
+   ],
+   "keywords": [
+    "median of means",
+    "heavy tails"
+   ]
+  },
+  {
+   "id": "s06-importance-sampling",
+   "name": "Importance sampling / rare-event sampling over disorder",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Sample disorder from a tilted distribution (e.g. biased towards rare resonances or strongly localised/delocalised regions) and reweight with likelihood ratios to reduce variance of rare-event contributions to disorder averages (e.g. tails of the escape probability, large-deviation regime, Griffiths regions). Cross-entropy and subset-simulation variants exist.",
+   "computes": "disorder averages dominated by rare configurations",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any (esp. strong disorder, rare regions)",
+   "systems": "any",
+   "rigor": "numerical-statistical",
+   "error_control": "Unbiased estimator; variance and confidence intervals derivable (CLT; Bernstein with weight bound) but rigorous non-asymptotic bounds need bounded likelihood ratio. No application to the Anderson-model time-domain channel known to this sweep.",
+   "cost": "Depends on tilting; variance reduction can be orders of magnitude for rare events.",
+   "limitations": "Good proposal distribution needed; weight degeneracy in high dimensions (volume).",
+   "refs": [
+    {
+     "authors": "R. Y. Rubinstein, D. P. Kroese",
+     "title": "Simulation and the Monte Carlo Method",
+     "venue": "Wiley",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "textbook, not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Potentially relevant for the far tail of the escape probability (rare-region slow modes), but no existing application found.",
+   "related_ids": [
+    "s06-control-variate",
+    "s06-mc-hoeffding"
+   ],
+   "keywords": [
+    "importance sampling",
+    "rare events",
+    "large deviations"
+   ]
+  },
+  {
+   "id": "s06-control-variate",
+   "name": "Control variates and surrogate-assisted variance reduction (incl. multi-fidelity)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Reduce MC variance by subtracting a correlated quantity with known (or cheaply computable) disorder mean, e.g. the solution of a cheaper model (perturbative approximation, coarse grid, frozen Gaussian / semiclassical, effective-medium) whose average is known. Bi- and tri-fidelity methods combine few expensive and many cheap samples with an error estimate for the bi-fidelity interpolation.",
+   "computes": "disorder expectation with variance reduction",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle and wave models",
+   "rigor": "theorem",
+   "error_control": "For a bi-fidelity method, an error estimate is proved for the semiclassical Schrodinger equation with random parameters in Lin-Liu (low-fidelity FGA/level set, high-fidelity TSFP); in general the variance reduction factor 1 - rho^2 is rigorous but the CLT-only confidence level is asymptotic unless bounded.",
+   "cost": "Fewer high-fidelity solves.",
+   "limitations": "Needs a good low-fidelity model with known average; the error estimate in Lin-Liu is specific to semiclassical setting.",
+   "refs": [
+    {
+     "authors": "Y. Lin, L. Liu",
+     "title": "On a class of multi-fidelity methods for the semiclassical Schrodinger equation with uncertainties",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2406.05489",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "bi-/tri-fidelity methods with bi-fidelity error estimate; abstract read"
+    }
+   ],
+   "relevance_to_escape_problem": "One could use an effective-medium or perturbative approximation as a control variate with known mean for the escape probability.",
+   "related_ids": [
+    "s06-importance-sampling",
+    "s06-mlmc",
+    "s06-mc-hoeffding"
+   ],
+   "keywords": [
+    "control variate",
+    "multi-fidelity",
+    "variance reduction"
+   ]
+  },
+  {
+   "id": "s06-mlmc",
+   "name": "Multilevel Monte Carlo (MLMC)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Telescoping sum over discretisation levels: E[Q_L]=E[Q_0]+sum_l E[Q_l - Q_{l-1}]; most samples on coarse (cheap) levels, few on fine levels, reducing cost to O(eps^-2) (when variance decays fast enough) instead of O(eps^-2-gamma). Introduced by Heinrich (parametric integration) and Giles (SDEs); developed for PDEs with random coefficients by Cliffe-Giles-Scheichl-Teckentrup, Barth-Schwab-Zollinger and Teckentrup et al.",
+   "computes": "E[Q(u_h)] for functionals of PDE solution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic/parabolic PDEs with random coefficients (theory); Schrodinger-type with random potential via Jahnke-Stein (collocation) analogue",
+   "rigor": "theorem",
+   "error_control": "Complexity theorem (Giles; Cliffe et al.): if bias ~2^{-alpha l}, variance ~2^{-beta l}, cost ~2^{gamma l}, then MSE eps^2 achievable at cost O(eps^-2) if beta>gamma etc. Rigorous for elliptic PDEs with log-normal coefficient (Teckentrup et al. 2013) under regularity assumptions; no theorem for the Anderson-model dynamics.",
+   "cost": "O(eps^-2) when beta>gamma, vs O(eps^-2-(gamma-alpha)/alpha) for MC.",
+   "limitations": "Needs strong variance decay between levels; for oscillatory wave problems variance decay deteriorates with time/frequency; no result known for lattice Anderson.",
+   "refs": [
+    {
+     "authors": "M. B. Giles",
+     "title": "Multilevel Monte Carlo path simulation",
+     "venue": "Oper. Res. 56, 607",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1287/opre.1070.0496",
+     "url": "",
+     "verified": true,
+     "note": "MLMC"
+    },
+    {
+     "authors": "K. A. Cliffe, M. B. Giles, R. Scheichl, A. L. Teckentrup",
+     "title": "Multilevel Monte Carlo methods and applications to elliptic PDEs with random coefficients",
+     "venue": "Comput. Vis. Sci. 14, 3",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1007/s00791-011-0160-x",
+     "url": "",
+     "verified": true,
+     "note": "MLMC for PDEs"
+    },
+    {
+     "authors": "A. Barth, Ch. Schwab, N. Zollinger",
+     "title": "Multi-level Monte Carlo finite element method for elliptic PDEs with stochastic coefficients",
+     "venue": "Numer. Math. 119, 123",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1007/s00211-011-0377-0",
+     "url": "",
+     "verified": true,
+     "note": "MLMC FEM"
+    },
+    {
+     "authors": "A. L. Teckentrup, R. Scheichl, M. B. Giles, E. Ullmann",
+     "title": "Further analysis of multilevel Monte Carlo methods for elliptic PDEs with random coefficients",
+     "venue": "Numer. Math. 125, 569",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1007/s00211-013-0546-4",
+     "url": "",
+     "verified": true,
+     "note": "lognormal, rigorous complexity"
+    },
+    {
+     "authors": "S. Heinrich",
+     "title": "Multilevel Monte Carlo methods",
+     "venue": "LSSC 2001, LNCS 2179",
+     "year": 2001,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "precursor, not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "A natural accelerator for disorder averages when levels = box size / time step / spectral truncation; no rigorous version for escape probability exists.",
+   "related_ids": [
+    "s06-mlqmc",
+    "s06-mimc",
+    "s06-mc-hoeffding"
+   ],
+   "keywords": [
+    "multilevel Monte Carlo",
+    "complexity theorem"
+   ]
+  },
+  {
+   "id": "s06-mlqmc",
+   "name": "Multilevel quasi-Monte Carlo (MLQMC)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Combine telescoping levels with QMC rules on each level, with sample numbers chosen per level, giving cost better than O(eps^-2) (rate up to eps^-1 for suitable parameters) while retaining dimension-independent bounds. Proved for elliptic PDEs with affine uniform random coefficients; extension to higher-order QMC.",
+   "computes": "E[Q(u)] for functionals of PDE solutions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic PDEs (theory)",
+   "rigor": "theorem",
+   "error_control": "Rigorous error vs cost: Kuo-Schwab-Sloan 2015 prove MLQMC FE error bounds with explicit dimension-independent constants under summability of the coefficient fluctuation sequence b_j in l^p, p<1.",
+   "cost": "Better than MLMC when integrand is smooth in the parameters.",
+   "limitations": "Theory is for elliptic problems with uniform affine randomness; none for Schrodinger-type.",
+   "refs": [
+    {
+     "authors": "F. Y. Kuo, Ch. Schwab, I. H. Sloan",
+     "title": "Multi-level quasi-Monte Carlo finite element methods for a class of elliptic PDEs with random coefficients",
+     "venue": "Found. Comput. Math. 15, 411",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1007/s10208-014-9237-5",
+     "url": "",
+     "verified": true,
+     "note": "MLQMC"
+    },
+    {
+     "authors": "J. Dick, F. Y. Kuo, Q. T. Le Gia, Ch. Schwab",
+     "title": "Multilevel higher order QMC Petrov-Galerkin discretization for affine parametric operator equations",
+     "venue": "SIAM J. Numer. Anal. 54, 2541",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1137/16m1078690",
+     "url": "",
+     "verified": true,
+     "note": "multilevel higher-order QMC"
+    }
+   ],
+   "relevance_to_escape_problem": "Candidate scheme for disorder averages if integrand smooth in the on-site potentials; regularity in disorder for Schrodinger dynamics deteriorates with t (see frontier).",
+   "related_ids": [
+    "s06-mlmc",
+    "s06-qmc-lattice",
+    "s06-qmc-higher-order"
+   ],
+   "keywords": [
+    "MLQMC"
+   ]
+  },
+  {
+   "id": "s06-mimc",
+   "name": "Multi-index Monte Carlo (MIMC)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Generalises MLMC from a 1-D hierarchy to multi-index differences (in space, time, and other discretisation parameters), exploiting mixed regularity to obtain O(eps^-2) cost in more cases and to avoid the curse of dimensionality in discretisation parameters. Also adaptive variants.",
+   "computes": "E[Q] for PDE functionals with several discretisation parameters",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "PDE / SDE problems with multiple discretisation parameters",
+   "rigor": "theorem",
+   "error_control": "Complexity theorem in Haji-Ali-Nobile-Tempone (2016) under mixed-difference bias/variance/cost assumptions.",
+   "cost": "Better rate than MLMC when mixed regularity holds.",
+   "limitations": "Requires mixed-difference convergence; no application to disordered quantum dynamics.",
+   "refs": [
+    {
+     "authors": "A.-L. Haji-Ali, F. Nobile, R. Tempone",
+     "title": "Multi-index Monte Carlo: when sparsity meets sampling",
+     "venue": "Numer. Math. 132, 767",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/s00211-015-0734-5",
+     "url": "",
+     "verified": true,
+     "note": "MIMC"
+    }
+   ],
+   "relevance_to_escape_problem": "Index set could be (box size, time step, spectral cutoff); untested.",
+   "related_ids": [
+    "s06-mlmc"
+   ],
+   "keywords": [
+    "MIMC",
+    "sparse"
+   ]
+  },
+  {
+   "id": "s06-qmc-lattice",
+   "name": "Randomly shifted lattice QMC for PDEs with random coefficients (weighted-Sobolev analysis)",
+   "aliases": [
+    "lattice rules"
+   ],
+   "family": "stochastic-numerics-uq",
+   "summary": "Replace iid sampling of s random parameters by a randomly shifted lattice rule with generating vector found by component-by-component (CBC) construction in a weighted Sobolev space (POD/SPOD/product weights). Kuo-Schwab-Sloan prove a convergence rate O(N^{-1+delta}) (or N^{-1/p+1/2}) with constants independent of s under summability of the coefficient fluctuations. Dimension-truncation error and FE error are analysed separately.",
+   "computes": "E[G(u)] of bounded linear functional of PDE solution with parametric inputs",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic diffusion with affine uniform random coefficient (original); extended to lognormal, eigenvalue, Helmholtz, Schrodinger",
+   "rigor": "theorem",
+   "error_control": "Rigorous root-mean-square error over random shifts: e_N <= C(s,delta) N^{-1+delta}, C bounded independent of s if sum_j b_j^p < infinity, p in (2/3,1). Explicit constants, CBC cost O(s N log N). Practical a-posteriori error estimation via independent random shifts (only statistical).",
+   "cost": "CBC O(s N log N); each sample = one deterministic solve.",
+   "limitations": "Requires bounded mixed first derivatives in parameters with summable sensitivities b_j; for oscillatory wave problems constants grow with frequency/time (see Helmholtz and Schrodinger entries).",
+   "refs": [
+    {
+     "authors": "F. Y. Kuo, Ch. Schwab, I. H. Sloan",
+     "title": "Quasi-Monte Carlo finite element methods for a class of elliptic PDEs with random coefficients",
+     "venue": "SIAM J. Numer. Anal. 50, 3351",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1137/110845537",
+     "url": "",
+     "verified": true,
+     "note": "founding QMC-PDE theorem"
+    },
+    {
+     "authors": "I. G. Graham, F. Y. Kuo, D. Nuyens, R. Scheichl, I. H. Sloan",
+     "title": "Quasi-Monte Carlo methods for elliptic PDEs with random coefficients and applications",
+     "venue": "J. Comput. Phys. 230, 3668",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1016/j.jcp.2011.01.023",
+     "url": "",
+     "verified": true,
+     "note": "QMC with circulant embedding/applications"
+    },
+    {
+     "authors": "J. Dick, F. Y. Kuo, I. H. Sloan",
+     "title": "High-dimensional integration: the quasi-Monte Carlo way",
+     "venue": "Acta Numer. 22, 133",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1017/s0962492913000044",
+     "url": "",
+     "verified": true,
+     "note": "definitive review"
+    },
+    {
+     "authors": "F. Y. Kuo, D. Nuyens",
+     "title": "Application of quasi-Monte Carlo methods to elliptic PDEs with random diffusion coefficients: a survey of analysis and implementation",
+     "venue": "Found. Comput. Math. 16, 1631",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/s10208-016-9329-5",
+     "url": "",
+     "verified": true,
+     "note": "survey; also arXiv 1710.10984 tutorial"
+    }
+   ],
+   "relevance_to_escape_problem": "If the escape probability depends smoothly on a modest number of effective disorder parameters, QMC could beat MC at fixed eps; the lattice Anderson model has volume-many i.i.d. parameters and no summable decay b_j, so the theory does not directly apply.",
+   "related_ids": [
+    "s06-qmc-higher-order",
+    "s06-qmc-lognormal",
+    "s06-qmc-schrodinger",
+    "s06-qmc-helmholtz",
+    "s06-dim-truncation"
+   ],
+   "keywords": [
+    "QMC",
+    "lattice rule",
+    "CBC",
+    "weighted Sobolev"
+   ]
+  },
+  {
+   "id": "s06-qmc-higher-order",
+   "name": "Higher-order QMC (interlaced polynomial lattice rules, digital nets)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Use interlaced digital nets / polynomial lattice rules that exploit higher-order mixed smoothness of the integrand in the parameters to attain convergence O(N^{-1/p}) for p in (0,1] (rates above 1), with dimension-independent constants under summability of derivative bounds (SPOD weights).",
+   "computes": "E[G(u)] for smooth parametric integrands",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "affine-parametric operator equations; Bayesian inversion",
+   "rigor": "theorem",
+   "error_control": "Rigorous: error O(N^{-1/p}) with constants independent of dimension under l^p-summability of b_j, Dick-Kuo-Le Gia-Nuyens-Schwab 2014; extended to Bayesian inversion by Dick-Gantner-Le Gia-Schwab 2019.",
+   "cost": "CBC for SPOD weights O(s N log N + alpha^2 s^2 N).",
+   "limitations": "Needs derivatives of all orders up to alpha in the parameters; amplified for time-oscillatory solutions.",
+   "refs": [
+    {
+     "authors": "J. Dick, F. Y. Kuo, Q. T. Le Gia, D. Nuyens, Ch. Schwab",
+     "title": "Higher order QMC Petrov-Galerkin discretization for affine parametric operator equations with random field inputs",
+     "venue": "SIAM J. Numer. Anal. 52, 2676",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1137/130943984",
+     "url": "",
+     "verified": true,
+     "note": "higher-order QMC"
+    }
+   ],
+   "relevance_to_escape_problem": "Potentially much faster than MC only if solution is analytic/smooth in disorder variables; for escape probability at long time smoothness degrades.",
+   "related_ids": [
+    "s06-qmc-lattice",
+    "s06-mlqmc"
+   ],
+   "keywords": [
+    "higher-order QMC",
+    "digital nets"
+   ]
+  },
+  {
+   "id": "s06-qmc-lognormal",
+   "name": "QMC for lognormal / Gaussian random fields (unbounded parameters)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Extension of QMC theory to Gaussian (unbounded) random inputs through non-standard weighted Sobolev spaces with weight functions suited to the Gaussian measure; includes KL truncation and circulant embedding. Relevant to Gaussian random potentials where parameters are unbounded.",
+   "computes": "E[G(u)] for lognormal/Gaussian inputs",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lognormal diffusion; Gaussian random potentials",
+   "rigor": "theorem",
+   "error_control": "Rigorous N^{-1+delta} dimension-independent rate for lognormal diffusion (Graham et al. 2015) under suitable decay of KL eigenfunction norms.",
+   "cost": "as qmc-lattice",
+   "limitations": "Assumptions on decay of KL expansion; i.i.d. white-noise-like lattice disorder does not meet decay assumption.",
+   "refs": [
+    {
+     "authors": "I. G. Graham, F. Y. Kuo, J. A. Nichols, R. Scheichl, Ch. Schwab, I. H. Sloan",
+     "title": "Quasi-Monte Carlo finite element methods for elliptic PDEs with lognormal random coefficients",
+     "venue": "Numer. Math. 131, 329",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1007/s00211-014-0689-y",
+     "url": "",
+     "verified": true,
+     "note": "lognormal QMC; DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant for Gaussian disorder potentials; box-localised Gaussian disorder has finite effective dimension only if correlated.",
+   "related_ids": [
+    "s06-qmc-lattice",
+    "s06-qmc-schrodinger"
+   ],
+   "keywords": [
+    "lognormal",
+    "Gaussian random field"
+   ]
+  },
+  {
+   "id": "s06-qmc-schrodinger",
+   "name": "QMC time-splitting for Schrodinger equation with (nonlinear) random potential",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Randomly shifted lattice QMC combined with time-splitting (pseudo-)spectral discretisation for the (nonlinear) Schrodinger equation with a spatial random potential given by a finite or KL-truncated expansion in s random variables; analyses the regularity of the semi-discrete solution in random space and identifies weights in a weighted Sobolev space. Latest paper treats unbounded Gaussian random variables with a special weighted space.",
+   "computes": "E[observable of psi(t)] for Schrodinger equation with random potential",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "continuum Schrodinger with random potential, linear and nonlinear (cubic) with finite-dimensional or KL-truncated randomness",
+   "rigor": "theorem",
+   "error_control": "Rigorous full error estimate: QMC rate almost O(N^{-1}) independent of dimension plus time-splitting error; constants grow with final time T as they depend on regularity of psi in random variables (Wu-Zhang-Zhao 2023, 2025).",
+   "cost": "QMC N samples, each a time-splitting solve.",
+   "limitations": "Constants in the random-space regularity estimates are exponential/polynomial in T; not designed for lattice Anderson with i.i.d. site randomness at long time.",
+   "refs": [
+    {
+     "authors": "Z. Wu, Z. Zhang, X. Zhao",
+     "title": "Error estimate of a quasi-Monte Carlo time-splitting pseudospectral method for nonlinear Schrodinger equation with random potentials",
+     "venue": "arXiv preprint",
+     "year": 2023,
+     "arxiv": "2311.11336",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "nonlinear case"
+    },
+    {
+     "authors": "Z. Wu, Z. Zhang, X. Zhao",
+     "title": "Quasi-Monte Carlo time-splitting methods for the Schrodinger equation with Gaussian random potential",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2511.06236",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Gaussian case, weighted Sobolev space with weight functions"
+    }
+   ],
+   "relevance_to_escape_problem": "The closest existing rigorous numerics to the problem: dimension-independent error bound for disorder-averaged observables of Schrodinger dynamics, but at moderate T and finite-dimensional randomness.",
+   "related_ids": [
+    "s06-qmc-lattice",
+    "s06-qmc-lognormal",
+    "s06-sc-schrodinger",
+    "s06-gpc-long-time"
+   ],
+   "keywords": [
+    "QMC",
+    "Schrodinger",
+    "random potential",
+    "time-splitting"
+   ]
+  },
+  {
+   "id": "s06-qmc-helmholtz",
+   "name": "QMC for Helmholtz / wave propagation in random media (wavenumber-explicit analysis)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "QMC finite-element analysis for the Helmholtz equation with random coefficient, including sign-definite reformulations (Ganesh-Kuo-Sloan) and recent wavenumber-explicit error bounds for exterior problems (Graham-Kuo-Nuyens-Sloan-Spence). Quantifies how constants depend on frequency, the analogue of dependence on time/energy for oscillatory problems.",
+   "computes": "E[linear functional of Helmholtz solution]",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Helmholtz with random coefficients (frequency-domain)",
+   "rigor": "theorem",
+   "error_control": "Rigorous QMC+FE+truncation error bounds with explicit dependence on wavenumber k.",
+   "cost": "Same as qmc-lattice.",
+   "limitations": "Frequency-domain; time-domain disorder channel requires inverse Laplace/Fourier, not treated.",
+   "refs": [
+    {
+     "authors": "M. Ganesh, F. Y. Kuo, I. H. Sloan",
+     "title": "Quasi-Monte Carlo finite element analysis for wave propagation in heterogeneous random media",
+     "venue": "arXiv preprint (SIAM/ASA JUQ)",
+     "year": 2020,
+     "arxiv": "2004.12268",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Helmholtz QMC"
+    },
+    {
+     "authors": "I. G. Graham, F. Y. Kuo, D. Nuyens, I. H. Sloan",
+     "title": "Quasi-Monte Carlo methods for uncertainty quantification of wave propagation and scattering problems modelled by the Helmholtz equation",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2502.12451",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "explicit wavenumber dependence; author list from arXiv listing shows 4 authors, a 5th (Spence) may be on the paper per search snippet"
+    }
+   ],
+   "relevance_to_escape_problem": "Frequency-domain Green's function route; the wavenumber dependence of constants mirrors the time dependence for Schrodinger dynamics.",
+   "related_ids": [
+    "s06-qmc-lattice",
+    "s06-qmc-schrodinger"
+   ],
+   "keywords": [
+    "Helmholtz",
+    "wavenumber-explicit",
+    "QMC"
+   ]
+  },
+  {
+   "id": "s06-qmc-eigen",
+   "name": "QMC for random eigenvalue problems",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "QMC analysis for elliptic eigenvalue problems with random coefficients: dimension-independent rates for expectations of eigenvalues (and eigenvector functionals) under spectral gap assumptions; analogue for E[eigenvalue] of random Hamiltonians.",
+   "computes": "E[eigenvalue], static quantities",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic eigenproblems",
+   "rigor": "theorem",
+   "error_control": "Rigorous QMC error bounds uniformly in dimension for the smallest eigenvalue (Gilbert-Graham-Kuo-Scheichl-Sloan 2019).",
+   "cost": "as qmc-lattice",
+   "limitations": "Needs isolated eigenvalue; Anderson localisation implies dense point spectrum.",
+   "refs": [
+    {
+     "authors": "A. D. Gilbert, I. G. Graham, F. Y. Kuo, R. Scheichl, I. H. Sloan",
+     "title": "Analysis of quasi-Monte Carlo methods for elliptic eigenvalue problems with stochastic coefficients",
+     "venue": "Numer. Math. 142, 863",
+     "year": 2019,
+     "arxiv": "1808.02639",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abs page confirmed; venue/year from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Static spectral information only.",
+   "related_ids": [
+    "s06-qmc-lattice"
+   ],
+   "keywords": [
+    "eigenvalue",
+    "QMC"
+   ]
+  },
+  {
+   "id": "s06-dim-truncation",
+   "name": "Dimension-truncation error analysis (KL truncation) for parametric integrals",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Rigorous bound on the error from truncating an infinite (or large) series of random parameters at s terms, for PDE solutions with affine/lognormal inputs; yields O(s^{-2/p+1}) type rates under l^p summability of fluctuations and is necessary to translate QMC theory to infinite-dimensional random fields.",
+   "computes": "truncation error of E[G(u)]",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "parametric PDEs",
+   "rigor": "theorem",
+   "error_control": "Rigorous bound as above (Kuo-Schwab-Sloan 2012; Dick et al. 2013 Acta Numerica sec. on truncation).",
+   "cost": "Negligible vs QMC error if s large enough.",
+   "limitations": "Requires fast decay of the KL/sensitivity sequence; for white-noise/i.i.d. lattice potential there is no decay and no truncation.",
+   "refs": [
+    {
+     "authors": "J. Dick, F. Y. Kuo, I. H. Sloan",
+     "title": "High-dimensional integration: the quasi-Monte Carlo way",
+     "venue": "Acta Numer. 22, 133",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1017/s0962492913000044",
+     "url": "",
+     "verified": true,
+     "note": "includes truncation analysis"
+    }
+   ],
+   "relevance_to_escape_problem": "For lattice Anderson with i.i.d. sites the 'dimension' is the volume, so truncation corresponds to restricting disorder to a finite box around the initial support; locality (Lieb-Robinson / finite-speed) bounds can play the same role but are in other sectors.",
+   "related_ids": [
+    "s06-qmc-lattice"
+   ],
+   "keywords": [
+    "truncation",
+    "summability"
+   ]
+  },
+  {
+   "id": "s06-gpc-galerkin",
+   "name": "Generalised polynomial chaos and stochastic Galerkin",
+   "aliases": [
+    "PCE",
+    "stochastic finite elements"
+   ],
+   "family": "stochastic-numerics-uq",
+   "summary": "Expand the solution in orthogonal polynomials of the random inputs (Wiener 1938 Hermite chaos; Cameron-Martin; Ghanem-Spanos; Xiu-Karniadakis Wiener-Askey scheme) and project the PDE (Galerkin in random space) to a coupled deterministic system for the expansion coefficients. The disorder mean is the zeroth coefficient and the variance is the sum of squares of the rest, so moments are read off with no sampling error.",
+   "computes": "mean, variance, and full distribution of the solution as function of random inputs",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (finite number of random variables)",
+   "systems": "PDEs with finitely many random variables with known distribution",
+   "rigor": "theorem",
+   "error_control": "Spectral (exponential) convergence in polynomial degree for solutions analytic in the random variables (Babuska-Tempone-Zouraris, Cohen-DeVore-Schwab for elliptic); for time-dependent oscillatory problems, errors grow with time (see gpc-long-time).",
+   "cost": "Coupled system of size C(s+P,P); curse of dimensionality for s large.",
+   "limitations": "Curse of dimensionality; requires analytic dependence; long-time breakdown for wave/oscillatory problems; Galerkin system can be non-hyperbolic.",
+   "refs": [
+    {
+     "authors": "N. Wiener",
+     "title": "The homogeneous chaos",
+     "venue": "Amer. J. Math. 60, 897",
+     "year": 1938,
+     "arxiv": "",
+     "doi": "10.2307/2371268",
+     "url": "",
+     "verified": true,
+     "note": "origin of Hermite chaos"
+    },
+    {
+     "authors": "R. G. Ghanem, P. D. Spanos",
+     "title": "Stochastic Finite Elements: A Spectral Approach",
+     "venue": "Springer",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "book; not verified in this session"
+    },
+    {
+     "authors": "D. Xiu, G. E. Karniadakis",
+     "title": "The Wiener-Askey polynomial chaos for stochastic differential equations",
+     "venue": "SIAM J. Sci. Comput. 24, 619",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1137/s1064827501387826",
+     "url": "",
+     "verified": true,
+     "note": "gPC"
+    },
+    {
+     "authors": "D. Xiu",
+     "title": "Numerical Methods for Stochastic Computations: A Spectral Method Approach",
+     "venue": "Princeton Univ. Press",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "book; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Applicable only if the disorder is represented by few random variables; for Anderson with volume-many iid variables full tensor chaos is intractable.",
+   "related_ids": [
+    "s06-gpc-long-time",
+    "s06-sc-sparse",
+    "s06-sparse-poly",
+    "s06-dlr-do"
+   ],
+   "keywords": [
+    "polynomial chaos",
+    "stochastic Galerkin",
+    "Wiener-Askey"
+   ]
+  },
+  {
+   "id": "s06-gpc-long-time",
+   "name": "Long-time degradation of polynomial chaos; time-dependent / adaptive gPC",
+   "aliases": [
+    "long-time integration issue"
+   ],
+   "family": "stochastic-numerics-uq",
+   "summary": "Known failure of fixed-order gPC for dynamical and oscillatory problems: the solution develops increasingly fast oscillations in the random variables as t grows (e.g. frequency-uncertainty phase mixing exp(i omega(xi) t)), so the polynomial degree needed grows (at least linearly) in t and the error grows with t. Remedies: multi-element gPC, time-dependent gPC (re-expansion in time-evolving variables), flow-map composition, adaptive bases.",
+   "computes": "diagnostic and remedies for time-dependent UQ",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "stochastic ODE/PDE; flow; wave and quantum problems",
+   "rigor": "controlled-expansion",
+   "error_control": "Wan-Karniadakis demonstrate (numerically, with analysis for model problems) that fixed-order gPC error grows with time and that multi-element gPC mitigates it; Gerritsma et al. give time-dependent gPC. For Schrodinger dynamics, Jin-Liu-Russo-Zhou show O(epsilon) oscillations in random space.",
+   "cost": "Number of basis functions grows ~ t^s for fixed accuracy.",
+   "limitations": "No general theorem that gives optimal polynomial degree vs t for Schrodinger with random potential (open).",
+   "refs": [
+    {
+     "authors": "X. Wan, G. E. Karniadakis",
+     "title": "Long-term behavior of polynomial chaos in stochastic flow simulations",
+     "venue": "Comput. Methods Appl. Mech. Engrg. 195, 5582",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1016/j.cma.2005.10.016",
+     "url": "",
+     "verified": true,
+     "note": "long-time breakdown of gPC"
+    },
+    {
+     "authors": "M. Gerritsma, J.-B. van der Steen, P. Vos, G. Karniadakis",
+     "title": "Time-dependent generalized polynomial chaos",
+     "venue": "J. Comput. Phys. 229, 8333",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1016/j.jcp.2010.07.020",
+     "url": "",
+     "verified": true,
+     "note": "time-dependent gPC"
+    }
+   ],
+   "relevance_to_escape_problem": "This is the central obstacle for applying any smooth-in-parameter surrogate to the disorder-averaged escape probability at long times.",
+   "related_ids": [
+    "s06-gpc-galerkin",
+    "s06-me-gpc",
+    "s06-sc-schrodinger"
+   ],
+   "keywords": [
+    "long-time integration",
+    "phase mixing",
+    "oscillation in random space"
+   ]
+  },
+  {
+   "id": "s06-me-gpc",
+   "name": "Multi-element gPC and adaptive random-space partition",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Decompose the random space into elements and use local gPC in each (h-p refinement in random space), allowing discontinuities and local sharp variations; adaptively refine where solution is oscillatory.",
+   "computes": "mean/variance with adaptive random-space resolution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "stochastic ODE/PDE with few random variables",
+   "rigor": "controlled-expansion",
+   "error_control": "a-posteriori adaptive criteria; rigorous convergence for smooth piecewise problems in 1D random space.",
+   "cost": "Costly in many dimensions.",
+   "limitations": "No uniform-in-time error bound for Schrodinger.",
+   "refs": [
+    {
+     "authors": "X. Wan, G. E. Karniadakis",
+     "title": "An adaptive multi-element generalized polynomial chaos method for stochastic differential equations",
+     "venue": "J. Comput. Phys. 209, 617",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a route to handle growing oscillations in random space by refinement, at exponential-in-dimension cost.",
+   "related_ids": [
+    "s06-gpc-long-time"
+   ],
+   "keywords": [
+    "multi-element",
+    "adaptive"
+   ]
+  },
+  {
+   "id": "s06-sc-sparse",
+   "name": "Stochastic collocation and sparse-grid (Smolyak) interpolation",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Non-intrusive: evaluate the deterministic solver at points in random space (tensor Gauss or Smolyak sparse grids, anisotropic), interpolate or integrate with Lagrange polynomials. Mean computed by cubature. Convergence proven for elliptic PDEs with analytic parameter dependence.",
+   "computes": "disorder expectation via cubature",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic PDEs (theory); wave problems (numerics)",
+   "rigor": "theorem",
+   "error_control": "Rigorous: Babuska-Nobile-Tempone (tensor, exponential in number of points for analytic dependence), Nobile-Tempone-Webster (anisotropic sparse grids, algebraic rates independent of dimension under conditions), Xiu-Hesthaven (numerics).",
+   "cost": "Smolyak nodes ~ (log N)^{s-1} N/(s-1)!; each node a deterministic solve.",
+   "limitations": "Analyticity strip must exist; sparse grid error degrades with oscillatory solutions.",
+   "refs": [
+    {
+     "authors": "D. Xiu, J. S. Hesthaven",
+     "title": "High-order collocation methods for differential equations with random inputs",
+     "venue": "SIAM J. Sci. Comput. 27, 1118",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1137/040615201",
+     "url": "",
+     "verified": true,
+     "note": "collocation"
+    },
+    {
+     "authors": "I. Babuska, F. Nobile, R. Tempone",
+     "title": "A stochastic collocation method for elliptic PDEs with random input data",
+     "venue": "SIAM J. Numer. Anal. 45, 1005",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1137/050645142",
+     "url": "",
+     "verified": true,
+     "note": "analysis"
+    },
+    {
+     "authors": "F. Nobile, R. Tempone, C. G. Webster",
+     "title": "A sparse grid stochastic collocation method for PDEs with random input data",
+     "venue": "SIAM J. Numer. Anal. 46, 2309",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "not verified in this session; Crossref returned the companion 'An anisotropic sparse grid stochastic collocation method' DOI 10.1137/070680540"
+    },
+    {
+     "authors": "F. Nobile, R. Tempone, C. G. Webster",
+     "title": "An anisotropic sparse grid stochastic collocation method for PDEs with random input data",
+     "venue": "SIAM J. Numer. Anal. 46, 2411",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1137/070680540",
+     "url": "",
+     "verified": true,
+     "note": "anisotropic version, DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct non-intrusive method; applicability limited by dimension of disorder.",
+   "related_ids": [
+    "s06-gpc-galerkin",
+    "s06-sc-schrodinger",
+    "s06-qmc-lattice"
+   ],
+   "keywords": [
+    "Smolyak",
+    "sparse grids",
+    "collocation"
+   ]
+  },
+  {
+   "id": "s06-sc-schrodinger",
+   "name": "Stochastic collocation for the linear Schrodinger equation with random potential (spectral convergence; multilevel)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Convergence analysis for stochastic collocation applied to the linear Schrodinger equation with random potential and initial data: regularity of the solution in the random variable under conditions on potential/initial data and spectral convergence; time-splitting based collocation. Jahnke-Stein add a multilevel sparse-grid collocation with Strang splitting and prove error bounds for the time discretisation accounting for finite regularity in the random variable.",
+   "computes": "E[observable of psi(t)] with random potential",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "linear Schrodinger on bounded domain with finite-dimensional random potential",
+   "rigor": "theorem",
+   "error_control": "Rigorous spectral convergence in number of collocation points (Wu 2020) with regularity constants depending on T; multilevel error/complexity theorem (Jahnke-Stein) under finite regularity.",
+   "cost": "Smolyak nodes times splitting solves; multilevel reduces cost.",
+   "limitations": "Constants grow with T; finite number of random variables.",
+   "refs": [
+    {
+     "authors": "Z. Wu",
+     "title": "Convergence analysis on stochastic collocation methods for the linear Schrodinger equation with random inputs",
+     "venue": "Adv. Appl. Math. Mech. 12(1)",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "",
+     "url": "https://ojs.global-sci.org/index.php/aamm/article/view/15529",
+     "verified": true,
+     "note": "URL seen in search results; first rigorous collocation convergence for this setting per the paper's own intro"
+    },
+    {
+     "authors": "T. Jahnke, B. Stein",
+     "title": "A multilevel stochastic collocation method for Schrodinger equations with a random potential",
+     "venue": "SIAM (KIT CRC1173 preprint 2022/19)",
+     "year": 2022,
+     "arxiv": "",
+     "doi": "10.1137/21M1440517",
+     "url": "https://www.waves.kit.edu/downloads/CRC1173_Preprint_2022-19.pdf",
+     "verified": true,
+     "note": "DOI and preprint seen in search results; journal name not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Most directly relevant rigorous collocation results for a random-potential Schrodinger time evolution, but with few random variables.",
+   "related_ids": [
+    "s06-sc-sparse",
+    "s06-qmc-schrodinger",
+    "s06-gpc-long-time"
+   ],
+   "keywords": [
+    "Schrodinger",
+    "collocation",
+    "multilevel",
+    "splitting"
+   ]
+  },
+  {
+   "id": "s06-sparse-poly",
+   "name": "Best N-term / sparse polynomial approximation of parametric PDEs",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Prove l^p-summability of the polynomial-chaos coefficients (p<1) for parametric elliptic PDEs, hence best N-term approximation rates N^{-(1/p-1/2)} independent of the number of parameters (also infinite-dimensional); algorithms (adaptive Galerkin, interpolation) realise these rates; extended to lognormal case.",
+   "computes": "parametric solution map, hence its disorder mean",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "elliptic PDEs with affine or lognormal random coefficients",
+   "rigor": "theorem",
+   "error_control": "Rigorous rates in terms of summability of coefficient fluctuations (Cohen-DeVore-Schwab; Chkifa-Cohen-Schwab; Bachmayr-Cohen-DeVore-Migliorati).",
+   "cost": "Dimension-independent rate.",
+   "limitations": "Rates rely on ellipticity/holomorphy; no analogue known for unitary Schrodinger evolution with i.i.d. lattice potential.",
+   "refs": [
+    {
+     "authors": "A. Cohen, R. DeVore, Ch. Schwab",
+     "title": "Convergence rates of best N-term Galerkin approximations for a class of elliptic sPDEs",
+     "venue": "Found. Comput. Math. 10, 615",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s10208-010-9072-2",
+     "url": "",
+     "verified": true,
+     "note": "best N-term"
+    },
+    {
+     "authors": "A. Cohen, R. DeVore, Ch. Schwab",
+     "title": "Analytic regularity and polynomial approximation of parametric and stochastic elliptic PDEs",
+     "venue": "Anal. Appl. 9, 11",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1142/s0219530511001728",
+     "url": "",
+     "verified": true,
+     "note": "analytic regularity"
+    },
+    {
+     "authors": "A. Chkifa, A. Cohen, Ch. Schwab",
+     "title": "Breaking the curse of dimensionality in sparse polynomial approximation of parametric PDEs",
+     "venue": "J. Math. Pures Appl. 103, 400",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1016/j.matpur.2014.04.009",
+     "url": "",
+     "verified": true,
+     "note": "interpolation"
+    },
+    {
+     "authors": "M. Bachmayr, A. Cohen, R. DeVore, G. Migliorati",
+     "title": "Sparse polynomial approximation of parametric elliptic PDEs. Part II: lognormal coefficients",
+     "venue": "ESAIM M2AN 51, 341",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows what a 'good' theorem looks like; the corresponding result for Schrodinger would need holomorphy of psi(t) in potential parameters in a complex neighbourhood uniform in t (true for finite-dim systems since e^{-itH} is entire in V, with t-dependent radius/growth e^{|t| |Im V|}).",
+   "related_ids": [
+    "s06-gpc-galerkin",
+    "s06-sc-sparse"
+   ],
+   "keywords": [
+    "best N-term",
+    "holomorphy",
+    "l^p summability"
+   ]
+  },
+  {
+   "id": "s06-holomorphy-exp",
+   "name": "Holomorphic extension of e^{-itH(omega)} in the disorder parameters (entire-function growth e^{t |Im V|})",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "For a finite-dimensional (lattice) Hamiltonian H(omega)=H0+sum omega_x P_x, the propagator and observables are entire functions of the complex disorder variables, with bound |e^{-itH(z)}| <= exp(|t| max|Im omega|) . This yields polynomial/Taylor/Chebyshev approximation rates in each variable that are super-exponential, but with a degree needed that grows linearly in t (degree ~ e|t| ||V||). Implicit in all gPC/collocation analyses of Schrodinger; the explicit t-dependence of the analyticity region is the quantitative form of the 'long-time issue'.",
+   "computes": "parametric regularity bound",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite lattice systems; bounded disorder",
+   "rigor": "theorem",
+   "error_control": "Elementary rigorous bound; no known optimal summability across volume-many variables.",
+   "cost": "Exponential in t for the radius.",
+   "limitations": "Pessimistic: ignores locality; for lattice the number of relevant variables grows with light cone ~ t^d.",
+   "refs": [
+    {
+     "authors": "I. Babuska, F. Nobile, R. Tempone",
+     "title": "A stochastic collocation method for elliptic PDEs with random input data",
+     "venue": "SIAM J. Numer. Anal. 45, 1005",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1137/050645142",
+     "url": "",
+     "verified": true,
+     "note": "Bernstein-ellipse analyticity machinery; the e^{|t| |Im V|} bound is a standard consequence of Duhamel, not found as a statement in a specific paper"
+    }
+   ],
+   "relevance_to_escape_problem": "Combined with finite propagation speed gives a rigorous scheme in principle: only sites within light cone of the box matter; degree ~ t * ||V||; but cost exponential in number of relevant sites.",
+   "related_ids": [
+    "s06-gpc-long-time",
+    "s06-sparse-poly",
+    "s06-lightcone-truncation"
+   ],
+   "keywords": [
+    "entire function",
+    "analyticity",
+    "Bernstein ellipse"
+   ]
+  },
+  {
+   "id": "s06-lightcone-truncation",
+   "name": "Locality/light-cone truncation of disorder dimension",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Because the observable at time t depends significantly only on disorder within a region of radius ~ v t around the box (Lieb-Robinson for lattice, Combes-Thomas / finite-speed for hopping with decay), the effective dimension of the disorder integral is finite; truncation error is exponentially small in distance beyond the light cone. Analogue of KL truncation in QMC theory; combine with exact-in-box sampling.",
+   "computes": "effective finite-dimensional disorder integral",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice with bounded hopping",
+   "rigor": "theorem",
+   "error_control": "Rigorous Lieb-Robinson-type bounds; to be combined (not done in the literature found here) with QMC dimension-truncation.",
+   "cost": "Reduces dimension from volume to ~(vt)^d.",
+   "limitations": "Light-cone volume grows polynomially in t, so dimension still large at long t.",
+   "refs": [
+    {
+     "authors": "E. H. Lieb, D. W. Robinson",
+     "title": "The finite group velocity of quantum spin systems",
+     "venue": "Commun. Math. Phys. 28, 251",
+     "year": 1972,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Directly gives a finite-dimensional disorder integral for the escape probability at given t; pairing with QMC theory is plausibly new.",
+   "related_ids": [
+    "s06-dim-truncation",
+    "s06-holomorphy-exp"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "dimension truncation"
+   ]
+  },
+  {
+   "id": "s06-gwpt",
+   "name": "Gaussian wave packet transform based scheme for semiclassical Schrodinger with random inputs",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Use the Gaussian wave packet transform to convert the semiclassical Schrodinger equation with random potential/initial data into a form whose solution is smooth (O(1)) in the random variable, avoiding the O(epsilon) oscillations in random space that make plain gPC/collocation deteriorate; combined with gPC-Galerkin or collocation.",
+   "computes": "E[psi], moments, with random inputs",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "semiclassical regime",
+   "systems": "semiclassical Schrodinger, small epsilon",
+   "rigor": "theorem",
+   "error_control": "Jin-Liu-Russo-Zhou prove regularity of the transformed solution in random space and give error estimates for the scheme (uniform in epsilon for observables).",
+   "cost": "Reduced degree of gPC independent of epsilon.",
+   "limitations": "Semiclassical; potential must be smooth (not lattice white noise).",
+   "refs": [
+    {
+     "authors": "S. Jin, L. Liu, G. Russo, Z. Zhou",
+     "title": "Gaussian wave packet transform based numerical scheme for the semi-classical Schrodinger equation with random inputs",
+     "venue": "J. Comput. Phys. 401, 109015",
+     "year": 2020,
+     "arxiv": "1903.08740",
+     "doi": "10.1016/j.jcp.2019.109015",
+     "url": "",
+     "verified": true,
+     "note": "arXiv and DOI both confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows how to cure oscillations in random space by a change of representation; analogous 'adapted basis' ideas might help for the escape probability.",
+   "related_ids": [
+    "s06-bloch-sg",
+    "s06-gpc-long-time",
+    "s06-dlr-do"
+   ],
+   "keywords": [
+    "Gaussian wave packet",
+    "semiclassical"
+   ]
+  },
+  {
+   "id": "s06-bloch-sg",
+   "name": "Bloch-decomposition stochastic Galerkin for quantum dynamics with random external potential",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Periodic lattice potential plus a random external potential: Bloch decomposition + time-splitting + gPC Galerkin in the random variable; regularity of the Bloch bands in random variables and spectral accuracy.",
+   "computes": "E[psi(t)] with random potential",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak random perturbation of periodic",
+   "systems": "periodic + random external potential",
+   "rigor": "controlled-expansion",
+   "error_control": "Spectral accuracy in gPC order and band number demonstrated; error analysis of the Galerkin in random space given; no uniform-in-time bound.",
+   "cost": "Reduced basis size via Bloch.",
+   "limitations": "Few random variables.",
+   "refs": [
+    {
+     "authors": "Z. Wu, Z. Huang",
+     "title": "A Bloch decomposition-based stochastic Galerkin method for quantum dynamics with a random external potential",
+     "venue": "J. Comput. Phys. 317, 224",
+     "year": 2016,
+     "arxiv": "1604.04714",
+     "doi": "10.1016/j.jcp.2016.04.051",
+     "url": "",
+     "verified": true,
+     "note": "arXiv and DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Related to weak-disorder periodic setting only.",
+   "related_ids": [
+    "s06-gwpt",
+    "s06-gpc-galerkin"
+   ],
+   "keywords": [
+    "Bloch",
+    "stochastic Galerkin"
+   ]
+  },
+  {
+   "id": "s06-multiscale-rbm",
+   "name": "Multiscale finite element and reduced basis methods for Schrodinger with multiscale/random potentials",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Construct localized multiscale basis functions (using the localization properties of the landscape / spectral problems) for the Schrodinger equation with multiscale potentials, and a reduced-basis method (offline-online) for the parametric problem with random potential, enabling fast evaluation of eigenstates for many realisations (so disorder averages by MC become cheap).",
+   "computes": "eigenpairs/dynamics for many disorder realisations",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D/2D continuum multiscale/random potentials",
+   "rigor": "rigorous-numerics",
+   "error_control": "A priori error estimates for the MsFEM (Chen-Ma-Zhang 2019); RBM with offline-online error indicators for random potentials (2020); statistical error of the disorder average is not controlled by these.",
+   "cost": "Offline expensive, online cheap.",
+   "limitations": "Focus on ground / low-lying eigenstates; time-domain not primary.",
+   "refs": [
+    {
+     "authors": "J. Chen, D. Ma, Z. Zhang",
+     "title": "A multiscale finite element method for the Schrodinger equation with multiscale potentials",
+     "venue": "SIAM J. Sci. Comput. 41, B1115",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1137/19m1236989",
+     "url": "",
+     "verified": true,
+     "note": "DOI and title confirmed; page numbers from memory"
+    },
+    {
+     "authors": "J. Chen, D. Ma, Z. Zhang",
+     "title": "A multiscale reduced basis method for the Schrodinger equation with multiscale and random potentials",
+     "venue": "Multiscale Model. Simul. 18",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1137/19m127389x",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Model-order reduction for MC on disorder realisations; mainly static.",
+   "related_ids": [
+    "s06-landscape",
+    "s06-gwpt"
+   ],
+   "keywords": [
+    "MsFEM",
+    "reduced basis",
+    "random potential"
+   ]
+  },
+  {
+   "id": "s06-dnls-splitting",
+   "name": "Time-splitting / exponential integrators for continuous disordered NLS and spatial white-noise potential",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Numerical integrators for the (nonlinear) Schrodinger equation with spatially rough random potentials (white noise or highly oscillatory) with error analysis in low-regularity norms; theory of the continuum Anderson Hamiltonian in 2D/3D (paracontrolled / renormalisation) and well-posedness of the Schrodinger flow with white-noise potential.",
+   "computes": "single realisation of dynamics (then MC over disorder)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (rough potentials)",
+   "systems": "continuum Anderson Hamiltonian; NLS with random potential",
+   "rigor": "theorem",
+   "error_control": "Zhao 2021: convergence of integrators with rates depending on potential regularity. Debussche-Weber: well-posedness of Schrodinger with spatial white noise potential in 1D/2D renormalised; Gubinelli-Ugurcan-Zachhuber: semilinear equations for the Anderson Hamiltonian (2D, 3D).",
+   "cost": "One deterministic solve per realisation.",
+   "limitations": "Rates limited by potential regularity; no disorder average control.",
+   "refs": [
+    {
+     "authors": "X. Zhao",
+     "title": "Numerical integrators for continuous disordered nonlinear Schrodinger equation",
+     "venue": "J. Sci. Comput. 89, 41",
+     "year": 2021,
+     "arxiv": "2007.15809",
+     "doi": "10.1007/s10915-021-01653-2",
+     "url": "",
+     "verified": true,
+     "note": "arXiv and DOI confirmed; volume from memory"
+    },
+    {
+     "authors": "A. Debussche, J. Weber",
+     "title": "The Schrodinger equation with spatial white noise potential",
+     "venue": "Electron. J. Probab. 23, paper 28",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "10.1214/18-ejp143",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    },
+    {
+     "authors": "M. Gubinelli, B. Ugurcan, I. Zachhuber",
+     "title": "Semilinear evolution equations for the Anderson Hamiltonian in two and three dimensions",
+     "venue": "Stoch. Partial Differ. Equ. Anal. Comput. 8, 82",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1007/s40072-019-00143-9",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Single-realisation propagators with convergence guarantees; combine with MC over disorder to get a full pipeline; per-sample error control is available.",
+   "related_ids": [
+    "s06-qmc-schrodinger",
+    "s06-mc-hoeffding"
+   ],
+   "keywords": [
+    "white noise",
+    "Anderson Hamiltonian",
+    "time splitting"
+   ]
+  },
+  {
+   "id": "s06-white-noise-dispersion",
+   "name": "NLS with white-noise dispersion / temporal noise (annealed average)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Dynamical randomness (temporal white noise) rather than static disorder: well-posedness and numerical analysis of NLS with white-noise dispersion, diffusion-approximation limits. Included for contrast: temporal noise gives a Lindblad/Markov averaged semigroup, unlike quenched disorder.",
+   "computes": "stochastic PDE (annealed) quantities",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "NLS with temporal noise",
+   "rigor": "theorem",
+   "error_control": "Strong/weak error rates for splitting schemes in Belaouar-de Bouard-Debussche.",
+   "cost": "as MC.",
+   "limitations": "Not quenched disorder.",
+   "refs": [
+    {
+     "authors": "A. de Bouard, A. Debussche",
+     "title": "The nonlinear Schrodinger equation with white noise dispersion",
+     "venue": "J. Funct. Anal. 259, 1300",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1016/j.jfa.2010.04.002",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed; pages from memory"
+    },
+    {
+     "authors": "R. Belaouar, A. de Bouard, A. Debussche",
+     "title": "Numerical analysis of the nonlinear Schrodinger equation with white noise dispersion",
+     "venue": "Stoch. PDE Anal. Comput. 3, 103",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1007/s40072-015-0044-z",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast case: time-dependent noise gives exactly a Markovian dynamics; static disorder does not.",
+   "related_ids": [
+    "s06-dnls-splitting"
+   ],
+   "keywords": [
+    "white noise dispersion",
+    "time-dependent noise"
+   ]
+  },
+  {
+   "id": "s06-homogenization-random",
+   "name": "Homogenization of Schrodinger with large random potential",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Long-time/large-scale limits of Schrodinger dynamics with random potential via homogenization: effective (deterministic) equations and corrector estimates with random-potential rescaling; includes rigorous convergence in probability.",
+   "computes": "effective large-scale deterministic dynamics",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strongly oscillatory/large random",
+   "systems": "continuum Schrodinger with random potential, Gaussian assumption",
+   "rigor": "theorem",
+   "error_control": "Convergence of the random solution to homogenised solution in probability/expectation in Zhang-Bal; rates under mixing conditions.",
+   "cost": "analytical",
+   "limitations": "Asymptotic scaling regime only.",
+   "refs": [
+    {
+     "authors": "N. Zhang, G. Bal",
+     "title": "Homogenization of the Schroedinger equation with large, random potential",
+     "venue": "Stoch. Dyn. 14",
+     "year": 2014,
+     "arxiv": "1202.3181",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abs page confirmed; venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Belongs to S03-type sector (kinetic/scaling limits).",
+   "related_ids": [
+    "s06-dnls-splitting"
+   ],
+   "keywords": [
+    "homogenization",
+    "random potential"
+   ]
+  },
+  {
+   "id": "s06-landscape",
+   "name": "Localization landscape theory (Filoche-Mayboroda) as predictor of eigenstates and spectrum",
+   "aliases": [
+    "localization landscape"
+   ],
+   "family": "stochastic-numerics-uq",
+   "summary": "Solve a single deterministic equation H u = 1 per disorder realisation; 1/u acts as an effective confining potential whose wells predict localisation regions, the low-energy spectrum (counting function via Weyl law with W=1/u) and eigenfunction decay, with rigorous pointwise bounds |psi(x)| <= lambda u(x) ||psi||_inf. Cheap proxy for many realisations; extended to compute full spectrum.",
+   "computes": "localisation regions, integrated density of states, eigenfunction bounds",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any (esp. strong disorder, band edges)",
+   "systems": "continuum and lattice Schrodinger operators with potential bounded below",
+   "rigor": "theorem",
+   "error_control": "Rigorous inequality for eigenfunctions in terms of u (Filoche-Mayboroda 2012); effective potential gives two-sided eigenvalue estimates (Arnold et al. 2016 numerically; 2019 SISC with eigenvalue-free computation). Quantitative a-priori bounds in the time domain are not derived.",
+   "cost": "One linear solve per realisation.",
+   "limitations": "Static; error versus true spectrum is heuristic beyond low energies; dynamics from landscape not rigorous.",
+   "refs": [
+    {
+     "authors": "M. Filoche, S. Mayboroda",
+     "title": "Universal mechanism for Anderson and weak localization",
+     "venue": "Proc. Natl. Acad. Sci. USA 109, 14761",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1073/pnas.1120432109",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    },
+    {
+     "authors": "D. N. Arnold, G. David, M. Filoche, D. Jerison, S. Mayboroda",
+     "title": "Effective confining potential of quantum states in disordered media",
+     "venue": "Phys. Rev. Lett. 116, 056602",
+     "year": 2016,
+     "arxiv": "1505.02684",
+     "doi": "10.1103/physrevlett.116.056602",
+     "url": "",
+     "verified": true,
+     "note": "arXiv and DOI confirmed (arXiv title shows 'in disordered media', full author list incl. Jerison, Mayboroda, Filoche on PRL)"
+    },
+    {
+     "authors": "D. N. Arnold, G. David, M. Filoche, D. Jerison, S. Mayboroda",
+     "title": "Computing spectra without solving eigenvalue problems",
+     "venue": "SIAM J. Sci. Comput. 41, B69",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1137/17m1156721",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Predicts which regions in a given sample trap the particle: can be used to stratify disorder samples or as a control variate; no time-domain error bounds known.",
+   "related_ids": [
+    "s06-multiscale-rbm"
+   ],
+   "keywords": [
+    "landscape",
+    "localisation",
+    "effective potential"
+   ]
+  },
+  {
+   "id": "s06-dlr-do",
+   "name": "Dynamical low-rank / dynamically orthogonal approximation for random PDEs and Schrodinger with uncertainties",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Evolve the solution as a low-rank decomposition u(x,t,omega) ~ sum_i U_i(x,t) Y_i(omega,t) with both spatial and stochastic modes evolving in time (Koch-Lubich DLR; Sapsis-Lermusiaux DO; Musharbash-Nobile-Zhou error analysis). Handles time-evolving structure in random space, so more efficient than fixed-basis gPC for long-time problems; recent application to semiclassical Schrodinger with uncertainties.",
+   "computes": "low-rank surrogate of u(x,t,omega) and its mean",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random PDEs; Schrodinger with uncertainties",
+   "rigor": "controlled-expansion",
+   "error_control": "Musharbash-Nobile-Zhou: error bound in terms of the best rank-r approximation error and its growth rate (exponential in t, depends on singular value gap); for Schrodinger with uncertainties only numerics reported.",
+   "cost": "Cost ~ r (N_x + N_omega) vs N_x N_omega.",
+   "limitations": "Error bound exponential in time and gap-dependent; no rigorous bound for Schrodinger.",
+   "refs": [
+    {
+     "authors": "E. Musharbash, F. Nobile, T. Zhou",
+     "title": "Error analysis of the dynamically orthogonal approximation of time dependent random PDEs",
+     "venue": "SIAM J. Sci. Comput. 37, A776",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1137/140967787",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    },
+    {
+     "authors": "T. P. Sapsis, P. F. J. Lermusiaux",
+     "title": "Dynamically orthogonal field equations for continuous stochastic dynamical systems",
+     "venue": "Physica D 238, 2347",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    },
+    {
+     "authors": "L. Liu, L. Xu, Z. Zhu",
+     "title": "Dynamical low-rank approximation for the semiclassical Schrodinger equation with uncertainties",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2602.06808",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abs page confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Time-adapted representation in random space addresses the long-time oscillation problem; rigorous bounds only for DO error vs best low-rank.",
+   "related_ids": [
+    "s06-gpc-long-time",
+    "s06-tt-reduced"
+   ],
+   "keywords": [
+    "DLR",
+    "dynamically orthogonal",
+    "low rank"
+   ]
+  },
+  {
+   "id": "s06-tt-reduced",
+   "name": "Low-rank tensor (tensor-train/QTT) and reduced-basis methods for parametric PDEs",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Represent the parametric solution as a low-rank tensor in the random variables (tensor-structured Galerkin/ collocation), or use reduced-basis greedy with a-posteriori error estimators for parameter-dependent problems; analytical results on tensor ranks for elliptic parametric PDEs.",
+   "computes": "parametric solution surrogate, mean via integration",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "parametric elliptic PDEs (theory)",
+   "rigor": "theorem",
+   "error_control": "Khoromskij-Schwab: tensor-structured Galerkin with proven low-rank approximability and convergence under analyticity; reduced basis a-posteriori estimators in standard references.",
+   "cost": "Polynomial in number of random variables when ranks bounded.",
+   "limitations": "Rank growth for oscillatory problems; no theorem for Schrodinger.",
+   "refs": [
+    {
+     "authors": "B. N. Khoromskij, Ch. Schwab",
+     "title": "Tensor-structured Galerkin approximation of parametric and stochastic elliptic PDEs",
+     "venue": "SIAM J. Sci. Comput. 33, 364",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "A route to represent the disorder-dependence via TT if entanglement-like structure in disorder variables is low.",
+   "related_ids": [
+    "s06-dlr-do",
+    "s06-gpc-galerkin"
+   ],
+   "keywords": [
+    "tensor train",
+    "reduced basis"
+   ]
+  },
+  {
+   "id": "s06-random-phase-typicality",
+   "name": "Random-phase / dynamical typicality (stochastic trace estimation) combined with disorder sampling",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Replace the exact trace (or the sum over initial basis states in a box) by a random pure state (Hutchinson/typicality), so that a single disorder realisation and a single random vector give an unbiased estimator of the trace-like observable; fluctuations are exponentially small in the Hilbert-space dimension (typicality), and the joint estimator over disorder and trace can share samples (nested sampling without extra cost).",
+   "computes": "traces such as Tr[P e^{-iHt}rho e^{iHt}] averaged over disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle and many-body",
+   "rigor": "theorem",
+   "error_control": "Dynamical typicality: Bartsch-Gemmer give rigorous bound on the probability of deviation of a random-state expectation from the trace, decaying exponentially in effective dimension; Hutchinson estimator variance explicit.",
+   "cost": "Cost of one propagation per (disorder,vector) pair.",
+   "limitations": "Initial state in our setting is a known pure state in a box, so trace sampling is not needed except for mixed initial state.",
+   "refs": [
+    {
+     "authors": "C. Bartsch, J. Gemmer",
+     "title": "Dynamical typicality of quantum expectation values",
+     "venue": "Phys. Rev. Lett. 102, 110403",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.102.110403",
+     "url": "",
+     "verified": true,
+     "note": "DOI confirmed"
+    },
+    {
+     "authors": "M. F. Hutchinson",
+     "title": "A stochastic estimator of the trace of the influence matrix for Laplacian smoothing splines",
+     "venue": "Commun. Stat. Simul. Comput. 19, 433",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Applicable if initial state is mixed; for pure initial state inside a box the trace is not required.",
+   "related_ids": [
+    "s06-mc-hoeffding",
+    "s06-kpm"
+   ],
+   "keywords": [
+    "typicality",
+    "random vector",
+    "Hutchinson"
+   ]
+  },
+  {
+   "id": "s06-kpm",
+   "name": "Kernel polynomial / Chebyshev propagation with stochastic trace and disorder sampling",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Expand e^{-itH} (or spectral function) in Chebyshev polynomials of the rescaled H with Jackson/Lorentz kernel; number of terms ~ ||H|| t, error exponentially small beyond; combine with stochastic trace and disorder sampling.",
+   "computes": "time evolution for a given realisation; spectral functions averaged over disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice and continuum",
+   "rigor": "theorem",
+   "error_control": "Chebyshev propagator has a rigorous error bound: error < 2 J_{n}(t ||H||) decays super-exponentially for n > e t||H||/2 (Tal-Ezer-Kosloff); KPM bounds for resolution.",
+   "cost": "O(t ||H|| N_sites) per realisation.",
+   "limitations": "Per-realisation only; disorder average by MC.",
+   "refs": [
+    {
+     "authors": "A. Weisse, G. Wellein, A. Alvermann, H. Fehske",
+     "title": "The kernel polynomial method",
+     "venue": "Rev. Mod. Phys. 78, 275",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    },
+    {
+     "authors": "H. Tal-Ezer, R. Kosloff",
+     "title": "An accurate and efficient scheme for propagating the time dependent Schrodinger equation",
+     "venue": "J. Chem. Phys. 81, 3967",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Standard certified single-realisation propagator to pair with MC over disorder.",
+   "related_ids": [
+    "s06-random-phase-typicality",
+    "s06-mc-hoeffding"
+   ],
+   "keywords": [
+    "Chebyshev",
+    "Tal-Ezer Kosloff"
+   ]
+  },
+  {
+   "id": "s06-self-averaging",
+   "name": "Self-averaging / concentration of measure for disorder fluctuations of observables",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Concentration inequalities (McDiarmid/bounded differences, Efron-Stein, Talagrand, log-Sobolev) bound the fluctuation of an extensive disorder-dependent observable around its mean by sqrt(volume)-scale, so that for self-averaging quantities (intensive densities) one realisation approximates the ensemble average with probability close to 1 at large volume.",
+   "computes": "relative fluctuation of observable between realisations",
+   "time_domain": "any",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "extensive observables on large lattices",
+   "rigor": "theorem",
+   "error_control": "McDiarmid: P(|F - E F| > s) <= 2 exp(-2 s^2/sum c_i^2) with c_i the influence of site i; for the escape probability influence c_i must be bounded by a locality estimate. Not worked out in literature found here for time-domain escape probability.",
+   "cost": "none.",
+   "limitations": "The escape probability from a fixed box is not extensive: it is dominated by local disorder, so it does NOT self-average; the ensemble is needed.",
+   "refs": [
+    {
+     "authors": "C. McDiarmid",
+     "title": "On the method of bounded differences",
+     "venue": "Surveys in Combinatorics 1989, LMS Lecture Note 141",
+     "year": 1989,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "For the box-escape probability there is no self-averaging; but concentration helps bound the number of samples needed (variance of the estimator).",
+   "related_ids": [
+    "s06-mc-hoeffding",
+    "s06-random-phase-typicality"
+   ],
+   "keywords": [
+    "self-averaging",
+    "concentration of measure",
+    "McDiarmid"
+   ]
+  },
+  {
+   "id": "s06-bayesian-quadrature-gp",
+   "name": "Bayesian quadrature and Gaussian-process / ML surrogates for disorder averages",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Fit a Gaussian-process or neural surrogate of the map from disorder parameters to observable and integrate analytically (Bayesian quadrature), with posterior variance as error estimate; also deep-learning surrogates of time evolution for random potentials.",
+   "computes": "disorder average from few expensive samples",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "few effective disorder parameters",
+   "rigor": "numerical-statistical",
+   "error_control": "Posterior-variance error bars are model-based; rigorous worst-case bounds in RKHS (kernel quadrature) exist but need smoothness assumptions.",
+   "cost": "Few high-fidelity evaluations.",
+   "limitations": "No rigorous error bound for quantum time evolution; sensitive to dimension.",
+   "refs": [
+    {
+     "authors": "F.-X. Briol, C. J. Oates, M. Girolami, M. A. Osborne, D. Sejdinovic",
+     "title": "Probabilistic integration: a role in statistical computation?",
+     "venue": "Statist. Sci. 34, 1",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Not established for Anderson dynamics.",
+   "related_ids": [
+    "s06-control-variate",
+    "s06-qmc-lattice"
+   ],
+   "keywords": [
+    "Bayesian quadrature",
+    "Gaussian process",
+    "surrogate"
+   ]
+  },
+  {
+   "id": "s06-gauss-quadrature-few",
+   "name": "Gaussian quadrature / Gauss-Hermite cubature over few disorder parameters",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "When the disorder is a handful of random variables with known distribution (e.g. a few impurity strengths or positions), tensor Gaussian cubature in the disorder variables gives exponential convergence for analytic integrands; error bounds from Chebyshev/Bernstein-ellipse analyticity (Davis-Rabinowitz; Trefethen).",
+   "computes": "disorder average over few parameters",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "few-parameter disorder (impurity models)",
+   "rigor": "theorem",
+   "error_control": "Rigorous: error <= C rho^{-2n} for integrand analytic in Bernstein ellipse rho; for e^{-itH} the ellipse size scales like 1/(t ||V||) so n must grow linearly in t.",
+   "cost": "n^s evaluations.",
+   "limitations": "Curse of dimensionality; useless for volume-many iid variables.",
+   "refs": [
+    {
+     "authors": "L. N. Trefethen",
+     "title": "Is Gauss quadrature better than Clenshaw-Curtis?",
+     "venue": "SIAM Rev. 50, 67",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; not verified in this session"
+    }
+   ],
+   "relevance_to_escape_problem": "Only for toy impurity models.",
+   "related_ids": [
+    "s06-holomorphy-exp",
+    "s06-sc-sparse"
+   ],
+   "keywords": [
+    "Gauss quadrature",
+    "Bernstein ellipse"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s06-f1",
+   "statement": "No rigorous bound is known on the error of polynomial-chaos / collocation / QMC approximation of the disorder-averaged Schrodinger evolution that is uniform in time t; all available constants (Wu 2020, Jahnke-Stein 2022, Wu-Zhang-Zhao 2023/2025) depend on regularity of psi in random space which deteriorates with t.",
+   "status": "open",
+   "evidence": "Wu 2020; Jahnke-Stein; Wu-Zhang-Zhao; Wan-Karniadakis for the general phenomenon",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f2",
+   "statement": "Dimension-independent QMC / sparse-polynomial rates require summable parameter sensitivities (l^p, p<1) or KL-type decay; i.i.d. on-site disorder on a lattice has no such decay, so existing QMC/sparse-grid theorems do not apply to the Anderson model with volume-many independent variables. Using light-cone (Lieb-Robinson) truncation to reduce the dimension is not combined with QMC theory in the literature found.",
+   "status": "open",
+   "evidence": "Kuo-Schwab-Sloan 2012; Dick-Kuo-Sloan 2013; Wu-Zhang-Zhao 2025 (finite-dim / KL potentials)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f3",
+   "statement": "Plain Monte Carlo over disorder with Hoeffding/empirical-Bernstein bounds is the only fully rigorous, regularity-free, dimension-independent method for the disorder average of a bounded observable (cost eps^-2 log(1/delta) deterministic solves, valid at all t).",
+   "status": "folklore",
+   "evidence": "Hoeffding 1963; Maurer-Pontil 2009 (the latter unverified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f4",
+   "statement": "The long-time issue: gPC with fixed order has errors growing with t because phase factors exp(-i E(omega) t) oscillate ever faster in omega; time-dependent/multi-element/DLR remedies exist but no optimal degree-versus-t theorem is available for Schrodinger with random potential.",
+   "status": "partially-solved",
+   "evidence": "Wan-Karniadakis 2006; Gerritsma et al 2010; Musharbash-Nobile-Zhou 2015",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f5",
+   "statement": "MLMC/MIMC complexity theorems are proven for elliptic problems with random coefficients; I found no MLMC/MIMC theorem for unitary Schrodinger evolution with random potential, and variance decay across levels is expected to degrade at long time.",
+   "status": "open",
+   "evidence": "Cliffe et al 2011; Teckentrup et al 2013; Haji-Ali et al 2016",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f6",
+   "statement": "Wavenumber-explicit QMC bounds exist for the Helmholtz equation with random coefficients (frequency-domain); the time-domain disorder channel by Fourier inversion has no corresponding analysis.",
+   "status": "partially-solved",
+   "evidence": "Ganesh-Kuo-Sloan 2020; Graham-Kuo-Nuyens-Sloan 2025",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f7",
+   "statement": "Localisation landscape provides rigorous pointwise eigenfunction bounds and eigenvalue estimates per realisation but no rigorous time-domain estimate of the disorder-averaged escape probability from landscape quantities is available.",
+   "status": "open",
+   "evidence": "Filoche-Mayboroda 2012; Arnold et al 2016, 2019",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f8",
+   "statement": "Bi-fidelity/multi-fidelity and control-variate approaches with rigorous error estimates exist only for the semiclassical Schrodinger equation with smooth random parameters.",
+   "status": "partially-solved",
+   "evidence": "Lin-Liu 2024 (arXiv 2406.05489)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f9",
+   "statement": "The disorder-averaged box-escape probability does not self-average (it is not extensive), so one cannot replace the ensemble by a single large sample; quantitative concentration (McDiarmid) gives only the standard 1/sqrt(N) statistical bound over realisations.",
+   "status": "folklore",
+   "evidence": "reasoning from locality; McDiarmid 1989 unverified",
+   "year_checked": 2026
+  },
+  {
+   "id": "s06-f10",
+   "statement": "Dynamical low-rank approximation for Schrodinger with uncertainties is demonstrated numerically; error bounds in terms of best low-rank approximation exist for generic random PDEs (exponential in t) but not specialised to Schrodinger.",
+   "status": "partially-solved",
+   "evidence": "Musharbash-Nobile-Zhou 2015; Liu-Xu-Zhu 2026 arXiv 2602.06808",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: UQ Schrodinger random potential stochastic Galerkin collocation QMC",
+  "WebSearch: Schrodinger random potential gPC long-time",
+  "WebSearch: QMC Helmholtz random coefficients",
+  "WebSearch: Jahnke Stein multilevel stochastic collocation Schrodinger",
+  "WebSearch: stochastic collocation Schrodinger AAMM",
+  "Crossref API bibliographic queries for ~45 references (DOI confirmations)",
+  "arXiv abs pages for 2511.06236 2311.11336 2406.05489 2602.06808 2004.12268 2502.12451 1808.02639 1710.10984 1202.3181",
+  "arXiv API title queries (partly rate-limited): 1903.08740 1604.04714 2007.15809 1505.02684",
+  "Scite verify_papers: unavailable (paid plan required)",
+  "Not covered: Smolyak 1963, Hoeffding details, Allez-Chouk arXiv id, many MC textbooks"
+ ]
+}

@@ -1,0 +1,68 @@
+\nodehead{h-return-lower}{Positive lower bounds on the return plateau and retention}{accepted}{\nref{h-bands}, \nref{in-averaging}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S5 steps 1 to 3 (lines 128 to 136); scoreboard rows (lines 5 to 10)}{REVIEW4 \S4, paragraphs ``Spectral mass'', ``Retention'', ``Sparse-site return'' (lines 75 to 79) and verdict table row 10: ``Correct as written''; ``Min--max, positive definiteness and mass transport give the three successive estimates''}{exact finite evaluation of explicit scalar formulas on the model distribution, no sampling: \texttt{probabilities.py}, \texttt{rare.py} (outputs \texttt{probabilities.out}, \texttt{rare.out}). The referee reran the sparse-site computation (\texttt{review4\_scratch/rare.out}) and fixed-parameter checks (\texttt{independent.out}); the independent fixed-parameter value of the return lower bound at $\sigma/J=2.309$ is $7.2725272334\ldots\times10^{-8}$ before rounding; the search used to select parameters is followed by interval evaluation. The node writer did not rerun anything}
+\begin{statement}
+Let $\sigma/J$ be arbitrary, $h=J/\sigma$, $\mathsf p(x)=\Prob(v>x)$ for a standard normal $v$, and $I=[e,K]$ with $0<e<K$, such that the criterion of \nref{h-bands} (a) holds for $I$ (so $\mathcal Q<1$, and the root spectral measure on $I$, and on $-I$ by reflection, is pure point). Let $b_l$ be the single-band exterior allowance: an upper bound for the expected plateau mass of $I$ outside $B_l$, taken from \nref{h-bands} (2). Write $F(i,j)=\sum_{E\in I}\abs{\ip{i}{\Sp_{\{E\}}j}}^2$ (per realisation) and $\mathcal F=\E F$.
+
+\textbf{(a)} The expected root spectral mass of $I$ satisfies
+\[
+ \E\ip o{\Sp_Io}\ge m=\mathsf p(e)(1-\mathsf p(e))^4-\mathsf p(K-4h),\tag{1}
+\]
+and the reflected band $-I$ has equal mass.
+
+\textbf{(b)} $\mathcal F(o,x)\le\mathcal F(o,o)$ for all $x\in\Z^2$. The return plateau satisfies $\Pi_{oo}\ge2(m-b_l)/(2l+1)^2$ for every $l\ge0$. The retention $\sum_{x\in B_{10}}\Pi_{xo}$ of the two bands is at least $2(m-b_l)$ for $l\le10$, and for $l>10$ at least $2(m-b_l)/(2\lceil l/11\rceil+1)^2$.
+
+\textbf{(c)} Let $v_*<e-4h$, $c_0=1-(4h/(e-v_*))^2$, $D_v=\{i:v_i>v_*\}$ and let $n\ge1$ be an integer. Then, with $\mathsf p_*=\mathsf p(v_*)$,
+\[
+ \Pi_{oo}\ge\frac2n\Bigl[c_0^2m-b_l-2\mathsf p_*\,\Prob\bigl(\mathrm{Bin}((2l+1)^2-1,\mathsf p_*)\ge n\bigr)\Bigr].\tag{2}
+\]
+
+\textbf{(d)} The certified return lower endpoints that these formulas give, at parameters selected by a search in the report's scripts (the parameters are not listed in the report), are $.0006720$, $.00007190$, $.000006780$ and $7.27\times10^{-8}$ for $\sigma/J=12$, $6$, $4$ and $2.309$ respectively. For $\sigma/J=21$ the endpoint $.00897$ is not given by these formulas (see the remark).
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\step{2}{1} A lower bound for the eigenvalue count in a square.
+\pf In a square take the independent set of sites with $v_i>e$ and all their neighbours at most $e$; each has probability $\mathsf p(e)(1-\mathsf p(e))^4$. $\widetilde H$ restricted as a quadratic form to these basis vectors is diagonal and exceeds $e$, giving the count lower bound by min--max.
+\step{2}{2} An upper bound for the count above $K$.
+\pf Weyl's eigenvalue bound with hopping norm $4h$ gives the upper count above $K$ in terms of the count of diagonal entries above $K-4h$, of probability $\mathsf p(K-4h)$.
+\step{2}{3} Passage to the root spectral measure.
+\pf Normalised expected eigenvalue counts converge to the expected root spectral distribution. For example, test a fixed-time propagator and bound the hopping-series tail beyond distance $n$ by $\sum_{k\ge n}(4h\abs t)^k/k!$. Interior sites converge uniformly with their distance to the boundary, and the relative boundary vanishes. The expected measure has atomless endpoints by one-site averaging (\nref{in-averaging}). Reflection supplies a distinct negative band of equal mass.
+\step{2}{4} The numerical values use the two Mills inequalities $x\rho(x)/(1+x^2)\le\mathsf p(x)\le\rho(x)/x$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give (1); step $\langle2\rangle4$ only concerns the evaluation of $m$.
+\step{1}{2} Part (b).
+\step{2}{1} $\mathcal F(o,x)\le\mathcal F(o,o)$.
+\pf Its expected kernel is translation invariant and positive semidefinite by the Schur product theorem. Thus $\E F(o,x)\le\E F(o,o)$.
+\step{2}{2} The two-band return bound.
+\pf With the single-band allowance $b_l$ from \nref{h-bands} (2), the two-band return is at least $2(m-b_l)/(2l+1)^2$.
+\step{2}{3} Retention for $l\le10$.
+\pf For $l\le10$ the two-band retention in $B_{10}$ is at least $2(m-b_l)$.
+\step{2}{4} Retention for larger $l$.
+\pf Use the discrete tent $w(x)=\prod_j(1-\abs{x_j}/11)_+$, the normalised autocorrelation of a side-11 square indicator. Translates centred on $11\Z^2$ sum to one. Each translated tent integral against $\E F$ is bounded by the centred one by kernel Cauchy--Schwarz, which is at most the retention in $B_{10}$. At most $(2\lceil l/11\rceil+1)^2$ translates have nonzero overlap with $B_l$. Dividing the two-band retained mass by this count gives the stated bound.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Part (c).
+\step{2}{1} Eigenstates of the positive band put weight at least $c_0$ on $D_v$.
+\pf For every eigenstate in the positive band its squared norm on $D_v$ is at least $c_0$ of its total norm by $(V-E)\psi=hA\psi$. This holds for every vector in a degenerate eigenspace.
+\step{2}{2} The joint mass.
+\pf Consequently the expected joint mass of (origin, landing) both in $D_v$ is at least $c_0^2m$: for a spectral projection vector at the origin the landing constraint costs at most a factor $c_0$ from below. The one-endpoint total is at least $c_0m$ by the same argument and translation invariance exchanging source and landing. Band purity from \nref{h-bands} is used here.
+\step{2}{3} Costs.
+\pf Restricting to $\abs x_\infty\le l$ costs at most $b_l$. Discard high endpoints having more than $n$ high sites in their own $B_l$, at cost at most $2\mathsf p_*\Prob(\mathrm{Bin}((2l+1)^2-1,\mathsf p_*)\ge n)$. Each origin's total mass is at most one, and symmetry handles bad landings.
+\step{2}{4} Counting on surviving pairs.
+\pf On the surviving pairs $F(i,j)\le(F(i,i)+F(j,j))/2$ per field. Each diagonal is now counted at most $n$ times.
+\step{2}{5} Conclusion.
+\pf Subtract the costs, divide by $n$ and double for the reflected band.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf Parts (a), (b), (c); part (d) lists the outputs of the script.
+\end{proof}
+\begin{remark}
+\emph{Check.} The values in (d) are outputs of exact scalar formulas evaluated on the model distribution (no sampling); the script bounds the binomial tail by the exponential-moment bound $\exp(n-v-n\log(n/v))$ for a binomial of mean at most $v<n$. The referee notes that this Chernoff bound with an upper mean is valid because the bound increases in that mean up to $n$, and that at $2.309$ the selected $l=22$ gives the divisor $25$ in the retention calculation. This verifies inequalities.
+\end{remark}
+\begin{remark}
+\emph{Assembled display.} The display (2) is not displayed in the report. It is assembled from step 3 of the report: the joint mass is at least $c_0^2m$; restricting to $\abs x_\infty\le l$ costs at most $b_l$; discarding bad endpoints costs at most $2\mathsf p_*\Prob(\mathrm{Bin}((2l+1)^2-1,\mathsf p_*)\ge n)$; each diagonal is counted at most $n$ times; ``Subtract the costs, divide by $n$ and double for the reflected band''. The referee's account (REVIEW4 line 79) has the same pieces. The definition of $b_l$ in the statement as an upper bound for the expected plateau mass of $I$ outside $B_l$ is the writer's reading of the report's ``single-band allowance'' and of the referee's ``exterior allowance'' (REVIEW4 line 77).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The endpoint $.00897$ at $\sigma/J=21$ is the report's direct spatial estimate of \nref{h-direct}, not these formulas (report: ``The return lower uses sparse-site return except at 21'', REVIEW4 line 101). The report does not state the distance at which \nref{h-bands} (2) is evaluated for $b_l$; it says only ``single-band allowance $b_l$ from (7)''. The statement (d) holds only at parameters the report selects by computer search and does not list; the retention bounds are used for the escape upper endpoints in \nref{h-return-upper}.
+\end{remark}

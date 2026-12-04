@@ -1,0 +1,2140 @@
+{
+ "sector": "S07 — open-quantum-system / quantum-information view of the disorder-averaged channel",
+ "entries": [
+  {
+   "id": "s07-kropf-effective-dynamics-eom",
+   "name": "Effective dynamics of disordered quantum systems (general equations of motion for the averaged state)",
+   "aliases": [
+    "effective dynamics of disordered systems"
+   ],
+   "family": "open-system-master-equation",
+   "summary": "For H(omega)=sum of disordered Hamiltonians with a given distribution, the averaged state is evolved by a closed effective generator expressed through the statistics of the eigenvalues and eigenvectors of H (coupling terms from eigenvector statistics, rates from eigenvalue statistics). The averaged dynamics is a random-unitary (mixed-unitary) channel that is generally non-Markovian. Gives the framework in which the exact channel is E_t(rho)=int dP(omega) U_t rho U_t^dagger and treats spectral disorder and isotropic eigenvector disorder as solvable examples. Notes that the Cauchy-Lorentz law is the only disorder law with a time-independent decoherence rate (purely exponential averaged evolution).",
+   "computes": "full disorder-averaged channel / effective master equation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dimensional systems; spectral and isotropic-eigenvector disorder; Anderson-type tight binding as application",
+   "rigor": "controlled-expansion",
+   "error_control": "No general a priori error bound located; exact for the solvable classes (spectral disorder: exact by construction; isotropic eigenvector disorder). Validity of truncations is assessed case by case.",
+   "cost": "depends on closed-form statistics of eigensystem; cheap for solvable classes",
+   "limitations": "Requires knowledge of eigenvector statistics, rarely available for lattice Anderson Hamiltonians; no uniform error bound.",
+   "refs": [
+    {
+     "authors": "C. Kropf, C. Gneiting, A. Buchleitner",
+     "title": "Effective dynamics of disordered quantum systems",
+     "venue": "Phys. Rev. X 6, 031023",
+     "year": 2016,
+     "arxiv": "1511.08764",
+     "doi": "10.1103/PhysRevX.6.031023",
+     "url": "",
+     "verified": true,
+     "note": "general equations of motion for disorder-averaged dynamics; seen on arXiv API"
+    }
+   ],
+   "relevance_to_escape_problem": "Framework identifies the escape probability as a functional of E_t(rho_0); gives exact-structure statements but no 2D Anderson solution.",
+   "related_ids": [
+    "s07-gneiting-incoherent-ensemble-lindblad",
+    "s07-gneiting-disorder-dressed",
+    "s07-random-unitary-channel-structure",
+    "s07-cauchy-lorentz-exact"
+   ],
+   "keywords": [
+    "disorder average",
+    "random unitary",
+    "non-Markovian",
+    "eigenvector statistics"
+   ]
+  },
+  {
+   "id": "s07-gneiting-incoherent-ensemble-lindblad",
+   "name": "Short-time Lindblad master equation for the disorder-averaged state (homogeneous disorder)",
+   "aliases": [
+    "incoherent ensemble dynamics"
+   ],
+   "family": "open-system-master-equation",
+   "summary": "For disorder Hamiltonians H=H0+sum_j lambda_j V_j with homogeneous (translation-invariant statistics) disorder, a second-order cumulant (Hamiltonian-ensemble) expansion yields a Lindblad equation for the ensemble-averaged state, with Hermitian Lindblad operators given by deviations of the disorder Hamiltonian from its mean. For the 1D Anderson model the Lindblad operators are site projectors, i.e. site-dephasing at rate set by the variance of the site energy. The master equation reproduces short-time numerically exact dynamics and mediates the decay of coherences into classical mixtures; longer-time purity revival requires growing Lindblad operators (beyond the Lindblad form).",
+   "computes": "averaged density matrix at short times",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "lattice Anderson-type models, 1D; homogeneous disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Second-order in the disorder strength / short-time; agreement tested numerically against exact disorder averages; no rigorous remainder bound known.",
+   "cost": "cost of a Lindblad master equation (O(N^2) states for N sites)",
+   "limitations": "Valid only for times short compared to inverse disorder-induced scattering time; fails to capture long-time localisation/purity resurgence; Lindblad form is time-local second-order only.",
+   "refs": [
+    {
+     "authors": "C. Gneiting, F. R. Anger, A. Buchleitner",
+     "title": "Incoherent ensemble dynamics in disordered systems",
+     "venue": "Phys. Rev. A 93, 032139",
+     "year": 2016,
+     "arxiv": "1508.07187",
+     "doi": "10.1103/PhysRevA.93.032139",
+     "url": "",
+     "verified": true,
+     "note": "short-time Lindblad equation for ensemble-averaged state"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives short-time average of the escape probability with site-dephasing; error beyond the short-time window uncontrolled.",
+   "related_ids": [
+    "s07-kropf-effective-dynamics-eom",
+    "s07-gneiting-nori-transport-dephasing",
+    "s07-tcl2-second-order-cumulant"
+   ],
+   "keywords": [
+    "Lindblad",
+    "Anderson",
+    "short time",
+    "dephasing"
+   ]
+  },
+  {
+   "id": "s07-gneiting-nori-transport-dephasing",
+   "name": "Quantum evolution in disordered transport: master equation beyond short times; disorder-induced dephasing in backscattering-free transport",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Extends the ensemble-averaged master equation to wave-packet transport: distortion, backscattering, and disorder-induced dephasing beyond short times. In the backscattering-free (chiral edge) setting the averaged-state purity decays in a bounded way set by disorder-induced momentum broadening, and a gap condition keeps the system in the backscattering-free regime. The master equation is perturbative to second order in the disorder potential and is applied with time-dependent (growing) Lindblad operators.",
+   "computes": "averaged wave-packet density matrix; purity",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D lattice/continuum transport, chiral edge states, Dirac systems",
+   "rigor": "controlled-expansion",
+   "error_control": "Second-order perturbative master equation; benchmarked against numerical disorder averages; no rigorous error bound given.",
+   "cost": "low (master equation)",
+   "limitations": "Perturbative in disorder; backscattering-free setting; no long-time localisation.",
+   "refs": [
+    {
+     "authors": "C. Gneiting, F. Nori",
+     "title": "Quantum evolution in disordered transport",
+     "venue": "Phys. Rev. A 96, 022135",
+     "year": 2017,
+     "arxiv": "1702.01902",
+     "doi": "10.1103/PhysRevA.96.022135",
+     "url": "",
+     "verified": true,
+     "note": "wave-packet averaged dynamics beyond short times"
+    },
+    {
+     "authors": "C. Gneiting, F. Nori",
+     "title": "Disorder-induced dephasing in backscattering-free quantum transport",
+     "venue": "Phys. Rev. Lett. 119, 176802",
+     "year": 2017,
+     "arxiv": "1705.08177",
+     "doi": "10.1103/PhysRevLett.119.176802",
+     "url": "",
+     "verified": true,
+     "note": "bounded disorder-induced dephasing; gap condition"
+    },
+    {
+     "authors": "C. Gneiting, D. Leykam, F. Nori",
+     "title": "Disorder-robust entanglement transport",
+     "venue": "Phys. Rev. Lett. 122, 066601",
+     "year": 2019,
+     "arxiv": "1807.07218",
+     "doi": "10.1103/PhysRevLett.122.066601",
+     "url": "",
+     "verified": true,
+     "note": "application to entanglement transport"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest existing time-domain averaged-channel treatment of transport, but 1D/ballistic and perturbative; 2D Anderson escape beyond reach.",
+   "related_ids": [
+    "s07-gneiting-incoherent-ensemble-lindblad",
+    "s07-gneiting-disorder-dressed"
+   ],
+   "keywords": [
+    "wave packet",
+    "backscattering",
+    "purity",
+    "chiral edge"
+   ]
+  },
+  {
+   "id": "s07-gneiting-disorder-dressed",
+   "name": "Disorder-dressed quantum evolution (master-equation framework for parameter variation)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Unified master-equation framework for the averaged dynamics of devices with unintended parameter variation (disorder), put alongside environmental decoherence. Tested on a central spin coupled to an isotropic spin bath (purity oscillations) and a random-mass Dirac particle (disorder-induced backscattering, Zitterbewegung). A follow-up uses disorder-dressed evolution for robust control.",
+   "computes": "averaged state / effective generator",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "central-spin models, Dirac particle, general finite systems",
+   "rigor": "controlled-expansion",
+   "error_control": "Perturbative effective generators; no rigorous error bound located.",
+   "cost": "low",
+   "limitations": "Approximate; validity window not quantified rigorously.",
+   "refs": [
+    {
+     "authors": "C. Gneiting",
+     "title": "Disorder-dressed quantum evolution",
+     "venue": "Phys. Rev. B 101, 214203",
+     "year": 2020,
+     "arxiv": "1812.10323",
+     "doi": "10.1103/PhysRevB.101.214203",
+     "url": "",
+     "verified": true,
+     "note": "framework"
+    },
+    {
+     "authors": "T. Araki, F. Nori, C. Gneiting",
+     "title": "Robust quantum control with disorder-dressed evolution",
+     "venue": "Phys. Rev. A 107, 032609",
+     "year": 2023,
+     "arxiv": "2208.07008",
+     "doi": "10.1103/PhysRevA.107.032609",
+     "url": "",
+     "verified": true,
+     "note": "control application"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives master-equation template; 2D Anderson not addressed.",
+   "related_ids": [
+    "s07-kropf-effective-dynamics-eom"
+   ],
+   "keywords": [
+    "disorder-dressed",
+    "robust control"
+   ]
+  },
+  {
+   "id": "s07-kropf-classical-noise-maps",
+   "name": "Open-system (ancilla/environment) model for dynamical maps with classical noise and corresponding master equations",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Shows that any ensemble-averaged map generated by classical noise (random Hamiltonian realisations, static or time-dependent) is a random-unitary map that can be realised by coupling the system to an environment in a (classically correlated) state; derives corresponding time-local (TCL-type) and memory-kernel master equations, with the environment state required to be time-independent in the sense that the environment eigenbasis is fixed. Establishes the dictionary 'quenched disorder = environment in a diagonal mixed state with conserved environment pointer observable'.",
+   "computes": "channel realisation + master-equation generators for averaged dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dimensional, arbitrary Hamiltonian ensembles",
+   "rigor": "theorem",
+   "error_control": "Exact equivalences (structure theorems); truncated generators have no stated error bound.",
+   "cost": "n/a (structural)",
+   "limitations": "Structural; generators of the averaged map may be singular (non-invertible dynamical map at some times).",
+   "refs": [
+    {
+     "authors": "C. M. Kropf, V. N. Shatokhin, A. Buchleitner",
+     "title": "Open system model for quantum dynamical maps with classical noise and corresponding master equations",
+     "venue": "Open Syst. Inf. Dyn. 24, 1740012",
+     "year": 2017,
+     "arxiv": "1711.01578",
+     "doi": "10.1142/S1230161217400121",
+     "url": "",
+     "verified": true,
+     "note": "seen on arXiv API; volume/page not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Justifies treating the disorder average as an open-system channel with a static environment; gives exact generator structure.",
+   "related_ids": [
+    "s07-quenched-as-environment",
+    "s07-random-unitary-channel-structure",
+    "s07-tcl2-second-order-cumulant"
+   ],
+   "keywords": [
+    "classical noise",
+    "random unitary",
+    "ancilla",
+    "TCL"
+   ]
+  },
+  {
+   "id": "s07-chenu-classical-noise-simulation",
+   "name": "Quantum simulation of generic many-body open-system dynamics using classical noise",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Shows that the dynamics of an open many-body system under (Markovian or non-Markovian, Gaussian) environments with a class of couplings can be simulated exactly by averaging unitary evolutions under classical noise (Hubbard-Stratonovich-like), thereby producing a Lindblad or non-Markovian master equation for the ensemble average. Dictionary for correlated noise ↔ non-Markovian generator; the average over noise realisations is the target channel.",
+   "computes": "ensemble-averaged channel of noise-driven unitary evolutions (time-dependent noise)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "many-body lattice systems with classical Gaussian noise",
+   "rigor": "theorem",
+   "error_control": "Exact identity between noise average and master equation for the stated classes; sampling error by Monte Carlo over noise (statistical, 1/sqrt(M)).",
+   "cost": "Monte Carlo average over noise realisations",
+   "limitations": "Dynamic (time-dependent) noise; static disorder is the zero-frequency special case; sampling cost scaling.",
+   "refs": [
+    {
+     "authors": "A. Chenu, M. Beau, J. Cao, A. del Campo",
+     "title": "Quantum Simulation of Generic Many-Body Open System Dynamics Using Classical Noise",
+     "venue": "Phys. Rev. Lett. 118, 140403",
+     "year": 2017,
+     "arxiv": "1608.01317",
+     "doi": "10.1103/PhysRevLett.118.140403",
+     "url": "",
+     "verified": true,
+     "note": "seen on arXiv API"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives equivalence between master equations and averaged noise-driven unitaries; static disorder is the limiting (frozen) case.",
+   "related_ids": [
+    "s07-hamiltonian-ensemble-simulation",
+    "s07-kropf-classical-noise-maps"
+   ],
+   "keywords": [
+    "classical noise",
+    "simulation",
+    "Hubbard-Stratonovich"
+   ]
+  },
+  {
+   "id": "s07-hamiltonian-ensemble-simulation",
+   "name": "Hamiltonian ensembles to simulate open quantum systems and the nonclassicality of the dynamics",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Characterises which open-system dynamics (maps) can be generated as averages over ensembles of Hamiltonians (static or classical-noise): these are mixed-unitary (random-unitary) dynamics; derives a notion of 'nonclassicality' (violation of classical-ensemble realisability) of dynamics, including for pure dephasing, and criteria for when a given non-Markovian dynamics can be simulated with a Hamiltonian ensemble. Relates CP-divisibility and the decoherence-rate signs to ensemble realisability.",
+   "computes": "which averaged channels are realisable by Hamiltonian ensembles",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubit and general finite systems; pure dephasing",
+   "rigor": "theorem",
+   "error_control": "Necessary/sufficient characterisations (exact); not error bounds.",
+   "cost": "n/a",
+   "limitations": "Criteria for qubits are cleanest; many-level case partial.",
+   "refs": [
+    {
+     "authors": "H.-B. Chen, C. Gneiting, P.-Y. Lo, Y.-N. Chen, F. Nori",
+     "title": "Simulating Open Quantum Systems with Hamiltonian Ensembles and the Nonclassicality of the Dynamics",
+     "venue": "Phys. Rev. Lett. 120, 030403",
+     "year": 2018,
+     "arxiv": "1703.09428",
+     "doi": "10.1103/PhysRevLett.120.030403",
+     "url": "",
+     "verified": true,
+     "note": "seen on arXiv API"
+    },
+    {
+     "authors": "H.-B. Chen, P.-Y. Lo, C. Gneiting, J. Bae, Y.-N. Chen, F. Nori",
+     "title": "Quantifying the nonclassicality of pure dephasing",
+     "venue": "Nat. Commun. 10, 3794",
+     "year": 2019,
+     "arxiv": "1811.09053",
+     "doi": "10.1038/s41467-019-11502-4",
+     "url": "",
+     "verified": true,
+     "note": "quantifier for pure dephasing"
+    }
+   ],
+   "relevance_to_escape_problem": "Structural constraints on what averaged static-disorder channels can look like (always mixed-unitary).",
+   "related_ids": [
+    "s07-random-unitary-channel-structure",
+    "s07-chenu-classical-noise-simulation",
+    "s07-non-markovianity-of-averaged-channel"
+   ],
+   "keywords": [
+    "nonclassicality",
+    "Hamiltonian ensemble",
+    "pure dephasing"
+   ]
+  },
+  {
+   "id": "s07-random-unitary-channel-structure",
+   "name": "Averaged channel is a random-unitary (mixed-unitary) channel: structural properties (unitality, purity bounds, contractivity)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Any disorder average E_t(rho)=int dP U_t rho U_t^dagger is unital, trace preserving, completely positive and a convex mixture of unitary conjugations; consequences: purity and all Renyi entropies are non-decreasing in the averaged state, E_t is a contraction in every unitarily invariant norm, maximally mixed state is fixed, and observables of the identity-trace type are preserved. Qubit unital channels are always mixed-unitary, in d>=3 not all unital channels are. This is the basic exact structure the other tools must respect.",
+   "computes": "structural constraints on E_t",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any finite-dimensional or bounded-Hamiltonian setting",
+   "rigor": "theorem",
+   "error_control": "Exact structural facts; used as sanity bounds (e.g. contractivity gives |E[observable]| <= ||O|| etc.).",
+   "cost": "n/a",
+   "limitations": "No quantitative decay information by itself.",
+   "refs": [
+    {
+     "authors": "D. Chruściński, F. A. Wudarski",
+     "title": "Non-Markovianity degree for random unitary evolution",
+     "venue": "Phys. Rev. A 91, 012104",
+     "year": 2015,
+     "arxiv": "1408.1792",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "random unitary evolution, qubit unital vs d>=3; journal ref not seen"
+    },
+    {
+     "authors": "C. M. Kropf, V. N. Shatokhin, A. Buchleitner",
+     "title": "Open system model for quantum dynamical maps with classical noise and corresponding master equations",
+     "venue": "Open Syst. Inf. Dyn. 24, 1740012",
+     "year": 2017,
+     "arxiv": "1711.01578",
+     "doi": "10.1142/S1230161217400121",
+     "url": "",
+     "verified": true,
+     "note": "random unitary maps from classical noise"
+    }
+   ],
+   "relevance_to_escape_problem": "Escape probability from a box in averaged channel is a convex mixture of exact escape probabilities -> trivially in [0,1]; tail bounds on single realisations transfer to the average.",
+   "related_ids": [
+    "s07-hamiltonian-ensemble-simulation",
+    "s07-non-markovianity-of-averaged-channel"
+   ],
+   "keywords": [
+    "mixed unitary",
+    "unital",
+    "convex combination"
+   ]
+  },
+  {
+   "id": "s07-non-markovianity-of-averaged-channel",
+   "name": "Non-Markovianity (CP-divisibility, BLP, RHP) of disorder/ensemble-averaged and random-unitary dynamics",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Time-local generator of the averaged map generically has temporarily negative decoherence rates; one quantifies this via CP-divisibility (Rivas–Huelga–Plenio), trace-distance backflow (Breuer–Laine–Piilo) or k-divisibility degrees. For random unitary qubit dynamics the decoherence rates fully characterise CP-divisibility; 'eternal' non-Markovianity (always negative rate) can be realised by mixtures of unitaries. Static-disorder averages are the canonical origin of such non-Markovian random-unitary dynamics.",
+   "computes": "non-Markovianity measure of E_t",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubits (full theory), qudits (partial)",
+   "rigor": "theorem",
+   "error_control": "Exact criteria (rate sign tests); no approximation.",
+   "cost": "n/a",
+   "limitations": "Primarily qubits; general d lacks tight characterisations.",
+   "refs": [
+    {
+     "authors": "Á. Rivas, S. F. Huelga, M. B. Plenio",
+     "title": "Entanglement and non-Markovianity of quantum evolutions",
+     "venue": "Phys. Rev. Lett. 105, 050403",
+     "year": 2010,
+     "arxiv": "0911.4270",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "RHP measure"
+    },
+    {
+     "authors": "H.-P. Breuer, E.-M. Laine, J. Piilo",
+     "title": "Measure for the degree of non-Markovian behavior of quantum processes in open systems",
+     "venue": "Phys. Rev. Lett. 103, 210401",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "BLP trace-distance measure; cited from memory"
+    },
+    {
+     "authors": "N. Megier, D. Chruściński, J. Piilo, W. T. Strunz",
+     "title": "Eternal non-Markovianity: from random unitary to Markov chain realisations",
+     "venue": "Sci. Rep. 7, 6379",
+     "year": 2017,
+     "arxiv": "1608.07125",
+     "doi": "10.1038/s41598-017-06059-5",
+     "url": "",
+     "verified": true,
+     "note": "always-negative rate from random unitary mixtures"
+    }
+   ],
+   "relevance_to_escape_problem": "Predicts that the averaged escape probability can show non-monotonic (information backflow) features even though each realisation is unitary.",
+   "related_ids": [
+    "s07-random-unitary-channel-structure",
+    "s07-hamiltonian-ensemble-simulation"
+   ],
+   "keywords": [
+    "CP-divisible",
+    "BLP",
+    "RHP",
+    "negative rate"
+   ]
+  },
+  {
+   "id": "s07-cauchy-lorentz-exact",
+   "name": "Exact disorder average for Cauchy/Lorentz-distributed parameters (Lloyd model; non-Hermitian substitution)",
+   "aliases": [
+    "Lloyd model"
+   ],
+   "family": "exactly-solvable",
+   "summary": "For on-site disorder with a Cauchy (Lorentzian) distribution the disorder-averaged resolvent equals the resolvent of a deterministic non-Hermitian Hamiltonian with the random energy replaced by -i*gamma (Lloyd 1969), so averaged Green's functions, and by Laplace/Fourier transform the averaged one-particle propagator, are exact in closed form. In the time domain the average of the state evolution is generated by a time-independent non-Hermitian effective generator (exponential decay), but products U rho U^dagger (two-particle objects) are not covered by this trick; recent work obtains exact results for Tavis–Cummings/Hückel Hamiltonians and discusses Cauchy as unique law with time-independent decoherence rate.",
+   "computes": "averaged one-particle Green function / amplitude; exact",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "tight-binding with diagonal Cauchy disorder; any dimension; molecules in cavities",
+   "rigor": "theorem",
+   "error_control": "Exact (no error) for the Green function / amplitude average. For the density matrix E[U rho U^dag] the exact solution requires two-particle averages that are not covered; Lloyd model is atypical (heavy tails, no finite moments).",
+   "cost": "closed form; or diagonalisation of one non-Hermitian matrix",
+   "limitations": "Cauchy disorder has no finite moments, so unphysical for bounded potentials; two-particle (density) quantities not obtained from the amplitude average alone; only a benchmark.",
+   "refs": [
+    {
+     "authors": "P. Lloyd",
+     "title": "Exactly solvable model of electronic states in a three-dimensional disordered Hamiltonian: non-existence of localized states",
+     "venue": "J. Phys. C 2, 1717",
+     "year": 1969,
+     "arxiv": "",
+     "doi": "10.1088/0022-3719/2/10/303",
+     "url": "",
+     "verified": true,
+     "note": "scilit/doi listing"
+    },
+    {
+     "authors": "T. Gera, K. L. Sebastian",
+     "title": "Exact results for the Tavis-Cummings and Hückel Hamiltonians with diagonal disorder",
+     "venue": "J. Phys. Chem. A (2022)",
+     "year": 2022,
+     "arxiv": "2203.14213",
+     "doi": "10.1021/acs.jpca.2c02359",
+     "url": "",
+     "verified": true,
+     "note": "exact method for averaged Green function with Cauchy disorder; DOI seen as related link on arXiv page"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact benchmark for the averaged amplitude (not for the escape probability, which is a two-particle quantity).",
+   "related_ids": [
+    "s07-kropf-effective-dynamics-eom"
+   ],
+   "keywords": [
+    "Lloyd model",
+    "Cauchy",
+    "non-Hermitian"
+   ]
+  },
+  {
+   "id": "s07-santra-hauke-potent",
+   "name": "Exact disorder-averaged dynamics for potent (periodic) Hamiltonians",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Derives closed expressions for the disorder-averaged dynamics for Hamiltonians H(omega) that are (p,q)-potent matrices (periodic powers), independent of initial state and valid for all times; the averaged evolution is an open-system-like channel with decoherence determined by the disorder distribution and the periodicity, can be non-Markovian and detected via witnesses. Examples: spin-1/2, spin-1, clock operators.",
+   "computes": "exact averaged channel for special Hamiltonian classes",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubits/qudits with potent Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Exact (no error) within the class.",
+   "cost": "closed form",
+   "limitations": "Applies only to potent Hamiltonians (e.g. Pauli/clock-type), not to hopping lattices.",
+   "refs": [
+    {
+     "authors": "G. C. Santra, P. Hauke",
+     "title": "Disorder-averaged Qudit Dynamics",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2412.17519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact class too restrictive for lattice Anderson, but template for characteristic-function (Fourier) closed forms.",
+   "related_ids": [
+    "s07-random-unitary-channel-structure",
+    "s07-moment-generating-closure"
+   ],
+   "keywords": [
+    "potent matrices",
+    "exact average"
+   ]
+  },
+  {
+   "id": "s07-erpelding-emergent-symmetry",
+   "name": "Averaged time-evolution superoperator with emergent symmetry (short-time and weak-disorder expansions)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Rather than averaging observables over samples, the time-evolution operator is averaged to obtain an effective map for which disorder-averaged symmetries (e.g. permutation invariance for random all-to-all couplings) are restored at the superoperator level; symmetric sectors are built using short-time or weak-disorder expansions. Benchmarked on an Ising model with random all-to-all interactions; the symmetric subspace grows only polynomially with spin number so large systems are reachable.",
+   "computes": "averaged superoperator in symmetric sector",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "many-body spin models with statistically symmetric couplings",
+   "rigor": "controlled-expansion",
+   "error_control": "Error governed by truncation order of the expansion; numerical benchmarks only.",
+   "cost": "polynomial in N in symmetric sector",
+   "limitations": "Requires disorder ensemble with large statistical symmetry; unclear for lattice-local (translation-invariant only) disorder like Anderson.",
+   "refs": [
+    {
+     "authors": "M. Erpelding, A. Braemer, M. Gärttner",
+     "title": "Exploiting emergent symmetries in disorder-averaged quantum dynamics",
+     "venue": "arXiv preprint (v3 2026; DOI 10.1103/9tnk-ljth listed)",
+     "year": 2025,
+     "arxiv": "2507.09614",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Only translation symmetry is restored for iid on-site disorder, so gain for 2D Anderson is limited.",
+   "related_ids": [
+    "s07-moment-generating-closure",
+    "s07-gneiting-incoherent-ensemble-lindblad"
+   ],
+   "keywords": [
+    "superoperator averaging",
+    "symmetry restoration"
+   ]
+  },
+  {
+   "id": "s07-tcl2-second-order-cumulant",
+   "name": "Time-convolutionless (TCL) projection-operator expansion with ensemble-average projector",
+   "aliases": [
+    "time-local master equation"
+   ],
+   "family": "open-system-master-equation",
+   "summary": "Take P = ensemble average over the disorder (P rho = E[rho]); Liouvillian L = L0 + lambda*L1(omega) with E[L1]=0. The TCL expansion gives a time-local generator K(t)=sum_n lambda^n K_n(t) of the averaged state with K_1=0, K_2(t)=int_0^t ds E[L1(t) L1(s)] (interaction picture, with ordered cumulants of higher order). Equivalent to Kubo/van Kampen's ordered-cumulant expansion for the averaged propagator. Exact for Gaussian white noise; for static disorder the cumulant expansion is a short-time (lambda*t small) or weak-disorder expansion; Gneiting's short-time Lindblad equation is the second-order truncation.",
+   "computes": "averaged state; time-local generator",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "any random-Liouvillian ensemble; lattice models; spin systems",
+   "rigor": "controlled-expansion",
+   "error_control": "Truncation error at order n is formally O((lambda*tau_c)^(n)) with tau_c the correlation time (van Kampen); for static disorder tau_c=infinity so the criterion reduces to lambda*t<<1. Rigorous convergence radius known only in special models (e.g. Fano-Anderson model, Alhäuser–Breuer 2026); no general rigorous remainder bound for lattice random Hamiltonians.",
+   "cost": "O(n) nested commutator sums; cheap at 2nd order",
+   "limitations": "Possible singularities of the inverse of the dynamical map; secular terms for static noise; asymptotic rather than convergent.",
+   "refs": [
+    {
+     "authors": "F. Shibata, Y. Takahashi, N. Hashitsume",
+     "title": "A generalized stochastic Liouville equation. Non-Markovian versus memoryless master equations",
+     "venue": "J. Stat. Phys. 17, 171",
+     "year": 1977,
+     "arxiv": "",
+     "doi": "10.1007/BF01040100",
+     "url": "",
+     "verified": true,
+     "note": "TCL for stochastic Liouvillians"
+    },
+    {
+     "authors": "S. Chaturvedi, F. Shibata",
+     "title": "Time-convolutionless projection operator formalism for elimination of fast variables. Applications to Brownian motion",
+     "venue": "Z. Phys. B 35, 297",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    },
+    {
+     "authors": "H.-P. Breuer, B. Kappler, F. Petruccione",
+     "title": "The time-convolutionless projection operator technique in the quantum theory of dissipation and decoherence",
+     "venue": "Ann. Phys. 291, 36",
+     "year": 2001,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory; not found in search"
+    }
+   ],
+   "relevance_to_escape_problem": "Second-order TCL = Lindblad site dephasing at short times; higher-order not controlled for long escape times.",
+   "related_ids": [
+    "s07-gneiting-incoherent-ensemble-lindblad",
+    "s07-van-kampen-cumulants",
+    "s07-nakajima-zwanzig-ensemble",
+    "s07-tcl-convergence-radius"
+   ],
+   "keywords": [
+    "TCL",
+    "Nakajima-Zwanzig",
+    "ordered cumulants"
+   ]
+  },
+  {
+   "id": "s07-nakajima-zwanzig-ensemble",
+   "name": "Nakajima–Zwanzig projection with P = ensemble average (memory-kernel master equation)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "With P = disorder expectation, the Nakajima–Zwanzig equation d/dt E[rho]=int_0^t K(t-s) E[rho(s)] ds closes exactly on the averaged state, with kernel K = P L Q exp(QLQ t) Q L P. Perturbative expansion of K in the disorder strength gives the Born/self-consistent Born (SCBA) approximations of Green's-function theory in time domain; kernels are non-local in time and, for static disorder, have unbounded memory. Standard treatments (Breuer–Petruccione) discuss correlated projections and static-disorder complications.",
+   "computes": "averaged state; memory kernel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "general stochastic Liouvillian; Anderson-type models (SCBA in frequency domain)",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact as an equation; truncated kernels (2nd order Born; SCBA) have no rigorous remainder bound for general disorder; rigorous information from kinetic limit theorems (other sector).",
+   "cost": "kernel evaluation O(t^2) memory, expansion order dependent",
+   "limitations": "Static disorder has no separation of timescales; kernel expansion may not converge.",
+   "refs": [
+    {
+     "authors": "S. Nakajima",
+     "title": "On quantum theory of transport phenomena: steady diffusion",
+     "venue": "Prog. Theor. Phys. 20, 948",
+     "year": 1958,
+     "arxiv": "",
+     "doi": "10.1143/ptp.20.948",
+     "url": "",
+     "verified": true,
+     "note": "doi/publisher page seen"
+    },
+    {
+     "authors": "R. Zwanzig",
+     "title": "Ensemble method in the theory of irreversibility",
+     "venue": "J. Chem. Phys. 33, 1338",
+     "year": 1960,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "citation seen in reference lists; DOI not confirmed"
+    },
+    {
+     "authors": "H.-P. Breuer, F. Petruccione",
+     "title": "The Theory of Open Quantum Systems",
+     "venue": "Oxford University Press",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "textbook, cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Projection with disorder-average P is the exact route to the averaged escape probability, but needs resummed kernels.",
+   "related_ids": [
+    "s07-tcl2-second-order-cumulant",
+    "s07-correlated-projection-hilbert-space-average"
+   ],
+   "keywords": [
+    "memory kernel",
+    "SCBA",
+    "Born approximation"
+   ]
+  },
+  {
+   "id": "s07-van-kampen-cumulants",
+   "name": "Van Kampen / Kubo / Terwiel ordered-cumulant expansion for stochastic linear differential equations",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "For dx/dt = (A0 + alpha*A1(t)) x with random A1, the averaged propagator obeys d/dt<x> = (A0 + sum_n alpha^n K_n(t)) <x> with ordered cumulants K_n (van Kampen's partial-ordering prescription POP, Kubo's COP/chronological ordering; Terwiel's projection formulation; Fox's functional-calculus version). Convergent/accurate for alpha*tau_c <<1 and, for any tau_c, for alpha t <<1; fails for static (tau_c->infinity) randomness at alpha*t ~ 1 (secular terms) unless exactly resummable (e.g. Gaussian frequency modulation of a Kubo oscillator).",
+   "computes": "averaged propagator / averaged state",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "stochastic linear ODEs; quantum stochastic Liouville equations",
+   "rigor": "controlled-expansion",
+   "error_control": "van Kampen's criterion alpha*tau_c<<1 for stochastic accuracy at order n; no rigorous bound for finite order and non-Gaussian lattice noise; Roerdink studied further properties.",
+   "cost": "symbolic/numerical nested integrals",
+   "limitations": "Static limit breaks the criterion; non-commuting random terms with unbounded memory.",
+   "refs": [
+    {
+     "authors": "N. G. van Kampen",
+     "title": "A cumulant expansion for stochastic linear differential equations. I",
+     "venue": "Physica 74, 215",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "10.1016/0031-8914(74)90121-9",
+     "url": "",
+     "verified": true,
+     "note": "DOI via scilit listing"
+    },
+    {
+     "authors": "R. Kubo",
+     "title": "Stochastic Liouville equations",
+     "venue": "J. Math. Phys. 4, 174",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "10.1063/1.1703941",
+     "url": "",
+     "verified": true,
+     "note": "abstract: cumulant expansion of averaged relaxation operator"
+    },
+    {
+     "authors": "J. J. Terwiel",
+     "title": "Projection operator method applied to stochastic linear differential equations",
+     "venue": "Physica 74, 248",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the general ordered-cumulant machinery underlying the weak-disorder time-local master equations; static randomness is the worst case.",
+   "related_ids": [
+    "s07-tcl2-second-order-cumulant",
+    "s07-kubo-oscillator-static-limit",
+    "s07-stochastic-liouville-kubo"
+   ],
+   "keywords": [
+    "POP",
+    "COP",
+    "ordered cumulants"
+   ]
+  },
+  {
+   "id": "s07-tcl-convergence-radius",
+   "name": "Convergence radius and validity of the TCL expansion (case studies)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "For the exactly solvable Fano–Anderson (resonant-level) model with Lorentzian spectral density, the dimensionless expansion parameter of the TCL series is the ratio environmental correlation time / system relaxation time and the convergence radius of the coupling expansion is derived explicitly as a function of detuning to spectral width. This is one of the few explicit statements of convergence radius of the TCL expansion; for general models only asymptotic/qualitative criteria (analyticity of the exact generator in the coupling) are known.",
+   "computes": "convergence radius of TCL series",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Fano–Anderson / Lorentzian bath models",
+   "rigor": "theorem",
+   "error_control": "Explicit convergence radius for the Fano–Anderson model (exact solution); no general bound.",
+   "cost": "analytic",
+   "limitations": "Model-specific; unclear transfer to lattice disorder averages.",
+   "refs": [
+    {
+     "authors": "T. Alhäuser, H.-P. Breuer",
+     "title": "Expansion of time-convolutionless non-Markovian quantum master equations: A case study using the Fano-Anderson model",
+     "venue": "J. Chem. Phys. 164, 164110 (as reported on arXiv listing)",
+     "year": 2026,
+     "arxiv": "2604.22010",
+     "doi": "10.1063/5.0323348",
+     "url": "",
+     "verified": true,
+     "note": "abstract/journal ref seen on arXiv page"
+    }
+   ],
+   "relevance_to_escape_problem": "Sets the model for what a rigorous TCL error statement looks like; none exists for random lattice Hamiltonians.",
+   "related_ids": [
+    "s07-tcl2-second-order-cumulant"
+   ],
+   "keywords": [
+    "convergence radius",
+    "Fano-Anderson"
+   ]
+  },
+  {
+   "id": "s07-correlated-projection-hilbert-space-average",
+   "name": "Correlated projection superoperators and Hilbert-space-average method",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Replace the product-state projection by a projection onto correlated system–environment states and apply the TCL technique; lowest order reproduces the Hilbert space average method (HAM) of Gemmer et al. Gives non-perturbative treatments of some models, and is the standard route to handle static-disorder-like (infinite-memory, non-factorizing) environments in the open-systems literature.",
+   "computes": "averaged (reduced) state in correlated models",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin-bath models, some static random environments",
+   "rigor": "controlled-expansion",
+   "error_control": "Order-by-order TCL; no general remainder bound.",
+   "cost": "moderate",
+   "limitations": "Requires model-specific choice of correlated projection.",
+   "refs": [
+    {
+     "authors": "H.-P. Breuer, J. Gemmer, M. Michel",
+     "title": "Non-Markovian quantum dynamics: Correlated projection superoperators and Hilbert space averaging",
+     "venue": "Phys. Rev. E 73, 016139",
+     "year": 2006,
+     "arxiv": "quant-ph/0510177",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen; journal ref not confirmed"
+    },
+    {
+     "authors": "H.-P. Breuer",
+     "title": "Non-Markovian generalization of the Lindblad theory of open quantum systems",
+     "venue": "Phys. Rev. A 75, 022103",
+     "year": 2007,
+     "arxiv": "quant-ph/0611208",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title seen on arXiv listing"
+    }
+   ],
+   "relevance_to_escape_problem": "Potential way to treat static disorder (frozen environment) with better convergence than product projection.",
+   "related_ids": [
+    "s07-nakajima-zwanzig-ensemble",
+    "s07-tcl2-second-order-cumulant"
+   ],
+   "keywords": [
+    "correlated projection",
+    "HAM"
+   ]
+  },
+  {
+   "id": "s07-stochastic-liouville-kubo",
+   "name": "Kubo's stochastic Liouville equation and stochastic lineshape theory",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Kubo's stochastic Liouville equation (SLE) treats a random Hamiltonian/Liouvillian whose fluctuation is Markovian (jump process or Gaussian-Markov); averaging gives a closed equation for the joint distribution of system state and noise state ('augmented' space), the two limits being slow modulation (inhomogeneous broadening) and fast modulation (motional narrowing). The quantum SLE is widely used in NMR/ESR, vibrational relaxation and exciton migration; static disorder is the zero-rate limit.",
+   "computes": "averaged state via augmented noise-state space; exact for Markovian noise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Markov-jump or Gaussian-Markov classical noise coupled to quantum systems",
+   "rigor": "theorem",
+   "error_control": "Exact for the stated noise class (equation is exact; solution numerical). No approximation unless truncated.",
+   "cost": "enlarged space (noise states x system)",
+   "limitations": "For continuous static disorder the noise space is infinite-dimensional; needs quadrature/discretisation.",
+   "refs": [
+    {
+     "authors": "R. Kubo",
+     "title": "Stochastic Liouville equations",
+     "venue": "J. Math. Phys. 4, 174",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "10.1063/1.1703941",
+     "url": "",
+     "verified": true,
+     "note": "SLE"
+    },
+    {
+     "authors": "R. Kubo",
+     "title": "A stochastic theory of line shape",
+     "venue": "Adv. Chem. Phys. 15, 101",
+     "year": 1969,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    },
+    {
+     "authors": "P. W. Anderson, P. R. Weiss",
+     "title": "Exchange narrowing in paramagnetic resonance",
+     "venue": "Rev. Mod. Phys. 25, 269",
+     "year": 1953,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Static disorder as noise with zero switching rate; SLE augmentation underlies the 'augmented space' view.",
+   "related_ids": [
+    "s07-kubo-oscillator-static-limit",
+    "s07-dichotomous-noise-exact",
+    "s07-augmented-space-quadrature",
+    "s07-van-kampen-cumulants"
+   ],
+   "keywords": [
+    "SLE",
+    "lineshape",
+    "motional narrowing"
+   ]
+  },
+  {
+   "id": "s07-kubo-oscillator-static-limit",
+   "name": "Kubo oscillator, Anderson–Weiss and inhomogeneous broadening: exact averaged dephasing (Gaussian static limit)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a two-level system with random frequency shift delta(t): the averaged coherence is exp(-<delta^2> int_0^t (t-s) C(s) ds) for Gaussian noise (second cumulant exact). Static limit C=const gives Gaussian free-induction decay exp(-sigma^2 t^2/2); fast limit gives exponential (motional narrowing). Static-limit decay of ensembles with other distributions equals the characteristic function of the frequency distribution (e.g. Lorentzian -> exponential). Hahn spin echo and dynamical decoupling refocus the static component. This is the exactly solvable pure-dephasing template for the averaged channel; Gaussian noise cumulant expansion terminates at 2nd order.",
+   "computes": "averaged coherence of pure-dephasing qubit/non-interacting spins",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "pure dephasing; commuting noise",
+   "rigor": "theorem",
+   "error_control": "Exact for Gaussian noise (second cumulant) and for static distributions via characteristic function; non-Gaussian corrections computed via higher cumulants (filter-function literature).",
+   "cost": "closed form",
+   "limitations": "Requires commuting noise operators (pure dephasing); not for hopping lattices.",
+   "refs": [
+    {
+     "authors": "R. Kubo",
+     "title": "Stochastic Liouville equations",
+     "venue": "J. Math. Phys. 4, 174",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "10.1063/1.1703941",
+     "url": "",
+     "verified": true,
+     "note": "random frequency-modulated oscillator example"
+    },
+    {
+     "authors": "P. W. Anderson, P. R. Weiss",
+     "title": "Exchange narrowing in paramagnetic resonance",
+     "venue": "Rev. Mod. Phys. 25, 269",
+     "year": 1953,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Characteristic-function formula is the commuting analogue of E[e^{-itH}] ; shows tails of the disorder law drive long-time behaviour.",
+   "related_ids": [
+    "s07-stochastic-liouville-kubo",
+    "s07-filter-function-quasi-static-noise",
+    "s07-moment-generating-closure"
+   ],
+   "keywords": [
+    "Kubo oscillator",
+    "free induction decay",
+    "spin echo"
+   ]
+  },
+  {
+   "id": "s07-filter-function-quasi-static-noise",
+   "name": "Filter-function formalism for classical dephasing noise (Gaussian and non-Gaussian) and dynamical decoupling",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Dephasing of a qubit/ensemble under classical noise with spectrum S(omega): averaged coherence = exp(-chi(t)), chi = int dω S(ω) |F(ω t)|^2 for Gaussian noise, with F the control filter function; recasts as stochastic Liouville equation plus cumulant expansion (exact for Gaussian), with systematic non-Gaussian corrections. Static (1/f or quasi-static) noise gives Gaussian envelope exp(-<ν^2> t^2/2) and is refocused by echo sequences.",
+   "computes": "averaged coherence / gate fidelity under noise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubits with classical noise, control sequences",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact for Gaussian noise; non-Gaussian cumulant corrections computed to fourth order in the literature; no rigorous error bound for non-commuting noise.",
+   "cost": "closed form integrals",
+   "limitations": "Commuting (longitudinal) noise; non-commuting terms need Magnus/cumulant corrections.",
+   "refs": [
+    {
+     "authors": "(authors not confirmed)",
+     "title": "(title not confirmed; arXiv id appeared in search results on non-Gaussian filter functions)",
+     "venue": "arXiv preprint",
+     "year": 2016,
+     "arxiv": "1602.06261",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id appeared in a search result list but title/authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Quasi-static noise limit gives the disordered-channel analogue for commuting perturbations.",
+   "related_ids": [
+    "s07-kubo-oscillator-static-limit"
+   ],
+   "keywords": [
+    "filter function",
+    "dynamical decoupling",
+    "1/f noise"
+   ]
+  },
+  {
+   "id": "s07-dichotomous-noise-exact",
+   "name": "Exactly averaged dynamics under dichotomous (telegraph) noise and its static limit",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For two-state Markov (telegraph) noise the averaged quantum dynamics is exactly obtained from a closed 2N-dimensional augmented Liouville system (Shapiro–Loginov / Bourret–Frisch–Pouquet formula of differentiation); the noise switching rate interpolates between static two-point disorder (rate->0) and motional narrowing (rate->infinity). Gives exactly solvable test cases for averaged channel dynamics and for validity of cumulant expansions at arbitrary correlation time.",
+   "computes": "exact averaged state for two-valued noise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "two-level or small lattices with binary noise; exciton dimers",
+   "rigor": "theorem",
+   "error_control": "Exact (no error).",
+   "cost": "augmented space of size 2N",
+   "limitations": "Only binary noise; scaling poor for large lattices with many independent binary sites (2^M noise states).",
+   "refs": [
+    {
+     "authors": "V. E. Shapiro, V. M. Loginov",
+     "title": "Formulae of differentiation and their use for solving stochastic equations",
+     "venue": "Physica A 91, 563",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    },
+    {
+     "authors": "R. Kubo",
+     "title": "Stochastic Liouville equations",
+     "venue": "J. Math. Phys. 4, 174",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "10.1063/1.1703941",
+     "url": "",
+     "verified": true,
+     "note": "jump-process SLE"
+    }
+   ],
+   "relevance_to_escape_problem": "Binary on-site disorder with 2^M configurations is exactly an augmented-space problem; shows scaling.",
+   "related_ids": [
+    "s07-stochastic-liouville-kubo",
+    "s07-augmented-space-quadrature"
+   ],
+   "keywords": [
+    "telegraph noise",
+    "Shapiro-Loginov"
+   ]
+  },
+  {
+   "id": "s07-haken-strobl-reineker",
+   "name": "Haken–Strobl–Reineker model: exact averaged dynamics under white (Markovian Gaussian) dynamic disorder",
+   "aliases": [
+    "HSR model",
+    "Haken-Strobl"
+   ],
+   "family": "exactly-solvable",
+   "summary": "Gaussian delta-correlated fluctuations of site energies (and couplings) lead to an exactly closed Lindblad equation of pure-dephasing form for the averaged density matrix (dephasing rate Γ on sites), solved exactly for translation-invariant lattices by Green's functions (ballistic -> diffusive crossover). This is the infinite-noise-bandwidth limit of the stochastic Liouville equation and the exactly solvable contrast to static disorder; it is also the standard model combined with static disorder for ENAQT studies (Plenio–Huelga, Rebentrost et al., Moix–Khasin–Cao).",
+   "computes": "averaged state; transport/diffusion constant",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattices with white noise; combined with static disorder numerically",
+   "rigor": "theorem",
+   "error_control": "Exact for white Gaussian noise (Lindblad). In combination with static disorder, treated by exact diagonalisation + disorder sampling (statistical error).",
+   "cost": "O(N^2) Liouville space per disorder sample",
+   "limitations": "White-noise assumption (infinite temperature, no memory) ; static disorder part still sampled.",
+   "refs": [
+    {
+     "authors": "H. Haken, G. Strobl",
+     "title": "An exactly solvable model for coherent and incoherent exciton motion",
+     "venue": "Z. Physik 262, 135",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "10.1007/BF01399723",
+     "url": "",
+     "verified": true,
+     "note": "abstract and DOI seen via search"
+    },
+    {
+     "authors": "J. M. Moix, M. Khasin, J. Cao",
+     "title": "Coherent quantum transport in disordered systems I: The influence of dephasing on the transport properties and absorption spectra on one-dimensional systems",
+     "venue": "New J. Phys. 15, 085010",
+     "year": 2013,
+     "arxiv": "1306.5790",
+     "doi": "10.1088/1367-2630/15/8/085010",
+     "url": "",
+     "verified": true,
+     "note": "static disorder + HSR dephasing; scaling of diffusion constant"
+    },
+    {
+     "authors": "M. B. Plenio, S. F. Huelga",
+     "title": "Dephasing-assisted transport: quantum networks and biomolecules",
+     "venue": "New J. Phys. 10, 113019",
+     "year": 2008,
+     "arxiv": "0807.4902",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "pure-dephasing noise enhances transport"
+    },
+    {
+     "authors": "P. Rebentrost, M. Mohseni, I. Kassal, S. Lloyd, A. Aspuru-Guzik",
+     "title": "Environment-assisted quantum transport",
+     "venue": "New J. Phys. 11, 033003",
+     "year": 2009,
+     "arxiv": "0807.0929",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "ENAQT"
+    }
+   ],
+   "relevance_to_escape_problem": "With dephasing the 2D Anderson escape is diffusive, qualitatively different from the noiseless averaged channel; use as contrast case.",
+   "related_ids": [
+    "s07-moix-khasin-cao-scaling",
+    "s07-stochastic-liouville-kubo",
+    "s07-enaqt-static-plus-dynamic"
+   ],
+   "keywords": [
+    "Haken-Strobl",
+    "dephasing",
+    "ENAQT"
+   ]
+  },
+  {
+   "id": "s07-moix-khasin-cao-scaling",
+   "name": "Scaling theory for transport with static disorder plus Haken–Strobl–Reineker dephasing (1D, quasi-1D tubes)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Numerical disorder-averaged propagation of the HSR master equation with static disorder yields scaling relations for diffusion constant D(Γ,localisation length): D ~ ξ^2 Γ at weak dephasing, maximum at intermediate dephasing; for tubes the 1D-to-2D crossover collapses on a universal scaling function of ratio (2D localisation length)/circumference. Provides semi-analytic, numerically validated descriptions of disorder-averaged transport in the time domain.",
+   "computes": "averaged diffusion coefficient / mean-square displacement",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D chains, molecular tubes, HSR + static disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical (Monte-Carlo disorder sampling) with scaling arguments; no rigorous bounds.",
+   "cost": "disorder sampling of Liouville-space propagation",
+   "limitations": "Scaling relations heuristic; HSR is infinite-temperature white noise.",
+   "refs": [
+    {
+     "authors": "J. M. Moix, M. Khasin, J. Cao",
+     "title": "Coherent quantum transport in disordered systems I",
+     "venue": "New J. Phys. 15, 085010",
+     "year": 2013,
+     "arxiv": "1306.5790",
+     "doi": "10.1088/1367-2630/15/8/085010",
+     "url": "",
+     "verified": true,
+     "note": "scaling"
+    },
+    {
+     "authors": "C. Chuang, C. K. Lee, J. M. Moix, J. Knoester, J. Cao",
+     "title": "Quantum diffusion on molecular tubes: universal scaling of the 1D to 2D transition",
+     "venue": "Phys. Rev. Lett. 116, 196803",
+     "year": 2016,
+     "arxiv": "1511.01198",
+     "doi": "10.1103/PhysRevLett.116.196803",
+     "url": "",
+     "verified": true,
+     "note": "tube scaling; arXiv/APS pages seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Directly relevant for 2D (limit of wide tubes) with dephasing; shows universal scaling picture for averaged transport.",
+   "related_ids": [
+    "s07-haken-strobl-reineker"
+   ],
+   "keywords": [
+    "scaling",
+    "localisation length",
+    "tubes"
+   ]
+  },
+  {
+   "id": "s07-enaqt-static-plus-dynamic",
+   "name": "Environment-assisted quantum transport: averaged transport efficiency with static disorder and dephasing",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Excitation transfer efficiency (probability to reach a sink) in a network with static site-energy disorder plus pure dephasing; the average over disorder shows non-monotonic dependence on dephasing, with optimal rate. Typically computed by sampling the disorder and exact Lindblad propagation. Relevant for transfer-to-sink style quantities analogous to the escape probability.",
+   "computes": "disorder-averaged efficiency (sink probability)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "small networks, FMO, trees, chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical (Monte Carlo) error only; no analytic bound.",
+   "cost": "sampling x Liouville propagation",
+   "limitations": "Small systems; model-specific.",
+   "refs": [
+    {
+     "authors": "M. B. Plenio, S. F. Huelga",
+     "title": "Dephasing-assisted transport: quantum networks and biomolecules",
+     "venue": "New J. Phys. 10, 113019",
+     "year": 2008,
+     "arxiv": "0807.4902",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. Rebentrost et al.",
+     "title": "Environment-assisted quantum transport",
+     "venue": "New J. Phys. 11, 033003",
+     "year": 2009,
+     "arxiv": "0807.0929",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Sink-probability is the absorbing analogue of the escape probability.",
+   "related_ids": [
+    "s07-haken-strobl-reineker"
+   ],
+   "keywords": [
+    "ENAQT",
+    "sink",
+    "efficiency"
+   ]
+  },
+  {
+   "id": "s07-heom-static-disorder",
+   "name": "Static disorder in HEOM / stochastic-Liouville treatments of excitonic energy transfer (quadrature or sampling over static energy offsets)",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "In excitonic energy-transfer calculations static disorder is typically included by running HEOM (or Redfield/Lindblad) for many realisations of site energies drawn from a Gaussian and averaging; equivalently one performs a quadrature over the disorder (e.g. Gauss–Hermite for few disordered parameters) or treats static disorder as a zero-frequency bath mode. Documented for FMO and LH2 B850 where inclusion of static disorder is crucial for quantitative transfer dynamics.",
+   "computes": "disorder-averaged exciton dynamics with dynamic bath",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "molecular aggregates, light-harvesting complexes",
+   "rigor": "numerical-statistical",
+   "error_control": "Quadrature error in a few disorder dimensions controllable (Gauss–Hermite exactness for polynomials); Monte Carlo statistical error 1/sqrt(M) otherwise. No rigorous bound reported in the sources I could check.",
+   "cost": "cost = (quadrature points)^(#disordered parameters) x HEOM cost",
+   "limitations": "Curse of dimensionality in number of disordered sites; not verified references from memory (Ishizaki–Fleming, Tanimura reviews).",
+   "refs": [
+    {
+     "authors": "A. Ishizaki, G. R. Fleming",
+     "title": "Unified treatment of quantum coherent and incoherent hopping dynamics in electronic energy transfer: Reduced hierarchy equation approach",
+     "venue": "J. Chem. Phys. 130, 234111",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    },
+    {
+     "authors": "Y. Tanimura",
+     "title": "Numerically 'exact' approach to open quantum dynamics: The hierarchical equations of motion (HEOM)",
+     "venue": "J. Chem. Phys. 153, 020901",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates that disorder averages of lattice dynamics in chemistry are done by sampling/quadrature; no new bound.",
+   "related_ids": [
+    "s07-augmented-space-quadrature",
+    "s07-stochastic-liouville-kubo"
+   ],
+   "keywords": [
+    "HEOM",
+    "quadrature",
+    "FMO"
+   ]
+  },
+  {
+   "id": "s07-augmented-space-quadrature",
+   "name": "Quenched disorder as an environment/ancilla: purification and augmented-space representations",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "The disorder average E_t(rho)=int dP(omega) U_omega rho U_omega^dagger equals the reduced state of the system after unitary evolution exp(-it H_tot) with H_tot = sum_omega |omega><omega| ⊗ H(omega) on system ⊗ ancilla, with ancilla prepared in sqrt(P)(omega) (purification) and then traced out: the ancilla pointer observable is conserved ('static bath'). Discretised by quadrature (Gauss–Hermite) the ancilla is a finite qudit, giving a bounded-dimensional simulation whose cost scales exponentially with the number of independent disorder variables. This is the conceptual link between quenched disorder, random-unitary channels, and zero-frequency bath modes.",
+   "computes": "full averaged channel (Stinespring dilation)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any",
+   "rigor": "theorem",
+   "error_control": "Exact identity for the continuous ancilla; quadrature with Q nodes per variable is exact for polynomial integrands of degree <= 2Q-1 (classical Gauss quadrature), giving error bounds for smooth/analytic dependence in the disorder variables.",
+   "cost": "Q^M ancilla dimension for M random parameters",
+   "limitations": "Curse of dimensionality: M = number of sites; analytic bound uses time-dependent smoothness (grows with t||H||).",
+   "refs": [
+    {
+     "authors": "C. M. Kropf, V. N. Shatokhin, A. Buchleitner",
+     "title": "Open system model for quantum dynamical maps with classical noise",
+     "venue": "Open Syst. Inf. Dyn. 24, 1740012",
+     "year": 2017,
+     "arxiv": "1711.01578",
+     "doi": "10.1142/S1230161217400121",
+     "url": "",
+     "verified": true,
+     "note": "environment realisation"
+    },
+    {
+     "authors": "H.-B. Chen et al.",
+     "title": "Simulating Open Quantum Systems with Hamiltonian Ensembles",
+     "venue": "Phys. Rev. Lett. 120, 030403",
+     "year": 2018,
+     "arxiv": "1703.09428",
+     "doi": "10.1103/PhysRevLett.120.030403",
+     "url": "",
+     "verified": true,
+     "note": "ensemble realisation"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives an exact finite-dimensional (quadrature) representation for few disorder parameters; for 2D Anderson, number of sites too large.",
+   "related_ids": [
+    "s07-quenched-as-environment",
+    "s07-heom-static-disorder",
+    "s07-kropf-classical-noise-maps"
+   ],
+   "keywords": [
+    "purification",
+    "Stinespring",
+    "ancilla"
+   ]
+  },
+  {
+   "id": "s07-quenched-as-environment",
+   "name": "Zero-frequency (static) bath mode view of quenched disorder",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "Static disorder equals an environment whose spectral density is a delta peak at omega=0 (infinite correlation time), so cumulant/TCL master equations designed for finite correlation times break down; Markovian embedding then needs an infinite number of auxiliary operators. The dictionary connects HEOM with static disorder, Kubo's static limit and Hamiltonian ensemble simulations.",
+   "computes": "conceptual dictionary",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "general",
+   "rigor": "heuristic",
+   "error_control": "none known (conceptual).",
+   "cost": "n/a",
+   "limitations": "No rigorous results beyond exact equivalences.",
+   "refs": [
+    {
+     "authors": "A. Chenu, M. Beau, J. Cao, A. del Campo",
+     "title": "Quantum simulation of generic many-body open system dynamics using classical noise",
+     "venue": "Phys. Rev. Lett. 118, 140403",
+     "year": 2017,
+     "arxiv": "1608.01317",
+     "doi": "10.1103/PhysRevLett.118.140403",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual only.",
+   "related_ids": [
+    "s07-augmented-space-quadrature"
+   ],
+   "keywords": [
+    "static bath",
+    "zero frequency"
+   ]
+  },
+  {
+   "id": "s07-moment-generating-closure",
+   "name": "Moment / characteristic-function closure for E[V^k rho]: equation-of-motion hierarchies and Fourier-in-disorder exact averages",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Averaging U_omega rho U_omega^dagger for commuting parametrised Hamiltonian H(omega)=sum_j omega_j h_j with commuting h_j (or for potent periodic generators) reduces to the characteristic function of the disorder law; for non-commuting terms one obtains infinite hierarchies for E[V^k rho(t)] whose truncation corresponds to the cumulant series. If two disorder laws share the first k moments, the averaged channels agree through order t^k in the Taylor expansion (an immediate statement from the series E_t = sum_k (t^k/k!) E[L_omega^k]); I did not find a published quantitative remainder bound for this statement in this sector.",
+   "computes": "averaged channel via moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "weak",
+   "systems": "bounded Hamiltonians (finite-dimensional or bounded lattice operators)",
+   "rigor": "controlled-expansion",
+   "error_control": "Taylor remainder: ||E_t - sum_{k<=n}||_diamond <= (2 t ||H||)^{n+1}/(n+1)! for bounded H (standard); thus moment matching to order n implies channel difference <= 2 (2t||H||)^{n+1}/(n+1)! in diamond norm. (derived here from the standard Taylor remainder; not a cited result). Requires ||H|| finite - uncontrolled for unbounded disorder like Gaussian.",
+   "cost": "moments of disorder up to order n",
+   "limitations": "Only short times t||H||<1 ; for unbounded disorder the bound degenerates; for lattice Anderson ||H|| ~ 4 + sup|V|.",
+   "refs": [
+    {
+     "authors": "D. Chruściński, F. A. Wudarski",
+     "title": "Non-Markovianity degree for random unitary evolution",
+     "venue": "Phys. Rev. A 91, 012104",
+     "year": 2015,
+     "arxiv": "1408.1792",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "random unitary class"
+    },
+    {
+     "authors": "G. C. Santra, P. Hauke",
+     "title": "Disorder-averaged Qudit Dynamics",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2412.17519",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "exact formulas via distribution"
+    }
+   ],
+   "relevance_to_escape_problem": "Short-time (t < 1/||H||) rigorous equality of channels for matching moments; useless at long times.",
+   "related_ids": [
+    "s07-kubo-oscillator-static-limit",
+    "s07-tcl2-second-order-cumulant",
+    "s07-random-product-diamond-bounds"
+   ],
+   "keywords": [
+    "moment matching",
+    "Taylor",
+    "diamond norm"
+   ]
+  },
+  {
+   "id": "s07-qdrift-random-compiler",
+   "name": "qDRIFT and random compilers: averaged channel of randomly sampled Hamiltonian terms with diamond-norm error",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Sampling Hamiltonian terms h_j with probability proportional to their norm and evolving for time tau*lambda gives an averaged channel whose first-order term equals exact evolution; the diamond-norm distance of the averaged channel to the exact one is bounded by O(lambda^2 t^2 / N) for N steps (Campbell). Rigorous bound on the difference between two different Hamiltonian-ensemble averaged channels; randomising turns coherent errors into incoherent ones (Hastings). Childs–Ostrander–Su show random permutations improve Trotter. Gives an exact meaning: 'averaged random-unitary channel approximates deterministic unitary channel with diamond error controlled by second moment'.",
+   "computes": "diamond-norm distance between averaged random-product channel and exact channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite quantum systems with H=sum h_j (lattice Hamiltonians)",
+   "rigor": "theorem",
+   "error_control": "Diamond-norm bound ||E_avg - U_t||_diamond <= 2 lambda^2 t^2 / N (Campbell 2019; arXiv 1811.08017); sharper variants exist (Chen–Huang–Kueng–Tropp, Hastings).",
+   "cost": "N random samples; independent of number of terms",
+   "limitations": "Bounds concern random product formulas, not disorder in the Hamiltonian per se; but the technique (second-moment control of E[U] vs exact) applies to disorder averaged channels with small perturbations.",
+   "refs": [
+    {
+     "authors": "E. Campbell",
+     "title": "A random compiler for fast Hamiltonian simulation",
+     "venue": "Phys. Rev. Lett. 123, 070503",
+     "year": 2019,
+     "arxiv": "1811.08017",
+     "doi": "10.1103/PhysRevLett.123.070503",
+     "url": "",
+     "verified": true,
+     "note": "seen on arXiv API"
+    },
+    {
+     "authors": "M. B. Hastings",
+     "title": "Turning gate synthesis errors into incoherent errors",
+     "venue": "arXiv preprint",
+     "year": 2016,
+     "arxiv": "1612.01011",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv feed; journal not confirmed"
+    },
+    {
+     "authors": "A. M. Childs, A. Ostrander, Y. Su",
+     "title": "Faster quantum simulation by randomization",
+     "venue": "Quantum 3, 182",
+     "year": 2019,
+     "arxiv": "1805.08385",
+     "doi": "10.22331/q-2019-09-02-182",
+     "url": "",
+     "verified": true,
+     "note": "seen via search"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous template for diamond-norm bounds on averaged channels; the escape probability of a disorder average with weak disorder could use similar second-moment arguments.",
+   "related_ids": [
+    "s07-random-product-diamond-bounds",
+    "s07-randomized-compiling-twirling",
+    "s07-moment-generating-closure"
+   ],
+   "keywords": [
+    "qDRIFT",
+    "diamond norm",
+    "random compiler"
+   ]
+  },
+  {
+   "id": "s07-random-product-diamond-bounds",
+   "name": "Concentration and typical-case bounds for random product formulas (average vs single sample)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "For random product formulas, matrix concentration (matrix Azuma/Bernstein) gives bounds on the deviation of a single random realisation from the averaged channel, and on how fast averaged channel approximates exact evolution; extends to Lindbladians (Chen–Li–Lu–Ying) and to higher-order randomised formulas (Cho–Berry–Hsieh; later work on randomized formulas beyond optimal deterministic scaling). Same structure as bounding the single-disorder-realisation fluctuation about the averaged channel.",
+   "computes": "average-vs-typical errors for averaged channels",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite quantum systems",
+   "rigor": "theorem",
+   "error_control": "Explicit non-asymptotic concentration inequalities in operator norm (Chen–Huang–Kueng–Tropp); diamond-norm bounds for the average channel.",
+   "cost": "poly",
+   "limitations": "Specific to product-formula structure (independent random factors).",
+   "refs": [
+    {
+     "authors": "C.-F. Chen, H.-Y. Huang, R. Kueng, J. A. Tropp",
+     "title": "Concentration for random product formulas",
+     "venue": "PRX Quantum 2, 040305",
+     "year": 2021,
+     "arxiv": "2008.11751",
+     "doi": "10.1103/PRXQuantum.2.040305",
+     "url": "",
+     "verified": true,
+     "note": "seen on arXiv API"
+    },
+    {
+     "authors": "C. H. Cho, D. W. Berry, M.-H. Hsieh",
+     "title": "Doubling the order of approximation via the randomized product formula",
+     "venue": "Phys. Rev. A 109, 062431",
+     "year": 2024,
+     "arxiv": "2210.11281",
+     "doi": "10.1103/PhysRevA.109.062431",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H. Chen, B. Li, J. Lu, L. Ying",
+     "title": "A randomized method for simulating Lindblad equations and thermal state preparation",
+     "venue": "Quantum 9, 1917",
+     "year": 2025,
+     "arxiv": "2407.06594",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "qDRIFT for Lindbladians"
+    },
+    {
+     "authors": "L. Kim, L. P. García-Pintos",
+     "title": "Randomized product formulas beyond optimal deterministic scaling",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2608.07720",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen once on arXiv API feed; not independently cross-checked"
+    }
+   ],
+   "relevance_to_escape_problem": "Tools for quantifying how far one disorder sample is from the average (typicality) and for diamond-norm statements.",
+   "related_ids": [
+    "s07-qdrift-random-compiler"
+   ],
+   "keywords": [
+    "matrix concentration",
+    "typical vs average"
+   ]
+  },
+  {
+   "id": "s07-randomized-compiling-twirling",
+   "name": "Randomized compiling / twirling: averaged channel turns coherent errors into stochastic Pauli noise",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Averaging over random single-qubit (Pauli/Clifford) frames converts arbitrary coherent errors into stochastic Pauli noise; the averaged channel is an explicit Pauli channel with worst-case error rate bounded and measurable by randomized benchmarking. Quantum-information analogue of 'disorder average turns unitary into incoherent dynamics'; unitary-design averaging gives exact formulae (Weingarten) for GUE/Haar-averaged channels.",
+   "computes": "exact averaged channel under group/unitary-design ensembles",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "gate-based circuits; Haar/Clifford ensembles",
+   "rigor": "theorem",
+   "error_control": "Exact (twirl formula).",
+   "cost": "closed form",
+   "limitations": "Applies to design-like ensembles, not to local lattice disorder.",
+   "refs": [
+    {
+     "authors": "J. J. Wallman, J. Emerson",
+     "title": "Noise tailoring for scalable quantum computation via randomized compiling",
+     "venue": "Phys. Rev. A 94, 052325",
+     "year": 2016,
+     "arxiv": "1512.01098",
+     "doi": "10.1103/PhysRevA.94.052325",
+     "url": "",
+     "verified": true,
+     "note": "seen via search"
+    }
+   ],
+   "relevance_to_escape_problem": "Only contrast case: exact averaging via symmetry is unavailable for translation-invariant lattice disorder.",
+   "related_ids": [
+    "s07-qdrift-random-compiler"
+   ],
+   "keywords": [
+    "twirling",
+    "unitary design",
+    "Pauli channel"
+   ]
+  },
+  {
+   "id": "s07-random-sum-gue-unitary-design",
+   "name": "Random-matrix averaged evolution: GUE-averaged and random-sum unitary designs from Hamiltonian evolution",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Random Hamiltonians with i.i.d. entries (GUE or sums of random matrices matching low moments) generate approximate unitary designs in diamond norm via Hamiltonian evolution; low-moment matching plus CLT arguments provide a rigorous statement of 'matching first moments implies the averaged channel is close' in the large-N/designs regime. Companion results on channel t-designs defined through moment operators.",
+   "computes": "averaged channel for random-matrix Hamiltonians",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "mean-field-like random Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Diamond-norm design errors (see source); not applicable to local Anderson disorder.",
+   "cost": "poly(n)",
+   "limitations": "Random-matrix not local lattice.",
+   "refs": [
+    {
+     "authors": "see arXiv 2402.09335 (authors not recorded)",
+     "title": "Efficient unitary t-designs from random sums",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2402.09335",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search results; authors not confirmed"
+    },
+    {
+     "authors": "see arXiv 2511.12700 (authors not recorded)",
+     "title": "channel t-designs through moment operators",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2511.12700",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id seen in search results; title not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Mean-field-type comparison only.",
+   "related_ids": [
+    "s07-qdrift-random-compiler"
+   ],
+   "keywords": [
+    "unitary design",
+    "GUE",
+    "random sums"
+   ]
+  },
+  {
+   "id": "s07-peetz-convex-unitary-simulation",
+   "name": "Simulating random-unitary channels as convex combinations of unitary circuits (quantum simulation of averaged channels)",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Random-unitary channels decompose as convex sums of unitaries which can be sampled and executed as independent circuits; applied to open-system simulation of GHZ preparation and with companion 'stochastic combination of unitaries' Hamiltonian-simulation algorithms. Relevance: the disorder-averaged channel is by construction such a convex combination, giving quantum-sampling estimators of averaged observables with Hoeffding error 1/sqrt(M).",
+   "computes": "sampling estimator of averaged observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dimensional",
+   "rigor": "theorem",
+   "error_control": "Hoeffding bound: M samples give additive error eps with M = O(||O||^2 / eps^2 log(1/delta)).",
+   "cost": "M realisations",
+   "limitations": "Sampling not exact; 2D Anderson classical sampling already feasible for moderate sizes.",
+   "refs": [
+    {
+     "authors": "Peetz et al. (authors not recorded)",
+     "title": "Simulation of open quantum systems via low-depth convex unitary evolutions",
+     "venue": "arXiv preprint",
+     "year": 2023,
+     "arxiv": "2307.14325",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search results; authors not confirmed individually"
+    },
+    {
+     "authors": "(authors not recorded)",
+     "title": "Quantum simulation via stochastic combination of unitaries",
+     "venue": "arXiv preprint",
+     "year": 2024,
+     "arxiv": "2407.21095",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "Statistical sampling bound; see S-sector on Monte Carlo.",
+   "related_ids": [
+    "s07-random-product-diamond-bounds"
+   ],
+   "keywords": [
+    "convex unitary",
+    "sampling"
+   ]
+  },
+  {
+   "id": "s07-self-averaging-random-quench",
+   "name": "Self-averaging of random quench dynamics (variance of unitary under random sudden quenches)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "For N independent random sudden quenches within fixed time, variance of the evolution unitary decays at least as 1/N; for commuting averaged Hamiltonians the Frobenius distance between averaged evolution and evolution under averaged Hamiltonian scales as 1/N (proved); numerics extend to non-commuting protocols. Example of rigorous comparison between the averaged channel and an effective unitary.",
+   "computes": "distance between averaged channel and mean-Hamiltonian evolution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite-dimensional, piecewise-constant random Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Proved 1/N scaling of Frobenius distance for commuting case; variance bound 1/N general.",
+   "cost": "n/a",
+   "limitations": "Piecewise random in time, not static.",
+   "refs": [
+    {
+     "authors": "M. Łobejko, J. Dajka, J. Łuczka",
+     "title": "Self-averaging of random quantum dynamics",
+     "venue": "Phys. Rev. A 98, 022111",
+     "year": 2018,
+     "arxiv": "1805.02871",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Analogue statement for time-dependent noise, not for static disorder.",
+   "related_ids": [
+    "s07-qdrift-random-compiler"
+   ],
+   "keywords": [
+    "self-averaging",
+    "random quench"
+   ]
+  },
+  {
+   "id": "s07-butz-dynamical-self-averaging",
+   "name": "Dynamical self-averaging of the lattice Schrödinger equation with weak random potential (Wigner transform, L^r(P))",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "In the weak-coupling (kinetic) scaling on Z^3 the scaled Wigner transform of the solution converges to a linear Boltzmann equation in L^r(P) for all r>0, so single realisations self-average to the disorder-averaged kinetic solution; almost sure convergence under extra assumptions. This is a rigorous statement that the averaged channel's observable is typical.",
+   "computes": "disorder-averaged (and typical) Wigner function in kinetic limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^3, weak-coupling scaling",
+   "rigor": "theorem",
+   "error_control": "Convergence of Wigner transform in L^r(P) (Butz, strengthening Chen); no explicit rate in the abstract seen.",
+   "cost": "n/a",
+   "limitations": "d=3 only; kinetic scaling; no finite-size explicit rates reported.",
+   "refs": [
+    {
+     "authors": "M. Butz",
+     "title": "Dynamical self-averaging for a lattice Schrödinger equation with weak random potential",
+     "venue": "arXiv preprint",
+     "year": 2013,
+     "arxiv": "1312.6979",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Belongs mainly to kinetic-limit sector (S03); included because it speaks to fluctuation of single realisation vs average.",
+   "related_ids": [
+    "s07-self-averaging-random-quench"
+   ],
+   "keywords": [
+    "self-averaging",
+    "Wigner",
+    "kinetic"
+   ]
+  },
+  {
+   "id": "s07-self-averaging-numerical-many-body",
+   "name": "Self-averaging of time-evolved quantities in disordered many-body systems (numerical statistics over realisations)",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Studies how distributions of survival probability, spin correlations and the Loschmidt echo over disorder realisations behave with system size; survival probability found non-self-averaging at any time in some cases; mean of Loschmidt echo dominated by rare events in chaotic phases. Informs when a disorder average is representative.",
+   "computes": "distribution over disorder of time-evolved observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin chains, XXZ with disorder, MBL",
+   "rigor": "numerical-statistical",
+   "error_control": "none known (numerical).",
+   "cost": "exact diag.",
+   "limitations": "No theorems.",
+   "refs": [
+    {
+     "authors": "(Torres-Herrera, Vallejo-Fabila, Martínez-Mendoza, Santos)",
+     "title": "Self-averaging in many-body quantum systems out of equilibrium: Time dependence of distributions",
+     "venue": "arXiv preprint",
+     "year": 2020,
+     "arxiv": "2005.14188",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "title and abstract seen; author list from search summary"
+    }
+   ],
+   "relevance_to_escape_problem": "Indicates variance of single-realisation escape probability needs explicit estimate.",
+   "related_ids": [
+    "s07-butz-dynamical-self-averaging"
+   ],
+   "keywords": [
+    "non-self-averaging",
+    "Loschmidt echo"
+   ]
+  },
+  {
+   "id": "s07-frenkel-cpa-spectra",
+   "name": "Coherent-potential approximation for Frenkel excitons (static disorder, absorption spectra)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "CPA gives a self-consistent single-site effective medium for the averaged Green function of a Frenkel exciton with random molecular energies (and dipoles); the time domain follows by Fourier transform of the averaged resolvent. Used for 1D/2D aggregates with Gaussian diagonal disorder; good for spectra, validated against finite-array exact diagonalisation.",
+   "computes": "averaged Green function / absorption line shape",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "molecular aggregates, 1D–2D",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None rigorous; benchmarked against exact diagonalisation of finite arrays.",
+   "cost": "low",
+   "limitations": "One-particle amplitude only; does not give E[U rho U^dagger].",
+   "refs": [
+    {
+     "authors": "(Balagurov, La Rocca, Agranovich)",
+     "title": "Coherent-potential-approximation study of excitonic absorption in orientationally disordered molecular aggregates",
+     "venue": "arXiv cond-mat/0302312",
+     "year": 2003,
+     "arxiv": "cond-mat/0302312",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "arXiv id and title seen; authors per search summary"
+    },
+    {
+     "authors": "(see arXiv 1606.01130)",
+     "title": "The effect of anisotropy on the absorption spectrum and the density of states of two-dimensional Frenkel exciton systems with Gaussian diagonal disorder",
+     "venue": "arXiv preprint",
+     "year": 2016,
+     "arxiv": "1606.01130",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title seen in search results"
+    }
+   ],
+   "relevance_to_escape_problem": "CPA yields averaged amplitude only; escape probability needs two-particle (ladder) corrections.",
+   "related_ids": [
+    "s07-cauchy-lorentz-exact"
+   ],
+   "keywords": [
+    "CPA",
+    "Frenkel exciton"
+   ]
+  },
+  {
+   "id": "s07-spin-bath-exact-averaging",
+   "name": "Spin-bath / central-spin models: exact averaging over random couplings producing non-Markovian pure dephasing",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Central spin coupled to isotropic spin bath with random couplings: ensemble average displays purity oscillations and non-Markovian decoherence; exactly computed averaged channel via eigen-statistics (Kropf et al., Gneiting). Provides worked exact tests of random-unitary-channel theory.",
+   "computes": "averaged central-spin channel",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "central spin models",
+   "rigor": "theorem",
+   "error_control": "Exact in the worked model classes.",
+   "cost": "closed form",
+   "limitations": "Special models.",
+   "refs": [
+    {
+     "authors": "C. Gneiting",
+     "title": "Disorder-dressed quantum evolution",
+     "venue": "Phys. Rev. B 101, 214203",
+     "year": 2020,
+     "arxiv": "1812.10323",
+     "doi": "10.1103/PhysRevB.101.214203",
+     "url": "",
+     "verified": true,
+     "note": "central-spin example"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates closed-form averaged channel when statistics are rotationally invariant.",
+   "related_ids": [
+    "s07-gneiting-disorder-dressed"
+   ],
+   "keywords": [
+    "central spin"
+   ]
+  },
+  {
+   "id": "s07-hierarchy-negative-knowledge-memory",
+   "name": "Time-local generator of the averaged static-disorder channel: singularities, non-invertibility, and necessity of time-nonlocal description",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "The averaged dynamical map E_t is generally not invertible at all times (e.g. dephasing characteristic functions with zeros such as the Kubo Gaussian-static or uniform-disorder sinc), so the exact TCL generator can be singular and the time-local master equation ill-defined at isolated times; time-nonlocal (Nakajima–Zwanzig) description remains valid. Standard knowledge in the random-unitary-qubit and Hamiltonian-ensemble literature; relevant for validity of any TCL truncation.",
+   "computes": "structural limitation of TCL for averaged channels",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubit dephasing from uniform/compact disorder; general",
+   "rigor": "theorem",
+   "error_control": "Exact statement (zeros of characteristic function).",
+   "cost": "n/a",
+   "limitations": "",
+   "refs": [
+    {
+     "authors": "D. Chruściński, F. A. Wudarski",
+     "title": "Non-Markovianity degree for random unitary evolution",
+     "venue": "Phys. Rev. A 91, 012104",
+     "year": 2015,
+     "arxiv": "1408.1792",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H.-P. Breuer",
+     "title": "Non-Markovian generalization of the Lindblad theory of open quantum systems",
+     "venue": "Phys. Rev. A 75, 022103",
+     "year": 2007,
+     "arxiv": "quant-ph/0611208",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Warns that a TCL generator for the Anderson average may be singular; need memory-kernel/exact methods.",
+   "related_ids": [
+    "s07-tcl2-second-order-cumulant",
+    "s07-nakajima-zwanzig-ensemble"
+   ],
+   "keywords": [
+    "singular generator"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s07-f1",
+   "statement": "No rigorous, uniform-in-time error bound is known for second-order (Lindblad) or higher-order TCL/ordered-cumulant truncations of the disorder-averaged channel for lattice random Hamiltonians (e.g. 2D Anderson); validity is argued via van Kampen's alpha*tau_c<<1, which for static disorder (tau_c=infinity) degenerates to short times alpha*t<<1.",
+   "status": "open",
+   "evidence": "van Kampen 1974; Gneiting et al. PRA 2016 (numerical agreement only); see entries s07-van-kampen-cumulants, s07-gneiting-incoherent-ensemble-lindblad.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f2",
+   "statement": "Explicit convergence radii of the TCL expansion exist only for exactly solvable models (Fano–Anderson with Lorentzian spectral density, Alhäuser–Breuer 2026); there is no general theorem.",
+   "status": "partially-solved",
+   "evidence": "arXiv 2604.22010 (verified abstract); search on 'TCL convergence radius' returned nothing more general.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f3",
+   "statement": "The disorder-averaged evolution is exactly a mixed-unitary channel (unital, CP, purity non-decreasing) and any Hamiltonian-ensemble-realisable dynamics has this form; the characterisation of which non-unitary-mixture maps are NOT realisable (nonclassicality) is fully known only for qubits.",
+   "status": "partially-solved",
+   "evidence": "Chen et al. PRL 2018; Chruściński–Wudarski 2015; Kropf et al. 2017.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f4",
+   "statement": "Exact closed-form disorder averages of the channel (two-particle level) exist only for special laws/classes: Cauchy on-site disorder for the amplitude (Lloyd), potent/periodic Hamiltonians (Santra–Hauke), commuting (pure-dephasing) Hamiltonians via characteristic functions, spectral/isotropic-eigenvector disorder (Kropf et al.). None applies to bounded iid on-site disorder on Z^2.",
+   "status": "open",
+   "evidence": "entries s07-cauchy-lorentz-exact, s07-santra-hauke-potent, s07-kubo-oscillator-static-limit, s07-kropf-effective-dynamics-eom.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f5",
+   "statement": "Diamond-norm bounds with explicit constants for averaged channels of random Hamiltonian evolutions exist for random product formulas (qDRIFT: error ≲ 2 lambda^2 t^2/N, Campbell 2019; concentration, Chen–Huang–Kueng–Tropp). I found no published theorem comparing the averaged channels of two different disorder distributions of a lattice Hamiltonian (continuity in the distribution) beyond the trivial Taylor-moment argument (moment matching to order n gives difference O((t||H||)^{n+1}) for bounded H).",
+   "status": "open",
+   "evidence": "entries s07-qdrift-random-compiler, s07-moment-generating-closure (the latter derived by me, not a cited theorem).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f6",
+   "statement": "Moment-matching/design-type statements ('two distributions sharing first k moments give averaged channels equal to order t^k') are trivial for bounded Hamiltonians at times t||H||<1, but I found no non-asymptotic statement valid at times t >> 1/||H|| (where the problem becomes interesting).",
+   "status": "open",
+   "evidence": "searches in this sector; see s07-moment-generating-closure.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f7",
+   "statement": "Static disorder in HEOM/stochastic-Liouville calculations is handled by sampling or quadrature over static offsets; I found no literature reporting rigorous error bounds for the disorder quadrature in these chemical-physics settings, and treat as 'none known'.",
+   "status": "open",
+   "evidence": "s07-heom-static-disorder (references partly unverified).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f8",
+   "statement": "For the Haken–Strobl–Reineker model (white dynamic noise) the averaged dynamics is an exactly solvable Lindblad equation, but with additional static disorder only numerical sampling plus scaling arguments (Moix–Khasin–Cao) exist; no analytic averaged result with an error bound.",
+   "status": "open",
+   "evidence": "Moix et al. NJP 2013; Chuang et al. PRL 2016.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f9",
+   "statement": "Self-averaging (single realisation ≈ averaged value) is proven for kinetic weak-coupling scaling in d=3 (Butz; L^r(P) convergence) and for random-quench protocols (1/N), but for generic fixed-disorder lattice dynamics at finite times it is established only numerically, and survival-probability-type quantities can be non-self-averaging.",
+   "status": "partially-solved",
+   "evidence": "Butz 2013; Łobejko et al. 2018; arXiv 2005.14188.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s07-f10",
+   "statement": "The averaged-channel non-Markovianity (negative TCL rates) and possible singularities of the TCL generator at zeros of dephasing characteristic functions show that time-local master equations may be ill-defined for static disorder; rigorous quantification for lattice models is absent.",
+   "status": "open",
+   "evidence": "s07-hierarchy-negative-knowledge-memory; Megier et al. 2017.",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "arXiv API (author/title queries) for Gneiting, Kropf, Chenu, Campbell, Hastings, Chen-Huang-Kueng-Tropp, Hamiltonian ensembles (rate limited to 429 after ~12 queries)",
+  "WebSearch: Moix-Khasin-Cao; Chuang et al.; Plenio-Huelga; Rebentrost et al.; van Kampen; Shibata-Takahashi-Hashitsume; Breuer-Kappler-Petruccione TCL (not found); Haken-Strobl; Kubo SLE; Kropf-Shatokhin-Buchleitner; HEOM static disorder; TCL convergence radius; random-unitary non-Markovianity; filter function; Cauchy/Lloyd; Breuer-Gemmer-Michel; Wallman-Emerson; moment matching diamond norm; Lloyd 1969; Hamiltonian ensemble simulation; CPA Frenkel; Loschmidt echo; self-averaging; Childs-Ostrander-Su; Chruscinski-Wudarski; Megier et al.; Nakajima/Zwanzig; Rivas-Huelga-Plenio",
+  "WebFetch arXiv abs: 2412.17519, 2507.09614, 2203.14213, 2604.22010, 1312.6979, 2407.06594, 1805.02871, 1511.08764, 1812.10323",
+  "Scite verify_papers: unavailable (paid plan required). Consensus not used."
+ ]
+}

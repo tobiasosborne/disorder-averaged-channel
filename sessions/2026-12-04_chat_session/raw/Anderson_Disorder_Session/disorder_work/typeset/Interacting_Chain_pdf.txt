@@ -1,0 +1,818 @@
+Local memory in the random-field XXZ chain
+3 December 2026
+1. Model and conclusions
+Use an open chain with a marked bulk site 0. Write the Hamiltonian in units of |𝐽|, gauge away
+the sign of the hopping, and put
+𝐻= ∑
+𝑥
+𝑑𝑥𝑛𝑥+ 2𝑣∑
+𝑥
+𝑛𝑥𝑛𝑥+1 + ∑
+𝑥
+(𝑐†
+𝑥𝑐𝑥+1 + 𝑐†
+𝑥+1𝑐𝑥),
+𝑑𝑥
+iid∼𝑁(0, 𝜖−2).
+Here 𝜖= |𝐽|/𝑊> 0, 𝜏= |𝐽||𝑡|, and 𝑣= 𝑉/(2|𝐽|). Replacing 𝑛𝑥𝑛𝑥+1 by (𝑛𝑥−1/2)(𝑛𝑥+1−1/2) leaves
+the bulk formulas below unchanged with both spectator sites present. The two forms may differ at
+open ends. The convention for the random field is its coeﬀicient multiplying 𝑛𝑥. In particular, a
+field multiplying a Pauli matrix requires a conversion.
+Put 𝑍= 2𝑛0 −1 and use the normalized full trace ⟨𝐴⟩= 2−𝐿tr 𝐴. The random local memory loss
+is 𝑌= 1 −⟨𝑒𝑖𝜏𝐻𝑍𝑒−𝑖𝜏𝐻𝑍⟩. Its moments average the same disorder realization across all copies. For
+integers 𝑘≥1, define
+𝑝𝜏(𝑢) = sin2(𝜏
+√
+1 + 𝑢2)
+1 + 𝑢2
+,
+𝑔(𝑢) = 1
+4𝑝𝜏(𝑢−𝑣) + 1
+2𝑝𝜏(𝑢) + 1
+4𝑝𝜏(𝑢+ 𝑣),
+𝐼𝑘(𝜏, 𝑣) = ∫
+ℝ
+𝑔(𝑢)𝑘𝑑𝑢.
+Theorem 1 (bulk moments).
+At fixed 𝑘, 𝑣, 𝜏, uniformly over open chains containing sites
+−2, … , 2, and in the thermodynamic limit,
+𝔼𝑌𝑘= 2𝜖
+√𝜋𝐼𝑘(𝜏, 𝑣) + 𝑂𝑘,𝑣,𝜏(𝜖2).
+At 𝜏= 0, both sides vanish exactly. At 𝜏> 0, the coeﬀicient is positive. The bridge/path proof
+below also gives additive 𝑜(𝜖), uniformly for 0 ≤𝜏≤𝑐log(1/𝜖) if 𝑐< 1/(4𝑘). The local-cut estimate
+extends the leading result to 𝜏≤𝜖−𝛼for 𝛼< 1/2. Dressing the local spin to second order extends
+this to every fixed 0 ≤𝛼< 1, and more generally to 𝜖(1 + 𝜏)[1 + log(1/𝜖)] →0. Both arguments
+are given in the appendices. The second coeﬀicient in §5 is a fixed-time statement.
+2. Exact support and the common-disorder Gaussian kernel
+For a set of bonds 𝑇, let 𝐻𝑇keep all diagonal terms and only hops on 𝑇. Let 𝐹(𝑇) = 𝔼𝑌(𝐻𝑇)𝑘
+and
+𝐴(𝑆) = ∑
+𝑇⊆𝑆
+(−1)|𝑆|−|𝑇|𝐹(𝑇).
+Index bond (𝑥, 𝑥+ 1) by 𝑥. For 𝑟= |𝑆| ≥1, the following bounds and identities hold in every finite
+open chain:
+𝐹(𝐵) = ∑
+𝑆⊆𝐵
+𝐴(𝑆),
+|𝐴(𝑆)| ≤2𝑘(2𝑘𝑟
+√
+2𝜋𝜖)𝑟𝑒2𝑘𝑟𝜏.
+(1)
+A coeﬀicient can be nonzero only if 𝑆contains bond −1 or 0 and successive sorted bond indices have
+gaps at most 2. Thus at rank 𝑟there are at most 2𝑟2𝑟−1 candidates, regardless of chain length.
+1
+
+Local spin memory in the random-field chain
+Proof.
+⟨1⟩1. Express the memory as a transition probability. In the occupation basis let 𝑧𝜂∈{−1, 1}
+denote the initial local spin and 𝑈= 𝑒−𝑖𝜏𝐻𝑇. Unitarity gives
+𝑌(𝐻𝑇) = 2 2−𝐿
+∑
+𝜂,𝜉∶𝑧𝜉≠𝑧𝜂
+|𝑈𝜉𝜂|2.
+Hence 0 ≤𝑌≤2. In the 𝑘th power there are 𝑘independent uniformly sampled initial configurations
+and 𝑘copies of the final-flip indicator. There is one shared field vector.
+⟨1⟩2. Represent the evolution by paths at common ordered times.
+⟨2⟩1. Expand the diagonal interaction-picture propagators, or equivalently expand the hopping part
+of the Liouville evolution on the tensor product of the 𝑘ket–bra pairs. A history of length 𝑛specifies,
+at ordered times 0 < 𝑠1 < ⋯< 𝑠𝑛< 𝜏, a replica, ket or bra, and a bond at each event. Each event
+exchanges the two occupations when allowed and otherwise gives zero. Given initial configurations,
+these data determine the entire history and the final endpoints. The final trace keeps histories
+ending in equal ket and bra configurations within every replica, with local flips as in step 1. Each
+hopping matrix element in absolute value is at most 1.
+⟨2⟩2. On the time intervals, let 𝑞(𝑠) = ∑𝑎(𝑛𝜂𝑎(𝑠) −𝑛𝜉𝑎(𝑠)) be the vector of total ket minus bra
+occupations. Its jumps are 𝑏𝑗= ±(𝑒𝑥−𝑒𝑥+1) on the used bonds. Both endpoints have 𝑞= 0.
+Integration by parts gives ∫
+𝜏
+0 𝑞(𝑠)𝑑𝑠= −∑𝑗𝑏𝑗𝑠𝑗. The Gaussian characteristic function therefore
+multiplies each path by
+exp⎡⎢
+⎣
+−1
+2𝜖2 ∥∑
+𝑗
+𝑏𝑗𝑠𝑗∥
+2
+2
+⎤⎥
+⎦
+.
+The remaining diagonal interaction contributes a continuous phase of modulus 1, with exponent
+linear in the interval lengths. This occupation-time Gaussian is the characteristic-function counter-
+part of the Gaussian disorder/bridge method. The construction uses quenched replicas even for the
+second moment.
+⟨2⟩3. At finite volume the Dyson series converges absolutely, bounded by the exponential series
+with parameter 2𝑘|𝑇|𝜏. Inclusion–exclusion therefore retains exactly the histories whose set of used
+bonds equals 𝑆. Boolean inversion gives the first identity in (1), and 𝐹(∅) = 0.
+⟨1⟩3. Integrate 𝑟independent event times.
+⟨2⟩1. The incidence vectors of distinct edges of an open chain are independent: eliminate a leaf of
+each nonempty forest component, then repeat. Choose one event per bond, with event-time variables
+𝑦∈ℝ𝑟and incidence matrix 𝐵𝑆of the signed chosen columns. The rank is exactly 𝑟, including
+for shared disorders across replicas. Some 𝑟× 𝑟minor is a nonzero integer, so Cauchy–Binet gives
+det(𝐵𝑇
+𝑆𝐵𝑆) ≥1.
+⟨2⟩2. Holding the remaining event times fixed and extending the 𝑦-domain to ℝ𝑟, the integral of the
+Gaussian is at most (
+√
+2𝜋𝜖)𝑟/√det(𝐵𝑇
+𝑆𝐵𝑆), by shifting and diagonalizing the quadratic form. The
+other 𝑛−𝑟ordered times occupy a simplex of volume 𝜏𝑛−𝑟/(𝑛−𝑟)!.
+⟨2⟩3. Summing at most (2𝑘𝑟)𝑛event words, the normalized initial weights sum to 1. The factor 2𝑘
+comes from step 1. Sum the preceding bound over 𝑛≥𝑟to get (1).
+⟨1⟩4. Determine which supports survive.
+⟨2⟩1. If no chosen bond touches 0, 𝑛0 commutes with 𝐻𝑇for every 𝑇⊆𝑆. Thus 𝐴(𝑆) = 0.
+⟨2⟩2. If successive bond indices differ by at least 3, at least one site between the two hopping pieces
+has no incident allowed hop. Its occupation is conserved for every subset 𝑇. Condition on that
+2
+
+Local spin memory in the random-field chain
+occupation. The remaining Hamiltonians on opposite sides commute and act on separate factors,
+since the interactions are nearest-neighbor and diagonal. The local memory in the full normalized
+trace is independent of all hopping choices on the opposite side. The two values of the conditioned
+occupation are weighted equally for all those choices. Pairing subsets in the Boolean sum cancels
+𝐴(𝑆).
+⟨2⟩3. Choose one of the two anchor bonds, its position in the sorted list, and one of two gaps between
+each consecutive pair. This bounds the number of supports by 2𝑟2𝑟−1. The diagonal interaction
+can connect two hopping intervals separated by one missing edge, which explains the allowed gap
+of 2. □
+3. Locality, truncation by rank, and the logarithmic window
+Lemma 2. On restricting the chain to [−𝑅, 𝑅] intersected with its original sites, the norm error in
+𝑍(𝜏) is at most ∑𝑚>𝑅(4ℎ𝜏)𝑚/𝑚!, where ℎ= 1 + 2|𝑣|. This estimate is uniform in the onsite fields
+and in every choice of deleted hopping edges.
+Proof.
+⟨1⟩1. Let 𝑍𝑚(𝑡) be the centered radius-𝑚truncated evolution and Δ𝑚= 𝑍𝑚−𝑍𝑚−1. Duhamel’s
+formula compares the evolutions with an integral of [𝐻𝑚−𝐻𝑚−1, 𝑍𝑚−1(𝑠)] conjugated by unitary
+evolution. The new onsite terms commute. At most two boundary bonds remain, each of norm at
+most ℎ.
+⟨1⟩2. For 𝑚≥2 those bonds commute with 𝑍𝑚−2(𝑠). Therefore ‖Δ𝑚(𝑡)‖ ≤4ℎ∫
+𝑡
+0 ‖Δ𝑚−1(𝑠)‖𝑑𝑠.
+The initial case is ‖Δ1(𝑡)‖ ≤4ℎ𝑡. Induction and telescoping give the claim, including when a radius
+meets an open endpoint. The convergent tail defines the infinite-volume dynamics of this observable,
+and moment errors are at most 𝑘2𝑘−1 times that norm tail. □
+Proposition 3. At fixed 𝜏, 𝑣, 𝑘, for every fixed 𝑚≥1,
+𝐹(𝐵) =
+∑
+1≤|𝑆|≤𝑚
+𝐴(𝑆) + 𝑂𝑚,𝑘,𝜏,𝑣(𝜖𝑚+1),
+(2)
+where supports range over the original chain. In the growing-time regime 𝜏≤𝑐𝐷, 𝐷= log(1/𝜖),
+the error after retaining singleton terms is 𝑜(𝜖) whenever 𝑐< 1/(4𝑘).
+Proof.
+⟨1⟩1. At fixed time take 𝑅= ⌈(𝑚+ 3)𝐷/ log 𝐷⌉for suﬀiciently large 𝐷. The factorial bound and
+𝑛! ≥(𝑛/𝑒)𝑛make the tail 𝑜(𝜖𝑚+1). Every anchored support of size at most 𝑚+1 lies within a fixed
+distance of 0, including its exterior spectator sites. Once the box contains these sites, its coeﬀicient
+agrees with the full-chain coeﬀicient. This also covers a clipped box with original open endpoints.
+⟨1⟩2. For exactly 𝑚+ 1 bonds, the support count and (1) give 𝑂(𝜖𝑚+1). For the rest put 𝑏≤2𝑅
+equal to the number of box bonds. Since (𝑏
+𝑟) ≤(𝑒𝑏/𝑟)𝑟, the sum of absolute contributions at rank 𝑟
+is bounded by 2𝑘[𝐶𝑘𝑏𝜖𝑒2𝑘𝜏]𝑟, with 𝐶𝑘= 2𝑒𝑘
+√
+2𝜋. The geometric tail beginning at 𝑚+ 2 is 𝑜(𝜖𝑚+1).
+This proves (2).
+⟨1⟩3. For 𝜏≤𝑐𝐷, instead take 𝑅= ⌈𝐾𝐷⌉. For 𝐾> 4𝑒ℎ𝑐suﬀiciently large that 𝐾log[𝐾/(4𝑒ℎ𝑐)] > 2,
+the factorial tail is 𝑜(𝜖). The geometric tail from rank two is 𝑂(𝐷2𝜖2−4𝑘𝑐) = 𝑜(𝜖) at the stated 𝑐. □
+4. Singleton evaluation and fluctuation coeﬀicients
+Lemma 4. For a single retained bond touching the origin, with a spectator on each side, 𝑌= 𝑔(𝑢)
+exactly, where 𝑢= (𝑑𝑥−𝑑𝑥+1)/2. Consequently
+𝐴({𝑥}) =
+𝜖
+√𝜋∫
+ℝ
+𝑒−𝜖2𝑢2𝑔(𝑢)𝑘𝑑𝑢.
+(3)
+3
+
+Local spin memory in the random-field chain
+Proof.
+⟨1⟩1. The 00 and 11 states do not move. In the singly occupied sector, fix the two neighboring
+static occupations 𝑛ℓ, 𝑛𝑟. The off-diagonal matrix element is 1, and half the diagonal difference is
+𝑢+ 𝑣(𝑛ℓ−𝑛𝑟). Direct exponentiation of the two-level Hamiltonian gives the transfer probability
+𝑝𝜏(𝑢+ 𝑣(𝑛ℓ−𝑛𝑟)).
+⟨1⟩2. Half of the initial full-trace states are singly occupied. This factor cancels the 2 in the mem-
+ory/transition identity. The spectator difference has probabilities 1/4, 1/2, 1/4 for its three values.
+Thus one first averages over spectators to get 𝑔(𝑢), then raises to the 𝑘th power. The field half-
+difference has density 𝜖𝑒−𝜖2𝑢2/√𝜋. This proves (3). □
+Proof of Theorem 1.
+⟨1⟩1. All singletons other than the two touching 0 vanish by §2. For fixed 𝑣, 0 ≤𝑔(𝑢) ≤𝐶𝑣/(1+𝑢2)
+uniformly in time. Using 1 −𝑒−𝑥≤min(1, 𝑥) and splitting at |𝑢| = 1/𝜖, replacing the Gaussian by
+1 in (3) costs 𝑂𝑣(𝜖2), uniformly in 𝜏. For 𝑘≥2, ∫𝑢2𝑔(𝑢)𝑘𝑑𝑢< ∞and the cost is 𝑂𝑘,𝑣(𝜖3).
+⟨1⟩2. Add the two contributions and apply Proposition 3 for the fixed and growing time claims from
+paths. Nonnegativity and the fact that 𝑝𝜏is continuous and positive on some interval for 𝜏> 0
+give strict positivity. Lemma 2 permits the thermodynamic limit. □
+Corollary 5. The leading mean is independent of 𝑣. At fixed positive time,
+Var 𝑌= 2𝜖
+√𝜋𝐼2(𝜏, 𝑣) + 𝑂𝑣,𝜏(𝜖2).
+For every 𝑣≠0,
+3
+8 ∫𝑝2
+𝜏< 𝐼2(𝜏, 𝑣) < ∫𝑝2
+𝜏.
+The lower bound is attained in the limit |𝑣| →∞at the level of these coeﬀicients.
+Proof.
+⟨1⟩1. Integrating translations gives 𝐼1 = ∫𝑝𝜏. The square of the mean has order 𝜖2. Jensen’s inequal-
+ity for the three weights gives the upper bound. Equality would imply, by continuity, invariance of
+the nonzero decaying function 𝑝𝜏under translation by 𝑣≠0, which is impossible.
+⟨1⟩2. Squaring 𝑔, the diagonal weights sum to 3/8. All cross integrals are strictly positive, since
+the functions are positive except on discrete sets. As |𝑣| →∞, those overlaps vanish by square-
+integrability and approximation by compactly supported functions. □
+5. Second-order coeﬀicient from finite clusters
+Proposition 6. At fixed 𝑣, 𝑘, 𝜏> 0, for a bulk site far enough to include sites −4, … , 4, write
+𝒫= {(−3, −1), (−2, −1), (−1, 0), (−1, 1), (−2, 0), (0, 1), (0, 2)}.
+Each pair specifies two bond indices.
+There exist finite computable real coeﬀicients 𝑎𝑆
+=
+lim𝜖↓0 𝜖−2𝐴(𝑆) such that
+𝔼𝑌𝑘= 2𝜖
+√𝜋𝐼𝑘(𝜏, 𝑣) + 𝜖2 [∑
+𝑆∈𝒫
+𝑎𝑆−21𝑘=1] + 𝑜(𝜖2).
+(4)
+A convergent formula below defines each 𝑎𝑆. No sign assumption about the pair coeﬀicients enters.
+More generally, each individual fixed support has a leading scaled limit 𝑎(𝑟)
+𝑆= lim𝜖↓0 𝜖−𝑟𝐴(𝑆), which
+may be zero. At higher orders, subleading terms of the lower-rank supports can also contribute.
+4
+
+Local spin memory in the random-field chain
+Proof.
+⟨1⟩1. Take the individual-support limit.
+⟨2⟩1. In each path from §2, denote the unchosen ordered times by 𝑥and the chosen times by
+𝑦. Every column belongs to the range of 𝐵𝑆, so there is a unique linear 𝑦0(𝑥) making ∑𝑗𝑏𝑗𝑠𝑗=
+𝐵𝑆(𝑦−𝑦0(𝑥)). Let Φ(𝑥, 𝑦) be the remaining path weight, including hopping signs and the interaction
+phase, extended continuously by its linear phase formula beyond the simplex. The discrete indicators
+and matrix elements are fixed for the given word and configurations.
+⟨2⟩2. Substitute 𝑦= 𝑦0(𝑥) + 𝜖𝑧. For fixed 𝑥, 𝑧, membership in the open simplex stabilizes as 𝜖↓0,
+since each defining inequality is aﬀine in 𝜖. Write 𝜒(𝑥, 𝑧) for this limiting indicator. Explicitly, a
+strictly violated base inequality gives 0; a strict satisfied one imposes no condition; a base equality
+requires that its first-order change point into the open simplex. This definition retains contributions
+from one-sided Gaussian limits at coincident event times.
+⟨2⟩3. The limiting scaled contribution of that word, before the normalized initial-state sum and
+factor 2𝑘, is
+∫
+0<𝑥1<⋯<𝑥𝑛−𝑟<𝜏
+𝑑𝑥Φ(𝑥, 𝑦0(𝑥)) ∫
+ℝ𝑟𝑒−‖𝐵𝑆𝑧‖2/2𝜒(𝑥, 𝑧) 𝑑𝑧.
+For 𝑛= 𝑟the outer integral denotes evaluation. Dominated convergence follows from the Gaussian
+bound of §2 on this product domain. That same bound, divided by 𝜖𝑟, is summable over words
+and orders at fixed 𝜏, 𝑟, 𝑘. Summing the displayed formula with the original trace weights gives 𝑎(𝑟)
+𝑆.
+Reality follows from the finite-𝜖identity. Truncating at order 𝑁≥𝑟incurs at most
+2𝑘(2𝑘𝑟
+√
+2𝜋)𝑟∑
+𝑗>𝑁−𝑟
+(2𝑘𝑟𝜏)𝑗/𝑗!.
+⟨1⟩2. Evaluate the singleton density correction.
+⟨2⟩1. For 𝑘≥2 the correction is 𝑂(𝜖3) per singleton by §4. For 𝑘= 1 and fixed shift 𝑎∈{0, 𝑣, −𝑣},
+put 𝑦= 𝜖𝑢. Then
+𝜖−1 ∫(1 −𝑒−𝜖2𝑢2)𝑝𝜏(𝑢+ 𝑎) 𝑑𝑢= ∫
+1 −𝑒−𝑦2
+𝜖2 + (𝑦+ 𝜖𝑎)2 sin2(𝜏√1 + (𝑦/𝜖+ 𝑎)2) 𝑑𝑦.
+⟨2⟩2. The integrand is bounded by an integrable constant multiple of (1 −𝑒−𝑦2)/𝑦2, because 𝑦2 ≤
+𝐶𝑎[𝜖2 + (𝑦+ 𝜖𝑎)2]. On compact sets bounded away from 0, the phase is 𝜏(|𝑦|/𝜖+ 𝑎sgn 𝑦) + 𝑜(1)
+uniformly. The oscillating cosine in the double-angle formula integrates to zero by the Riemann–
+Lebesgue lemma. Approximation by such compact sets gives the limit 1
+2 ∫(1 −𝑒−𝑦2)/𝑦2 𝑑𝑦= √𝜋,
+by integration by parts. With the factor in (3), each singleton contributes −𝜖2 + 𝑜(𝜖2) beyond its
+leading term.
+⟨1⟩3. At rank two §2 lists exactly the seven candidates displayed above. All rank-three and higher
+terms together are 𝑂(𝜖3) by (2). Apply steps 1 and 2 to finish (4). □
+6. Dephasing of the leading coeﬀicients
+Write 𝑓(𝑢) = 1/(1 + 𝑢2). Merge coincident shifts in the representation 𝑔(𝑢) = ∑𝑎𝑤𝑎𝑝𝜏(𝑢+ 𝑎), so
+for 𝑣= 0 the single weight is 1. For fixed 𝑣,
+lim
+𝜏→∞𝐼1 = 𝜋/2,
+lim
+𝜏→∞𝐼2 = 3𝜋
+16 ∑
+𝑎
+𝑤2
+𝑎+ ∑
+𝑎≠𝑏
+𝑤𝑎𝑤𝑏
+𝜋
+2[4 + (𝑎−𝑏)2].
+(5)
+5
+
+Local spin memory in the random-field chain
+The pair sum is ordered. For 𝑣≠0, the right side is
+9𝜋
+128 +
+𝜋
+4(4 + 𝑣2) +
+𝜋
+16(4 + 4𝑣2).
+At 𝑣= 0 it equals 3𝜋/16; the 𝑣≠0 expression tends to 19𝜋/128 as 𝑣→0. These orders of limits
+resolve or merge the shifted frequencies differently.
+Proof.
+⟨1⟩1. Expand the trigonometric factors into cosines.
+Each nonconstant phase is a multiple of
+𝜔𝑎(𝑢) = √1 + (𝑢+ 𝑎)2 or a sum/difference of two such functions. A difference for distinct shifts is
+nonconstant because 𝜔′
+𝑎(𝑢) = (𝑢+ 𝑎)/√1 + (𝑢+ 𝑎)2 is strictly increasing as a function of its argu-
+ment. A sum is nonconstant from its growth at infinity. On any compact interval the derivative
+of each nonconstant real-analytic phase has finitely many zeros. Discard arbitrarily small neighbor-
+hoods of them and the far tails of the integrable amplitude; changing variables on the remaining
+monotone intervals and applying Riemann–Lebesgue shows the oscillatory integrals vanish.
+⟨1⟩2. The surviving averages of sin2, sin4, and the cross product at distinct shifts are 1/2, 3/8, 1/4,
+respectively. Use ∫𝑓= 𝜋, ∫𝑓2 = 𝜋/2, and ∫𝑓(𝑢+𝑎)𝑓(𝑢+𝑏)𝑑𝑢= 2𝜋/[4+(𝑎−𝑏)2]; the last follows
+from
+̂𝑓(𝑠) = 𝜋𝑒−|𝑠| and Fourier inversion. Substituting the weights yields (5). □
+For a single retained bond, its time-averaged memory is
+̄𝑔=
+1
+2 ∑𝑎𝑤𝑎𝑓(𝑢+ 𝑎).
+The difference
+between lim𝜏→∞∫𝑔2 and ∫̄𝑔2 equals (𝜋/16) ∑𝑎𝑤2
+𝑎, by subtraction in (5). Thus dephasing the
+instantaneous variance and forming the disorder variance of the time-averaged dimer give distinct
+coeﬀicients. The calculation proves the iterated strong-disorder, then long-time limit; it also applies
+along diverging times within a proven uniform leading-order window.
+It does not evaluate the
+diagonal-ensemble variance of the full interacting chain at fixed disorder.
+Comparison with previous work
+Haldar, Scoquart, Alet and Laflorencie used two- and three-site resonances to explain peaks of the
+local autocorrelation in the random-field XXZ chain, including the bulk Heisenberg value 5/8. Here
+the time-averaged isolated-bond autocorrelation at 𝑢= 0, 𝑣= 1 is also 5/8, by Lemma 4. The
+present expansion gives integrated resonance weights and fluctuation coeﬀicients at specified times,
+with a chain-size-independent error. Peak positions alone leave these weights undetermined. Haldar
+et al., Phys. Rev. B 114, 024208 (2026).
+Earlier work describes rare-pair corrections to remanent magnetization and independent resonant
+dimers after a quench. Multiple-resonance approaches model the much longer-time evolution. An
+exact disorder-averaged influence matrix has also been constructed for disordered Floquet spin
+chains. The estimates here concern the specified continuous-time Hamiltonian and do not assume
+the stability of localized eigenstates. Ros and Müller (2017), Benini et al. (2020 preprint), Long et
+al. (2023), Sonner, Lerose and Abanin (2020 preprint).
+Rigorous quasi-locality and slow-relaxation results control other observables or other sectors, in some
+cases for substantially longer times. The observable-specific distribution coeﬀicients here address a
+different question. De Roeck et al. (2023), Elgart and Klein (2026 preprint).
+Sources and scope
+Kurečić and Osborne give the Gaussian stochastic-integral representation and develop applications
+to disordered dynamics. The local interacting-chain asymptotic, its cluster bounds, and the second-
+coeﬀicient formula here are derived above. I. Kurečić and T. J. Osborne, Phys. Rev. A 107, 042213
+(2023).
+6
+
+Local spin memory in the random-field chain
+The deterministic locality argument in §3 is a direct one-dimensional boundary iteration. For the
+general propagation-of-correlations framework see B. Nachtergaele, Y. Ogata and R. Sims, J. Stat.
+Phys. 124, 1–13 (2006).
+These estimates concern the normalized full trace, independent Gaussian site fields, and a nearest-
+neighbor open chain. Independence of incidence vectors changes on a cycle. The estimates give
+neither a fixed-disorder infinite-time plateau nor localization of the full many-body dynamics.
+7
+
+Local spin memory in the random-field chain
+Appendix. A polynomial time window for local memory
+This appendix proves a time-uniform estimate for the return loss in both models. It uses a local
+unitary rotation after the single-bond dynamics has been identified. For the Anderson model, the
+estimate applies at a specified vertex of any simple graph of bounded degree with hopping of modulus
+|𝐽| on every edge. For the interacting model, it applies in the bulk of the nearest-neighbour chain
+with interaction 𝑉𝑛𝑗𝑛𝑗+1. In both cases the independent site fields are 𝑁(0, 𝑊2) and 𝐽≠0.
+Write 𝜀= |𝐽|/𝑊, 𝜏= |𝐽𝑡|, 𝑇= 1 + 𝜏, and divide the Hamiltonian by |𝐽|.
+Orient each edge
+arbitrarily. Its dimensionless bare detuning is 𝑑𝑒= (ℎ𝑖−ℎ𝑗)/|𝐽|. All constants below are uniform
+in the volume and in the fields, apart from the stated dependence through the 𝑑𝑒. They may depend
+on the degree bound, |𝑉/𝐽| and the fixed integer moment order 𝑘≥1.
+Theorem P. Local return and spin-memory losses
+For the single particle set 𝑌= 1 −|⟨𝑥|𝑈|𝑥⟩|2. For the spin chain put 𝑌= 1 −2−𝐿tr(𝑍𝑥𝑈∗𝑍𝑥𝑈)
+and take the full infinite-temperature trace. Let 𝐼be the edges meeting 𝑥. Write 𝑌𝑒for the loss
+with just edge 𝑒allowed to exchange particles locally, and with its two exterior occupations frozen
+in the spin-chain case. The latter still participate in the trace and their diagonal interactions are
+retained. The isolated-bond observable has exactly the same random detuning as in the full model.
+For 0 < 𝜀𝑇≤1, one has
+∣𝔼𝑌𝑘−∑
+𝑒∈𝐼
+𝔼𝑌𝑘
+𝑒∣≤𝐶𝑘(𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2.
+(P1)
+In particular the error is 𝑜(𝜀) uniformly on 0 ≤𝜏≤𝜀−𝛼for every fixed 0 ≤𝛼< 1/2. This gives a
+window in hopping units. It is not a bound uniform over all times.
+Proof of the local cutting estimate
+⟨1⟩1. Deleting one hopping edge 𝑒changes the full unitary in operator norm by at most 𝐶𝑚𝑒, where
+𝑚𝑒= min{1, 𝑇/|𝑑𝑒|}.
+Set 𝑚𝑒= 1 at 𝑑𝑒= 0. The estimate holds after any subset of other hopping edges has already been
+deleted.
+⟨2⟩1. Write the remaining Hamiltonian as 𝐻= 𝐹+𝐵, with 𝐹the site fields. Write the hopping term
+as 𝐾𝑒= 𝐴𝑒+𝐴∗
+𝑒, choosing its oriented partial isometry (including its phase) so that [𝐹, 𝐴𝑒] = 𝑑𝑒𝐴𝑒.
+If 𝑑𝑒≠0, set 𝑆𝑒= (𝐴𝑒−𝐴∗
+𝑒)/𝑑𝑒. Then 𝑆∗
+𝑒= −𝑆𝑒, [𝑆𝑒, 𝐹] = −𝐾𝑒, and ‖𝑆𝑒‖ ≤2/|𝑑𝑒|.
+⟨2⟩2. Only boundedly many terms of 𝐵meet 𝑒; all other terms commute with 𝑆𝑒. Hence ‖[𝑆𝑒, 𝐵]‖+
+‖[𝑆𝑒, 𝐾𝑒]‖ ≤𝐶/|𝑑𝑒|. The same statement holds on one-particle graphs and for the even fermionic
+terms on the chain. For 𝑅= 𝑒𝑆𝑒𝐻𝑒−𝑆𝑒−(𝐻−𝐾𝑒), integrate the conjugation derivative from zero
+to one. The field part of 𝑅is 𝐾𝑒−∫
+1
+0 𝑒𝑠𝑆𝑒𝐾𝑒𝑒−𝑠𝑆𝑒𝑑𝑠, of norm at most ‖[𝑆𝑒, 𝐾𝑒]‖/2. The remaining
+term has norm at most ‖[𝑆𝑒, 𝐵]‖.
+⟨2⟩3. Duhamel’s formula for two unitary evolutions gives a propagator difference at most 𝜏‖𝑅‖ in
+the rotated basis. Undoing the rotation costs at most 2‖𝑒𝑆𝑒−1‖ ≤2‖𝑆𝑒‖. Taking the smaller of
+this estimate and the trivial bound 2 proves the assertion, including 𝑑𝑒= 0.
+⟨1⟩2. Deleting a set 𝐷of edges costs at most 𝐶∑𝑏∈𝐷𝑚𝑏. Apply ⟨1⟩1 successively and use the
+triangle inequality. The constant in each step is independent of the deletions. □
+8
+
+Local spin memory in the random-field chain
+Proof of Theorem P
+⟨1⟩1.
+The square root 𝑎(𝑈) =
+√
+𝑌is nonnegative, bounded, and Lipschitz in 𝑈with volume-
+independent constant.
+⟨2⟩1. For the particle, 𝑎(𝑈) = ‖(1 −|𝑥⟩⟨𝑥|)𝑈|𝑥⟩‖. For the spin, 𝑎(𝑈) = ‖[𝑍𝑥, 𝑈]‖2,tr/
+√
+2, where
+‖𝐴‖2
+2,tr = 2−𝐿tr(𝐴∗𝐴). Expand the square and use 𝑍2
+𝑥= 1 and unitarity. The trace of the product
+of the two Hermitian spins is real by cyclicity. The triangle inequality gives Lipschitz constants 1
+and
+√
+2, respectively.
+⟨1⟩2.
+Choose 𝑒∈𝐼of smallest |𝑑𝑒|, breaking ties deterministically.
+Write 𝑎𝑒= √𝑌𝑒.
+Then
+𝑎(𝑈) + 𝑎𝑒≤𝐶𝑚𝑒and |𝑎(𝑈) −𝑎𝑒| ≤𝐶∑𝑏∈𝐷(𝑒) 𝑚𝑏, where 𝐷(𝑒) is a bounded set disjoint from {𝑒}.
+⟨2⟩1. Deleting all edges in 𝐼gives zero loss, since |𝑥⟩is then an eigenvector or 𝑍𝑥commutes with
+the Hamiltonian. By the cutting estimate and Lipschitz continuity, 𝑎(𝑈) ≤𝐶∑𝑏∈𝐼𝑚𝑏≤𝐶|𝐼|𝑚𝑒.
+Deleting 𝑒in the isolated-bond experiment likewise gives 𝑎𝑒≤𝐶𝑚𝑒. If 𝐼is empty the theorem
+holds identically.
+⟨2⟩2. In the particle case take 𝐷(𝑒) to consist of every other edge touching either endpoint of 𝑒. In
+the spin case, for 𝑒= (𝑖, 𝑖+ 1) delete the hopping on (𝑖−2, 𝑖−1), (𝑖−1, 𝑖), (𝑖+ 1, 𝑖+ 2), (𝑖+ 2, 𝑖+ 3)
+when present. Both exterior occupation operators are then conserved. On fixing their values, the
+dimer and distant regions evolve independently up to scalar terms, so that the local full trace gives
+precisely 𝑌𝑒. The analogous statement for the particle follows from its invariant two-site subspace.
+Apply the cutting estimate to these deletions.
+⟨1⟩3. Pointwise, relative to the selected edge, the difference between 𝑌𝑘and ∑𝑏∈𝐼𝑌𝑘
+𝑏is bounded in
+absolute value by a sum of 𝐶𝑘𝑚𝑏𝑚𝑐over a fixed bounded set of pairs of distinct edges, independently
+of the choice of 𝑒.
+⟨2⟩1. Since 𝑎(𝑈) and 𝑎𝑒are bounded, factorizing the difference of their 2𝑘-th powers gives |𝑌𝑘−
+𝑌𝑘
+𝑒| ≤𝐶𝑘(𝑎(𝑈) + 𝑎𝑒)|𝑎(𝑈) −𝑎𝑒|. Apply ⟨1⟩2. For every omitted 𝑏∈𝐼, 𝑌𝑘
+𝑏≤𝐶𝑘𝑚2
+𝑏≤𝐶𝑘𝑚𝑒𝑚𝑏.
+Take the union of the possible pairs over all choices of 𝑒. The number of pairs depends only on the
+degree. This step uses the factor 𝑎(𝑈) + 𝑎𝑒; estimating the difference of the two moments by a first
+power of the unitary error alone loses a disorder factor.
+⟨1⟩4. For two distinct edges of a simple graph and 0 < 𝜀𝑇≤1,
+𝔼[𝑚𝑏𝑚𝑐] ≤𝐶(𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2.
+⟨2⟩1. The centered Gaussian vector (𝜀𝑑𝑏, 𝜀𝑑𝑐) has variances 2 and covariance 0 or ±1 according to
+whether the edges meet. The joint density is bounded by 𝐶exp[−𝑐(𝑠2 + 𝑢2)] with absolute positive
+constants. Thus the expectation is at most a constant times the square of ∫ℝ𝑒−𝑐𝑠2 min(1, 𝜀𝑇/|𝑠|) 𝑑𝑠.
+Split the integral at |𝑠| = 𝜀𝑇and |𝑠| = 1 to obtain the bound.
+⟨1⟩5. Take expectations in ⟨1⟩3 and insert ⟨1⟩4. Dividing the bound by 𝜀gives a quantity tending to
+zero uniformly in the stated time window. All bounds hold in every finite volume with the prescribed
+local geometry. Passing to the infinite-volume local observable at fixed parameters preserves them,
+by bounded convergence and the local thermodynamic limit. For the particle this limit also follows
+by a hopping expansion with bounded hopping in the interaction picture of 𝐹. For the spin chain
+a nearest-neighbour locality estimate after removing the site fields applies. □
+Corollary P. Coeﬀicients and order of limits
+For 𝑢= 𝑑𝑒/2 its density is (𝜀/√𝜋)𝑒−𝜀2𝑢2. Define 𝑝(𝑢) = sin2(𝜏
+√
+1 + 𝑢2)/(1 + 𝑢2) and set 𝑣=
+𝑉/(2|𝐽|). For the particle let 𝑓= 𝑝; for the bulk spin chain let 𝑓(𝑢) = [𝑝(𝑢−𝑣)+2𝑝(𝑢)+𝑝(𝑢+𝑣)]/4.
+9
+
+Local spin memory in the random-field chain
+Writing 𝑧= |𝐼|, one has
+𝔼𝑌𝑘= 𝑧𝜀
+√𝜋∫
+ℝ
+𝑓(𝑢)𝑘𝑑𝑢+ 𝑂𝑘(𝜀2 + (𝜀𝑇)2[1 + log(1/(𝜀𝑇))]2) .
+(P2)
+⟨1⟩1. The transition matrix on the singly occupied dimer, up to a scalar and a choice of hopping
+phase, is the exponential of 𝑢𝜎𝑧+𝜎𝑥. Squaring this matrix’s generator gives (1+𝑢2)𝐼and evaluating
+its exponential gives 𝑝. For the spin, half the central configurations are flippable, and a flip changes
+the spin product from +1 to −1. The outside occupations shift 𝑢by −𝑣, 0, 𝑣with probabilities
+1/4, 1/2, 1/4. This proves 𝑌𝑒= 𝑓(𝑢).
+⟨1⟩2. Uniformly in time, 0 ≤𝑓𝑘≤𝑓≤𝐶𝑣/(1 + 𝑢2). The error in replacing 𝑒−𝜀2𝑢2 by one inside the
+integral, including its prefactor, is 𝑂𝑣(𝜀2). Indeed 1 −𝑒−𝜀2𝑢2 ≤min(1, 𝜀2𝑢2) and the two pieces at
+|𝑢| = 1/𝜀have the required order. Substitution in (P1) proves (P2). □
+The logarithms come from averaging inverse field gaps. The proof bounds many realizations in
+absolute value and controls the local observable; it makes no assertion about an optimal exponent,
+spectral localization, a growing spatial separation, or the limit 𝑡→∞at fixed 𝑊. In physical units
+the window includes |𝑡| ≤|𝐽|−1(𝑊/|𝐽|)𝛼for every fixed 𝛼< 1/2. The dressed-observable estimate
+below gives a longer window.
+The rare-event distribution
+Fix 𝜏> 0 and model parameters 𝑣, 𝑘as above. For each fixed threshold 0 < ℎ< 1 in either model,
+the return or memory loss satisfies
+lim
+𝜀↓0
+ℙ(𝑌> ℎ)
+𝜀
+=
+𝑧
+√𝜋|{𝑢∈ℝ∶𝑓(𝑢) > ℎ}|.
+(P4)
+The same result extends to continuous probes supported away from zero, by integration against
+the image of 𝑧𝑑𝑢/√𝜋under 𝑓. Formula (P4) concerns losses of specified positive size. It does not
+characterize the much smaller loss in a typical sample.
+⟨1⟩1. On [0, 2] define the finite measure 𝜂𝜀(𝐵) = 𝜀−1𝔼[𝑌1{𝑌∈𝐵}]. By (P2) its total mass and each
+integer moment converge to those of the image of (𝑧/√𝜋)𝑓(𝑢) 𝑑𝑢under 𝑢↦𝑓(𝑢). These measures
+have bounded masses. The polynomial approximation theorem on a compact interval now gives
+weak convergence.
+⟨1⟩2. The real-analytic function 𝑓is nonconstant at 𝜏> 0, tends to zero at infinity and has a
+discrete level set at positive ℎ.
+The limiting measure assigns that level zero mass.
+Integrating
+1{𝑦>ℎ}/𝑦against 𝜂𝜀gives (P4) by approximation by continuous functions. Division by 𝑦is bounded
+on every compact set separated from zero. □
+Extending the time window by dressing the local spin
+In this section energies are in hopping units. Write 𝑑𝑥= ℎ𝑥/|𝐽|, 𝑣= 𝑉/(2|𝐽|) and use 𝑌, 𝑝, 𝑓as in
+Theorem P. In the chain 𝑔= 𝑓, and 𝐼𝑘denotes the integral of 𝑔𝑘. For the bounded-degree Anderson
+graph see the corollary below. Write 𝐻= 𝐷0 + 𝐼+ 𝑇, where 𝐷0 = ∑𝑑𝑥𝑛𝑥, 𝐼= 2𝑣∑𝑛𝑥𝑛𝑥+1, and
+𝑇= ∑𝑇𝑏is the nearest-neighbor hopping. Let 𝛿𝑏= 𝑑𝑥−𝑑𝑥+1, 𝑀= 1 + 𝜏, and ℓ𝜖= 1 + log(1/𝜖),
+for 0 < 𝜖≤1/2. Constants may depend on fixed 𝑣, 𝑘.
+Theorem. Uniformly in chain length for a marked bulk site, if 𝜖𝑀ℓ𝜖→0, then
+𝔼𝑌𝑘= 2𝜖
+√𝜋𝐼𝑘(𝜏, 𝑣) + 𝑜(𝜖).
+10
+
+Local spin memory in the random-field chain
+In particular this covers 0 ≤𝜏≤𝜖−𝛼for each fixed 𝛼< 1. More explicitly, on the indicated window
+the additive error is at most 𝐶𝑘,𝑣𝜖√𝜖𝑀ℓ𝜖. This is an absolute error at times approaching zero.
+Proof.
+⟨1⟩1. Establish local estimates for deleting hops.
+⟨2⟩1. Write 𝑅𝑏= 𝑐†
+𝑥𝑐𝑥+1, 𝑇𝑏= 𝑅𝑏+𝑅†
+𝑏, and 𝑆𝑏= (𝑅𝑏−𝑅†
+𝑏)/𝛿𝑏whenever 𝛿𝑏≠0. Then [𝐷0, 𝑆𝑏] = 𝑇𝑏.
+If 𝐻′ = 𝐻−𝑇𝑏, then
+𝐻𝑆𝑏−𝑆𝑏𝐻′ = 𝑇𝑏+ [𝐼+ 𝑇, 𝑆𝑏] + 𝑆𝑏𝑇𝑏.
+Only finitely many local terms occur in the commutator, so the norm of the last two terms is at
+most 𝐶𝑣/|𝛿𝑏|. Integration of the derivative of 𝑒−𝑖(𝜏−𝑠)𝐻𝑆𝑏𝑒−𝑖𝑠𝐻′, followed by Duhamel’s formula,
+gives
+‖𝑒−𝑖𝜏𝐻−𝑒−𝑖𝜏𝐻′‖ ≤𝐶𝑣min(1, 𝑀/|𝛿𝑏|).
+The same proof works with any subset of the other hopping terms present.
+⟨2⟩2. To isolate an incident dimer, delete the bonds crossing the boundaries of that dimer and the
+outer incident bonds of its two spectator sites. There are at most four deleted bonds, none equal
+to the dimer bond. The spectators are conserved. Conditioning on their occupations splits the
+dimer and exterior Hamiltonians into commuting factors, giving exactly the singleton 𝑌𝑖= 𝑔(𝛿𝑖/2)
+in the normalized trace.
+The memory difference is at most twice the unitary norm difference,
+and 𝑥↦𝑥𝑘is Lipschitz on [0, 2].
+Thus the error in 𝑌𝑘on isolating dimer 𝑖is bounded by
+𝐶𝑘,𝑣∑𝑏deleted min(1, 𝑀/|𝛿𝑏|).
+⟨1⟩2. Construct an almost conserved spin when the two incident gaps are large. Let 𝑖
+range over the two incident bonds. Work on the event 𝐺𝐷= {min𝑖|𝛿𝑖| > 𝐷}, with 𝐷≥1 + 4|𝑣|.
+⟨2⟩1. For 𝑖= (𝑥, 𝑥+1), [𝐷0+𝐼, 𝑅𝑖] = 𝐿𝑖𝑅𝑖, where 𝐿𝑖= 𝛿𝑖+2𝑣(𝑛𝑥−1−𝑛𝑥+2) and a missing spectator
+occupation is taken as zero. Let 𝑠𝑖= 1 if 0 is the left endpoint and 𝑠𝑖= −1 if 0 is the right endpoint.
+Since [𝑇𝑖, 𝑍] = −2𝑠𝑖(𝑅𝑖−𝑅†
+𝑖), the Hermitian operator
+𝐴𝑖= 2𝑠𝑖𝐿−1
+𝑖𝑇𝑖
+satisfies [𝐷0 + 𝐼, 𝐴𝑖] = −[𝑇𝑖, 𝑍]. The inverse acts only on exterior spectator occupations, commutes
+with 𝑇𝑖, and has norm at most 2/|𝛿𝑖|. Thus [𝑇𝑖, 𝐴𝑖] = 0.
+⟨2⟩2. The remaining commutators 𝐶𝑖𝑗= [𝑇𝑗, 𝐴𝑖] involve only 𝑗≠𝑖at index distance at most 2. Split
+each into at most four oriented commutators 𝐶𝜎𝜌
+𝑖𝑗= [𝑅𝜌
+𝑗, 2𝑠𝑖𝐿−1
+𝑖𝑅𝜎
+𝑖], where 𝑅+ = 𝑅, 𝑅−= 𝑅†, and
+signs in frequencies have values ±1. By the derivation property and commutation of 𝐷0 with 𝐿𝑖,
+[𝐷0, 𝐶𝜎𝜌
+𝑖𝑗] = (𝜎𝛿𝑖+ 𝜌𝛿𝑗)𝐶𝜎𝜌
+𝑖𝑗,
+‖𝐶𝜎𝜌
+𝑖𝑗‖ ≤8/|𝛿𝑖|.
+All these nonconstant Gaussian denominators are nonzero almost surely. Put
+𝐵𝑖𝑗= −∑
+𝜎,𝜌
+𝐶𝜎𝜌
+𝑖𝑗
+𝜎𝛿𝑖+ 𝜌𝛿𝑗
+.
+This operator is Hermitian: adjunction negates the commutator and negates the frequency of its
+oppositely oriented term. It has fixed bounded support and [𝐷0, 𝐵𝑖𝑗] = −𝐶𝑖𝑗.
+⟨2⟩3. Set 𝑄= 𝑍+ ∑𝑖𝐴𝑖+ ∑𝑖𝑗𝐵𝑖𝑗.
+All first-order terms and the 𝐶𝑖𝑗cancel.
+Only [𝐻, 𝑄] =
+∑𝑖𝑗[𝐼+ 𝑇, 𝐵𝑖𝑗] remains. Each summand is bounded by 𝐶𝑣‖𝐵𝑖𝑗‖, because only a bounded number
+of terms overlap the support. The exact inequality ‖𝑍(𝜏) −𝑍‖ ≤2‖𝑄−𝑍‖ + 𝜏‖[𝐻, 𝑄]‖ now gives
+on 𝐺𝐷
+‖𝑍(𝜏) −𝑍‖ ≤𝐶𝑣∑
+𝑖
+1
+|𝛿𝑖| + 𝐶𝑣𝑀∑
+𝑖,𝑗,𝜎,𝜌
+1
+|𝛿𝑖| |𝜎𝛿𝑖+ 𝜌𝛿𝑗|.
+(D1)
+11
+
+Local spin memory in the random-field chain
+No small-denominator truncation of 𝐵𝑖𝑗is required in this pointwise inequality.
+⟨1⟩3. Average (D1) on the far event.
+⟨2⟩1. For 𝑖≠𝑗the two gaps have variances 2𝜖−2 and covariance of magnitude at most 𝜖−2. Thus
+𝛿𝑗∣𝛿𝑖= 𝑥has density bounded by 𝐶𝜖, uniformly in 𝑥. The same holds for 𝑦= 𝜎𝛿𝑖+𝜌𝛿𝑗conditional
+on 𝛿𝑖= 𝑥. For every 𝑎> 0, integrating the cap on the line gives
+𝔼[min(1, 𝑎/|𝑦|)2 ∣𝑥] ≤𝐶𝜖𝑎.
+The first term of (D1) squared and integrated on |𝑥| > 𝐷costs at most 𝐶𝜖/𝐷. For a product term
+in (D1), use the displayed bound with 𝑎= 𝑀/|𝑥|. Then integrate 𝑥on |𝑥| > 𝐷≥1; splitting at
+1/𝜖gives 𝔼[|𝑥|−1; |𝑥| > 𝐷] ≤𝐶𝜖ℓ𝜖.
+⟨2⟩2. The trace identity 𝑌=
+1
+2⟨(𝑍(𝜏) −𝑍)2⟩, together with 𝑌≤2, bounds 𝑌𝑘by a constant
+times the square of the norm in (D1) capped at 1.
+There is a bounded number of terms, and
+min(1, ∑𝑢𝑗)2 ≤𝑁∑min(1, 𝑢𝑗)2 for 𝑁nonnegative summands. Step 3.1 consequently shows
+𝔼[𝑌𝑘; 𝐺𝐷] ≤𝐶𝑘,𝑣(𝜖/𝐷+ 𝜖2𝑀ℓ𝜖).
+Each singleton has 𝑌𝑘
+𝑖≤𝐶𝑣/(1 + 𝛿2
+𝑖), so both singleton contributions on this event cost at most
+𝐶𝑣𝜖/𝐷.
+⟨1⟩4. Compare with the two singletons on the near event.
+⟨2⟩1. In 𝐺𝑐
+𝐷, choose one incident bond 𝑖with |𝛿𝑖| ≤𝐷by a fixed priority. Bound the error on its
+selection event by the error on |𝛿𝑖| ≤𝐷. For every deleted 𝑏≠𝑖the conditional Gaussian bound,
+integration on |𝛿𝑏| ≤1/𝜖and the trivial tail bound give
+𝔼[min(1, 𝑀/|𝛿𝑏|) ∣𝛿𝑖= 𝑥] ≤𝐶𝜖𝑀ℓ𝜖
+when 1 ≤𝑀≤1/𝜖. Also ℙ(|𝛿𝑖| ≤𝐷) ≤𝐶𝜖𝐷. By step 1 the error in the selected single-dimer
+comparison costs at most 𝐶𝜖2𝐷𝑀ℓ𝜖.
+⟨2⟩2. The unselected incident dimer 𝑗on the same event costs at most 𝐶𝜖2𝐷, because its integrable
+envelope 𝐶𝑣/(1 + 𝛿2
+𝑗) has conditional expectation at most 𝐶𝑣𝜖. This includes configurations with
+both incident gaps small.
+⟨1⟩5. Optimize and pass to the bulk. Together these bounds give
+∣𝔼𝑌𝑘−
+∑
+𝑖incident
+𝔼𝑌𝑘
+𝑖∣≤𝐶𝑘,𝑣[𝜖/𝐷+ 𝜖2(𝐷+ 1)𝑀ℓ𝜖].
+Set 𝐷= (𝜖𝑀ℓ𝜖)−1/2, which eventually exceeds 1 + 4|𝑣|. The exact singletons differ from their flat-
+density leading coeﬀicient by 𝑂𝑣(𝜖2), absorbed in the stated bound. Every estimate is uniform over
+finite open chains; the factorial locality lemma gives the infinite-volume statement at each 𝜖, 𝜏. □
+The proof also works at 𝑣= 0. It does not control 𝜏of order 𝜖−1, where a typical second-order
+energy shift can accumulate a phase of order one. That scale remains outside this estimate.
+Corollary (Anderson graphs). Let the one-particle Hamiltonian on a simple graph of uniformly
+bounded degree have independent 𝑁(0, 𝜖−2) site energies, unit nearest-neighbor hops, and root 𝑜of
+degree 𝑧. For 𝑌A = 1 −|⟨𝑜|𝑒−𝑖𝜏𝐻|𝑜⟩|2, the same window and uniform error hold with leading term
+𝑧𝜖
+√𝜋∫𝑝𝜏(𝑢)𝑘𝑑𝑢.
+The constants can depend on the degree bound and 𝑘.
+12
+
+Local spin memory in the random-field chain
+Proof.
+⟨1⟩1. Use 𝑍= 2|𝑜⟩⟨𝑜| −1, 𝑅𝑖= |𝑥⟩⟨𝑦|, and 𝐼= 0. For rank-one projections, ‖𝑍(𝜏) −𝑍‖ = 2√𝑌A:
+restrict to the span of |𝑜⟩and 𝑒𝑖𝜏𝐻|𝑜⟩and diagonalize their projection difference. The mean-value
+bound on the memory when deleting edges also follows directly from ||𝑈𝑜𝑜|2 −|𝑈′
+𝑜𝑜|2| ≤2‖𝑈−𝑈′‖.
+⟨1⟩2. Sum 𝐴𝑖over the 𝑧root edges and 𝐵𝑖𝑗over overlapping edges. The matrix-unit commutators
+and bare frequency eigenoperator identities from step 2 apply unchanged.
+Each term now has
+support on at most three vertices.
+The number of terms and the number of overlaps in every
+residual commutator are bounded using the degree bound. Distinct simple edges have the same
+two-gap covariance bound whether or not they share a vertex.
+⟨1⟩3. In the near event, select any root edge of gap at most 𝐷by priority and cut every other edge
+incident to its two endpoints. This leaves an isolated dimer with 𝑌𝑖= 𝑝𝜏(𝛿𝑖/2). There are at most
+2(degmax −1) deleted edges. The other root dimers each have integrable envelopes. Apply the same
+far and near estimates and sum 𝑧identical single-edge densities. For an infinite bounded-degree
+graph the adjacency operator is bounded and the diagonal random operator is self-adjoint on its
+multiplication domain. Finite-ball dynamics converge on the root vector: expand in the diagonal
+interaction picture, where the hopping norm is bounded by the degree bound, and retain words of
+order less than the graph distance to the boundary. The remaining exponential-series tail tends to
+zero at fixed time. □
+Remark (cutoffs and frequency denominators). The threshold 𝐷in this theorem belongs
+only to the large-time estimate. The fixed-time rank-two coeﬀicient separately takes 𝜖↓0 with the
+full Gaussian kernel on each support and its own factorial spatial cutoff. No threshold or deletion
+from the present proof enters those coeﬀicients.
+Resolving an arbitrarily weak interaction in time
+The variance coeﬀicient has a further scaling limit. Let 𝜀→0, 𝜏→∞, 𝑣→0 and 𝜏𝑣→𝜆∈ℝ.
+Assume 𝜀(1 + 𝜏)[1 + log(1/𝜀)] →0, allowing 𝜏≤𝜀−𝛼for each fixed 𝛼< 1. The dressed-observable
+proof is uniform on bounded sets of 𝑣. Then in the bulk
+Varℎ𝐶ℎ(𝑡)
+𝜀
+⟶
+2
+√𝜋𝐵(𝜆),
+𝐵(𝜆) = 1
+4 ∫
+1
+−1
+√
+1 −𝑥2 (1 + 1
+2 cos4(𝜆𝑥)) 𝑑𝑥.
+(P3)
+In particular 𝐵(0) = 3𝜋/16 and lim|𝜆|→∞𝐵(𝜆) = 19𝜋/128.
+These are successive limits of the
+crossover law. Their ratio is 19/24. The scaling variable has the physical magnitude |𝜆| = |𝑉𝑡|/2
+before taking the limit.
+⟨1⟩1. Formula (P2) applies with uniform constants on bounded sets of 𝑣, as seen in the bounds on
+the commutators and on the translated Lorentzians. The squared mean is 𝑂(𝜀2) in the stated time
+regime. It suﬀices to calculate the limit of ∫𝑔2
+𝜏,𝑣.
+⟨1⟩2. Write 𝑟(𝑢) =
+√
+1 + 𝑢2. With weights 1/4, 1/2, 1/4 at shifts 𝑎= −1, 0, 1, replace 𝑟(𝑢+ 𝑎𝑣)
+by 𝑟(𝑢) + 𝑎𝑣𝑟′(𝑢) in the phase of 𝑝𝜏. Since |𝑟″| ≤1 and 𝜏𝑣2 →0, the phase error tends uniformly
+to zero. The amplitude 𝑟(𝑢+ 𝑎𝑣)−2 can be replaced by 𝑟(𝑢)−2 with error tending pointwise to
+zero and with a common bound 𝐶/(1 + 𝑢2). The same bound on the resulting squared functions
+gives convergence of the integrated error by dominated convergence. The remaining integrand is
+the square of
+1
+2𝑟(𝑢)2 [1 −cos2(𝜆𝑟′(𝑢)) cos(2𝜏𝑟(𝑢))].
+Here the sine terms at opposite shifts cancel and [1 + cos(2𝑠)]/2 = cos2 𝑠.
+⟨1⟩3. In the square, the terms with cos(2𝜏𝑟) and cos(4𝜏𝑟) integrate to zero in the limit. On each
+half-line the substitution 𝑦= 𝑟(𝑢) takes the integrable coeﬀicients to integrable densities on [1, ∞),
+13
+
+Local spin memory in the random-field chain
+so the Riemann–Lebesgue lemma applies even at the stationary point 𝑢= 0. Replacing cos2(2𝜏𝑟)
+by its mean 1/2 leaves [1 + cos4(𝜆𝑟′)/2]/(4𝑟4). Put 𝑥= 𝑟′(𝑢) = 𝑢/𝑟(𝑢), so 𝑑𝑢/𝑟(𝑢)4 =
+√
+1 −𝑥2 𝑑𝑥.
+This is (P3).
+⟨1⟩4. The integral of
+√
+1 −𝑥2 is 𝜋/2. At zero the fourth power is one. At large |𝜆| its constant
+Fourier coeﬀicient is 3/8, and all the other coeﬀicients integrate to zero by the same lemma. The
+two stated values and their ratio follow. □
+The approximately 21 percent change is a prediction for the disorder variance of the instantaneous
+infinite-temperature trace, within the joint limits just specified. Taking a time average of the trace
+in each sample and then computing a variance defines another experiment.
+Typical samples at a fixed positive time
+Couple all disorder strengths by writing 𝑑𝑥= 𝐺𝑥/𝜖, with independent standard normal 𝐺𝑥. For
+each incident bond let Δ𝑖= 𝐺𝑥−𝐺𝑥+1 with the same left-to-right orientation. The two gaps have
+variances 2 and covariance −1. Let Θ𝑖be independent uniform phases on [0, 2𝜋), independent of
+the gaps.
+Proposition. At fixed 𝜏> 0 and fixed 𝑣, in the bulk,
+𝑌
+𝜖2 ⟹𝑋=
+∑
+𝑖incident
+2[1 −cos(Θ𝑖) cos2(𝑣𝜏)]
+Δ2
+𝑖
+.
+This law describes typical samples and has infinite mean. Its upper tail satisfies
+lim
+𝑥→∞
+√𝑥ℙ(𝑋> 𝑥) =
+2
+√𝜋𝔼√2[1 −cos(Θ) cos2(𝑣𝜏)].
+The mean of the unscaled loss is of order 𝜖, while its typical scale is 𝜖2.
+Proof.
+⟨1⟩1. Use the dressed spin with sample-dependent bounds. Almost surely every gap and
+every two-edge signed combination in the preceding construction is nonzero on the fixed finite
+neighborhood of the root. Hence 𝐴𝑖= 2𝑠𝑖𝜖𝑇𝑖/Δ𝑖+ 𝑂𝐺(𝜖2), 𝐵𝑖𝑗= 𝑂𝐺(𝜖2), and [𝐻, 𝑄] = 𝑂𝐺(𝜖2) in
+operator norm. At fixed time,
+𝑍(𝜏) −𝑍= ∑
+𝑖
+[𝐴𝑖−𝐴𝑖(𝜏)] + 𝑂𝐺,𝜏,𝑣(𝜖2).
+All sample constants here involve only finitely many local Gaussian variables and are independent
+of chain length.
+⟨1⟩2. Compute the leading operator with diagonal evolution.
+Delete all hopping edges
+incident to the endpoints and the two spectator sites of bond 𝑖.
+The previous deletion bound
+gives a unitary-norm error 𝑂𝐺(𝜖) at fixed time, hence an 𝑂𝐺(𝜖2) error in evolution of 𝐴𝑖. In the
+cut Hamiltonian all four occupations are static. Its evolution of 𝑅𝑖is exactly 𝑒𝑖𝜏𝐿𝑖𝑅𝑖, since the
+coeﬀicient 𝐿𝑖= Δ𝑖/𝜖+ 2𝑣(𝑛𝑥−1 −𝑛𝑥+2) commutes with the cut Hamiltonian. Denote the resulting
+evolution of 𝑇𝑖by 𝑇𝐷
+𝑖(𝜏). Step 1 becomes
+𝑍(𝜏) −𝑍= 2𝜖∑
+𝑖
+𝑠𝑖[𝑇𝑖−𝑇𝐷
+𝑖(𝜏)]/Δ𝑖+ 𝑂𝐺(𝜖2).
+⟨1⟩3. Take the squared normalized Hilbert–Schmidt norm. Different bonds are orthogonal in
+the trace, because their individual occupation changes cannot cancel. In the singly occupied sector
+of bond 𝑖, the diagonal entries of (𝑇𝑖−𝑇𝐷
+𝑖(𝜏))2 are 2[1−cos(𝜏𝐿𝑖)]; the other sector contributes zero.
+14
+
+Local spin memory in the random-field chain
+The singly occupied sector has normalized weight 1/2. Averaging the two independent spectator
+bits multiplies the complex phase 𝑒𝑖𝜏Δ𝑖/𝜖by cos2(𝑣𝜏). The trace identity for 𝑌gives, almost surely,
+𝜖−2𝑌= ∑
+𝑖
+2[1 −cos(𝜏Δ𝑖/𝜖) cos2(𝑣𝜏)]
+Δ2
+𝑖
++ 𝑂𝐺(𝜖).
+The almost-sure remainder makes no integrable-majorant claim near resonances.
+⟨1⟩4. Average the rapid phases in distribution. For any nonzero integer two-vector 𝑚, the
+vector 𝑚is a nonzero frequency direction in the two-dimensional Gaussian gap space, which has
+a nonsingular joint density.
+For each bounded continuous test function of the gaps, Riemann–
+Lebesgue applied to its product with that density shows the mixed Fourier moment at 𝜏𝑚/𝜖tends
+to zero. The zero Fourier mode is the original Gaussian marginal. Trigonometric approximation
+on the phase torus and tightness of the Gaussian gaps imply joint weak convergence to the stated
+gaps and independent uniform phases. The mapping in step 3 is continuous except at gaps equal
+to zero, a null set. This proves the claimed weak convergence, with the same argument for the
+thermodynamic limit by the volume-uniform bounds.
+⟨1⟩5. Evaluate the tail. For one term 𝐴/Δ2, 𝐴= 2[1 −cos(Θ) cos2(𝑣𝜏)] ∈[0, 4] is independent of
+the gap. Its centered Gaussian gap density at zero is 1/(2√𝜋), so √𝑥ℙ(𝐴/Δ2 > 𝑥) →𝔼
+√
+𝐴/√𝜋
+by bounded convergence. Both terms exceeding 𝜂𝑥has probability 𝑂𝜂(𝑥−1), from boundedness of
+the joint gap density. If their sum exceeds 𝑥, either one term exceeds (1 −𝜂)𝑥or both exceed 𝜂𝑥,
+for 0 < 𝜂< 1/2. Bound below by the union of the one-term events at 𝑥, then let 𝜂↓0 in the upper
+bound. This proves the displayed tail and infinite mean. □
+15

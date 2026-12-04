@@ -1,0 +1,519 @@
+{
+ "files": [
+  "raw/S05_direct_numerics.json",
+  "raw/S06_uq_stochastic_numerics.json"
+ ],
+ "coverage": [
+  {
+   "id": "s05-exact-diag-sample-average",
+   "status": "tried",
+   "by": [
+    "M02"
+   ],
+   "reason": "Full ED per sample with disorder average, all t and diagonal ensemble, is exactly M02."
+  },
+  {
+   "id": "s05-diagonal-ensemble",
+   "status": "tried",
+   "by": [
+    "M02",
+    "M22"
+   ],
+   "reason": "Diagonal ensemble / eigenfunction correlator computed in M02; infinite-time limit studied in M22."
+  },
+  {
+   "id": "s05-chebyshev-propagation",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M03"
+   ],
+   "reason": "Chebyshev propagation is the M01 reference engine and an M03 propagator."
+  },
+  {
+   "id": "s05-bessel-tail-bounds",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M03"
+   ],
+   "reason": "Certified Bessel-tail truncation underlies the exact-locality Chebyshev propagation of M01/M03."
+  },
+  {
+   "id": "s05-kpm-dos-ldos",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "KPM with Jackson kernel done in M03; for the two-point escape quantity it is just Chebyshev propagation."
+  },
+  {
+   "id": "s05-kubo-bastin-chebyshev",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Fermi-energy-resolved linear-response conductivity, not a time-domain escape probability; no mapping to the benchmark quantity."
+  },
+  {
+   "id": "s05-random-vector-trace",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Trace estimation is needed only for mixed/summed initial states; benchmark starts from a single site, so there is no trace to estimate."
+  },
+  {
+   "id": "s05-equation-of-motion-method",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Fourier transform of a time autocorrelation from Chebyshev/Krylov evolution; same ingredients as M03/M01."
+  },
+  {
+   "id": "s05-lanczos-krylov-propagation",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Lanczos/Krylov propagator implemented in M03."
+  },
+  {
+   "id": "s05-krylov-aposteriori",
+   "status": "tried",
+   "by": [
+    "M03",
+    "M01"
+   ],
+   "reason": "Per-sample certified error control is the same core idea as the certified Chebyshev/Lanczos propagation in M01/M03; averaging by triangle inequality adds nothing new."
+  },
+  {
+   "id": "s05-split-operator-trotter",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Split-operator Trotter done in M03."
+  },
+  {
+   "id": "s05-trotter-error-theory",
+   "status": "tried",
+   "by": [
+    "M03",
+    "M11"
+   ],
+   "reason": "Trotter error and Lieb-Robinson locality: Trotter in M03, light-cone/Lieb-Robinson bounds in M11 and exact locality in M01."
+  },
+  {
+   "id": "s05-lieb-robinson-truncation",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M11"
+   ],
+   "reason": "Finite-speed truncation of box size: exact-locality propagation in M01, Lieb-Robinson bounds in M11."
+  },
+  {
+   "id": "s05-exponential-integrators",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Crank-Nicolson/Cayley and RK4 done in M03; Magnus is for time-dependent H and unnecessary for static disorder."
+  },
+  {
+   "id": "s05-propagator-comparison",
+   "status": "context",
+   "by": [],
+   "reason": "Review/benchmark of propagators; M03 effectively reproduces such a comparison but the entry supplies nothing to run."
+  },
+  {
+   "id": "s05-leja-newton-faber",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Polynomial approximation of exp(-itH); same core idea as Chebyshev/Krylov in M03. Faber/CAP variant is only a different basis for the same per-sample propagation."
+  },
+  {
+   "id": "s05-recursion-method",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Haydock recursion with terminators done in M03."
+  },
+  {
+   "id": "s05-gauss-quadrature-bounds",
+   "status": "tried",
+   "by": [
+    "M17",
+    "M03"
+   ],
+   "reason": "Lanczos/Gauss-type moment bounds correspond to M17's Chebyshev-Markov-Krein bounds on the Fourier transform of the spectral measure; real-time limitation noted in entry is the same one M17 faces."
+  },
+  {
+   "id": "s05-msd-kubo-wavepacket",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M02"
+   ],
+   "reason": "Wave-packet time evolution with disorder averaging is the M01/M02 computation; MSD is a different readout of the same states."
+  },
+  {
+   "id": "s05-anderson-3d-critical-diffusion",
+   "status": "context",
+   "by": [],
+   "reason": "3D critical-point scaling results; phenomenon supplying scaling knowledge, nothing to run for 2D."
+  },
+  {
+   "id": "s05-anderson-2d-wavepacket",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M02"
+   ],
+   "reason": "Direct 2D wave-packet numerics are M01/M02; kicked-rotor mapping is a different model and not needed."
+  },
+  {
+   "id": "s05-spectral-form-factor-2d",
+   "status": "context",
+   "by": [],
+   "reason": "Spectral statistics diagnostic from ED; informs finite-size crossover but is not an escape-probability method."
+  },
+  {
+   "id": "s05-transfer-matrix-scaling",
+   "status": "tried",
+   "by": [
+    "M12"
+   ],
+   "reason": "Transfer-matrix localisation length and finite-size scaling done in M12."
+  },
+  {
+   "id": "s05-recursive-green",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Green-function route with absorbing/hard-wall boundaries in M03 covers the resolvent in a box; leads/conductance part is irrelevant to the benchmark."
+  },
+  {
+   "id": "s05-cap-open-boundaries",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Absorbing boundaries in M03's Green-function route; exact box-exit probability in M01/M02 makes CAP redundant."
+  },
+  {
+   "id": "s05-single-big-sample",
+   "status": "context",
+   "by": [],
+   "reason": "Self-averaging practice; for a local initial state the observable does not self-average, so it supplies guidance only."
+  },
+  {
+   "id": "s05-hoeffding-sample-error",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M10"
+   ],
+   "reason": "Hoeffding/empirical-Bernstein intervals used in M01; plain MC in M10."
+  },
+  {
+   "id": "s05-free-fermion-correlation-matrix",
+   "status": "context",
+   "by": [],
+   "reason": "Reduces a free-fermion many-body problem to single-particle propagation, i.e. the benchmark itself; no additional method."
+  },
+  {
+   "id": "s05-gpu-large-scale",
+   "status": "context",
+   "by": [],
+   "reason": "Implementation/hardware note; does not change what is computable in principle."
+  },
+  {
+   "id": "s06-mc-hoeffding",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M10"
+   ],
+   "reason": "Plain MC with Hoeffding intervals is M01 and M10."
+  },
+  {
+   "id": "s06-bernstein",
+   "status": "tried",
+   "by": [
+    "M01"
+   ],
+   "reason": "Empirical-Bernstein intervals used in M01."
+  },
+  {
+   "id": "s06-mom",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needed only for unbounded heavy-tailed observables; escape probability lies in [0,1], so Hoeffding/Bernstein suffice."
+  },
+  {
+   "id": "s06-importance-sampling",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 stratified on resonances, but disorder-tilting with likelihood ratios (cross-entropy / subset simulation) was not tried. Sketch: tilt toward near-degenerate pairs near the box to cut variance when P_esc is small at long t or large W; expect a moderate gain for small-probability cells only.",
+   "priority": "medium"
+  },
+  {
+   "id": "s06-control-variate",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "Control variates are covered by M10; M06/M05/M14 approximants could supply the control, but M10 covers the core idea."
+  },
+  {
+   "id": "s06-mlmc",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "MLMC in box size done in M10."
+  },
+  {
+   "id": "s06-mlqmc",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 did RQMC and MLMC separately but not the combined multilevel QMC. Sketch: QMC on each box-size level; expect small incremental gain since the integrand smoothness degrades with t.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-mimc",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 did a one-index MLMC in box size; multi-index (box size x time step x Chebyshev order) not tried. Expect little change given Chebyshev error is already negligible.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-qmc-lattice",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "Rank-1 lattice RQMC done in M10."
+  },
+  {
+   "id": "s06-qmc-higher-order",
+   "status": "partly-tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "M10 used Sobol' and rank-1 lattices; interlaced higher-order digital nets not tried. Sketch: order-2 nets on light-cone disorder variables; helpful only if the integrand is smooth, which is weak for the oscillatory long-time observable.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-qmc-lognormal",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Gaussian/lognormal unbounded inputs; benchmark disorder is iid bounded uniform, for which the standard QMC theory (M10) applies."
+  },
+  {
+   "id": "s06-qmc-schrodinger",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "QMC on Schrodinger with random potential is the M10 RQMC setting applied to lattice disorder."
+  },
+  {
+   "id": "s06-qmc-helmholtz",
+   "status": "context",
+   "by": [],
+   "reason": "Frequency-domain wavenumber-explicit constants; supplies knowledge on constant growth, nothing runnable for the time-domain lattice problem."
+  },
+  {
+   "id": "s06-qmc-eigen",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs isolated eigenvalues with a gap; Anderson localisation gives dense point spectrum and the benchmark is dynamical."
+  },
+  {
+   "id": "s06-dim-truncation",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M01",
+    "M10"
+   ],
+   "reason": "Truncation of disorder to a finite region with certified remainder is M09 (distance truncation with Duhamel certificate), exact locality in M01, box-size levels in M10."
+  },
+  {
+   "id": "s06-gpc-galerkin",
+   "status": "tried",
+   "by": [
+    "M09"
+   ],
+   "reason": "Legendre chaos stochastic Galerkin is M09."
+  },
+  {
+   "id": "s06-gpc-long-time",
+   "status": "context",
+   "by": [],
+   "reason": "Diagnostic of long-time gPC degradation; it explains limits seen in M09 but is not a method."
+  },
+  {
+   "id": "s06-me-gpc",
+   "status": "partly-tried",
+   "by": [
+    "M09"
+   ],
+   "reason": "M09 used global degree-truncated chaos; multi-element h-p refinement in disorder space not tried. Sketch: split each on-site interval into elements near resonances; cost exponential in dimension, so little expected gain.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-sc-sparse",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "Smolyak sparse-grid collocation done in M10."
+  },
+  {
+   "id": "s06-sc-schrodinger",
+   "status": "tried",
+   "by": [
+    "M10"
+   ],
+   "reason": "Collocation for Schrodinger with random potential, incl. multilevel sparse grids, covered by M10 Smolyak plus MLMC."
+  },
+  {
+   "id": "s06-sparse-poly",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M10"
+   ],
+   "reason": "Best N-term/sparse chaos index sets are covered by M09's degree-and-distance truncation and M10's sparse grids; the holomorphy needed is the entire-function growth already used."
+  },
+  {
+   "id": "s06-holomorphy-exp",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M10"
+   ],
+   "reason": "Entire-function growth bound e^{t|Im V|} is the regularity basis for M09's certificate and M10's sparse-grid analysis."
+  },
+  {
+   "id": "s06-lightcone-truncation",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M09",
+    "M10",
+    "M11"
+   ],
+   "reason": "Light-cone dimension reduction is used in M01 (exact locality), M09 (distance truncation) and M10 (box-size levels); Lieb-Robinson in M11."
+  },
+  {
+   "id": "s06-gwpt",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Semiclassical small-epsilon Schrodinger with smooth potential; lattice iid disorder has no semiclassical parameter."
+  },
+  {
+   "id": "s06-bloch-sg",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs a periodic potential with smooth random perturbation in few variables; the benchmark has volume-many iid site variables."
+  },
+  {
+   "id": "s06-multiscale-rbm",
+   "status": "tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "Reduced-basis compression across disorder realisations was covered in M20; the multiscale-FE part targets static low-lying states."
+  },
+  {
+   "id": "s06-dnls-splitting",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Continuum white-noise/NLS integrators; the lattice problem is a bounded sparse matrix handled by the M03 propagators."
+  },
+  {
+   "id": "s06-white-noise-dispersion",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Temporal (time-dependent) noise; the benchmark has static disorder, so the averaged dynamics is not Markovian."
+  },
+  {
+   "id": "s06-homogenization-random",
+   "status": "tried",
+   "by": [
+    "M07"
+   ],
+   "reason": "Large-scale effective-dynamics limit corresponds to the M07 kinetic/diffusion approximation on the lattice; the continuum Gaussian-potential statement adds nothing runnable."
+  },
+  {
+   "id": "s06-landscape",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Compute u=(H+c)^{-1}1 per sample to stratify samples or build a control variate for the escape probability, or predict trapped regions. Static and heuristic, so low expected effect.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-dlr-do",
+   "status": "partly-tried",
+   "by": [
+    "M20",
+    "M09"
+   ],
+   "reason": "M20/M09 compress the disorder-enlarged state but with a fixed basis or rank; time-evolving DLR/DO bases (Koch-Lubich projector-splitting in the disorder variables) were not run. Sketch: DLR with rank r over the light-cone disorder variables, tested against M01; could extend reach to longer t than fixed-basis chaos, though without rigorous error bounds.",
+   "priority": "medium"
+  },
+  {
+   "id": "s06-tt-reduced",
+   "status": "tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "Tensor-train/low-rank representation in disorder variables done in M20."
+  },
+  {
+   "id": "s06-random-phase-typicality",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Trace sampling needed only for mixed initial state; benchmark initial state is a pure single-site state."
+  },
+  {
+   "id": "s06-kpm",
+   "status": "tried",
+   "by": [
+    "M03"
+   ],
+   "reason": "Chebyshev/KPM propagation with disorder MC is M03/M01."
+  },
+  {
+   "id": "s06-self-averaging",
+   "status": "context",
+   "by": [],
+   "reason": "Concentration results; the box-escape probability from a fixed box does not self-average, so it only informs sample counts."
+  },
+  {
+   "id": "s06-bayesian-quadrature-gp",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "GP/Bayesian quadrature surrogate over a reduced set of disorder variables (e.g. the nearest sites) with posterior variance. No rigorous bound and high effective dimension (M10 Sobol' analysis), so low expected value.",
+   "priority": "low"
+  },
+  {
+   "id": "s06-gauss-quadrature-few",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Tensor Gauss cubature requires a handful of disorder variables; benchmark has volume-many iid variables (M10 Smolyak already covers the feasible analogue)."
+  }
+ ]
+}

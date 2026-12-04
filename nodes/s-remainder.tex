@@ -1,0 +1,71 @@
+\nodehead{s-remainder}{Volume-uniform remainder for the grouped animal series}{accepted}{\nref{s-series}, \nref{in-fm}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT2, section 3 steps 1--7, displays (4), (5), (6)}{REVIEW2, table row ``section 3 steps 1--7, (4)--(6)'': ``Correct as written''; REVIEW2 section 3 (lines 80--84)}{none numerical in this node; the certificate numbers are in \nref{s-threshold}}
+\begin{statement}
+Energies are in $\sigma$-units, $\rho$ is the standard Gaussian density and $h=J/\sigma>0$. For $0<s<1$ put $c_s=\E\abs{v}^{-s}=2^{-s/2}\Gamma((1-s)/2)/\sqrt\pi$ and $a_s=h^sc_s$. Let $\gamma$ range over vertex-self-avoiding paths (walks) on the lattice, $\abs\gamma$ the number of steps (length zero included), and
+\[
+X=\sum_{\gamma:o\to*}a_s^{\abs\gamma},\qquad
+D_L=\sum_{\gamma:o\to*,\ \norm{\gamma_{\mathrm{end}}}_\infty\ge L}a_s^{\abs\gamma},
+\]
+the sums over such paths starting at $o$ with arbitrary endpoint. Let $z=E+\ii\eta$ with $\eta>0$.
+
+\emph{(a) Fractional-moment path bound.} On any depleted graph (induced subgraph of the lattice), $\E\abs{G_{ij}(z)}^s\le c_s\sum_{\gamma:i\to j}a_s^{\abs\gamma}$ over vertex-self-avoiding paths from $i$ to $j$ in the graph, including length zero.
+
+\emph{(b) Walk tail.} Any proved upper bounds can be substituted for $X$ and $D_L$. If $a_s\mu_{\mathrm{SAW}}<1$, where $\mu_{\mathrm{SAW}}=\lim c_n^{1/n}$ for the lattice self-avoiding-walk counts $c_n$, then $D_L$ is exponentially small in $L$ by submultiplicativity; in particular $D_L\le4\ee^{-\theta L}X_\theta$, where $X_\theta$ is the sum defining $X$ with the walks additionally weighted by $\ee^{\theta x_1}$ ($x_1$ the first coordinate of the endpoint) and $\theta>0$ admissible. The four sides of a square account for the factor $4$.
+
+\emph{(c) Root integrand.} In a finite patch delete the root and let $w=(H^{(o)}-z)^{-1}h\mathbf 1_{\{j\sim o\}}$, $u=(1,w)$, $n^2=1+\norm w^2$, $\zeta=z+h\sum_{j\sim o}w_j$. Then $G_{xo}=u_x/(v_o-\zeta)$ and $\im\zeta=\eta n^2$. With $\operatorname{Pois}_b$ the normalised Poisson kernel of width $b$, the root-averaged energy integrand for any site projection $\mathcal O$ is
+\[
+f_{\mathcal O}(E,\eta)=(\operatorname{Pois}_{\eta n^2}*\rho)(\re\zeta)\,\norm{\mathcal Ou}^2/n^2, \tag{4}
+\]
+that is, $(\eta/\pi)\sum_{x\in\mathcal O}\E_{v_o}\abs{G_{xo}}^2$. Its integral over $E$ is the Abel-averaged population (Plancherel). At almost every real $E$ on a finite patch one may set $\eta=0$ in (4), or derive the same real-energy integrand by changing variables from $v_o$ to each eigenvalue, with $\dd v_o/\dd E=n^2$.
+
+\emph{(d) Box comparison.} Let $w_L$ be $w$ for the Dirichlet square $B_L$, extended by zero, and $w_{\mathrm{big}}$ that of any larger concentric Dirichlet square. Assume $X<\infty$. Then
+\[
+\E\norm{w_L-w_{\mathrm{big}}}^{s/2}
+ \le h^{s/2}\sqrt{2D_L(8L+4)c_sX}. \tag{5}
+\]
+
+\emph{(e) Lipschitz bound.} As a function of $w$, (4) differs by at most $C_h\min(1,\norm{\Delta w})$, with $C_h=3\norm\rho_\infty+2h\norm{\rho'}_\infty$, uniformly in every projection onto a site set and every $\eta>0$; also $0\le f_{\mathcal O}\le\norm\rho_\infty$.
+
+\emph{(f) Energy tail.} For $K>4h$ the expected root spectral mass outside $[-K,K]$ is at most $2\ee^{-(K-4h)^2/2}$, uniformly in the volume.
+
+\emph{(g) Remainder.} Let $\Pi(\mathcal O)$ denote a kernel element $\Pi_{xo}$, a finite retention $\sum_{x\in\mathcal O}\Pi_{xo}$, or the complementary escape (for $\mathcal O=B_R^c$, $R<L$, the escape plateau $P_R(\infty)$ of \nref{s-series} (1)). Let $K>4h$ and $L$ be such that the sites concerned lie in $B_L$. Then
+\[
+\Bigl\lvert\Pi(\mathcal O)-\sum_{S\subseteq B_L}W_S(\mathcal O)\Bigr\rvert
+ \le 4\ee^{-(K-4h)^2/2}
+ +2KC_h\,h^{s/2}\sqrt{2D_L(8L+4)c_sX}. \tag{6}
+\]
+With $K=4h+\sqrt{\theta L}$ and $D_L\le4\ee^{-\theta L}X_\theta$ the bound is $O_h((1+L)\ee^{-\theta L/2})$. Consequently grouping the animals by their first containing square gives an absolutely summable sequence of shell sums with the displayed tail.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the path bound.
+\step{2}{1} The negative moment is largest at zero shift.
+\pf For a real shift the negative moment is largest at zero by the layer-cake representation and symmetry and unimodality of the normal density. An imaginary shift only reduces it.
+\step{2}{2} Peeling and iteration.
+\pf On any depleted graph and for $z=E+\ii\eta$, peel the initial site from a resolvent element by Schur complementation. Its diagonal factor is $(v_i-\zeta)^{-1}$, where $\zeta$ depends only on other potentials. Use $\abs{\sum b_j}^s\le\sum\abs{b_j}^s$, condition on those potentials, and iterate with visited sites deleted. The terminal diagonal supplies another $c_s$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ give $\E\abs{G_{ij}}^s\le c_s\sum_{\gamma:i\to j}a_s^{\abs\gamma}$ over vertex-self-avoiding paths, including length zero. This rederives the part of the fractional-moment method used here (\nref{in-fm}).
+\step{1}{2} Part (b): the walk tail.
+\pf Any proved upper bounds can be substituted for these numbers. The condition $a_s\mu_{\mathrm{SAW}}<1$, where $\mu_{\mathrm{SAW}}=\lim c_n^{1/n}$ for the lattice walk counts $c_n$, implies an exponential bound for $D_L$ by submultiplicativity. In particular use $D_L\le4\ee^{-\theta L}X_\theta$, where $X_\theta$ weights walks additionally by $\ee^{\theta x_1}$. The four sides of a square account for the $4$.
+\step{1}{3} Part (c): the root integrand (4).
+\pf Delete the root in a finite patch and let $w=(H^{(o)}-z)^{-1}h\mathbf 1_{\{j\sim o\}}$, $u=(1,w)$, $n^2=1+\norm w^2$. Schur complementation gives $G_{xo}=u_x/(v_o-\zeta)$, $\zeta=z+h\sum_{j\sim o}w_j$, $\im\zeta=\eta n^2$. With $\operatorname{Pois}_b$ the normalised Poisson kernel, the root-averaged energy integrand for any site projection $\mathcal O$ is (4). Specifically this is $(\eta/\pi)\sum_{x\in\mathcal O}\E_{v_o}\abs{G_{xo}}^2$. Its integral over $E$ is the Abel-averaged population by Plancherel. At almost every real $E$ on a finite patch one may set $\eta=0$ in (4), or derive the same real-energy integrand by changing variables from $v_o$ to each eigenvalue, with $\dd v_o/\dd E=n^2$. These are exact scalar disorder integrations.
+\step{1}{4} Part (d): the box comparison (5).
+\pf Compare $B_L$ with any larger concentric Dirichlet square. Extend $w_L$ by zero. The resolvent equation bounds its difference from $w_{\mathrm{big}}$ by $h\sum_{e=(i,j)}\abs{w_L(i)}\,\norm{G^{(o)}_{\mathrm{big}}\delta_j}$ over cut edges directed outward. Expanding $w_L(i)$ by step $\langle1\rangle1$ now counts paths starting at $o$, with a factor $a_s$ per step and no extra $c_s$. Each inner boundary site is counted at most twice. Also $\E\norm{G^{(o)}_{\mathrm{big}}\delta_j}^s\le c_sX$. Subadditivity at exponent $s/2$, Cauchy--Schwarz in disorder and then over the cut edges give (5). The outer resolvent and inner response are correlated. Both Cauchy--Schwarz steps preserve this dependence.
+\step{1}{5} Part (e): the Lipschitz bound.
+\pf As a function of $w$, (4) differs by at most $C_h\min(1,\norm{\Delta w})$, $C_h=3\norm\rho_\infty+2h\norm{\rho'}_\infty$. Indeed the normalised vector map has derivative norm at most one, the gradient of $\log(1+\norm w^2)$ has norm at most one, and $\abs{\partial_{\log b}\operatorname{Pois}_b}\le\operatorname{Pois}_b$. The location varies by at most $2h\norm{\Delta w}$. Use $0\le f_{\mathcal O}\le\norm\rho_\infty$ for large differences. The estimate applies uniformly to every projection onto a site set and every $\eta>0$.
+\step{1}{6} Part (f): the energy tail.
+\pf The expected root spectral mass outside $[-K,K]$, for $K>4h$, is at most $2\ee^{-(K-4h)^2/2}$. Expand the diagonal heat kernel of $\ee^{uH}$ in the hopping over ordered times, bound the absolute hopping sum by $\ee^{4h\abs u}$, and average each Gaussian diagonal factor. Its residence times sum to $\abs u$, so its Gaussian moment is at most $\ee^{u^2/2}$. Chernoff's inequality on both half-lines gives the claim, uniformly in volume. It passes to infinite volume by weak convergence. The energy integrand summed over all positions is the Poisson-smoothed root spectral measure. Thus its exterior energy integral tends to the same tail bound as $\eta\downarrow0$. Fixed deterministic endpoints are atomless after disorder averaging by (4) with $\mathcal O$ the identity.
+\step{1}{7} Part (g): the remainder (6).
+\pf First take the outer volume to infinity at positive $\eta$ on $[-K,K]$ using strong resolvent convergence on the finite-support core. The uniform bound after root integration permits energy integration (equivalently use $\norm G\le1/\eta$ at fixed $\eta$). Then take $\eta\downarrow0$, invoking steps $\langle1\rangle3$ to $\langle1\rangle6$ and \nref{s-series} (1). For escape use the complement of the finite retention box. This proves (6). Here $\Pi(\mathcal O)$ means a kernel element or a finite retention or its complementary escape. With $K=4h+\sqrt{\theta L}$ the bound is $O_h((1+L)\ee^{-\theta L/2})$. Consequently grouping animals by their first containing square gives an absolutely summable sequence of shell sums with the displayed tail.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This proof gives no absolute summability over individual animals ordered by size; only the shell sums are summable. The hypotheses are an admissible pair $(s,\theta)$, for instance with $a_s\mu_{\mathrm{SAW}}<1$; the range of $\sigma/J$ for which an admissible pair is certified is the content of \nref{s-threshold} (it is $\sigma/J\ge17.40$ there). The plateau series and its remainder are independent of the earlier estimate (3) for uncut simplices (\nref{e-count}).
+\end{remark}
+\begin{remark}
+\emph{Transcription.} The node supplies wording that the report does not have, and none of it adds a claim. (i) In (b), $x_1$ is read as the first coordinate of the endpoint of the walk, and ``admissible'' means $\theta>0$ with $X_\theta<\infty$; the report says only that $a_s\mu_{\mathrm{SAW}}<1$ gives an exponential bound and the referee (REVIEW2 line 80) that it provides ``an admissible positive tilt''. (ii) In (d) the hypothesis $X<\infty$ is added; for $X=\infty$ the bound (5) is empty. (iii) In (g) the report does not say how $K$ and $L$ are related to $\mathcal O$; the node assumes $K>4h$ (as in (f)) and that the sites concerned lie in $B_L$ (for the escape, $R<L$).
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee verified the conditional-moment and iteration arguments directly and noted that steps $\langle1\rangle4$ and $\langle1\rangle5$ require no cross-box independence, and that (6) gives the escape directly even before pure point type is established (REVIEW2 lines 82 and 84). No computation is attached to this node.
+\end{remark}

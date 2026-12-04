@@ -1,0 +1,52 @@
+\nodehead{w-window}{Uniform plateau and time law in a logarithmic window}{accepted}{\nref{w-volume}, \nref{w-congruence}, \nref{w-upper}, \nref{w-retained}, \nref{g-marked}, \nref{l-sqrt}, \nref{s-coefficient}, \nref{in-range}, dictionary}
+\units{both: energies and potentials in $\sigma$-units, the window $T$ in physical units, so that $JT=h\sigma T$ and gaps enter as $\sigma T\abs{\text{gap}}$}
+\provenance{REPORT9 page one (lines 3--20), \S1.1, \S5.1--5.2, display (1)}{REVIEW9 Claim A (line 3) and \S1--\S4 (lines 12--65): ``Correct as written''; the error budget is $5\ell^{-1/6}+2N\ell^{-1/12}+(N+1)\ell^{-2}+2h^{d+1}/U_d$ (line 61)}{none beyond those of \nref{w-congruence}}
+\begin{statement}
+Let $h=J/\sigma$, $\ell=\log(1/h)$, $h_*=\exp[-\exp(10000)]$ (so $\ell\ge e^{10000}$), and let $V_d(\tau)$ be the excursion volume of the dictionary. Put
+\[
+ U_d=h^d\ell^{d-1}k_dV_d(\infty),\qquad
+ k_d=\frac{2^{d-1}\pi}{(2\pi)^{d/2}\sqrt{d+1}} .
+\]
+On the infinite Gaussian square lattice, with $Q_d$ the half-plane population and $\bar Q_d$ its ordinary average (the report writes $Q_d(T)$ for $\bar Q_d(T)$),
+
+(a) uniformly for $0<h\le h_*$, $2\le d\le\ell^{1/1000}$ and $0\le\tau=\log(JT)/\ell\le d$,
+\[
+ \left|\frac{Q_d(\infty)}{U_d}-1\right|
+ +\left|\frac{\bar Q_d(T)}{U_d}-\frac{V_d(\tau)}{V_d(\infty)}\right|
+ \le\ell^{-1/20}. \tag{1}
+\]
+
+(b) Let $d\to\infty$ inside this window and $\log(JT)/(\ell\sqrt d)\to\xi>0$, and let $f_d(T)=\bar Q_d(T)/Q_d(\infty)$. Then
+\[
+ f_d(T)\to F(\sqrt3\,\xi/2),\qquad
+ Q_d(\infty)\sim\frac{\sqrt{3\pi/8}}{\ell d^2}\bigl(\sqrt{8/\pi}\,h\ell\bigr)^d, \tag{2}
+\]
+where $F(z)=\sum_{j\in\Z}(1-4j^2z^2)e^{-2j^2z^2}$ is the distribution function of the range of a standard Brownian bridge and $\sim$ means that the ratio of the two sides tends to $1$; the bulk factor is $\base=4Mh\ell=\sqrt{8/\pi}\,h\ell$.
+
+(c) The square of radius $R=d-1$ (four axial landings) has four times the plateau asymptotic of (2) and the same limiting fraction $F(\sqrt3\,\xi/2)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Formulas for marks, valid for every $h>0$.
+\pf Proved input (REPORT7 \S1 and REVIEW7 \S2, \nref{g-marked}). Use energy units $\sigma$, put the source at zero, and on a finite patch write $b_j=u_j(0)u_j(x)$ for real normalized eigenvectors. Mark state $j$ with unnormalized weight $b_j^2\,d\Prob$. Its ordinary-average row is $1+\sum_{k\ne j}(b_k/b_j)\sinc(\sigma T(E_k-E_j))$. A set of marks of mass $B$ makes an absolute contribution at most $N\sqrt{B\Pi_x}$ on an $N$-site patch. The pointwise-in-time squared amplitude is at most $N\sum b_j^2$. The reviewer: for a fixed landing write $F(t)=\sum_jb_je^{-\ii\sigma tE_j}$ and $F_B(t)$ for its sum over the selected marks; the real part of the Ces\`aro inner product of $F_B$ and $F$ gives the selected rows, with expected squared amplitudes bounded by $NB$ and $N\Pi_x$, which gives $N\sqrt{B\Pi_x}$ uniformly in time. The bounds below apply under the hypotheses of (1) through step $\langle1\rangle5$.
+\step{1}{2} Reduction to the axial patch and to the bare path.
+\pf By \nref{w-congruence} (a) and (b) the truncation errors are each below $h^{d+1}$, and the diagonal mass of farther half-plane landings, together with the axial mass excluded by the restrictions \nref{w-congruence} (1), is below $U_d\ell^{-2}$. By \nref{w-congruence} (c) the marked measure on these restrictions is the bare-path marked measure up to the factor \nref{w-congruence} (4).
+\step{1}{3} Axial mass.
+\pf \nref{w-upper} (with \nref{w-congruence}) gives an axial patch plateau at most $(1+2\ell^{-1/2})U_d$, and \nref{w-retained} (c) a lower bound on the retained marks, so the axial mass is sandwiched with relative error at most $\ell^{-1/6}$.
+\step{1}{4} Retained time rows and the remainder.
+\pf By \nref{w-retained} (c) and (f) the retained time rows are evaluated with additive error at most $U_d\ell^{-1/6}$. For the remainder use step $\langle1\rangle1$ with $B\le U_d\ell^{-1/6}$ and $\Pi_x\le2U_d$, which costs at most $2NU_d\ell^{-1/12}$.
+\step{1}{5} Proof of (a).
+\pf Adding the far-site and truncation estimates of step $\langle1\rangle2$ to steps $\langle1\rangle3$ and $\langle1\rangle4$ proves (1), since $N\le10^4d^2$, $d\le\ell^{.001}$, and $\log\ell\ge10000$. The referee: a bound on the sum in (1), after normalization, is $5\ell^{-1/6}+2N\ell^{-1/12}+(N+1)\ell^{-2}+2h^{d+1}/U_d$; after division by $\ell^{-1/20}$ even the potentially largest term is at most $2\cdot10^4\exp[-(1/12-.002-1/20)10000]$, and the other terms fit the allowance by \nref{w-volume} (2) and the same onset. Uniformity at the knots follows from the fixed strip slope, even when the tested excursion volume is zero; at $\tau=0$ the retained marks all have $q>\delta$ and the slow-side bound of \nref{w-retained} (f) remains valid for every $JT\le1$, including the continuous zero-time extension.
+\step{1}{6} Proof of (c), the square.
+\pf Sum four axial terms. All remaining exterior sites have graph distance at least $d+1$ and obey the exclusion bound \nref{w-congruence} (b). This proves the claimed square plateau and fraction separately from the half-plane comparison inequalities. The referee: apply the far-landing bound to the remaining sites, including farther sites on the axes; the total upper error still vanishes relative to $4U_d$.
+\step{1}{7} Proof of (b).
+\pf In the auxiliary uniform-step bridge, rotate at the minimum to obtain the excursion; its largest adjacent sum is within one of twice the bridge range (the referee: $2H-1\le\max_i(a_i+a_{i+1})\le2H$ for excursion heights $a_i$ with maximum $H$). The bridge range in units $\sqrt{d/3}$ converges to the Brownian-bridge range, with continuous distribution $F$ (REPORT5 \S4 and REVIEW7 \S1, \nref{l-sqrt}, \nref{in-range}). Using (1) at varying $d$ now gives the fraction $F(\sqrt3\,\xi/2)$. The coefficient from \nref{s-coefficient} (2) gives the displayed plateau; the referee: the common-energy factor times $f^{\rm step}_d(0)\sim\sqrt{3/(2\pi d)}$ gives the prefactor $\sqrt{3\pi/8}/(\ell d^2)$. The bulk factor $4Mh\ell=\sqrt{8/\pi}\,h\ell$ comes from two signs, the step width $2\ell$, the hopping and the Gaussian height $M$. The Gaussian common-energy integral, the endpoint log integral and the pinned excursion volume have been retained with their exact normalizations. In this window all soft-boundary errors in \nref{w-upper} accumulate as $(1+18\log\ell/\ell)^{d-1}$ or as polynomial dimension factors times a vanishing error. No fixed-disorder eigenvalue identification is implicit in this bulk factor.
+\qedstep{1}
+\pf Steps $\langle1\rangle5$, $\langle1\rangle6$, $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (1) is a joint-limit statement in the window $h\le h_*=\exp[-\exp(10000)]$, $2\le d\le\ell^{1/1000}$, an ``extremely conservative onset''; the limit statements need $d\to\infty$ in the window and $\log(JT)/(\ell\sqrt d)\to\xi$. The benchmark cell ($\sigma=2.309J$, $h=0.4331$) lies far outside this range, and outside the range $h\le e^{-6}$ of \nref{w-brackets}. At fixed $h$ the estimate (1) cannot be applied, because the deterministic bounds grow with $d$ (\nref{w-gluing}, part (b)). The window cannot be extended to $d\le h^{-c}$ for the same plateau, by \nref{w-correction}. The first crossing is in \nref{w-crossing}.
+
+\emph{Scope.} The report never defines $f_d(T)$; it is taken here as in the dictionary, $f_d(T)=\bar Q_d(T)/Q_d(\infty)$, which is consistent with how the report uses it.
+
+\emph{Check.} The reviewer notes that several constants are loose (for example $12(d+1)^{7/2}\delta$ in \nref{w-retained}); the congruence identities underlying the proof were checked exactly on small patches (\nref{w-congruence}), which are checks of formulas and not evidence about the lattice. No sampling is involved.
+\end{remark}

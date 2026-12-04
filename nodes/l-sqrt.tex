@@ -1,0 +1,27 @@
+\nodehead{l-sqrt}{Square-root scale and the bridge-range series}{accepted}{\nref{l-bridge}, \nref{l-volume}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT5 \S4, step 4, display (11); \S6 last paragraph}{REVIEW5 table line 20 and \S4 (lines 106 to 108): ``correct as written''}{none; no numerical check}
+\begin{statement}
+Let $C_d(\tau)=k_dV_d(\tau)$ as in \nref{l-volume}. Let $\tau_d$ be real numbers with $\tau_d/\sqrt d\to\xi>0$ as $d\to\infty$, and put $z=\sqrt3\,\xi/2$. Then
+\[
+ \frac{C_d(\tau_d)}{C_d(\infty)}
+ \ \longrightarrow\
+ \sum_{j\in\mathbb Z}(1-4j^2z^2)\ee^{-2j^2z^2}. \tag{1}
+\]
+The right side is the distribution function $F(z)$ of the range of a standard Brownian bridge. Thus a nontrivial plateau fraction appears at $\tau_d\asymp\sqrt d$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (Bridge convergence.) The linearly interpolated centered walk of \nref{l-bridge} (a), divided by $\sqrt{d/3}$, conditional on return, converges to the unit Brownian bridge.
+\pf Its finite-dimensional densities follow by multiplying independent segment densities and dividing by $f^{\mathrm{step}}_d(0)$. The local Gaussian limit follows by the same Fourier bound at $s=0$ used in \nref{l-bridge} step $\langle1\rangle2$ (uniform absolute density error on the scaled line by $L^1$ Fourier convergence).
+\step{1}{2} (Tightness.) The sequence of conditioned interpolated walks is tight.
+\pf Tightness on the first half follows from unconditioned walk tightness since the conditioning density ratio there is bounded by $\|f^{\mathrm{step}}_{\lfloor d/2\rfloor}\|_\infty/f^{\mathrm{step}}_d(0)=O(1)$. For the unconditioned interpolated walk its fourth moment of a scaled increment is bounded by $C\abs{t-s}^2$, by independence, bounded fourth moments and linear interpolation within a mesh interval. Reverse time for the second half.
+\step{1}{3} (From the walk to the range.) The range of the walk divided by $\sqrt{d/3}$ converges to the range $D$ of the unit bridge, and $\Prob(Y_\ast\le\tau_d)\to\Prob(D\le z)$.
+\pf The range is continuous under uniform convergence. $Y_\ast$ differs from twice the range by at most one (\nref{l-bridge} (a)).
+\step{1}{4} (The distribution of the range.) $\Prob(D\le z)=\sum_{j\in\mathbb Z}(1-4j^2z^2)\ee^{-2j^2z^2}$.
+\pf For a unit bridge of range $D$, integrate its probability of staying in $[-b,z-b]$ over $0<b<z$ to obtain $\E(z-D)_+$. The Dirichlet heat kernel on that interval divided by the free return density is $\sum_j[\ee^{-2j^2z^2}-\ee^{-2(b+jz)^2}]$ by reflection (the Gaussian image sum has zero boundary values and the free initial delta). The integral over $b$ is $z\sum_j\ee^{-2j^2z^2}-\sqrt{\pi/2}$. Differentiation for $z>0$ gives its continuous distribution function in (1).
+\qedstep{1}
+\pf By \nref{l-bridge} (a), $C_d(\tau_d)/C_d(\infty)=\Prob(Y_\ast\le\tau_d)$, and, since $Y_\ast$ differs from $2\Omega$ by at most one while $\tau_d/(2\sqrt{d/3})\to\sqrt3\,\xi/2=z$, the event $Y_\ast\le\tau_d$ is the event $\Omega/\sqrt{d/3}\le z$ up to a shift by one unit before scaling; steps $\langle1\rangle1$ to $\langle1\rangle4$ give (1).
+\end{proof}
+\begin{remark}
+\emph{Referee's notes.} The local limit estimate gives pointwise convergence of the conditional joint densities at finitely many interior times after scaling by $\sqrt{d/3}$; since these are probability densities, pointwise convergence also gives total-variation convergence of the finite-dimensional marginals. Replacing $Y_\ast$ by twice the range incurs at most one unit before scaling, so the limiting threshold is $z=\sqrt3\,\xi/2$. Differentiation is justified locally uniformly for $z>0$ and differentiability of the integrated function implies continuity of the range distribution there. In the dictionary the right side of (1) is $F(z)$, the bridge-range law. Distribution of the range of the Brownian bridge: see also \nref{in-range}.
+\end{remark}

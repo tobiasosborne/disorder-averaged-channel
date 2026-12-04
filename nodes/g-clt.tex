@@ -1,0 +1,39 @@
+\nodehead{g-clt}{Central limit theorem for the zero-energy transfer ensemble}{accepted}{\nref{g-path}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT7 \S2, item 7, line 95}{REVIEW7, table row ``\S2, step law, rate bound, transfer rate and CLT'': correct as written; \S2 ``\S2.7, line 95''}{none recorded}
+\begin{statement}
+Use the isolated path of \nref{g-path} with $d$ edges at marked energy $0$, and the \emph{zero-energy transfer ensemble before weighting by $\omega$}: the signs, the orders $n_i$ of the cosh expansion and the log-ratios $y_1,\dots,y_d$ are distributed with the weight of \nref{g-path} (2), expanded as in \nref{g-path} step $\langle1\rangle4$, with the factor $\omega$ omitted and the weight normalized. Let $s_d=\sum_{i=1}^dy_i$, $\zeta=h^2$. For $u$ in the strip $\abs{\re u}\le u_0<1/2$ define
+\[
+ \Gamma(u)_{nm}=\frac{\zeta^{n+m}K_{n-m+u/2}(\zeta)}{\sqrt{(2n)!\,(2m)!}},\qquad n,m=0,1,2,\dots,\tag{1}
+\]
+so that $\Gamma(0)=\Gamma$ of \nref{g-path}. Fix $h>0$.
+
+\smallskip\noindent(a) The moment generating function of the total log-amplitude change is $\E\,\ee^{us_d}=(\Gamma(u)^d)_{00}/(\Gamma(0)^d)_{00}$.
+
+\smallskip\noindent(b) $\Gamma(u)$ is an analytic Hilbert--Schmidt family near $u=0$, its leading eigenvalue $\Lambda(u)$ is simple, positive and analytic near $0$, and $\Lambda(u)=\Lambda(-u)$.
+
+\smallskip\noindent(c) As $d\to\infty$, $s_d/\sqrt d$ converges in law to a centered Gaussian whose variance is exactly $(\log\Lambda(u))''\big|_{u=0}$; this variance is strictly positive. The mean frequency of $0$-to-$0$ transfers tends to $\Gamma_{00}\phi_0^2/\Lambda(0)>0$, with $\phi$ the normalized leading eigenvector of $\Gamma$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The moment generating function is (a).
+\pf The moment generating function is $(\Gamma(u)^d)_{00}/(\Gamma(0)^d)_{00}$, by the same integration as in \nref{g-path} step $\langle1\rangle4$ (with the tilt $\ee^{uy}$ inserted in each step, which shifts the Bessel order by $u/2$).
+\step{1}{2} An analytic Hilbert--Schmidt family.
+\pf For $\abs{\re u}\le u_0<1/2$, the bounds of \nref{g-path} step $\langle1\rangle5$ on off-diagonal entries grow at most by a fixed $(h,u_0)$-dependent constant times $(1+k)^{u_0/2}$, using the Gamma integral of order $k+u_0/2$. Their squares are summable because $c_k^2=O(k^{-3/2})$. Dominated integration gives an analytic Hilbert--Schmidt family near zero.
+\step{1}{3} The leading eigenvalue is simple and analytic with a gap.
+\pf The isolated simple positive eigenvalue has an analytic spectral projection (integrate the resolvent on a separating circle). Strict positivity gives a spectral gap in modulus, which persists on a small disk by resolvent continuity.
+\step{1}{4} Asymptotics of the matrix element.
+\pf The leading term in the matrix element is $\Lambda(u)^d$ times a nonvanishing analytic prefactor, with an exponentially small relative remainder.
+\step{1}{5} $\Lambda(u)=\Lambda(-u)$.
+\pf Transposition gives $\Lambda(u)=\Lambda(-u)$.
+\step{1}{6} The Gaussian limit.
+\pf Substituting $u=\ii t/\sqrt d$ proves the Gaussian characteristic-function limit.
+\step{1}{7} The variance is positive.
+\pf The variance is positive because, conditional on the edge orders, the increments are independent and every $0$-to-$0$ transfer has variance $\vartheta_h>0$. Its mean frequency tends to $\Gamma_{00}\phi_0^2/\Lambda(0)>0$ for the normalized leading eigenvector $\phi$, by inserting this single entry between two powers of $\Gamma$. The conditional-variance bound and derivatives of the moment generating function prove strict positivity.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$; the exact variance is $(\log\Lambda)''(0)$ from the moment generating function in step $\langle1\rangle1$ and the asymptotics in step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This calculation incorporates nearest-step correlations exactly. Reinstating $\omega$ pins the ends and penalizes intermediate maxima, and measuring a splitting introduces the spectral row. A central limit theorem before either operation cannot supply their scaling function (REPORT7 \S2.7). The referee notes that the result is for the unweighted zero-energy transfer ensemble, with $\omega$ and the spectral gap test still to be imposed. The report calls the variance a ``candidate diffusivity''; no statement about the lattice follows.
+
+\emph{Referee detail.} REVIEW7 \S2: the tilted integral inserts $u/2$ into each Bessel order, so the matrix element ratio is the exact moment generating function before applying $\omega$; since $c_k^2=O(k^{-3/2})$ the loss is summable in square on the specified strip; the analytic compact perturbation and simple eigenvalue give a locally uniform spectral expansion with analytic prefactor; transposition makes $\Lambda$ even; at $\ii t/\sqrt d$ the expansion gives the centered Gaussian limit.
+\end{remark}

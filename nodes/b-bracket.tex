@@ -1,0 +1,46 @@
+\nodehead{b-bracket}{Fixed-disorder bracket on the spatial rate of the plateau}{accepted}{\nref{b-upper}, \nref{b-lower}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 one page (lines 3--9), display (1); proved in \S\S2--5}{REVIEW10, table rows A and D: A ``Correct as written''; D ``Correct with a stated repair'' (REVIEW10 \S5, lines 135--139, and \S6, lines 143--165); repair applied in part (c) and the remark}{explicit error sizes and thresholds evaluated by the referee (REVIEW10 \S6); no sampling}
+\begin{statement}
+Put $\ell=\log(1/h)$, $p=\ell^{1/8}$, $m=\lfloor p\rfloor$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$. Let $0<h\le\exp[-\exp(10000)]$, that is $\ell\ge\ee^{10000}$, and let $r_-(h)\le r_+(h)$ be the lower and the upper limit of $-d^{-1}\log Q_d(\infty)$ as $d\to\infty$ at that fixed disorder, where $Q_d(\infty)$ is the half-plane plateau at distance $d$.
+\begin{enumerate}
+\item[(a)] Then
+\begin{equation*}
+ -\log\base-\frac{20\log\ell}{m+2}\ \le\ r_-\ \le\ r_+\ \le\ -\log\base+\frac{10}{p^2}. \tag{1}
+\end{equation*}
+\item[(b)] The enclosure has width $20\log\ell/(m+2)+10/p^2$, strictly positive at every fixed $h$ of this range. The explicit upper and lower plateau bases $\ee^{-\theta}=\base\,\ell^{20/(m+2)}$ and $\base\,\ee^{-10/p^2}$ have ratio at most $\exp[20\log\ell/(m+2)+10/p^2]$; this refers to rate envelopes, with subexponential distance factors permitted.
+\item[(c)] The rate constant, as a limit in the disorder:
+\begin{equation*}
+ \lim_{h\downarrow0}\bigl[r_\pm(h)-(\ell-\log\ell)\bigr]=-\log(4M). \tag{2}
+\end{equation*}
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The left inequality of (1): $r_-\ge-\log\base-20\log\ell/(m+2)$.
+\pf By \nref{b-upper} (c), $r_-\ge\theta$ with $\theta=-\log\base-20\log\ell/(m+2)$.
+\step{1}{2} The right inequality of (1): $r_+\le-\log\base+10/p^2$.
+\pf By \nref{b-lower} (c).
+\step{1}{3} The middle inequality $r_-\le r_+$.
+\pf Lower and upper limit of the same sequence.
+\step{1}{4} Part (b).
+\pf The upper plateau bound decays like $\ee^{-\theta d}$ and the lower plateau bound has base $\base\ee^{-10/p^2}$ (steps $\langle1\rangle1$, $\langle1\rangle2$); the ratio of the two bases is $\ee^{-\theta}/(\base\ee^{-10/p^2})=\exp[20\log\ell/(m+2)+10/p^2]$, since $\ee^{-\theta}=\base\ell^{20/(m+2)}$.
+\step{1}{5} Part (c).
+\pf Since $-\log\base=-\log(4Mh\ell)=\ell-\log\ell-\log(4M)$, (1) gives $-\log(4M)-20\log\ell/(m+2)\le r_--(\ell-\log\ell)$ and $r_+-(\ell-\log\ell)\le-\log(4M)+10/p^2$. Both error terms tend to $0$ as $h\downarrow0$, because $\ell\to\infty$, $p=\ell^{1/8}\to\infty$ and $m+2\ge p+1$; with $r_-\le r_+$ both $r_\pm-(\ell-\log\ell)$ tend to $-\log(4M)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The report's one-page text says that ``both inverse rates have the constant $-\log(4M)$ after subtracting $\ell-\log\ell$''. REVIEW10 \S5 (lines 135--139) requires this to be stated as the limit (2) in $h\downarrow0$; at every fixed $h$ the enclosure has strictly positive width $20\log\ell/(m+2)+10/p^2$, which tends to $0$ only as $h\downarrow0$. The ratio of the two bases in (b) refers to rate envelopes, with subexponential distance factors permitted. Part (c) and the wording of (b) are the repaired version.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (1) is an estimate on two limits at fixed disorder, with an error that goes to zero in a second, disorder limit. Existence of $\lim_{d\to\infty}-d^{-1}\log Q_d(\infty)$ at a given $h$ is not proved here; see \nref{b-criteria} (c) and \nref{b-conjectures}. The theorem is proved only for $\ell\ge\ee^{10000}$; it says nothing about the benchmark cell. Both sides of (1) are in $\sigma$-units per lattice step (a rate per unit distance). Predecessors: REPORT9 had a lower base asymptotic to $Mh\ell$ and an upper base asymptotic to $2eMh\ell$ over a less restrictive disorder range (\nref{w-brackets}); the common leading base $4Mh\ell$ on both sides and the explicit vanishing gap are the new content (REVIEW10 \S5 line 141).
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW10 \S6 evaluates the error terms of (1). At the proved onset $\ell=\ee^{10000}$, $p=\ee^{1250}$:
+\begin{center}\begin{tabular}{ll}
+quantity & value\\\hline
+$20\log\ell/(m+2)=200000/(\lfloor\ee^{1250}\rfloor+2)$ & $2.709739964765739\ldots\times10^{-538}$\\
+$10/p^2=10\ee^{-2500}$ & $1.835672669162157\ldots\times10^{-1085}$
+\end{tabular}\end{center}
+(the floor changes $200000\,\ee^{-1250}$ by a relative amount at most $2\ee^{-1250}$). For the gap function $F(p)=160\log p/(\lfloor p\rfloor+2)+10/p^2$ (that is, the sum of the two error terms with $\log\ell=8\log p$), the referee finds that it first falls below $1$ at $\ell=1122^8\approx2.51156\times10^{24}$ and below $0.1$ at $\ell=15429^8\approx3.21146\times10^{33}$ and stays below. These evaluate the error formula; they do not extend the proved range $\ell\ge\ee^{10000}$.
+\end{remark}

@@ -1,0 +1,61 @@
+\nodehead{c-intensity}{Two-copy eigenvector intensity law and uniform log-intensity of the intermediate site}{accepted}{\nref{f-density}, \nref{f-gap}, \nref{f-superfield}, \nref{c-endpoint}, \nref{c-log}, \nref{s-remainder}, \nref{s-distance}, \nref{s-rate}, dictionary}
+\units{both: parts (a), (b) in physical units ($H=-JA+\sigma\diag(v)$, time $t$); parts (c), (d) in $\sigma$-units ($\widetilde H$, $h=J/\sigma$)}
+\provenance{REPORT6 \S6, steps 1 to 4, displays (11), (12) (lines 195 to 216); summary lines 21, 23}{REVIEW6, table rows ``\S6.1, (11)'', ``\S6.2, full support on a finite connected patch'', ``\S6.3, (12) on a patch'', ``\S6.4, (12) on the lattice'': ``Correct as written''; \S4, lines 82 to 86}{none recorded}
+\begin{statement}
+\emph{(a) Weak residence-fraction limit on a finite patch.} Let $\Gamma$ be a fixed connected finite patch, $o,x\in\Gamma$, $h>0$ fixed, Gaussian disorder, and let $(E_j,u_j)$ be the eigenpairs of $H$, $l_j(i)=\abs{u_j(i)}^2$. For real fixed vectors $f,f'\in\R^\Gamma$, test the marked population measure of \nref{f-superfield} (2) with $\exp[-\ii f\cdot l^++\ii f'\cdot l^-]$ in the super residence fractions $l^\pm$ of the two branches (equivalently use the site-resolved cofactor measures). This changes the branch Hamiltonians to $H+\diag(f)/t$ and $H+\diag(f')/t$. As $t\to\infty$ the disorder average of this tested measure converges to
+\[
+ \E\sum_j\abs{u_j(o)u_j(x)}^2\,\ee^{-\ii(f-f')\cdot l_j}
+ =\int_\Delta\ee^{-\ii(f-f')\cdot l}\,l_ol_x\,w(l)\,\dd l , \tag{1}
+\]
+where $\Delta$ is the simplex of residence fractions and $w$ is the explicit signed-tree-sum intensity density, with absolute tree Jacobians, of \nref{f-density} (1). The convergence is distributional: it holds for smooth compactly supported tests of the two vectors, the test being evaluated at $(l,l)$ on the right. No uniform bound on the total variation of the original signed occupation measure is needed or asserted. With a time average for each sample, the unequal frequencies cancel without disorder dephasing.
+
+\emph{(b) Full support.} Almost surely on a finite connected graph with $h>0$, each eigenvector has nonzero intensity at every site. Consequently the limiting positive law in (1) gives zero mass to proper faces and positive total mass at every landing.
+
+\emph{(c) Log-intensity of the intermediate site on a patch.} Let $\Lambda$ be a fixed centred square containing the axial distance-two pair $o$, $x=(2,0)$, and $m=(1,0)$ the common neighbour. Bias the disorder/eigenpair count of $\widetilde H_\Lambda$ by $\abs{u_j(o)u_j(x)}^2$ and normalise by its ensemble integral; let $l_m=\abs{u_j(m)}^2$ for the normalised eigenvector. Then, as $h\downarrow0$,
+\[
+ \frac{-\log l_m}{2\log(1/h)}\ \Longrightarrow\ \mathrm{Uniform}[0,1], \tag{2}
+\]
+and the ensemble integral (the unmarked mass) is asymptotic to $h^2\log(1/h)/\sqrt3$. (The unclipped logarithm may be taken as $+\infty$ at zero intensity.)
+
+\emph{(d) The same on the lattice.} For $h$ small enough the root spectral measure of $\widetilde H$ on $\Z^2$ is almost surely pure point. For an atom $e$ put $u_e=\Sp_{\{e\}}\delta_o/\norm{\Sp_{\{e\}}\delta_o}$ (this convention covers degenerate atoms), weight by $\norm{\Sp_{\{e\}}\delta_o}^2\abs{u_e(x)}^2$ and average over the disorder; with $l_m=\abs{u_e(m)}^2$, (2) holds with the full lattice and its virtual excursions present, the normalisation being asymptotic to $h^2\ell/\sqrt3$ ($\ell=\log(1/h)$).
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the limit (1).
+\step{2}{1} Perturbed eigenpairs.
+\pf For a simple sample eigenpair $(E_j,u_j)$, first-order perturbation theory gives the perturbed eigenphase $tE_j+f\cdot l_j+o(1)$ and a convergent projector, $l_j(i)=\abs{u_j(i)}^2$. In the product of propagators the sample error in making these replacements tends to zero and is integrably bounded in fixed dimension. The Fourier source in the superoccupation multiplies each branch by exactly the diagonal Hamiltonian perturbation divided by $t$ (source rule of \nref{f-superfield} (1), (2); REVIEW6, line 82).
+\step{2}{2} Off-diagonal pairs vanish.
+\pf For $j\ne k$ the Gaussian pushforward by $E_j-E_k$ has a density, including with a bounded complex weight. On each simple chart the analytic gap has nonzero gradient almost everywhere and the coarea formula applies: this is the gap argument of REPORT3 \S6 (\nref{f-gap}). Riemann--Lebesgue eliminates those pairs after disorder averaging. The remaining law is the diagonal pushforward of the eigenpair intensity measure with the two endpoint weights, namely the left side of (1); with the intensity density of \nref{f-density} it is the right side.
+\step{2}{3} Distributional convergence.
+\pf Each Fourier test has, by unitarity, modulus of its integrated observable at most one before taking the limit. Fourier superposition thus gives (1) for smooth compactly supported tests of the two vectors, with the test evaluated at $(l,l)$ on the right. This is distributional convergence; no uniform bound on the total variation of the original signed occupation measure is needed. With a time average for each sample the unequal frequencies cancel without disorder dephasing (REVIEW6, line 82).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Part (b): full support.
+\pf Independent diagonal variables and connectivity give simplicity and no nodes, by the discriminant and the deletion resultant of REPORT3 \S5 (\nref{f-density}; REVIEW6, line 82). Hence the finite-patch limit law charges no proper face and has positive mass for each landing.
+\step{1}{3} Part (c): the law (2) on the patch.
+\step{2}{1} The real two-endpoint formula with a mark.
+\pf Use the formula (5) of \nref{c-endpoint} with a bounded continuous mark of the reconstructed $l_m=\abs{w_o(m)+r\,w_x(m)}^2/D(r)$ (one-root spectral averaging allows the bounded eigenvector mark as a function of the normalised reconstructed column; REVIEW6, line 84).
+\step{2}{2} The estimates of \nref{c-log}.
+\pf The proof of steps $\langle1\rangle2$ to $\langle1\rangle6$ of \nref{c-log} applies at zero width with $U=1$, replacing \nref{c-endpoint} (4) by \nref{c-endpoint} (5). The Gram determinant still bounds $\int\dd r/D(r)=\pi/\sqrt{d_0}$. For energy tails use the widened-density estimate of REPORT2 \S5 (\nref{s-distance}): at a reconstructed eigenpair $\max_i\abs{v_i}\ge\abs{E}-4h$, and a bounded mark costs its supremum.
+\step{2}{3} The middle intensity in the leading interval.
+\pf In the leading interval $\abs{p}=h\,\ee^{u\log(1/h)}$, at fixed $r\ne-1$ the middle intensity is $h^{2u}[(1+r)^2/(1+r^2)+o(1)]$, by \nref{c-log} (1) (there $w_i(m)=(h/p)(1+o(1))$ and $\norm{\mathcal W}\to0$; REVIEW6, line 84). The exceptional value $r=-1$ is null under the limiting Cauchy weight $\dd r/(1+r^2)$, and so is the parametrisation singularity $r=0$.
+\step{2}{4} Dominated convergence.
+\pf The bounded mark, the bound $1/(1+r^2)$ and the energy comparison justify dominated convergence. It leaves the uniform measure $\dd u$, including both signs of $p$. The remaining integration is constant in $\dd u$, with total unmarked mass asymptotic to $h^2\log(1/h)/\sqrt3$ (\nref{c-log} (2)). This is an intensity law on a full two-dimensional patch with no small-time-residence assumption on the other sites.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} Part (d): the lattice.
+\step{2}{1} Marks and the comparison.
+\pf For $\ell=\log(1/h)$ and a bounded Lipschitz test $f$ on $[0,2]$ use the clipped mark $f(-\log(\max(l_m,h^4))/(2\ell))$. At positive $\eta$ evaluate it on the normalised column $(\widetilde H-E-\ii\eta)^{-1}\delta_o$. Its local intensities are independent of $v_o$, since the column equals $(1,w)/(v_o-\zeta)$ up to the ordering of sites, and its common phase drops out. Thus the mark multiplies the one-root energy integrand of \nref{s-remainder} (4). The normalised-vector map for $(1,w)$ is $1$-Lipschitz and each intensity is $2$-Lipschitz on unit vectors. The new integrand has difference bounded by $O_f(1+h^{-4})\min(1,\norm{\Delta w})$, using the unmarked Lipschitz estimate of \nref{c-log}, step $\langle1\rangle7$, and boundedness of the density. (The referee gives the Lipschitz constant of the clipped test as $O_f(h^{-4}/\log(1/h))$.)
+\step{2}{2} Choice of parameters.
+\pf Choose $n=60$ there, with the same $K=h^{-4}$ and $\beta=1/2$. The extra $h^{-4}$ still leaves the integrated comparison $o(h^2)$ (the referee: the interval error is $O_f(h^{29/4})$); the tails cost at most the unmarked bounds times $\norm{f}_\infty$. The estimate is uniform at positive widths approaching zero.
+\step{2}{3} Zero-width limit sample by sample.
+\pf At small enough $h$ the root spectral measure is pure point (REPORT2 \S4, \nref{s-rate}). The positive measure $(\eta/\pi)\norm{(\widetilde H-y-\ii\eta)^{-1}\delta_o}^2\dd y$ is the sum of Poisson kernels at the root atoms with their spectral weights. In the summand at $e$ set $y=e+\eta\upsilon$. The spectral theorem gives norm convergence of $\eta(\widetilde H-y-\ii\eta)^{-1}\delta_o$ to $-(\upsilon+\ii)^{-1}\Sp_{\{e\}}\delta_o$ for each fixed $\upsilon$, by bounded convergence in the root spectral measure (uniform spectral multiplier bound and its pointwise limit). Both the landing intensity and the clipped mark therefore converge in this summand. Integrate against $\dd\upsilon/[\pi(1+\upsilon^2)]$, sum the atoms, and average using boundedness. This identifies the atomic marked plateau with exactly the stated weight.
+\step{2}{4} Conclusion.
+\pf The finite- and infinite-volume marked numerators differ by $o(h^2)$ after the width limit. Their normalisation is asymptotic to $h^2\ell/\sqrt3$, so the clipped variable converges to the same uniform law. Its limiting mass above any fixed number strictly between one and two is zero, so clipping can be removed. This proves (2) with the full lattice and its virtual excursions present.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Parts (a) to (d) are steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (1) is a finite-patch assertion (REVIEW6, line 82). It can put large weight \emph{near} a face at small $h$: for smooth tests of fixed resolution, many sites can carry a small but $t$-independent fraction, and a strict assignment of the entire sea to $l=O(1/s)$ misses this effect. The weak theorem does not evaluate tests whose support shrinks as $1/s$, and does not identify the signed finite-time contributions as probabilities. The local contact on a fixed smooth superfield test (\nref{c-blowup}) and (1) concern different tests and different orders of integration. The law (2) is for the axial distance-two pair only.
+\end{remark}

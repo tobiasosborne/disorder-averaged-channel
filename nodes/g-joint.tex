@@ -1,0 +1,45 @@
+\nodehead{g-joint}{Escape-to-plateau ratio equals the bridge-range law}{accepted}{\nref{g-window}, \nref{g-marked}, \nref{s-coefficient}, \nref{l-sqrt}, \nref{l-bridge}, \nref{in-range}, dictionary}
+\units{both: energies in $\sigma$-units, the window through $JT$}
+\provenance{REPORT7 answer paragraph, display (1), lines 3--15, and \S3 step 8, line 130}{REVIEW7, table rows ``(1), ordinary average and square plateau in the joint limit'' and ``(1), square prefactor and half-plateau value'': correct as written; \S1 ``Relative error and constants, line 130 and (1)''}{the referee solved $F(z)=1/2$ and evaluated the prefactor numerically (\texttt{review7\_scratch/check.out})}
+\begin{statement}
+Work on the infinite square lattice with Gaussian disorder. Let $h=J/\sigma\downarrow0$, $\ell=\log(1/h)$, and let $d=d(h)\to\infty$ with $d\le10^{-3}\log\ell$. Fix $\xi>0$ and choose the window $T$ with
+\[
+ JT\to\infty,\qquad d=\bigl\lfloor[\log(JT)/(\xi\ell)]^2\bigr\rfloor,\qquad R=d-1,
+\]
+so that $\tau/\sqrt d\to\xi$ with $\tau=\log(JT)/\ell$. The centered square $B_R$ is held fixed during each ordinary average over $[0,T]$. Then
+\[
+ \begin{gathered}
+ \frac{\bar P_R(T)}{P_R(\infty)}\longrightarrow F\bigl(\sqrt3\,\xi/2\bigr),\qquad
+ F(z)=\sum_{j\in\Z}\bigl(1-4j^2z^2\bigr)\ee^{-2j^2z^2},\\
+ P_R(\infty)\sim\frac{4\sqrt{3\pi/8}}{\ell d^2}\bigl(\sqrt{8/\pi}\,h\ell\bigr)^d.
+ \end{gathered}\tag{1}
+\]
+Half of the plateau corresponds to $F(\sqrt3\,\xi/2)=1/2$, that is $\xi\simeq1.41276$.
+Equivalently, for good marks $Y/\ell=q+O(\log\ell/\ell)$ uniformly, which gives the same limiting distribution function for $Y/(\ell\sqrt d)$ under the finite-patch marked law \nref{g-marked} (2), with its argument scaled by $\sqrt3/2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The ratio and the plateau are those of \nref{g-window} (b) up to relative errors tending to zero.
+\pf The uniform absolute errors of \nref{g-window} (1), in units $4\Theta_d$, are at most $\ell^{-1/10}$ for $\bar P_R(T)$ and $P_R(\infty)$. The coefficient $C_d(\infty)=\sqrt{3\pi/8}(\sqrt{8/\pi})^dd^{-2}(1-13/(20d)+O(d^{-2}))$ (REPORT2 (14), that is \nref{s-coefficient} (2)) eventually grows with $d$, so division by it preserves convergence of the absolute error to zero. All of the finite-disorder errors in this argument were estimated before taking $d\to\infty$.
+\step{1}{2} The plateau asymptotics in (1).
+\pf By step $\langle1\rangle1$, $P_R(\infty)\sim4\Theta_dC_d(\infty)$, that is $4h^d\ell^{d-1}\sqrt{3\pi/8}(\sqrt{8/\pi})^dd^{-2}=\dfrac{4\sqrt{3\pi/8}}{\ell d^2}(\sqrt{8/\pi}\,h\ell)^d$.
+\step{1}{3} The cut ratio $C_d(\tau)/C_d(\infty)$.
+\step{2}{1} The flat cut law.
+\pf Divide by the uncut coefficient. Under the flat cut law rotate a zero-sum uniform-step bridge at its minimum.
+\step{2}{2} Adjacent sums and the range.
+\pf The largest adjacent-height sum differs from twice its range by at most one. The floor constraint gives $\tau/\sqrt d\to\xi$, with $\tau\le d$ eventually.
+\step{2}{3} The invariance principle.
+\pf Divide by $\sqrt{d/3}$ and use the Brownian-bridge invariance principle and its range distribution function $F$ (REPORT5 \S4, \nref{l-sqrt}, \nref{l-bridge}, \nref{in-range}). Hence $C_d(\tau)/C_d(\infty)\to F(\sqrt3\,\xi/2)$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The ratio in (1).
+\pf By steps $\langle1\rangle1$ and $\langle1\rangle3$, $\bar P_R(T)/P_R(\infty)=C_d(\tau)/C_d(\infty)+o(1)\to F(\sqrt3\,\xi/2)$. This proves (1).
+\step{1}{5} The equivalent form for $Y$.
+\pf Equivalently for good marks $Y/\ell=q+O(\log\ell/\ell)$ uniformly, which gives the same limiting distribution function for $Y/(\ell\sqrt d)$ under the finite-patch mark \nref{g-marked} (2), with its argument scaled by $\sqrt3/2$. The infinite-volume conclusion transfers the populations by \nref{g-window} step $\langle1\rangle1$. It does not assert an operator-norm pole gap in an infinite cavity.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is a joint limit ($h\downarrow0$ and $d\to\infty$ together inside the window $d\le10^{-3}\log\ell$), not an iterated limit. The report says that the window grows extremely slowly, that it is a sufficient condition from error estimates, and that no physical crossover is implied at its endpoint. At fixed $h$ no radius is obtained here for a prescribed intermediate fraction; see \nref{g-bounds}. The report states that the uniform argument is new and had not been separately refereed by its author; REVIEW7 refereed it and found it correct as written.
+
+\emph{Check.} Numerical evaluation by the referee (REVIEW7 \S1, ``Relative error and constants''): solving $F(z)=1/2$ gives $z=1.2234880197247818\ldots$, hence $\xi=1.4127622750767698\ldots$; the numerical square prefactor is $4\sqrt{3\pi/8}=4.341607527349606\ldots$. The referee also records that the bridge local limit and invariance principle of REPORT5 give the range divided by $\sqrt{d/3}$ converging to the continuous distribution function $F$, and that the factor $1/\ell$ in the prefactor follows from the $d-1$ pivot logarithms. These are evaluations of a closed form, not tests of the theorem.
+\end{remark}

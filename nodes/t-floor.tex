@@ -1,0 +1,74 @@
+\nodehead{t-floor}{Full-plane lower population bound at positive Abel width}{accepted}{\nref{t-kernel}, \nref{b-shell}, \nref{b-walk}, dictionary}
+\units{$\sigma$-units: the operator is $\widetilde H$, the hopping is $-h$, and the Abel width $\eta=h\ee^{-\tau\ell}$ is in $\sigma$-units}
+\provenance{REPORT11 \S3, items 1 to 5, with the unnumbered display of item 5}{REVIEW11 row C and \S2: correct as written (``the adjacent-sum condition bounds the conductances from below, and the buffered deletion and anchored determinant bounds leave the stated transfer base'')}{none (the referee rechecked the width, the Jacobian and the six loss terms by hand; the exact $5\times3$ patch check of \nref{t-chain} covers the isolated sea, the Schur determinant and cofactor identities)}
+\begin{statement}
+Let $[\tau_-,\tau_+]\subset(0,\infty)$ be a compact interval, $B=20+2\tau_++2/\tau_-$, and let $h=J/\sigma$ satisfy
+\[
+\ell\ge\exp[(100B)^{1000}],\qquad \ell=\log(1/h).
+\]
+Let $\tau_-/2\le\tau\le\tau_++1$ (so that $1/\tau<B$ and $\tau+2<B$ and $2\tau\ge\tau_-$), put $\eta=h\ee^{-\tau\ell}$, $\gamma=2\eta$, $\Xi=\min(\tau,(\tau+1)/2)$, and
+\begin{gather*}
+a=\ee^{-\sqrt\ell},\quad D=\ell-4\sqrt\ell,\quad \epsilon=\ee^{-\sqrt\ell/2},\quad R_0=\lceil10(B+1)\rceil,\\
+\beta=\gamma+16h^2/a,\quad g=64\,\ee^{-4\tau\sqrt\ell}.
+\end{gather*}
+Let $Q^{\mathrm A}_d(\eta)$ be the Abel half-plane population at width $\eta$ of the dictionary, at this fixed disorder, and $\lambda(\tau)$ the top eigenvalue of \nref{t-kernel}. Then:
+\begin{enumerate}
+\item[(a)] with $d$ the axial landing on the right, $Q^{\mathrm A}_d(\eta)\ge4\eta(\gamma-\eta)\,\E\abs{G_{0d}(\ii\gamma)}^2$;
+\item[(b)] the lower spatial base satisfies
+\begin{multline*}
+\liminf_{d\to\infty}Q^{\mathrm A}_d(\eta)^{1/d}\ \ge\ \base\,\lambda(\tau)\,(D/\ell)\,(1-2M a)^{4R_0}(1+\beta/a)^{-4}\\
+\times\ee^{-5\ee^{-8\sqrt\ell}}(1-\epsilon)^3\ee^{-2(\epsilon+\pi\sqrt g)},\tag{1}
+\end{multline*}
+and the negative logarithm of the multiplier of $\base\lambda(\tau)$ is at most $8/\sqrt\ell+16R_0Ma+4\beta/a+5\ee^{-8\sqrt\ell}+8\epsilon+2\pi\sqrt g$, which is $<\ell^{-1/4}$;
+\item[(c)] consequently $\limsup_{d\to\infty}\bigl(-d^{-1}\log Q^{\mathrm A}_d(\eta)\bigr)\le-\log\base-\log\lambda(\tau)+\ell^{-1/4}$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Reduction to a squared resolvent entry (part (a)).
+\pf Work in units of $\sigma$, at $\eta=h\ee^{-\tau\ell}$, and use $\gamma=2\eta$ for the construction. All estimates in \S\S3 to 6 of REPORT11 may use $\tau_-/2\le\tau\le\tau_++1$ under the threshold, so $1/\tau,\tau+2<B$. Cauchy--Schwarz in the time integral for $G_{0d}(\ii\gamma)$ gives $Q^{\mathrm A}_d(\eta)\ge4\eta(\gamma-\eta)\E\abs{G_{0d}(\ii\gamma)}^2$, with $d$ denoting the axial landing on the right. This avoids shrinking an energy interval with the distance.
+\step{1}{2} (Proved input, with width checked here; \nref{b-shell}.) Buffered deletion of the shell.
+\step{2}{1} The strip event and its cost.
+\pf Use $a=\ee^{-\sqrt\ell}$, $D=\ell-4\sqrt\ell$, $\epsilon=\ee^{-\sqrt\ell/2}$, $R_0=\lceil10(B+1)\rceil$. Require $\abs{v_j}>a$ at distances $1$ through $2R_0$ from the segment. This costs a factor at least $(1-2Ma)^{4R_0d+8R_0^2+4R_0}$.
+\step{2}{2} Norm bounds on the deletion balls.
+\pf Delete shell $R_0$ successively in the squared resolvent. In the radius $R_0-2$ ball of a deletion site the local inverse has norm at most $2/a$. Its boundary-to-neighbour part costs an additional $(4h/a)^{R_0-3}$ by Neumann expansion. Reconnecting adds at most $8h(4h/a)^{R_0-3}/(a\gamma)\le2/a$, using $\log(a/(4h))>.9\ell$.
+\step{2}{3} The Schur shift is bounded by $\beta$.
+\pf Thus the Schur shift $\zeta$ obeys $\abs\zeta\le\beta=\gamma+16h^2/a$.
+\step{2}{4} Cost of each deletion.
+\pf In $\abs{vG'_{0d}+c}^2/\abs{v-\zeta}^2$ replace the denominator by $(\abs v+\beta)^2$; the cross term integrates to zero under the even conditional density. The retained quadratic term costs at most the factor loss $(1+\beta/a)^{-2}$ per deletion, with $2d+4R_0$ deletions.
+\step{2}{5} Infinite exterior.
+\pf This argument works directly with infinite exterior by the positive-width resolvent norm. The remaining endpoint entry is that of the finite island.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{3} Heights, potentials and the Jacobian.
+\step{2}{1} Sea corrections and the resolvent identity.
+\pf Let $\Sigma(z)$ be the island segment Schur matrix after eliminating the rest. The sea corrections obey $\chi_k=(32h^2/a)(4h/a)^k$ in absolute value at axial displacement $k$, for $z=0,\ii\gamma$, since a bypass takes at least $k+2$ hops. The resolvent identity gives $\norm{\Sigma(\ii\gamma)-\Sigma(0)}\le\gamma(1+64h^2/a^2)\le2\gamma$.
+\step{2}{2} The height parametrization and the potentials.
+\pf Put $n=d+1$, $y_0=0$, and integrate $y_1,\ldots,y_n$ over \emph{all} successive edges of $K_\tau$. Assign $u_0=1$, $u_i=\pm\ee^{-Dy_i}$. Determine the physical potentials by $\Sigma(0)u=hu_ne_d$, where the vector on the left ends at $d$. Ratios over $k$ sites are at most $\ee^{kD}$; thus $\abs{v_i}\le2h\ee^D+\chi_0+2\sum_{k\ge1}\chi_k\ee^{kD}\le3\ee^{-4\sqrt\ell}$.
+\step{2}{3} The endpoint cofactor.
+\pf For either energy the endpoint cofactor is at least $h^d(1-\epsilon)^d$ in modulus. Indeed dividing its minor by $h$ and scaling entries by $q^{j-1-i}$ for original row $i$, column $j$, with $q=\ee^{\ell-2\sqrt\ell}$, leaves minus identity with row and column error sums at most $(3\ee^{-4\sqrt\ell}+\gamma+3\chi_0)/(hq)+q^{-2}\le\epsilon$. Here $4hq/a<1/2$.
+\step{2}{4} Uniqueness of the amplitudes and the Jacobian.
+\pf The cofactor gives uniqueness for the first $d$ equations with $u_0=1$, and the last fixes $u_n$. Differentiating all equations and expanding in the $\dd u_n$ column gives the log-modulus Jacobian $h\,\abs{\cof_{0d}\Sigma(0)}\,\abs{u_n}$, with $\abs{u_n}\ge\ee^{-D\Xi}$. Each sign sheet counts once.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} (\nref{b-walk}.) The determinant bound at the required width.
+\step{2}{1} The congruence and the normalization of the form.
+\pf Put $U=\diag(u_0,\ldots,u_d)$, $C_{ii}=h\abs{u_iu_{i+1}}$, and let $L_0$ take forward differences with anchored final entry. In the coordinates $S=UL_0^{-1}C^{-1/2}$, $S^t\Sigma(0)S$ has norm at most $1+\epsilon$. The row sums of $U\Sigma(0)U$ vanish except the terminal $hu_du_n$; the nearest-edge form is a diagonal sign matrix after normalization. A bypass of $k$ bonds costs a relative form error bounded after summing by $\sum_{k\ge1}k^2\chi_k\ee^{(k-1)D}/h<\epsilon$ (telescope differences, then count at most $k$ edges spanning any bond for that length).
+\step{2}{2} The adjacent sum.
+\pf Crucially, $\norm U\le1$ and $\norm{C^{-1/2}}\le h^{-1/2}\ee^{D\tau/2}$ by the \emph{adjacent sum}, even if a single height exceeds $\tau/2$.
+\step{2}{3} Singular values of the difference.
+\pf The singular values of $L_0^{-1}$ are at most $2n/j$ in decreasing order, by diagonalizing the free/anchored difference Laplacian. The product inequality $s_{2j-1}(AB)\le s_j(A)s_j(B)$ gives $s_j(S^t[\Sigma(\ii\gamma)-\Sigma(0)]S)\le g(n/j)^2$ with $g=32\gamma\ee^{D\tau}/h=64\ee^{-4\tau\sqrt\ell}$.
+\step{2}{4} The determinant.
+\pf Since $\int_0^\infty\log(1+g/x^2)\,\dd x=\pi\sqrt g$, the absolute normalized determinant is at most $\exp[n(\epsilon+\pi\sqrt g)]$. Undoing the change costs $\abs{\det S}^{-2}=h^n\abs{u_n}\le h^n$. This checks the determinant argument at the required width.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} Assembly: parts (b) and (c).
+\pf Multiply the squared cofactor and determinant bound, the Jacobian, the strip and deletion factors, and the density lower bound $[M\ee^{-5\ee^{-8\sqrt\ell}}]^n$. The $2^n$ signs and height volume $(2D)^n(K_\tau^n\mathbf 1)(0)$ give the full transfer eigenvalue by \nref{t-kernel}, step 4. The resulting lower spatial base is at least the right side of (1). Factors independent of $d$ drop from the root. The negative log of the multiplier of $\base\lambda(\tau)$ is at most $8/\sqrt\ell+16R_0Ma+4\beta/a+5\ee^{-8\sqrt\ell}+8\epsilon+2\pi\sqrt g<\ell^{-1/4}$ under the threshold. Neither the shell nor the shape of the walk is chosen after seeing the exterior. Part (c) is the negative logarithm of (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The referee recomputed the width, the Jacobian and the six losses by hand (REVIEW11 \S2): the strip contains $4R_0d+8R_0^2+4R_0$ detuned sites; $4h(4h/a)^{R_0-3}/\gamma<1$ uniformly since $\log(4h/\gamma)=\tau\ell+\log2$ and $\log(a/(4h))>.9\ell$; $4he^D/a=4e^{-3\sqrt\ell}$; the two geometric sea ratios are $4hq/a<1/2$ and $4h/(aq)<1/2$; the six losses are bounded by $8/\sqrt\ell$, $16R_0Ma$, $4\gamma/a+64h^2/a^2$, $5\ee^{-8\sqrt\ell}$, $8\epsilon$ and $16\pi\ee^{-2\tau\sqrt\ell}$ (uniformly $2\tau\ge\tau_-$ and $1/\tau<B$, so that their sum is below $\ell^{-1/4}$). This is a hand verification of inequalities, not a computation.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The bound is at fixed disorder $h$ satisfying the threshold, as $d\to\infty$; it is a lower bound on $Q^{\mathrm A}_d(\eta)$ at one positive width $\eta$. The estimate in (a) is at width $\gamma=2\eta$ in the resolvent and $\eta$ in the Abel average, as stated. The exterior is the infinite lattice.
+\end{remark}

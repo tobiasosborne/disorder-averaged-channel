@@ -1,0 +1,42 @@
+\nodehead{g-marked}{Exact marked-state identity and endpoint measure}{accepted}{\nref{l-axial}, \nref{s-distance}, \nref{c-endpoint}, \nref{c-resolution}, dictionary}
+\units{both: energies $E$, gaps and the cavity resolvent are in $\sigma$-units (the operator is $\widetilde H$); the window length enters through the dimensionless time $\sigma T$}
+\provenance{REPORT7 \S1, items 1 and 2, displays (2) and (3), lines 31--44}{REVIEW7, table row ``\S1, marked law, identities and companion test'': correct as written; \S2 ``\S1.1--2, lines 33--44''}{none specific to this node; the independent 64{,}000-strip diagonalization of REPORT7 \S6.2 agrees with the marked sampler (see \nref{g-strip})}
+\begin{statement}
+Work in $\sigma$-units. On a finite patch let $(E_j,u_j)$ be the eigenvalues and real orthonormal eigenvectors of $\widetilde H$, let $o$ be the launch site, $x\ne o$ a landing site, $b_j=u_j(o)u_j(x)$, and $\Pi=\E\sum_j b_j^2$ (the plateau $\Pi_{xo}$). Assume $\Pi>0$. Let $\nu$ be the probability law on a potential $v$ and a marked eigenpair $j$ given by
+\[
+ \dd\nu=\Pi^{-1}\,\dd\Prob(v)\sum_j b_j^2\,\delta_j .
+\]
+The two windows are the ordinary window on $[0,T]$, with kernel $K_C(s)=\sin(s)/s$, and the Abel window $T^{-1}\ee^{-t/T}\dd t$, with kernel $K_A(s)=1/(1+s^2)$. Let $p^K_T(x)$ be the population at $x$ averaged over the window with kernel $K$.
+
+\smallskip\noindent(a) For every $h$ and every distance $d$, with $K\in\{K_C,K_A\}$,
+\[
+ \frac{p^K_T(x)}{\Pi}=\E_\nu\Bigl[1+\sum_{k\ne j}\frac{b_k}{b_j}\,K\bigl(\sigma T\,(E_k-E_j)\bigr)\Bigr].\tag{1}
+\]
+For a site set, the same identity holds with the mixture over landings in which each landing has probability proportional to its plateau. On the pure-point infinite lattice the same spectral sum holds, using the full eigenspace projectors if necessary; absolute summability of the unnormalized double sum follows from $\sum_j\abs{b_j}\le1$ for each landing.
+
+\smallskip\noindent(b) Delete the two endpoints $o,x$ from the patch. Put $G=(H_D/\sigma-E)^{-1}$ for the resolvent of the deleted patch, $B_i=hA_{Di}$, $w_i=GB_i$, $a_i=B_i^Tw_i$, $g=hA_{ox}+B_o^Tw_x$, and $D(r)=1+r^2+\norm{w_o+rw_x}^2$. The unnormalized measure in (1) is
+\[
+ \dd\mu=\dd\Prob_D\,\dd E\,\dd r\;
+ \abs{g}\,\rho(E+a_o+gr)\,\rho(E+a_x+g/r)\,/\,D(r).\tag{2}
+\]
+Here $\Prob_D$ is the law of the potentials on the deleted patch, the two endpoint potentials are reconstructed from the two density arguments, and the marked state is $(1,r,w_o+rw_x)/\sqrt{D(r)}$.
+
+\smallskip\noindent(c) In infinite volume a positive energy-width alternative is $\eta\int\E\abs{G^{\rm full}_{xo}(E+\ii\eta)}^2\dd E/\pi$ with $\eta=1/(2\sigma T)$ for the Abel window.
+\end{statement}
+\begin{proof}
+\step{1}{1} Identity (1) holds on a finite patch.
+\pf It follows by expanding the squared amplitude before averaging (the report cites REPORT5 \S1, \nref{l-axial}).
+\step{1}{2} The same spectral sum holds for a site set and on the pure-point infinite lattice.
+\pf A site set uses the mixture over landings proportional to their plateaux. The same spectral sum holds on the pure-point infinite lattice using the full eigenspace projectors if necessary. Absolute summability of the unnormalized double sum follows from $\sum_j\abs{b_j}\le1$ for each landing. For the region one may first take finite volume or sum nonnegative time probabilities.
+\step{1}{3} The measure (2) is the unnormalized measure in (1).
+\pf These identities follow by spectral averaging at the root and changing the remaining endpoint potential to $r$. They use the full cavity. The report cites for this item REPORT2 (10), that is \nref{s-distance} (1), and REPORT6 (4)--(7a), that is \nref{c-endpoint} (3)--(5) and \nref{c-resolution} (1)--(3).
+\step{1}{4} The positive-width formula.
+\pf This is the stated alternative; the report gives no further argument for it, and the referee's justification of $\eta=1/(2\sigma T)$ is recorded in the remark below.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Formula (1) is understood where $\Pi>0$ (REVIEW7 \S2). The report's sources for this node are REPORT5 \S1 (\nref{l-axial}), \nref{s-distance} (1) and, for REPORT6 (4)--(7a), \nref{c-endpoint} (3)--(5) and \nref{c-resolution} (1)--(3); the spectral averaging named in the report is \nref{in-averaging}.
+
+\emph{Referee detail.} REVIEW7 \S2 adds, without changing the statement: positivity of $\Pi$ on a connected patch with positive hopping (the first nonzero hopping coefficient between the endpoints gives a nonzero endpoint weight); terms with $b_j=0$ have zero mark weight; summing the real cross terms and averaging gives the sinc or Abel kernel; for each landing the sum of absolute amplitudes is at most one by Cauchy--Schwarz on the endpoint masses; for a site set one first evaluates each landing, then sums the nonnegative population and reweights the landing probabilities by their plateaux; the endpoint substitutions in (2) have Jacobians $\dd v_o/\dd E=D(r)$ at fixed other potentials and $\abs{\dd v_x/\dd r}=\abs{g}/r^2$ at fixed marked energy, and in the first substitution $b_j^2=r^2/D(r)^2$, so that the spectral-averaging and ratio factors give precisely $\abs{g}/D(r)$; and $\eta=1/(2\sigma T)$ because the squared exponential damping of the time amplitude is $\ee^{-2\eta s}$ in dimensionless time.
+\end{remark}

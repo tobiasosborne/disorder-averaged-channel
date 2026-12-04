@@ -1,0 +1,47 @@
+\nodehead{c-mellin}{Mellin residue and half-propagator representation of the logarithm}{accepted}{\nref{c-log}, \nref{c-resolution}, \nref{c-blowup}, \nref{s-coefficient}, dictionary}
+\units{$\sigma$-units; the proper times $\omega_\pm$ are in the blown-up units of \nref{c-blowup}}
+\provenance{REPORT6 \S5, steps 3 and 4, display (10) (lines 185 to 193); summary line 21}{REVIEW6, table row ``\S5.3--4, (10) and the static bridge domain'': ``Correct as written''; \S2, line 68. Table row ``\S5.4 and \S7.2--4, higher-distance windows'': ``Unproved''}{none recorded}
+\begin{statement}
+Work in $\sigma$-units. Let $\rho$ be the standard Gaussian density.
+
+\emph{(a) Mellin residue.} For fixed real $E$ and complex $z$ with $\re z>0$,
+\[
+ \int_0^1u^{z-1}\bigl[\rho(E+u)+\rho(E-u)\bigr]\,\dd u=\frac{2\rho(E)}{z}+O_E(1)\qquad(z\to0).
+\]
+Within the detuning interval of \nref{c-log}, the hard edges $h$ and $U$ expose this residue as $2\rho(E)\log(U/h)$.
+
+\emph{(b) Proper-time representation.} For the auxiliary soft regulator $\delta>0$ and real $p$,
+\[
+ \frac1{\sqrt{p^2+\delta^2}}=\frac1\pi\int_0^\infty\!\!\int_0^\infty
+ \frac{\ee^{-\delta(\omega_++\omega_-)-\ii p(\omega_+-\omega_-)}}{\sqrt{\omega_+\omega_-}}\,\dd\omega_+\,\dd\omega_- . \tag{1}
+\]
+Put $\bar\omega=(\omega_++\omega_-)/2$ and $\Delta_\omega=\omega_+-\omega_-$ (Jacobian of $(\omega_+,\omega_-)\mapsto(\bar\omega,\Delta_\omega)$ equal to one). Averaging the bare detuning $p=v-E$ over the standard Gaussian $v$ gives $\ee^{\ii E\Delta_\omega-\Delta_\omega^2/2}$, and at $\bar\omega\gg1$ the $\Delta_\omega$-integral with weight $1/(\pi\sqrt{\bar\omega^2-\Delta_\omega^2/4})$ equals
+\[
+ \frac{2\rho(E)}{\bar\omega}+O_E(\bar\omega^{-3}).
+\]
+Hence the logarithm can be represented as $\int\dd\bar\omega/\bar\omega$ at the large-radius end of the blow-up. The inverse square-root weights are the half propagator power on each branch for the modulus of a virtual propagator; both half-Gamma weights are necessary.
+
+\emph{(c) Interpretation.} The formula for one dressed pivot uses the shifted conditional density; \nref{c-log} proves that its shift and the sea norm have the required limits in the contributing interval. The auxiliary $\delta$ smooths a single-pivot modulus. The physical upper detuning cutoff comes from the resolution bound \nref{c-resolution} (1) (see the remark \emph{Repair} of \nref{c-log}). The effective logarithmic measure satisfies the elementary dilation identity $\int_h^U(p\,\partial_pf)\,\dd p/p=f(U)-f(h)$, whose boundary terms explicitly retain the two cutoffs. Bare smooth cone tests have neither the half-propagator weight nor this logarithmic integral.
+
+\emph{(d) More than one intermediate (static count).} At fixed distance $d$ and on the plateau, successive depleted pivots $p_j=\pm h^{t_j}$ have triangular Jacobian one in the original potentials. Their differentials times the shortest coupling $h^d/\abs{\prod p_j}$ give $h^d\log^{d-1}(1/h)\prod\dd t_j$. The admissible logarithmic domain is cut down by the endpoint shifts and the norms of reconstructed eigenvectors; the bridge-volume coefficient $C_d$ of \nref{s-coefficient} (1) includes these restrictions. Thus a Cartesian count of independent cone tips would give the wrong coefficient in general. For $d=2$, (3) of \nref{c-log} supplies the shrinking upper detuning limit as well as the plateau coefficient.
+\end{statement}
+\begin{proof}
+\step{1}{1} The Mellin residue (a).
+\pf In the interval of \nref{c-log} the modulus of the intermediate resolvent multiplies the endpoint measure; its local Mellin integral is the one displayed in (a), equal to $2\rho(E)/z+O_E(1)$ near $z=0$, and the hard edges $h$ and $U$ expose the residue as $2\rho(E)\log(U/h)$ (REPORT6 \S5.3; the Mellin residue is $2\rho(E)$, REVIEW6, line 68).
+\step{1}{2} The representation (1).
+\pf Elementary Gamma integrals: $\int_0^\infty\ee^{-(\delta\pm\ii p)\omega}\omega^{-1/2}\dd\omega=\Gamma(1/2)(\delta\pm\ii p)^{-1/2}$, and the product of the two factors is $\pi/\sqrt{p^2+\delta^2}$. The $\omega_\pm$ are in the blown-up units of \nref{c-blowup} (1). The inverse square-root weights arise because one takes half a propagator power on each branch for the modulus.
+\step{1}{3} The Gaussian average and the large-radius asymptotics.
+\pf Averaging the bare $p=v-E$ gives $\ee^{\ii E\Delta_\omega-\Delta_\omega^2/2}$ in $\Delta_\omega=\omega_+-\omega_-$. In $(\bar\omega,\Delta_\omega)$ the Jacobian has absolute value one. At $\bar\omega=(\omega_++\omega_-)/2\gg1$ the $\Delta_\omega$-integral with weight $1/(\pi\sqrt{\bar\omega^2-\Delta_\omega^2/4})$ is $2\rho(E)/\bar\omega+O_E(\bar\omega^{-3})$: to see the error, expand on $\abs{\Delta_\omega}\le\bar\omega$ and bound the integrable endpoint singularities on $\bar\omega<\abs{\Delta_\omega}\le2\bar\omega$ by the Gaussian tail (the Gaussian Fourier integral gives $2\rho(E)/\bar\omega$, Taylor expansion on $\abs{\Delta_\omega}\le\bar\omega$ and the Gaussian bound near the two square-root edges give $O_E(\bar\omega^{-3})$; REVIEW6, line 68).
+\step{1}{4} Representation as $\int\dd\bar\omega/\bar\omega$ and the cutoffs (c).
+\pf The logarithm is $\int\dd\bar\omega/\bar\omega$ at the large-radius end of the blow-up, after taking the modulus of a virtual propagator; the radial logarithm concerns the modulus of the eliminated propagator (REVIEW6, line 68). The formula for one dressed pivot uses the shifted conditional density, and \nref{c-log} proves that its shift and sea norm have the required limits in the contributing interval. The auxiliary $\delta$ smooths a single-pivot modulus; the physical upper detuning cutoff comes from \nref{c-resolution} (1). The dilation identity is $\int_h^U(p\,\partial_pf)\,\dd p/p=\int_h^U\partial_pf\,\dd p=f(U)-f(h)$.
+\step{1}{5} The static count (d).
+\pf REPORT2 \S5.1 proves the triangular pivot change and the static bridge coefficient with both endpoint injection constraints (REVIEW6, line 68). At fixed distance $d$ on the plateau the successive depleted pivots have triangular Jacobian one in the original potentials; their differentials times the shortest coupling give $h^d\log^{d-1}(1/h)\prod\dd t_j$; the admissible domain is cut down by the endpoint shifts and the norms of reconstructed eigenvectors, which $C_d$ of \nref{s-coefficient} (1) includes.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The report states, and the referee marks ``Unproved'' (REVIEW6, table row on \S5.4 and \S7.2--4; \S2, line 68: ``The higher-distance time cutoff remains conjectural''), that at $d>2$ a time-dependent logarithmic domain should also test the \emph{combined normalised hopping} against $\eta$, and that a simple rule replacing every logarithm by the same time logarithm is unproved. This is not part of the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The static count (d) is the report's label P/D: it rests on the refereed REPORT2 \S5.1. Part (b) and (a) are the report's label D. Nothing here is a time statement beyond $d=2$.
+\end{remark}

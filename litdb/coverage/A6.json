@@ -1,0 +1,623 @@
+{
+ "files": [
+  "raw/S12_many_body.json",
+  "raw2/G1_escape_problem.json",
+  "raw2/G2_rmt_free_probability.json"
+ ],
+ "coverage": [
+  {
+   "id": "s12-full-ed-sampling",
+   "status": "tried",
+   "by": [
+    "M02"
+   ],
+   "reason": "Full ED of finite boxes with sampling, all t and t=inf, is exactly M02 (single-particle case)."
+  },
+  {
+   "id": "s12-shift-invert",
+   "status": "tried",
+   "by": [
+    "M02"
+   ],
+   "reason": "For one particle the L^2 x L^2 matrix is fully diagonalisable (M02, L up to 24); shift-invert/POLFED only adds interior-state targeting that is unnecessary here; diagonal-ensemble t=inf done."
+  },
+  {
+   "id": "s12-krylov-chebyshev",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M03"
+   ],
+   "reason": "Chebyshev/Krylov propagation per sample with sample averaging is the core of M01 and M03."
+  },
+  {
+   "id": "s12-typicality",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random-vector trace estimator replaces a trace over Hilbert space; here the initial state is a single site and the only averaging is over disorder, so there is no trace to estimate."
+  },
+  {
+   "id": "s12-tdmrg-tebd",
+   "status": "tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "MPS/TEBD-type compression of the single-particle state or the disorder-enlarged state was examined in M20 (entanglement growth across disorder/space cuts); no 1D-chain structure to exploit in 2D."
+  },
+  {
+   "id": "s12-tdvp",
+   "status": "partly-tried",
+   "by": [
+    "M20"
+   ],
+   "reason": "M20 covers tensor-train/low-rank compression, but projector-splitting TDVP (norm-conserving fixed-rank integrator) as the time stepper was not specifically run. Unlikely to give error control (projection error unbounded).",
+   "priority": "low"
+  },
+  {
+   "id": "s12-tdmrg-2d-mbl",
+   "status": "context",
+   "by": [],
+   "reason": "Study of delocalisation in quasi-2D interacting systems; supplies no method for non-interacting 2D Anderson."
+  },
+  {
+   "id": "s12-ancilla-infinite",
+   "status": "tried",
+   "by": [
+    "M09",
+    "M20"
+   ],
+   "reason": "Ancilla/purification representation of the disorder average is the Paredes-Verstraete-Cirac construction identified with augmented space in M09, with compression in M20."
+  },
+  {
+   "id": "s12-nlce",
+   "status": "tried",
+   "by": [
+    "M14"
+   ],
+   "reason": "Numerical linked-cluster expansion to 4 sites and nested finite squares done in M14."
+  },
+  {
+   "id": "s12-lieb-robinson-truncation",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M11"
+   ],
+   "reason": "Lieb-Robinson light-cone truncation is used in M11 (bounds) and M01 (exact-locality propagation without finite-volume error)."
+  },
+  {
+   "id": "s12-enss-sirker-lightcone",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M11"
+   ],
+   "reason": "Light-cone restriction of the evolved region is the exact-locality device of M01 plus LR bounds of M11; the DMRG-truncation part is 1D only."
+  },
+  {
+   "id": "s12-heisenberg-mpo-dbf",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Operator-space MPO with density-matrix truncation relies on 1D operator entanglement structure; for one particle the Heisenberg operator P_out(t) is a plain single-particle matrix and the 2D disorder-average requires the enlarged space treated in M20."
+  },
+  {
+   "id": "s12-dissipation-assisted",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Pauli-string weight damping is a many-body (qubit operator) device; single-particle sector has no operator-weight hierarchy to truncate."
+  },
+  {
+   "id": "s12-pauli-propagation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Sparse Pauli dynamics targets many-qubit circuits; single-particle Anderson dynamics lives in the one-excitation sector."
+  },
+  {
+   "id": "s12-twa",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "For quadratic H, truncated Wigner is exact and reduces to exact single-particle propagation sampled over disorder (= M01); no semiclassical gain."
+  },
+  {
+   "id": "s12-hartree-fock",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field decoupling of interactions; at U=0 it is trivial."
+  },
+  {
+   "id": "s12-kadanoff-baym",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Second-Born Kadanoff-Baym needs interactions; at U=0 it reduces to SCBA/CPA already in M06/M13."
+  },
+  {
+   "id": "s12-neq-dmft",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M16"
+   ],
+   "reason": "At U=0 the disordered nonequilibrium DMFT is CPA (M06) / statistical DMFT (M16)."
+  },
+  {
+   "id": "s12-influence-matrix",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Space-time duality fixed point for 1D random-field brickwork/Floquet circuits; no analogue for static 2D single-particle Hamiltonian."
+  },
+  {
+   "id": "s12-nqs",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Neural-network ansatz for the disorder-enlarged state (or per-sample wavefunction) evolved by TDVP/infidelity minimisation was not tried (M20 covers only TT/low-rank). Expected to give no certified error, so unlikely to change the picture.",
+   "priority": "low"
+  },
+  {
+   "id": "s12-experiments-analog",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experiment, not a computation."
+  },
+  {
+   "id": "s12-liom-phenomenology",
+   "status": "context",
+   "by": [],
+   "reason": "Phenomenology of l-bits; for Anderson it restates exponentially localised eigenfunctions and static t=inf limit."
+  },
+  {
+   "id": "s12-kim-chandran-abanin",
+   "status": "context",
+   "by": [],
+   "reason": "Log light cone from LIOMs; for Anderson the rigorous analogue is dynamical localisation (M11)."
+  },
+  {
+   "id": "s12-mbl-stability-debate",
+   "status": "context",
+   "by": [],
+   "reason": "Interacting-MBL finite-size debate; cautionary only."
+  },
+  {
+   "id": "s12-imbrie",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting, 1D, relies on a level-attraction assumption; no content for 2D single-particle."
+  },
+  {
+   "id": "s12-disordered-lr",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Zero-velocity/averaged Lieb-Robinson via dynamical localisation (fractional moment, eigenfunction correlator with explicit constants) is M11's core; 1D-chain results themselves do not transfer."
+  },
+  {
+   "id": "s12-free-fermion-averaged",
+   "status": "context",
+   "by": [],
+   "reason": "Mapping of XX/TFIM chains to 1D single-particle Anderson; the single-particle methods are exactly what M01-M22 cover."
+  },
+  {
+   "id": "s12-syk",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "All-to-all random interactions, large-N melonic solution; not a lattice single-particle problem."
+  },
+  {
+   "id": "s12-quantum-glass-dynamics",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Infinite-range interacting spin glass; mean-field only."
+  },
+  {
+   "id": "s12-disorder-free-localisation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Gauge-theory sector superposition; the Bernoulli disorder variant is already in M09 but this entry needs gauge structure."
+  },
+  {
+   "id": "s12-random-floquet-circuits",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-periodic random many-body circuits, not static Hamiltonian disorder."
+  },
+  {
+   "id": "s12-sff",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Spectral form factor E|Tr e^{-iHt}|^2 is a different (global, many-level) quantity from the local escape probability."
+  },
+  {
+   "id": "s12-griffiths-subdiffusion",
+   "status": "context",
+   "by": [],
+   "reason": "Rare-region subdiffusion on the ergodic side of MBL; interacting."
+  },
+  {
+   "id": "s12-vosk-potter-rg",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Phenomenological RG for the interacting MBL transition."
+  },
+  {
+   "id": "s12-keldysh-perturbative-mbl",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Perturbation theory in interactions over localised orbitals; no interactions here."
+  },
+  {
+   "id": "s12-elgart-klein-slow",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting random XXZ chain in the droplet spectrum, 1D."
+  },
+  {
+   "id": "s12-lmbl-eigenstate-mps",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "MPS eigenstate representability for MBL chains; 1D, interacting."
+  },
+  {
+   "id": "s12-statistical-error-sampling",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M10"
+   ],
+   "reason": "Hoeffding/empirical-Bernstein sample-size bounds are exactly the error control in M01 and M10."
+  },
+  {
+   "id": "s12-self-averaging",
+   "status": "context",
+   "by": [],
+   "reason": "Discusses sample-to-sample fluctuations; knowledge only (variance reduction handled in M10)."
+  },
+  {
+   "id": "s12-loschmidt-return",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M02"
+   ],
+   "reason": "Averaged return probability uses the same propagation/ED machinery as the escape probability."
+  },
+  {
+   "id": "s12-dmrg-xxz-chebyshev-kpm",
+   "status": "tried",
+   "by": [
+    "M03",
+    "M20"
+   ],
+   "reason": "Chebyshev/KPM spectral expansion is in M03; its MPS variant relies on 1D bond structure."
+  },
+  {
+   "id": "s12-avalanche-theory",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Thermal bubbles in interacting systems; non-interacting 2D has none."
+  },
+  {
+   "id": "s12-yin-eigenstate-localization",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Rigorous eigenstate localisation for a different many-body system class; no constants for 2D Anderson."
+  },
+  {
+   "id": "s12-provable-hamiltonian-simulation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Quantum algorithm (gate complexity); needs quantum hardware to realise; recorded as analysed not simulated."
+  },
+  {
+   "id": "g1-miller-survival-disordered-cavity",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Zero-dimensional sigma-model cavity with leads, metallic regime and Heisenberg-time structure; no spatial lattice or interior release. Spatial sigma model of the benchmark is M13."
+  },
+  {
+   "id": "g1-dhar-survival-detection-nonhermitian",
+   "status": "context",
+   "by": [],
+   "reason": "Survival under repeated detection is a measured, non-unitary quantity; the absorbing-site non-Hermitian trick is a different observable (first passage), though absorbing boundary Green functions appear in M03."
+  },
+  {
+   "id": "g1-friedman-first-detection",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "First-detection statistics under stroboscopic measurement is nonlinear in the channel; not the unmonitored projector probability."
+  },
+  {
+   "id": "g1-thiel-dark-states-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Total detection probability under monitoring; different observable and per-sample eigenstate formula only."
+  },
+  {
+   "id": "g1-ketzmerick-correlation-dimension-dynamics",
+   "status": "context",
+   "by": [],
+   "reason": "Exponent-level theorem for time-averaged return; in the pure-point (localised) regime the exponent is trivial and gives no quantitative bound."
+  },
+  {
+   "id": "g1-huckestein-schweitzer-d2-return",
+   "status": "context",
+   "by": [],
+   "reason": "Critical-point scaling t^{-D2/d}; the 2D orthogonal Anderson model has no mobility edge at generic energies, so contrast only."
+  },
+  {
+   "id": "g1-mott-formula-rigorous",
+   "status": "context",
+   "by": [],
+   "reason": "Bound on ac-conductivity (current-current Kubo measure) in the localised phase; no density/escape version exists, so nothing directly evaluable. Template for M22/M11."
+  },
+  {
+   "id": "g1-mott-hybridization-heuristic",
+   "status": "tried",
+   "by": [
+    "M22",
+    "M14"
+   ],
+   "reason": "Resonance-pair hybridisation asymptotics for the late-time approach is M22's Mott-resonance item (planned) and M14's resonant-pair theory."
+  },
+  {
+   "id": "g1-altland-kicked-rotor-return",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M13"
+   ],
+   "reason": "Diffusive return probability plus weak-localisation correction is the ladder+Cooperon (M06) and sigma-model one-loop (M13) calculation."
+  },
+  {
+   "id": "g1-visuri-impurity-return-localization-length",
+   "status": "tried",
+   "by": [
+    "M02"
+   ],
+   "reason": "Long-time return value from eigenstate extents is the diagonal ensemble / eigenfunction correlator computed by ED in M02."
+  },
+  {
+   "id": "g1-mu-lemarie-2d-wavepacket-kpz",
+   "status": "tried",
+   "by": [
+    "M01",
+    "M03"
+   ],
+   "reason": "Direct wave-packet propagation on large 2D lattices is M01/M03; the box-outside probability is the benchmark itself."
+  },
+  {
+   "id": "g1-shamailov-2d-landscape-expansion",
+   "status": "tried",
+   "by": [
+    "M02",
+    "M03"
+   ],
+   "reason": "ED and time-dependent expansion simulations are M02/M03 (the landscape estimate itself is a continuum xi proxy, not run)."
+  },
+  {
+   "id": "g1-kuhn-delande-2d-speckle-diffusion",
+   "status": "context",
+   "by": [],
+   "reason": "Continuum speckle Boltzmann D and xi numbers; the lattice analogue (Boltzmann) is M07; supplies calibration only."
+  },
+  {
+   "id": "g1-lattice-2d-xi-and-D-numbers",
+   "status": "tried",
+   "by": [
+    "M12"
+   ],
+   "reason": "Transfer-matrix localisation lengths and finite-size scaling are M12; D from MSD is M07/M01."
+  },
+  {
+   "id": "g1-poepperl-memory-power-law-tails",
+   "status": "context",
+   "by": [],
+   "reason": "Form of the diffusive long-time tail; the averaged diffuson tail is already produced by the ladder in M06 and diffusion in M07."
+  },
+  {
+   "id": "g1-szoldra-correlation-function-difference",
+   "status": "tried",
+   "by": [
+    "M02",
+    "M10"
+   ],
+   "reason": "Comparing full vs restricted system dynamics is the finite-size/boundary-condition study of M02 and the box-size hierarchy of M10."
+  },
+  {
+   "id": "g1-janis-localization-time",
+   "status": "partly-tried",
+   "by": [
+    "M12"
+   ],
+   "reason": "M12 covers Vollhardt-Wolfle self-consistent theory; Janis's parquet-type self-consistency with a localisation time is a different closure that could predict the saturation time. Uncontrolled approximation, unlikely to alter the picture.",
+   "priority": "low"
+  },
+  {
+   "id": "g1-disordered-quantum-walk-return-diagnostics",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Coined discrete-time quantum walks are Floquet/unitary-step models, not the static Hamiltonian TB model; also no calculation specific to the benchmark."
+  },
+  {
+   "id": "g1-dwell-time-ambiguity",
+   "status": "context",
+   "by": [],
+   "reason": "Definitional discussion; escape is unambiguously the projector expectation."
+  },
+  {
+   "id": "g1-nonlinear-2d-subdiffusion-contrast",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Nonlinear waves; the benchmark is linear."
+  },
+  {
+   "id": "g1-pure-point-time-average-constant",
+   "status": "tried",
+   "by": [
+    "M02",
+    "M22"
+   ],
+   "reason": "RAGE/diagonal-ensemble t=inf value is computed in M02 and its finite-size extrapolation is M22."
+  },
+  {
+   "id": "g2-neu-speicher-free-anderson",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "M06 states its CPA+ladder is the exact solution of the free-probability (Neu-Speicher) model."
+  },
+  {
+   "id": "g2-cpa-free-prob-dos-error",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M04"
+   ],
+   "reason": "Free convolution of hopping and disorder is the CPA/free-Anderson DOS (M06); the moment-based error comparison is available from M04's exact moments."
+  },
+  {
+   "id": "g2-subordination-rates",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Rates require Haar-generic relative position of A and B; hopping and diagonal disorder on Z^2 are not in generic position and have localisation, so no error transfer."
+  },
+  {
+   "id": "g2-operator-valued-mde",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M13"
+   ],
+   "reason": "Operator-valued semicircular with diagonal variance profile gives a SCBA-type equation, dominated by CPA (M06) and the SCBA saddle (M13); band/block cases are mean-field."
+  },
+  {
+   "id": "g2-second-order-freeness",
+   "status": "context",
+   "by": [],
+   "reason": "Free analogue of diffuson/Cooperon fluctuations in unitarily invariant surrogates; ladder/Cooperon already in M06; nothing to run for Z^2."
+  },
+  {
+   "id": "g2-local-laws-deformed",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field Wigner plus diagonal potential; no short-range hopping structure, delocalised only."
+  },
+  {
+   "id": "g2-cusp-and-slow-decay-local-laws",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field random matrices with variance profile; no lattice locality."
+  },
+  {
+   "id": "g2-ceh-eth-wigner",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Wigner mean-field ETH, equilibrium value only; Anderson has no ETH."
+  },
+  {
+   "id": "g2-ceh-thermalisation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field Wigner delocalised surrogate; template only, but no spatial structure."
+  },
+  {
+   "id": "g2-prethermalization",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Rosenzweig-Porter/deformed Wigner mean-field; weak-coupling rate structure covered by Boltzmann in M07 for the lattice."
+  },
+  {
+   "id": "g2-loschmidt-echo",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Two-Hamiltonian echo for deformed Wigner matrices; mean-field."
+  },
+  {
+   "id": "g2-otoc-wigner",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Four-point OTOC for Wigner matrices; mean-field, different quantity."
+  },
+  {
+   "id": "g2-ceh-sff",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Spectral form factor for Wigner-type ensembles; mean-field, non-spatial."
+  },
+  {
+   "id": "g2-eth-edge-anomalous",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "ETH at edges/cusps of mean-field matrices."
+  },
+  {
+   "id": "g2-typicality-block-band",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Macro-block random band matrices, mean-field within blocks, delocalised; no Anderson localisation."
+  },
+  {
+   "id": "g2-eigenvector-moment-flow-dbm",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Universality proof machinery for Wigner matrices; no time-domain output and no localised regime."
+  },
+  {
+   "id": "g2-greens-function-comparison",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Lindeberg replacement could bound the change of P_esc(t) when uniform disorder is swapped for a moment-matched (e.g. Gaussian) law, using third derivatives available from the M09 chaos expansion; gives short-time distribution-dependence only, so unlikely to change the picture.",
+   "priority": "low"
+  },
+  {
+   "id": "g2-clt-linear-statistics",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "CLT for eigenvalue statistics of Wigner/covariance matrices with independent entries; global trace statistic, no lattice."
+  },
+  {
+   "id": "g2-lebowitz-pastur-relaxation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Small system coupled to a random reservoir matrix, mean-field; no lattice or static on-site disorder structure."
+  },
+  {
+   "id": "g2-wegner-orbital",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Large-n Wegner solution coincides with the free/CPA model solved in M06; finite-n localisation theorems are not computational (n=1 is the benchmark itself)."
+  },
+  {
+   "id": "g2-sparse-er-graphs",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Sparse random graphs with tree-like locality; no Z^2 geometry."
+  },
+  {
+   "id": "g2-rrg-delocalisation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random regular graphs / trees; M16 covers Bethe-lattice approximants of Z^2 separately, but these delocalisation theorems need tree structure."
+  },
+  {
+   "id": "g2-levy-matrices",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Heavy-tailed mean-field matrices on a Poisson weighted tree."
+  },
+  {
+   "id": "g2-dos-local-hamiltonians-clt",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Many-body spin-chain DOS CLT; many-body Hilbert space structure."
+  },
+  {
+   "id": "g2-free-cumulants-eth",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Free cumulants for chaotic many-body ETH; Anderson localised phase is not ETH."
+  }
+ ]
+}

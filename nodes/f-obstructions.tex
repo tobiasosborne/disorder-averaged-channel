@@ -1,0 +1,209 @@
+\nodehead{f-obstructions}{Naive hard superconstraint fails; log-concavity fails}{accepted}{\nref{f-measure}, \nref{f-superfield}, \nref{f-stationary}, \nref{f-expansion}, \nref{f-density}, \nref{s-series}, \nref{in-stz}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S8 ``Why a hard superconstraint is insufficient'' items 1--4, display (20); ``Horospherical coordinates, positive measures and a convexity test'' items 1--5, display (21); line 456}{REVIEW3 \S2 (lines 59--63) and table lines 11--13: (20), the null cone, the cone-tip calculation and the failure of the naive hard-constraint reduction at fixed $\sigma/J$ are ``Correct as written''; the general nonexistence of any autonomous large-$b$ constrained model is ``Unproved'' and is not in the statement (remark \emph{Withdrawn}). REVIEW3 \S3 (lines 67--75) and table lines 14--15: the STZ change of variables, signed sectors, (21), the open-square curvature and the direct convexity transfer are ``Correct as written''}{exact rational arithmetic (fraction-free elimination on the rooted $80\times80$ Laplacian) in the report's script, rerun by the referee; see the remark \emph{Check}}
+\begin{statement}
+\textbf{Part I: the hard superconstraint.} Notation of \nref{f-superfield}; $b=\sigma^2t^2$, $a=Jt$.
+
+(a) \emph{Heat-kernel expansion.} On a single independent smooth normal coordinate $\varpi$ let
+$n=\bar\chi_+\chi_+-\bar\chi_-\chi_-$, so $n^3=0$. As a distribution on smooth test functions whose derivatives stay bounded,
+\begin{equation*}
+ \sqrt{b/(2\pi)}\,\ee^{-b(\varpi+n)^2/2}=\ee^{n\partial_\varpi}\Bigl[\delta(\varpi)+{1\over2b}\delta''(\varpi)+O(b^{-2})\Bigr].\tag{1}
+\end{equation*}
+Products use independent normal directions only.
+
+(b) \emph{Cone tip.} Take a smooth compact test superfunction of one site, average its commuting angles, and write its
+saturable terms as $\mathcal F_{00}+\eta_+\mathcal F_{10}+\eta_-\mathcal F_{01}+\eta_+\eta_-\mathcal F_{11}$, $\eta_\pm=\bar\chi_\pm\chi_\pm$,
+each coefficient smooth in $r=\abs{\phi_+}^2$, $r'=\abs{\phi_-}^2$ up to the boundary. With $\varpi=r-r'$, $y=\min(r,r')$,
+$\varpi_\pm=(\pm\varpi)_+$ put
+\begin{equation*}
+ \Psi_{\mathcal F}(\varpi)=\int_0^\infty\mathcal F(y+\varpi_+,y+\varpi_-)\,\dd y,\qquad K_b(\varpi)=\ee^{-b\varpi^2/2},
+\end{equation*}
+and $\Psi_{ij}=\Psi_{\mathcal F_{ij}}$. Then $\Psi'_{\mathcal F}(0+)-\Psi'_{\mathcal F}(0-)=-\mathcal F(0,0)$, and the exact local integral is
+\begin{equation*}
+ \mathcal F_{00}(0,0)+\int_\R K_b(\varpi)B_{\mathcal F}(\varpi)\,\dd\varpi,\qquad
+ B_{\mathcal F}=\Psi_{11}-(\Psi_{01}-\Psi_{10})'-\Psi_{00,\mathrm{reg}}'',
+\end{equation*}
+where ``reg'' takes the ordinary derivatives on the two open half-lines. For fixed smooth tests its first two corrections are
+$\sqrt{\pi/(2b)}[B_{\mathcal F}(0+)+B_{\mathcal F}(0-)]+b^{-1}[B_{\mathcal F}'(0+)-B_{\mathcal F}'(0-)]+O_{\mathcal F}(b^{-3/2})$. The
+unnormalized local factor therefore converges weakly to evaluation of the test body at the empty site. Multiplying it by
+$\sqrt{b/(2\pi)}$ (the naive delta on the null cone) makes it diverge on a test with $\mathcal F_{00}(0,0)\ne0$. Example:
+$\mathcal F_{00}=\ee^{-r-r'}$ gives $\Psi_{00}=\ee^{-\abs\varpi}/2$ and local integral $1-\tfrac12\int K_b(\varpi)\ee^{-\abs\varpi}\,\dd\varpi$.
+
+(c) \emph{Null cone.} In the commuting body the proposed pointwise target is $\{\abs{z_+}=\abs{z_-}\}\subset\C^2$; away from zero it
+has one radius and two angles and at zero a cone tip. The global time fixes the sum of squared radii, leaving the normalized
+simplex and its faces. Its odd thickening in (1) is a distribution on a null cone; it has neither a fixed nonzero pseudo-norm nor a
+fixed matrix orbit $Q^2=I$ that would give a smooth nonlinear sigma-model target. The unmarked fixed-time vacuum mass is zero.
+
+(d) \emph{Fixed $\sigma/J$.} At fixed $\sigma/J$ test functions contain hopping frequencies $a=(J/\sigma)\sqrt b$, so each
+$b^{-j}\partial_\varpi^{2j}$ in (1) acts at order $(J/\sigma)^{2j}$; there is no standalone first $1/b$ correction to the physical
+kernel from (1). On the smooth shared-face interior the correct first normal correction retains the linear phase, with leading tilt
+the finite factor $\exp[-\abs g^2/(2\sigma^2)]$ (\nref{f-stationary}~(6)), and the tangential hopping action still oscillates at
+frequency $t$. A Hubbard--Stratonovich transformation of the onsite squared superdifference restores one real Gaussian potential per
+site. Consequently the normalized hard-constraint reduction fails, ``by that scaling'' (the specified normalization and scaling):
+no autonomous fixed-coupling lattice sigma model is obtained from it.
+
+\textbf{Part II: STZ change of variables and log-concavity.} Let $\Lambda$ be a connected finite patch with $N$ sites,
+$W_{ij}=JA_{ij}$.
+
+(e) \emph{Positive branch.} Let $u_o=1$, $u_i=\ee^{z_i}>0$, $\omega_i=\sum_jW_{ij}u_j/u_i$, $K=\diag\omega-W$. Then $Ku=0$ and
+$\diag(u)K\diag(u)$ is a positive conductance Laplacian. For $\gamma>0$ and $2\beta_i=\omega_i+2\gamma\delta_{io}$, the operator
+$2\beta-W=K+2\gamma|o\rangle\langle o|$ is positive and $(2\beta-W)^{-1}\delta_o=u/(2\gamma)$; so the normalized Green column is exactly
+the positive Anderson eigenvector ray. The rooted tree Jacobian is the same matrix-tree calculation up to the extra variable: STZ
+adds a root shift, whereas \nref{f-density}~(1) adds a common energy. This is a deterministic identity. For a connected graph the positive ray is only the
+ground-state branch; in an excited sign sector $u_i=s_i\ee^{z_i}$ the signed Laplacian is indefinite or negative semidefinite for
+higher/top levels, the conductances can be negative, and the positive inverse-column representation of all rays as above fails.
+
+(f) \emph{The laws differ.} The STZ law assigns $\beta$ a density with indicator $2\beta-W>0$, an inverse square root of its
+determinant and an exponential linear in $\beta$. The resulting pinned $z$-density is proportional (unit site parameters) to
+\begin{equation*}
+ \ee^{-\sum_iz_i}\sqrt{\treepoly_J(\ee^z)}\;\ee^{-\sum_{\{ij\}}W_{ij}(\cosh(z_i-z_j)-1)}.
+\end{equation*}
+The Anderson log-coordinate plateau integrand for a given landing $x$, on \emph{each} sign branch, is proportional to
+\begin{equation*}
+ \ee^{-\norm{\omega-\bar\omega}^2/(2\sigma^2)}\,{\abs{\treepoly_J(u)}\,u_x^2\over D\prod_iu_i^2},\qquad D=\sum_iu_i^2,\quad u_o=1.\tag{2}
+\end{equation*}
+Moving one $z_i\to+\infty$ with the other $z$'s fixed on an open square makes the centered Gaussian cost on the positive sheet grow on
+the $\ee^{2z_i}$ scale, whereas the STZ edge cost grows on the $\ee^{z_i}$ scale; a constant change of coupling cannot make the two
+densities equal. The fixed-time integral \nref{f-superfield}~(2) is further removed: its commuting density is a residence intensity
+and its odd determinant is oriented, while the absolute value of the Jacobian in (2) comes from counting spectral preimages.
+
+(g) \emph{Exact negative curvature at the benchmark.} The positive-sign log-amplitude plateau density (2) is not log-concave, even on an
+open $9\times9$ square. Take $o=(4,4)$, the sites with coordinates $0$ through $8$, $f_i=i_1-4$ and $z_i=\lambda f_i$. The negative
+log-density has the same second derivative at $\lambda=0$ for all landings $x$ (the landing factor is log-linear), namely
+\begin{equation*}
+ {J^2\over\sigma^2}\,32+{80\over3}-{10899256588\over207122781}.
+\end{equation*}
+At $J=1$, $\sigma=2309/1000$ it equals $-22034019179215868/1104271171568661<-19$ (about $-19.95345$). Terms: with
+$q_i=\sum_{j\sim i}\ee^{\lambda(f_j-f_i)}$ and $P$ subtracting the mean, $\norm{Pq'}^2+\langle Pq,q''\rangle=32$ ($18+14$); the $\log D$
+term contributes $4\Var_{\rm unif}f=80/3$; the tree term is minus $(\log\treepoly_J)''$, the uniform-spanning-tree variance of
+$\sum_{\{ij\}\in\mathfrak t}(f_i+f_j)$, equal to $10899256588/207122781$. Hence a direct application of a convex-potential
+Brascamp--Lieb bound on the individual plateau sheets is ruled out, even on the ground-state sheet. This does not settle convexity of
+other marginals or coordinates.
+
+(h) \emph{Gaussian Hessian on a periodic square.} On a regular periodic square patch the positive-sheet Gaussian Hessian at constant
+$z$ is $J^2\norm{\mathcal L f}^2/\sigma^2$ with $\mathcal L$ the ordinary Laplacian (a squared-Laplacian contribution, not the Dirichlet
+energy of a gradient perturbation).
+
+(i) \emph{Signed face test.} On any square patch containing an edge out of the launch site, the return density on that edge's
+exact-support face starts $-a^2l_o+O(a^4)$, and its cross term with the singleton return face has negative real weight for small
+nonzero $a$. The angularly integrated occupation measure is therefore signed, although the population is nonnegative.
+\end{statement}
+\begin{proof}
+\step{1}{1} Formula (1) holds.
+\pf This follows by translation and the heat-kernel expansion. Products use independent normal directions only. After fixed-time
+slicing, the sum of all superdifferences is identically zero. Keeping all site delta functions as well as both time constraints
+would insert a redundant delta function. The nilpotents turn the other delta functions into derivatives, including boundary
+contributions when commuting radial coordinates vanish. Already on smooth resummed face densities those boundaries give
+half-integer powers of $1/b$ (\nref{f-expansion}).
+\step{1}{2} The null-cone statement (c) holds.
+\pf In the commuting body the proposed pointwise target is $\{\abs{z_+}=\abs{z_-}\}\subset\C^2$. Away from zero it has one radius
+and two angles and at zero it has a cone tip. The global time fixes the sum of squared radii, leaving the normalized simplex and its
+faces. Its odd thickening in (1) is a distribution on a null cone. It has neither a fixed nonzero pseudo-norm nor a fixed matrix
+orbit $Q^2=I$ that would give a smooth nonlinear sigma-model target. Unmarked fixed-time vacuum mass is zero. Inserting a delta
+into it and calling it a Gibbs measure would lose precisely the Jacobians and marks of \nref{f-superfield}~(1).
+\step{1}{3} The statements (d) at fixed $\sigma/J$ hold.
+\pf At fixed $\sigma/J$, test functions contain hopping frequencies $a=(J/\sigma)\sqrt b$. Each $b^{-j}\partial_\varpi^{2j}$ in (1) can
+therefore act at order $(J/\sigma)^{2j}$. There is no standalone first $1/b$ correction to the physical kernel from (1). On the
+smooth shared-face interior \nref{f-stationary}~(6) gives the correct first normal correction with the linear phase retained. Its
+leading tilt is the finite $\exp[-\abs g^2/(2\sigma^2)]$. The tangential hopping action still oscillates at frequency $t$. This
+explains both the appearance of a finite normal coupling and the failure to obtain an autonomous fixed-coupling lattice sigma model
+by that scaling. A Hubbard--Stratonovich transformation of this single onsite squared superdifference simply restores one real
+Gaussian potential per site. No large orbital multiplicity or independent massive-mode estimate is generated.
+\step{1}{4} The cone-tip formulas (b) hold.
+\pf The cone tip can be tested exactly. Even before hopping and slicing, the usual \emph{normalized} hard-constraint limit fails as
+a distribution on a site's full superfield. This is a calculation of the local factor in \nref{f-superfield}~(2), independent of
+lattice size. Take a smooth compact test superfunction, average its commuting angles, and write its saturable terms as
+$\mathcal F_{00}+\eta_+\mathcal F_{10}+\eta_-\mathcal F_{01}+\eta_+\eta_-\mathcal F_{11}$. Each coefficient is smooth in
+$r,r'$ up to the boundary. Define $\Psi_{\mathcal F}$ and $K_b$ as in (b). Direct Berezin expansion gives the integral of
+$K_b\Psi_{11}+K_b'(\Psi_{01}-\Psi_{10})-K_b''\Psi_{00}$ over the real $\varpi$-axis, where $\Psi_{ij}=\Psi_{\mathcal F_{ij}}$. The sign
+follows from $(\eta_+-\eta_-)^2/2=-\eta_+\eta_-$. The derivative jump $\Psi'_{\mathcal F}(0+)-\Psi'_{\mathcal F}(0-)=-\mathcal F(0,0)$ follows by
+integrating the derivative along $r=r'=y$. Consequently the \emph{exact} local integral is
+$\mathcal F_{00}(0,0)+\int_\R K_b(\varpi)B_{\mathcal F}(\varpi)\,\dd\varpi$, with $B_{\mathcal F}$ as in (b). For fixed smooth tests its first two
+corrections are those displayed in (b), by the one-sided Gaussian moments. The unnormalized local factor therefore converges weakly to
+\textbf{evaluation of the test body at the empty site}. Multiplying it by $\sqrt{b/(2\pi)}$ to produce the naive delta on the null
+cone makes it diverge on a test with $\mathcal F_{00}(0,0)\ne0$. For example $\mathcal F_{00}=\ee^{-r-r'}$ gives $\Psi_{00}=\ee^{-\abs\varpi}/2$ and local
+integral $1-\frac12\int K_b(\varpi)\ee^{-\abs\varpi}\,\dd\varpi$. Regular interior tests miss this contact entirely. Fixed-time marks, time
+deltas and hopping at frequency $a$ prevent tensorizing this smooth-test asymptotic into a physical long-time limit. This explicit
+boundary contact is one advantage of retaining the nilpotent variables, and is consistent with the face measures in
+\nref{f-measure}~(1).
+\step{1}{5} The signed face test (i) holds.
+\pf Integrating \nref{f-superfield}~(2) over all odd variables and commuting angles returns the cofactor/Bessel form, with signed face
+terms. For example, on any square patch containing an edge out of the launch site, the return density on that edge's exact-support
+face starts $-a^2l_o+O(a^4)$. Its cross term with the singleton return face has negative real weight for small nonzero $a$. This is an
+algebraic sign test on a face of the full integral. The complete population is nonnegative, but the angularly integrated
+occupation measure is signed. Time averaging and resolving spectral projectors instead gives the genuinely positive
+\nref{f-density}~(1).
+\step{1}{6} The positive-branch identity (e) holds.
+\pf In the notation of Sabot--Tarr\`es--Zeng (\nref{in-stz}), take $W_{ij}=JA_{ij}$, $u_o=1$, $u_i=\ee^{z_i}>0$,
+$\omega_i=\sum_jW_{ij}u_j/u_i$, and $K=\diag\omega-W$. Then $Ku=0$ and $\diag(u)K\diag(u)$ is a positive conductance Laplacian. For any
+$\gamma>0$, choose $2\beta_i=\omega_i+2\gamma\delta_{io}$. The strictly positive operator $2\beta-W=K+2\gamma|o\rangle\langle o|$ obeys
+$(2\beta-W)^{-1}\delta_o=u/(2\gamma)$. Thus its normalized Green column is \textbf{exactly} the positive Anderson eigenvector ray, and
+its rooted tree Jacobian is the same matrix-tree calculation, up to the extra variable: STZ adds a root shift, whereas
+\nref{f-density}~(1) adds a common energy. This is a deterministic identity. For a connected graph the positive eigenvector is only
+the ground-state branch. In an excited sign sector use $u_i=s_i\ee^{z_i}$. The signed Laplacian is indefinite or negative
+semidefinite for higher/top levels and the conductances can be negative. A positive inverse-column representation of all rays as
+above fails.
+\step{1}{7} The laws differ, as in (f).
+\pf Their probability laws already differ on the positive branch. STZ assigns $\beta$ a density with indicator $2\beta-W>0$, an
+inverse square root of its determinant and an exponential linear in $\beta$. The root-shift change of variables yields a full tree
+determinant in the Jacobian and its inverse square root in the input law. The resulting pinned $z$-density is proportional (unit
+site parameters) to the displayed one. The Anderson log-coordinate plateau integrand for a given landing, on \textbf{each} sign
+branch, is instead proportional to (2) (\nref{s-series} for the refereed Gaussian density). The independent Gaussian law has no
+determinant denominator, and integrating the common energy centers the squared drift. Moving one $z_i\to+\infty$ with other $z$'s
+fixed on an open square makes the centered Gaussian cost on the positive sheet grow on the $\ee^{2z_i}$ scale, whereas the STZ edge
+cost grows on the $\ee^{z_i}$ scale. A constant change of coupling cannot make these densities equal. The fixed-time integral
+\nref{f-superfield}~(2) is further removed: its commuting density is a residence intensity and its odd determinant is oriented. The
+absolute value of the Jacobian in (2) comes from counting spectral preimages. It cannot be obtained by simply dropping signs in a
+Berezin integral.
+\step{1}{8} The curvature statement (g) holds.
+\pf The negative log-density has the same second derivative for all $x$, since the landing factor is log-linear. At zero its
+curvature is $(J^2/\sigma^2)\,32+80/3-10899256588/207122781$. At $J=1$, $\sigma=2309/1000$ this equals
+$-22034019179215868/1104271171568661<-19$. For verification, put $q_i=\sum_{j\sim i}\ee^{\lambda(f_j-f_i)}$:
+$\norm{Pq'}^2+\langle Pq,q''\rangle=32$, $P$ subtracts the mean. The $\log D$ contribution is $4\Var_{\rm unif}f=80/3$. The tree
+term is minus $(\log\treepoly_J)''$, the uniform-spanning-tree variance of $\sum_{\{ij\}\in\mathfrak t}(f_i+f_j)$. The linked script
+computes the stated rational by fraction-free elimination of the rooted $80\times80$ Laplacian, propagating its value and first two
+derivatives at zero and checking every division exactly. This counterexample rules out a direct application of a convex-potential
+Brascamp--Lieb bound on the individual plateau sheets, \textbf{even the ground-state sheet}. It does not settle convexity of every
+possible marginal or change of variables.
+\step{1}{9} The statements (h) hold.
+\pf On a regular periodic square even the positive-sheet Gaussian Hessian at constant $z$ gives $J^2\norm{\mathcal Lf}^2/\sigma^2$, with
+$\mathcal L$ the ordinary Laplacian. This is a squared-Laplacian contribution, not the usual Dirichlet energy of a gradient
+perturbation.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle9$ are parts (a) to (i).
+\end{proof}
+\begin{remark}
+\emph{Withdrawn.} The referee's table lists the claim of the nonexistence of ``any autonomous large-$b$ constrained model at fixed $\sigma/J$'' as a claim to be judged. This general claim is not in the statement (the report's own wording of its conclusion is qualified ``by that scaling''; see (d)). Referee (REVIEW3 table line 13 and \S2 line 63):
+``Unproved. The argument tests a specified normalization and scaling. It gives no obstruction to other effective variables,
+renormalized limits or reductions of the observables''; a general nonexistence conclusion ``would require a definition of
+autonomous model, a class of admissible effective observables and reductions, and an obstruction covering that class''.
+Renormalization of the local contact, integration over rapid angles before taking limits, and global spectral reductions remain open
+possibilities, and the positive stationary density \nref{f-density}~(1) already gives a different, time-free description of the
+finite-patch Ces\`aro observable. The referee supports the report's qualification ``by that scaling''.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Part II (g) is a statement about one density, (2), in the pinned log coordinates on the positive sheet at the
+benchmark (a single $9\times9$ square); other coordinates, marginals and adapted inequalities remain open. The report records (item
+5, with the referee's agreement that the cited results concern different forms or laws) that the Mermin--Wagner and field-shift
+arguments for $H^{2|2}$/VRJP use structure beyond bare log-concavity: hyperbolic boosts with a controlled spatial deformation and a
+positive reinforced-walk or mixing representation; that the unpinned retarded--advanced hopping has a boost, but the two fixed-time
+constraints break it; that these facts preclude direct transfer of the known inequalities and recurrence theorems and leave room for
+an inequality proved for this Gaussian law; and that the literature check reports recurrence and polynomial bounds in two dimensions
+for the VRJP/hyperbolic setting (Bauerschmidt, Helmuth and Swan; Kozma and Peled; Sabot), while a recent preprint (not named in the report) claims
+all-coupling exponential decay of certain fractional moments for its zero-energy Green function, checked at abstract level only,
+for an operator and observable that differ from \nref{f-superfield}~(2). The pinned $z$-density of (f) is written in the report as
+$\sqrt{\tau(\ee^z)}$, where $\tau$ is the spanning-tree sum of the report's \S5, which carries a factor $J$ per edge; it is therefore written here as $\treepoly_J(\ee^z)$,
+and only proportionality is claimed (the choice of edge weights in the tree sum changes it by a constant factor when the weights are $JA_{ij}$). The report notes (line 456) that priority for the two-copy fixed-time
+Gaussian formulation or for the Anderson spanning-tree pushforward cannot be settled by its literature check.
+\end{remark}
+\begin{remark}
+\emph{Supplied by the transcriber.} Two symbols are not defined in the report and are fixed here. (i) $b=\sigma^2t^2$ (and $a=Jt$) in Part I: the report uses $b$ in (20) and in $a=(J/\sigma)\sqrt b$ without defining it; $b=\sigma^2t^2$ is the coefficient of the interaction $\frac{b}{2}\sum_i(\varsigma_i^+-\varsigma_i^-)^2$ of \nref{f-superfield}~(2) after rescaling by $\sqrt t$, and it gives $a=(J/\sigma)\sqrt b$. (ii) $\varpi_\pm=(\pm\varpi)_+$ in (b): the report writes $F(y+d_+,y+d_-)$ without defining $d_\pm$; the reading used is that of the referee's text (REVIEW3 \S2, line 61), $d=r-r'$ and $y=\min(r,r')$, so that $(r,r')=(y+d_+,y+d_-)$ with $d_\pm=(\pm d)_+$. This reading agrees with the stated derivative jump $\Psi'_{\mathcal F}(0+)-\Psi'_{\mathcal F}(0-)=-\mathcal F(0,0)$. Neither identification changes a formula of the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} The exact value in (g) was computed by the report's script using exact rational arithmetic (not sampling) and rerun by
+the referee (one thread, positive niceness, under one second), who confirmed $10899256588/207122781$ and the total
+$-22034019179215868/1104271171568661\approx-19.95345$, and who verified independently that on a regular periodic patch
+$q'=-\mathcal Lf$ for the combinatorial Laplacian. The node writer verified only that the three displayed terms combine to the stated
+total at $J=1$, $\sigma=2309/1000$ (exact rational arithmetic); the value $10899256588/207122781$ itself was not recomputed. The
+other statements of this node are analytic and have no numerical check.
+\end{remark}

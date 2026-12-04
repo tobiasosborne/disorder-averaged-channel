@@ -1,0 +1,56 @@
+\nodehead{t-summation}{Exponential summation, energy integral and the Abel rate brackets}{accepted}{\nref{t-chain}, \nref{t-floor}, \nref{t-kernel}, \nref{b-bracket}, dictionary}
+\units{$\sigma$-units: the operator is $\widetilde H=H/\sigma$, energies $E$ and the Abel width $\eta$ in units of $\sigma$}
+\provenance{REPORT11 \S6, items 1 to 3}{REVIEW11 row E and \S3: correct as written (``the two cuts leave independent Dirichlet factors after conditional averaging, and the finite resolvent expansion gives a superexponential energy tail'')}{none by computation (the scale inequalities, for example $(100B)^{100}(\log\ell)^2\le\ell^{1/1024}$ under the threshold, were checked by taking logarithms)}
+\begin{statement}
+Let $[\tau_-,\tau_+]\subset(0,\infty)$, $B=20+2\tau_++2/\tau_-$, and let $h=J/\sigma$ satisfy $\ell\ge\exp[(100B)^{1000}]$. Let $\tau_-/2\le\tau\le\tau_++1$, $\eta=h\ee^{-\tau\ell}$, let $\lambda(\tau)$ be the top eigenvalue of \nref{t-kernel}, and let $\alpha,s,m,\Lambda,C$ be as in \nref{t-chain}. Put
+\[
+D_*=[8(m+2)+4]^2,\qquad\theta=-\log(\base\Lambda)-20B\alpha/(m+2).
+\]
+\begin{enumerate}
+\item[(a)] (Weighted susceptibility.) For every finite induced $\Omega\subset\Z^2$, every site $x$ and every real $E$,
+\[
+\sum_{y\in\Omega}\ee^{\theta\abs{y_1-x_1}}\,\E\abs{G^\Omega_{xy}(E+\ii\eta)}^s\le2(2m+3)^2C\,\ee^{\theta(m+1)},
+\]
+and the same estimate holds on the lattice. The coefficient that drives the induction satisfies
+\begin{equation*}
+D_*^sC\,\ee^{5B\alpha}h^{2s}(\base\Lambda)^m\ee^{\theta(m+2)}\le\tfrac12.\tag{1}
+\end{equation*}
+\item[(b)] (Energy integral.) There is a constant $c(h,\eta)$ depending on the disorder and the width but not on $d$ such that, for the half-plane Abel population,
+\[
+Q^{\mathrm A}_d(\eta)\le c(h,\eta)\,d\,\ee^{-\theta d}+\frac{2d}{\pi\eta}\Bigl(\frac{20}{\sqrt d}\Bigr)^{2d}.
+\]
+\item[(c)] (Rate bracket.) The lower inverse rate satisfies $\liminf_{d\to\infty}\bigl(-d^{-1}\log Q^{\mathrm A}_d(\eta)\bigr)\ge\theta$, and $\theta$ deviates from $-\log(\base\lambda(\tau))$ by at most $10000B^5/\alpha+20B\alpha/(m+2)$. Together with the upper inverse rate of \nref{t-floor}, both $\liminf$ and $\limsup$ of $-d^{-1}\log Q^{\mathrm A}_d(\eta)$ lie within $\ell^{-1/64}/4$ of $-\log\base-\log\lambda(\tau)$, for every $\tau$ in $[\tau_-/2,\tau_++1]$.
+\item[(d)] (Comparison with the plateau.) In combination with the plateau brackets of \nref{b-bracket} (1), for each fixed positive finite $\tau$ the finite-time lower inverse rate exceeds the plateau upper inverse rate once the sum of errors is below $-\log\lambda(\tau)$. (The report does not say which errors are summed; see the Scope remark.)
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): two concentric cuts and induction in volume.
+\step{2}{1} The two-cut decomposition.
+\pf In an arbitrary finite induced $\Omega$, take two concentric square cuts at radii $m,m+1$, and $D_1$ the part outside the larger square. For $y\in D_1$ the two resolvent identities (inner expansion on the left, outer on the right) give the sum $h^2G^{\mathrm{box}}_{xu'}G^\Omega_{vw'}G^{D_1}_{zy}$ over the two crossing edges $u'v$, $w'z$ (here $z$ is a site of $D_1$). Both $v,w'$ belong to the intermediate layer; integrate them using \nref{t-chain}, part (b), and factor the two Dirichlet terms in independent volumes. There are at most $D_*$ terms, and Jensen costs $D_*^{s-1}$.
+\step{2}{2} The coefficient.
+\pf With $\theta$ as defined, the coefficient in the weighted sum with weight $\ee^{\theta\abs{y_1-x_1}}$ is at most $D_*^sC\ee^{5B\alpha}h^{2s}(\base\Lambda)^m\ee^{\theta(m+2)}\le1/2$. Indeed $h^{2s}/(\base\Lambda)^2\le1$ and $s\log D_*<B\alpha$ under the threshold. This is (1).
+\step{2}{3} Induction and the lattice.
+\pf The terms within the larger square cost at most $(2m+3)^2C\ee^{\theta(m+1)}$ by \nref{t-chain}, part (b), so induction in volume bounds the total weighted susceptibility by twice this quantity uniformly in $E$. Strong resolvent convergence on exhausting boxes and Fatou give the same estimate on the lattice (finitely supported vectors form a core for the diagonal plus bounded hopping operator).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$; the inner Dirichlet term is bounded by \nref{t-chain} (2).
+\step{1}{2} Part (b): the energy integral.
+\step{2}{1} The window $\abs E\le d$.
+\pf Over $\abs E\le d$, use $\abs G^2\le\eta^{s-2}\abs G^s$ and the susceptibility of step $\langle1\rangle1$. The energy window contributes at most a fixed disorder- and width-dependent constant times $d\,\ee^{-\theta d}$.
+\step{2}{2} The tail $\abs E>d$.
+\pf For $\abs E>d$, use the exact finite Taylor identity for the resolvent applied to the root. The terms of degree $<d$ in the dimensionless Hamiltonian vanish after the half-plane projection, by finite hopping range. The remainder norm is at most $\eta^{-1}\abs{E+\ii\eta}^{-d}\norm{(H/\sigma)^d\delta_0}$. For completeness the expected squared norm is at most $(20\sqrt d)^{2d}$ for $h\le1$: expand the power into at most $5^d$ ordered words of translations and diagonal multipliers. Each word applied to the root has $L^2(\Prob;\ell^2)$ norm bounded by $(2d)^{d/2}$, by H\"older for the at most $d$ Gaussian factors, repeated visits allowed. Thus the tail of the Abel integral is at most $2d(\pi\eta)^{-1}(20/\sqrt d)^{2d}$. In particular no energy cutoff of exponentially large length is required.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Part (c) and (d): the rate brackets.
+\pf The lower inverse rate is at least $\theta$; its deficit from $-\log(\base\lambda(\tau))$ is at most $10000B^5/\alpha+20B\alpha/(m+2)$ by \nref{t-chain}, step 4 (the choice $\Lambda=\lambda+1000B^4/\alpha$). The upper inverse rate is bounded by \nref{t-floor}, step 5. Both errors are below $\ell^{-1/64}/4$ under the threshold, throughout the enlarged $\tau$-interval of \nref{t-floor}, step 1. This gives the fixed-width Abel assertion and its iterated-limit consequence. In combination with the plateau brackets, for each fixed positive finite $\tau$ the finite-time lower inverse rate exceeds the plateau upper inverse rate once the sum of errors is below $-\log\lambda(\tau)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} All statements are at the fixed disorder $h$ satisfying the threshold, which depends on the compact interval. In (c) the order is: the spatial limit $d\to\infty$ at fixed $h$ first, within $\ell^{-1/64}/4$ of the target; the sequel $h\downarrow0$ is the content of \nref{t-rate}. Part (c) brackets the $\liminf$ and $\limsup$; it does not prove that the rate exists at fixed disorder (see \nref{t-next}). Part (d) is stated as in the report: the report does not say which errors make up ``the sum of errors'' and does not display their sum. The errors named in the preceding sentence of the report are the two of (c) (the deficit $10000B^5/\alpha+20B\alpha/(m+2)$ of the lower inverse rate and the loss $\ell^{-1/4}$ of the upper inverse rate, both below $\ell^{-1/64}/4$); whether the error of the plateau bracket of \nref{b-bracket} is also included is not stated. The referee records only that the plateau comparison follows from the plateau bracket of \nref{b-bracket} at sufficiently small $h$ for each fixed positive finite $\tau$, since $-\log\lambda(\tau)>0$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee verified by taking logarithms that the threshold implies, for example, $(100B)^{100}(\log\ell)^2\le\ell^{1/1024}$ and $m+2\ge\ell^{1/8}$, which suffice for the polynomial-versus-power comparisons, and that $\log(\Lambda/\lambda)\le10000B^5/\alpha$ (REVIEW11 \S3, last paragraph). The coefficient in (1) is bounded after canceling the base by $\exp(s\log D_*+7B\alpha-20B\alpha)h^{2s}/(\base\Lambda)^2\le\ee^{-12B\alpha}<1/2$, using $\base\Lambda\ge4Mh\ell/(10B)$ and $s\log D_*<B\alpha$. These are hand verifications of inequalities.
+\end{remark}
+\begin{remark}
+\emph{Transcription note.} The report does not display the energy normalization used in part (b). The referee writes it as $Q^{\mathrm A}_d(\eta)=\frac\eta\pi\int_{\R}\E\norm{P_d(\widetilde H-E-\ii\eta)^{-1}\delta_0}^2\dd E$, where $P_d$ is the projection onto the half-plane $\{x_1\ge d\}$ (Hilbert-space Plancherel on the positive-time amplitude multiplied by $\ee^{-\eta s}$, then Tonelli), and obtains the bound $c(h,\eta)d\ee^{-\theta d}$ after including the Plancherel factor (REVIEW11 \S3).
+\end{remark}

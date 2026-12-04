@@ -1,0 +1,25 @@
+\nodehead{w-crossing}{First-crossing time in the logarithmic window}{accepted}{\nref{w-window}, \nref{w-retained}, \nref{l-sqrt}, \nref{in-range}, dictionary}
+\units{both: energies in $\sigma$-units, the window $T$ in physical units, $JT=h\sigma T$}
+\provenance{REPORT9 \S5.2--5.3 and page one (lines 14--18)}{REVIEW9 \S4 (lines 59--65), Claim A: ``Correct as written''}{none}
+\begin{statement}
+Consider the joint window of \nref{w-window}: $0<h\le h_*=\exp[-\exp(10000)]$, $\ell=\log(1/h)$, $2\le d\le\ell^{1/1000}$, with $d\to\infty$. Let $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ and for fixed $0<f<1$ let $T_f(d)$ be the first $T$ with $f_d(T)=f$. Then
+\[
+ \frac{\log(JT_f(d))}{\ell\sqrt d}\longrightarrow\frac2{\sqrt3}F^{-1}(f), \tag{1}
+\]
+where $F$ is the distribution function of the range of a standard Brownian bridge, $F(z)=\sum_{j\in\Z}(1-4j^2z^2)e^{-2j^2z^2}$, which is continuous and strictly increasing on $(0,\infty)$. No monotonicity of the actual time fraction is needed; it may oscillate.
+\end{statement}
+\begin{proof}
+\step{1}{1} The limiting fraction and existence of a crossing.
+\pf Bridge input (\nref{l-sqrt}, \nref{in-range}): the bridge range in units $\sqrt{d/3}$ converges to the Brownian-bridge range, and the largest adjacent sum of the excursion is within one of twice the bridge range; hence the nondecreasing excursion-volume fraction $V_d(\tau)/V_d(\infty)$ converges to $F(\sqrt3\,\xi/2)$ when $\tau/\sqrt d\to\xi$. Continuity of the ordinary population gives existence of a first crossing.
+\step{1}{2} Times $JT\le1$.
+\pf Use the retained set at $\tau=0$ (\nref{w-retained}); all its rows satisfy the slow-side bound uniformly for these earlier times and the discarded-row estimate is uniform as well. The referee: at $\tau=0$ the retained marks all have $q>\delta$ and the slow-side bound remains valid for every $JT\le1$, including the continuous zero-time extension; the zero-cut bound covers earlier times with $JT\le1$.
+\step{1}{3} Times $JT\ge1$.
+\pf Display (1) of \nref{w-window} compares the ordinary fraction uniformly with the nondecreasing excursion-volume fraction. Evaluate at two scaled times bracketing the quantile. The continuity and strict increase of the bridge-range distribution on $(0,\infty)$, together with the uniform comparison for all earlier times, squeeze the first crossing. The referee: at a fixed fraction $0<f<1$ choose two positive scaled time levels bracketing its quantile; the upper level crosses by continuity; at the lower level and at all earlier $JT\ge1$ the nondecreasing volume cut together with the uniform errors bounds the fraction strictly below $f$.
+\step{1}{4} Strict increase of $F$.
+\pf Strict increase also follows by taking a uniform neighbourhood of a piecewise linear pinned path with range strictly between the two prescribed values; the Brownian bridge gives this neighbourhood positive probability.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (1), without monotonicity of the actual time fraction.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is for the first window only, $h\le h_*$, $d\le\ell^{1/1000}$, and is a joint limit (not iterated). At fixed disorder only an upper bound on the crossing coefficient is proved, in \nref{w-brackets}; the fixed-disorder time law is conjectural (\nref{w-conjectures}).
+\end{remark}

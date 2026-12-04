@@ -1,0 +1,73 @@
+\nodehead{h-certificate}{Certified scalar loss giving localisation for sigma over J at least 11.85}{checked}{\nref{h-criterion}, \nref{s-threshold}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S2 steps 1 to 4, displays (3) and (4), table of \S2 (lines 43 to 80); scoreboard row S1}{REVIEW4 \S2 (lines 43 to 63) and verdict table rows 4 to 6: ``Correct as written''; thresholds 12, 11.90 and 11.85 ``Each lower sum exceeds its required loss and each walk contraction is strictly below one''}{exact integer finite sums, not sampling. The report's program \texttt{pivot.py} was run with the arguments \texttt{12000 5522 1024 70}, \texttt{11900 5483 1536 70} and \texttt{11850 5464 3072 65} (outputs \texttt{pivot12.out}, \texttt{pivot119.out}, \texttt{pivot1185.out}). The referee reran all three, also with explicit endpoint hulls for interval maxima and minima, with the rectangular coverage of each slab verified, and with an elementary enclosure of $\Gamma(1/m)$ (Taylor polynomial of $m\int_0^\infty\ee^{-x^m}\dd x$ through $x^m=48$, alternating remainder and incomplete-gamma tail $\le48^{1/m-1}\ee^{-48}$); the loss bounds were identical. Referee results: required loss (upper) $.449753122$, $.453705464$, $.455357856$; certified loss (lower) $.449824025$, $.453792174$, $.455358116$; margins $.000070903$, $.000086710$, $.000000260$ at $\sigma/J=12.00$, $11.90$, $11.85$. The node writer did not rerun any computation}
+\begin{statement}
+Notation of \nref{h-criterion}: $c=\E\abs v^{-s}$, $\mathfrak d(b)=\E\abs{v-b}^{-s}/c$, $\omega$ and the integral in (1) of \nref{h-criterion}, which is referred to below as (1$_{\mathrm c}$).
+Let $s=6/7$, $0<h_0<1$, $0<\Lambda<1$, $U>0$, $D_U=U(1-s)/(2-s)=U/8$, $e(b)=\exp(-b^2/2-D_U\abs b)$ and
+\[
+ f(b)=\min\{1,[\mathfrak d(b)-(1-\Lambda)e(b)]/\Lambda\}.
+\]
+Let $g$ be any nondecreasing lower bound for $\delta\mapsto\inf_{\abs v\ge\delta}(1-f(v))$, $\Theta(k)=2[1-\max(1/2,\min(1,\abs k)^s)]$, and for $u>0$, $k\in\R$, $\bar a\ge0$, with $\delta=k^2h_0^2/u$,
+\[
+ W(u)=\max\{\Theta(k),\ g(\delta+\bar a)+g((\delta-\bar a)_+)\}.
+\]
+\textbf{(a)} If, for some $\mathcal L$,
+\[
+ \inf_{k,\bar a\ge0}\int_0^U\rho(u)u^{-s}W(u)\,\dd u/c\ge\mathcal L,\qquad
+ \mathcal L\ge\max\Bigl\{1-\Lambda,\ \sup_b\frac{\mathfrak d(b)-\Lambda}{e(b)}\Bigr\},\tag{3}
+\]
+then $\mathfrak d\le f\le1$ and (1$_{\mathrm c}$) holds with $h_0$ and $\Lambda$. If moreover $1-\Lambda<s/(2-s)$, then for $h=rh_0$, $0<r\le1$, (1$_{\mathrm c}$) holds with $h$ in place of $h_0$ and with $\Lambda_r=1-(1-\Lambda)r^{2(1-s)}$ in place of $\Lambda$, so that \nref{h-criterion} applies with the edge weight
+\[
+ \alpha(h)=ch^s[1-(1-\Lambda)r^{2(1-s)}],\qquad \Gamma_h=ch^s/\alpha(h);\tag{4}
+\]
+$\alpha(h)$ is increasing in $h$ on $(0,h_0]$.
+
+\textbf{(b)} (3) holds, with the required loss $\mathcal L$ taken as the stated upper bound, for each row of the table (all with $s=6/7$; $N_{\mathrm q}$ is the number of quadrature nodes in the lower sum $u=U(i/N_{\mathrm q})^7$ at right endpoints):
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrrrr}
+$1/h_0$ & $\Lambda$ & $U$ & $N_{\mathrm q}$ & required $\mathcal L$ (upper) & lower sum & $\mu\alpha(h_0)$ (upper)\\\hline
+12 & .5522 & .70 & 1024 & .44975313 & .44982402 & .999664\\
+11.90 & .5483 & .70 & 1536 & .45370547 & .45379217 & .999749\\
+11.85 & .5464 & .65 & 3072 & .45535786 & .45535811 & .999887
+\end{tabular}}\end{center}
+with $\mu=2.693851$ (\nref{s-threshold}) and $\alpha(h_0)=ch_0^s\Lambda$.
+
+\textbf{(c)} Consequently, for each row and each $0<h\le h_0$ the criterion \nref{h-criterion} applies with edge weight $\alpha(h)$ and $\mu\alpha(h)\le\mu\alpha(h_0)<1$; in particular this holds for every $\sigma/J\ge11.85$ (take the last row).
+\end{statement}
+\begin{proof}
+\step{1}{1} $\mathfrak d(b)\ge\ee^{-b^2/2}\ge e(b)$ and $\mathfrak d\le1$; hence $\mathfrak d\le f\le1$.
+\pf The Gaussian shift and evenness give $\mathfrak d(b)\ge\ee^{-b^2/2}$ by averaging the hyperbolic cosine. The normal convolution is decreasing in $\abs b$ by layer cake, so $\mathfrak d\le1$. Since $\mathfrak d\ge e$ and $\mathfrak d\le1$, both branches of the minimum defining $f$ are at least $\mathfrak d$.
+\step{1}{2} For $u>0$ the sum of the two deficits $1-f\omega$ at $u$ and $-u$ is at least $W(u)$.
+\pf Write $\delta=k^2h_0^2/u$ and $\bar a=\abs a$. The sum of the two deficits $1-f\omega$ is at least $W(u)=\max\{\Theta(k),g(\delta+\bar a)+g((\delta-\bar a)_+)\}$. One shifted pole has modulus $\delta+\bar a$, the other at least $(\delta-\bar a)_+$. For the allocation term, opposite signs of $k\pm\varsigma u$ leave at most one nonzero $\omega$, bounded by one. When both are positive, concavity of the power gives a sum at most $2k^s$, and each is at most one. This proves the bound for either sign of $k$. Thus very weak effective coupling loses weight by cancellation, while substantial coupling moves a conditional pole away from the density maximum.
+\step{1}{3} (3) implies (1$_{\mathrm c}$).
+\step{2}{1} The loss from the normalised unweighted integral $\mathfrak d(b)$ is at least $e(b)\mathcal L$.
+\pf Use the smaller of the two Gaussian densities, $\rho(u)\ee^{-b^2/2-\abs bu}$, and keep $0<u<U$. The mean of $u$ under the weight $u^{-s}\rho(u)W(u)$ is at most $D_U$, since $\rho W$ is nonincreasing and the mean under $u^{-s}$ alone is $D_U$. Jensen then supplies $\ee^{-D_U\abs b}$. The loss is therefore at least $e(b)\mathcal L$ provided (3) holds.
+\step{2}{2} (1$_{\mathrm c}$) holds.
+\pf By step $\langle2\rangle1$ and the second inequality in (3), $\mathfrak d(b)-\mathcal Le(b)\le\min\{\Lambda,\mathfrak d(b)-(1-\Lambda)e(b)\}=\Lambda f(b)$; this includes the cap at one in $f$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Scaling: for $h=rh_0$, $0<r\le1$, the edge weight is (4), increasing up to $h_0$.
+\pf Retain $u\le r^2U$ and substitute $u=r^2v$. The losses have the same shift argument, the smaller Gaussian increases, and the loss is at least $r^{2(1-s)}\mathcal Le(b)$. Since $\mathfrak d\le f$, a convex combination of the bounds $\mathfrak d\le f$ and $\mathfrak d-\mathcal Le\le\Lambda f$ gives the edge weight (4). The function is increasing up to $h_0$ since $1-\Lambda<s/(2-s)$. The response from a deleted root starts with a bare hop and a Green column; thus its endpoint sums use (2) of \nref{h-criterion} with the additional factor $\Gamma_h$. This first-hop factor matters for numerical bounds.
+\step{1}{5} The inequality (3) is verified by finite sums.
+\step{2}{1} A series and tail bounds enclose $\mathfrak d$.
+\pf The normal convolution is decreasing in $\abs b$ by layer cake. With $\varpi=b^2/2$,
+\[
+ \mathfrak d(b)=\ee^{-\varpi}\sum_{n\ge0}\frac{((1-s)/2)_n}{(1/2)_n}\frac{\varpi^n}{n!}.
+\]
+This follows by expanding the Gaussian-shift cosh and integrating the centred moments. For $\abs b\le12$ the sum through 180 has upper remainder $2\varpi^{181}/181!$ before the exponential. Farther out, split at $\abs v=j\abs b$: $\mathfrak d(b)\le[(1-j)\abs b]^{-s}/c+2^{(1-s)/2}\ee^{-j^2b^2/4}$. These bounds and monotonicity enclose every interval of shifts, including the unbounded last interval. Take a running minimum from infinity to obtain $g$.
+\step{2}{2} The integral in (3) is lower-summed.
+\pf The program lower-sums the integral by $u=U(i/N_{\mathrm q})^7$ at right endpoints. On a rectangle in $(\abs k,\bar a)$ use the lower $k$ for the shifts and the upper $k$ for $\Theta$, the lower $\bar a$ in the first $g$ and the upper $\bar a$ in the second. All $k\ge1$ are covered by the cells ending at 1. Unbounded $\bar a$ needs only the first $g$. All table indices, weighted sums and subdivisions are integer operations after outward rounding the one-variable functions. The second inequality of (3) uses a separate upper sum in $b$.
+\step{2}{3} The table is the outcome.
+\pf The listed lower sums can depend on the adaptive partition even when the underlying function enclosure improves; the comparison to the required loss is the certificate. In each row the verified lower sum exceeds the upper bound on the required loss, and the walk contraction upper bound $\mu\alpha(h_0)$ is below one. These finite sums are an analytic certificate and do not estimate any random input.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} Part (c).
+\pf By (b) and (a), \nref{h-criterion} applies at each $h\le h_0$ with the weight $\alpha(h)\le\alpha(h_0)$, because $\alpha$ is increasing on $(0,h_0]$ (the derivative of $h^s[1-(1-\Lambda)(h/h_0)^{2(1-s)}]$ has the sign of $s-(2-s)(1-\Lambda)(h/h_0)^{2(1-s)}$, positive for each certificate), and $\mu\alpha(h_0)<1$ by the table.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Every inequality of the table is an exact integer computation (sums of products at scale $10^{18}$ floored to scale $10^9$, the required loss rounded up to the latter scale; no fixed-width arithmetic in the sums), reproduced by the referee as stated in the header. This verifies inequalities, not identities. The margin at $\sigma/J=11.85$ is only $2.6\times10^{-7}$, but positive. The referee notes that the report's script uses one extra unit outward after truncation in its integer conversions, which is safe.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The certificate is a sufficient condition for the verification (3) of this method; it is not a threshold of the model. For $\sigma/J=8$ see \nref{h-obstruction}. The report's scoreboard records the progress of the sufficient disorder as $17.40\to12.00\to11.90\to11.85$. The value $\mu\alpha(h_0)$ in the last column is as printed in the report; the referee reports the same upper bounds ($.999664$, $.999749$, $.999887$).
+\end{remark}

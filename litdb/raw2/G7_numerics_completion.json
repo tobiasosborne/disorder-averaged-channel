@@ -1,0 +1,1435 @@
+{
+ "sector": "G7 — numerical/algorithmic completion",
+ "entries": [
+  {
+   "id": "g7-krylov-uogh-lanczos-extrapolation",
+   "name": "Operator-growth Lanczos coefficients and universal operator growth hypothesis (autocorrelation from Lanczos coefficients)",
+   "aliases": [
+    "recursion method",
+    "UOGH"
+   ],
+   "family": "many-body-dynamics",
+   "summary": "Compute the Lanczos (recursion) coefficients b_n of an operator/state from the moments of its autocorrelation function; the universal operator growth hypothesis states b_n grows linearly (log corrections in 1D) in non-integrable systems, with bounded or sublinear growth otherwise. Extrapolating b_n beyond those computed exactly and resumming the continued fraction gives the long-time autocorrelation function and transport constants (diffusion) from finite short-time/moment data. Operates on the disorder-averaged spectral measure if moments are averaged first.",
+   "computes": "autocorrelation functions / spectral functions / diffusion constants (can be applied to disorder-averaged moments)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous error bound on the extrapolated tail; truncated continued fraction with exact b_1..b_N reproduces the first 2N moments exactly (and gives Gauss-quadrature bracketing of spectral measure); extrapolation of b_n is a hypothesis-based ansatz.",
+   "cost": "N exact moments need O(N)-th order commutators; operator-space dimension grows exponentially unless truncated (Pauli strings), so mostly small systems / early b_n; for single-particle problems each moment is cheap",
+   "limitations": "Hypothesis, not theorem; moments from finite systems; disorder introduces effective randomness in b_n and possible Krylov localisation, invalidating linear-growth ansatz.",
+   "refs": [
+    {
+     "authors": "D. E. Parker, X. Cao, A. Avdoshkin, T. Scaffidi, E. Altman",
+     "title": "A universal operator growth hypothesis",
+     "venue": "Phys. Rev. X 9, 041017",
+     "year": 2019,
+     "arxiv": "1812.08657",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "UOGH; also uses Lanczos coefficients to compute diffusion constants"
+    },
+    {
+     "authors": "V. S. Viswanath, G. Müller",
+     "title": "The Recursion Method: Application to Many-Body Dynamics",
+     "venue": "Springer Lecture Notes in Physics m23",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Book; Lanczos-coefficient extrapolation and terminators for spin autocorrelations"
+    },
+    {
+     "authors": "P. Nandy, A. S. Matsoukas-Roubeas, P. Martínez-Azcona, A. Dymarsky, A. del Campo",
+     "title": "Quantum dynamics in Krylov space: methods and applications",
+     "venue": "Phys. Rep. (2025)",
+     "year": 2024,
+     "arxiv": "2405.09628",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of Krylov-space methods incl. Lanczos coefficients, complexity"
+    }
+   ],
+   "relevance_to_escape_problem": "Averaged survival/return amplitude is the Fourier transform of averaged DOS; moments of the averaged LDOS can be computed with disorder average first and fed to a recursion with controlled moment accuracy, but outside-box probability is a two-point (density) object needing operator-space version.",
+   "related_ids": [
+    "s05-recursion-method",
+    "s05-gauss-quadrature-bounds",
+    "g7-krylov-localization"
+   ],
+   "keywords": [
+    "Lanczos",
+    "operator growth",
+    "continued fraction"
+   ]
+  },
+  {
+   "id": "g7-krylov-localization",
+   "name": "Krylov localisation: Lanczos chain as a disordered hopping problem (Krylov complexity in localised/MBL systems)",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "The Lanczos coefficients define a semi-infinite tight-binding chain on which operator (or state) evolution is single-particle hopping. For integrable and many-body-localised systems the effective chain shows (off-diagonal) disorder and Anderson-like localisation, so Krylov complexity saturates/is bounded; in ergodic systems it grows. This gives a diagnostic, and potentially a computational route, for the long-time plateau of autocorrelation functions in disordered systems. Per-sample b_n are random, so disorder-averaged Lanczos statistics are a distinct object from Lanczos coefficients of the averaged measure.",
+   "computes": "Krylov complexity, Lanczos-coefficient statistics, operator localisation",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "None known (numerical evidence at small sizes; Trigueros-Lin extrapolate linearly to thermodynamic limit).",
+   "cost": "Per sample: Lanczos on operator space, exponential in L",
+   "limitations": "Small system sizes, no theorem; relation between Krylov localisation and physical localisation not established.",
+   "refs": [
+    {
+     "authors": "E. Rabinovici, A. Sánchez-Garrido, R. Shir, J. Sonner",
+     "title": "Krylov localization and suppression of complexity",
+     "venue": "JHEP 03 (2022) 211",
+     "year": 2022,
+     "arxiv": "2112.12128",
+     "doi": "10.1007/JHEP03(2022)211",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Ballar Trigueros, C.-J. Lin",
+     "title": "Krylov complexity of many-body localization: operator localization in Krylov basis",
+     "venue": "SciPost Phys. 13, 037",
+     "year": 2022,
+     "arxiv": "2112.04722",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "E. Rabinovici, A. Sánchez-Garrido, R. Shir, J. Sonner",
+     "title": "Operator complexity: a journey to the edge of Krylov space",
+     "venue": "JHEP 06 (2021) 062",
+     "year": 2021,
+     "arxiv": "2009.01862",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Only tangentially relevant: a Krylov-chain picture of a single-particle disordered problem is a reformulation; disorder average still needed.",
+   "related_ids": [
+    "g7-krylov-uogh-lanczos-extrapolation"
+   ],
+   "keywords": [
+    "Krylov complexity",
+    "MBL",
+    "Lanczos"
+   ]
+  },
+  {
+   "id": "g7-krylov-bounds-moments",
+   "name": "Rigorous bounds on autocorrelation functions from finitely many moments / Lanczos coefficients (Stieltjes–Chebyshev–Markov bracketing)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Given the first 2N moments of a positive spectral measure (equivalently N Lanczos pairs), classical moment theory (Chebyshev–Markov–Stieltjes, Gauss–Radau/Lobatto quadrature) gives rigorous upper and lower bounds on integrals of test functions, in particular on the cumulative distribution and smoothed spectral functions; time-domain autocorrelations C(t)=int e^{-itw}dmu are then bracketed only for smoothed/regularised versions. For disorder-averaged quantities the moments can be computed after averaging (exact in the disorder), giving deterministic bounds with no sampling error.",
+   "computes": "two-sided bounds on averaged spectral measures / smoothed autocorrelations",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "rigorous-numerics",
+   "error_control": "Deterministic two-sided bounds for expectations of functions with sign-definite derivative (Gauss-quadrature theory, Golub–Meurant); for oscillatory e^{-itw} no sharp bound, only via Lipschitz/Chebyshev tail control (error ~ moment order / t).",
+   "cost": "N matrix-vector products per moment set",
+   "limitations": "Time-domain bound deteriorates for t >~ N / bandwidth; non-sign-definite integrands only give Jackson-type error.",
+   "refs": [
+    {
+     "authors": "G. H. Golub, G. Meurant",
+     "title": "Matrices, Moments and Quadrature with Applications",
+     "venue": "Princeton University Press",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Book; moment bounds for bilinear forms f(A)"
+    },
+    {
+     "authors": "J. A. Shohat, J. D. Tamarkin",
+     "title": "The Problem of Moments",
+     "venue": "AMS Math. Surveys 1",
+     "year": 1943,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Classical moment theory"
+    },
+    {
+     "authors": "V. S. Viswanath, G. Müller",
+     "title": "The Recursion Method: Application to Many-Body Dynamics",
+     "venue": "Springer",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Use for spin autocorrelations"
+    }
+   ],
+   "relevance_to_escape_problem": "Could bound survival probability of the averaged LDOS rigorously from averaged moments; escape probability requires two-point moments of the averaged channel.",
+   "related_ids": [
+    "s05-gauss-quadrature-bounds",
+    "g7-krylov-uogh-lanczos-extrapolation"
+   ],
+   "keywords": [
+    "moment problem",
+    "Gauss quadrature"
+   ]
+  },
+  {
+   "id": "g7-linear-prediction",
+   "name": "Linear prediction extrapolation of time series (White–Affleck; Barthel–Schollwöck–White)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Fit an autoregressive model x_{n}=sum a_k x_{n-k} to the computed time series (often damped-exponential structure) and extrapolate to long times, usually before Fourier transforming to obtain spectral functions without truncation artefacts. Standard in tDMRG for spectral functions at T=0 and T>0. Applied to a disorder-averaged correlator the averaged signal is smooth and may be better conditioned than single samples, but no theory exists for a continuous-spectrum / power-law-tail signal.",
+   "computes": "extrapolated long-time correlation function / spectral function",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None rigorous; heuristic assessment by varying fit window / prediction order and comparing with exact data on a held-out window. Noise amplification understood only for sums of exponentials.",
+   "cost": "Negligible (O(p^3) fit)",
+   "limitations": "Fails for algebraic tails, non-exponential decay; amplifies noise; Monte-Carlo noise in disorder averages directly harms it.",
+   "refs": [
+    {
+     "authors": "T. Barthel, U. Schollwöck, S. R. White",
+     "title": "Spectral functions in one-dimensional quantum systems at T>0",
+     "venue": "Phys. Rev. B 79, 245101",
+     "year": 2009,
+     "arxiv": "0901.2342",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Linear prediction in DMRG time evolution"
+    },
+    {
+     "authors": "S. R. White, I. Affleck",
+     "title": "Spectral function for the S=1 Heisenberg antiferromagnetic chain",
+     "venue": "Phys. Rev. B 77, 134437",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Introduced linear prediction in tDMRG"
+    }
+   ],
+   "relevance_to_escape_problem": "Could extrapolate P_out(t) from short exact data only if the signal is sum-of-exponentials-like; not for algebraic escape tails.",
+   "related_ids": [
+    "g7-harmonic-inversion"
+   ],
+   "keywords": [
+    "linear prediction",
+    "extrapolation"
+   ]
+  },
+  {
+   "id": "g7-harmonic-inversion",
+   "name": "Harmonic inversion / filter diagonalisation / Prony, matrix-pencil, ESPRIT, Padé for short-time signals",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Model a time signal c(t)=sum_k d_k e^{-i w_k t} (complex frequencies) and recover w_k,d_k from a short window by Prony/matrix-pencil/ESPRIT, or equivalently by diagonalising the Hamiltonian in a small basis built from time-shifted signal (filter diagonalisation, harmonic inversion). Gives super-resolved spectra and extrapolation to long times. Padé approximants of the Laplace/z-transform are equivalent. Stable only for well-separated, sparse poles; a disorder-averaged signal has a continuous spectrum so the fit yields effective poles.",
+   "computes": "super-resolved spectrum / long-time extrapolation of averaged signals",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Perturbation theory for matrix-pencil exists (Hua-Sarkar; Cramér–Rao bounds for noisy sums of exponentials); no bound against exact averaged signal for continuous spectra.",
+   "cost": "O(N^3) in window size",
+   "limitations": "Ill-posed; noise-sensitive; no guarantee on unobserved times.",
+   "refs": [
+    {
+     "authors": "M. R. Wall, D. Neuhauser",
+     "title": "Extraction, through filter-diagonalization, of general quantum eigenvalues or classical normal mode frequencies from a small number of residues or a short-time segment of a signal",
+     "venue": "J. Chem. Phys. 102, 8011",
+     "year": 1995,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "V. A. Mandelshtam, H. S. Taylor",
+     "title": "Harmonic inversion of time signals and its applications",
+     "venue": "J. Chem. Phys. 107, 6756",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "Y. Hua, T. K. Sarkar",
+     "title": "Matrix pencil method for estimating parameters of exponentially damped/undamped sinusoids in noise",
+     "venue": "IEEE Trans. ASSP 38, 814",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Applicable to survival-like scalar signals; for averaged channel low-rank structure unclear.",
+   "related_ids": [
+    "g7-linear-prediction",
+    "g7-dmd"
+   ],
+   "keywords": [
+    "Prony",
+    "ESPRIT",
+    "Pade"
+   ]
+  },
+  {
+   "id": "g7-dmd",
+   "name": "Dynamic mode decomposition / Koopman extrapolation of quantum dynamics",
+   "aliases": [],
+   "family": "other",
+   "summary": "Data-driven fit of a linear propagator on snapshots of a (reduced) state, whose eigen-decomposition predicts long-time dynamics from a short trajectory. Applied to nonequilibrium Green's function dynamics (Kadanoff–Baym) and many-body models. For the disorder-averaged channel, DMD on snapshots of rho(t) would learn a linear but non-semigroup map; higher-order (delay-embedded) DMD is needed for non-Markovian memory.",
+   "computes": "extrapolated averaged observables/states",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "uncontrolled-approx",
+   "error_control": "No a priori bound; held-out-window validation; Koopman-operator convergence (EDMD) results exist for finite-dimensional systems, not for averaged quantum channels.",
+   "cost": "Cheap (SVD of snapshot matrix)",
+   "limitations": "Coarse discretisation causes failure; noise-sensitive.",
+   "refs": [
+    {
+     "authors": "J. Yin, Y.-H. Chan, F. H. da Jornada, D. Y. Qiu, C. Yang, S. G. Louie",
+     "title": "Analyzing and predicting non-equilibrium many-body dynamics via dynamic mode decomposition",
+     "venue": "J. Comput. Phys. 477, 111909 (2023)",
+     "year": 2023,
+     "arxiv": "2107.09635",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "C. C. Reeves, J. Yin, Y. Zhu, K. Z. Ibrahim, C. Yang, V. Vlcek",
+     "title": "Dynamic mode decomposition for extrapolating nonequilibrium Green's function dynamics",
+     "venue": "Phys. Rev. B 106 (2022)",
+     "year": 2022,
+     "arxiv": "2211.05868",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Possible extrapolation of averaged escape curve from short exact data; error unquantified.",
+   "related_ids": [
+    "g7-harmonic-inversion",
+    "g7-transfer-tensor"
+   ],
+   "keywords": [
+    "DMD",
+    "Koopman"
+   ]
+  },
+  {
+   "id": "g7-transfer-tensor",
+   "name": "Transfer tensor method (TTM) for non-Markovian dynamical maps",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Given dynamical maps E_k (state at time t_k from state at 0) for a short initial period, define transfer tensors T_n = E_n - sum_{m<n} T_{n-m} E_m, which are the discrete-time memory kernel (Nakajima–Zwanzig). If memory vanishes beyond K steps, the dynamics can be propagated to arbitrary times by a finite convolution. The disorder-averaged channel E_t is exactly a non-Markovian dynamical map, so TTM applies verbatim; for static disorder memory is infinite (non-decaying), so truncation is not controlled in general, but the method can be used with decaying kernels at finite size or strong dephasing. Extension to noise characterisation.",
+   "computes": "averaged channel at long times extrapolated from short-time exact maps",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "No general a priori bound; error governed by truncation of memory at K steps and error amplification (instabilities documented) of the recursion; heuristic checks by varying K.",
+   "cost": "Needs E_k for k<=K (Hilbert dim^2 x dim^2 matrices) - feasible for small systems or reduced subsystem maps",
+   "limitations": "Static disorder gives non-decaying kernel (see s07-hierarchy-negative-knowledge-memory); late-time instability.",
+   "refs": [
+    {
+     "authors": "J. Cerrillo, J. Cao",
+     "title": "Non-Markovian dynamical maps: numerical processing of open quantum trajectories",
+     "venue": "Phys. Rev. Lett. 112, 110401",
+     "year": 2014,
+     "arxiv": "1307.7743",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Rosenbach, J. Cerrillo, S. F. Huelga, J. Cao, M. B. Plenio",
+     "title": "Efficient simulation of non-Markovian system-environment interaction",
+     "venue": "New J. Phys. 18, 023035",
+     "year": 2016,
+     "arxiv": "1510.03100",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "Y.-Q. Chen, K.-L. Ma, Y.-C. Zheng, J. Allcock, S. Zhang, C.-Y. Hsieh",
+     "title": "Non-Markovian noise characterization with the transfer tensor method",
+     "venue": "Phys. Rev. Applied 13, 034045",
+     "year": 2020,
+     "arxiv": "1905.10941",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Directly relevant idea: learn averaged reduced map of the site-occupation sector from short-time exact data; applicability limited by infinite memory.",
+   "related_ids": [
+    "s07-nakajima-zwanzig-ensemble",
+    "s07-hierarchy-negative-knowledge-memory",
+    "g7-gqme-numerical-kernel"
+   ],
+   "keywords": [
+    "transfer tensor",
+    "memory kernel"
+   ]
+  },
+  {
+   "id": "g7-gqme-numerical-kernel",
+   "name": "Generalised quantum master equation with numerically exact short-time memory kernel (Shi–Geva; Montoya-Castillo–Reichman; Kelly–Markland)",
+   "aliases": [],
+   "family": "open-system-master-equation",
+   "summary": "Compute the Nakajima–Zwanzig memory kernel from short-time correlation functions (by inverting the Volterra equation for the projected propagator) obtained from an exact or approximate dynamics method, then solve the GQME to long times. The kernel typically decays faster than the dynamics, so a short exact calculation yields long-time dynamics (a 'dynamics from short data' scheme). Using P = disorder average, the kernel of the averaged evolution is defined for static disorder; here the kernel decay is not guaranteed.",
+   "computes": "long-time reduced dynamics from short-time kernel",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous bound; practical error control via convergence in kernel truncation time (check that kernel has decayed) and comparison with direct data; error in kernel propagates via Volterra equation (Gronwall-type estimates).",
+   "cost": "Short exact simulation + Volterra solve",
+   "limitations": "Kernel may not decay (static disorder, localisation).",
+   "refs": [
+    {
+     "authors": "Q. Shi, E. Geva",
+     "title": "A new approach to calculating the memory kernel of the generalized quantum master equation for an arbitrary system-bath coupling",
+     "venue": "J. Chem. Phys. 119, 12063",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Montoya-Castillo, D. R. Reichman",
+     "title": "Approximate but accurate quantum dynamics from the Mori formalism: I. Nonequilibrium dynamics",
+     "venue": "J. Chem. Phys. 144, 184104",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Kelly, T. E. Markland",
+     "title": "Efficient and accurate surface hopping for long time nonadiabatic quantum dynamics",
+     "venue": "J. Chem. Phys. 139, 014104",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Uses GQME with kernel from short data; check"
+    }
+   ],
+   "relevance_to_escape_problem": "Same idea as TTM in continuous time; potential long-time extrapolation of escape probability.",
+   "related_ids": [
+    "g7-transfer-tensor"
+   ],
+   "keywords": [
+    "GQME",
+    "Mori",
+    "Volterra"
+   ]
+  },
+  {
+   "id": "g7-quantum-mc-speedup",
+   "name": "Quantum amplitude estimation / quantum Monte Carlo speed-up for expectation over classical randomness",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "If a quantum algorithm computes the observable for given disorder realisation in a coherent way (with disorder realisation sampled in superposition by a state-preparation circuit), amplitude estimation / quantum mean estimation give additive error eps with O(1/eps) uses instead of O(1/eps^2) for classical Monte Carlo (Montanaro). Variance-aware versions (Kothari–O'Donnell) give O(sigma/eps) and Hamoudi gives sub-Gaussian estimators. For disorder averages this quadratically reduces the number of disorder samples; the per-sample Hamiltonian simulation must be done coherently.",
+   "computes": "disorder average of expectation value of bounded observable",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "theorem",
+   "error_control": "Provable: additive error eps, failure probability delta with O(sigma log(1/delta)/eps) (up to logs) coherent evaluations of the sample oracle; matching lower bounds known (Kothari–O'Donnell, Hamoudi).",
+   "cost": "Quantum: O(sigma/eps) oracle calls vs classical O(sigma^2/eps^2)",
+   "limitations": "Requires fault-tolerant quantum computer and coherent reversible per-sample evolution; not a classical method.",
+   "refs": [
+    {
+     "authors": "A. Montanaro",
+     "title": "Quantum speedup of Monte Carlo methods",
+     "venue": "Proc. R. Soc. A 471, 20150301",
+     "year": 2015,
+     "arxiv": "1504.06987",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Kothari, R. O'Donnell",
+     "title": "Mean estimation when you have the source code; or, quantum Monte Carlo methods",
+     "venue": "SODA 2023",
+     "year": 2022,
+     "arxiv": "2208.07544",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "Y. Hamoudi",
+     "title": "Quantum sub-Gaussian mean estimator",
+     "venue": "ESA 2021",
+     "year": 2021,
+     "arxiv": "2108.12172",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the optimal sample complexity for averaging escape probability over disorder on a quantum computer (1/eps vs 1/eps^2).",
+   "related_ids": [
+    "g7-ancilla-superposition-lcu"
+   ],
+   "keywords": [
+    "amplitude estimation",
+    "mean estimation"
+   ]
+  },
+  {
+   "id": "g7-ancilla-superposition-lcu",
+   "name": "Disorder average by superposition / linear combination of unitaries of the averaged channel (quantum-simulation protocols)",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "The averaged channel E[U rho U^dagger] is a mixture of unitaries; on a quantum computer it can be implemented by entangling an ancilla register holding sqrt(p(omega))|omega> with the system, evolving under controlled-H(omega), and tracing the ancilla. Resource cost scales with ancilla size log(#disorder values); alternatively sample unitaries and use qDRIFT-type or convex-combination decompositions. Gives exact averaging in physical simulation without repeated sampling, provided the ancilla is not measured.",
+   "computes": "averaged channel in quantum simulation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "theorem",
+   "error_control": "Error from Hamiltonian simulation of controlled H(omega) (Trotter/qubitisation bounds) only; averaging itself exact.",
+   "cost": "Ancilla qubits + controlled-H simulation",
+   "limitations": "Needs quantum hardware; implementing controlled-H(omega) for non-product disorder is costly.",
+   "refs": [
+    {
+     "authors": "M. Paredes et al.",
+     "title": "Quantum parallelism (ancilla superposition) simulation of random many-body systems",
+     "venue": "see s08-paredes-ancilla",
+     "year": null,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Already in DB; see existing entry for the full reference"
+    },
+    {
+     "authors": "A. M. Childs, N. Wiebe",
+     "title": "Hamiltonian simulation using linear combinations of unitary operations",
+     "venue": "Quantum Inf. Comput. 12, 901",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives an exact-averaging protocol on a quantum computer for the Anderson escape problem.",
+   "related_ids": [
+    "g7-quantum-mc-speedup",
+    "s08-paredes-ancilla"
+   ],
+   "keywords": [
+    "LCU",
+    "ancilla"
+   ]
+  },
+  {
+   "id": "g7-frozen-species-superposition-cold-atoms",
+   "name": "Binary disorder from frozen impurity atoms in superposition / state-dependent lattices (physical exact averaging)",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "In cold-atom mixtures a second, immobile species (pinned in a deep lattice) in a superposition of site occupations, or atoms with state-dependent lattices prepared by a Rabi pulse, creates binary disorder; the observed signal of the mobile species is then an exact ensemble average of the dynamics over the quantum state of the frozen species when that state is effectively a (dephased) mixture. Proposed for hard-core bosons in optical lattices by Horstmann/Cirac/Roscilde and for localisation by Gavish & Castin (impurity-induced disorder). This is the physical analogue of the ancilla-superposition simulation.",
+   "computes": "averaged dynamics of mobile species over a frozen-impurity ensemble",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "experiment",
+   "error_control": "Experimental / theory statements only; averaging is exact only if impurity state is a classical mixture and impurity motion negligible (error ~ tunnelling of impurities, interspecies back-action).",
+   "cost": "n/a",
+   "limitations": "Impurity back-action and interaction effects.",
+   "refs": [
+    {
+     "authors": "B. Horstmann, J. I. Cirac, T. Roscilde",
+     "title": "Dynamics of localization phenomena for hard-core bosons in optical lattices",
+     "venue": "Phys. Rev. A 76, 043625",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "U. Gavish, Y. Castin",
+     "title": "Matter-wave localization in disordered cold atom lattices",
+     "venue": "Phys. Rev. Lett. 95, 020401",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. Horstmann, S. Dürr, T. Roscilde",
+     "title": "Localization of cold atoms in state-dependent optical lattices via a Rabi pulse",
+     "venue": "Phys. Rev. Lett. 105, 160402",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Physical realisation of exactly averaged disorder dynamics, useful as benchmark data.",
+   "related_ids": [
+    "s12-experiments-analog",
+    "g7-ancilla-superposition-lcu"
+   ],
+   "keywords": [
+    "cold atoms",
+    "binary disorder"
+   ]
+  },
+  {
+   "id": "g7-equilibration-bounds-effective-dimension",
+   "name": "Rigorous equilibration bounds in terms of effective dimension and energy-gap structure (Reimann; Linden–Popescu–Short–Winter; Short; Short–Farrelly)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "For a time-independent H with non-degenerate gaps, the time-averaged distance of an observable's expectation from its diagonal-ensemble value is bounded by ||A||/sqrt(d_eff), with d_eff = 1/sum p_n^2 the effective dimension of the initial state in the energy eigenbasis (Reimann 2008; Linden et al. 2009; Short 2011). Short–Farrelly give finite-time versions in terms of gap degeneracy (maximum number of equal energy gaps), bounding the equilibration time by quantities dependent on the energy-spectrum fine structure, and showing equilibration within a time of order inverse typical gap. For disordered (localised) systems d_eff of an initial product state is small compared with Hilbert-space dimension and eigenstates are localised, so bounds are weak or fail to predict relaxation of local observables; for single-particle Anderson models d_eff is not extensive.",
+   "computes": "bounds on temporal fluctuations around infinite-time average (single-sample)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "theorem",
+   "error_control": "Time-average of |<A>(t)-<A>_DE|^2 <= ||A||^2/ d_eff (for no gap degeneracy); finite-time versions of Short–Farrelly in terms of gap-degeneracy; disorder averaging done afterwards (Jensen) so bound applies to disorder-averaged variance.",
+   "cost": "Evaluation requires eigenbasis expansion of initial state",
+   "limitations": "Bounds vacuous when d_eff small (localised eigenstates, free systems); degenerate gaps in free models; no relaxation-time statement without extra assumptions.",
+   "refs": [
+    {
+     "authors": "P. Reimann",
+     "title": "Foundation of statistical mechanics under experimentally realistic conditions",
+     "venue": "Phys. Rev. Lett. 101, 190403",
+     "year": 2008,
+     "arxiv": "0810.3092",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "N. Linden, S. Popescu, A. J. Short, A. Winter",
+     "title": "Quantum mechanical evolution towards thermal equilibrium",
+     "venue": "Phys. Rev. E 79, 061103",
+     "year": 2009,
+     "arxiv": "0812.2385",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. J. Short, T. C. Farrelly",
+     "title": "Quantum equilibration in finite time",
+     "venue": "New J. Phys. 14, 013063",
+     "year": 2012,
+     "arxiv": "1110.5759",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "C. Gogolin, J. Eisert",
+     "title": "Equilibration, thermalisation, and the emergence of statistical mechanics in closed quantum systems",
+     "venue": "Rep. Prog. Phys. 79, 056001",
+     "year": 2016,
+     "arxiv": "1503.07538",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives rigorous statements on the variance of fluctuations around the infinite-time (diagonal-ensemble) value; for Anderson localisation the infinite-time average is non-trivial and this is the relevant long-time target.",
+   "related_ids": [
+    "s05-diagonal-ensemble",
+    "g7-equilibration-times"
+   ],
+   "keywords": [
+    "effective dimension",
+    "equilibration"
+   ]
+  },
+  {
+   "id": "g7-equilibration-times",
+   "name": "Equilibration timescales and local equilibration bounds (García-Pintos et al.; Wilming et al.; Alhambra–Riddell–García-Pintos)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Upper bounds on equilibration times of physically relevant observables that depend on observable-specific quantities (e.g. 'observable distinguishability'), rather than on the whole gap spectrum; local equilibration times for interacting many-body systems via Lieb–Robinson and 'entanglement-ergodic' conditions; and bounds on timescales at which translation-invariant correlation functions reach the late-time factorised value. Several results are for translation-invariant clean systems; for disordered systems they are largely not established.",
+   "computes": "bounds on equilibration time / fluctuations of local observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "theorem",
+   "error_control": "García-Pintos et al.: T_eq bounds from rate of change of observable; Wilming et al.: equilibration to exponential accuracy for entanglement-ergodic states; Alhambra et al.: timescale upper bounds for autocorrelators (clean, translation-invariant).",
+   "cost": "Analytic",
+   "limitations": "Disordered, non-translation-invariant case open; bounds can be loose.",
+   "refs": [
+    {
+     "authors": "L. P. García-Pintos, N. Linden, A. S. L. Malabarba, A. J. Short, A. Winter",
+     "title": "Equilibration time scales of physically relevant observables",
+     "venue": "Phys. Rev. X 7, 031027",
+     "year": 2017,
+     "arxiv": "1509.05732",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H. Wilming, M. Goihl, C. Krumnow, J. Eisert",
+     "title": "Towards local equilibration in closed interacting quantum many-body systems",
+     "venue": "arXiv",
+     "year": 2017,
+     "arxiv": "1704.06291",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H. Wilming, M. Goihl, I. Roth, J. Eisert",
+     "title": "Entanglement-ergodic quantum systems equilibrate exponentially well",
+     "venue": "Phys. Rev. Lett. 123, 200604",
+     "year": 2019,
+     "arxiv": "1802.02052",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. M. Alhambra, J. Riddell, L. P. García-Pintos",
+     "title": "Time evolution of correlation functions in quantum many-body systems",
+     "venue": "Phys. Rev. Lett. 124, 110605",
+     "year": 2020,
+     "arxiv": "1906.11280",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "State of the art for time-scale statements on equilibration is clean systems; not applicable to Anderson escape.",
+   "related_ids": [
+    "g7-equilibration-bounds-effective-dimension"
+   ],
+   "keywords": [
+    "equilibration time"
+   ]
+  },
+  {
+   "id": "g7-tempo-static-bath",
+   "name": "Time-evolving MPO (TEMPO) / automated compression of environments (ACE) for quasi-static noise baths",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "TEMPO represents the Feynman–Vernon influence functional of a Gaussian bath as an MPO in time with controlled truncation, and ACE automates compression of arbitrary environments (incl. non-Gaussian, spin baths). A static (zero-frequency) Gaussian disorder is a bath with infinite memory; its influence functional is a rank-one Gaussian over the whole history, so TEMPO's memory cutoff cannot be applied, but the exact influence functional for static Gaussian disorder is a single rank-limited object (exponential of the quadratic form) and the averaged evolution can be written as a path sum. Use for central-spin/local-disorder problems. The method comes with convergence parameters (bond dimension, time-step, memory cut) rather than rigorous bounds.",
+   "computes": "averaged dynamics of a small system coupled to quasi-static noise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "Convergence in time step (Trotter) and SVD cutoff; no rigorous bound against exact average; for infinite-memory the memory cutoff is uncontrolled.",
+   "cost": "Polynomial in memory length and bond dimension",
+   "limitations": "Infinite memory (static noise) is the worst case; for extended disordered lattice the system is not small.",
+   "refs": [
+    {
+     "authors": "A. Strathearn, P. Kirton, D. Kilda, J. Keeling, B. W. Lovett",
+     "title": "Efficient non-Markovian quantum dynamics using time-evolving matrix product operators",
+     "venue": "Nat. Commun. 9, 3322",
+     "year": 2018,
+     "arxiv": "1711.09641",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "M. Cygorek, M. Cosacchi, A. Vagov, V. M. Axt, B. W. Lovett, J. Keeling, E. M. Gauger",
+     "title": "Numerically exact open quantum systems simulations for arbitrary environments using automated compression of environments",
+     "venue": "Nat. Phys. 18, 662",
+     "year": 2022,
+     "arxiv": "2101.01653",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Open: no known application of TEMPO/ACE to quenched lattice disorder; possible for a probe site with Gaussian static disorder.",
+   "related_ids": [
+    "s07-quenched-as-environment",
+    "g7-process-tensor-disorder"
+   ],
+   "keywords": [
+    "TEMPO",
+    "ACE",
+    "influence functional"
+   ]
+  },
+  {
+   "id": "g7-process-tensor-disorder",
+   "name": "Process tensor / temporal-entanglement view of the disorder-averaged evolution",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "The disorder average of a time-evolved state is a many-time object whose multi-time correlations (process tensor) encode the non-Markovian averaged dynamics. Temporal matrix-product-state (influence-matrix) methods compress this object; for translation-invariant free-fermion baths the influence matrix has low temporal entanglement, for quenched disorder one expects temporal entanglement to grow because static disorder correlates all times. No systematic study exists to our knowledge; this entry records the framework.",
+   "computes": "multi-time averaged dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "heuristic",
+   "error_control": "none known",
+   "cost": "n/a",
+   "limitations": "Unstudied for quenched disorder.",
+   "refs": [
+    {
+     "authors": "M. Sonner, A. Lerose, D. A. Abanin",
+     "title": "Influence functional of many-body systems: temporal entanglement and matrix-product state representation",
+     "venue": "Ann. Phys. 435, 168677",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "A. Lerose, M. Sonner, D. A. Abanin",
+     "title": "Influence matrix approach to many-body Floquet dynamics",
+     "venue": "Phys. Rev. X 11, 021040",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Frames averaged channel as process tensor; frontier idea.",
+   "related_ids": [
+    "g7-tempo-static-bath",
+    "s12-influence-matrix"
+   ],
+   "keywords": [
+    "temporal entanglement"
+   ]
+  },
+  {
+   "id": "g7-doubled-network-averaged-purity",
+   "name": "Doubled (two-copy) averaged evolution E[U⊗U*] as a translation-invariant transfer matrix / MPO",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "For discrete (e.g. binary) or Gaussian disorder, the average of U⊗U* over disorder in a Trotterised evolution produces a doubled-space evolution that is translation invariant in space (and, for temporally random circuits, local in time); thus averaged purity, average density and two-point quantities can be represented by a transfer matrix or MPO on the doubled space. For static disorder, the average couples all time steps (non-local in time) which blocks the transfer-matrix reduction; for time-uncorrelated noise it reduces exactly to a Lindbladian (cf. s08-noisy-vs-static-lindbladian). Entry records the approach and the obstacle.",
+   "computes": "averaged density matrix / second-moment averaged quantities",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "heuristic",
+   "error_control": "none known for static disorder; exact for noisy case",
+   "cost": "n/a",
+   "limitations": "Static disorder non-local in time.",
+   "refs": [
+    {
+     "authors": "A. Nahum, S. Vijay, J. Haah",
+     "title": "Operator spreading in random unitary circuits",
+     "venue": "Phys. Rev. X 8, 021014",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Averaged doubled evolution for random circuits (time-uncorrelated)"
+    },
+    {
+     "authors": "T. Zhou, A. Nahum",
+     "title": "Emergent statistical mechanics of entanglement in random unitary circuits",
+     "venue": "Phys. Rev. B 99, 174205",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Shows why the static case differs from circuit averages.",
+   "related_ids": [
+    "s08-noisy-vs-static-lindbladian",
+    "s08-floquet-noisy-averaging"
+   ],
+   "keywords": [
+    "random circuits"
+   ]
+  },
+  {
+   "id": "g7-flow-equation-dynamics",
+   "name": "Flow equations (Wegner–Wilson) and dynamical strong-disorder RG for dynamics",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Continuous unitary transformations (flow equations) diagonalise the Hamiltonian perturbatively and produce time-evolution formulas in terms of dressed operators; applied to MBL (Kelly–Nandkishore–Marino for coupling to environment; Monthus for dynamical real-space RG giving time-dependent observables). Disorder averaging performed over RG-flow statistics. Truncation error not controlled rigorously (operator growth during flow).",
+   "computes": "approximate dynamics of local observables in strong-disorder interacting chains",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Compare against ED; truncation order scaling; no rigorous bound.",
+   "cost": "Polynomial in L for truncated flow",
+   "limitations": "Truncation of operator content, near-degeneracies.",
+   "refs": [
+    {
+     "authors": "S. P. Kelly, R. Nandkishore, J. Marino",
+     "title": "Exploring many-body localization in quantum systems coupled to an environment via Wegner-Wilson flows",
+     "venue": "Nucl. Phys. B 951, 114886",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "C. Monthus",
+     "title": "Real-space renormalization for the dynamics / time-dependent real-space RG of many-body localized systems",
+     "venue": "J. Stat. Mech. (various)",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Placeholder; exact title not confirmed"
+    },
+    {
+     "authors": "S. Pekker, B. K. Clark, V. Oganesyan, G. Refael",
+     "title": "Hilbert-glass transition: new universality of temperature-tuned many-body dynamical quantum criticality",
+     "venue": "Phys. Rev. X 4, 011052",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Related RG-X; check"
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable to single-particle d=2.",
+   "related_ids": [
+    "s12-vosk-potter-rg"
+   ],
+   "keywords": [
+    "flow equation",
+    "SDRG"
+   ]
+  },
+  {
+   "id": "g7-rigorous-disordered-ham-localisation-De-Roeck",
+   "name": "Rigorous results on slow transport in strongly disordered interacting chains (De Roeck et al.)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Rigorous work on absence of normal heat conduction in strongly disordered interacting quantum chains and on long persistence of localisation in disordered anharmonic chains beyond the atomic limit; proves bounds on energy transport/timescales for averaged quantities under assumptions.",
+   "computes": "bounds on disorder-averaged energy transport / persistence times",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "theorem",
+   "error_control": "See references; bounds on transport/persistence with explicit but non-sharp time scales.",
+   "cost": "Analytic",
+   "limitations": "Specific models; assumptions on typical localisation.",
+   "refs": [
+    {
+     "authors": "W. De Roeck, A. Giacomin, F. Huveneers, O. Prośniak",
+     "title": "Absence of normal heat conduction in strongly disordered interacting quantum chains",
+     "venue": "arXiv",
+     "year": 2023,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Check exact title/arXiv"
+    },
+    {
+     "authors": "W. De Roeck, A. Giacomin, F. Huveneers, O. Prośniak",
+     "title": "Long persistence of localization in a disordered anharmonic chain beyond the atomic limit",
+     "venue": "arXiv",
+     "year": 2024,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates rigorous disorder-averaged long-time statements in interacting systems.",
+   "related_ids": [
+    "s12-elgart-klein-slow"
+   ],
+   "keywords": [
+    "heat conduction"
+   ]
+  },
+  {
+   "id": "g7-lubich-aposteriori",
+   "name": "A posteriori error estimators for Schrödinger propagation (Lubich; Kyza–Makridakis–Plexousakis; Katsaounis–Kyza)",
+   "aliases": [],
+   "family": "rigorous-numerics",
+   "summary": "A posteriori error estimates for time-dependent Schrödinger equations via reconstruction techniques give computable bounds on the L2 error of numerical propagation (time and space) for a given potential. Apply to each disorder realisation and combine with sampling bounds for an error budget on the disorder average. Also Magnus/splitting error theory in Lubich's monograph.",
+   "computes": "per-sample certified propagation error",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "rigorous-numerics",
+   "error_control": "Computable per-sample bound ||u-u_h||_L2 <= estimator; ensemble error = per-sample bound (deterministic, uniform) + Monte Carlo error.",
+   "cost": "Estimator cost comparable to solving",
+   "limitations": "Estimators can be pessimistic (growth with time); mostly for continuum finite elements.",
+   "refs": [
+    {
+     "authors": "C. Lubich",
+     "title": "From Quantum to Classical Molecular Dynamics: Reduced Models and Numerical Analysis",
+     "venue": "EMS",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "I. Kyza, C. Makridakis, M. Plexousakis",
+     "title": "Error control for time-splitting spectral approximations of the Schrödinger equation",
+     "venue": "Math. Comp.",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Check; also Katsaounis-Kyza 2015 for NLS"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives per-sample certified error for finite box approximations of Anderson dynamics.",
+   "related_ids": [
+    "s05-krylov-aposteriori"
+   ],
+   "keywords": [
+    "a posteriori"
+   ]
+  },
+  {
+   "id": "g7-sampling-stat-methods",
+   "name": "Statistical methodology for disorder averages: bootstrap/jackknife, stratified/Latin-hypercube/antithetic sampling, common random numbers",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Standard Monte Carlo variance-reduction tools: (i) stratified or Latin-hypercube sampling of the random potential (e.g. stratify by local density); (ii) antithetic disorder pairs V and -V (maps E -> -E for bipartite lattice, correlated results); (iii) common random numbers for estimating parameter differences (derivative w.r.t. disorder strength); (iv) bootstrap/jackknife for confidence intervals of non-linear functionals (e.g. averaged logarithms, localisation length); (v) sequential stopping rules with guaranteed confidence (e.g. empirical Bernstein stopping, Mnih–Szepesvári–Audibert). In physics practice disorder sampling is almost always plain MC with standard error.",
+   "computes": "variance-reduced estimators of disorder averages",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "Confidence intervals asymptotic (bootstrap) or non-asymptotic (empirical Bernstein stopping); variance reduction factors case-dependent.",
+   "cost": "negligible overhead",
+   "limitations": "Published use in disorder-averaged quantum dynamics is sparse; possible novelty.",
+   "refs": [
+    {
+     "authors": "A. B. Owen",
+     "title": "Monte Carlo theory, methods and examples",
+     "venue": "book draft",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Stratification, LHS, antithetic, CRN"
+    },
+    {
+     "authors": "V. Mnih, C. Szepesvári, J.-Y. Audibert",
+     "title": "Empirical Bernstein stopping",
+     "venue": "ICML 2008",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    },
+    {
+     "authors": "B. Efron, R. Tibshirani",
+     "title": "An Introduction to the Bootstrap",
+     "venue": "Chapman & Hall",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Possible easy gain in the disorder-average estimator for the escape probability (e.g. antithetic pairs).",
+   "related_ids": [
+    "s06-control-variate",
+    "s05-hoeffding-sample-error"
+   ],
+   "keywords": [
+    "bootstrap",
+    "antithetic"
+   ]
+  },
+  {
+   "id": "g7-large-deviation-disorder-sampling",
+   "name": "Large-deviation / rare-event sampling of disorder realisations (Hartmann; Monthus; population annealing)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Sample disorder realisations according to a biased measure (Metropolis in the space of disorders, Wang–Landau, population annealing) to access rare-event tails of observables such as localisation lengths or return probabilities, with reweighting for averages. Hartmann's large-deviation techniques have been applied to random systems incl. random matrices and random graphs; quantum time-evolution use is rare.",
+   "computes": "tails of distribution of time-domain observables over disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "Reweighting-based; effective sample size and autocorrelation estimates; no rigorous bounds.",
+   "cost": "Cost of Markov chain on disorder space",
+   "limitations": "Few quantum-dynamics applications.",
+   "refs": [
+    {
+     "authors": "A. K. Hartmann",
+     "title": "Large-deviation properties of largest component for random graphs / Sampling rare events: statistics of local sequence alignments",
+     "venue": "Phys. Rev. E 65, 056102",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Early large-deviation sampling over disorder; check title"
+    },
+    {
+     "authors": "W. Wang, J. Machta, H. G. Katzgraber",
+     "title": "Population annealing: theory and application in spin glasses",
+     "venue": "Phys. Rev. E 92, 063307",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Only for tails; not needed for mean.",
+   "related_ids": [
+    "s06-importance-sampling"
+   ],
+   "keywords": [
+    "large deviation",
+    "population annealing"
+   ]
+  },
+  {
+   "id": "g7-cluster-mean-field-twa",
+   "name": "Cluster truncated Wigner / cluster mean-field for disordered spin dynamics",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Cluster extensions of TWA/mean-field treat small clusters exactly and couple them semiclassically, improving long-time dynamics of disordered spin systems relative to plain TWA; disorder averaged via sampling. Heuristic accuracy checks only.",
+   "computes": "approximate averaged local observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none known",
+   "cost": "Polynomial",
+   "limitations": "Quantum corrections uncontrolled.",
+   "refs": [
+    {
+     "authors": "A. Polkovnikov",
+     "title": "Phase space representation of quantum dynamics",
+     "venue": "Ann. Phys. 325, 1790",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "TWA background; cluster version refs not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable to the single-particle problem (exactly solvable by ED).",
+   "related_ids": [
+    "s12-twa"
+   ],
+   "keywords": [
+    "cluster TWA"
+   ]
+  },
+  {
+   "id": "g7-high-order-series-dynamics",
+   "name": "High-order series / moment expansions for dynamics with disorder (short-time Taylor, Singh et al.)",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Short-time (moment) expansions of autocorrelation or disorder-averaged observables to high order, resummed by Padé/Borel or continued fractions, give controlled access to short and intermediate times with explicit radius of convergence in time; for bounded H the Taylor series of e^{-itH} converges for all t but the averaged observable's series is in (t||H||) and loses precision once t>~ order/||H||.",
+   "computes": "short-time averaged moments (exactly in disorder via moments of the disorder distribution)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "controlled-expansion",
+   "error_control": "Rigorous remainder bound: |R_N| <= (||H|| t)^{N+1}/(N+1)! ||A||-type for each sample hence for the average; Padé resummation unbounded heuristic.",
+   "cost": "Exact moments grow combinatorially",
+   "limitations": "Time range limited to t ~ N/||H||.",
+   "refs": [
+    {
+     "authors": "Not specified",
+     "title": "Short-time Taylor / moment expansions",
+     "venue": "see s01-dyson-series-convergence",
+     "year": null,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Pointer to existing entry; Singh et al. reference not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives rigorous short-time error control for the averaged escape probability.",
+   "related_ids": [
+    "s01-dyson-series-convergence"
+   ],
+   "keywords": [
+    "Taylor",
+    "moments"
+   ]
+  },
+  {
+   "id": "g7-speckle-continuum-numerics",
+   "name": "Large-scale split-step / spectral propagation in 2D/3D speckle (Delande–Orso, Fratini–Pilati)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Pseudo-spectral split-step FFT and Chebyshev propagation of wave packets in 2D/3D speckle potentials on GPU/clusters, used for mobility-edge and localisation studies in continuum speckle; error handled by time-step and grid refinement and disorder-sample counts.",
+   "computes": "averaged density profile / momentum distribution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with static disorder (single-particle and many-body); see summary",
+   "rigor": "numerical-statistical",
+   "error_control": "Splitting error O(dt^2) a priori per sample; statistical errors via sample standard error.",
+   "cost": "O(N log N) per step",
+   "limitations": "No certified a posteriori error in typical papers.",
+   "refs": [
+    {
+     "authors": "D. Delande, G. Orso",
+     "title": "Mobility edge for cold atoms in laser speckle potentials",
+     "venue": "Phys. Rev. Lett. 113, 060601",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Continuum analogue of the Anderson box-escape numerics.",
+   "related_ids": [
+    "s05-split-operator-trotter",
+    "s05-gpu-large-scale"
+   ],
+   "keywords": [
+    "speckle"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g7-f1",
+   "statement": "No rigorous or even systematic error bound is known for extrapolating the disorder-averaged time series to long times (linear prediction, Prony/matrix pencil, DMD, transfer tensors); validation is by held-out windows only.",
+   "status": "open",
+   "evidence": "Entries g7-linear-prediction, g7-harmonic-inversion, g7-dmd, g7-transfer-tensor (no bound statements in refs).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f2",
+   "statement": "Transfer-tensor / GQME extrapolation for static disorder is obstructed because the averaged channel has non-decaying memory; no published application of TTM to quenched-disorder averaged maps was found in this sweep (search limited).",
+   "status": "open",
+   "evidence": "Absence of results in searches; see s07-hierarchy-negative-knowledge-memory.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f3",
+   "statement": "TEMPO/ACE have not (to our knowledge) been applied to quenched lattice disorder; static noise is infinite-memory worst case.",
+   "status": "open",
+   "evidence": "Cygorek et al. 2022; Strathearn et al. 2018.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f4",
+   "statement": "Rigorous equilibration bounds (effective dimension, gap degeneracy) are vacuous for single-particle localised or free systems; time-scale bounds for disordered systems are essentially unavailable.",
+   "status": "partially-solved",
+   "evidence": "Reimann 2008; Short–Farrelly 2012; Alhambra et al. 2020 (clean systems).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f5",
+   "statement": "Krylov-complexity in disordered systems is numerical; Lanczos-coefficient extrapolation for disorder-averaged autocorrelators lacks error bounds.",
+   "status": "open",
+   "evidence": "Rabinovici et al. 2022; Trigueros–Lin 2022.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f6",
+   "statement": "Quantum Monte Carlo (amplitude-estimation) gives provable quadratic reduction in sample complexity for disorder averages on a fault-tolerant device; no dedicated analysis for Anderson-type problems found.",
+   "status": "partially-solved",
+   "evidence": "Montanaro 2015; Kothari–O'Donnell 2022; Hamoudi 2021.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f7",
+   "statement": "Moment/Gauss-quadrature theory gives rigorous two-sided bounds on averaged spectral functions from averaged moments, but no time-domain bound for oscillatory e^{-itw} beyond smoothed versions.",
+   "status": "partially-solved",
+   "evidence": "Golub–Meurant; Viswanath–Müller (unverified).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g7-f8",
+   "statement": "Process-tensor / temporal-entanglement structure of the quenched-disorder averaged evolution has not been characterised; static disorder correlates all times so Markov-type reductions fail.",
+   "status": "open",
+   "evidence": "g7-process-tensor-disorder.",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "WebSearch: Krylov localisation, UOGH, DMD, TTM, Alhambra (6 searches succeeded)",
+  "WebSearch budget then exhausted: ~25 further planned queries (Horstmann/Gavish, Kelly-Nandkishore-Marino, De Roeck, TEMPO static, Lieb-Robinson, bootstrap sampling, etc.) not run",
+  "arXiv abs fetches confirming IDs: 1504.06987, 2208.07544, 2108.12172, 1110.5759, 0812.2385, 1503.07538, 1509.05732, 1711.09641, 2101.01653, 0810.3092, 0901.2342, 1802.02052, 1704.06291, 2405.09628, 2009.01862, 1510.03100, 2211.05868, 1905.10941"
+ ]
+}

@@ -1,0 +1,1818 @@
+{
+ "sector": "S05 — direct numerical methods for time evolution in disordered lattice systems, sample by sample, and error analysis; Anderson wave-packet numerics",
+ "entries": [
+  {
+   "id": "s05-exact-diag-sample-average",
+   "name": "Exact diagonalisation per disorder sample + Monte Carlo disorder average",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Diagonalise H_omega for each of N_s sampled disorder realisations, evolve any initial state exactly as sum_n e^{-iE_n t}<n|psi0>|n>, and average observables over samples. Provides the reference 'exact per sample' value up to floating-point error; the only error that remains is statistical (finite N_s) and finite-volume.",
+   "computes": "disorder-averaged observables (return/escape probability, density profile, MSD) at all t; also infinite-time diagonal ensemble",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle lattice (any d), free fermions, small many-body",
+   "rigor": "numerical-statistical",
+   "error_control": "Per sample: backward-stable eigensolver, error ~ machine eps * ||H|| * t (phase error grows linearly in t, stays small). Disorder average: CLT standard error sigma/sqrt(N_s) with sigma estimated from samples; a rigorous Hoeffding bound is available since probabilities are in [0,1]: P(|mean-E|>eps)<=2exp(-2 N_s eps^2). No bound on finite-size (L) error vs. L->inf in general; Lieb-Robinson/finite-speed bounds give such truncation only for tails.",
+   "cost": "O(L^{3d}) time, O(L^{2d}) memory per sample (N=L^d sites); practical L ~ 100 in 2D",
+   "limitations": "Cost cubic in volume; boundary conditions/finite size set a time horizon t ~ L/v unless localised; statistical error only.",
+   "refs": [
+    {
+     "authors": "P. Markoš",
+     "title": "Numerical analysis of the Anderson localization",
+     "venue": "Acta Phys. Slovaca 56, 561",
+     "year": 2006,
+     "arxiv": "cond-mat/0609580",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of transfer-matrix, level statistics, wave-packet numerics; arXiv id seen"
+    },
+    {
+     "authors": "B. Kramer, A. MacKinnon",
+     "title": "Localization: theory and experiment",
+     "venue": "Rep. Prog. Phys. 56, 1469",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of transfer matrix and scaling"
+    }
+   ],
+   "relevance_to_escape_problem": "Gold-standard benchmark for the 2D Anderson box problem up to L~10^2-10^3 (with sparse methods beyond); error is purely statistical + finite-L.",
+   "related_ids": [
+    "s05-hoeffding-sample-error",
+    "s05-chebyshev-propagation",
+    "s05-diagonal-ensemble"
+   ],
+   "keywords": [
+    "exact diagonalisation",
+    "Monte Carlo disorder average",
+    "Anderson model"
+   ]
+  },
+  {
+   "id": "s05-diagonal-ensemble",
+   "name": "Infinite-time (diagonal ensemble) average from eigenfunctions",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "For H_omega with simple spectrum, the time average of |<x|e^{-iHt}|y>|^2 equals sum_n |psi_n(x)|^2|psi_n(y)|^2 (eigenfunction correlator); its disorder average gives the long-time limit of escape/return probabilities. Computed from eigenvectors per sample; related to inverse participation ratios and Aizenman-Molchanov type correlators.",
+   "computes": "long-time disorder-averaged transition probability / return probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "finite Anderson lattices; free fermions via correlation matrix",
+   "rigor": "numerical-statistical",
+   "error_control": "Exact per sample (given eigendecomposition); needs non-degenerate spectrum else corrections. Statistical error as for sampling. The t->inf limit in the infinite volume is a theorem-level statement only under localisation (rigorous localisation proofs, other sectors).",
+   "cost": "O(N^3) per sample",
+   "limitations": "Order of limits (t->inf vs L->inf) matters; finite-L infinite-time value differs from infinite-volume limit (eg 2D weak disorder).",
+   "refs": [
+    {
+     "authors": "P. Markoš",
+     "title": "Numerical analysis of the Anderson localization",
+     "venue": "Acta Phys. Slovaca 56, 561",
+     "year": 2006,
+     "arxiv": "cond-mat/0609580",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of transfer-matrix, level statistics, wave-packet numerics; arXiv id seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the t->inf plateau of the escape problem in a finite box; it is the stationary value to which finite-time numerics must converge.",
+   "related_ids": [
+    "s05-exact-diag-sample-average"
+   ],
+   "keywords": [
+    "IPR",
+    "eigenfunction correlator",
+    "long-time limit"
+   ]
+  },
+  {
+   "id": "s05-chebyshev-propagation",
+   "name": "Chebyshev polynomial propagator (Tal-Ezer–Kosloff)",
+   "aliases": [
+    "Chebyshev expansion of e^{-iHt}"
+   ],
+   "family": "direct-numerics",
+   "summary": "Expand e^{-iHt} = sum_k (2-delta_k0) (-i)^k J_k(a t) T_k(H~) with H~ rescaled to [-1,1] (a = half-bandwidth). The state is built by the three-term recurrence with sparse mat-vecs only. Number of terms ~ a t + O(log 1/eps) because J_k(z) decays superexponentially for k>|z|.",
+   "computes": "|psi(t)> for a given H_omega; averaged over samples",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any sparse lattice Hamiltonian (Anderson d=1,2,3, ballistic too)",
+   "rigor": "rigorous-numerics",
+   "error_control": "Per sample: truncation error in 2-norm <= 2 sum_{k>K} |J_k(a t)| <= with explicit Bessel-tail bound; |J_k(z)| <= (z/2)^k/k!, so K ~ e a t/2 + ln(1/eps) guarantees eps; error is uniform in the initial state (a worst-case operator-norm bound). Rounding error accumulates ~ K eps_mach. Disorder average: standard Monte Carlo error only.",
+   "cost": "K ~ ||H||t sparse mat-vecs, O(N) memory per vector, near-optimal in matvec count (matches lower bounds up to constant)",
+   "limitations": "Spectral bounds of H_omega must be known (a~2d+W/2 is deterministic for bounded disorder, so uniform over samples); one pass per final time unless intermediate times are interpolated.",
+   "refs": [
+    {
+     "authors": "H. Tal-Ezer, R. Kosloff",
+     "title": "An accurate and efficient scheme for propagating the time dependent Schrödinger equation",
+     "venue": "J. Chem. Phys. 81, 3967",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Original Chebyshev polynomial propagator; expansion of e^{-iHt} in Bessel-weighted Chebyshev polynomials"
+    },
+    {
+     "authors": "A. Weiße, G. Wellein, A. Alvermann, H. Fehske",
+     "title": "The kernel polynomial method",
+     "venue": "Rev. Mod. Phys. 78, 275",
+     "year": 2006,
+     "arxiv": "cond-mat/0504627",
+     "doi": "10.1103/RevModPhys.78.275",
+     "url": "",
+     "verified": true,
+     "note": "Review of Chebyshev/KPM for DOS, LDOS, time evolution, disordered systems; arXiv abs confirmed by search"
+    },
+    {
+     "authors": "R. Kosloff",
+     "title": "Propagation methods for quantum molecular dynamics",
+     "venue": "Annu. Rev. Phys. Chem. 45, 145",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of propagators"
+    },
+    {
+     "authors": "",
+     "title": "Fast multiscale diffusion on graphs (sharpened Chebyshev truncation bounds)",
+     "venue": "arXiv",
+     "year": 2021,
+     "arxiv": "2104.14652",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Tightens a priori Chebyshev order estimates for exp; title as seen in search"
+    }
+   ],
+   "relevance_to_escape_problem": "Best standard per-sample integrator with certified error for the box-escape probability; bound is uniform in omega for bounded disorder, so only sampling error remains.",
+   "related_ids": [
+    "s05-exact-diag-sample-average",
+    "s05-kpm-dos-ldos",
+    "s05-bessel-tail-bounds",
+    "s05-hoeffding-sample-error"
+   ],
+   "keywords": [
+    "Chebyshev",
+    "Bessel",
+    "Tal-Ezer",
+    "Kosloff"
+   ]
+  },
+  {
+   "id": "s05-bessel-tail-bounds",
+   "name": "A priori Bessel-tail truncation bounds for Chebyshev expansions of e^{-itH}",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Sharper non-asymptotic estimates of the truncation order for Chebyshev (and Faber/Newton) expansions of the exponential, e.g. through inequalities for Bessel functions; used in quantum-simulation (QSVT-type) analyses and in numerical analysis of exponential integrators.",
+   "computes": "certified order K(t,eps) for polynomial approximation of e^{-itH}",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any Hermitian H with known spectral bounds",
+   "rigor": "theorem",
+   "error_control": "||e^{-itH}-p_K(H)|| <= max_{x in spec} |e^{-itx}-p_K(x)| <= 2 sum_{k>K}|J_k(t)|; K = O(||H||t + log(1/eps)) suffices and is optimal in order.",
+   "cost": "-",
+   "limitations": "Needs spectral radius; bounds are worst case over the spectrum.",
+   "refs": [
+    {
+     "authors": "",
+     "title": "Fast multiscale diffusion on graphs (sharpened Chebyshev truncation bounds)",
+     "venue": "arXiv",
+     "year": 2021,
+     "arxiv": "2104.14652",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Tightens a priori Chebyshev order estimates for exp; title as seen in search"
+    },
+    {
+     "authors": "",
+     "title": "An efficient algorithm to compute the exponential of skew-Hermitian matrices for the time integration of the Schrödinger equation",
+     "venue": "arXiv",
+     "year": 2021,
+     "arxiv": "2103.10132",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Taylor/Chebyshev-type skew-Hermitian expm; title seen, authors not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives deterministic guarantee per sample for the Chebyshev propagator.",
+   "related_ids": [
+    "s05-chebyshev-propagation"
+   ],
+   "keywords": [
+    "Bessel inequality",
+    "polynomial approximation",
+    "QSVT"
+   ]
+  },
+  {
+   "id": "s05-kpm-dos-ldos",
+   "name": "Kernel polynomial method for DOS, LDOS, and spectral functions",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Chebyshev moments mu_n = <phi|T_n(H~)|phi> with stochastic or local vectors give DOS, LDOS and spectral functions after applying a damping kernel (Jackson, Lorentz) to suppress Gibbs oscillations. Averaging over disorder samples and random vectors is done jointly. Moments can also be used to reconstruct time dependent correlation functions via Fourier transform of the Chebyshev series.",
+   "computes": "disorder-averaged DOS/LDOS/spectral function; time correlation via Fourier transform",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight-binding lattices, interacting small systems",
+   "rigor": "numerical-statistical",
+   "error_control": "Resolution error ~ pi a / N_moments (Jackson kernel; Gaussian broadening of width sigma~pi a/N); truncated-series error is uniform. Stochastic trace: variance of one random vector estimator ~ O(1/D) relative (D = dimension), giving self-averaging. No sample-by-sample rigorous bound on the disorder average beyond CLT.",
+   "cost": "O(N_moments * D) per random vector; linear scaling",
+   "limitations": "Kernel-broadened result is not the exact quantity; resolution vs. N tradeoff; for local density the error is fixed by moments not by statistics.",
+   "refs": [
+    {
+     "authors": "A. Weiße, G. Wellein, A. Alvermann, H. Fehske",
+     "title": "The kernel polynomial method",
+     "venue": "Rev. Mod. Phys. 78, 275",
+     "year": 2006,
+     "arxiv": "cond-mat/0504627",
+     "doi": "10.1103/RevModPhys.78.275",
+     "url": "",
+     "verified": true,
+     "note": "Review of Chebyshev/KPM for DOS, LDOS, time evolution, disordered systems; arXiv abs confirmed by search"
+    },
+    {
+     "authors": "Z. Fan, J. H. Garcia, A. W. Cummings, J. E. Barrios-Vargas, M. Panhans, A. Harju, F. Ortmann, S. Roche",
+     "title": "Linear scaling quantum transport methodologies",
+     "venue": "Phys. Rep. 903, 1",
+     "year": 2021,
+     "arxiv": "1811.07387",
+     "doi": "10.1016/j.physrep.2020.12.001",
+     "url": "",
+     "verified": true,
+     "note": "Review of order-N Kubo-Greenwood/Kubo-Streda, wave-packet, KPM methods; confirmed by search"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides disorder-averaged return amplitude (via LDOS) cheaply and with controlled resolution; local quantities such as escape probability need two-point generalisations.",
+   "related_ids": [
+    "s05-chebyshev-propagation",
+    "s05-random-vector-trace",
+    "s05-kubo-bastin-chebyshev"
+   ],
+   "keywords": [
+    "KPM",
+    "Jackson kernel",
+    "LDOS"
+   ]
+  },
+  {
+   "id": "s05-kubo-bastin-chebyshev",
+   "name": "Chebyshev expansion of Kubo–Greenwood / Kubo–Bastin formula and KITE",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Two-variable Chebyshev expansion of the Kubo-Bastin conductivity (incl. Hall) with random-phase vectors; implemented in KITE for disordered crystals. Provides Fermi-energy resolved dc/ac conductivity. A time-domain alternative is wave-packet spreading (see MSD Kubo).",
+   "computes": "disorder-averaged conductivity tensors; LDOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "non-interacting tight-binding (graphene, TI, Anderson)",
+   "rigor": "numerical-statistical",
+   "error_control": "Truncation: energy resolution ~ 1/N; stochastic trace error O(1/sqrt(D R)) for R random vectors, disorder average self-averaging for large cell. No rigorous error against the infinite system; finite-size and broadening extrapolations done by hand.",
+   "cost": "O(N_moments^2 D)",
+   "limitations": "Linear response only; not full channel.",
+   "refs": [
+    {
+     "authors": "J. H. Garcia, L. Covaci, T. G. Rappoport",
+     "title": "Real-space calculation of the conductivity tensor for disordered topological matter",
+     "venue": "Phys. Rev. Lett. 114, 116602",
+     "year": 2015,
+     "arxiv": "1410.8140",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Chebyshev expansion of Kubo-Bastin formula (arXiv abs confirmed; PRL volume from memory)"
+    },
+    {
+     "authors": "S. M. João, M. Anđelković, L. Covaci, T. G. Rappoport, J. M. V. P. Lopes, A. Ferreira",
+     "title": "KITE: high-performance accurate modelling of electronic structure and response functions of large molecules, disordered crystals and heterostructures",
+     "venue": "R. Soc. Open Sci. 7, 191809",
+     "year": 2020,
+     "arxiv": "1910.05194",
+     "doi": "10.1098/rsos.191809",
+     "url": "",
+     "verified": true,
+     "note": "Open-source Chebyshev code: DOS, LDOS, conductivities, wave-packet propagation"
+    },
+    {
+     "authors": "Z. Fan, J. H. Garcia, A. W. Cummings, J. E. Barrios-Vargas, M. Panhans, A. Harju, F. Ortmann, S. Roche",
+     "title": "Linear scaling quantum transport methodologies",
+     "venue": "Phys. Rep. 903, 1",
+     "year": 2021,
+     "arxiv": "1811.07387",
+     "doi": "10.1016/j.physrep.2020.12.001",
+     "url": "",
+     "verified": true,
+     "note": "Review of order-N Kubo-Greenwood/Kubo-Streda, wave-packet, KPM methods; confirmed by search"
+    }
+   ],
+   "relevance_to_escape_problem": "Not time-domain escape, but same disorder-averaged infrastructure and error practice.",
+   "related_ids": [
+    "s05-kpm-dos-ldos",
+    "s05-msd-kubo-wavepacket"
+   ],
+   "keywords": [
+    "Kubo-Bastin",
+    "KITE",
+    "Chebyshev"
+   ]
+  },
+  {
+   "id": "s05-random-vector-trace",
+   "name": "Random-vector (typicality) trace estimation and its variance bounds",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Tr A ≈ (1/R) sum_r <phi_r|A|phi_r> with random phases / Gaussian / Rademacher vectors (Hutchinson). For DOS and dynamic quantities each sample supplies both a disorder realisation and a random vector, so the total error is a combination. Non-asymptotic bounds exist for PSD matrices.",
+   "computes": "traces over the lattice, e.g. total return or escape probabilities summed over initial sites; DOS",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any finite matrix",
+   "rigor": "theorem",
+   "error_control": "Variance of Hutchinson estimator for A: Var=2 sum_{i != j}|A_ij|^2 (Rademacher: 2(||A||_F^2 - sum A_ii^2)); (eps,delta) sample-size bound R >= 6 eps^-2 ln(2/delta) (Avron-Toledo, PSD); Hutch++ improves to O(1/eps) matvecs. For quantum dynamical quantities the relative error ~ 1/sqrt(D) typicality (Hams-De Raedt, Jin et al.).",
+   "cost": "R mat-vec evolutions",
+   "limitations": "Bounds for PSD A; for a non-PSD operator such as a time evolved observable need a split into positive parts; bounds are not sample-by-sample for disorder but for fixed H.",
+   "refs": [
+    {
+     "authors": "M. F. Hutchinson",
+     "title": "A stochastic estimator of the trace of the influence matrix for Laplacian smoothing splines",
+     "venue": "Commun. Stat. Simul. Comput. 19, 433",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Hutchinson trace estimator"
+    },
+    {
+     "authors": "H. Avron, S. Toledo",
+     "title": "Randomized algorithms for estimating the trace of an implicit symmetric positive semi-definite matrix",
+     "venue": "J. ACM 58(2), 8",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Non-asymptotic sample-size bounds; bibliographic data seen via dblp search"
+    },
+    {
+     "authors": "R. A. Meyer, C. Musco, C. Musco, D. P. Woodruff",
+     "title": "Hutch++: Optimal stochastic trace estimation",
+     "venue": "SOSA 2021",
+     "year": 2021,
+     "arxiv": "2010.09649",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "O(1/eps) matvecs for PSD trace; confirmed"
+    },
+    {
+     "authors": "A. Hams, H. De Raedt",
+     "title": "Fast algorithm for finding the eigenvalue distribution of very large matrices",
+     "venue": "Phys. Rev. E 62, 4365",
+     "year": 2000,
+     "arxiv": "physics/0004016",
+     "doi": "10.1103/PhysRevE.62.4365",
+     "url": "",
+     "verified": true,
+     "note": "Analysis of random-vector trace in equation-of-motion method (Alben et al.); confirmed"
+    },
+    {
+     "authors": "F. Jin, D. Willsch, M. Willsch, H. Lagemann, K. Michielsen, H. De Raedt",
+     "title": "Random state technology",
+     "venue": "J. Phys. Soc. Jpn. 90, 012001",
+     "year": 2021,
+     "arxiv": "2010.04621",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Foundations and error analysis of random-state (typicality) trace estimation; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Only needed if the initial state is a mixture (sum over starting sites); for a single-site start not needed.",
+   "related_ids": [
+    "s05-kpm-dos-ldos",
+    "s05-equation-of-motion-method",
+    "s05-hoeffding-sample-error"
+   ],
+   "keywords": [
+    "Hutchinson",
+    "typicality",
+    "random vectors"
+   ]
+  },
+  {
+   "id": "s05-equation-of-motion-method",
+   "name": "Equation-of-motion / time-dependent method for DOS in disordered systems",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Evolve a random vector under H for long time and take the Fourier transform of <phi|e^{-iHt}|phi> to get the DOS (Alben–Blume–Krakauer–Schwartz); initially for site-disordered alloys. Hams–De Raedt analysed the random-vector error and showed it scales as 1/sqrt(D).",
+   "computes": "disorder-averaged DOS from time autocorrelation",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight-binding alloys, Anderson",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error of single random vector relative ~ 1/sqrt(D), derived by Hams–De Raedt; time-truncation gives energy resolution 1/T.",
+   "cost": "O(T D) sparse",
+   "limitations": "Not a rigorous bound on disorder average.",
+   "refs": [
+    {
+     "authors": "R. Alben, M. Blume, H. Krakauer, L. Schwartz",
+     "title": "Exact results for a three-dimensional alloy with site diagonal disorder: comparison with the coherent potential approximation",
+     "venue": "Phys. Rev. B 12, 4090",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Equation-of-motion method with exact diagonalisation-free time propagation for DOS in alloys"
+    },
+    {
+     "authors": "A. Hams, H. De Raedt",
+     "title": "Fast algorithm for finding the eigenvalue distribution of very large matrices",
+     "venue": "Phys. Rev. E 62, 4365",
+     "year": 2000,
+     "arxiv": "physics/0004016",
+     "doi": "10.1103/PhysRevE.62.4365",
+     "url": "",
+     "verified": true,
+     "note": "Analysis of random-vector trace in equation-of-motion method (Alben et al.); confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Precursor of all trace-sampling time methods.",
+   "related_ids": [
+    "s05-random-vector-trace",
+    "s05-kpm-dos-ldos"
+   ],
+   "keywords": [
+    "EOM",
+    "Alben",
+    "random vector"
+   ]
+  },
+  {
+   "id": "s05-lanczos-krylov-propagation",
+   "name": "Short-iterative Lanczos / Krylov propagator (Park–Light)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Approximate e^{-iHdt}v by the projection onto Krylov space K_m(H,v), e^{-iHdt}v ≈ ||v|| V_m e^{-iT_m dt} e_1. Time step chosen adaptively using the error estimate. Standard in quantum chemistry and for lattice spin systems.",
+   "computes": "|psi(t)> per disorder sample",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any Hermitian sparse H",
+   "rigor": "rigorous-numerics",
+   "error_control": "A priori: Hochbruck–Lubich 1997 prove, for Hermitian/skew-Hermitian H with spectral radius rho, a Gaussian-type decay of the error for m up to ~ rho*dt and superlinear (factorial-type, ~(e rho dt/(2m))^m) decay beyond it (exact constants in the paper; not reproduced here); Saad 1992 earlier bounds. A posteriori: Jawecki–Auzinger–Koch computable defect-based upper bound.",
+   "cost": "m mat-vecs per step, m ~ ||H||dt",
+   "limitations": "Local-in-time error bound compounds; restarts needed; rounding loss of orthogonality.",
+   "refs": [
+    {
+     "authors": "T. J. Park, J. C. Light",
+     "title": "Unitary quantum time evolution by iterative Lanczos reduction",
+     "venue": "J. Chem. Phys. 85, 5870",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Short-iterative Lanczos propagator"
+    },
+    {
+     "authors": "Y. Saad",
+     "title": "Analysis of some Krylov subspace approximations to the matrix exponential operator",
+     "venue": "SIAM J. Numer. Anal. 29, 209",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "First a priori error bounds for Lanczos/Arnoldi approximations of exp(-tA)v"
+    },
+    {
+     "authors": "M. Hochbruck, C. Lubich",
+     "title": "On Krylov subspace approximations to the matrix exponential operator",
+     "venue": "SIAM J. Numer. Anal. 34, 1911",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "A priori error bounds, superlinear convergence once m > ||H||t; citation details confirmed via secondary source; DOI not seen"
+    },
+    {
+     "authors": "T. Jawecki, W. Auzinger, O. Koch",
+     "title": "Computable upper error bounds for Krylov approximations to matrix exponentials and associated φ-functions",
+     "venue": "BIT Numer. Math. (2019/2020)",
+     "year": 2019,
+     "arxiv": "1809.03369",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Cheap a posteriori defect-based upper bound computed during Lanczos iteration; arXiv id and title seen in search, author list and venue from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous per-sample error control and adaptive step selection possible; no extra cost for disorder dependence.",
+   "related_ids": [
+    "s05-krylov-aposteriori",
+    "s05-chebyshev-propagation",
+    "s05-exponential-integrators"
+   ],
+   "keywords": [
+    "Lanczos",
+    "Krylov",
+    "short iterative"
+   ]
+  },
+  {
+   "id": "s05-krylov-aposteriori",
+   "name": "A posteriori certified error bounds for Krylov propagation",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Defect-based or residual-based computable upper bounds for the Krylov approximation, guaranteed to bound the true error and cheap to evaluate during the Lanczos iteration. Implemented in TimeEvolver and extended to phi-functions and finite precision.",
+   "computes": "certified error for |psi(t)> per sample",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Schrödinger-type skew-Hermitian problems",
+   "rigor": "rigorous-numerics",
+   "error_control": "Rigorous upper bound on ||error|| in 2-norm that is computable (Jawecki–Auzinger–Koch); asymptotically sharp; finite-precision extension in the follow-up on phi-functions.",
+   "cost": "negligible overhead over Krylov",
+   "limitations": "Per-sample only; propagation of error into the disorder average is a simple triangle inequality: average error <= max/sample error.",
+   "refs": [
+    {
+     "authors": "T. Jawecki, W. Auzinger, O. Koch",
+     "title": "Computable upper error bounds for Krylov approximations to matrix exponentials and associated φ-functions",
+     "venue": "BIT Numer. Math. (2019/2020)",
+     "year": 2019,
+     "arxiv": "1809.03369",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Cheap a posteriori defect-based upper bound computed during Lanczos iteration; arXiv id and title seen in search, author list and venue from memory"
+    },
+    {
+     "authors": "(authors not confirmed)",
+     "title": "A study of defect-based error estimates for the Krylov approximation of φ-functions",
+     "venue": "Numer. Algorithms (2022)",
+     "year": 2022,
+     "arxiv": "2001.11922",
+     "doi": "10.1007/s11075-021-01190-x",
+     "url": "",
+     "verified": true,
+     "note": "Extension to phi-functions, finite precision; DOI/arXiv seen in search; author list from memory (uncertain)"
+    },
+    {
+     "authors": "",
+     "title": "TimeEvolver: a program for time evolution with improved error bound",
+     "venue": "arXiv",
+     "year": 2022,
+     "arxiv": "2205.15346",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Software with rigorous a posteriori Krylov error bound; id seen, exact title and authors not confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest thing to a certified per-realisation error for the escape problem.",
+   "related_ids": [
+    "s05-lanczos-krylov-propagation"
+   ],
+   "keywords": [
+    "a posteriori",
+    "defect",
+    "certified"
+   ]
+  },
+  {
+   "id": "s05-split-operator-trotter",
+   "name": "Split-operator / Trotter–Suzuki product formulas (Feit–Fleck–Steiger, De Raedt)",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Write H=H_1+H_2 (e.g. kinetic + disorder potential, or even/odd bonds); approximate e^{-iHdt} by products of exactly solvable unitaries. Strictly unitary, norm-preserving; extended to higher order by Suzuki.",
+   "computes": "|psi(t)> per sample",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice and continuum",
+   "rigor": "rigorous-numerics",
+   "error_control": "Operator-norm error of order-p formula at time t with r steps: O(||[..]|| t^{p+1}/r^p) with commutator nested bounds (Childs et al. 2021; Suzuki 1991); for lattice-local H with n sites gives locality-sharpened bounds. Not uniform in t without growth ~ t.",
+   "cost": "O(t^{1+1/p}) gates for general; per step FFT or local gates",
+   "limitations": "Error grows with t and norm of nested commutators of potentials (which scale with disorder strength W); no sample-independent worst-case issue.",
+   "refs": [
+    {
+     "authors": "H. De Raedt",
+     "title": "Product formula algorithms for solving the time dependent Schrödinger equation",
+     "venue": "Comput. Phys. Rep. 7, 1",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Suzuki-Trotter unitary product formulas for lattice/spin systems"
+    },
+    {
+     "authors": "M. D. Feit, J. A. Fleck, A. Steiger",
+     "title": "Solution of the Schrödinger equation by a spectral method",
+     "venue": "J. Comput. Phys. 47, 412",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Split-operator FFT method"
+    },
+    {
+     "authors": "M. Suzuki",
+     "title": "General theory of fractal path integrals with applications to many-body theories and statistical physics",
+     "venue": "J. Math. Phys. 32, 400",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Higher-order Suzuki-Trotter decompositions"
+    },
+    {
+     "authors": "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe, S. Zhu",
+     "title": "Theory of Trotter error with commutator scaling",
+     "venue": "Phys. Rev. X 11, 011020",
+     "year": 2021,
+     "arxiv": "1912.08854",
+     "doi": "10.1103/PhysRevX.11.011020",
+     "url": "",
+     "verified": true,
+     "note": "Rigorous commutator-scaling Trotter bounds in operator norm"
+    }
+   ],
+   "relevance_to_escape_problem": "Simple and unitary; error bounds are rigorous in operator norm and deterministic in W.",
+   "related_ids": [
+    "s05-trotter-error-theory",
+    "s05-chebyshev-propagation"
+   ],
+   "keywords": [
+    "Trotter",
+    "Suzuki",
+    "split-operator"
+   ]
+  },
+  {
+   "id": "s05-trotter-error-theory",
+   "name": "Commutator-scaling Trotter error theory and Lieb–Robinson locality",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Operator norm bounds on Trotter errors via nested commutators (Childs et al.), plus locality-based local error bounds (Haah–Hastings–Kothari–Low) that give simulation of lattice Hamiltonians with near optimal cost and error control for observables via Lieb-Robinson light cones.",
+   "computes": "bounds on error of product formula; localised simulation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "local lattice Hamiltonians incl. disordered, as quantum-algorithm primitive",
+   "rigor": "theorem",
+   "error_control": "Explicit operator-norm and local error bounds; the Lieb-Robinson velocity is disorder independent for bounded local terms; zero-velocity bounds for localised phases apply on average (Hamza–Sims–Stolz).",
+   "cost": "quasi-linear n t polylog(1/eps)",
+   "limitations": "Tail bound is worst case over disorder; ignoring localisation, so not tight for averaged observables.",
+   "refs": [
+    {
+     "authors": "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe, S. Zhu",
+     "title": "Theory of Trotter error with commutator scaling",
+     "venue": "Phys. Rev. X 11, 011020",
+     "year": 2021,
+     "arxiv": "1912.08854",
+     "doi": "10.1103/PhysRevX.11.011020",
+     "url": "",
+     "verified": true,
+     "note": "Rigorous commutator-scaling Trotter bounds in operator norm"
+    },
+    {
+     "authors": "J. Haah, M. B. Hastings, R. Kothari, G. H. Low",
+     "title": "Quantum algorithm for simulating real time evolution of lattice Hamiltonians",
+     "venue": "SIAM J. Comput. (FOCS 2018 special section)",
+     "year": 2018,
+     "arxiv": "1801.03922",
+     "doi": "10.1137/18M1231511",
+     "url": "",
+     "verified": true,
+     "note": "Lieb-Robinson-based decomposition; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides finite-light-cone truncation: for tiny error one only needs a box of radius ~ v t, bounding finite-volume effect in the 2D box problem.",
+   "related_ids": [
+    "s05-split-operator-trotter",
+    "s05-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "commutator",
+    "Trotter"
+   ]
+  },
+  {
+   "id": "s05-lieb-robinson-truncation",
+   "name": "Finite-volume truncation via Lieb–Robinson locality",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Because of finite propagation speed, observables in a region at time t are determined up to error exp(-(R - v t)) by the Hamiltonian on a ball of radius R; so numerics in finite boxes with open or periodic boundary conditions are exact up to a controlled error. With disorder the speed v depends only on hopping norms. Averaged zero-velocity bounds in localised phases (Hamza–Sims–Stolz) are theorems for 1D random XY.",
+   "computes": "controlled finite-size truncation error",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "local lattice Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Lieb–Robinson bound ||[A(t),B]|| <= C ||A|| ||B|| min(|X|,|Y|) e^{-(d - v t)}; hence boundary-condition error < eps for L > vt + log(1/eps). Free-fermion/single-particle case gives sharper Combes–Thomas-type bound.",
+   "cost": "-",
+   "limitations": "Ballistic bound v t is far from the true (diffusive/localised) spreading; gives pessimistic L.",
+   "refs": [
+    {
+     "authors": "J. Haah, M. B. Hastings, R. Kothari, G. H. Low",
+     "title": "Quantum algorithm for simulating real time evolution of lattice Hamiltonians",
+     "venue": "SIAM J. Comput. (FOCS 2018 special section)",
+     "year": 2018,
+     "arxiv": "1801.03922",
+     "doi": "10.1137/18M1231511",
+     "url": "",
+     "verified": true,
+     "note": "Lieb-Robinson-based decomposition; confirmed"
+    },
+    {
+     "authors": "E. Hamza, R. Sims, G. Stolz",
+     "title": "Dynamical localization in disordered quantum spin systems",
+     "venue": "Commun. Math. Phys. 315, 215",
+     "year": 2012,
+     "arxiv": "1108.3811",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Zero-velocity Lieb-Robinson bound (averaged) for random XY chain via Jordan-Wigner; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives rigorous requirement on L for the escape probability from a box up to time t (volume L > v t + log).",
+   "related_ids": [
+    "s05-trotter-error-theory"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "finite volume"
+   ]
+  },
+  {
+   "id": "s05-exponential-integrators",
+   "name": "Exponential integrators, Magnus and Cayley (Crank–Nicolson) schemes",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Time-stepping alternatives: Crank–Nicolson/Cayley (unitary, implicit, requires linear solve), Magnus integrators for time-dependent H (relevant for driven disordered systems), commutator-free methods. All come with classical order-of-accuracy bounds.",
+   "computes": "|psi(t)>",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "time-(in)dependent lattice Hamiltonians",
+   "rigor": "rigorous-numerics",
+   "error_control": "Local error O(dt^{p+1}) with constants in terms of nested commutators/norms of H; global error linearly accumulated; for Crank-Nicolson error O(dt^2 t ||H||^3). Rigorous but pessimistic.",
+   "cost": "Linear solve per step for CN",
+   "limitations": "Less efficient than Chebyshev for static H; stiff, high-frequency high-W disorder requires small dt.",
+   "refs": [
+    {
+     "authors": "A. Crank, P. Nicolson",
+     "title": "A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type",
+     "venue": "Proc. Camb. Phil. Soc. 43, 50",
+     "year": 1947,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Cayley/Crank-Nicolson scheme"
+    },
+    {
+     "authors": "M. Hochbruck, A. Ostermann",
+     "title": "Exponential integrators",
+     "venue": "Acta Numerica 19, 209",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of exponential integrators with error theory"
+    },
+    {
+     "authors": "S. Blanes, F. Casas, J. A. Oteo, J. Ros",
+     "title": "The Magnus expansion and some of its applications",
+     "venue": "Phys. Rep. 470, 151",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Magnus integrators review"
+    },
+    {
+     "authors": "C. Leforestier et al.",
+     "title": "A comparison of different propagation schemes for the time dependent Schrödinger equation",
+     "venue": "J. Comput. Phys. 94, 59",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Benchmark comparison of Chebyshev, Lanczos, split-operator, etc."
+    }
+   ],
+   "relevance_to_escape_problem": "Reference schemes; mostly useful as cross-checks.",
+   "related_ids": [
+    "s05-chebyshev-propagation",
+    "s05-lanczos-krylov-propagation"
+   ],
+   "keywords": [
+    "Crank-Nicolson",
+    "Magnus",
+    "Cayley"
+   ]
+  },
+  {
+   "id": "s05-propagator-comparison",
+   "name": "Comparison reviews of propagation schemes",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Systematic benchmarks of Chebyshev, Lanczos, split-operator, Runge-Kutta, Newton/Faber and Leja interpolations. Found Chebyshev optimal for time-independent H when high accuracy desired.",
+   "computes": "benchmark",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "molecular/lattice",
+   "rigor": "numerical-statistical",
+   "error_control": "Empirical.",
+   "cost": "-",
+   "limitations": "Not specific to disordered systems.",
+   "refs": [
+    {
+     "authors": "C. Leforestier et al.",
+     "title": "A comparison of different propagation schemes for the time dependent Schrödinger equation",
+     "venue": "J. Comput. Phys. 94, 59",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Benchmark comparison of Chebyshev, Lanczos, split-operator, etc."
+    },
+    {
+     "authors": "R. Kosloff",
+     "title": "Propagation methods for quantum molecular dynamics",
+     "venue": "Annu. Rev. Phys. Chem. 45, 145",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of propagators"
+    },
+    {
+     "authors": "",
+     "title": "Numerical Methods for Quantum Spin Dynamics",
+     "venue": "arXiv",
+     "year": 2023,
+     "arxiv": "2312.16232",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of numerical propagation methods; title/id seen, authors not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Choice guide.",
+   "related_ids": [
+    "s05-chebyshev-propagation",
+    "s05-lanczos-krylov-propagation"
+   ],
+   "keywords": [
+    "review",
+    "benchmark"
+   ]
+  },
+  {
+   "id": "s05-leja-newton-faber",
+   "name": "Newton interpolation at Leja points and Faber polynomials",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Polynomial approximation of e^{-itH} using Newton form at Leja points (nested; allows reuse of lower order and adaptive error estimate) or Faber polynomials for non-real spectrum (absorbing potentials). Error estimates follow from divided differences.",
+   "computes": "|psi(t)>",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Hermitian or non-Hermitian (CAP) H",
+   "rigor": "rigorous-numerics",
+   "error_control": "A posteriori error estimate from the size of the last divided difference; theoretical convergence from Hochbruck–Ostermann type analyses (from memory).",
+   "cost": "matvec count similar to Chebyshev",
+   "limitations": "Requires an estimate of spectrum/capacity.",
+   "refs": [
+    {
+     "authors": "M. Hochbruck, A. Ostermann",
+     "title": "Exponential integrators",
+     "venue": "Acta Numerica 19, 209",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of exponential integrators with error theory"
+    },
+    {
+     "authors": "",
+     "title": "Fast multiscale diffusion on graphs (sharpened Chebyshev truncation bounds)",
+     "venue": "arXiv",
+     "year": 2021,
+     "arxiv": "2104.14652",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Tightens a priori Chebyshev order estimates for exp; title as seen in search"
+    }
+   ],
+   "relevance_to_escape_problem": "Alternative to Chebyshev when spectral interval is not known a priori.",
+   "related_ids": [
+    "s05-chebyshev-propagation"
+   ],
+   "keywords": [
+    "Leja",
+    "Newton",
+    "Faber"
+   ]
+  },
+  {
+   "id": "s05-recursion-method",
+   "name": "Recursion method (Haydock–Heine–Kelly) and continued-fraction terminators",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Tridiagonalise H starting from a site vector; the local Green's function is a continued fraction with recursion coefficients (a_n,b_n). Truncation uses an asymptotic terminator. Disorder average done by averaging coefficients or LDOS over samples (or random configs along the recursion).",
+   "computes": "LDOS and local Green function G_00(z) per sample; time autocorrelation by Fourier transform",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight binding, alloys",
+   "rigor": "controlled-expansion",
+   "error_control": "Truncating at n levels reproduces first 2n moments exactly of the spectral measure; Gauss quadrature property gives rigorous bounds on integrals of functions with sign-definite derivatives (Golub–Meurant). Terminators uncontrolled in general.",
+   "cost": "O(n N)",
+   "limitations": "The averaged quantity requires many samples; terminator errors not rigorous.",
+   "refs": [
+    {
+     "authors": "R. Haydock, V. Heine, M. J. Kelly",
+     "title": "Electronic structure based on the local atomic environment for tight-binding bands",
+     "venue": "J. Phys. C 5, 2845",
+     "year": 1972,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Recursion method"
+    },
+    {
+     "authors": "R. Haydock",
+     "title": "The recursive solution of the Schrödinger equation",
+     "venue": "Solid State Physics 35, 215",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Recursion method and terminators"
+    },
+    {
+     "authors": "G. H. Golub, G. Meurant",
+     "title": "Matrices, Moments and Quadrature with Applications",
+     "venue": "Princeton Univ. Press",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Gauss/Radau/Lobatto bounds for spectral measures from Lanczos"
+    },
+    {
+     "authors": "N. Beer, D. W. Pettifor",
+     "title": "The recursion method and terminators",
+     "venue": "(in The Electronic Structure of Complex Systems, Plenum)",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Terminator analysis; from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives return amplitude/LDOS for a site: one-point quantity analogous to survival probability.",
+   "related_ids": [
+    "s05-gauss-quadrature-bounds",
+    "s05-kpm-dos-ldos"
+   ],
+   "keywords": [
+    "Haydock",
+    "continued fraction",
+    "terminator"
+   ]
+  },
+  {
+   "id": "s05-gauss-quadrature-bounds",
+   "name": "Gauss–Radau/Lobatto moment bounds on spectral measures",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Given 2n moments from Lanczos, Gauss, Radau and Lobatto quadratures sandwich spectral integrals for functions whose derivatives of suitable order have a fixed sign, yielding rigorous upper and lower bounds; stochastic Lanczos quadrature (SLQ) adds Wasserstein bounds for random vector estimates.",
+   "computes": "bounds on spectral integrals f(H) matrix elements (e.g. resolvent, exponential for imaginary time)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Hermitian matrices",
+   "rigor": "theorem",
+   "error_control": "Sign-definite derivative: deterministic two-sided bounds; for e^{-itH} (oscillatory) sign condition fails, so bounds apply to resolvent/heat-kernel but not to real-time directly; SLQ: probabilistic Wasserstein-1 error bounds.",
+   "cost": "n matvecs",
+   "limitations": "Not directly applicable to real time e^{-itH}.",
+   "refs": [
+    {
+     "authors": "G. H. Golub, G. Meurant",
+     "title": "Matrices, Moments and Quadrature with Applications",
+     "venue": "Princeton Univ. Press",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Gauss/Radau/Lobatto bounds for spectral measures from Lanczos"
+    },
+    {
+     "authors": "T. Chen, T. Trogdon, S. Ubaru",
+     "title": "Analysis of stochastic Lanczos quadrature for spectrum approximation",
+     "venue": "ICML 2021",
+     "year": 2021,
+     "arxiv": "2105.06595",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Wasserstein error bounds for SLQ spectral density; arXiv id and title seen, authors from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous bounds exist for imaginary-time/resolvent analogues; not for real-time propagators. Open to adapt.",
+   "related_ids": [
+    "s05-recursion-method",
+    "s05-random-vector-trace"
+   ],
+   "keywords": [
+    "Gauss quadrature",
+    "moment bounds"
+   ]
+  },
+  {
+   "id": "s05-msd-kubo-wavepacket",
+   "name": "Time-dependent wave-packet spreading / mean-square displacement Kubo method",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Compute Delta X^2(t)=<(X(t)-X(0))^2> from time evolution (Chebyshev or Lanczos) of a random-phase or single-site state; diffusion coefficient D(E,t)=d/dt Delta X^2 for localised, diffusive or critical dynamics (Roche–Mayou order-N; Fan et al.).",
+   "computes": "disorder-averaged MSD, diffusion coefficient, return probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight-binding in d=1,2,3, graphene, quasicrystals",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous bound; Chebyshev part per sample certified; self-averaging over a single large sample gives error ~ 1/sqrt(volume).",
+   "cost": "O(t N)",
+   "limitations": "MSD can be dominated by rare tails; at weak disorder in 2D requires L > localisation length (which is exponentially large).",
+   "refs": [
+    {
+     "authors": "S. Roche, D. Mayou",
+     "title": "Conductivity of quasiperiodic systems: a numerical study",
+     "venue": "Phys. Rev. Lett. 79, 2518",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Time-dependent wave-packet spreading (diffusion coefficient) via Kubo-Greenwood, order-N"
+    },
+    {
+     "authors": "Z. Fan, J. H. Garcia, A. W. Cummings, J. E. Barrios-Vargas, M. Panhans, A. Harju, F. Ortmann, S. Roche",
+     "title": "Linear scaling quantum transport methodologies",
+     "venue": "Phys. Rep. 903, 1",
+     "year": 2021,
+     "arxiv": "1811.07387",
+     "doi": "10.1016/j.physrep.2020.12.001",
+     "url": "",
+     "verified": true,
+     "note": "Review of order-N Kubo-Greenwood/Kubo-Streda, wave-packet, KPM methods; confirmed by search"
+    },
+    {
+     "authors": "T. Ohtsuki, T. Kawarabayashi",
+     "title": "Anomalous diffusion at the Anderson transitions",
+     "venue": "J. Phys. Soc. Jpn. 66, 314",
+     "year": 1997,
+     "arxiv": "cond-mat/9701013",
+     "doi": "10.1143/JPSJ.66.314",
+     "url": "",
+     "verified": true,
+     "note": "<r^2>~t^{2/3} at 3D critical point; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly the type of computation used for the box-escape problem; MSD vs. escape tail differences.",
+   "related_ids": [
+    "s05-chebyshev-propagation",
+    "s05-single-big-sample"
+   ],
+   "keywords": [
+    "MSD",
+    "Roche",
+    "Mayou"
+   ]
+  },
+  {
+   "id": "s05-anderson-3d-critical-diffusion",
+   "name": "Numerical wave-packet dynamics at the 3D Anderson transition",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Numerical time evolution at the critical point shows anomalous diffusion <r^2> ~ t^{2/3} ; multifractal dimension from temporal autocorrelation C(t) ~ t^{-D_2/d}. Done by Chebyshev/Lanczos propagation.",
+   "computes": "MSD and return probability scaling",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "3D Anderson, Ohtsuki-Kawarabayashi; also Brandes-Huckestein-Schweitzer",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical errors with finite size scaling; no rigorous result; relation of exponent to multifractal dimension from scaling arguments (Chalker-type, from memory).",
+   "cost": "-",
+   "limitations": "Sample size and finite-size crossover.",
+   "refs": [
+    {
+     "authors": "T. Ohtsuki, T. Kawarabayashi",
+     "title": "Anomalous diffusion at the Anderson transitions",
+     "venue": "J. Phys. Soc. Jpn. 66, 314",
+     "year": 1997,
+     "arxiv": "cond-mat/9701013",
+     "doi": "10.1143/JPSJ.66.314",
+     "url": "",
+     "verified": true,
+     "note": "<r^2>~t^{2/3} at 3D critical point; confirmed"
+    },
+    {
+     "authors": "P. Markoš",
+     "title": "Numerical analysis of the Anderson localization",
+     "venue": "Acta Phys. Slovaca 56, 561",
+     "year": 2006,
+     "arxiv": "cond-mat/0609580",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of transfer-matrix, level statistics, wave-packet numerics; arXiv id seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides benchmark of non-diffusive spreading; not directly 2D.",
+   "related_ids": [
+    "s05-msd-kubo-wavepacket"
+   ],
+   "keywords": [
+    "critical",
+    "anomalous diffusion",
+    "multifractal"
+   ]
+  },
+  {
+   "id": "s05-anderson-2d-wavepacket",
+   "name": "Wave-packet and kicked-rotor numerics in 2D / quasi-2D Anderson models",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Direct numerical spreading and localisation of packets in 2D; kicked-rotor maps in 2D realise Anderson localisation with long times accessible; recent work finds KPZ-type fluctuation statistics of localised packets and stretched-exponential corrections.",
+   "computes": "density profiles, localisation length, fluctuations",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "2D Anderson / kicked rotor maps",
+   "rigor": "numerical-statistical",
+   "error_control": "No bound; numerical statistics, finite-size; localisation length exponentially large at weak disorder.",
+   "cost": "large lattices up to 10^3 x 10^3",
+   "limitations": "Weak disorder 2D: xi ~ exp(c/W^2) beyond reach; extrapolation uncertain.",
+   "refs": [
+    {
+     "authors": "Mu, Gong, Lemarié",
+     "title": "Kardar-Parisi-Zhang physics in the density fluctuations of localized two-dimensional wave packets",
+     "venue": "Phys. Rev. Lett. 132, 046301",
+     "year": 2024,
+     "arxiv": "2306.08272",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "2D kicked-rotor-type map wave-packet numerics; arXiv id/title seen; full author list not seen"
+    },
+    {
+     "authors": "Izem, Georgeot, Gong, Lemarié, Mu",
+     "title": "Kardar-Parisi-Zhang and glassy properties in 2D Anderson localization",
+     "venue": "arXiv",
+     "year": 2025,
+     "arxiv": "2512.12085",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Numerical evidence of KPZ fluctuations in 2D Anderson; title/authors partly seen"
+    },
+    {
+     "authors": "P. Markoš",
+     "title": "Numerical analysis of the Anderson localization",
+     "venue": "Acta Phys. Slovaca 56, 561",
+     "year": 2006,
+     "arxiv": "cond-mat/0609580",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of transfer-matrix, level statistics, wave-packet numerics; arXiv id seen"
+    },
+    {
+     "authors": "S. Fishman, D. R. Grempel, R. E. Prange",
+     "title": "Chaos, quantum recurrences, and Anderson localization",
+     "venue": "Phys. Rev. Lett. 49, 509",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Kicked rotor maps to 1D Anderson model"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates which time scales are numerically reachable.",
+   "related_ids": [
+    "s05-msd-kubo-wavepacket",
+    "s05-spectral-form-factor-2d"
+   ],
+   "keywords": [
+    "2D",
+    "KPZ",
+    "kicked rotor"
+   ]
+  },
+  {
+   "id": "s05-spectral-form-factor-2d",
+   "name": "Spectral form factor and level statistics in finite 2D Anderson",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Exact diagonalisation of ensembles of finite 2D Anderson models; the SFF shows apparent chaos at weak disorder but scaling in (W ln V)^-1 indicates breakdown for any W in the thermodynamic limit.",
+   "computes": "spectral statistics, time-domain SFF K(t)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "2D Anderson",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous bound; scaling collapse and fits; ensembles of samples with SE error.",
+   "cost": "O(V^3)",
+   "limitations": "Interprets finite size crossover.",
+   "refs": [
+    {
+     "authors": "J. Šuntajs, T. Prosen, L. Vidmar",
+     "title": "Localization challenges quantum chaos in the finite two-dimensional Anderson model",
+     "venue": "Phys. Rev. B 107, 064205",
+     "year": 2023,
+     "arxiv": "2212.10625",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Spectral form factor and level statistics in finite 2D Anderson; scaling in (W ln V)^-1; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "SFF is a disorder-averaged time-domain quantity, but of the spectrum, not wave-packets.",
+   "related_ids": [
+    "s05-exact-diag-sample-average"
+   ],
+   "keywords": [
+    "SFF",
+    "Thouless time"
+   ]
+  },
+  {
+   "id": "s05-transfer-matrix-scaling",
+   "name": "Transfer-matrix and finite-size scaling for localisation length",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Quasi-1D transfer matrices with Lyapunov exponent; one-parameter scaling gives xi(W,L) and critical exponents; Slevin–Ohtsuki high precision. Static-only but defines the key length that controls dynamics.",
+   "computes": "localisation length xi, critical exponents",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson d=1,2,3",
+   "rigor": "numerical-statistical",
+   "error_control": "Statistical error of Lyapunov exponent controlled to 0.1%-1% by choosing length of strip (Oseledec self-averaging); no a priori rigorous.",
+   "cost": "O(L^{d-1} length)",
+   "limitations": "Weak disorder 2D: xi exponentially large.",
+   "refs": [
+    {
+     "authors": "A. MacKinnon, B. Kramer",
+     "title": "One-parameter scaling of localization length and conductance in disordered systems",
+     "venue": "Phys. Rev. Lett. 47, 1546",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Transfer-matrix finite-size scaling"
+    },
+    {
+     "authors": "A. MacKinnon, B. Kramer",
+     "title": "The scaling theory of electrons in disordered solids: additional numerical results",
+     "venue": "Z. Phys. B 53, 1",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Transfer matrix numerics"
+    },
+    {
+     "authors": "B. Kramer, A. MacKinnon",
+     "title": "Localization: theory and experiment",
+     "venue": "Rep. Prog. Phys. 56, 1469",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Review of transfer matrix and scaling"
+    },
+    {
+     "authors": "K. Slevin, T. Ohtsuki",
+     "title": "Corrections to scaling at the Anderson transition",
+     "venue": "Phys. Rev. Lett. 82, 382",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "High precision finite-size scaling"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the length scale beyond which escape probability saturates.",
+   "related_ids": [
+    "s05-recursive-green"
+   ],
+   "keywords": [
+    "Lyapunov",
+    "MacKinnon-Kramer"
+   ]
+  },
+  {
+   "id": "s05-recursive-green",
+   "name": "Recursive Green's function / Kwant",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Layer-by-layer recursive solution for Green function G and conductance; open boundaries with leads; Kwant implements it. Frequency domain only.",
+   "computes": "conductance, Green function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight binding",
+   "rigor": "numerical-statistical",
+   "error_control": "Floating-point backwards stable.",
+   "cost": "O(L^3 W)",
+   "limitations": "Static.",
+   "refs": [
+    {
+     "authors": "P. A. Lee, D. S. Fisher",
+     "title": "Anderson localization in two dimensions",
+     "venue": "Phys. Rev. Lett. 47, 882",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Recursive Green's function / Kubo conductance"
+    },
+    {
+     "authors": "C. W. Groth, M. Wimmer, A. R. Akhmerov, X. Waintal",
+     "title": "Kwant: a software package for quantum transport",
+     "venue": "New J. Phys. 16, 063065",
+     "year": 2014,
+     "arxiv": "1309.2926",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Recursive Green's function / scattering software; confirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Open-domain stationary scattering alternative.",
+   "related_ids": [
+    "s05-transfer-matrix-scaling"
+   ],
+   "keywords": [
+    "Kwant",
+    "recursive Green"
+   ]
+  },
+  {
+   "id": "s05-cap-open-boundaries",
+   "name": "Complex absorbing potentials / absorbing boundaries",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Add -i eta(x) outside region to absorb outgoing flux, simulating open space with finite grid; reflection error depends on profile. The absorbed norm equals the probability that escaped.",
+   "computes": "escape probability directly (absorbed norm)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "continuum/lattice",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Error from reflection/transmission through CAP; reflection-free variants and bounds in review; no a priori rigorous in general.",
+   "cost": "same as underlying propagator",
+   "limitations": "Only valid for particles that leave and do not return; for localised case not needed.",
+   "refs": [
+    {
+     "authors": "J. G. Muga, J. P. Palao, B. Navarro, I. L. Egusquiza",
+     "title": "Complex absorbing potentials",
+     "venue": "Phys. Rep. 395, 357",
+     "year": 2004,
+     "arxiv": "",
+     "doi": "10.1016/j.physrep.2004.03.002",
+     "url": "",
+     "verified": true,
+     "note": "Review of CAPs; bibliographic details seen via search"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct access to the escape probability of the 2D box problem without very large lattices.",
+   "related_ids": [
+    "s05-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "CAP",
+    "absorbing"
+   ]
+  },
+  {
+   "id": "s05-single-big-sample",
+   "name": "Single large sample vs. many samples; self-averaging error practice",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "For observables that are sums of local contributions, a single large sample self-averages (error ~ V^{-1/2}); for local initial state one needs many samples. Practice combines random-vector and disorder averages into one Monte Carlo loop.",
+   "computes": "variance of the disorder average",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any",
+   "rigor": "heuristic",
+   "error_control": "CLT; sample variance; rigorous Hoeffding/Bernstein for bounded observables; self-averaging holds in ergodic cases.",
+   "cost": "-",
+   "limitations": "Heavy-tailed rare regions break CLT approximations at small samples.",
+   "refs": [
+    {
+     "authors": "F. Jin, D. Willsch, M. Willsch, H. Lagemann, K. Michielsen, H. De Raedt",
+     "title": "Random state technology",
+     "venue": "J. Phys. Soc. Jpn. 90, 012001",
+     "year": 2021,
+     "arxiv": "2010.04621",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Foundations and error analysis of random-state (typicality) trace estimation; confirmed"
+    },
+    {
+     "authors": "W. Hoeffding",
+     "title": "Probability inequalities for sums of bounded random variables",
+     "venue": "J. Am. Stat. Assoc. 58, 13",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Concentration for bounded iid sums"
+    }
+   ],
+   "relevance_to_escape_problem": "Controls the statistical part of the error.",
+   "related_ids": [
+    "s05-hoeffding-sample-error"
+   ],
+   "keywords": [
+    "self-averaging"
+   ]
+  },
+  {
+   "id": "s05-hoeffding-sample-error",
+   "name": "Concentration bounds (Hoeffding/Bernstein) for the disorder-average estimator",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Because P_t in [0,1], the sample mean over N iid disorders satisfies P(|mean-E|>eps)<=2exp(-2N eps^2), giving a rigorous N ~ ln(2/delta)/(2 eps^2). Bernstein/Bennett give sharper variance-dependent bounds. When combined with certified per-sample propagation error delta_s, total error <= eps + delta_s.",
+   "computes": "error of Monte Carlo disorder average",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "bounded observables",
+   "rigor": "theorem",
+   "error_control": "Theorem as above; independent of system.",
+   "cost": "N ~ 1/eps^2",
+   "limitations": "Rate 1/sqrt(N) unaffected by physics; no variance reduction in general.",
+   "refs": [
+    {
+     "authors": "W. Hoeffding",
+     "title": "Probability inequalities for sums of bounded random variables",
+     "venue": "J. Am. Stat. Assoc. 58, 13",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Concentration for bounded iid sums"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives fully rigorous total error when combined with Chebyshev bound.",
+   "related_ids": [
+    "s05-chebyshev-propagation",
+    "s05-single-big-sample"
+   ],
+   "keywords": [
+    "Hoeffding",
+    "Monte Carlo"
+   ]
+  },
+  {
+   "id": "s05-free-fermion-correlation-matrix",
+   "name": "Free-fermion many-body dynamics through single-particle propagation",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "For quadratic Hamiltonians the Gaussian state is encoded in the correlation matrix C(t)=U C(0) U^dagger with U = e^{-ih t}; disorder averages over C(t) require only single-particle sample-wise propagation; entanglement/ densities follow. Rigorous for fixed sample by Wick.",
+   "computes": "densities, entanglement, correlation functions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "free fermions with random potential",
+   "rigor": "rigorous-numerics",
+   "error_control": "Exactly reduces to single-particle propagation; errors inherit from Chebyshev/Krylov bounds; averages of nonlinear functions (entropies) need sample averaging.",
+   "cost": "O(N^3) or sparse",
+   "limitations": "Does not average Gaussian-state nonlinear functionals analytically.",
+   "refs": [
+    {
+     "authors": "E. Hamza, R. Sims, G. Stolz",
+     "title": "Dynamical localization in disordered quantum spin systems",
+     "venue": "Commun. Math. Phys. 315, 215",
+     "year": 2012,
+     "arxiv": "1108.3811",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Zero-velocity Lieb-Robinson bound (averaged) for random XY chain via Jordan-Wigner; confirmed"
+    },
+    {
+     "authors": "",
+     "title": "Numerical Methods for Quantum Spin Dynamics",
+     "venue": "arXiv",
+     "year": 2023,
+     "arxiv": "2312.16232",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Review of numerical propagation methods; title/id seen, authors not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "For fermions the box-escape probability equals one-particle problem with filling.",
+   "related_ids": [
+    "s05-chebyshev-propagation"
+   ],
+   "keywords": [
+    "correlation matrix",
+    "free fermion"
+   ]
+  },
+  {
+   "id": "s05-gpu-large-scale",
+   "name": "GPU / large-scale implementations",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Chebyshev/KPM and Krylov codes on GPUs for 10^9-10^10 sites (KITE, GPU wave packet codes).",
+   "computes": "large-scale averaged dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "tight-binding",
+   "rigor": "numerical-statistical",
+   "error_control": "Same as underlying method.",
+   "cost": "Linear scaling",
+   "limitations": "Memory bandwidth.",
+   "refs": [
+    {
+     "authors": "S. M. João, M. Anđelković, L. Covaci, T. G. Rappoport, J. M. V. P. Lopes, A. Ferreira",
+     "title": "KITE: high-performance accurate modelling of electronic structure and response functions of large molecules, disordered crystals and heterostructures",
+     "venue": "R. Soc. Open Sci. 7, 191809",
+     "year": 2020,
+     "arxiv": "1910.05194",
+     "doi": "10.1098/rsos.191809",
+     "url": "",
+     "verified": true,
+     "note": "Open-source Chebyshev code: DOS, LDOS, conductivities, wave-packet propagation"
+    },
+    {
+     "authors": "Z. Fan, J. H. Garcia, A. W. Cummings, J. E. Barrios-Vargas, M. Panhans, A. Harju, F. Ortmann, S. Roche",
+     "title": "Linear scaling quantum transport methodologies",
+     "venue": "Phys. Rep. 903, 1",
+     "year": 2021,
+     "arxiv": "1811.07387",
+     "doi": "10.1016/j.physrep.2020.12.001",
+     "url": "",
+     "verified": true,
+     "note": "Review of order-N Kubo-Greenwood/Kubo-Streda, wave-packet, KPM methods; confirmed by search"
+    }
+   ],
+   "relevance_to_escape_problem": "Reaches L large enough for 2D weak-disorder.",
+   "related_ids": [
+    "s05-kpm-dos-ldos"
+   ],
+   "keywords": [
+    "GPU",
+    "KITE"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s05-f1",
+   "statement": "For fixed H_omega, Chebyshev, Krylov (a priori and a posteriori) and Trotter propagators come with rigorous per-sample error bounds in operator or state norm, uniformly in the initial state.",
+   "status": "partially-solved",
+   "evidence": "Tal-Ezer–Kosloff; Hochbruck–Lubich 1997; Jawecki et al.; Childs et al. 2021 (in entries).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f2",
+   "statement": "No known sharp, a priori non-asymptotic bound on the finite-N Monte Carlo error of the disorder average beyond generic Hoeffding/Bernstein/CLT; variance reduction using localisation structure appears undeveloped in the surveyed literature.",
+   "status": "open",
+   "evidence": "Entry hoeffding-sample-error; none found in search.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f3",
+   "statement": "Gauss-quadrature (Golub–Meurant) two-sided bounds require sign-definite derivatives, which e^{-itH} fails; no analogous rigorous bounds for the real-time spectral measure from truncated recursion or KPM moments found.",
+   "status": "open",
+   "evidence": "Golub–Meurant; terminator literature (unverified).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f4",
+   "statement": "KPM/stochastic Chebyshev error is controlled in resolution and variance of random vector (1/sqrt(D)) but is not a bound against the infinite-volume disorder average; finite-size extrapolations are heuristic.",
+   "status": "open",
+   "evidence": "Weiße et al. 2006; Fan et al. 2021.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f5",
+   "statement": "Weak-disorder 2D Anderson: localisation length is exponentially large in 1/W^2, so direct numerics cannot reach the asymptotic localised regime; finite-size claims of quantum-chaos or diffusion are numerics-dependent and disputed.",
+   "status": "disputed",
+   "evidence": "Šuntajs–Prosen–Vidmar 2023; Markoš 2006.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f6",
+   "statement": "Lieb–Robinson-based finite-volume truncation is rigorous but uses the ballistic velocity; no rigorous disorder-averaged finite-volume truncation error exploiting localisation in d>=2.",
+   "status": "open",
+   "evidence": "Haah et al. 2018; Hamza–Sims–Stolz 2012 (1D XY only).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f7",
+   "statement": "Terminator-based continued fractions in the recursion method have no rigorous error bound on the averaged spectral measure.",
+   "status": "open",
+   "evidence": "Haydock 1980; Beer-Pettifor (unverified).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f8",
+   "statement": "Critical-point wave-packet exponents in 3D are numerical (Ohtsuki–Kawarabayashi) with no proof.",
+   "status": "open",
+   "evidence": "OK 1997.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f9",
+   "statement": "Random-state trace estimators have non-asymptotic variance theory for PSD matrices (Avron–Toledo, Hutch++), but the time-evolved density needs a non-PSD operator; no dedicated bound for disorder-averaged channel observables found.",
+   "status": "open",
+   "evidence": "Avron–Toledo 2011; Hutch++ 2021.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s05-f10",
+   "statement": "Rigorous (interval arithmetic) certified Schrödinger propagation for disordered lattices was not found in this sweep; only a posteriori floating-point bounds are available.",
+   "status": "open",
+   "evidence": "search_log (no hits).",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Scite verify_papers (unavailable: paid plan)",
+  "WebSearch: Šuntajs Prosen Vidmar 2D Anderson",
+  "WebSearch: Random state technology",
+  "WebSearch: Linear scaling quantum transport",
+  "WebSearch: Childs Trotter error",
+  "WebSearch: Jawecki Auzinger Koch Krylov bounds",
+  "WebSearch: Haah Hastings Kothari Low",
+  "WebSearch: Avron Toledo / Hutch++",
+  "WebSearch: 2D Anderson wave packet",
+  "WebSearch: KPM Weiße",
+  "WebSearch: KITE",
+  "WebSearch: Kwant",
+  "WebSearch: Hamza Sims Stolz",
+  "WebSearch: Garcia Covaci Rappoport",
+  "WebSearch: Ohtsuki Kawarabayashi",
+  "WebSearch: Hams De Raedt",
+  "WebSearch: Hochbruck Lubich",
+  "WebSearch: CAP Muga",
+  "WebSearch: Golub Meurant Gauss quadrature",
+  "WebSearch: Chebyshev Bessel bound"
+ ]
+}

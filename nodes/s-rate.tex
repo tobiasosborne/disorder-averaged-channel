@@ -1,0 +1,72 @@
+\nodehead{s-rate}{Exponential bracket and relative count for the escape plateau}{accepted}{\nref{s-remainder}, \nref{s-series}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT2, section 4 steps 1--5 with displays (7), (8), (9) and the unnumbered display of step 5}{REVIEW2, table row ``section 4 steps 1--5, (7)--(9) and the spatial exponents'': ``Correct as written''; REVIEW2 section 4 (lines 94--98)}{none numerical; the referee's value $\log1.43=0.3576744$, $2\log b=8.92619$ at $\sigma/J=21$ is a scalar evaluation}
+\begin{statement}
+Let $h=J/\sigma>0$, $d=R+1$, and let $s\in(0,1)$, $\theta>0$ be admissible in the sense of \nref{s-remainder} (b) (so $X<\infty$ and $D_L\le4\ee^{-\theta L}X_\theta$ with $X_\theta<\infty$); $c_s$, $a_s$, $X$, $D_L$, $C_h$ are as there, and $\norm\rho_\infty=M$.
+
+\emph{(a) Upper bound at every time.} For $K>4h$,
+\[
+\sup_tP_R(t)\le
+ \Bigl[\sqrt{2K\norm\rho_\infty D_d}
+ +\sqrt{2}\,\ee^{-(K-4h)^2/4}\Bigr]^2. \tag{1}
+\]
+This also holds with the supremum inside the expectation. With $K=4h+\sqrt{2\theta d}$ the bound is $O_h((1+\sqrt d)\ee^{-\theta d})$. Consequences: the total mean atomic weight is one; every growing $R(t)\to\infty$ has vanishing instantaneous escape (this covers boxes growing arbitrarily slowly).
+
+\emph{(b) Lower bound for the plateau.} Let $K_0=4h+3$, choose $l$ so large that $2K_0\norm\rho_\infty D_{l+1}<1/4$, put $\omega=1/(4\abs{B_l})$ and $b=3+(K_0+\sqrt{2/\pi})/h$. Then
+\[
+P_R(\infty)\ge(\omega^3/8)\,b^{-2d}. \tag{2}
+\]
+
+\emph{(c) Bracket of the exponential rates.} Together (1) and (2) bracket the lower and upper inverse exponential rates $\liminf_{R\to\infty}-\log P_R(\infty)/(R+1)$ and $\limsup_{R\to\infty}-\log P_R(\infty)/(R+1)$ between $\theta$ and $2\log b$. For example at $\sigma/J=21$ the certified tilt gives $0.3577$ (the tilt is $\theta=\log1.43$) and the upper endpoint $2\log b$ is below $9$. These bounds concern the decay of a probability.
+
+\emph{(d) Relative-error counting.} Fix any $c>4\log(b)/\theta$, $L=\lceil cd\rceil$ and $0<\delta<c\theta/2-2\log b$. Then
+\[
+P_R(\infty)=\Bigl[\sum_{S\subseteq B_L}W_S(B_R^c)\Bigr]
+ \bigl(1+O_{h,c,\delta}(\ee^{-\delta d})\bigr). \tag{3}
+\]
+This is a count with relative asymptotic precision even for exponentially small escapes; its negative logarithm divided by $d$ gives the upper and lower inverse rates up to an exponentially small error at each $d$.
+
+\emph{(e) Disorder dependence for small $h$.} Let $\ell=\log(1/h)$ and $s=1-1/\ell$; the Gaussian gamma function gives $a_s=\ee\sqrt{2/\pi}\,h\ell\,[1+O(1/\ell)]$. All $\theta$ with $a_s(2+2\cosh\theta)<1$ are admissible in (1), the one-step tilted ordinary-walk count being $2+2\cosh\theta$. Taking the limiting admissible tilt and using (2) on the other side gives
+\[
+\begin{aligned}
+&\ell-\log\ell-\log(\ee\sqrt{2/\pi})+O(1/\ell)
+ \le\liminf_{R\to\infty}\frac{-\log P_R(\infty)}{R+1}\\
+&\qquad\le\limsup_{R\to\infty}\frac{-\log P_R(\infty)}{R+1}
+ \le2\ell+2\log(3+\sqrt{2/\pi})+O(h).
+\end{aligned} \tag{4}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the upper bound (1).
+\pf On a finite patch, for an energy interval $I$ let $Y_s(x)=\sum_{E_j\in I}\abs{u_j(o)}^{2-s}\abs{u_j(x)}^s$. At each realisation $0\le Y_s\le1$. H\"older and $\sum_j\abs{u_j(x)}^2=1$ bound the squared, energy-restricted transition amplitude by $Y_s(x)^{2/(2-s)}\le Y_s(x)$, uniformly in time. Root spectral averaging as in \nref{s-remainder} (4) gives $\E Y_s(x)=\int_I\E[\rho(\zeta)\abs{w_x}^s]\,\dd E$ for $x\ne o$ at real energy. Sum over the exterior, apply the walk bound, and add the high-energy vector by Minkowski in disorder and spatial norm. Passing to infinite volume at fixed time gives, with $d=R+1$, the bound (1). This also holds with the supremum inside the expectation by applying the bounds before time maximisation (using the random high-energy mass). Take $K=4h+\sqrt{2\theta d}$ to get $O_h((1+\sqrt d)\ee^{-\theta d})$. Tightness plus \nref{s-series} (1) shows the total mean atomic weight is one. In particular every growing $R(t)\to\infty$ has vanishing instantaneous escape here. This covers boxes growing arbitrarily slowly.
+\step{1}{2} Part (b), first half: the band mass and the lower bound $\omega$.
+\pf There is an elementary propagation inequality in the other direction which uses the independence of columns. Set $K_0=4h+3$. Choose $l$ so large that $2K_0\norm\rho_\infty D_{l+1}<1/4$. In the time-averaged kernel restricted to this energy band, the expected mass \emph{inside} $B_l$ is at least $1-2\ee^{-9/2}-1/4>1/2$, using the low-energy part of step $\langle1\rangle1$ and pure point spectral type. For a root atom of mass $m_E$, use the unit vector $\psi_E=\Sp_{\{E\}}\delta_o/\sqrt{m_E}$. These vectors are orthonormal. With $b_E=\norm{\mathbf 1_{B_l}\psi_E}^2$, one has $\sum b_E^2\le\abs{B_l}$. Cauchy--Schwarz now gives $\E\sum_{\abs E\le K_0}m_E^2\ge\omega:=1/(4\abs{B_l})$. Equivalently, the same assertions follow for the energy-restricted kernel by applying \nref{s-remainder} (4)--(6) on a bounded energy interval before removing the volume cutoff.
+\step{1}{3} Part (b), second half: the substitution bound.
+\step{2}{1} Solve the eigenvalue equation.
+\pf Solve the eigenvalue equation at $(i+1,j)$ for $\psi(i,j)$. Its four terms are $(v_{i+1,j}-E)\psi(i+1,j)/h$, the two transverse neighbours with coefficient $-1$, and $-\psi(i+2,j)$. Iterate from the origin to the first coordinate at least $d$.
+\step{2}{2} A bound on $\psi(o)$.
+\pf This gives $\abs{\psi(o)}\le Z_d\norm{\mathbf 1_{B_R^c}\psi}$, simultaneously for all eigenvectors with $\abs E\le K_0$. Here $Z_d$ sums absolute products on directed substitution paths with the diagonal factor bounded by $(\abs v+K_0)/h$.
+\step{2}{3} $\E Z_d\le b^d$.
+\pf Diagonal factors on any one path belong to different columns. Taking expectations pathwise yields $\E Z_d\le b^d$ for $b=3+(K_0+\sqrt{2/\pi})/h$, by induction on the remaining distance with value one at termination.
+\step{2}{4} The good event.
+\pf Markov's inequality gives $Z_d\le2b^d/\omega$ except on an event of probability $\omega/2$. Since $\sum m_E^2\le1$, the contribution from the good event obeys $\E[\mathbf 1_{\mathrm{good}}\sum_{\abs E\le K_0}m_E^2]\ge\omega/2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ give (2).
+\step{1}{4} Part (c): the bracket.
+\pf Together (1) and (2) bracket the lower and upper inverse exponential rates between $\theta$ and $2\log b$. For example at $21$ the certified tilt gives $0.3577$ and the upper endpoint is below $9$. These bounds concern decay of probability.
+\step{1}{5} Part (d): relative error (3).
+\pf Fix any $c>4\log(b)/\theta$, $L=\lceil cd\rceil$ and $0<\delta<c\theta/2-2\log b$. From \nref{s-remainder} (6) and (2) one obtains (3). The relative allowance can be obtained directly by dividing \nref{s-remainder} (6) by (2). This gives a count with \emph{relative} asymptotic precision even for exponentially small escapes. Its negative logarithm divided by $d$ gives the upper and lower inverse rates up to an exponentially small error at each $d$.
+\step{1}{6} Part (e): small $h$.
+\pf For small $h$ an explicit comparison needs only the one-step tilted ordinary-walk count $2+2\cosh\theta$. All $\theta$ with $a_s(2+2\cosh\theta)<1$ are admissible in (1). With $\ell=\log(1/h)$ and $s=1-1/\ell$, the Gaussian gamma function gives $a_s=\ee\sqrt{2/\pi}\,h\ell[1+O(1/\ell)]$. Taking the limiting admissible tilt and using (2) on the other side gives (4). These inequalities take $R$ large \emph{first}.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The upper and lower exponent bounds do not coincide. A single limiting rate or a prefactor would require asymptotics of the count as $d$ increases; the fixed-disorder inverse rate and prefactor are not evaluated here. The positive tilted walk transfer gives only one bound on that rate. There is no proof here that directed ket--bra pairs dominate at fixed $h$. In (4) the limit $R\to\infty$ is taken first; the explicit coefficient asymptotics of \nref{s-coefficient} take the limits in the other order.
+\end{remark}
+\begin{remark}
+\emph{Transcription.} The node supplies the following wording that the report does not have, and none of it adds a claim. (i) In (c) the report writes ``bracket the lower and upper inverse exponential rates between $\theta$ and $2\log b$''; the node writes the lower and upper rates as $\liminf$ and $\limsup$ of $-\log P_R(\infty)/(R+1)$, which is how the report's display in step 5 (here (4)) writes them. Then (1) gives $\liminf\ge\theta$ and (2) gives $\limsup\le2\log b$, and since $\liminf\le\limsup$ both rates lie in $[\theta,2\log b]$. (ii) The hypotheses ``$s,\theta$ admissible in the sense of \nref{s-remainder} (b)'' and $K>4h$ in (a) are not stated at (7) in the report; they are what its steps use (the walk bound and the tail estimate of \nref{s-remainder} (f)). (iii) $\norm\rho_\infty=M$ is the dictionary's $M=1/\sqrt{2\pi}$. (iv) The report writes $b=3+(K_0+\sqrt{2/\pi})/h$ with $K_0=4h+3$; the referee's $b=7+(3+\sqrt{2/\pi})/h$ is the same number.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee gave the details the report leaves to a sentence: the substitution path uses a random coefficient at most once in a given column, so expectations of products factor pathwise regardless of correlations between different paths or between $E$ and the potentials; bounding $\abs E$ by $K_0$ before averaging is essential; for remaining distance $n$ the first-step bound is $[2+(K_0+\sqrt{2/\pi})/h]\,b^{n-1}+b^{n-2}\le b^n$ for $n\ge2$, the termination bound one handling $n=1$; $\sum b_E^2\le\sum b_E\le\abs{B_l}$; on the good event $Z_d^{-2}\ge\omega^2/(4b^{2d})$, giving the prefactor $\omega^3/8$. At $\sigma/J=21$ the admissible tilt is $\log1.43=0.3576744$ and $2\log b=8.92619$; $b=7+(3+\sqrt{2/\pi})/h$, used for the small-$h$ bounds (REVIEW2 lines 96--98). Uniformity of \nref{s-remainder} (6) in the projection permits $R$ to grow with $L$; the finite-box probability is positive for all sufficiently large $d$, so the logarithm is valid. No computation is attached to this node.
+\end{remark}

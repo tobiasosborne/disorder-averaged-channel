@@ -1,0 +1,77 @@
+\nodehead{e-tree}{Directed-tree and Bessel-current resummation per support}{accepted}{\nref{e-cone}}
+\units{physical units, $a=Jt$ and $\mathsf b=\sigma^2t^2$ dimensionless}
+\provenance{REPORT sec.\ 4, items 1--3 and eq.\ (4); items 4 and 5 only in a remark}{REVIEW sec.\ ``Section 4'': ``Step 1, tree resummation --- correct as written''; ``Step 2, currents --- correct as written''; ``Step 3, support sum and inclusion--exclusion --- correct as written''. Steps 4 and 5 of the report are not reviewed}{fixed-potential checks of the resummation (REPORT sec.\ 8.4 and REVIEW), see the remarks}
+\begin{statement}
+Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$, $a=Jt$, $\mathsf b=\sigma^2t^2$. Fix a finite connected set $S\subset\Z^2$ of $k$ sites containing $o$ and $x$; all sites of $S$ must be visited. For a nearest-neighbour word from $o$ to $x$ of length $m$ with support exactly $S$ and visit numbers $\alpha_i$ (see \nref{e-cone}), let $l=(l_i)_{i\in S}$ run over the open unit simplex ($l_i>0$, $\sum l_i=1$, Lebesgue measure on all coordinates but one). Define the \emph{exact ket density} on the simplex by
+\[
+D_S(l)=\sum_{\text{words}}(\ii a)^m\prod_{i\in S}\frac{l_i^{\alpha_i-1}}{(\alpha_i-1)!},
+\]
+the sum over all words from $o$ to $x$ with support exactly $S$ (equivalently, \nref{e-cone}~(6) times the residence density); for $k=1$, $D_S=1$. For a directed spanning tree $\mathfrak t$ of the nearest-neighbour graph on $S$, directed into $x$, let $\operatorname{div}\mathfrak t\in\Z^S$ be outgoing minus incoming flux of its edges, and $q_{\mathfrak t}=\delta_{o}-\delta_x-\operatorname{div}\mathfrak t$ (Kronecker deltas of sites). For a Laurent series $F(z)$ in $z=(z_i)_{i\in S}$, $[z^{q}]F$ is the coefficient of $\prod_iz_i^{q_i}$.
+
+\medskip\noindent(a) \emph{Tree resummation.} For every $l$ in the open simplex,
+\[
+D_S(l)=(\ii a)^{k-1}\sum_{\mathfrak t\to x}[z^{q_{\mathfrak t}}]
+\exp\Bigl(\ii a\sum_{i\sim j}^{\rm oriented}l_i\,\frac{z_i}{z_j}\Bigr),\tag{1}
+\]
+where the exponent is summed over all ordered pairs $(i,j)$ of nearest neighbours in $S$.
+
+\medskip\noindent(b) \emph{Current form.} Orient each undirected edge of $S$ once. Then, with $q=q_{\mathfrak t}$,
+\[
+[z^{q}]\exp\Bigl(\ii a\sum_{i\sim j}^{\rm oriented}l_i\frac{z_i}{z_j}\Bigr)=
+\prod_il_i^{q_i/2}\sum_{\operatorname{div}f=q}\ \prod_{i\to j}
+\ii^{f_{ij}}\,\mathcal J_{f_{ij}}\bigl(2a\sqrt{l_il_j}\bigr),\tag{2}
+\]
+where $f$ runs over integer signed edge currents, $\operatorname{div}f=q$ is the divergence condition, and $\mathcal J_n$ is the Bessel function of the first kind. The sum in (2) is absolutely convergent at positive occupations. It contains all back-and-forth hops along each edge; cycles, repeated returns, visit orders and their bra partners are included. Restricting to zero net currents or to time-reversed pairs omits terms.
+
+\medskip\noindent(c) \emph{Skeleton description.} For every finite $t$,
+\[
+p_t(x)=\sum_{S,S'}\int D_S(l)\,\overline{D_{S'}(l')}\,\ee^{-\mathsf b\abs{l-l'}^2/2}\,\dd l\,\dd l' ,\tag{3}
+\]
+the sum over ordered pairs of finite connected supports containing $o$ and $x$, each integral over the product of the two simplices; the series of integrals converges absolutely (it is a grouping by supports of the word series of \nref{e-cone}~(a), bounded by $\ee^{8a}$).
+
+\medskip\noindent(d) \emph{Single-support stability.} For a fixed real potential, the exact-support amplitude $\mathcal A_S(t)$, the sum of the hopping-expansion terms of $\langle x\vert\ee^{-\ii tH}\vert o\rangle$ over the words whose visited set is exactly $S$, satisfies
+\[
+\mathcal A_S(t)=\sum_{B\subseteq S}(-1)^{\abs{S\setminus B}}\bigl(\ee^{-\ii tH_B}\bigr)_{xo},\qquad\lvert\mathcal A_S(t)\rvert\le2^{\abs S}\quad\text{for all }t,\tag{4}
+\]
+$H_B$ the Dirichlet restriction of $H$ to $B$ (terms with $o\notin B$ or $x\notin B$ are zero). Hence $\lvert\mathcal A_S\overline{\mathcal A_{S'}}\rvert\le2^{\abs S+\abs{S'}}$ before disorder averaging.
+\end{statement}
+\begin{proof}
+\step{1}{1} The tree resummation (1).
+\step{2}{1} Cancellation of factorials.
+\pf Multiply the word count $\Omega(k)$ of \nref{e-cone}~(6) by the residence density $\prod_il_i^{\alpha_i-1}/(\alpha_i-1)!$. The site factorial in the residence density is exactly the numerator factorial $(\omega_i-1+\delta_{ix})!$ in $\Omega$. For each tree edge, its multiplicity in $\treepoly_x(k)$ cancels the factorial shift when one copy is removed, since $k_{ij}/k_{ij}!=1/(k_{ij}-1)!$.
+\step{2}{2} Residual counts.
+\pf Removing the tree changes the source by $-\operatorname{div}\mathfrak t$ and removes one outgoing edge at every non-root, so the remaining occupation exponents of $l_i$ are exactly the residual outdegrees. Expanding the oriented-edge exponential and extracting the residual divergence gives (1), with the forced $k-1$ hopping factors $(\ii a)^{k-1}$ outside.
+\step{2}{3} Support.
+\pf The tree enforces the full support and permits arbitrary nonnegative residual counts with the specified divergence. A singleton has density one.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} The current form (2).
+\step{2}{1} Rescaling.
+\pf On the torus obtained by replacing $z_i$ with $z_i/\sqrt{l_i}$, opposite edge weights both become $\sqrt{l_il_j}$. Coefficient extraction on that torus supplies the factor $\prod_il_i^{q_i/2}$.
+\step{2}{2} Fourier series of an edge.
+\pf Fourier integration over the vertex phases rewrites the coefficient; the Fourier series of each edge exponential, $\exp(\ii\,2a\sqrt{l_il_j}\cos(\theta_i-\theta_j))=\sum_f\ii^{f}\mathcal J_f(2a\sqrt{l_il_j})\ee^{\ii f(\theta_i-\theta_j)}$, gives the factor $\ii^{f_{ij}}\mathcal J_{f_{ij}}$, and coefficient extraction imposes $\operatorname{div}f=q$.
+\step{2}{3} Absolute regrouping.
+\pf The regrouping is absolute at positive occupations by the underlying factorial expansion in the two directed counts per edge. Each edge factor has summed all back-and-forth hops along that edge; the current constraint and the spanning tree restore the global ordering count.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The skeleton sum (3) and the inclusion--exclusion bound (4).
+\step{2}{1} Grouping by supports.
+\pf The original absolute word majorant $\ee^{8a}$ allows grouping by supports at each finite time; this gives (3).
+\step{2}{2} Inclusion--exclusion.
+\pf In the fixed-potential identity a word with visited set $R\subseteq S$ has multiplier $\sum_{R\subseteq B\subseteq S}(-1)^{\abs{S\setminus B}}=\mathbf 1_{R=S}$, which gives the identity in (4).
+\step{2}{3} The bound.
+\pf Each finite-volume propagator matrix element has modulus at most one by unitarity, giving the bound $2^{\abs S}$ for each exact-support amplitude. The product bound is $2^{\abs S+\abs{S'}}$ before disorder averaging.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} Items 4 and 5 of REPORT sec.\ 4 were not reviewed and are not part of the statement. The report states: (item 4, direct angular saddle) fix the root angle to zero and, at fixed positive occupations, set $w_{ij}=\sqrt{l_il_j}$; the coefficient integral has phase $a\phi=2a\sum_{\{ij\}}w_{ij}\cos(\theta_i-\theta_j)-q\cdot\theta$, with saddle equations $-2a\sum_{j\sim i}w_{ij}\sin(\theta_i-\theta_j)=q_i$. For a fixed tree and large $a$ the aligned and the checkerboard configurations continue from $q/a=0$ by the implicit function theorem. The reduced Hessian of $\phi$ is minus twice the rooted weighted Laplacian with edge weights $w_{ij}\cos(\theta_i-\theta_j)$; the aligned configuration is a maximum, the checkerboard a minimum, and mixed configurations may be indefinite or degenerate. For a regular saddle the normalised angular factor is $(2\pi a)^{-(k-1)/2}\exp[\ii a\phi+\ii\pi\operatorname{sgn}(\phi'')/4]/\sqrt{\lvert\det\phi''\rvert}$; its first relative coefficient is said to follow from the quadratic-amplitude derivative rule of REPORT sec.\ 7.3 in local Morse coordinates, with the angular measure Jacobian and $t$ replaced by $a$. This local expansion is singular when an occupation vanishes and tree connectivity is lost, which are the faces needed in \nref{e-cone}; using the full Bessel weights avoids introducing that singular approximation. (item 5) The Ku\v{r}e\v{c}i\'c--Osborne series about the unshifted field is the Taylor expansion of a different interpolation parameter; in the exact Poisson jump representation all unitary flights see the same static potential, and at the physical endpoint the unmeasured flight is the original Anderson problem (\nref{x-pl-ko}, \nref{in-ko}). The report concludes that resumming the visits within a spatial support is a different reorganisation, and that existing low-order convergence diagnostics (REPORT Plan C, sec.\ 2, and the M29 report, secs.\ 2--3) give no verdict on the shifted expansion.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Inequality (4) bounds one support pair after all intra-support orders have been summed; the bound grows with the support size, and an all-time absolute sum over lattice animals does not follow. The report's equations (3) (the strong-disorder count, node \texttt{e-count}) and (4) (equation (1) above) give distinct useful orders of operations: the proof of the former is by word-pair polynomials, whereas (1) resums on the physical simplex. Analytic continuation of a Bessel density through a face without its correct sign and simplex factors is unjustified. The referee notes that (1) also gives the face values directly; the report says, after the current form, ``Use (4) at zero occupations'' (its (4) is equation (1) above).
+\end{remark}
+\begin{remark}
+\emph{Check.} REPORT sec.\ 8.4: for a nine-site support with an eight-edge loop and an exit on an $11^2$ patch at a fixed (deterministic) potential, (1) summed by cycle currents $-5,\dots,5$ with randomised simplex cubature gave the amplitude $-0.00009761-0.00104210\,\ii$ (randomised cubature standard errors $0.00000027$ and $0.00000020$); exact-support inclusion--exclusion gave $-0.00009733-0.00104223\,\ii$ (files \texttt{scratch/currents.py}, \texttt{scratch/currents.out}). REVIEW: for an induced plaquette at a fixed potential, integrating the tree-current density agreed with exact-support inclusion--exclusion to $1.25\times10^{-15}$ for the return and $8.67\times10^{-16}$ for the opposite corner. These check the resummation at a fixed potential, before any Gaussian average; the first is a cubature (sampled) check.
+\end{remark}

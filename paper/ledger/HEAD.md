@@ -1,0 +1,31 @@
+# Ledger for the prose of the paper and of the summary
+
+One row for every assertion in the prose of `paper/paper.tex` (with `open.tex`, `sources.tex`,
+`audit-note.tex`, `related.tex`), in four changed passages of `dictionary-body.tex`, and in
+`summary/summary.tex`. The results themselves are the files `nodes/<id>.tex`; they are covered by
+their referee reports and transcription audits (`reviews/`, `consolidation/audit/`), not by this ledger.
+
+**How it was made.** On 4 December 2026, after the owner model had corrected the prose following the
+comparison in `consolidation/claims/{A,B,C}.md`, five Sonnet agents read the corrected prose against the
+node files under `consolidation/LEDGER_BRIEF.md` and wrote the parts `paper/ledger/{A,B,C,C1,D}.md`.
+Part C1 is a second, stricter pass over the division "How the results fit together", which replaces the
+corresponding sections of part C. The owner then corrected every sentence that a part reported as not
+supported, and some that it reported as supported with a reservation. `tools/ledger.py` assembles this
+file from the parts, which are unchanged, and from `paper/ledger/corrections.md`.
+
+**How to read a row.** `where` locates the sentence; `support` names the node and passage; `place` says
+whether the passage is in the statement, the proof or a remark; `status` is the status of the supporting
+node in `dag.md` (`refereed` = accepted, `refereed, recomputed` = checked, `draft`, `conjecture`, `open`,
+`sampled` = numerics, `literature` = input), or `project record` for a fact about the project, or
+`owner's reading` for a deduction that no node states in that form. `verdict` is the agent's.
+
+**Corrected sentences.** A row whose verdict is not `supported` quotes the sentence as the agent read
+it. The row directly below it, marked `↳ now`, gives the sentence as it stands in the built PDF, with
+the owner's statement of its support. Those present sentences were written by the owner and have not
+been read by an agent. The same holds for a `↳ now` row below a row with verdict `supported`: the owner
+tightened the sentence after a remark in the note.
+
+**What this ledger does not certify.** No human has checked any row. The agents compared the prose with
+the node files; the node files are audited transcriptions of the source reports, and the referee read
+the source reports. A `supported` row therefore says that the prose agrees with the node, and the
+node's status says how far the mathematics was checked.

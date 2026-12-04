@@ -1,0 +1,621 @@
+% The canonical report of the project: every result with its proof, status and source.
+% Build: ./build.sh (LuaLaTeX through latexmk). Class: proofsheet.cls. Results: ../nodes/*.tex, read
+% unchanged. Status of every result: route.tex (generated from ../dag.md by ../tools/dag.py emit).
+% What the prose asserts and on what ground: LEDGER.md.
+\documentclass{proofsheet}
+\usetikzlibrary{arrows.meta}
+\input{figures}
+\input{route}
+\loadnodemacros{../nodes/macros}
+\makeatletter
+\newcommand\nodefile[1]{\typeout{PSNODE #1}\IfFileExists{../nodes/#1.tex}{\input{../nodes/#1}}{\par\noindent\textbf{Missing node file: #1}\par}\typeout{PSNODEEND}}
+% all node files of one group, in the order of dag.md
+\newcommand\groupnodes[1]{\edef\ps@tmp{\csname ps@group@#1\endcsname}%
+  \@for\ps@id:=\ps@tmp\do{\expandafter\nodefile\expandafter{\ps@id}}}
+% the dependency graph of one group (generated: route-figure.tex)
+\input{route-figure}
+\newcommand\routefiglabel[2]{\hbox to 7.5mm{\ps@num\fontsize{6.6}{8}\selectfont\ref*{node:#1}\hss}%
+  {\fontsize{6.9}{8}\selectfont #2}}
+\newcommand\routefigure[1]{\par\medskip\noindent\makebox[\textwidth][l]{\csname ps@routefig@#1\endcsname}\par\smallskip
+  {\railsize\color{muted}\noindent The results of this division in the order of print. An arc
+  runs from a result to a later or earlier result of the division whose proof uses it; the
+  arrowhead is at the result that uses. Marks as in the key on the contents page.
+  \edef\ps@tmp{\csname ps@routeext@#1\endcsname}\ifx\ps@tmp\@empty\else
+  Results of other divisions used here:
+  \def\ps@sep{}\@for\ps@id:=\ps@tmp\do{\ps@sep{\ps@num\ref*{node:\ps@id}}\def\ps@sep{, }}.\fi\par}\medskip}
+\newcommand\countof[1]{\psnum{\csname ps@count@#1\endcsname}}
+\makeatother
+\newcommand\papertitle{The disorder-averaged channel on the square lattice}
+\shorttitle{\papertitle}
+\AtBeginDocument{\hypersetup{pdftitle={\papertitle}}}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title page
+\makeatletter\thispagestyle{bare}\makeatother
+\vspace*{52mm}
+{\fontsize{15}{18.5}\selectfont\makeatletter\ps@titleface\makeatother
+ \parbox{92mm}{\raggedright\MakeUppercase{\papertitle}}\par}
+\vskip 7mm
+\parbox{112mm}{\raggedright\fontsize{11}{15}\selectfont The complete record: the plateau of the
+escape probability, its logarithmic approach in time and its spatial rate at strong Gaussian
+disorder, with every result, its proof and its status.}\par
+\vskip 12mm
+\noindent\rule{96mm}{0.35pt}\par\vskip 3mm
+\begin{minipage}{100mm}\small
+A particle is launched at one site of the square lattice and moves under a hopping Hamiltonian
+with a random potential. Averaging its state over the potential gives a quantum channel. This
+volume collects what the work of one day, 4 December 2026, established about that channel: \countof{all} results,
+of which \countof{proved} carry a proof that an independent referee model accepted. It also records
+what is conjectured, what was only observed numerically, and what failed.
+\end{minipage}
+\vfill
+\begin{minipage}{100mm}\railsize\color{muted}
+\pslabel{Authorship}\par\vskip2pt
+The proofs were written by AI models and refereed by a different AI model; the node files printed
+here were transcribed from the refereed reports by a third. No human mathematician has checked
+any of it. The status printed beside each result says exactly how far it has been checked.
+\end{minipage}
+\clearpage
+
+% ------------------------------------------------------------------ abstract
+\makeatletter\thispagestyle{bare}\makeatother
+\vspace*{20mm}
+\noindent\pslabel{Abstract}\par\vskip 4mm
+\begin{minipage}{\textwidth}
+\fontsize{10}{14.4}\selectfont\raggedright
+Let $H=-JA+\sigma\,\diag(v)$ on the square lattice, with $A$ the adjacency matrix and $v$
+independent standard Gaussian variables, and let $P_R(t)$ be the disorder-averaged probability that
+a particle launched at the origin is outside the centred square of radius $R$ at time $t$. Write
+$h=J/\sigma$, $\ell=\log(1/h)$, $M=1/\sqrt{2\pi}$ and $d=R+1$. We record the following, each with
+a proof accepted by an independent referee model. The time average of $P_R$ converges to a
+plateau, which at fixed $d$ equals $4C_dh^d\ell^{d-1}(1+o(1))$ as $h\to0$, with an explicit
+coefficient $C_d$ of order $(8/\pi)^{d/2}d^{-2}$. The plateau is approached on a logarithmic time
+scale: at fixed $d$, as $h\to0$, the fraction reached in a window $T$ is a spline in
+$\tau=\log(JT)/\ell$, and for $d\to\infty$ with $d\le\ell^{1/1000}$ it is the distribution function
+of the range of a Brownian bridge, evaluated at $\sqrt3\,\tau/(2\sqrt d)$. At fixed disorder with
+$h\le\exp(-\exp(10000))$, the lower and upper limits of the rate of decay in $d$ of the plateau
+outside a half-plane lie between $-\log(4Mh\ell)-20\log\ell/(\ell^{1/8}+1)$ and
+$-\log(4Mh\ell)+10\ell^{-1/4}$; the limit is not shown to exist. In a window $JT=d\,h^{-\tau}$, and
+under a still smaller threshold, the two limits lie within $\ell^{-1/64}$ of
+$-\log(4Mh\ell)+\kappa(\tau)$, where $\kappa(\tau)$ is minus the logarithm of the top eigenvalue of
+an explicit kernel. Confinement uniform in time, with explicit constants, is proved for
+$\sigma/J\ge11.85$. For every disorder we give bounds on the interference across an energy cut, on
+the spatial tail of Fermi projections and of the plateau, and on the entropy of the averaged
+state. At the benchmark $\sigma=2.309J$, $R=10$, the proved interval for the escape plateau is
+$[1.10\cdot10^{-15},\,0.99999750]$; the goal of the project, the escape curve to within $0.01$, is
+not reached. Sampled numerics at $\sigma/J\le6$ do not show the strong-disorder time law.
+\end{minipage}
+\clearpage
+
+% ------------------------------------------------------------------ contents
+\makeatletter\def\ps@division{Contents}\makeatother
+\vspace*{6mm}
+\noindent\pslabel{Contents}\par\vskip 3mm
+\tableofcontents
+\vskip 8mm
+\noindent\pslabel{How to read the marks}\par\vskip 3mm
+{\small\markkey\par}
+\vskip 2mm
+{\railsize\color{muted}\begin{minipage}{\textwidth}
+A ring means that the proof in the source report was read by a referee model different from the
+author model and judged correct, with every repair the referee required applied here. A green disc
+in it means that, in addition, an identity or a constant of the result was reproduced by exact or
+closed-form computation; the Checks line under the result says which. A pink ring is a derivation
+that no referee has read, or has read only in part. A pink diamond is a conjecture or an estimate
+named as missing. A cyan disc is sampled numerical evidence: it is never a proof. A square is a
+statement taken from the literature and not proved here. Yellow lies under the
+hypothesis that says where a headline result applies.
+\end{minipage}}
+\clearpage
+
+% ------------------------------------------------------------------ 1 introduction
+\division{Introduction}{The question, what is established, and what is not}
+\section{The question}
+A particle on the square lattice $\Z^2$ evolves under $H=-JA+\sigma\,\diag(v)$, where $A$ is the
+adjacency matrix and the potential $v=(v_x)$ consists of independent standard Gaussian variables.
+For a single potential the evolution is unitary. Averaged over the potential, the state at time $t$
+is $\Phi_t(\varrho)=\E[\ee^{-\ii tH}\varrho\,\ee^{\ii tH}]$, a quantum channel applied to the
+initial state. The simplest observable of this channel is the population
+$p_t(x)=\E\abs{\ip{x}{\ee^{-\ii tH}o}}^2$ at a site $x$ of a particle launched at the origin $o$,
+and the simplest question about it is how much of the particle has left a box: the escape
+probability $P_R(t)=\sum_{\abs{x}_\infty>R}p_t(x)$.
+
+The project that this volume records set itself a target, its \emph{north star}: the whole curve
+$t\mapsto P_R(t)$, for all $t$ including $t=\infty$, to within $0.01$ with a proof, at
+$\sigma=2.309\,J$ and $R=10$. The first phase of the project (\nref{x-bench}) ran 29 known methods
+against sampled reference data. As recorded there, the deterministic methods reach a wall at
+about $Jt=2$ to $4$ in the hard cells of the benchmark, and no method without sampling is within
+$0.01$ at intermediate disorder and long times. That phase used a potential distributed uniformly on an interval of width $W$;
+the value $2.309$ is the standard deviation $W/\sqrt{12}$ at $W=8J$. From the second phase on the
+potential is Gaussian with the same variance, and the first phase's reference data do not apply to
+it. The second phase, recorded in the remaining divisions, attacked the long-time
+behaviour analytically. It did not reach the north star. It did establish, at strong disorder, an
+asymptotic description of the plateau at fixed distance and of its approach in time, and
+enclosures of its rate of decay in space; and at every disorder a set of bounds that are weaker
+but explicit.
+
+\section{What is established}
+The exact statements are in the Results division; here they are in words.
+
+\emph{The limit is the point spectrum.} The time average of $p_t(x)$ converges to the plateau
+$\Pi_{xo}=\E\sum_E\abs{\ip{x}{\Sp_{\{E\}}o}}^2$, the part of the spectral measure carried by
+eigenvalues (\nref{s-series}). So the long-time value of the escape probability is a property of
+eigenvectors. On a finite patch the rate of approach to it is controlled by the probability of
+small gaps between levels (\nref{s-cesaro}, \nref{f-gap}).
+
+\emph{At strong disorder the plateau is explicit.} The escape plateau from a square whose nearest
+exterior sites are at distance $d$ is $4C_dh^d\ell^{d-1}$ to leading order as $h=J/\sigma\to0$ at
+fixed $d$ (\nref{s-distance}, \nref{s-coefficient}). The power $h^d$ is the cost of $d$ hops. The
+factor $\ell^{d-1}$, $\ell=\log(1/h)$, comes from the $d-1$ intermediate sites of the straight
+path: eliminating them one by one produces pivots of size $h^{t_i}$ with exponents $0<t_i<2$, and
+the coefficient $C_d$ is an explicit constant times the volume of the polytope of exponents that
+the elimination allows. For large $d$ the numbers $C_d$ grow like $(\sqrt{8/\pi})^d/d^2$, so that
+in the limit $h\to0$ taken first the plateau falls per lattice step by the factor
+$\base=4Mh\ell=\sqrt{8/\pi}\,h\ell$.
+
+\emph{The approach is logarithmic in time.} The same exponents fix the size of the coupling
+between the two ends of the path, and so the window at which each configuration contributes. The
+result is that, as $h\to0$ at fixed $d$, the fraction of the plateau reached in a window $T$
+depends on $T$ only through $\tau=\log(JT)/\ell$: it is a piecewise polynomial in $\tau$
+(\nref{l-axial}, \nref{l-volume}). At distance two the escape grows like
+$(4/\sqrt3)h^2\log(JT)$ until $JT$ is of order $1/h$ (\nref{l-two}, \nref{c-log}). For large $d$
+the fraction is a function of $\tau/\sqrt d$ given by the law of the range of a Brownian bridge
+(\nref{l-sqrt}, \nref{g-joint}, \nref{w-window}), and half of the plateau at distance $d$ is
+reached at $\log(JT)\approx1.41\,\ell\sqrt d$ (\nref{w-crossing}; the constant is evaluated in
+\nref{g-joint}). This is proved in a window in which $d$ grows with the disorder,
+$d\le\ell^{1/1000}$; whether the scale $\sqrt d$ persists at fixed disorder is open.
+
+\emph{At fixed strong disorder the spatial rate is enclosed.} For a fixed $h\le\exp(-\exp(10000))$
+the lower and upper limits of $-d^{-1}\log Q_d(\infty)$, the rate at which the half-plane plateau
+decays, lie between $-\log\base-20\log\ell/(m+2)$ and $-\log\base+10\,\ell^{-1/4}$, with
+$m=\lfloor\ell^{1/8}\rfloor$ (\nref{b-bracket}); the existence of the limit is not proved. Observed
+in a window that grows with the distance, $JT=d\,h^{-\tau}$ with $\tau$ in a compact interval of
+positive numbers, the two limits lie within $\ell^{-1/64}$ of $-\log\base+\kappa(\tau)$
+(\nref{t-rate}). The excess $\kappa(\tau)$ is explicit; it decreases as the window grows
+(\nref{t-kernel}) and behaves like $2\pi^2/(3\tau^2)$ for large $\tau$ (\nref{t-wall}). Where
+$\kappa(\tau)$ exceeds the sum of the errors, the window average decays strictly faster in space
+than the plateau (\nref{t-summation}).
+
+\emph{Explicit constants.} Confinement uniform in time, with every constant a number, holds for
+$\sigma/J\ge11.85$ (\nref{h-certificate}, \nref{h-spatial}); the verification that gives it cannot
+be carried out at $\sigma/J=8$ with the same exponent (\nref{h-obstruction}). The asymptotic
+statements need much more. The fixed-distance expansions hold as $h\to0$ with errors whose
+constants depend on $d$ and are not made explicit. The bridge-range law and the enclosure of the
+spatial rate need $h\le\exp(-\exp(10000))$. The statement with a window needs
+$\ell\ge\exp[(100B)^{1000}]$ with $B\ge20$. These thresholds are absurdly small; we state them
+because they are what the proofs give.
+
+\emph{Every disorder.} Without any smallness: the interference between the spectral parts below
+and above a fixed energy is at most of order $\log T/T$ in the window average (\nref{k-cut}); the
+plateau at one site at distance $d$ is $O_h(1/d)$ (\nref{k-plateau}); a Fermi projection has an
+averaged spatial tail of order at most $1/r$ (\nref{k-fermi-tail}); the entropy of the averaged
+state grows at most logarithmically in time (\nref{k-entropy}, which uses the commutator bound of
+the input \nref{in-layercake}).
+
+\section{Where the north star stands}
+At the benchmark $\sigma=2.309\,J$, $R=10$ the proved statements are: the return plateau lies in
+$[7.27\cdot10^{-8},\,0.490328]$ (\nref{h-return-lower}, \nref{h-return-upper}); the escape plateau
+lies in $[1.10\cdot10^{-15},\,0.99999750]$ (\nref{h-floor}; \nref{h-return-upper} with
+\nref{h-return-lower}); the average over $[0,T]$ satisfies $\bar P_{10}(T)<1-2.8\cdot10^{-27}$ for
+every $T$ (\nref{l-alltime}); and the difference between the window-averaged escape and twice its
+lower-band part is below $0.000902$ at $JT=1024$ (\nref{k-cut}). Sampled values of the escape
+plateau on finite patches are $0.333(10)$ and $0.393(5)$ on periodic squares of side $47$ and
+$75$ and $0.416(21)$ on an open square of side $81$; they depend on the size and the boundary of
+the patch (\nref{n-exp1}). The proved interval has width about $1$, fifty
+times the width $0.02$ of the target; its lower end is fourteen orders of magnitude below the
+sampled values and its upper end is within $3\cdot10^{-6}$ of $1$. The obstructions are recorded
+as results. The bounds available for the strong-disorder expansions of the first report need
+$\sigma/J\ge21$ and fail at the benchmark (\nref{e-obstructions}, a draft). The scalar
+fractional-moment verification of \nref{h-certificate} holds from $\sigma/J=11.85$ and cannot be
+carried out at $8$ with the exponent $s=6/7$ (\nref{h-obstruction}); counting walks with absolute values cannot reach $12$
+(\nref{s-threshold}); and a scalar recursion for the tail cannot give the sharp base
+(\nref{k-weak-tail}). Two devices that work for related models fail in the form tried: the
+reduction to a normalised superfield with a hard constraint, and log-concavity of the density
+of the plateau in pinned logarithmic coordinates, which fails at the benchmark on an open square
+of nine by nine sites (\nref{f-obstructions}). No general impossibility is claimed. The estimate that is missing for the approach in time is a bound,
+uniform in the volume, on the weight of pairs of levels with a small gap; it is stated as a
+target in \nref{f-target}.
+
+\section{How to read this volume}
+Every result is one numbered item with a status mark, a line saying which report it comes from,
+what the referee said and what was computed, and a statement; a result that is proved also has
+a proof in numbered steps. The
+divisions group the results by subject, not by the order in which they were found. The Results
+division states the headline theorems exactly. The division after the related work shows how the
+results depend on each other. The notation is fixed once, in the division before the proofs. A
+result marked as refereed was refereed in its source report; the text printed here is a
+transcription of that report into the common notation. Each transcription was compared with its
+source by a second agent, but it was not refereed again (the division on sources says what the
+comparison found).
+
+% ------------------------------------------------------------------ 2 results
+\division{Results}{The headline statements, exactly}
+This division states the main results exactly; the later divisions prove them. Throughout,
+$h=J/\sigma$, $\ell=\log(1/h)$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, $d=R+1$, and a bar denotes the
+average over the window $[0,T]$. The margin beside each statement gives the range in which it
+applies and the results whose proofs make it up. Each statement is the statement of the results
+named beside it, all of which were accepted by the referee model. None has been checked by a human.
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\to0$, $d$ fixed}}}%
+  \railitem{Proved in}{\nref{s-series}, \nref{s-distance}, \nref{s-coefficient}}%
+  \railitem{Not covered}{$d$ growing with $1/h$: see the fourth and fifth statements}}
+\begin{headline}{hl:plateau}{The plateau}{its size at strong disorder}
+For every disorder the window average $\bar P_R(T)$ converges as $T\to\infty$ to
+$P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}$. For every fixed $d\ge1$, as $h\to0$,
+\begin{align*}
+ P_{d-1}(\infty)&=4\,C_d\,h^d\ell^{d-1}\bigl[1+O_d(\ell^{-1/4})\bigr],\\
+ C_d&=\frac{2^{d-1}\pi}{(2\pi)^{d/2}\sqrt{d+1}}\cdot\frac1{d!}\sum_{j=0}^{\lfloor d/2\rfloor}(-1)^j\binom dj(d-2j)^{d-1},
+\end{align*}
+with constants in the error that depend on $d$. The four axial sites at distance $d$ carry the
+leading term, each with the coefficient $C_d$. The closed form has the expansion
+$C_d=\sqrt{3\pi/8}\,(8/\pi)^{d/2}d^{-2}\bigl(1-\tfrac{13}{20d}+O(d^{-2})\bigr)$ as $d\to\infty$; this
+is a statement about the numbers $C_d$, that is, about the limit $h\to0$ taken first.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\sigma/J\ge11.85$}}}%
+  \railitem{Proved in}{\nref{h-criterion}, \nref{h-certificate}, \nref{h-spatial}; the earlier
+    threshold $17.40$: \nref{s-threshold} with the bound of \nref{s-rate}}%
+  \railitem{Limit of the method}{the verification cannot be carried out at $\sigma/J=8$ with
+    $s=6/7$: \nref{h-obstruction}}}
+\begin{headline}{hl:confinement}{Confinement}{uniform in time, with explicit constants}
+For every $\sigma/J\ge11.85$ there are explicit numbers $\nu<1$ and $\mathcal U$, functions of
+$h$ given in \nref{h-spatial}, such that
+\[
+ \sup_{t}P_R(t)\le\mathcal U\,\nu^{d/2}\qquad\text{for every }R\ge0,\quad d=R+1,
+\]
+on the lattice and on every finite patch, and the spectral measure of the origin is pure point
+throughout this range. Here $\nu=\mu\,\alpha(h)$ with $\mu=2.693851$ and $\alpha(h)$ the edge
+weight of the certificate \nref{h-certificate}. The certificate is a finite computation in exact
+arithmetic, which the referee reran (a check recorded in \nref{h-certificate}); no sampling enters.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\to0$; $d$ and $\tau$ fixed}}\\ at $d=2$ also $JT\to\infty$ with $h$}%
+  \railitem{Proved in}{\nref{l-axial}, \nref{l-volume}, \nref{l-two}, \nref{c-log}}%
+  \railitem{Meaning}{the plateau fraction at window $T$ is $V_d(\tau)/V_d(\infty)$}}
+\begin{headline}{hl:timelaw}{The time law at fixed distance}{a spline in the logarithm of time}
+Let $\tau=\log(JT)/\ell$. For fixed $d\ge2$ and fixed real $\tau$, as $h\to0$,
+\[
+ \frac{\bar P_{d-1}(T)}{4h^d\ell^{d-1}}=C_d(\tau)+O_{d,\tau}(\ell^{-1/8}),\qquad C_d(\tau)=k_dV_d(\tau),
+\]
+where $V_d(\tau)$ is the volume of the set of heights $y_0=y_d=0$, $y_i\ge0$,
+$\abs{y_i-y_{i-1}}\le1$, $y_i+y_{i-1}\le\tau$, and $k_d=2^{d-1}\pi(2\pi)^{-d/2}(d+1)^{-1/2}$. The same
+holds for $P_{d-1}(T)$ without the average. For $d=2$, along every sequence with $h\to0$ and
+$JT\to\infty$, $\bar P_1(T)\sim(4/\sqrt3)\,h^2\log\min\{JT,1/h\}$.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\le\exp(-\ee^{10000})$}\\[1.5pt]\hl{$2\le d\le\ell^{1/1000}$}}}%
+  \railitem{Proved in}{\nref{w-window}, \nref{w-congruence}, \nref{w-upper}, \nref{w-retained},
+    \nref{w-crossing}; the limit law in \nref{l-sqrt}, \nref{g-joint}}%
+  \railitem{Does not extend}{to $d=\lfloor\ell/100\rfloor$: \nref{w-correction}}}
+\begin{headline}{hl:bridge}{The bridge-range law}{distance growing with the disorder}
+Let $U_d=h^d\ell^{d-1}k_dV_d(\infty)$. Uniformly for $0<h\le\exp(-\ee^{10000})$,
+$2\le d\le\ell^{1/1000}$ and $0\le\tau\le d$,
+\[
+ \Bigl|\frac{Q_d(\infty)}{U_d}-1\Bigr|+\Bigl|\frac{\bar Q_d(T)}{U_d}-\frac{V_d(\tau)}{V_d(\infty)}\Bigr|\le\ell^{-1/20}.
+\]
+Consequently, if $d\to\infty$ inside this window and $\log(JT)/(\ell\sqrt d)\to\xi>0$, then
+\[
+ \frac{\bar Q_d(T)}{Q_d(\infty)}\to F\bigl(\sqrt3\,\xi/2\bigr),\qquad F(z)=\sum_{j\in\Z}(1-4j^2z^2)\,\ee^{-2j^2z^2},
+\]
+the distribution function of the range of a Brownian bridge, and the first time $T_f(d)$ at which
+the fraction $f\in(0,1)$ is reached satisfies $\log(JT_f(d))/(\ell\sqrt d)\to(2/\sqrt3)F^{-1}(f)$.
+The square of radius $d-1$ has four times the plateau asymptotic and the same limiting fraction. At
+$d=\lfloor\ell/100\rfloor$ the first term is not small: $\liminf_{h\to0}Q_d(\infty)/U_d>1.0004$.
+\end{headline}
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\figtimelaw
+\figcaption{1}{The time law. The fraction of the plateau reached in a window $T$, against
+$\tau/\sqrt d$. Grey: the splines $V_d(\tau)/V_d(\infty)$ of the third statement for $d=4$, $8$,
+$16$, $32$. Black: their limit, the distribution function of the range of a Brownian bridge. All
+curves are closed forms evaluated by quadrature; nothing is sampled. The median of the limit is at
+$\tau/\sqrt d=1.413$.}
+\end{minipage}\par\medskip
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\le\exp(-\ee^{10000})$}\\[1.5pt]\hl{$h$ fixed, $d\to\infty$}}}%
+  \railitem{Proved in}{\nref{b-bracket}, \nref{b-upper}, \nref{b-shell}, \nref{b-walk}, \nref{b-lower}}%
+  \railitem{Open}{that $r_-=r_+$ at any fixed $h$: \nref{b-conjectures}}}
+\begin{headline}{hl:rate}{The spatial rate at fixed disorder}{enclosed, not yet shown to exist}
+Let $r_-(h)\le r_+(h)$ be the lower and upper limits of $-d^{-1}\log Q_d(\infty)$ as $d\to\infty$
+at fixed $h$. For $0<h\le\exp(-\ee^{10000})$, with $p=\ell^{1/8}$ and $m=\lfloor p\rfloor$,
+\[
+ -\log\base-\frac{20\log\ell}{m+2}\;\le\;r_-(h)\;\le\;r_+(h)\;\le\;-\log\base+\frac{10}{p^2}.
+\]
+Hence $r_\pm(h)-(\ell-\log\ell)\to-\log(4M)$ as $h\to0$. The enclosure has positive width at
+every fixed $h$: the two limits are not shown to agree.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\ell\ge\exp[(100B)^{1000}]$}}\\ $B=20+2v+2/u$, $u\le\tau\le v$}%
+  \railitem{Proved in}{\nref{t-rate}, \nref{t-kernel}, \nref{t-wall}, \nref{t-floor}, \nref{t-chain},
+    \nref{t-summation}, \nref{t-windows}}%
+  \railitem{Open}{a pointwise-in-time lower bound; a single rate at fixed $h$: \nref{t-next}}}
+\begin{headline}{hl:timerate}{The rate as a function of time}{an excess that decreases as the window grows}
+Let $\lambda(\tau)$ be the top eigenvalue of the kernel
+$\frac12\one\{\abs{y-y'}\le1\}\one\{y+y'\le\tau\}$ on $y,y'\ge0$, and $\kappa(\tau)=-\log\lambda(\tau)$.
+Fix $0<u<v$ and assume the threshold in the margin. Then for every $\tau\in[u,v]$ the lower and
+upper limits as $d\to\infty$ of
+\[
+ -\frac1d\log\bar Q_d(T_d),\qquad JT_d=d\,\ee^{\tau\ell},
+\]
+and of the corresponding Abel average at width $h\,\ee^{-\tau\ell}$, lie within $\ell^{-1/64}$ of
+$-\log\base+\kappa(\tau)$. Moreover $\lambda(\tau)=\tau/\pi$ for $0<\tau\le1$, $\lambda$ is
+strictly increasing with $\lambda(\tau)\to1$ as $\tau\to\infty$, and for $\tau\ge2\cdot10^{12}$
+\[
+ \kappa(\tau)=\frac{\pi^2}{6\,(\tau/2+a_0+a_1)^2}+O(\tau^{-7/2}),
+\]
+where $a_0$ and $a_1$ are the limits of the mean overshoot of a walk with uniform steps killed at
+two kinds of wall (\nref{t-wall}). The values $a_1=\tfrac12$ (derived by the referee) and
+$a_0\approx0.297952$ (computed, without a certified error) are recorded in the checks of that
+result and are not part of its statement.
+\end{headline}
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\figkappa
+\figcaption{2}{The excess rate $\kappa(\tau)$ of the sixth statement, from the top eigenvalue of
+the height kernel on a grid (computed without disorder; an illustration, not a certified value), and the leading
+term of its expansion. For $\tau\le1$ it is $-\log(\tau/\pi)$ exactly. By the sixth statement the
+lower and upper limits of the rate of spatial decay of the window average at $JT=d\,h^{-\tau}$
+are within $\ell^{-1/64}$ of $-\log\base+\kappa(\tau)$, for $\ell$ above the threshold stated there.}
+\end{minipage}\par\medskip
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{every $J,\sigma>0$}}}%
+  \railitem{Proved in}{\nref{k-cut}, \nref{k-plateau}, \nref{k-fermi-tail}, \nref{k-entropy}}%
+  \railitem{Sharpness}{not proved at any $\sigma>0$; without disorder the half-filled sea has a tail of order $1/r$ (a remark of \nref{k-fermi-tail})}}
+\begin{headline}{hl:alldisorder}{Bounds at every disorder}{no smallness assumed}
+Let $w=M/\sigma$. (a) For every real projection $D$, every fixed energy $\gamma$ and every
+$T\ge w$, the expected absolute value of the interference term between the spectral parts below
+and above $\gamma$ in the window average of $\ip{o}{\ee^{\ii tH}D\,\ee^{-\ii tH}o}$ is at most
+$\frac{w}{2T}\bigl[2+\log(T/w)\bigr]$. (b) For a site $x$ at distance $d=\abs{x-o}_\infty$ from the
+origin, $\Pi_{xo}=O_h(1/d)$. The explicit bound is in \nref{k-plateau}; it is proved there under an
+estimate for the tails of the band, which \nref{s-energy} supplies at every disorder. (c) For the Fermi projection $\Sp_\gamma$ at a fixed
+deterministic energy $\gamma$ and all $u,r>0$,
+\[
+ \sum_{\abs{x-o}_2\ge r}\E\abs{\Sp_\gamma(x,o)}^2\le\frac{u}{1-\ee^{-u^2/2}}\cdot\frac{\sqrt{Mh/2}}{r}.
+\]
+(d) The von Neumann entropy of $\Phi_t(\lvert o\rangle\langle o\rvert)$ is at most
+$2\log(3+2J\abs t)+2\sqrt2$.
+\end{headline}
+
+\section{Numerical evidence}
+The project's sampled data are evidence and are kept apart from the results. The
+experiment of \nref{n-exp1} diagonalised 1,816 independent Gaussian fields on open squares at
+$\sigma/J=6$, $4$, $3$ and $2.309$. At $\sigma/J=6$ the times at which half the plateau is reached
+are compatible with each of the candidate laws in the distance (logarithm, cube root, square root,
+linear) over $d=4$ to $10$. At $\sigma/J=4$ only a fitted logarithm survives over $d=4$ to $16$. At
+$3$ and at the benchmark all four fail. The Brownian-bridge curve of the fourth statement, fitted
+at its median, fails a test on the width between quartiles at all four disorders. So the
+strong-disorder time law is not seen at these disorders, which are far outside the range where it
+is proved. At the benchmark the sampled half-plane plateau at distances $20$ and $26$ rises by
+$8.9\%$ and $16.2\%$ (standard errors $2.5$ and $4.3$ points, twelve matched fields) when the side
+of the patch grows from $81$ to $91$.
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\figexp
+\figcaption{3}{Sampled. The window at which half of the half-plane plateau at distance $d$ is
+reached, for four disorders, with one bootstrap standard error (\nref{n-exp1}). Open squares of
+side $33$, $43$, $53$ and $81$; $1{,}024$, $512$, $240$ and $40$ fields. The data are conditional on
+the finite patch and do not separate the candidate laws at $\sigma/J=6$, where the points at
+$d=11$ and $12$ are outside the experiment's range of $10\%$ precision.}
+\end{minipage}\par\medskip
+
+% ------------------------------------------------------------------ 3 related work
+\division{Related work}{What is in the literature, and what the project's searches did not find}
+\InputIfFileExists{related}{}{\begin{placeholder}Related work.\end{placeholder}}
+
+% ------------------------------------------------------------------ 4 how the results fit
+\division{How the results fit together}{The seven groups, and the line of argument through them}
+The results fall into seven groups, each a division of this volume, followed by a group of
+results on other models and the inputs from the literature. Each of the seven divisions opens
+with the graph of its results. This division follows the line of argument through the groups
+without proofs.
+
+\section{From the channel to exact formulas}
+The first group holds the exact formulas for the averaged population, together with the bounds
+of the first working session and the results that say which reformulations fail. The Gaussian
+average of a product of two propagators can be carried out term by term in the hopping
+expansion: the potential enters each path only through the times $l_x$ it spends at each site,
+and the average over a Gaussian potential of $\exp(\ii\sum_x(l_x-l'_x)\sigma v_x)$ is a Gaussian
+in the difference of the residence times of the two copies. This is the expansion over pairs of
+words of \nref{e-cone}. It converges absolutely at every finite time, and the sum of the absolute
+values of its terms over all landing sites is at most $\ee^{8Jt}$. The first working session had
+a different series, over lazy walks on the product lattice with hafnian coefficients
+(\nref{x-ch-series}, a draft). At large $\sigma t$ each term of the word expansion expands in
+powers of $1/(\sigma t)$, with coefficients that are Gaussian averages of polynomials over cones
+of residence-time differences (\nref{e-cone}, \nref{f-expansion}). The joint density of residence
+times has a closed form through cofactors (\nref{in-bhk}, \nref{s-cofactor}, \nref{f-measure}),
+and the count of paths with given edge multiplicities resums into spanning trees and Bessel
+functions (\nref{e-tree}). The word expansion, the density of residence times and the resummation into trees are
+exact; the expansion in powers of $1/(\sigma t)$ holds for fixed words, with a remainder of order
+$(\sigma t)^{-2}$. The bound that makes them usable is proved at strong disorder only: for $\sigma/J\ge21$ and $Jt\ge2$,
+or $\sigma/J\ge12$ for the count of finite degree, the count obtained by deleting from each term
+the indicator of its constraint $s\le1$ approximates the population with an explicit error
+$E(Jt)$ in the sum over all sites (\nref{e-count}). The first report lists its reasons why no such
+bound is available at the benchmark (\nref{e-obstructions}, a draft). Two reformulations were tried and fail in the form tried: the reduction of the
+superfield representation \nref{f-superfield} to a normalised field with a hard constraint
+(\nref{f-obstructions}, Part~I), and log-concavity of the density of the plateau in pinned
+logarithmic coordinates, which fails at the benchmark on an open square of nine by nine sites
+(Part~II~(g)). Other coordinates are not excluded.
+
+\section{Localisation with constants}
+The second group gives the range in which the particle is provably confined. A fractional
+moment of the resolvent, summed over self-avoiding walks, contracts when $\sigma/J$ exceeds an
+explicit threshold: $17.40$ when each walk is counted with absolute values, using the bound
+$\mu_{\mathrm{SAW}}\le2.693851$ for the connective constant, which is certified in exact integer
+arithmetic (\nref{s-threshold}); and $11.85$ when the cancellation between terms of opposite
+sign is kept (\nref{h-criterion}, \nref{h-certificate}). In that range the plateau series
+converges with a remainder uniform in the volume (\nref{s-remainder}) and the escape decays
+exponentially in the distance, uniformly in time (\nref{s-rate}, \nref{h-spatial}). The
+verification of the certificate cannot be carried out at $\sigma/J=8$ with the exponent $s=6/7$
+(\nref{h-obstruction}), and a scalar recursion for the weak tail loses a fixed factor
+(\nref{k-weak-tail}); an inequality for two successive pivots is proposed and not proved
+(\nref{k-two-pivot}). At weaker disorder only part of the spectrum is controlled: the tails of
+the band (\nref{s-energy}, \nref{h-bands}). The threshold $21$ of the first report is of another
+kind: it is the range in which the cone count of \nref{e-count} is proved to approximate the
+population.
+
+\section{The plateau}
+The third group computes or bounds the plateau itself. At strong disorder its order is
+$h^d\ell^{d-1}$, with the four axial landings dominating (\nref{s-distance}), and its leading
+coefficient is the integral over the pivots of the straight path described in the introduction
+(\nref{s-coefficient}). On a finite patch the plateau is an integral over the
+intensities of an eigenvector with a weight given by spanning trees (\nref{f-density},
+\nref{f-intensity}). After the potentials at the two endpoints are integrated at fixed values of all the others,
+the plateau on a finite patch is an integral over the energy and the ratio $r$ of the
+eigenvector at the endpoints, and the average over an exponential window has the same form on
+the lattice (\nref{c-endpoint}, \nref{s-distance}). That form gives
+bounds valid at every disorder: of order $h/d$ for each landing site up to a factor
+$\sqrt{\log d}$ (\nref{c-resolution}, \nref{c-plateau}), and without that factor under an
+estimate for the tails of the band that \nref{s-energy} and \nref{h-bands} supply
+(\nref{k-fermi-element}, \nref{k-plateau}). The averaged spatial tail of a Fermi
+projection beyond distance $r$ is at most a constant over $r$ (\nref{k-fermi-tail}). At the benchmark the
+return plateau is bounded on both sides (\nref{h-return-lower}, \nref{h-return-upper}) and the
+escape plateau from below (\nref{h-floor}).
+
+\section{The approach in time}
+The fourth group bounds the difference between the window average and the plateau. On a fixed
+finite patch the difference is controlled by the probability of a small gap between levels,
+with constants that depend on the patch (\nref{f-gap}); in the range of \nref{s-remainder} the
+rate $O_h((1+\log T)^{13/2}/T)$ holds uniformly over sets of sites (\nref{s-cesaro}). Splitting
+the spectrum at a fixed energy, the interference between the two parts is small uniformly in
+the volume (\nref{f-cut}, \nref{k-cut}); the corresponding estimate for all pairs of levels with a
+small gap is missing, and is stated as a target for the benchmark (\nref{f-target}). In the
+certified range there is an explicit length of window beyond which the window-averaged
+population of the square is within $\epsilon$ of its plateau (\nref{h-time}). Sum rules for the
+current and a bound on the entropy of the averaged state hold at every disorder
+(\nref{k-sumrules}, \nref{k-moment}, \nref{k-entropy}).
+
+\section{The logarithmic law}
+The fifth group is the main line. At fixed distance and strong disorder, the two-endpoint form
+of the population shows that a configuration contributes at window $T$ when its endpoint
+coupling $g$, of order $h^{1+q}$ with $q$ a linear function of the pivot exponents, exceeds
+$1/(\sigma T)$. The coefficient of the window average is therefore a constant $k_d$ times the volume
+of the pivot polytope cut by $q<\tau$ (\nref{l-axial}), which is the volume of the excursions with
+bounded adjacent sums (\nref{l-volume}); the fraction of the plateau reached is the probability
+that the largest adjacent sum of the excursion of a bridge with uniform steps is at most $\tau$
+(\nref{l-bridge}). As $d$
+grows this becomes the distribution of the range of a Brownian bridge (\nref{l-sqrt},
+\nref{in-range}). The statements at fixed distance are not uniform in $d$. The seventh
+and ninth reports treat what lies off the straight path. The marked-level identity (\nref{g-marked}) reduces the window average to one
+companion level on a set of good marks whose complement must be shown to be small
+(\nref{g-companion}). The isolated path has an exact joint law, a lower bound for its plateau
+and, at energy zero, a limiting rate (\nref{g-path}); at energy zero and fixed $h$ the total
+log-amplitude of its transfer ensemble, before the weight of the path law is applied, obeys a
+central limit theorem (\nref{g-clt}). On a patch of radius $32(d+1)$ a triangular congruence reduces the axial
+segment to a tridiagonal matrix with accumulated entry errors at most $h^{3/2}$, on a set of
+configurations whose complement has mass below $\ell^{-2}U_d$ (\nref{w-congruence}). The outcome
+is the fourth headline statement: the plateau and the window average agree with their leading
+forms up to a relative error $\ell^{-1/20}$ (\nref{w-window}), the time at which a fixed fraction
+is reached has the limit stated in \nref{w-crossing}, and there is the proof that at $d=\lfloor\ell/100\rfloor$ the plateau exceeds the leading term $U_d$ by
+a fixed factor in the limit $h\to0$ (\nref{w-correction}).
+
+\section{Fixed disorder}
+The sixth group keeps $h$ fixed and lets $d\to\infty$. The window argument does not apply there:
+at fixed $h$ the loss in the congruence grows with $d$ against a fixed gain $h^2$, and the
+detours from the straight path multiply. These are recorded as limits of the method and not as
+theorems about the model (\nref{w-gluing}~(b)). Two separate constructions enclose the rate. The
+lower bound on the rate, which is an upper bound on the plateau, comes from a fractional-moment
+contraction on boxes of radius $\lfloor\ell^{1/8}\rfloor$ (\nref{b-inputs}, \nref{b-upper}). The
+upper bound on the rate, which is a lower bound on the plateau, comes from a walk of
+log-amplitudes confined to a strip, whose determinant is controlled after a shell of sites
+around the path is deleted (\nref{b-shell}, \nref{b-walk}, \nref{b-lower}). Both give the base
+$\base$ up to corrections that vanish as $h\to0$; this is the fifth headline statement
+(\nref{b-bracket}). Sufficient conditions for an exact equivalent, for the existence of the rate
+and for the time profile are isolated as criteria whose hypotheses are not verified
+(\nref{b-criteria}). With a time window the two constructions are repeated with the constraint
+$y+y'\le\tau$ on successive heights in the transfer kernel (\nref{t-kernel}, \nref{t-floor},
+\nref{t-chain}, \nref{t-summation}, \nref{t-windows}) and give the sixth headline statement
+(\nref{t-rate}, \nref{t-wall}). In the results of the eleventh report the ordinary window is
+$JT_d=d\,\ee^{\tau\ell}$, so that their $\tau$ is $\log(JT_d/d)/\ell$ and differs from the
+$\tau=\log(JT)/\ell$ of the dictionary by $\log d/\ell$.
+
+\section{Evidence}
+The seventh group holds the sampled data of both phases: the benchmark of the first phase, for
+uniform disorder (\nref{x-bench}), and the samples for Gaussian disorder of the second
+(\nref{x-td-numerics}, \nref{e-reference}, \nref{s-numerics}, \nref{l-numerics},
+\nref{g-strip}, \nref{n-exp1}). It also holds the checks of formulas on a two-site system, with a remark on
+the three-site system (\nref{x-pl-small}), and one unrefereed result, \nref{e-obstructions}, which lists the first
+report's reasons why its expansion does not reach the benchmark.
+
+% ------------------------------------------------------------------ 5 notation
+\division{Notation and definitions}{The shared notation, each item stated once}
+This division fixes the notation that the results share. The results use it without restating
+it and add local notation of their own. The source reports use other letters in places; the
+files \texttt{consolidation/rename/} record the translations that the transcribers made.
+\input{../dictionary-body}
+
+% ------------------------------------------------------------------ A
+\division{Exact expansions}{The averaged population as a series, an integral over residence times, and a field integral}
+Most results of this division are identities and expansions that hold before any estimate; it
+also holds the bounds of the first working session (\nref{x-am-strong}, \nref{x-pl-planb}) and the
+negative results \nref{f-obstructions}. The first seven come from the first working session.
+With \nref{e-saddle} and \nref{e-split}, nine of the nineteen have not been refereed.
+\routefigure{A}
+\groupnodes{A}
+
+% ------------------------------------------------------------------ B
+\division{Localisation certificates}{Strong disorder, with every constant explicit}
+This division proves confinement uniform in time for $\sigma/J\ge17.40$ (\nref{s-rate} in the
+range given by \nref{s-threshold}) and for
+$\sigma/J\ge11.85$ (\nref{h-spatial}). It also holds the bound for the cone count of the first
+report, valid for $\sigma/J\ge21$ (\nref{e-count}), the reason why the certificate
+\nref{h-certificate} cannot be verified at $\sigma/J=8$ with $s=6/7$ (\nref{h-obstruction}), and
+one conjecture (\nref{k-two-pivot}).
+\routefigure{B}
+\groupnodes{B}
+
+% ------------------------------------------------------------------ C
+\division{The plateau}{Its exact form, its size at strong disorder, and bounds at every disorder}
+\routefigure{C}
+\groupnodes{C}
+
+% ------------------------------------------------------------------ D
+\division{The approach in time}{Bounds on the window average minus the plateau}
+\routefigure{D}
+\groupnodes{D}
+
+% ------------------------------------------------------------------ E
+\division{The logarithmic time law}{From the spline at fixed distance to the range of a Brownian bridge}
+\routefigure{E}
+\groupnodes{E}
+
+% ------------------------------------------------------------------ F
+\division{Fixed disorder}{The spatial rate and its dependence on the window}
+\routefigure{F}
+\groupnodes{F}
+
+% ------------------------------------------------------------------ G
+\division{Numerical evidence}{Sampled data and the benchmark; none of it is a proof}
+\routefigure{G}
+\groupnodes{G}
+
+% ------------------------------------------------------------------ O
+\division{Other models}{Results of the first session on an interacting chain and on the continuum}
+These two results concern models other than the lattice Hamiltonian of this volume. They are kept
+for completeness of the record. No result depends on them in the graph; one lemma used by
+\nref{x-am-strong} is held in \nref{x-ic-xxz}, as a remark of \nref{x-am-strong} records.
+\groupnodes{O}
+
+% ------------------------------------------------------------------ I
+\division{Inputs}{Statements taken from the literature}
+Each input states a result of the literature in the form in which the project uses it, with the
+level at which the source was verified. Where the project's own reports prove the statement
+directly, the input says so.
+\groupnodes{I}
+
+% ------------------------------------------------------------------ open problems
+\division{Open problems and what failed}{What is conjectured, what is missing, and which routes were closed}
+\input{open}
+
+% ------------------------------------------------------------------ sources
+\division{Sources}{Where each result comes from, and how this volume was made}
+\input{sources}
+\par\medskip
+\sourcetable
+
+\InputIfFileExists{references}{}{}
+\end{document}

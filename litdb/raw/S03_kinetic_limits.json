@@ -1,0 +1,2044 @@
+{
+ "sector": "S03 — rigorous kinetic and scaling limits",
+ "entries": [
+  {
+   "id": "s03-van-hove-weak-coupling-formal",
+   "name": "van Hove / Spohn weak-coupling (Markovian) limit: formal and perturbative derivation",
+   "aliases": [
+    "lambda^2 t limit",
+    "Markovian approximation"
+   ],
+   "family": "kinetic-limits",
+   "summary": "Rescale coupling lambda -> 0 with time t = T/lambda^2 (and space x = X/lambda^2). Expanding the Duhamel series for the averaged Wigner function (or reduced density matrix) and keeping the leading (ladder / non-crossing) pairings of the random potential yields a closed Markovian master equation. For a static disordered potential the result is the linear Boltzmann equation whose collision kernel is the Born (Fermi golden rule) cross-section. Spohn 1977 gave the first systematic derivation (with controlled treatment of the lowest orders); Spohn 1980 reviews the general Markovian-limit formalism (van Hove, Davies).",
+   "computes": "Disorder-averaged Wigner function / phase-space density (diagonal in the kinetic scaling) -> linear Boltzmann or Lindblad-type evolution",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Continuum and lattice Schrödinger with Gaussian (or general) weak random potential, d>=1 formally; rigorous in d>=3 only (see ey00 entry)",
+   "rigor": "controlled-expansion",
+   "error_control": "Original Spohn 1977 / 1980 treatments are formal-to-partial: they identify the leading diagrams and argue the rest vanish; no explicit bound on the remainder is stated. Rigorous versions: see s03-linear-boltzmann-weak-coupling-theorem.",
+   "cost": "Analytic; the limit equation is a linear Boltzmann equation on phase space (cheap to solve numerically).",
+   "limitations": "Valid only on t ~ lambda^-2 (O(1) scattering events per unit rescaled time); no information on recollisions, localisation, or lambda-fixed times beyond. Static-disorder recollision corrections are neglected.",
+   "refs": [
+    {
+     "authors": "H. Spohn",
+     "title": "Derivation of the transport equation for electrons moving through random impurities",
+     "venue": "J. Stat. Phys. 17, 385-412",
+     "year": 1977,
+     "arxiv": "",
+     "doi": "10.1007/bf01014347",
+     "url": "",
+     "verified": true,
+     "note": "Original derivation of the linear transport (Boltzmann) equation for a quantum particle in a weak random potential"
+    },
+    {
+     "authors": "H. Spohn",
+     "title": "Kinetic equations from Hamiltonian dynamics: Markovian limits",
+     "venue": "Rev. Mod. Phys. 52, 569-615",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.52.569",
+     "url": "",
+     "verified": true,
+     "note": "Review of the Markovian (van Hove) limit formalism for Hamiltonian systems"
+    },
+    {
+     "authors": "H. Spohn",
+     "title": "Large Scale Dynamics of Interacting Particles",
+     "venue": "Springer",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1007/978-3-642-84371-6",
+     "url": "",
+     "verified": true,
+     "note": "Book-length treatment, incl. weak-coupling limits"
+    }
+   ],
+   "relevance_to_escape_problem": "The kinetic time scale lambda^-2 is the very beginning of the escape from a box; the Boltzmann prediction (escape by random-walk-like velocity randomisation) is the first-order averaged channel.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem",
+    "s03-ho-landau-wilkins-fermi-gas"
+   ],
+   "keywords": [
+    "van Hove limit",
+    "weak coupling",
+    "Markovian limit",
+    "golden rule",
+    "Boltzmann"
+   ]
+  },
+  {
+   "id": "s03-ho-landau-wilkins-fermi-gas",
+   "name": "Weak coupling limit for a Fermi gas in a random potential (Ho-Landau-Wilkins)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Rigorous-diagram treatment of the weak coupling limit lambda^2 t = T for a gas of non-interacting fermions in a Gaussian random potential at positive density, via a Dyson/Duhamel expansion and Wick pairing. Shows that only ladder diagrams (and explicit exceptions) contribute at leading order and derives convergence of correlation functions to those of a Boltzmann-type (Pauli) evolution. Often cited as the first mathematically careful weak-coupling result; precedes Erdős-Yau.",
+   "computes": "Averaged one-particle reduced density matrix / Wigner function for quasi-free fermions",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Non-interacting fermions, continuum random potential, d>=3 (check ref for precise hypotheses)",
+   "rigor": "theorem",
+   "error_control": "Convergence statement as lambda->0 at fixed T = lambda^2 t; no explicit rate in lambda recalled; not confirmed from text.",
+   "cost": "Analytic (diagram bookkeeping).",
+   "limitations": "Restricted to the Boltzmann time scale; hypotheses (smoothness/decay of initial data, regularity of the potential correlation) not checked here.",
+   "refs": [
+    {
+     "authors": "T. G. Ho, L. J. Landau, A. J. Wilkins",
+     "title": "On the weak coupling limit for a Fermi gas in a random potential",
+     "venue": "Rev. Math. Phys. 5, 209-298",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "10.1142/s0129055x93000061",
+     "url": "",
+     "verified": true,
+     "note": "Weak coupling limit for the Fermi gas in random potential, long paper in Rev. Math. Phys."
+    }
+   ],
+   "relevance_to_escape_problem": "Same time-scale caveat as the single-particle kinetic limit; no direct bound on the box-escape probability.",
+   "related_ids": [
+    "s03-van-hove-weak-coupling-formal",
+    "s03-linear-boltzmann-weak-coupling-theorem"
+   ],
+   "keywords": [
+    "Fermi gas",
+    "weak coupling",
+    "Wick",
+    "ladder diagrams"
+   ]
+  },
+  {
+   "id": "s03-linear-boltzmann-weak-coupling-theorem",
+   "name": "Weak-coupling limit to the linear Boltzmann equation: theorem (Erdős-Yau)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For the Schrödinger equation on R^3 with Gaussian random potential V_omega (coupling lambda), the expected Wigner distribution of psi_t at t = T/lambda^2, x = X/lambda^2 converges weakly to the solution of a linear Boltzmann equation with Born cross-section, for all T (globally in the kinetic time). Proof: Duhamel expansion, Wick (Gaussian) pairing into Feynman graphs, identification of the leading (non-crossing, non-recollision) graphs, and a stopping-time/time-cutoff argument to control the number of collisions and tail terms. Convergence is in the sense of weak convergence of expected Wigner distributions (test functions), not an operator-norm bound.",
+   "computes": "Disorder-averaged Wigner function (first moment of the density) in the kinetic scaling",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Continuum R^3, Gaussian potential; extended to other d and to the lattice in the ESY series",
+   "rigor": "theorem",
+   "error_control": "No explicit rate in lambda is stated in the headline theorem as far as I verified (abstract only; remainder terms are bounded by powers of lambda inside the proof but the exponent is not part of the theorem statement). Treat as 'none stated'.",
+   "cost": "n/a (analytic).",
+   "limitations": "Time scale only lambda^-2; weak convergence only; Gaussian potential; says nothing about d=2 lattice or longer times.",
+   "refs": [
+    {
+     "authors": "L. Erdős, H.-T. Yau",
+     "title": "Linear Boltzmann equation as the weak coupling limit of a random Schrödinger equation",
+     "venue": "Comm. Pure Appl. Math. 53, 667-735",
+     "year": 2000,
+     "arxiv": "math-ph/9901020",
+     "doi": "10.1002/(sici)1097-0312(200006)53:6<667::aid-cpa1>3.0.co;2-5",
+     "url": "",
+     "verified": true,
+     "note": "Original theorem (arXiv math-ph/9901020)"
+    },
+    {
+     "authors": "L. Erdős",
+     "title": "Lecture notes on quantum Brownian motion",
+     "venue": "Les Houches summer school 2010, Quantum Theory from Small to Large Scales (OUP), 3-98",
+     "year": 2012,
+     "arxiv": "1009.0843",
+     "doi": "10.1093/acprof:oso/9780199652495.003.0001",
+     "url": "",
+     "verified": true,
+     "note": "Lecture notes explaining the proof architecture"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the leading-order averaged evolution for the escape problem on the kinetic time scale, but only for smooth macroscopic observables and weak convergence; no error bound.",
+   "related_ids": [
+    "s03-van-hove-weak-coupling-formal",
+    "s03-chen-higher-mean-l3-boltzmann",
+    "s03-esy-quantum-diffusion-scaling-limit"
+   ],
+   "keywords": [
+    "Boltzmann",
+    "Wigner distribution",
+    "Erdős-Yau",
+    "Wick",
+    "Duhamel"
+   ]
+  },
+  {
+   "id": "s03-chen-higher-mean-l3-boltzmann",
+   "name": "Convergence of Wigner transform in r-th mean and localisation-length bounds, Z^3 (T. Chen)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Chen strengthens convergence in expectation to convergence in r-th mean (any finite r) of the Wigner transform of the random Schrödinger evolution on Z^3 to the linear Boltzmann solution, using a refined Duhamel expansion with bounds on higher moments (graphs from r copies of psi and conj(psi)). A companion JSP paper derives localization-length lower bounds / Boltzmann limit for the 3D Anderson model at small disorder. Gives self-averaging (typical, not only mean, behaviour) on the kinetic scale.",
+   "computes": "Higher moments of the Wigner function (self-averaging, fluctuation control) in the kinetic limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^3 (Gaussian-type potential as in ESY)",
+   "rigor": "theorem",
+   "error_control": "Convergence in L^r(Omega) for every finite r with constants independent of lambda; the rate in lambda is not given in the abstract I saw (arXiv math-ph/0407037 abstract only).",
+   "cost": "Analytic.",
+   "limitations": "Still the kinetic scale lambda^-2 (CMP) ; JSP paper pushes localisation-length statements; d=3 only.",
+   "refs": [
+    {
+     "authors": "T. Chen",
+     "title": "Convergence in higher mean of a random Schrödinger to a linear Boltzmann evolution",
+     "venue": "Comm. Math. Phys. 267, 355-392",
+     "year": 2006,
+     "arxiv": "math-ph/0407037",
+     "doi": "10.1007/s00220-006-0085-2",
+     "url": "",
+     "verified": true,
+     "note": "Convergence in higher mean (arXiv math-ph/0407037)"
+    },
+    {
+     "authors": "T. Chen",
+     "title": "Localization lengths and Boltzmann limit for the Anderson model at small disorders in dimension 3",
+     "venue": "J. Stat. Phys. 120, 279-337",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1007/s10955-005-5255-7",
+     "url": "",
+     "verified": true,
+     "note": "Localization lengths and Boltzmann limit at small disorder, d=3"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows the disorder-averaged and single-sample dynamics coincide at kinetic scale (quenched=annealed), justifying use of the averaged channel; no rate.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem",
+    "s03-esy-quantum-diffusion-scaling-limit"
+   ],
+   "keywords": [
+    "higher moments",
+    "self-averaging",
+    "Z^3"
+   ]
+  },
+  {
+   "id": "s03-esy-quantum-diffusion-scaling-limit",
+   "name": "Quantum diffusion of the random Schrödinger evolution in the scaling limit (Erdős-Salmhofer-Yau)",
+   "aliases": [
+    "quantum Brownian motion"
+   ],
+   "family": "kinetic-limits",
+   "summary": "Scaling x ~ lambda^{-2-kappa/2}, t ~ lambda^{-2-kappa} with 0<kappa<kappa_0(d) (tiny): the disorder-averaged Wigner distribution of psi_t converges weakly to the solution of a heat equation with diffusion matrix given by the Boltzmann collision operator (momentum-averaged velocity autocorrelation). Method: renormalised Duhamel expansion with a stopping rule at a time-dependent number of collisions, resolvent/propagator renormalisation (self-energy), classification of Feynman graphs (ladder, crossing, nested, recollision, with resummation of ladders), and sharp power counting using phase cancellations and a Cauchy-Schwarz bound on the remainder. Acta paper treats Z^d and R^d d>=3; companion papers treat recollision diagrams (CMP II) and lattice Anderson case (AHP).",
+   "computes": "Disorder-averaged Wigner function / density at diffusive scale (two-point function E|psi_t|^2 projected on smooth macro observables)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^d and continuum R^d, d>=3, iid Gaussian-like potential",
+   "rigor": "theorem",
+   "error_control": "Weak convergence to the heat equation as lambda->0 for scale kappa<kappa_0(d); convergence rate is a power of lambda in the proof but no explicit rate is part of the theorem statement in what I verified (abstract). kappa_0 is small and not optimised (Hernández remarks kappa(3) ~ 1/370 might be reachable by optimisation; this is his comment, not an ESY theorem).",
+   "cost": "Analytic; combinatorial (graph counting up to order ~ log^c lambda^{-1}).",
+   "limitations": "Only times t <= lambda^{-2-kappa}; d>=3; no proof for d=2; weak (test function) convergence; initial data and observables are macroscopic and smooth; potential Gaussian or with moment/regularity assumptions.",
+   "refs": [
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit",
+     "venue": "Acta Math. 200, 211-277",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1007/s11511-008-0027-2",
+     "url": "",
+     "verified": true,
+     "note": "Main theorem, continuum and lattice d>=3 (Acta Math.)"
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit II. The recollision diagrams",
+     "venue": "Comm. Math. Phys. 271, 1-53",
+     "year": 2007,
+     "arxiv": "math-ph/0512015",
+     "doi": "10.1007/s00220-006-0158-2",
+     "url": "",
+     "verified": true,
+     "note": "Part II: recollision diagrams"
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion for the Anderson model in the scaling limit",
+     "venue": "Ann. Henri Poincaré 8, 621-685",
+     "year": 2007,
+     "arxiv": "math-ph/0502025",
+     "doi": "10.1007/s00023-006-0318-0",
+     "url": "",
+     "verified": true,
+     "note": "Lattice Anderson version (arXiv math-ph/0502025)"
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Towards the quantum Brownian motion",
+     "venue": "Lecture Notes in Physics 690, 233-257",
+     "year": 2006,
+     "arxiv": "math-ph/0503001",
+     "doi": "10.1007/3-540-34273-7_18",
+     "url": "",
+     "verified": true,
+     "note": "Survey: Towards the quantum Brownian motion (arXiv math-ph/0503001)"
+    }
+   ],
+   "relevance_to_escape_problem": "State of the art for rigorous weak-disorder time-domain averaged dynamics beyond kinetic scale in d>=3; no proof for d=2 and no explicit quantitative bound.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem",
+    "s03-esy-renormalised-duhamel-stopping-rule",
+    "s03-hernandez-approximate-semigroup-quantitative"
+   ],
+   "keywords": [
+    "quantum diffusion",
+    "heat equation",
+    "lambda^{-2-kappa}",
+    "Feynman graphs",
+    "scaling limit"
+   ]
+  },
+  {
+   "id": "s03-esy-renormalised-duhamel-stopping-rule",
+   "name": "Renormalised Duhamel / resolvent expansion with stopping rule (ESY technique)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Technique underlying ESY: expand e^{-itH} (or the resolvent) in the random potential via Duhamel / Dyson series, with a self-consistently renormalised free propagator (self-energy resummation) and a stopping criterion that truncates the expansion at N ~ log(1/lambda)^c collisions; the truncation error is controlled by a-priori bounds (L2 unitarity plus Cauchy-Schwarz on the 'non-expanded' remainder). Pairings are classified into ladder (leading), non-ladder (crossing/nested/recollision) graphs with small power-counting weights; phase-space integrals are bounded by iterated 'collision-energy-surface' estimates.",
+   "computes": "Series for E[psi_t psi_t^*] / Wigner function with explicit remainder term",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Gaussian random Schrödinger on Z^d or R^d, d>=3",
+   "rigor": "theorem",
+   "error_control": "The remainder after stopping is bounded by lambda^{c} times (log)^... ; exponents come from graph-by-graph estimates (ESY). Explicit constants not tracked. This is the only rigorous technique known for t > lambda^-2 in d>=3 and gives power-law error terms (no explicit exponent in the abstracts).",
+   "cost": "Combinatorial; number of graphs grows factorially (N!) so truncation at N~log is necessary: the origin of the lambda^{-2-kappa} barrier.",
+   "limitations": "Factorial growth of graphs (non-ladder) and recollision estimates limit reach to kappa_0; extension to d=2 impossible via the same power counting (log divergences).",
+   "refs": [
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit",
+     "venue": "Acta Math. 200, 211-277",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1007/s11511-008-0027-2",
+     "url": "",
+     "verified": true,
+     "note": "Method in full"
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Feynman graphs and renormalization in quantum diffusion",
+     "venue": "in Quantum Field Theory and Beyond (World Scientific), 167-182",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1142/9789812833556_0011",
+     "url": "",
+     "verified": true,
+     "note": "Short exposition of Feynman-graph renormalisation"
+    },
+    {
+     "authors": "L. Erdős, M. Salmhofer, H.-T. Yau",
+     "title": "Quantum diffusion of the random Schrödinger evolution in the scaling limit II. The recollision diagrams",
+     "venue": "Comm. Math. Phys. 271, 1-53",
+     "year": 2007,
+     "arxiv": "math-ph/0512015",
+     "doi": "10.1007/s00220-006-0158-2",
+     "url": "",
+     "verified": true,
+     "note": "Recollision graphs"
+    }
+   ],
+   "relevance_to_escape_problem": "The prototypical rigorous Dyson-series method with a remainder; the barrier lambda^{-2-kappa} is exactly the point where a finite-N truncation stops being summable.",
+   "related_ids": [
+    "s03-esy-quantum-diffusion-scaling-limit",
+    "s03-hernandez-approximate-semigroup-quantitative"
+   ],
+   "keywords": [
+    "Duhamel",
+    "Feynman graph",
+    "stopping rule",
+    "self-energy",
+    "renormalisation"
+   ]
+  },
+  {
+   "id": "s03-hernandez-approximate-semigroup-quantitative",
+   "name": "Approximate semigroup property for the averaged channel; operator-norm bound (Hernández)",
+   "aliases": [
+    "Hernandez semigroup method"
+   ],
+   "family": "rigorous-transport-bounds",
+   "summary": "New proof of the diffusive limit, valid in dimensions d>=2 (continuum R^d). Decomposes e^{-itH} into wavepackets, so that the Duhamel series becomes an integral over piecewise-linear phase-space paths; error terms are integrals over 'exceptional' (recolliding, parallel, ...) paths, bounded geometrically. The key is E_{2t}[A] ~ E_t[E_t[A]] (independent refreshing of the disorder), which allows iterating the validity time scale. Theorem 1.1: for admissible potential V, observable a_0 in C^{2d+1}, supported at |p| >= eps^theta: ||E_t[Op^w(a_0)] - Op^w(a_t)||_op <= C_d eps^{2+kappa} t ||a_0||_{C^{2d+1}_{eps^-1, eps^-0.5}} with a_t the dual linear Boltzmann evolution, for t up to eps^{-2-kappa'}; this directly bounds the disorder-averaged Heisenberg channel in operator norm and (via Wigner functions) |<W_{psi_t},a_0> - <W_{psi_0},a_t>| <= C eps^{2+kappa} t ||a_0|| ||psi||^2.",
+   "computes": "The disorder-averaged evolution channel E_t acting on Weyl-quantised observables (Heisenberg picture)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Continuum Schrödinger -Delta/2 + eps V on R^d, d>=2, admissible (Gaussian-type/ smooth correlated, Definition B.2 in paper) potentials",
+   "rigor": "theorem",
+   "error_control": "YES: explicit power-law operator-norm error bound C_d eps^{2+kappa} t ||a_0||_{C^{2d+1}} versus the linear Boltzmann evolution (and, at scale t ~ eps^{-2-kappa}, versus the heat equation after rescaling). C_d, theta(d), kappa(d)>0 non-explicit/unoptimised: proof gives kappa(3) ~ 1e-6 according to the paper; hence quantitative in structure, not numerically useful. Note error eps^{2+kappa} t is small only for t << eps^{-2-kappa}, i.e. the bound is nontrivial up to ~ eps^{-2-kappa}.",
+   "cost": "Analytic; wavepacket path-integral with geometric counting.",
+   "limitations": "Excludes low-momentum observables (|p| < eps^theta); observables must be smooth at scales eps^-1 in x and eps^-0.5 in p (sharp indicator of a box not covered); continuum R^d (lattice Z^2 not stated); time reach only eps^{-2-kappa}; constants unquantified. Does not reach localisation scale exp(eps^-2) expected in d=2.",
+   "refs": [
+    {
+     "authors": "F. Hernández",
+     "title": "Quantum diffusion via an approximate semigroup property",
+     "venue": "Pure Appl. Math. Q. / Probab. Math. Phys. 5, 1039 (doi 10.2140/pmp.2024.5.1039; web search snippet said PAMQ - journal name unconfirmed)",
+     "year": 2024,
+     "arxiv": "2206.12998",
+     "doi": "10.2140/pmp.2024.5.1039",
+     "url": "",
+     "verified": true,
+     "note": "Theorem 1.1 and discussion (arXiv 2206.12998, text read)"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest existing result to a bound against the exact averaged channel E_t in d=2: operator-norm error eps^{2+kappa} t, but for smooth macroscopic observables, continuum, and non-explicit constants.",
+   "related_ids": [
+    "s03-esy-quantum-diffusion-scaling-limit",
+    "s03-esy-renormalised-duhamel-stopping-rule",
+    "s03-linear-boltzmann-weak-coupling-theorem"
+   ],
+   "keywords": [
+    "approximate semigroup",
+    "wavepacket",
+    "operator norm",
+    "d=2",
+    "averaged channel",
+    "error bound"
+   ]
+  },
+  {
+   "id": "s03-lukkarinen-spohn-kinetic-limit-wave",
+   "name": "Kinetic limit for wave propagation in a random medium (Lukkarinen-Spohn)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Derives the linear Boltzmann (radiative transfer) equation as kinetic limit of a discrete (lattice) wave/Schrödinger equation in a weak random medium, with an approach emphasising the combination of graph expansion and a priori bounds that yield convergence for general (including non-Gaussian) random potentials with sufficient mixing decay; (my memory of precise hypotheses is not verified).",
+   "computes": "Averaged Wigner function in kinetic limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Lattice wave equation / discrete Schrödinger with weak random medium, d>=3",
+   "rigor": "theorem",
+   "error_control": "Weak convergence in the kinetic limit; rate not recalled.",
+   "cost": "Analytic.",
+   "limitations": "Kinetic scale only; precise hypotheses unverified here.",
+   "refs": [
+    {
+     "authors": "J. Lukkarinen, H. Spohn",
+     "title": "Kinetic limit for wave propagation in a random medium",
+     "venue": "Arch. Ration. Mech. Anal. 183, 93-162",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1007/s00205-006-0005-9",
+     "url": "",
+     "verified": true,
+     "note": "Main paper (ARMA 183, 93)"
+    },
+    {
+     "authors": "J. Lukkarinen, H. Spohn",
+     "title": "Not to normal order - notes on the kinetic limit for weakly interacting quantum fluids",
+     "venue": "J. Stat. Phys. 134, 1133-1172",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1007/s10955-009-9682-8",
+     "url": "",
+     "verified": true,
+     "note": "Related: kinetic limit for weakly interacting quantum fluids, normal ordering"
+    },
+    {
+     "authors": "J. Lukkarinen",
+     "title": "Kinetic theory of phonons in weakly anharmonic particle chains",
+     "venue": "Lecture Notes in Physics (Springer), 159-214",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/978-3-319-29261-8_4",
+     "url": "",
+     "verified": true,
+     "note": "Lecture notes (phonons) with kinetic-limit methodology"
+    }
+   ],
+   "relevance_to_escape_problem": "Another route to kinetic-scale averaged dynamics; no finite-lambda bound known to me.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem",
+    "s03-kinetic-limit-many-body-weakly-interacting"
+   ],
+   "keywords": [
+    "wave propagation",
+    "random medium",
+    "kinetic limit"
+   ]
+  },
+  {
+   "id": "s03-low-density-limit-lbe",
+   "name": "Low-density (Boltzmann-Grad) limit of random Schrödinger evolution",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Instead of weak coupling, take a random potential of Poisson-distributed scatterers of fixed strength with density -> 0 and rescale time/space (Boltzmann-Grad scaling). Eng-Erdős prove convergence to the linear Boltzmann equation (with full quantum scattering cross-section, not only Born) for the Wigner function, via Duhamel/Wick-like expansion for the Poisson process and repeated-collision analysis. Mikkelsen (2023) extends the annealed result to general semiclassical Wigner measures including Lagrangian and other initial data. Classical analogue: Boldrighini-Bunimovich-Sinai for Lorentz gas.",
+   "computes": "Averaged Wigner function / phase-space density for dilute Poisson scatterers",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "any (low density, strong scatterers allowed)",
+   "systems": "Continuum Schrödinger with Poisson random point scatterers, d=3 (Eng-Erdős)",
+   "rigor": "theorem",
+   "error_control": "Convergence (weak) in the low-density limit; no explicit rate known/recalled for Eng-Erdős; Mikkelsen: annealed convergence, rate not recalled.",
+   "cost": "Analytic.",
+   "limitations": "Only Boltzmann time scale; continuum Poisson model rather than lattice Anderson.",
+   "refs": [
+    {
+     "authors": "D. Eng, L. Erdős",
+     "title": "The linear Boltzmann equation as the low density limit of a random Schrödinger equation",
+     "venue": "Rev. Math. Phys. 17, 669-743",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1142/s0129055x0500242x",
+     "url": "",
+     "verified": true,
+     "note": "Linear Boltzmann as low-density limit (Rev. Math. Phys. 17)"
+    },
+    {
+     "authors": "S. Mikkelsen",
+     "title": "Schrödinger evolution in a low-density random potential: annealed convergence to the linear Boltzmann equation for general semiclassical Wigner measures",
+     "venue": "arXiv preprint",
+     "year": 2023,
+     "arxiv": "2303.05176",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "General semiclassical Wigner measure initial data (arXiv 2303.05176)"
+    },
+    {
+     "authors": "C. Boldrighini, L. A. Bunimovich, Ya. G. Sinai",
+     "title": "On the Boltzmann equation for the Lorentz gas",
+     "venue": "J. Stat. Phys. 32, 477-501",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "10.1007/bf01008951",
+     "url": "",
+     "verified": true,
+     "note": "Classical Lorentz-gas analogue"
+    }
+   ],
+   "relevance_to_escape_problem": "Different small parameter (density) than weak disorder; relevant if the escape problem is posed with sparse impurities.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem"
+   ],
+   "keywords": [
+    "Boltzmann-Grad",
+    "Poisson",
+    "dilute",
+    "Lorentz gas"
+   ]
+  },
+  {
+   "id": "s03-poupaud-vasseur-transport",
+   "name": "Classical and quantum transport in random media (Poupaud-Vasseur); Wigner transform machinery (GMMP)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Analysis of Wigner transforms of Schrödinger equations with random potentials: derive kinetic (linear Boltzmann) equations in the weak-coupling / high-frequency regime by Wigner-transform and perturbed test function / averaging methods, emphasising the structure needed for the collision operator to be well defined, in particular for potentials with rough correlations. Foundational tools (Wigner measures, GMMP).",
+   "computes": "Wigner measure / expected Wigner function of the random Schrödinger evolution",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Schrödinger on R^d with random potential (weak or high-frequency scalings)",
+   "rigor": "theorem",
+   "error_control": "Convergence of (expected) Wigner transforms; no rates.",
+   "cost": "Analytic.",
+   "limitations": "Kinetic scale; mostly formal-to-rigorous in particular scalings.",
+   "refs": [
+    {
+     "authors": "F. Poupaud, A. Vasseur",
+     "title": "Classical and quantum transport in random media",
+     "venue": "J. Math. Pures Appl. 82, 711-748",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "10.1016/s0021-7824(03)00038-2",
+     "url": "",
+     "verified": true,
+     "note": "Classical and quantum transport in random media"
+    },
+    {
+     "authors": "P. Gérard, P. A. Markowich, N. J. Mauser, F. Poupaud",
+     "title": "Homogenization limits and Wigner transforms",
+     "venue": "Comm. Pure Appl. Math. 50, 323-379",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1002/(sici)1097-0312(199704)50:4<323::aid-cpa4>3.0.co;2-c",
+     "url": "",
+     "verified": true,
+     "note": "Wigner measures and homogenization (Gérard-Markowich-Mauser-Poupaud)"
+    }
+   ],
+   "relevance_to_escape_problem": "Background machinery; no finite-time error bound.",
+   "related_ids": [
+    "s03-linear-boltzmann-weak-coupling-theorem",
+    "s03-bal-papanicolaou-ryzhik-radiative-transport"
+   ],
+   "keywords": [
+    "Wigner measure",
+    "homogenization",
+    "radiative transfer"
+   ]
+  },
+  {
+   "id": "s03-bal-papanicolaou-ryzhik-radiative-transport",
+   "name": "Radiative transport limits for waves in time-dependent random media (Bal-Papanicolaou-Ryzhik) and review (Bal-Komorowski-Ryzhik)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For the Schrödinger equation with a random potential that depends on time (typically stationary mixing Gaussian field, short correlation time), the Wigner transform of the wave converges to a radiative-transfer (linear Boltzmann) equation, with scattering cross-section determined by the space-time power spectrum, in the weak-coupling scaling. The review of Bal-Komorowski-Ryzhik (Kinet. Relat. Models 2010) surveys kinetic limits for Schrödinger, acoustic, electromagnetic waves, including statistically-stationary and time-dependent media and discusses extensions to long times (diffusion) and fluctuations. Time dependence of the potential makes the energy non-conserved and the proof much easier than static disorder.",
+   "computes": "Expected Wigner transform in kinetic limit (time-dependent random potential)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Schrödinger / wave equations in random media on R^d",
+   "rigor": "theorem",
+   "error_control": "Convergence in probability / in expectation of Wigner transforms; no general rates (review states results qualitatively).",
+   "cost": "Analytic.",
+   "limitations": "Time-dependent noise: not the static-disorder channel of the project; kinetic scale.",
+   "refs": [
+    {
+     "authors": "G. Bal, G. Papanicolaou, L. Ryzhik",
+     "title": "Radiative transport limit for the random Schrödinger equation",
+     "venue": "Nonlinearity 15, 513-529",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1088/0951-7715/15/2/315",
+     "url": "",
+     "verified": true,
+     "note": "Radiative transport limit for the random Schrödinger equation"
+    },
+    {
+     "authors": "G. Bal, T. Komorowski, L. Ryzhik",
+     "title": "Kinetic limits for waves in a random medium",
+     "venue": "Kinet. Relat. Models 3, 529-644",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.3934/krm.2010.3.529",
+     "url": "",
+     "verified": true,
+     "note": "Review of kinetic limits"
+    },
+    {
+     "authors": "G. Bal",
+     "title": "Kinetics of scalar wave fields in random media",
+     "venue": "Wave Motion 43, 132-157",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1016/j.wavemoti.2005.08.002",
+     "url": "",
+     "verified": true,
+     "note": "Kinetics of scalar wave fields in random media"
+    }
+   ],
+   "relevance_to_escape_problem": "Comparison class: time-dependent disorder (easier) vs static disorder (our case); shows what is lost when disorder is frozen.",
+   "related_ids": [
+    "s03-poupaud-vasseur-transport",
+    "s03-self-averaging-wigner-transforms",
+    "s03-gu-ryzhik-homogenization-slow-decorrelation"
+   ],
+   "keywords": [
+    "radiative transfer",
+    "time-dependent random potential",
+    "review"
+   ]
+  },
+  {
+   "id": "s03-self-averaging-wigner-transforms",
+   "name": "Self-averaging (quenched) convergence of Wigner transforms in random media",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Shows that the Wigner transform of a single realisation converges in probability (not only in expectation) to the deterministic transport solution in kinetic scalings of random media, via estimates on the variance of Wigner functions; complements the annealed results and justifies replacing single-realisation dynamics by the averaged channel.",
+   "computes": "Variance / fluctuations of Wigner functions in kinetic limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Wave equations / Schrödinger in random media (mostly time-dependent or high-frequency regime)",
+   "rigor": "theorem",
+   "error_control": "Convergence in probability; qualitative.",
+   "cost": "Analytic.",
+   "limitations": "Mostly for dynamic or high-frequency random media; the static Z^d case is Chen's higher-mean result.",
+   "refs": [
+    {
+     "authors": "G. Bal, T. Komorowski, L. Ryzhik",
+     "title": "Self-averaging of Wigner transforms in random media",
+     "venue": "Comm. Math. Phys. 242, 81-135",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "10.1007/s00220-003-0937-y",
+     "url": "",
+     "verified": true,
+     "note": "Self-averaging of Wigner transforms in random media"
+    },
+    {
+     "authors": "T. Chen",
+     "title": "Convergence in higher mean of a random Schrödinger to a linear Boltzmann evolution",
+     "venue": "Comm. Math. Phys. 267, 355-392",
+     "year": 2006,
+     "arxiv": "math-ph/0407037",
+     "doi": "10.1007/s00220-006-0085-2",
+     "url": "",
+     "verified": true,
+     "note": "Static lattice counterpart in higher mean"
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant to justifying that the averaged channel represents typical samples at the kinetic scale.",
+   "related_ids": [
+    "s03-chen-higher-mean-l3-boltzmann",
+    "s03-bal-papanicolaou-ryzhik-radiative-transport"
+   ],
+   "keywords": [
+    "self-averaging",
+    "Wigner",
+    "quenched"
+   ]
+  },
+  {
+   "id": "s03-chen-komorowski-ryzhik-average-wave-function",
+   "name": "Weak coupling limit for the averaged wave function (Chen-Komorowski-Ryzhik)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "For the static Schrödinger equation with weak Gaussian random potential of strength eps, shows that the compensated wave function (e^{-... } removed) converges to a deterministic limit on time scale eps^-2 for macroscopic initial data and microscopic initial data on short times t0; the limit is e^{i r(xi) t} with effective 'self-energy' r(xi) whose imaginary part is the total scattering rate. Sharp in the decay assumption on the correlation function R(x). Preliminary remarks: can be bootstrapped to second moment.",
+   "computes": "Disorder-averaged wavefunction E psi_t (one-particle Green's function in time) and its decay e^{i r(xi) t}",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Continuum R^d, d>=3, Gaussian static potential with algebraically decaying correlation",
+   "rigor": "theorem",
+   "error_control": "Pointwise convergence in xi of E hat zeta_eps(t, xi) as eps->0 for t in [0, t0] (microscopic data); no rate stated in the theorem as read.",
+   "cost": "Analytic.",
+   "limitations": "Short time t0 for microscopic data; d>=3.",
+   "refs": [
+    {
+     "authors": "T. Chen, T. Komorowski, L. Ryzhik",
+     "title": "The weak coupling limit for the random Schrödinger equation: the average wave function",
+     "venue": "Arch. Ration. Mech. Anal. (doi 10.1007/s00205-017-1163-7)",
+     "year": 2017,
+     "arxiv": "1609.02623",
+     "doi": "10.1007/s00205-017-1163-7",
+     "url": "",
+     "verified": true,
+     "note": "Main paper (arXiv 1609.02623, theorem read)"
+    }
+   ],
+   "relevance_to_escape_problem": "First moment E psi_t is the Green's-function-type object (decaying amplitude) underlying the averaged channel's off-diagonal structure.",
+   "related_ids": [
+    "s03-esy-quantum-diffusion-scaling-limit",
+    "s03-gu-ryzhik-homogenization-slow-decorrelation"
+   ],
+   "keywords": [
+    "average wave function",
+    "self-energy",
+    "homogenization"
+   ]
+  },
+  {
+   "id": "s03-gu-ryzhik-homogenization-slow-decorrelation",
+   "name": "Homogenisation and anomalous decay for slowly decorrelating / time-dependent potentials (Gu-Ryzhik)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Studies weak-coupling limit with low-frequency initial data and random potentials that decorrelate slowly in time (or long-range correlated); proves homogenisation: the compensated wave field has a deterministic limit with anomalous decay exp(-D t^alpha) rather than exponential decay, depending on temporal correlation exponents.",
+   "computes": "Averaged wave field E psi (low frequency)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Schrödinger with time-dependent random potential R^d, d>=? (see papers)",
+   "rigor": "theorem",
+   "error_control": "Convergence of compensated field to deterministic limit; no rates in abstract.",
+   "cost": "Analytic.",
+   "limitations": "Low-frequency data; time-dependent potential.",
+   "refs": [
+    {
+     "authors": "Y. Gu, L. Ryzhik",
+     "title": "The random Schrödinger equation: homogenization in time-dependent potentials",
+     "venue": "Multiscale Model. Simul. 14, 323-363",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1137/15m1024986",
+     "url": "",
+     "verified": true,
+     "note": "Homogenization in time-dependent potentials"
+    },
+    {
+     "authors": "Y. Gu, L. Ryzhik",
+     "title": "The random Schrödinger equation: slowly decorrelating time-dependent potentials",
+     "venue": "Commun. Math. Sci. 15, 359-378",
+     "year": 2017,
+     "arxiv": "1508.01550",
+     "doi": "10.4310/cms.2017.v15.n2.a4",
+     "url": "",
+     "verified": true,
+     "note": "Slowly decorrelating time-dependent potentials (arXiv 1508.01550)"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows how decay law of the averaged field changes with correlation structure.",
+   "related_ids": [
+    "s03-bal-papanicolaou-ryzhik-radiative-transport",
+    "s03-chen-komorowski-ryzhik-average-wave-function"
+   ],
+   "keywords": [
+    "homogenization",
+    "anomalous decay"
+   ]
+  },
+  {
+   "id": "s03-komorowski-ryzhik-long-time",
+   "name": "Long-time limits for random Schrödinger / Hamiltonian flows (Komorowski-Ryzhik)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Komorowski-Ryzhik prove diffusive limits (Brownian motion of the momentum/position) for weakly random Hamiltonian flows over long times, and for the random Schrödinger equation with time-dependent potentials: energy transfer (momentum diffusion, Fokker-Planck) at long times (t ~ eps^-2 vs longer). Gives Fokker-Planck / momentum diffusion limits of the kinetic equation.",
+   "computes": "Averaged phase-space density at times beyond the kinetic scale",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Classical Hamiltonian flows in random potentials; random Schrödinger with time-dependent potentials",
+   "rigor": "theorem",
+   "error_control": "Weak convergence of the rescaled processes; no rates.",
+   "cost": "Analytic.",
+   "limitations": "Mostly time-dependent noise for Schrödinger case; classical analogue for static potentials.",
+   "refs": [
+    {
+     "authors": "T. Komorowski, L. Ryzhik",
+     "title": "Diffusion in a weakly random Hamiltonian flow",
+     "venue": "Comm. Math. Phys. 263, 277-323",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1007/s00220-005-1500-9",
+     "url": "",
+     "verified": true,
+     "note": "Diffusion in a weakly random Hamiltonian flow (classical static)"
+    },
+    {
+     "authors": "T. Komorowski, L. Ryzhik",
+     "title": "Long time energy transfer in the random Schrödinger equation",
+     "venue": "Comm. Math. Phys. 329, 1131-1170",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1007/s00220-014-1999-8",
+     "url": "",
+     "verified": true,
+     "note": "Long time energy transfer in the random Schrödinger equation"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical static analogue; shows long-time diffusion proofs are feasible classically but unavailable quantum-mechanically for static potentials.",
+   "related_ids": [
+    "s03-bal-papanicolaou-ryzhik-radiative-transport",
+    "s03-esy-quantum-diffusion-scaling-limit"
+   ],
+   "keywords": [
+    "Fokker-Planck",
+    "momentum diffusion",
+    "Hamiltonian flow"
+   ]
+  },
+  {
+   "id": "s03-fluctuations-around-kinetic-limit",
+   "name": "Fluctuations around the kinetic limit of Wigner functions",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Central-limit-type theorems for the (centred, rescaled) fluctuations of the Wigner function around its kinetic limit: the limiting field solves a linear Boltzmann equation driven by a Gaussian noise (Komorowski-Peszat-Ryzhik; Komorowski-Ryzhik for Ornstein-Uhlenbeck potentials). Identifies the second-order (variance) corrections to the averaged dynamics.",
+   "computes": "Second-order statistics of the Wigner function (fluctuation field)",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Schrödinger / wave in random media, time-dependent or OU potential",
+   "rigor": "theorem",
+   "error_control": "Convergence in law of fluctuation field; no rates.",
+   "cost": "Analytic.",
+   "limitations": "Time-dependent potentials; not static disorder.",
+   "refs": [
+    {
+     "authors": "T. Komorowski, S. Peszat, L. Ryzhik",
+     "title": "Limit of fluctuations of solutions of Wigner equation",
+     "venue": "Comm. Math. Phys. 292, 479-510",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1007/s00220-009-0895-0",
+     "url": "",
+     "verified": true,
+     "note": "Limit of fluctuations of solutions of Wigner equation"
+    },
+    {
+     "authors": "T. Komorowski, L. Ryzhik",
+     "title": "Fluctuations of solutions to Wigner equation with an Ornstein-Uhlenbeck potential",
+     "venue": "Discrete Contin. Dyn. Syst. B 17, 871",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.3934/dcdsb.2012.17.871",
+     "url": "",
+     "verified": true,
+     "note": "Fluctuations with Ornstein-Uhlenbeck potential"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the leading corrections to averaging-based descriptions in the time-dependent setting.",
+   "related_ids": [
+    "s03-self-averaging-wigner-transforms",
+    "s03-bal-papanicolaou-ryzhik-radiative-transport"
+   ],
+   "keywords": [
+    "fluctuations",
+    "CLT",
+    "Wigner equation"
+   ]
+  },
+  {
+   "id": "s03-layered-media-ito-schrodinger-white-noise",
+   "name": "Randomly layered media and paraxial / Itô-Schrödinger white-noise limits (Fouque-Garnier-Papanicolaou-Sølna)",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "For waves in 1D layered random media or paraxial (forward-scattering) approximations, diffusion-approximation theorems reduce the random wave equation to explicit stochastic equations (Itô-Schrödinger, transfer-matrix Markov limits). Averaged moments of the wavefield then satisfy closed linear (Lindblad-like) evolution equations, from which exact transmission/ localisation lengths follow. Time-reversal and pulse-propagation results.",
+   "computes": "Moments (mean, intensity) of the wavefield in the white-noise diffusion approximation",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "1D layered random media; paraxial waves in 3D with random refraction",
+   "rigor": "theorem",
+   "error_control": "Diffusion-approximation theorems (Papanicolaou-Kohler) with convergence in law; explicit rates not catalogued here.",
+   "cost": "Closed moment equations (low-dimensional ODE/PDE).",
+   "limitations": "Needs time-delta-correlated (or fast-decorrelating) medium in the propagation direction; not applicable to isotropic static lattices.",
+   "refs": [
+    {
+     "authors": "J.-P. Fouque, J. Garnier, G. Papanicolaou, K. Sølna",
+     "title": "Wave Propagation and Time Reversal in Randomly Layered Media",
+     "venue": "Springer (Stochastic Modelling and Applied Probability 56), 2007",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1007/978-0-387-49808-9",
+     "url": "",
+     "verified": false,
+     "note": "Monograph (Springer 2007); verified only by DOI series seen in Crossref chapters, title from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly solvable mean dynamics (Itô limit) when disorder is white along one direction; static 2D lattice has no such structure.",
+   "related_ids": [
+    "s03-bal-papanicolaou-ryzhik-radiative-transport",
+    "s03-hkos-white-noise-schrodinger"
+   ],
+   "keywords": [
+    "Itô-Schrödinger",
+    "diffusion approximation",
+    "paraxial",
+    "layered media"
+   ]
+  },
+  {
+   "id": "s03-schlag-shubin-wolff-location-lengths",
+   "name": "Frequency concentration and location lengths for Anderson at small disorder (SSW)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Schlag-Shubin-Wolff study eigenfunctions of the 2D Anderson model at small coupling: show that eigenfunctions concentrate in frequency near the energy shell with 'location length' bounds for lambda small. Uses Green's function estimates on scales up to lambda^{-2}. Provides localisation / frequency-concentration information on scale lambda^{-2}, matching the kinetic scale.",
+   "computes": "Frequency concentration / localisation properties of eigenfunctions up to scale ~ lambda^-2",
+   "time_domain": "static-only",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^2, small disorder",
+   "rigor": "theorem",
+   "error_control": "Statements hold with high probability for scales up to lambda^{-2} (power-log factors); not time-domain error bounds.",
+   "cost": "Analytic.",
+   "limitations": "Static properties, not a statement on the averaged channel.",
+   "refs": [
+    {
+     "authors": "W. Schlag, C. Shubin, T. Wolff",
+     "title": "Frequency concentration and location lengths for the Anderson model at small disorders",
+     "venue": "J. Anal. Math. 88, 173-220",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1007/bf02786577",
+     "url": "",
+     "verified": true,
+     "note": "J. Anal. Math. 88, 173"
+    },
+    {
+     "authors": "T. Chen",
+     "title": "Localization lengths and Boltzmann limit for the Anderson model at small disorders in dimension 3",
+     "venue": "J. Stat. Phys. 120, 279-337",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1007/s10955-005-5255-7",
+     "url": "",
+     "verified": true,
+     "note": "Chen extends to d=3 including Boltzmann limit"
+    }
+   ],
+   "relevance_to_escape_problem": "Controls the 2D weak-disorder eigenfunction structure at the kinetic scale.",
+   "related_ids": [
+    "s03-bourgain-green-function-estimates",
+    "s03-magnen-poirot-rivasseau-ward"
+   ],
+   "keywords": [
+    "location length",
+    "2D Anderson",
+    "small disorder"
+   ]
+  },
+  {
+   "id": "s03-bourgain-green-function-estimates",
+   "name": "Green's function estimates for lattice Schrödinger operators at weak disorder (Bourgain)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Bourgain's multiscale / semi-algebraic-sets methods provide Green's function estimates for lattice (and continuum) Schrödinger operators with random or quasi-periodic potentials, including positive-probability bounds on finite volume Green's functions and Lifshitz-tail or resolvent control at weak disorder scales (e.g. Z^2). Useful for resolvent-based approaches on finite scales.",
+   "computes": "Finite-volume Green's function bounds with high probability",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Lattice Schrödinger operators with random potential, Z^d",
+   "rigor": "theorem",
+   "error_control": "Probabilistic bounds on Green's function; no time-domain error bounds.",
+   "cost": "Analytic (multiscale).",
+   "limitations": "Not a statement on the averaged channel or its precise values.",
+   "refs": [
+    {
+     "authors": "J. Bourgain",
+     "title": "Green's Function Estimates for Lattice Schrödinger Operators and Applications (AM-158)",
+     "venue": "Princeton Univ. Press",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1515/9781400837144",
+     "url": "",
+     "verified": true,
+     "note": "AM-158 monograph"
+    }
+   ],
+   "relevance_to_escape_problem": "Possible input for resolvent-based bounds in a time-domain analysis on 2D.",
+   "related_ids": [
+    "s03-schlag-shubin-wolff-location-lengths"
+   ],
+   "keywords": [
+    "multiscale",
+    "Green's function",
+    "semi-algebraic"
+   ]
+  },
+  {
+   "id": "s03-magnen-poirot-rivasseau-ward",
+   "name": "Ward identities and RG for 2D Anderson at weak disorder (MPR)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Constructive field-theory (renormalisation-group with Ward identities) analysis of the 2D Anderson model at weak disorder: control of the averaged Green's function / self-energy up to scales (log-dependent) where weak localisation corrections appear. Heuristically supports a diffusive regime up to exponentially large length scales, then localisation.",
+   "computes": "Averaged Green's function at weak disorder (frequency space) with Ward-identity-based control",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "2D Anderson, weak disorder, Gaussian-type",
+   "rigor": "controlled-expansion",
+   "error_control": "Rigorous but partial (statements for a range of scales); not a global theorem; error control within the perturbative RG scheme.",
+   "cost": "Analytic.",
+   "limitations": "Incomplete rigorous coverage; frequency-domain.",
+   "refs": [
+    {
+     "authors": "J. Magnen, G. Poirot, V. Rivasseau",
+     "title": "Ward-type identities for the 2d Anderson model at weak disorder",
+     "venue": "J. Stat. Phys. 93, 331-358",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "10.1023/b:joss.0000026737.08422.fd",
+     "url": "",
+     "verified": true,
+     "note": "Ward-type identities (J. Stat. Phys. 93)"
+    },
+    {
+     "authors": "J. Magnen, G. Poirot, V. Rivasseau",
+     "title": "The Anderson model as a matrix model",
+     "venue": "Nucl. Phys. B Proc. Suppl. 58, 149-162",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1016/s0920-5632(97)00420-9",
+     "url": "",
+     "verified": true,
+     "note": "The Anderson model as a matrix model"
+    }
+   ],
+   "relevance_to_escape_problem": "Frequency-domain weak disorder control in 2D, potentially transformable to time domain.",
+   "related_ids": [
+    "s03-schlag-shubin-wolff-location-lengths"
+   ],
+   "keywords": [
+    "Ward identity",
+    "RG",
+    "2D Anderson"
+   ]
+  },
+  {
+   "id": "s03-supersymmetric-sigma-model-quasi-diffusion",
+   "name": "Supersymmetric hyperbolic sigma model: quasi-diffusion and localisation (Disertori-Spencer-Zirnbauer)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For the H^{2|2} sigma model (a supersymmetric model for random band / Anderson-type systems), proves quasi-diffusion (delocalised-phase behaviour) at weak coupling in 3D (DSZ) and localisation at strong coupling (Disertori-Spencer); precise statements from memory. Provides rigorous support of the field-theory (nonlinear sigma model) predictions of Efetov/Wegner.",
+   "computes": "Averaged (supersymmetric) Green's function correlators of the effective model",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Supersymmetric hyperbolic sigma model in 3D; related to random band matrices",
+   "rigor": "theorem",
+   "error_control": "Exact bounds within the sigma model; the connection to Anderson model is heuristic/exact only for band-matrix toy.",
+   "cost": "Analytic.",
+   "limitations": "Model is not the Anderson model.",
+   "refs": [
+    {
+     "authors": "M. Disertori, T. Spencer, M. R. Zirnbauer",
+     "title": "Quasi-diffusion in a 3D supersymmetric hyperbolic sigma model",
+     "venue": "Comm. Math. Phys. 300, 435-486",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s00220-010-1117-5",
+     "url": "",
+     "verified": true,
+     "note": "Quasi-diffusion in a 3D supersymmetric hyperbolic sigma model"
+    },
+    {
+     "authors": "M. Disertori, T. Spencer",
+     "title": "Anderson localization for a supersymmetric sigma model",
+     "venue": "Comm. Math. Phys. 300, 659-671",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s00220-010-1124-6",
+     "url": "",
+     "verified": true,
+     "note": "Anderson localization for a supersymmetric sigma model"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous field-theory check of diffusion/localisation, not a time-domain bound.",
+   "related_ids": [
+    "s03-erdos-knowles-band-matrix-quantum-diffusion"
+   ],
+   "keywords": [
+    "sigma model",
+    "supersymmetry",
+    "quasi-diffusion"
+   ]
+  },
+  {
+   "id": "s03-erdos-knowles-band-matrix-quantum-diffusion",
+   "name": "Quantum diffusion for random band matrices, t << W^{d/3} (Erdős-Knowles)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Random band matrices H (entries independent, variance profile of width W in Z^d) as a solvable proxy for Anderson. Erdős-Knowles prove that e^{-itH} is diffusive for t << W^{d/3} (d>=1): the averaged |psi_t(x)|^2 profile equals the heat kernel with diffusion constant ~ W^2, and show localisation length of most eigenvectors >> W^{1+d/6} / delocalisation scaling. Method: resolvent expansion with ladder resummation (Schwinger-Dyson) and graph bounds, similar to ESY but with exact variance structure.",
+   "computes": "E|<x|e^{-itH}|y>|^2 (averaged density) and E|G_xy(z)|^2",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random band matrices in d>=1, general distributions",
+   "rigor": "theorem",
+   "error_control": "Diffusive profile for t << W^{d/3} (arXiv abstract); error exponents not verified.",
+   "cost": "Analytic.",
+   "limitations": "Time scales limited by W^{d/3}, not the critical one.",
+   "refs": [
+    {
+     "authors": "L. Erdős, A. Knowles",
+     "title": "Quantum diffusion and eigenfunction delocalization in a random band matrix model",
+     "venue": "Comm. Math. Phys. 303, 509-554",
+     "year": 2011,
+     "arxiv": "1002.1695",
+     "doi": "10.1007/s00220-011-1204-2",
+     "url": "",
+     "verified": true,
+     "note": "Quantum diffusion and eigenfunction delocalization (arXiv 1002.1695), t << W^{d/3}"
+    },
+    {
+     "authors": "L. Erdős, A. Knowles",
+     "title": "Quantum diffusion and delocalization for band matrices with general distribution",
+     "venue": "Ann. Henri Poincaré 12, 1227-1319",
+     "year": 2011,
+     "arxiv": "1005.1838",
+     "doi": "10.1007/s00023-011-0104-5",
+     "url": "",
+     "verified": true,
+     "note": "General distribution version (arXiv 1005.1838)"
+    }
+   ],
+   "relevance_to_escape_problem": "Band-matrix analogue of ESY. Provides a template for quantitative averaged-density bounds in a related ensemble.",
+   "related_ids": [
+    "s03-ekyy-diffusion-profile",
+    "s03-yang-yau-yin-t-expansion",
+    "s03-esy-quantum-diffusion-scaling-limit"
+   ],
+   "keywords": [
+    "band matrix",
+    "quantum diffusion",
+    "heat kernel"
+   ]
+  },
+  {
+   "id": "s03-ekyy-diffusion-profile",
+   "name": "Diffusion profile and delocalisation for random band matrices (EKYY)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Proves that the averaged resolvent two-point function E|G_xy(E+i eta)|^2 has the diffusion profile (sum over ladder diagrams) at scales down to eta >> W^{-... }, and delocalisation in d=1 when W >> L^{4/5}. Uses local semicircle law, self-consistent equation for the 'T-variable' and a Fourier-space bootstrap.",
+   "computes": "Averaged two-point resolvent function (diffusion profile) in a spectral window",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random band matrices d>=1",
+   "rigor": "theorem",
+   "error_control": "Threshold W >> L^{4/5} in d=1 (arXiv abstract); error exponents in the profile not verified.",
+   "cost": "Analytic.",
+   "limitations": "Not optimal threshold; frequency-domain.",
+   "refs": [
+    {
+     "authors": "L. Erdős, A. Knowles, H.-T. Yau, J. Yin",
+     "title": "Delocalization and diffusion profile for random band matrices",
+     "venue": "Comm. Math. Phys. 323, 367-416",
+     "year": 2013,
+     "arxiv": "1205.5669",
+     "doi": "10.1007/s00220-013-1773-3",
+     "url": "",
+     "verified": true,
+     "note": "arXiv 1205.5669; W >> L^{4/5} in d=1"
+    }
+   ],
+   "relevance_to_escape_problem": "Sets a quantitative frequency-domain template.",
+   "related_ids": [
+    "s03-erdos-knowles-band-matrix-quantum-diffusion",
+    "s03-yang-yau-yin-t-expansion"
+   ],
+   "keywords": [
+    "diffusion profile",
+    "local semicircle law",
+    "T-variable"
+   ]
+  },
+  {
+   "id": "s03-yang-yau-yin-t-expansion",
+   "name": "Self-energy renormalisation and T-expansion for band matrices (Yang-Yau-Yin)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For Gaussian random band matrices on (Z/LZ)^d, in dimensions d >= 7 (I: d>=8; II refined) the authors show quantum diffusion for the resolvent: the T-variable T_xy = |m|^2 sum_alpha S_xalpha |G_alphay|^2 has the diffusive profile, hence delocalisation and QUE. Method: a high-order expansion of G with self-energy renormalisation (I), and a T-expansion with systematic cancellation of recollision/non-ladder terms (II), controlled to arbitrarily high order n by graph-based estimates.",
+   "computes": "Averaged |G_xy|^2 (T-variable) with error; quantum diffusion profile",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian random band matrices on Z^d, d >= 7/8, W >= L^eps",
+   "rigor": "theorem",
+   "error_control": "Diffusive profile of E|G_xy|^2 with small relative error w.h.p. for d>=8 and W>=L^eps (Part I abstract); exact error exponents not verified.",
+   "cost": "Analytic.",
+   "limitations": "Gaussian, band matrices not Anderson; d>=7/8; frequency-domain resolvent at eta >> 1/L^2.",
+   "refs": [
+    {
+     "authors": "F. Yang, H.-T. Yau, J. Yin",
+     "title": "Delocalization and quantum diffusion of random band matrices in high dimensions I: Self-energy renormalization",
+     "venue": "Comm. Math. Phys. 407 (doi 10.1007/s00220-026-05682-6)",
+     "year": 2026,
+     "arxiv": "2104.12048",
+     "doi": "10.1007/s00220-026-05682-6",
+     "url": "",
+     "verified": true,
+     "note": "Part I (arXiv 2104.12048; published CMP 2026)"
+    },
+    {
+     "authors": "F. Yang, H.-T. Yau, J. Yin",
+     "title": "Delocalization and quantum diffusion of random band matrices in high dimensions II: T-expansion",
+     "venue": "Comm. Math. Phys. 396, 527-622",
+     "year": 2022,
+     "arxiv": "2107.05795",
+     "doi": "10.1007/s00220-022-04474-y",
+     "url": "",
+     "verified": true,
+     "note": "Part II (arXiv 2107.05795; CMP 396)"
+    }
+   ],
+   "relevance_to_escape_problem": "Strongest quantitative statements for diffusion in a disorder model at fixed spectral parameter; template for an Anderson analogue.",
+   "related_ids": [
+    "s03-xu-yang-yau-yin-qu-universality",
+    "s03-dubova-yang-low-dim-delocalization"
+   ],
+   "keywords": [
+    "T-expansion",
+    "self-energy",
+    "quantum diffusion",
+    "d>=7"
+   ]
+  },
+  {
+   "id": "s03-xu-yang-yau-yin-qu-universality",
+   "name": "Bulk universality and QUE for high-dimensional band matrices (Xu-Yang-Yau-Yin)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Using the resolvent expansion of YYY: proves bulk Wigner-Dyson universality for d>=7 under W >> L^{95/(d+95)}, quantum unique ergodicity for bulk eigenvectors. Consequence: eigenvector delocalisation at weak disorder-equivalent (large W).",
+   "computes": "Eigenvector statistics, local eigenvalue statistics",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian band matrices d>=7",
+   "rigor": "theorem",
+   "error_control": "Rates not verified",
+   "cost": "Analytic.",
+   "limitations": "Not Anderson.",
+   "refs": [
+    {
+     "authors": "C. Xu, F. Yang, H.-T. Yau, J. Yin",
+     "title": "Bulk universality and quantum unique ergodicity for random band matrices in high dimensions",
+     "venue": "Ann. Probab. 52, 765-837",
+     "year": 2024,
+     "arxiv": "2207.14533",
+     "doi": "10.1214/23-aop1670",
+     "url": "",
+     "verified": true,
+     "note": "arXiv 2207.14533; Ann. Probab. 52"
+    }
+   ],
+   "relevance_to_escape_problem": "Indirect: delocalised phase classification.",
+   "related_ids": [
+    "s03-yang-yau-yin-t-expansion"
+   ],
+   "keywords": [
+    "QUE",
+    "universality"
+   ]
+  },
+  {
+   "id": "s03-dubova-yang-low-dim-delocalization",
+   "name": "1D and 2D band matrix quantum diffusion and delocalisation (Dubova-Yang; Yau-Yin; Dubova-Yang-Yau-Yin; Erdős-Riabov; Fan-Yang-Yin)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Recent proofs of delocalisation in 1D: Yau-Yin for W > N^{1/2+c} (arXiv 2501.01718), Erdős-Riabov (zigzag strategy) for W >> sqrt(N) with QUE and optimal rate (arXiv 2506.06441); Dubova-Yang via flow method W >> N^{8/11} with quantum diffusion for the resolvent (arXiv 2412.15207). In 2D: Dubova-Yang-Yau-Yin W >= N^c, with quantum diffusion profile for T matrix (arXiv 2503.07606); d>=3: (arXiv 2507.20274). Fan-Yang-Yin block reduction: W >= L^{1/2+eps} (d=1), W >= L^eps (d=2). Lai-Yang: exponential lower bounds on localisation length in 2D for W>=(log N)^{1+eps}.",
+   "computes": "Delocalisation / QUE / diffusion profile for resolvent entries",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian (or general) band matrices in d=1,2,>=3",
+   "rigor": "theorem",
+   "error_control": "Statements with high probability and polynomial error terms in N^{-c} (Erdős-Riabov: optimal QUE rate); not time-domain bounds for Anderson.",
+   "cost": "Analytic; flow methods / zigzag (Erdős-Riabov) are alternative to T-expansion.",
+   "limitations": "Band matrices (not Anderson); thresholds: 1D W>>sqrt(N) is critical value (conj. W ~ sqrt N sharp).",
+   "refs": [
+    {
+     "authors": "S. Dubova, K. Yang",
+     "title": "Quantum diffusion and delocalization in one-dimensional band matrices via the flow method",
+     "venue": "J. Math. Phys. 67 (doi 10.1063/5.0253873)",
+     "year": 2026,
+     "arxiv": "2412.15207",
+     "doi": "10.1063/5.0253873",
+     "url": "",
+     "verified": true,
+     "note": "1D flow method, W >> N^{8/11}"
+    },
+    {
+     "authors": "H.-T. Yau, J. Yin",
+     "title": "Delocalization of one-dimensional random band matrices",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2501.01718",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "1D, W > N^{1/2+c}"
+    },
+    {
+     "authors": "L. Erdős, V. Riabov",
+     "title": "The zigzag strategy for random band matrices",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2506.06441",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Zigzag strategy, W >> sqrt N, optimal QUE rate"
+    },
+    {
+     "authors": "S. Dubova, K. Yang, H.-T. Yau, J. Yin",
+     "title": "Delocalization of two-dimensional random band matrices",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2503.07606",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "2D"
+    },
+    {
+     "authors": "S. Dubova, F. Yang, H.-T. Yau, J. Yin",
+     "title": "Delocalization of non-mean-field random matrices in dimensions d>=3",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2507.20274",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "d>=3"
+    },
+    {
+     "authors": "J. Fan, F. Yang, J. Yin",
+     "title": "A block reduction method for random band matrices with general variance profiles",
+     "venue": "arXiv preprint",
+     "year": 2025,
+     "arxiv": "2507.11945",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "Block reduction"
+    },
+    {
+     "authors": "X. Lai, F. Yang",
+     "title": "Localization lengths for two-dimensional random band matrices: exponential lower bounds",
+     "venue": "arXiv preprint",
+     "year": 2026,
+     "arxiv": "2609.24426",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "2D exponential lower bounds on localisation length"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest rigorous 'weak-disorder-like' proofs of diffusion in low dimension; band matrix not Anderson, results for the 2D lattice Anderson model remain open.",
+   "related_ids": [
+    "s03-yang-yau-yin-t-expansion",
+    "s03-erdos-knowles-band-matrix-quantum-diffusion",
+    "s03-wegner-orbital-block-anderson"
+   ],
+   "keywords": [
+    "1D band matrices",
+    "2D band matrices",
+    "flow method",
+    "zigzag",
+    "localisation length"
+   ]
+  },
+  {
+   "id": "s03-wegner-orbital-block-anderson",
+   "name": "Wegner orbital model / block Anderson: localisation length bounds (Peled-Schenker-Shamis-Sodin)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "In the Wegner orbital model (Anderson-type model with N orbitals per site and non-trivial mixing), prove localisation for the Wegner orbital model (Anderson-type models with N orbitals per site and random mixing) with explicit dependence of the localisation length on the number of orbitals, by a fractional-moment style argument (details from memory; check paper).",
+   "computes": "Localisation length of eigenfunctions",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Wegner orbital models on Z^d",
+   "rigor": "theorem",
+   "error_control": "Localisation-length bounds depend explicitly on N (see paper; not verified here); static.",
+   "cost": "Analytic.",
+   "limitations": "Static; no averaged-time evolution.",
+   "refs": [
+    {
+     "authors": "R. Peled, J. Schenker, M. Shamis, S. Sodin",
+     "title": "On the Wegner orbital model",
+     "venue": "Int. Math. Res. Not. IMRN 2019, 1030-1058",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1093/imrn/rnx145",
+     "url": "",
+     "verified": true,
+     "note": "Peled-Schenker-Shamis-Sodin, On the Wegner orbital model"
+    }
+   ],
+   "relevance_to_escape_problem": "Companion to band-matrix delocalisation; indicates scaling of localisation length.",
+   "related_ids": [
+    "s03-dubova-yang-low-dim-delocalization"
+   ],
+   "keywords": [
+    "Wegner orbital",
+    "localisation length",
+    "block Anderson"
+   ]
+  },
+  {
+   "id": "s03-diffusion-in-the-mean-markov-schenker",
+   "name": "Diffusion in the mean for Schrödinger with Markovian (time-fluctuating) potential (Kang-Schenker; Schenker; Schenker-Tilocco-Zhang)",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "For lattice Schrödinger operator H + V_t(x) where V_t is a stationary Markov process (OU, jump) independent over time, the disorder-averaged density matrix evolves by a (Lindblad-like) semigroup on an augmented space (ancilla = environment state). Kang-Schenker prove diffusion of wave packets; Schenker (CMP 2015) proves 'diffusion in the mean' for an ergodic (including Anderson-like) H with diffusion constant scaling as inverse square of disorder strength; Schenker-Tilocco-Zhang extend to periodic background, any dimension, getting diffusive scaling of position moments with D ~ lambda^{-2}. Method: generator of averaged semigroup on the augmented (position x environment) Hilbert space; analysis via resolvent of the generator with spectral gap and perturbation theory.",
+   "computes": "Moments of position <x^2>(t) averaged; also averaged density",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Lattice Z^d (any d) with Markov fluctuating potential",
+   "rigor": "theorem",
+   "error_control": "Asymptotic diffusive growth with diffusion constant; constants D(lambda) bounds; error control on moments up to constants. Full details not verified.",
+   "cost": "Analytic; exact semigroup structure.",
+   "limitations": "Time-dependent (Markov) disorder, not static quenched disorder.",
+   "refs": [
+    {
+     "authors": "W. Kang, J. Schenker",
+     "title": "Diffusion of wave packets in a Markov random potential",
+     "venue": "J. Stat. Phys. 134, 1005-1022",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1007/s10955-009-9714-4",
+     "url": "",
+     "verified": true,
+     "note": "Kang-Schenker, JSP 134"
+    },
+    {
+     "authors": "J. Schenker",
+     "title": "Diffusion in the mean for an ergodic Schrödinger equation perturbed by a fluctuating potential",
+     "venue": "Comm. Math. Phys. 339, 859-901",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1007/s00220-015-2432-7",
+     "url": "",
+     "verified": true,
+     "note": "Schenker CMP 339"
+    },
+    {
+     "authors": "J. Schenker, F. Z. Tilocco, S. Zhang",
+     "title": "Diffusion in the mean for a periodic Schrödinger equation perturbed by a fluctuating potential",
+     "venue": "Comm. Math. Phys. 377, 1597-1635",
+     "year": 2020,
+     "arxiv": "1901.06598",
+     "doi": "10.1007/s00220-020-03692-6",
+     "url": "",
+     "verified": true,
+     "note": "STZ (arXiv 1901.06598)"
+    },
+    {
+     "authors": "E. Hamza, W. Kang, J. Schenker",
+     "title": "Diffusive propagation of wave packets in a fluctuating periodic potential",
+     "venue": "Lett. Math. Phys. 95, 53-66",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s11005-010-0436-y",
+     "url": "",
+     "verified": true,
+     "note": "Hamza-Kang-Schenker"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest exactly-solvable (semigroup) averaged channel; static disorder is the lambda->0 correlation-time -> infinity limit not covered.",
+   "related_ids": [
+    "s03-markovian-anderson-pillet-tcheremchantsev",
+    "s03-hkos-white-noise-schrodinger",
+    "s03-de-roeck-froehlich-kupiainen-diffusion"
+   ],
+   "keywords": [
+    "Markov potential",
+    "augmented space",
+    "diffusion in the mean",
+    "Lindblad generator"
+   ]
+  },
+  {
+   "id": "s03-markovian-anderson-pillet-tcheremchantsev",
+   "name": "Markovian Anderson model: rate of propagation bounds (Pillet; Tcheremchantsev)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Quantum dynamics of a particle in a potential that is a (time-)Markov process: Pillet (1985) obtains basic results (diffusion/ballistic regimes via Lindblad-type averaged semigroup), Tcheremchantsev (1997-98) proves bounds on the propagation rate: upper/lower bounds on moments of position, showing e.g. diffusive spreading for specific classes, subballistic/superdiffusive bounds.",
+   "computes": "Averaged moments of position <|x|^p>(t)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Markovian Anderson model on Z^d / R^d",
+   "rigor": "theorem",
+   "error_control": "Two-sided power-law bounds on moments of the position with non-explicit constants.",
+   "cost": "Analytic.",
+   "limitations": "Markovian disorder only.",
+   "refs": [
+    {
+     "authors": "C.-A. Pillet",
+     "title": "Some results on the quantum dynamics of a particle in a Markovian potential",
+     "venue": "Comm. Math. Phys. 102, 237-254",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1007/bf01229379",
+     "url": "",
+     "verified": true,
+     "note": "Pillet 1985"
+    },
+    {
+     "authors": "S. Tcheremchantsev",
+     "title": "Markovian Anderson model: bounds for the rate of propagation",
+     "venue": "Comm. Math. Phys. 187, 441-469",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1007/s002200050144",
+     "url": "",
+     "verified": true,
+     "note": "Tcheremchantsev 1997"
+    },
+    {
+     "authors": "S. Tcheremchantsev",
+     "title": "Transport properties of Markovian Anderson model",
+     "venue": "Comm. Math. Phys. 196, 105-131",
+     "year": 1998,
+     "arxiv": "",
+     "doi": "10.1007/s002200050416",
+     "url": "",
+     "verified": true,
+     "note": "Tcheremchantsev 1998"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for averaged-channel proofs when disorder has a time-structure.",
+   "related_ids": [
+    "s03-diffusion-in-the-mean-markov-schenker"
+   ],
+   "keywords": [
+    "Markovian",
+    "propagation rate"
+   ]
+  },
+  {
+   "id": "s03-hkos-white-noise-schrodinger",
+   "name": "Time-dependent white-noise potential: exact superballistic / diffusive transport (Hislop-Kirkpatrick-Olla-Schenker)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For delta-correlated-in-time Gaussian potential, the averaged density matrix obeys an exactly closed Lindblad evolution (dephasing); on R^d mean-square displacement grows like t^3 (superballistic) while on Z^d it is diffusive ~ t, and energy grows linearly. Closed formulas for moments.",
+   "computes": "Averaged density matrix / mean square displacement (exact)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Schrödinger on R^d and Z^d with white-noise in time potential",
+   "rigor": "theorem",
+   "error_control": "Exact (no approximation) for moments of position; error control N/A.",
+   "cost": "Closed-form via Lindbladian (exactly solvable).",
+   "limitations": "Spatial correlation required to define; not static.",
+   "refs": [
+    {
+     "authors": "P. D. Hislop, K. Kirkpatrick, S. Olla, J. Schenker",
+     "title": "Transport of a quantum particle in a time-dependent white-noise potential",
+     "venue": "J. Math. Phys. 60, 083303",
+     "year": 2019,
+     "arxiv": "1807.08317",
+     "doi": "10.1063/1.5054017",
+     "url": "",
+     "verified": true,
+     "note": "arXiv 1807.08317, J. Math. Phys. 60"
+    }
+   ],
+   "relevance_to_escape_problem": "Benchmark: gives an exactly known averaged channel for a related model (dephasing).",
+   "related_ids": [
+    "s03-diffusion-in-the-mean-markov-schenker"
+   ],
+   "keywords": [
+    "white noise",
+    "dephasing",
+    "Lindblad"
+   ]
+  },
+  {
+   "id": "s03-de-roeck-froehlich-kupiainen-diffusion",
+   "name": "Diffusion for a particle coupled to a thermal bath / phonons (De Roeck-Fröhlich; De Roeck-Kupiainen)",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Prove diffusion for a quantum particle on Z^d, d>=3, coupled weakly to a quasi-free thermal medium (De Roeck-Fröhlich) or to phonons (De Roeck-Kupiainen): the reduced density matrix of the particle (disorder replaced by dynamic environment) evolves (De Roeck-Kupiainen: phonon bath, d>=3; precise time scale not verified here). Methods: Dyson series / Feynman graph expansion with renormalisation group-like resummation (analogous to ESY), exploiting the dynamic environment to avoid recollision problems.",
+   "computes": "Reduced density matrix of the particle, diffusion constant",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Particle on Z^d d>=3 coupled to thermal bosons/fermions or phonons",
+   "rigor": "theorem",
+   "error_control": "Convergence to diffusion equation as lambda->0 with explicit scaling; no explicit rate.",
+   "cost": "Analytic (renormalised Dyson expansion).",
+   "limitations": "Dynamic environment, not static disorder; d>=3.",
+   "refs": [
+    {
+     "authors": "W. De Roeck, J. Fröhlich",
+     "title": "Diffusion of a massive quantum particle coupled to a quasi-free thermal medium",
+     "venue": "Comm. Math. Phys. 303, 613-707",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1007/s00220-011-1222-0",
+     "url": "",
+     "verified": true,
+     "note": "De Roeck-Fröhlich CMP 303"
+    },
+    {
+     "authors": "W. De Roeck, A. Kupiainen",
+     "title": "Diffusion for a quantum particle coupled to phonons in d>=3",
+     "venue": "Comm. Math. Phys. 323, 889-973",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1007/s00220-013-1794-y",
+     "url": "",
+     "verified": true,
+     "note": "De Roeck-Kupiainen CMP 323"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows the ESY-type diffusion proofs can be pushed to all times when disorder is dynamic.",
+   "related_ids": [
+    "s03-esy-quantum-diffusion-scaling-limit",
+    "s03-diffusion-in-the-mean-markov-schenker"
+   ],
+   "keywords": [
+    "bath",
+    "phonons",
+    "diffusion",
+    "open systems"
+   ]
+  },
+  {
+   "id": "s03-anderson-on-trees-ballistic",
+   "name": "Anderson model on Bethe lattice / trees: ballistic transport at weak disorder (Klein; Aizenman-Warzel)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "On regular trees (Bethe lattice), the Anderson model at weak disorder has absolutely continuous spectrum (Klein) and ballistic transport of wave packets (Klein 1996: spreading of wave packets); Aizenman-Warzel show absence of mobility edge at weak disorder (all spectrum ac up to ... ). Rigorous proof that weak disorder does not localise on trees.",
+   "computes": "Spectral type; wave packet spreading (ballistic)",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Bethe lattice / tree graphs",
+   "rigor": "theorem",
+   "error_control": "Ballistic lower bounds; constants non-explicit.",
+   "cost": "Analytic.",
+   "limitations": "Tree geometry, no loops, no analogue in Z^d.",
+   "refs": [
+    {
+     "authors": "A. Klein",
+     "title": "Spreading of wave packets in the Anderson model on the Bethe lattice",
+     "venue": "Comm. Math. Phys. 177, 755-773",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1007/bf02099546",
+     "url": "",
+     "verified": true,
+     "note": "Klein, CMP 177"
+    },
+    {
+     "authors": "M. Aizenman, S. Warzel",
+     "title": "Absence of mobility edge for the Anderson random potential on tree graphs at weak disorder",
+     "venue": "EPL 96, 37004",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1209/0295-5075/96/37004",
+     "url": "",
+     "verified": true,
+     "note": "Aizenman-Warzel EPL"
+    },
+    {
+     "authors": "M. Aizenman, S. Warzel",
+     "title": "Random Operators: Disorder Effects on Quantum Spectra and Dynamics",
+     "venue": "AMS Graduate Studies in Math. 168",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1090/gsm/168",
+     "url": "",
+     "verified": true,
+     "note": "Aizenman-Warzel book"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast case: no recollisions on trees; Z^d recollisions matter.",
+   "related_ids": [
+    "s03-anderson-localization-negative-results"
+   ],
+   "keywords": [
+    "tree",
+    "Bethe lattice",
+    "ballistic",
+    "a.c. spectrum"
+   ]
+  },
+  {
+   "id": "s03-lifshitz-tails-weak-disorder-dos",
+   "name": "Lifshitz tails and density of states at weak disorder (Elgart; Klopp)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Rigorous Lifshitz-tail asymptotics of the integrated density of states near band edges (Elgart: Lifshitz tails and localisation in 3D Anderson model; Klopp: random perturbations of periodic operators) and perturbative DOS expansions at weak disorder; give static input (band-edge localisation).",
+   "computes": "Integrated density of states, band-edge behaviour",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Anderson model on Z^3 / periodic perturbations",
+   "rigor": "theorem",
+   "error_control": "Asymptotics of IDS with error controlled; not time-domain.",
+   "cost": "Analytic.",
+   "limitations": "Static.",
+   "refs": [
+    {
+     "authors": "A. Elgart",
+     "title": "Lifshitz tails and localization in the three-dimensional Anderson model",
+     "venue": "Duke Math. J. 146, 331-360",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1215/00127094-2008-068",
+     "url": "",
+     "verified": true,
+     "note": "Elgart, Duke Math. J. 146"
+    },
+    {
+     "authors": "F. Klopp",
+     "title": "Lifshitz tails for random perturbations of periodic Schrödinger operators",
+     "venue": "Proc. Indian Acad. Sci. Math. Sci. 112, 147-162",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1007/bf02829647",
+     "url": "",
+     "verified": true,
+     "note": "Klopp 2002"
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal: spectral-edge localised states.",
+   "related_ids": [
+    "s03-anderson-localization-negative-results"
+   ],
+   "keywords": [
+    "Lifshitz tails",
+    "IDS"
+   ]
+  },
+  {
+   "id": "s03-kinetic-limit-many-body-weakly-interacting",
+   "name": "Kinetic limits for weakly interacting many-body systems (Lukkarinen-Spohn; Erdős-Schlein-Yau pointer)",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Weak-nonlinearity / weak-coupling kinetic limits in many-body quantum / classical Hamiltonian systems with random initial data (e.g. weakly nonlinear Schrödinger equation with random initial data, phonons in anharmonic chains): derive Boltzmann-Peierls / wave-kinetic equations for the averaged Wigner function with diagrammatic (Feynman graph) proofs, controlling errors by decay of correlations.",
+   "computes": "Averaged Wigner functions of many-body states",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Weakly nonlinear lattice Schrödinger with random initial data (Lukkarinen-Spohn)",
+   "rigor": "theorem",
+   "error_control": "Convergence on the kinetic scale; no rates in the abstract.",
+   "cost": "Analytic.",
+   "limitations": "Random initial data not quenched disorder.",
+   "refs": [
+    {
+     "authors": "J. Lukkarinen, H. Spohn",
+     "title": "Weakly nonlinear Schrödinger equation with random initial data",
+     "venue": "Invent. Math. 183, 79-188",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s00222-010-0276-5",
+     "url": "",
+     "verified": true,
+     "note": "Lukkarinen-Spohn, Invent. Math. 183"
+    },
+    {
+     "authors": "J. Lukkarinen, H. Spohn",
+     "title": "Not to normal order - notes on the kinetic limit for weakly interacting quantum fluids",
+     "venue": "J. Stat. Phys. 134, 1133-1172",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1007/s10955-009-9682-8",
+     "url": "",
+     "verified": true,
+     "note": "Not to normal order"
+    },
+    {
+     "authors": "L. Erdős, B. Schlein, H.-T. Yau",
+     "title": "Derivation of the cubic non-linear Schrödinger equation from quantum dynamics of many-body systems",
+     "venue": "Invent. Math. 167, 515-614",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1007/s00222-006-0022-1",
+     "url": "",
+     "verified": true,
+     "note": "Erdős-Schlein-Yau cubic NLS (other regime)"
+    }
+   ],
+   "relevance_to_escape_problem": "Cross-sector pointer.",
+   "related_ids": [
+    "s03-lukkarinen-spohn-kinetic-limit-wave"
+   ],
+   "keywords": [
+    "wave kinetic",
+    "weak nonlinearity"
+   ]
+  },
+  {
+   "id": "s03-anderson-localization-negative-results",
+   "name": "Strong-disorder / large-disorder localisation (dynamical) - upper bounds on spreading (Aizenman-Molchanov) [boundary with other sector]",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Fractional moment method gives exponential decay of averaged |G(x,y;E)|^s and dynamical localisation (sup_t E|<x|e^{-itH}|y>| decays exponentially in |x-y|) at large disorder; this is an exact bound on the averaged channel in the strong-disorder regime and establishes that escape probability from a box is bounded uniformly in t for large disorder. Listed here for boundary reference; see localisation sector.",
+   "computes": "Averaged dynamical localisation bound sup_t E|<x|e^{-itH}|y>|",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Anderson model on Z^d, any d, large disorder",
+   "rigor": "theorem",
+   "error_control": "Explicit exponential bounds with constants; see ref.",
+   "cost": "Analytic.",
+   "limitations": "Large disorder only.",
+   "refs": [
+    {
+     "authors": "M. Aizenman, S. Molchanov",
+     "title": "Localization at large disorder and at extreme energies: an elementary derivation",
+     "venue": "Comm. Math. Phys. 157, 245-278",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "10.1007/bf02099760",
+     "url": "",
+     "verified": true,
+     "note": "Aizenman-Molchanov 1993"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives rigorous bound on escape probability at strong disorder.",
+   "related_ids": [
+    "s03-anderson-on-trees-ballistic"
+   ],
+   "keywords": [
+    "fractional moment",
+    "dynamical localisation"
+   ]
+  },
+  {
+   "id": "s03-self-consistent-theory-note",
+   "name": "Vollhardt-Wölfle self-consistent theory (pointer)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Self-consistent diagrammatic theory of Anderson localisation, predicting a diffusion constant D(omega) that vanishes at a mobility edge and localised dynamics (D(omega)=-i omega xi^2). Uncontrolled approximation; listed for novelty-check.",
+   "computes": "Frequency dependent diffusion coefficient",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model, d>2",
+   "rigor": "uncontrolled-approx",
+   "error_control": "none known",
+   "cost": "Analytic/self-consistent.",
+   "limitations": "Uncontrolled.",
+   "refs": [
+    {
+     "authors": "P. Wölfle, D. Vollhardt",
+     "title": "Self-consistent theory of Anderson localization: general formalism and applications",
+     "venue": "in 50 Years of Anderson Localization (World Scientific), 43-71",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1142/9789814299084_0004",
+     "url": "",
+     "verified": true,
+     "note": "Wölfle-Vollhardt review chapter"
+    }
+   ],
+   "relevance_to_escape_problem": "Heuristic scaling for escape.",
+   "related_ids": [],
+   "keywords": [
+    "self-consistent theory"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s03-f1",
+   "statement": "As of 2026 there is no proof of quantum diffusion for the static Anderson model at fixed weak disorder in any dimension; the best time scale reached for d>=3 is t ~ lambda^{-2-kappa} with kappa<kappa_0(d) tiny and unoptimised (ESY; Hernández obtains analogous range in d>=2 for a continuum model).",
+   "status": "partially-solved",
+   "evidence": "esy_acta, esy_ahp, hernandez (theorem and text read); my reading of the absence of longer-time results.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f2",
+   "statement": "The only result I found that bounds the disorder-averaged channel E_t[A] in operator norm against the (dual) linear Boltzmann evolution is Hernández 2022/2024: error C_d eps^{2+kappa} t ||a||_{C^{2d+1}}, d>=2, continuum, observables smooth at scales eps^-1, eps^-0.5 and supported at |p|>=eps^theta; constants, theta(d), kappa(d) not explicit (kappa(3) ~ 1e-6 from proof).",
+   "status": "partially-solved",
+   "evidence": "hernandez (theorem text read in session)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f3",
+   "statement": "Headline kinetic-limit theorems (Erdős-Yau; Chen; ESY; Eng-Erdős) are stated as limits lambda->0 (weak convergence of expected Wigner functions); I did not find explicit convergence rates in lambda in their statements (abstracts only; full texts not read).",
+   "status": "open",
+   "evidence": "ey00, chen_cmp, esy_acta, eng_erdos (abstract level)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f4",
+   "statement": "No rigorous result covers the lattice Z^2 Anderson model at weak disorder with a quantitative bound for the averaged density at finite lambda and t; Hernández is formulated on R^d.",
+   "status": "open",
+   "evidence": "hernandez; ESY requires d>=3; my reading.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f5",
+   "statement": "Sharp indicator-function observables (probability to be outside a box) are not covered by the smooth-observable bounds in the kinetic/diffusive literature; they need smoothness at scales eps^-1 x, eps^-0.5 p.",
+   "status": "open",
+   "evidence": "hernandez (norm definition read); ESY test-function formulation.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f6",
+   "statement": "Localisation in d=2 at arbitrarily weak disorder (all energies) is not proven for the Anderson model with general distribution; weak-disorder results (SSW, MPR) control only scales up to lambda^{-2} (up to log factors) or partial RG.",
+   "status": "open",
+   "evidence": "ssw, mpr; folklore that localisation length ~ exp(c lambda^-2).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f7",
+   "statement": "Rigorous diffusion of averaged dynamics is established for dynamic environments (Markov potentials, thermal baths) at all long times, but not for static disorder; static recollisions are the obstruction.",
+   "status": "partially-solved",
+   "evidence": "schenker15, stz, ks, drf, drk",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f8",
+   "statement": "For random band matrices quantum diffusion for the resolvent and delocalisation are now proven (d=1 W>>sqrt N (Erdős-Riabov, Yau-Yin), d=2 W>=N^c, d>=3), but this is a band-matrix model with Gaussian-like entries and not a time-domain bound for lattice Anderson.",
+   "status": "partially-solved",
+   "evidence": "zigzag, yauyin1d, dyyy2d, dyyy3d, yyy1, yyy2",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f9",
+   "statement": "Anderson transition for lattice d>=3 (existence of ac spectrum at weak disorder) is open for Z^d; proven for trees (Klein; Aizenman-Warzel).",
+   "status": "open",
+   "evidence": "klein96, aw11, aw_book",
+   "year_checked": 2026
+  },
+  {
+   "id": "s03-f10",
+   "statement": "Higher-moment self-averaging (convergence in r-th mean) is known at kinetic scale in d=3 (Chen); the scale beyond kinetic is not covered.",
+   "status": "partially-solved",
+   "evidence": "chen_cmp",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Scite verify_papers (failed: paid plan required)",
+  "Crossref bibliographic queries for ~100 references listed in the brief (all hits recorded as verified with DOI)",
+  "arXiv abs pages fetched: 2206.12998, 2501.01718, 2503.07606, 2412.15207, 2506.06441, 2207.14533, 2507.20274, 2609.24426, 2507.11945, 1002.1695, 1009.0843, math-ph/0502025, 2107.05795, 2104.12048, 1609.02623, 2303.05176, 1901.06598, 1508.01550, math-ph/0407037, math-ph/9901020, math-ph/0503001, 1005.1838, 1205.5669, 1807.08317 (via search)",
+  "WebSearch: W>>N^{1/2} Yau-Yin; 2D DYYY; Erdős-Riabov; Hernández; rate of convergence kinetic limit (no rate found); HKO white noise",
+  "Read pdftotext of arXiv 2206.12998 (theorem 1.1) and 1609.02623 (theorem 1.1)",
+  "Not verified: Truong-Yang-Yau-Yin (Wegner orbital), Yang-Yin Wegner orbital, Cao-Sodin, Musselman-Schenker, Bal-Komorowski-Ryzhik ARMA asymptotics, Rodnianski-Schlag, Froese-Hasler-Spitzer, Aizenman-Sims-Warzel, Fröhlich-Spencer, Deng-Hani, Poupaud-related; Crossref 429 rate limits"
+ ]
+}

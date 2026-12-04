@@ -1,0 +1,52 @@
+\nodehead{h-return-upper}{Variational upper bounds on the return plateau}{checked}{\nref{h-return-lower}, dictionary}
+\units{both: $\sigma$-units in the variational principle and the scalar trial; $J$-units in the polynomial trials, as in the report}
+\provenance{REPORT4 \S6 steps 1 to 3, display (8) (lines 168 to 178); scoreboard rows (lines 5 to 10)}{REVIEW4 \S5, paragraphs ``Commutator trials'' and the table (lines 91 to 111) and verdict table row 13: ``Correct as written''; ``The commutator is orthogonal to the stationary component and the polynomial trial residuals are exact''}{exact integer evaluation of the final squared Hilbert--Schmidt norm of each trial (the least-squares fit only chooses coefficients). The referee reran the three polynomial-trial systems (\texttt{review4\_scratch/commutator.out}) and the frozen witness (\texttt{return\_witness.json}) in the read-only witness-check mode of \texttt{adaptive\_return.py} (\texttt{adaptive\_return.out}); an independent evaluator (\texttt{independent.py}) reconstructed all lattice symmetries, checked antisymmetry of the trial and obtained the exact squared norm in $[.49032735,\ .49032736]$, approximately $.490327351001577$, so that $.49032736$ and the table endpoint $.490328$ are valid; the scalar trial gives $.91706538295\ldots$ at $\sigma/J=21$ and $.87518602637\ldots$ at $12$, with the $\mathrm{erfc}$ integrals evaluated by a finite alternating series on arguments below one. The node writer did not rerun anything}
+\begin{statement}
+\textbf{(a)} Let $\varrho_o=\lvert o\rangle\langle o\rvert$ and let $\Pi^{\mathrm s}_{oo}$ be the sample return plateau, the squared Hilbert--Schmidt norm of the projection of $\varrho_o$ onto the operators fixed by conjugation by $\ee^{-\ii tH}$; $\Pi_{oo}=\E\,\Pi^{\mathrm s}_{oo}$. For every finitely supported real antisymmetric operator $\mathsf B$ (which may depend on the potentials; continuous spectrum is allowed),
+\[
+ \Pi_{oo}\le\E\norm{\varrho_o-[H,\mathsf B]}_{\mathrm{HS}}^2.\tag{1}
+\]
+No finite-patch plateau enters (1).
+
+\textbf{(b) Scalar trial.} In $\sigma$-units let $\mathsf B=\lvert o\rangle\langle\beta\rvert-\lvert\beta\rangle\langle o\rvert$ with $\beta_j=[(v_j-v_o)^2+10h^2]^{-1}$ on the four neighbours of $o$, $\delta_h=\sqrt{10}\,h$, $\mathsf L=\sqrt\pi\,\mathrm{erfcx}(\delta_h/2)/(2\delta_h)$, $\mathsf L_0=\sqrt{\pi/2}\,\mathrm{erfcx}(\delta_h/\sqrt2)/\delta_h$. Then
+\[
+ \Pi_{oo}\le1-\frac{8h^2\mathsf L}{1+11h^2\mathsf L_0}.\tag{2}
+\]
+
+\textbf{(c) Polynomial trials.} In $J$-units, within Manhattan distance two of $o$, take all antisymmetric elementary matrix pairs $i,j$ times $\mathrm{He}_a(v_i)\mathrm{He}_b(v_j)$ (standard normal inputs, total degree at most $2$, $4$ or $8$), summed over the eight lattice symmetries, with coefficients chosen by a small least-squares system and rounded to multiples of $10^{-14}$; (1) is then evaluated exactly in integers. At the benchmark $\sigma/J=2.309$ the three systems (38, 96 and 290 columns) give the upper endpoints $.6023290$, $.5684839$, $.5480843$. A frozen rational witness of $355$ terms (additional spectator-site Hermite monomials in the symmetry sums) gives the exact upper endpoint $.49032736$.
+
+\textbf{(d) Certified return upper endpoints} (these are the values of (b) and (c) the report uses):
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrrr}
+$\sigma/J$ & 21 & 12 & 6 & 4 & 2.309\\\hline
+$\Pi_{oo}\le$ & .91707 & .87519 & .79333 & .68201 & .490328\\
+trial used & scalar (b) & scalar (b) & degree 8 & degree 8 & frozen witness
+\end{tabular}}\end{center}
+\textbf{(e)} Combined with the retention bound of \nref{h-return-lower} (b), the escape plateau satisfies for $R=10$: $P_{10}(\infty)\le.96868$, $.98835$, $.99867$ and $.99999750$ at $\sigma/J=12$, $6$, $4$ and $2.309$ (the parameters are not listed in the report).
+\end{statement}
+\begin{proof}
+\step{1}{1} (1) holds.
+\pf The root density matrix $\varrho_o$ has squared Hilbert--Schmidt projection norm onto the operators fixed by conjugation by $\ee^{-\ii tH}$ equal to the sample return plateau; this follows by the mean ergodic theorem on Hilbert--Schmidt space or by the product spectral measure. Every $[H,\mathsf B]$ for a finitely supported real antisymmetric $\mathsf B$ is orthogonal to that subspace (differentiate the conjugation group on $\mathsf B$). Hence $\Pi^{\mathrm s}_{oo}\le\norm{\varrho_o-[H,\mathsf B]}^2_{\mathrm{HS}}$ for each realisation, and (1) follows on taking expectations. $\mathsf B$ can depend on the potentials; continuous spectrum is allowed.
+\step{1}{2} (2) holds.
+\step{2}{1} The overlap and the norm of the commutator.
+\pf Allow an overall real multiplier of $\mathsf B$, optimised in (1). Then $\ip{\varrho_o}{[H,\mathsf B]}=2h\sum\beta_j$. To compute the squared norm, the root--neighbour entries contribute $2\sum(v_j-v_o)^2\beta_j^2$, the root diagonal contributes $4h^2(\sum\beta_j)^2$, the neighbour block contributes $2h^2[(\sum\beta_j)^2+4\sum\beta_j^2]$, and the root--distance-two entries give $2h^2\norm{T\beta}^2$, where $T$ is the adjacency between shells 1 and 2. Thus the mean norm squared is $8\mathsf L+88h^2\E\beta_1\beta_2$, with $\mathsf L=\E\beta_1$ and distinct neighbours in the last expectation.
+\step{2}{2} A bound on the cross expectation.
+\pf Conditional independence given $v_o$ and Gaussian unimodality give $\E\beta_1\beta_2\le\mathsf L\mathsf L_0$, $\mathsf L_0=\E[\beta_1\mid v_o=0]$. With $\delta_h=\sqrt{10}\,h$, Gaussian integration gives $\mathsf L=\sqrt\pi\,\mathrm{erfcx}(\delta_h/2)/(2\delta_h)$ and $\mathsf L_0=\sqrt{\pi/2}\,\mathrm{erfcx}(\delta_h/\sqrt2)/\delta_h$.
+\step{2}{3} Optimisation of the multiplier.
+\pf Optimising the multiplier proves $\Pi_{oo}\le1-8h^2\mathsf L/(1+11h^2\mathsf L_0)$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Part (c), polynomial trials.
+\pf Use $J$ units in this step. Sum the images of the trial pairs under the eight lattice symmetries; the code omits duplicates and the parity with zero source overlap. The commutator includes every hop leaving the trial support. Its coefficients follow from $v\mathrm{He}_n=\mathrm{He}_{n+1}+n\mathrm{He}_{n-1}$; the squared Gaussian norm is the sum of squared coefficients weighted by products of factorials. A small least-squares system selects trial coefficients. Round them to multiples of $10^{-14}$ and evaluate (1) again by exact integers. Only this last norm is used for an upper bound. The three systems have $38$, $96$ and $290$ columns. Benchmark upper endpoints progress through $.6023290$, $.5684839$ and $.5480843$. All intermediate cells, including cases where the scalar trial wins, are printed.
+\step{1}{4} The frozen benchmark witness.
+\pf Allow spectator-site Hermite monomials in the symmetry sums. Selecting additional directions by the commutator of the current least-squares residual gives a $355$-term rational trial with an exact upper endpoint $.49032736$. Its coefficients are stored, so verifying this endpoint needs only additions and multiplications of integers and the rule of step $\langle1\rangle3$. The fitting procedure is dispensable. The output records each intermediate upper bound from $.74733887$ to $.49032736$.
+\step{1}{5} Part (d) and (e).
+\pf The scoreboard assigns to each disorder the best of the trials, and the table is read from the scripts' output as listed; the upper endpoints for escape in (e) come from the band retention estimate (\nref{h-return-lower} (b)).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Identities versus inequalities: each upper endpoint is the exact integer evaluation of the right side of (1) for an explicit trial, so it is an exact inequality, as rerun by the referee (header). The least-squares fit that selects the trial is floating point and is a discovery aid only; it enters no certificate. In the scalar trial the referee notes that the erfc integrals are evaluated by a finite alternating series on arguments below one, where the remainder is positive and less than the added interval radius. The values in (d) and (e) are those printed in the report and in REVIEW4's table.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report's $\Pi_0$ in (1) and in (2) is written here as $\Pi_{oo}$ (the expectation of the sample plateau), because it is bounded by an expectation; the report calls the sample plateau $\Pi_0$ in the sentence preceding (1). The report does not list the parameters behind (e); it states in the scoreboard that the escape upper endpoints are close to one and are probability bounds only. The statement is for the infinite lattice; nothing is claimed about the central-band plateau beyond these intervals. At $\sigma/J=21$ the report's earlier sampling interval for the return plateau remains more informative than the certified one (report line 6).
+\end{remark}

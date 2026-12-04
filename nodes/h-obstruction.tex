@@ -1,0 +1,32 @@
+\nodehead{h-obstruction}{Obstruction to the scalar certificate at sigma over J equal 8}{accepted}{\nref{h-certificate}, \nref{s-threshold}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S9, last paragraph (``Lowest rung and binding constraint'', line 228)}{REVIEW4 \S8 (lines 127 to 129) and verdict table row 18: ``Correct as written''; ``The required loss exceeds .609782, while the pointwise lower envelope at $k=\bar a=0$ integrates to at most $1/2$''; the referee: ``This proves an obstruction to the lower-envelope verification (3), with its stated $s$ and contraction target''}{closed-form numbers only: the referee recomputed the contraction bound $.3902179538198\ldots$ and the required loss $.6097820461801\ldots$ independently (\texttt{review4\_scratch/independent.out}); the report's output \texttt{summary.out} lists the required contractions. No integer certificate is involved. The node writer did not rerun anything}
+\begin{statement}
+Let $s=6/7$, $h_0=1/8$ (that is, $\sigma/J=8$), $c=\E\abs v^{-s}$ and $\mu=2.693851$ (\nref{s-threshold}). Consider the verification (3) of \nref{h-certificate} for the loss parameter $\Lambda$, with $f,g,\Theta,W$ defined there and arbitrary $U>0$, arbitrary quadrature. Then:
+
+(a) The strict walk contraction $\mu c h_0^s\Lambda<1$ requires $\Lambda<8^s/(2.693851\,c)=.390218$ (the referee: $.3902179538198\ldots$).
+
+(b) For such $\Lambda$ the condition (3) at the central shift $b=0$ requires $\mathcal L\ge1-\Lambda>.609782$ (the referee: $.6097820461801\ldots$).
+
+(c) For every $U>0$ and every nondecreasing $g$ admissible in \nref{h-certificate}, $\inf_{k,\bar a\ge0}\int_0^U\rho(u)u^{-s}W(u)\,\dd u/c\le\int_0^\infty\rho(u)u^{-s}\,\dd u/c=1/2$.
+
+Consequently (3) cannot be verified at $\sigma/J=8$ with $s=6/7$: the certified loss is at most $1/2<.609782$, however fine the quadrature and for every $U$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf For $s=6/7$ and $h_0=1/8$, $\mu ch_0^s\Lambda<1$ is equivalent to $\Lambda<h_0^{-s}/(\mu c)=8^s/(2.693851\,c)$, whose value is $.390218$ (the referee: $.3902179538198\ldots$). This is the value the report states (its $\lambda$ is written $\Lambda$ here).
+\step{1}{2} Part (b).
+\pf At $b=0$, $\mathfrak d(0)=1$ and $e(0)=1$, so the second inequality of (3) reads $\mathcal L\ge\max\{1-\Lambda,1-\Lambda\}$; by (a) $1-\Lambda>.609782$ (the referee: $\mathcal L>.6097820461801\ldots$), that is, a normalised loss greater than $.609782$ at the central shift.
+\step{1}{3} Part (c).
+\step{2}{1} At $k=\bar a=0$ the pole displacement vanishes and $W(u)=\Theta(0)=1$.
+\pf Take $k=\bar a=0$. Then $\delta=0$. Since $f(0)=1$, any admissible $g$ has $g(0)\le0$, so $g(0)+g(0)\le0$, while $\Theta(0)=2[1-\max(1/2,0)]=1$. Hence $W(u)=1$.
+\step{2}{2} The integral.
+\pf The certified loss is at most $\int_0^U\rho(u)u^{-s}\,\dd u/c\le\int_0^\infty\rho(u)u^{-s}\,\dd u/c=1/2$, for any quadrature and any $U$, since the integrand is even in $u$ with $\int_{\R}\rho(u)\abs u^{-s}\,\dd u=c$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf By (b) the required loss exceeds $.609782$, by (c) the verified loss is at most $1/2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is an obstruction to the verification (3) of the route of \nref{h-criterion} and \nref{h-certificate}, with the stated $s$ and contraction target. It is, in the report's words, ``not a necessity theorem for the physical Hamiltonian or even for (1) with different weights'' (REVIEW4: it imposes no necessary condition on (1) itself or on localisation of the lattice Hamiltonian at disorder $8$). The report's explanation: the discarded slope $\varsigma$ determines \emph{which} detunings can make one signed numerator large; estimating both signs separately at each detuning loses that information; for these parameters the actual paired loss contains $\omega(\abs{\varsigma u})$ and a fixed slope ties together all detunings. Raising the quadrature budget cannot reach $8$ with this proof; no finite CPU estimate for that refinement exists, and a stronger analytic inequality is required. The named full-spectrum rung of the report is $12$, with sufficient threshold $11.85$. At $2.309$ the spatial series for the central interval $\abs E<3.46\sigma$ still lacks a small remainder, and finite-torus values near $.4$ do not narrow the proved intervals.
+\end{remark}

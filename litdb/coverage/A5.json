@@ -1,0 +1,656 @@
+{
+ "files": [
+  "raw/S09_effective_medium.json",
+  "raw/S10_exactly_solvable.json",
+  "raw/S11_path_integral_waves.json"
+ ],
+ "coverage": [
+  {
+   "id": "s09-virtual-crystal-ata",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "VCA/ATA are lower rungs of the single-site hierarchy; M06 CPA supersedes them."
+  },
+  {
+   "id": "s09-cpa-soven-taylor",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Single-site CPA implemented in M06."
+  },
+  {
+   "id": "s09-cpa-moments",
+   "status": "context",
+   "by": [],
+   "reason": "Statement about moment sum rules of the averaged DOS; exact moments are used directly in M04/M17 rather than via CPA."
+  },
+  {
+   "id": "s09-cpa-analytic",
+   "status": "context",
+   "by": [],
+   "reason": "Herglotz/causality properties of CPA; knowledge, nothing to run."
+  },
+  {
+   "id": "s09-born-selfconsistent",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M13"
+   ],
+   "reason": "SCBA is the weak-disorder limit of CPA (M06) and the SCBA saddle of the sigma model (M13)."
+  },
+  {
+   "id": "s09-cpa-vertex-conductivity",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "CPA two-particle ladder vertex (Velicky) = M06 conserving ladder."
+  },
+  {
+   "id": "s09-cpa-ladder-conserving",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Conserving CPA ladder is the M06 vertex."
+  },
+  {
+   "id": "s09-cpa-infinite-d",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "CPA as the large-Z exact solution; M06 evaluates it on Z^2 (equivalently free-probability model)."
+  },
+  {
+   "id": "s09-one-over-z-expansion",
+   "status": "partly-tried",
+   "by": [
+    "M06",
+    "M21"
+   ],
+   "reason": "M06 gives the Z->inf zeroth order and M21 (DCA) is the practical resummation, but a systematic 1/Z series with nearest-neighbour correlated scattering was not computed. Expect little: Z=4 is far from asymptotic and no error control.",
+   "priority": "low"
+  },
+  {
+   "id": "s09-mcpa-ecm",
+   "status": "tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "Molecular CPA / embedded cluster in M21."
+  },
+  {
+   "id": "s09-tca",
+   "status": "partly-tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "Travelling cluster restores analyticity, a different cluster construction from molecular CPA/DCA; sketch: TCA self-energy plus ladder vertex. Same single-particle-cluster family as M21, uncontrolled, unlikely to change the picture.",
+   "priority": "low"
+  },
+  {
+   "id": "s09-dca-disorder",
+   "status": "tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "DCA / NLCPA in M21."
+  },
+  {
+   "id": "s09-dca-vertex",
+   "status": "tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "DCA cluster two-particle vertex in M21."
+  },
+  {
+   "id": "s09-dual-fermion-disorder",
+   "status": "partly-tried",
+   "by": [
+    "M06",
+    "M21"
+   ],
+   "reason": "Nonlocal ladder/Cooperon corrections around CPA are covered (M06), and DCA (M21); the replica dual-fermion parquet-type resummation of nonlocal vertices was not tried. Sketch: dual-fermion ladder on top of CPA for the two-particle diffuson in 2D; expected to reproduce weak localisation only, no error bar.",
+   "priority": "low"
+  },
+  {
+   "id": "s09-parquet-janis",
+   "status": "partly-tried",
+   "by": [
+    "M06",
+    "M12"
+   ],
+   "reason": "Diffusion-pole/localisation self-consistent structure covered by M12 (Vollhardt-Wolfle) and M06; the full parquet-type vertex self-consistency (Janis-Kolorenc) was not run. Sketch: solve parquet-equation mean-field for the diffusion kernel; uncontrolled, likely similar to M12.",
+   "priority": "low"
+  },
+  {
+   "id": "s09-tmt",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "Typical-medium theory in M16."
+  },
+  {
+   "id": "s09-tmdca",
+   "status": "tried",
+   "by": [
+    "M21"
+   ],
+   "reason": "Typical-medium DCA in M21."
+  },
+  {
+   "id": "s09-sdmft",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "Statistical DMFT in M16."
+  },
+  {
+   "id": "s09-abt-cavity",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "ACAT cavity recursion in M16."
+  },
+  {
+   "id": "s09-cavity-pop-dyn",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "Population dynamics in M16."
+  },
+  {
+   "id": "s09-bethe-rigorous",
+   "status": "context",
+   "by": [],
+   "reason": "Theorems on trees (a.c. spectrum, extended states); no computation, tree geometry only."
+  },
+  {
+   "id": "s09-rrg-return-prob",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random regular graph geometry (expander, loop-free, Fock-space-like); Z^2 has no such structure. Tree approximants are covered in M16."
+  },
+  {
+   "id": "s09-rrg-eigenstate-stats",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Eigenstate statistics on random regular graphs; tree/expander structure specific and static."
+  },
+  {
+   "id": "s09-susy-bethe",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Supersymmetric recursion exact only on the Bethe lattice; Z^2 sigma model is in M13 but the tree recursion does not transfer."
+  },
+  {
+   "id": "s09-lloyd-model",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Exactness relies on Cauchy-distributed on-site energies (analytic average); benchmark disorder is bounded uniform, and even for Cauchy only <G>, not the averaged two-particle channel, is given."
+  },
+  {
+   "id": "s09-blackman-esterling-berk",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Off-diagonal (random hopping) CPA; benchmark has only diagonal on-site disorder."
+  },
+  {
+   "id": "s09-hubbard-iii-alloy-analogy",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting-electron approximation (alloy analogy); benchmark is single-particle."
+  },
+  {
+   "id": "s09-kkr-cpa-transport",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Ab initio multiple scattering for real alloys; no relevance to a tight-binding lattice (the vertex-correction idea is in M06)."
+  },
+  {
+   "id": "s09-neq-dmft-cpa",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "For non-interacting particles the Kadanoff-Baym CPA reduces to CPA plus ladder vertex, evaluated in (q,omega) then transformed to time in M06; no new ingredient without interactions."
+  },
+  {
+   "id": "s09-kirkpatrick-eff-medium-resistor",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Classical resistor-network EMA with no phase coherence; the quantum analogue is CPA (M06)."
+  },
+  {
+   "id": "s09-odagaki-lax-cma",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "CPA for classical random-rate master equations (positive rates, no interference); benchmark is a unitary amplitude problem."
+  },
+  {
+   "id": "s09-webman-ema",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Classical random-rate diffusion EMA, no coherent interference."
+  },
+  {
+   "id": "s09-ctrw",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Phenomenological classical waiting-time model with no controlled link to static on-site disorder; kinetic-type flights are in M07."
+  },
+  {
+   "id": "s09-gaf-theory",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Classical excitation-transfer master equation with random positions (positional disorder, rates); not coherent on-site disorder."
+  },
+  {
+   "id": "s10-lloyd-model",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Cauchy on-site disorder only; analytic-average trick fails for uniform disorder and does not give the two-particle channel."
+  },
+  {
+   "id": "s10-lloyd-thouless",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D Thouless/Lloyd formula; 1D-only structure."
+  },
+  {
+   "id": "s10-averaged-return-amplitude-dos",
+   "status": "tried",
+   "by": [
+    "M11",
+    "M06"
+   ],
+   "reason": "Averaged amplitude = Fourier transform of averaged DOS and the Jensen bound were used in M11 (CPA DOS in M06)."
+  },
+  {
+   "id": "s10-berezinskii",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D weak-disorder diagram technique; 1D-only."
+  },
+  {
+   "id": "s10-gogolin-density-correlator",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Exact 1D profile; 1D-only."
+  },
+  {
+   "id": "s10-boomerang-exact",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D Berezinskii-based result."
+  },
+  {
+   "id": "s10-expanding-bec",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Requires 1D energy-resolved exact Lyapunov exponent; no 2D analogue."
+  },
+  {
+   "id": "s10-dyson-schmidt",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D white-noise phase formalism."
+  },
+  {
+   "id": "s10-dmpk",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Quasi-1D transfer-matrix Fokker-Planck; 1D structure."
+  },
+  {
+   "id": "s10-susy-strips",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Quasi-1D transfer-matrix solution of sigma model; 2D sigma model handled via M13 saddle/RG."
+  },
+  {
+   "id": "s10-rmt-averaged-propagator",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "GUE/GOE mean-field random matrices, no spatial structure; exact channel is depolarising which is not the lattice one."
+  },
+  {
+   "id": "s10-survival-correlation-hole",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Zero-dimensional RMT form factor; no spatial structure."
+  },
+  {
+   "id": "s10-haar-weingarten",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Haar-random unitaries; static lattice Hamiltonian disorder is not Haar."
+  },
+  {
+   "id": "s10-rosenzweig-porter-survival",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Mean-field random matrix, non-spatial."
+  },
+  {
+   "id": "s10-ultrametric",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Hierarchical random matrices, non-lattice."
+  },
+  {
+   "id": "s10-prbm-return",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Power-law banded critical ensemble; not nearest-neighbour Z^2."
+  },
+  {
+   "id": "s10-random-band-diffusion",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random band matrices with large bandwidth and iid entries; mean-field-like, rigorous only for W->inf, no Z^2 nearest-neighbour analogue."
+  },
+  {
+   "id": "s10-bethe-recursions",
+   "status": "tried",
+   "by": [
+    "M16"
+   ],
+   "reason": "Bethe-lattice recursions in M16."
+  },
+  {
+   "id": "s10-hierarchical-anderson",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Hierarchical Dyson-type hopping; not Z^2."
+  },
+  {
+   "id": "s10-kicked-rotor",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D mapping with pseudo-random quasi-periodic potential; not iid 2D."
+  },
+  {
+   "id": "s10-maryland",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D quasi-periodic tangent potential; 1D structure."
+  },
+  {
+   "id": "s10-white-noise-averaged",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-dependent white noise gives closed Lindblad dephasing; benchmark is static disorder."
+  },
+  {
+   "id": "s10-two-site",
+   "status": "tried",
+   "by": [
+    "M14"
+   ],
+   "reason": "Exact averaged dimer in M14."
+  },
+  {
+   "id": "s10-chiral-dyson",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D off-diagonal/chiral disorder; benchmark is on-site."
+  },
+  {
+   "id": "s10-free-fermion-xx",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D many-body spin chain mapping."
+  },
+  {
+   "id": "s10-random-circuit-markov",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Haar random circuits (time-uncorrelated gates), not static disorder."
+  },
+  {
+   "id": "s10-random-phase-floquet",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Many-body Floquet circuits."
+  },
+  {
+   "id": "s10-open-system-contrast",
+   "status": "context",
+   "by": [],
+   "reason": "Negative statement on non-closure for static disorder; consistent with M08 truncation findings."
+  },
+  {
+   "id": "s11-pi-exact-gaussian-average",
+   "status": "tried",
+   "by": [
+    "M15"
+   ],
+   "reason": "Exact averaged influence functional on the doubled contour; M15 implemented it (for uniform disorder via local-time cumulants)."
+  },
+  {
+   "id": "s11-pi-variational-polaron-analogy",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Jensen-Feynman bound needs a positive weight (imaginary time); real-time doubled-contour weight is complex, so no bound applies."
+  },
+  {
+   "id": "s11-pi-feynman-vernon-static",
+   "status": "tried",
+   "by": [
+    "M15"
+   ],
+   "reason": "Feynman-Vernon static influence functional sampled in M15."
+  },
+  {
+   "id": "s11-pi-feynman-kac-parabolic-anderson",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Imaginary-time heat-kernel/positive Feynman-Kac; escape of a unitary wave is real time."
+  },
+  {
+   "id": "s11-pi-real-time-imaginary-time-continuation",
+   "status": "context",
+   "by": [],
+   "reason": "Warning about continuing imaginary-time asymptotics; no method."
+  },
+  {
+   "id": "s11-inst-lifshitz-tails",
+   "status": "context",
+   "by": [],
+   "reason": "Band-edge DOS tail asymptotics; knowledge about the spectral edge, not an algorithm for P_esc."
+  },
+  {
+   "id": "s11-inst-real-time-longtime-tails",
+   "status": "context",
+   "by": [],
+   "reason": "States that no real-time instanton theory exists; long-time tails via diffuson/Cooperon are in M06/M13 and resonance tails in M22."
+  },
+  {
+   "id": "s11-sc-weak-localisation-trajectories",
+   "status": "tried",
+   "by": [
+    "M06",
+    "M13"
+   ],
+   "reason": "Cooperon / time-reversed path pairs = M06 maximally crossed and M13 one-loop correction."
+  },
+  {
+   "id": "s11-sc-periodic-orbit-universality",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Semiclassical expansion in a Heisenberg-time parameter for clean chaotic systems; no classical chaos here."
+  },
+  {
+   "id": "s11-dec-quantum-vs-classical-open-chaotic",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Open chaotic cavity with RMT/classical Perron-Frobenius structure; not disordered lattice."
+  },
+  {
+   "id": "s11-rmt-open-system-effective-hamiltonian",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random matrix H_eff with M channels, zero-dimensional; no spatial structure."
+  },
+  {
+   "id": "s11-rmt-resonance-widths-anderson",
+   "status": "partly-tried",
+   "by": [
+    "M03",
+    "M22"
+   ],
+   "reason": "Absorbing-boundary resolvent (M03) and long-time tail asymptotics (M22) are close, but nobody computed the resonance (Feshbach/non-Hermitian) width distribution of the box coupled to its exterior, from which the long-time survival tail follows. Sketch: ED of H_box - i Gamma, average of exp(-Gamma t) over width distribution, check against M01; informative for t -> infinity tail.",
+   "priority": "medium"
+  },
+  {
+   "id": "s11-exp-time-resolved-transmission-ultrasound-microwaves",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experiment on classical waves."
+  },
+  {
+   "id": "s11-rad-transfer-diffusion-approx",
+   "status": "tried",
+   "by": [
+    "M07"
+   ],
+   "reason": "Radiative transfer/diffusion with boundary conditions in M07."
+  },
+  {
+   "id": "s11-kin-cooperon-return-probability",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Maximally crossed diagram correction to return probability in M06."
+  },
+  {
+   "id": "s11-cfs-forward-scattering-peak",
+   "status": "partly-tried",
+   "by": [
+    "M06",
+    "M12"
+   ],
+   "reason": "Cooperon/backscattering is covered, but the forward-scattering (localisation) interference contribution is a momentum-space observable; sketch: use it only as consistency check. Low value for real-space escape.",
+   "priority": "low"
+  },
+  {
+   "id": "s11-cfs-coherent-backscattering-momentum-quench",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Diffuson + Cooperon time-domain dynamics = M06."
+  },
+  {
+   "id": "s11-expansion-bec-theory",
+   "status": "tried",
+   "by": [
+    "M12",
+    "M01"
+   ],
+   "reason": "Self-consistent theory with D(t) in M12; disorder-averaged numerics in M01."
+  },
+  {
+   "id": "s11-spectral-function-energy-resolved",
+   "status": "partly-tried",
+   "by": [
+    "M12",
+    "M06"
+   ],
+   "reason": "Averaged spectral function (M06) and energy-dependent localisation/diffusion (M12) are separate ingredients, but the energy-resolved superposition P=int A(E) P_E was not assembled. Sketch: ansatz with CPA A(E) and energy-dependent xi(E); uncontrolled phenomenology.",
+   "priority": "low"
+  },
+  {
+   "id": "s11-sc-self-consistent-theory-matter-waves",
+   "status": "tried",
+   "by": [
+    "M12"
+   ],
+   "reason": "Vollhardt-Wolfle self-consistent theory with D(omega)/D(t) in M12."
+  },
+  {
+   "id": "s11-exp-cold-atom-localisation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experiments."
+  },
+  {
+   "id": "s11-exp-quantum-walks-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experiments."
+  },
+  {
+   "id": "s11-para-schroedinger-analogy",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Optical experiment/analogy, nothing to compute."
+  },
+  {
+   "id": "s11-contrast-time-dependent-disorder",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-dependent disorder; benchmark is static."
+  },
+  {
+   "id": "s11-diffusion-extrapolated-bc-escape",
+   "status": "tried",
+   "by": [
+    "M07"
+   ],
+   "reason": "Diffusion approximation with box-exit boundary conditions in M07."
+  },
+  {
+   "id": "s11-num-monte-carlo-realisation-average",
+   "status": "tried",
+   "by": [
+    "M01"
+   ],
+   "reason": "Direct disorder-sampled time evolution = M01 reference (also M03, M10)."
+  },
+  {
+   "id": "s11-map-kicked-rotor-anderson",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Experimental simulator with correlated pseudo-random potential."
+  },
+  {
+   "id": "s11-field-sigma-model-dynamics",
+   "status": "tried",
+   "by": [
+    "M13"
+   ],
+   "reason": "Sigma-model diffuson/Cooperon in M13."
+  },
+  {
+   "id": "s11-crit-multifractal-wavepacket-spreading",
+   "status": "context",
+   "by": [],
+   "reason": "Critical-point scaling phenomenon (not 2D orthogonal class); nothing to run."
+  },
+  {
+   "id": "s11-neg-point-scatterers-vector",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Continuum vector-wave point scatterers; not lattice scalar model."
+  },
+  {
+   "id": "s11-wigner-classical-field",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting Bose gas classical-field methods; benchmark is single-particle."
+  }
+ ]
+}

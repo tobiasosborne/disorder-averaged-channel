@@ -1,0 +1,39 @@
+\nodehead{b-lower}{Lattice plateau lower bound at fixed disorder}{accepted}{\nref{b-shell}, \nref{b-walk}, \nref{b-inputs}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S5, steps 1--3, display (7)}{REVIEW10, table row A-lower: ``Correct as written''; \S2 lines 75--79}{analytic; the exact identity checks of \nref{b-walk} concern only the algebra used in the steps}
+\begin{statement}
+Let $0<h\le\exp[-\exp(10000)]$, $\ell\ge\ee^{10000}$, $p=\ell^{1/8}$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, and let $\alpha,\Delta_\ast,\omega,\varkappa,\eta,\epsilon,\zeta_\ast,g$ be as in \nref{b-shell} and \nref{b-walk}: $\alpha=\ee^{-\sqrt\ell}$, $\Delta_\ast=\ell-4\sqrt\ell$, $\omega=p\ell$, $\varkappa=\lceil100p\rceil$, $\eta=\ee^{-10\omega}$, $\epsilon=\ee^{-\sqrt\ell/2}$, $\zeta_\ast=\eta+16h^2/\alpha$, $g=32\eta\ee^{4\omega}/h=32\ee^{-6\omega+\ell}$. Energies are in $\sigma$-units; index $0$ denotes the site $o$.
+\begin{enumerate}
+\item[(a)] For an $N$-site patch, sample by sample, $\sum_j\abs{u_j(0)u_j(d)}^2\ge(\eta^2/N)\abs{G_{0d}(\ii\eta)}^2$.
+\item[(b)] For the open square patch of radius $L=100(d+\varkappa+1)$, $N=(2L+1)^2$, the $\liminf$ as $d\to\infty$ of the $d$-th root of the patch plateau at the axial landing $(d,0)$ is at least
+\begin{equation*}
+ \base\,(1-2M\alpha)^{4\varkappa}(1+\zeta_\ast/\alpha)^{-4}
+ (\Delta_\ast/\ell)(1-p^{-2})\,\ee^{-5\ee^{-8\sqrt\ell}}
+ (1-\epsilon)^3\ee^{-2(\epsilon+\pi\sqrt g)}\ \ge\ \base\,\ee^{-10/p^2}. \tag{1}
+\end{equation*}
+\item[(c)] The bound passes to the infinite-lattice axial plateau, and hence to $Q_d(\infty)$, and gives $r_+(h)\le-\log\base+10/p^2$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a) holds; the spectrum is simple almost surely.
+\pf Spectral expansion and Cauchy--Schwarz: $\abs{G_{0d}(\ii\eta)}^2\le(\sum_j\abs{u_j(0)u_j(d)}^2)(\sum_j\abs{E_j-\ii\eta}^{-2})\le(N/\eta^2)\sum_j\abs{u_j(0)u_j(d)}^2$.
+\step{1}{2} The patch plateau at $(d,0)$ is bounded below by the product of: the strip probability of \nref{b-shell} (a), the deletion factor of \nref{b-shell} (c), the conditional probability (3) of \nref{b-walk}, the square of the lower bound (4) of \nref{b-walk} for $\abs{G^{\rm island}_{0d}(\ii\eta)}$, and $\eta^2/N$.
+\pf These operations are legitimate in that order: shell sites are integrated after fixing the other potentials under the strip conditioning. Once they are removed, the lower estimate integrates the potentials of the segment with the surviving sea held fixed. No independence of two weighted copies of a plateau enters the argument.
+\step{1}{3} At fixed $h$, all factors of the resulting bound that depend on $\varkappa,\omega$ alone have zero log cost per unit distance. The square has $N=(2L+1)^2$ with $L=100(d+\varkappa+1)$, so its dimension has the same property.
+\step{1}{4} The $\liminf$ of the $d$-th root of the patch plateau is at least the left side of (1).
+\pf Collect the powers of $d$ in $\langle1\rangle2$: the factor $(1-2M\alpha)^{4\varkappa}$ per unit distance from the strip, $(1+\zeta_\ast/\alpha)^{-4}$ from the deletion, $4Mh\Delta_\ast\ee^{-5\ee^{-8\sqrt\ell}}(1-p^{-2})=\base(\Delta_\ast/\ell)\ee^{-5\ee^{-8\sqrt\ell}}(1-p^{-2})$ from (3) of \nref{b-walk}, and $(1-\epsilon)^3\ee^{-2(\epsilon+\pi\sqrt g)}$ from the Jacobian, the two cofactor powers and (4) of \nref{b-walk}.
+\step{1}{5} The left side of (1) is at least $\base\ee^{-10/p^2}$.
+\pf For explicit checks, $-\log(1-x)\le2x$ on $[0,1/2]$, $\varkappa\le101p$, $1-\Delta_\ast/\ell=4/\sqrt\ell$, $g=32\ee^{-6\omega+\ell}$. Each of $8\varkappa(2M\alpha)$, $4\zeta_\ast/\alpha$, $8/\sqrt\ell$, $5\ee^{-8\sqrt\ell}$, $8\epsilon$, $2\pi\sqrt g$ is at most $p^{-2}$ in the stated range; the confinement costs at most $2p^{-2}$.
+\step{1}{6} Passage to the lattice.
+\pf In \nref{b-inputs} (c) choose $K=4h+\sqrt{2L\ell}$. Both error terms have inverse exponential rate at least $50(\ell/2-\log8)>2\ell$ per unit $d$. Subtraction preserves (1) for the infinite-lattice axial plateau; that site belongs to the half-plane. Other paths in the island were included in the Schur matrix, and the shell comparison integrated over all couplings to the exterior before using the segment construction.
+\step{1}{7} $r_+(h)\le-\log\base+10/p^2$.
+\pf By $\langle1\rangle6$ and (1), $\limsup_d(-d^{-1}\log Q_d(\infty))\le-\log\base+10/p^2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The referee gives explicit bounds for the six quantities of $\langle1\rangle5$: $1616\,\ell^{1/8}\ee^{-\sqrt\ell}$, $4\ee^{-9\ell}+64\ee^{-\ell}$, $8\ell^{-1/2}$, $5\ee^{-8\sqrt\ell}$, $8\ee^{-\sqrt\ell/2}$ and $2\pi\sqrt{32}\,\ee^{-5\ell/2}$, each at most $\ell^{-1/4}=p^{-2}$ for $\log\ell\ge10000$ (using $\zeta_\ast/\alpha=\ee^{-10p\ell+\sqrt\ell}+16\ee^{-2\ell+2\sqrt\ell}$ and $g=32\ee^{-6p\ell+\ell}$), so that even $8p^{-2}$ suffices in the printed $10p^{-2}$. The patch error of \nref{b-inputs} (c) has terms $4h^L$ and a polynomial in $L$ at fixed $h$ times $(8\sqrt h)^{L/2}$; the smaller asymptotic inverse rate is $50(\ell/2-\log8)>2\ell$, whereas $-\log\base+10/p^2<2\ell$. The three powers of $1-\epsilon$ in (1) are one Jacobian power and two cofactor powers (REVIEW10 \S2 lines 75--79).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The conclusion $r_+(h)\le-\log\base+10/p^2$ is the right inequality of \nref{b-bracket} (1). The statement is a lower bound on the half-plane plateau at each fixed $h$ in the stated range, with the lower rate bound as consequence; it gives no upper bound on $Q_d(\infty)$ (see \nref{b-upper}) and no limit in $d$ at fixed $h$. Comparison with REPORT9 \S6.3 (\nref{w-brackets}): the factor-of-four loss of that lower bound has a different origin from a sign restriction. There the Jacobian already sums both signs and the independent heights range over a band of length $(1/2-1/\sqrt\ell)\ell$ per site, giving asymptotic log volume $\ell/2$ per step against $2\ell$ in (3) of \nref{b-walk}. The original deletion factor tends to one and contributes no limiting constant either. There a global bound $4h^2/\eta$ on the Schur shift discourages a smaller $\eta$, while the direct forward-solution estimate ties the permitted total height range to $\eta$; here the shell makes a much smaller $\eta$ affordable, and a confined walk in a broad band recovers almost the whole signed increment volume. The referee confirms this description (REVIEW10 \S2 line 79).
+\end{remark}

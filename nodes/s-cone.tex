@@ -1,0 +1,41 @@
+\nodehead{s-cone}{All-order cone-extension error and window error of the cone count}{accepted}{\nref{s-cesaro}, \nref{s-remainder}, \nref{e-cone}, \nref{e-count}, \nref{e-cesaro}, dictionary}
+\units{physical units; the exponents contain the dimensionless products $Jt$ and $\sigma t$}
+\provenance{REPORT2, section 6 step 5 with display (16), and the paragraph ``Corollary for the original signed walk count''}{REVIEW2, table row ``section 6 BHK continuation, cofactor coefficient and cone corollary'': ``Correct as written''; REVIEW2 section 5 (line 106, ``For (16) the comparison simplex in the earlier report gives positive mass \dots'' and ``The window corollary follows by writing the $[T,2T]$ average as twice the average to $2T$ minus the average to $T$'')}{none}
+\begin{statement}
+\emph{(a) All-order error on a fixed support.} On a fixed patch of $k$ sites, the all-order error from extending the residence simplices to their cones (in the sense of \nref{e-cone} and \nref{e-count}) has the bound
+\[
+\sum_{j\ge0}\exp\!\Bigl(16Jt\,v_j-2(\sigma t)^2v_j^2/k\Bigr),
+ \qquad v_j=1+j/8. \tag{1}
+\]
+Thus all orders can be retained at any positive disorder on a fixed support box. Taking $L=O(\log t)$ in the strong-disorder range makes this error superexponentially small in $t$, while the discarded exterior is controlled by \nref{s-remainder} with a sufficiently large coefficient of $\log t$.
+
+\emph{(b) Window corollary.} Let $r(T)$ be the applicable instantaneous error bound of \nref{e-count} at physical time $T$, and average the corresponding cone count on $[T,2T]$. In the range of \nref{s-cesaro} (1), its absolute error as an estimate of the \emph{static} plateau $\Pi(\mathcal O)$ for any fixed box is
+\[
+O_h\!\left(\frac{(1+\log(\sigma T))^{13/2}}{\sigma T}\right)+r(T). \tag{2}
+\]
+One can use the finite-degree count of \nref{e-count} for $\sigma/J\ge17.40$ and the all-order count for $\sigma/J\ge21$. For $12\le\sigma/J<17.40$ the reviewed qualitative window limit of \nref{e-cesaro} still holds.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the bound (1).
+\step{2}{1} A comparison simplex.
+\pf On $v\le s<v+1/8$ (here $s=\sum_iu_i^+$ as in \nref{e-cone}) the positive comparison simplex of side $2v-3/4$ dominates the absolute extension polynomial, since $2v-3/4-s\ge\abs{1-s}$.
+\step{2}{2} Mass and multiplicities.
+\pf Its total mass for a ket and bra of lengths $m,n$ is $(2v-3/4)^{m+n}/(m!\,n!)$. Summing physical word multiplicities gives at most $\ee^{16Jtv}$.
+\step{2}{3} The Gaussian factor.
+\pf On $k$ vertices $\norm u^2\ge4v^2/k$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give (1). Thus all orders can be retained at any positive disorder on a fixed support box. Taking $L=O(\log t)$ in the strong-disorder range makes this error superexponentially small in $t$ while \nref{s-cesaro} step $\langle1\rangle2$ controls the discarded exterior by choosing a sufficiently large coefficient of $\log t$.
+\step{1}{2} Part (b): the corollary.
+\pf The independent referee confirmed the report's earlier claim (3), that is \nref{e-count} (1), the finite-degree variant at $12$, and the section 8.3 Ces\`aro count \nref{e-cesaro} (1)--(3), including its constants. Indeed the window is twice the Ces\`aro average to $2T$ minus that to $T$, and the instantaneous bound decreases on the window. Hence (2) in the range of \nref{s-cesaro} (1). One can use the finite-degree count for $\sigma/J\ge17.40$ and the all-order count for $\sigma/J\ge21$. For $12\le\sigma/J<17.40$ the reviewed qualitative window limit still holds.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Part (a) gives no signed full-lattice extension estimate at the benchmark cell $\sigma=2.309J$. The corollary (b) alone invokes the prior cone-extension theorem of \nref{e-count}; the static weights, their spatial remainder and the bridge asymptotics of the other nodes of this report are independent of it. For $12\le\sigma/J<17.40$ only the qualitative window limit holds.
+\end{remark}
+\begin{remark}
+\emph{Transcription.} The report writes ``on $v\le s<v+1/8$'' without defining $s$; the node writes $s=\sum_iu_i^+$ as in \nref{e-cone}, which is how the referee uses it (``the positive and negative residence differences each sum to $s$'', REVIEW2 line 106). The report cites its earlier report only as ``REPORT.md (3)'', ``the finite-degree variant at 12'' and ``\S8.3''; the node maps these to \nref{e-count} (1), the finite-degree variant of \nref{e-count} and \nref{e-cesaro} by the display table of the earlier report. The phrase ``the finite-degree variant at $12$'' is not mapped to a display number (the table of \texttt{rename/e.md} gives \nref{e-count} (3) for the finite-degree bound, but the report does not say that it means that display).
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's reading of (a): the word count is at most $4^{m+n}$ in the sum over targets; summing orders gives $\ee^{8Jt(2v-3/4)}\le\ee^{16Jtv}$; the positive and negative residence differences each sum to $s$, so on at most $k$ sites Cauchy--Schwarz gives $\norm u^2\ge4s^2/k$; with $k=O(\log^2t)$ the negative exponent grows faster than linearly in $t$, so the entire shell sum obeys the stated superexponential conclusion (REVIEW2 line 106). No computation is attached to this node.
+\end{remark}

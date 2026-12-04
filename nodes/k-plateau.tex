@@ -1,0 +1,47 @@
+\nodehead{k-plateau}{Atomic mass of a landing in an interval and plateau bound of order one over distance}{accepted}{\nref{k-fermi-element}, \nref{s-energy}, \nref{h-bands}, \nref{s-remainder}, dictionary}
+\units{$\sigma$-units: dimensionless energies, $I\subset\R$ an interval of $\widetilde H$-energies}
+\provenance{REPORT8, \S3 steps 5 and 6 (lines 72 to 82), displays (5), (6); one page (line 19)}{REVIEW8 table row ``\S3.5--6, atomic band bound (5) and removal of the plateau logarithm (6)'': ``Correct as written''; \S2 steps 5 and 6 (lines 60 to 64)}{closed-form evaluation by the referee at $d=100$, $\mathcal E=4$, $K=12$: $0.03431245672\ldots$; no simulation}
+\begin{statement}
+Use Gaussian disorder, $h=J/\sigma>0$, $M=1/\sqrt{2\pi}$, dimensionless energies, a site $x\ne o$ with $d=\abs{x-o}_\infty$, and $\hat\varkappa=\hat\varkappa_d=h/\sqrt{n_{\mathrm{even}}n_{\mathrm{odd}}}$ as in \nref{k-fermi-element}. For a Borel set $I$ put $\Pi_I(x,o)=\E\sum_{E_i\in I}\abs{\Sp_{\{E_i\}}(x,o)}^2$, the sum over the distinct eigenvalues of $\widetilde H$ in $I$.
+
+(a) For every bounded interval $I$ and every $d\ge1$,
+\[
+ \Pi_I(x,o)\le\abs I\,\hat\varkappa/2. \tag{1}
+\]
+No pure-point assumption is made. A fixed deterministic energy carries zero expected atomic mass.
+
+(b) Let $(\mathcal E,\mathcal Q_0)$ be either $(5+12h,\;4/(.96\cdot12^{3/4}))$, where $\mathcal Q_0<1$ (the all-disorder choice; the value of $\mathcal Q_0$ is $0.6462533743\ldots$ in REPORT2 \S7), or, at the benchmark $\sigma=2.309J$, $(4,\,0.854834)$. Assume the tail-band estimate that for every bounded interval $I$ contained in $\{\abs E\ge\mathcal E\}$ the expected atomic mass of the landing $x$ at distance $d$ satisfies $\Pi_I(x,o)\le\abs I\,M\,\mathcal Q_0^d/(1-\mathcal Q_0)$ (the cavity walk sum starts at length $d$, \nref{s-energy}, \nref{h-bands}). Then for every $K\ge\mathcal E$
+\[
+ \Pi_{xo}\le\mathcal E\,\hat\varkappa+2(K-\mathcal E)\,M\,\frac{\mathcal Q_0^d}{1-\mathcal Q_0}+2\,\ee^{-(K-4h)^2/2}. \tag{2}
+\]
+Choosing $K=\mathcal E+d$ gives $\Pi_{xo}=O_h(1/d)$. At the benchmark with $\mathcal E=4$, $\mathcal Q_0=0.854834$, $K=12$ and $d=100$, $\Pi_{xo}<0.03432$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\step{2}{1} $\Pi_I(x,o)=\lim_{\eta\downarrow0}\int_I(\eta/\pi)\,\E\abs{G_{xo}(E+\ii\eta)}^2\,\dd E$.
+\pf Integrate the positive Abel density $\eta\E\abs{G_{xo}}^2/\pi$ over $I$ at positive height. In the product of the finite-variation cross spectral measure of $x$ and $o$ with its conjugate, the integrated two-pole kernel has modulus at most one by Cauchy--Schwarz and the unit integral of a Poisson kernel. For distinct spectral points, split into disjoint neighbourhoods of the poles and their complement: on the neighbourhood of one pole the Poisson mass of the other tends to zero, and on the complement both do. At equal points the limit is the indicator of $I$, away from the endpoints of $I$, which carry zero local spectral mass by averaging (a deterministic energy has zero expected atomic mass). Dominated convergence over the spectral measures and then over disorder gives the claim (the disjoint-pole argument of REPORT2 \S7), with the full degenerate projections.
+\step{2}{2} The bound.
+\pf By \nref{k-fermi-element} (1) with $\varkappa_\ast=\hat\varkappa$ and $\hat\varkappa/\sqrt{\hat\varkappa^2+\eta^2}\le1$, $(\eta/\pi)\E\abs{G_{xo}}^2\le\pi M^2\hat\varkappa^2/\sqrt{\hat\varkappa^2+\eta^2}$ for every $E$; integrating over $I$ and letting $\eta\downarrow0$ gives $\abs I\pi M^2\hat\varkappa=\abs I\hat\varkappa/2$ since $\pi M^2=1/2$. The full resolvent, including the lattice between the endpoints, enters (1) of \nref{k-fermi-element}.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} Part (b).
+\step{2}{1} Split $\R$ at $\pm\mathcal E$ and $\pm K$: $\Pi_{xo}=\Pi_{[-\mathcal E,\mathcal E]}+\Pi_{[\mathcal E,K]}+\Pi_{[-K,-\mathcal E]}+\Pi_{\{\abs E>K\}}$, with the endpoints having zero mass.
+\pf The atomic mass $\Pi_{xo}$ is the sum over all eigenvalues, and the energy line is the disjoint union of these sets up to the endpoints.
+\step{2}{2} $\Pi_{[-\mathcal E,\mathcal E]}\le\mathcal E\,\hat\varkappa$.
+\pf The central interval has length $2\mathcal E$; apply (1).
+\step{2}{3} $\Pi_{[\mathcal E,K]}+\Pi_{[-K,-\mathcal E]}\le2(K-\mathcal E)M\mathcal Q_0^d/(1-\mathcal Q_0)$.
+\pf Each of the two bounded tail intervals has length $K-\mathcal E$ and lies in $\{\abs E\ge\mathcal E\}$ in either tail; apply the tail-band estimate to each.
+\step{2}{4} $\Pi_{\{\abs E>K\}}\le2\ee^{-(K-4h)^2/2}$.
+\pf Beyond $K$, Parseval bounds the atomic mass of the fixed landing by the full root spectral mass there, which is bounded by $2\ee^{-(K-4h)^2/2}$ for $K>4h$ by the heat-kernel/Chernoff estimate of \nref{s-remainder}, uniformly in the volume. The condition $K>4h$ holds since $K\ge\mathcal E>4h$ for either choice of $\mathcal E$ in its stated regime.
+\qedstep{2}
+\pf Adding steps $\langle2\rangle2$ to $\langle2\rangle4$ gives (2).
+\step{1}{3} The order $O_h(1/d)$.
+\pf For $K=\mathcal E+d$ the second and third terms of (2) decay faster than $1/d$, and $\hat\varkappa=O(h/d)$.
+\step{1}{4} The benchmark value.
+\pf With $\mathcal E=4$, $\mathcal Q_0=0.854834$, $K=12$, $d=100$ the right side of (2) equals $0.03431245672\ldots<0.03432$ (closed form, referee).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} A fixed deterministic energy carries zero expected atomic mass, and a randomly selected eigenvalue has expected squared matrix element at most the entire atomic sum $\Pi_{xo}$; (1) is a bound on the sum over a whole interval. Part (a) is the interval consequence of the positive-height estimate of \nref{c-resolution} and the Abel identity (REPORT2 \S7). Part (b) combines the cut estimate with a genuinely spatial high-energy input, the cavity tail-band estimate of \nref{s-energy} and \nref{h-bands}; the referee derives the factor $M\abs I\mathcal Q^d/(1-\mathcal Q)$ directly from the positive-height cavity vector (REVIEW8 line 62), with $Q=4h^s/k_{\mathrm{tail}}$ and no separate $1/k_{\mathrm{tail}}$, and records that for the benchmark choice $\mathcal Q_0=0.854834$ is safe because \nref{h-bands} certifies $Q\le0.8548335$ there with $\mathcal E=4$. The estimate (2) improves the $O_h(\sqrt{\log d}/d)$ bound of \nref{c-plateau} by replacing the central energy cutoff growing with $d$ by a fixed one. It gives no improvement of the distance \emph{power} $1/d$ and no new interval for the benchmark escape plateau, which remains the interval of REPORT4, $[1.10\cdot10^{-15},0.99999750]$ at $\sigma=2.309J$ (restated, not derived here).
+\end{remark}

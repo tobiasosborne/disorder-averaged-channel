@@ -1,0 +1,1117 @@
+                                                         Stochastic Integral Representation for the Dynamics of Disordered Systems
+                                                                                         Ivana Kurečić1 and Tobias J. Osborne2
+                                                               1
+                                                                 Max Planck Institute of Quantum Optics, Hans-Kopfermann-Str. 1, 85748 Garching, Germany
+                                                         2
+                                                             Institut für Theoretische Physik, Leibniz Universität Hannover, Appelstr. 2, 30167 Hannover, Germany
+
+                                                            The dynamics of interacting quantum systems in the presence of disorder is studied and an exact rep-
+                                                         resentation for disorder-averaged quantities via Itô stochastic calculus is obtained. The stochastic integral
+                                                         representation affords many advantages, including amenability to analytic approximation, applicability to
+                                                         interacting systems, and compatibility with existing tensor network methods. The integral may be ex-
+                                                         panded to produce a series of approximations, the first of which already includes all diffusive corrections
+                                                         and, further, is manifestly completely positive. The addition of fluctuations leads to a convergent series
+                                                         of systematic corrections. As examples, expressions for the density of states, spectral form factor, and
+                                                         out-of-time-order correlators for the Anderson model are obtained.
+arXiv:1809.04341v1 [quant-ph] 12 Sep 2018
+
+
+
+
+                                               Since Anderson’s disovery of the localisation phe-                 averaged propagator of an arbitrary quantum system. The
+                                            nomenon [1], quantum systems in the presence of disor-                derivation of this representation is reminiscent, in parts, of
+                                            der have attracted considerable interest. The localisation            field-theoretic approaches to disordered systems and also
+                                            phenomenon is a result of quantum coherent effects, thus              separately to recent calculations [22, 23] of Prosen and
+                                            presenting many challenges and exhibiting rich physics.               coworkers. However, there are crucial differences. For ex-
+                                            During the past 60 years there has been excellent progress            ample, there is no mapping to the nonlinear sigma model.
+                                            in the study of disordered systems in the single-particle             Also, the representation is provably exact and not an ap-
+                                            regime, culminating in a solid understanding of these phys-           proximation. We exploit the integral to produce a series
+                                            ical phenomena (see, e.g., the recent review [2]). These ad-          of approximations, the first of which already includes all
+                                            vances are the result of several powerful techniques which            diffusive corrections and, further, is manifestly the result
+                                            have been developed to quantitatively study disordered sys-           of a completely positive evolution, thus conserving proba-
+                                            tems, including numerical methods [3], the renormalisa-               bilities. The addition of fluctuations leads to a convergent
+                                            tion group [4], and field-theoretic methods [5] such as the           series of systematic corrections. Using this expansion we
+                                            replica trick [6, 7], the supersymmetric method [8, 9], and           compute the density of states and out-of-time-order corre-
+                                            the Keldysh formalism [10–12].                                        lations for the Anderson model.
+                                               With the recent discovery of the intriguing phenomenon                Disordered quantum systems, Brownian motions, and
+                                            of many body localisation (MBL) [13] (see also the recent             stochastic calculus.—Here we introduce the systems un-
+                                            reviews [14–17]), renewed interest in disordered systems              der consideration and give a brief notational summary of
+                                            has emerged. As a collective many particle effect, MBL                stochastic calculus. We consider quantum systems with a
+                                            is proportionally more challenging to study than its single-          Hamiltonian of the form
+                                            particle counterpart. The most progress in this field has                                              X m
+
+                                            come from perturbation theory and direct numerical sim-                                H(x) = H0 +          xj Dj ,              (1)
+                                            ulation via Monte Carlo sampling. In general, these tech-                                                  j=1
+                                            niques are limited either to weak disorder or finite system           where H0 is a fixed Hamiltonian (typically a kinetic energy
+                                            sizes (of the order of 20 spins), and few samples. Ex-                term), Dj represent disordered terms (e.g., a local mag-
+                                            ploiting the most powerful field-theoretic approaches to              netic field or potential energy terms), and xj are random
+                                            study the strongly interacting quantum spin systems ex-               variables drawn from the Gaussian distribution [24] with
+                                            hibiting MBL appears to be a difficult task (for some recent          the probability density function
+                                            progress, see [18]).
+                                                                                                                                                             2
+                                                                                                                                                       − x
+                                               Some intriguing new directions — emerging from holo-                                                e 2γ 2
+                                            graphic arguments in high energy physics [19] — are also                                      gγ (x) ≡ √      ,
+                                                                                                                                                     2πγ
+                                            being explored in the study of the complex dynamics of
+                                            quantum systems such as the Anderson model [20]. Here a               where γ is its standard deviation. This class of models is
+                                            central role is played by out-of-time-order correlation func-         sufficiently general to describe a diverse variety of models
+                                            tions (OTOCs) [21] as signatures of quantum chaos. The                from single impurity models, the Anderson model in arbi-
+                                            behaviour of OTOCs for complex disordered systems is a                trary dimensions, as well as MBL systems. We illustrate
+                                            central goal in the study of new phases of disordered mat-            the results in terms of the one-dimensional Anderson tight-
+                                            ter.                                                                  binding model with periodic boundary conditions, where
+                                               Motivated by the twin challenges of MBL and calculat-                                      N
+                                                                                                                                          X
+                                            ing OTOCs for disordered systems, in this Letter we intro-                      H0 ≡ 2I −           |j + 1ihj| + |jihj + 1|,    (2)
+                                            duce a stochastic integral representation for the disorder-                                   j=1
+                                                                                                                                          2
+
+and Dj ≡ |jihj|. We study disorder-averaged dynamical             where the product is taken from right to left and δ(f (x)) =
+quantities, such as the disorder-averaged propagator:             δ(x2 − x1 ) · · · δ(xn − xn−1 ). The second step is to use the
+                                                                  identity
+                      S(t) = Ex [eitH ],                   (3)                                   Z ∞
+                                                                                              1
+whose Fourier transform yields the density of states (DOS),                           δ(x) ≡              eikx dk,                (9)
+                                                                                             2π −∞
+the density operator:
+                                                                  and to carry out the integral over the xj variables. This
+              ρ(t) = Ex [e−itH |ψ0 ihψ0 |eitH ],           (4)    leaves an integral over k1 , k2 , . . . , kn−1 :
+                                                                                     1
+                                                                                           Z        2 Pn
+spectral form factors:                                                                        − nγ            (kj−1 −kj )2 e
+                                                                     S(t) =             1    e    2       j=1             F (k) dk,
+                                                                             (2π)n− 2 γ
+                   Ex [| tr(e(−β−it)H )|2k ],              (5)                                                                   (10)
+and OTOCs:                                                        where we’ve introduced two additional k variables, k0 =
+                                                                  kn = 0, as well as the function
+                Ex [hA(0)B(t)C(0)D(t)i].                   (6)                               n
+                                                                                             Y
+These quantities are intimately interrelated (see, e.g., [25]),                     Fe (k) ≡    Fej (kj−1 − kj ),                (11)
+                                                                                                j=1
+and can all be calculated in terms of S(t) by taking tensor
+copies of the Hamiltonian [26].                                   where
+                                                                               Z ∞                     √n      2
+   We make use of stochastic calculus, but it is not at                              −       √1  x −i    2 γy
+                                                                                                                      it
+                                                                   Fej (y) =         e        2nγ j
+                                                                                                                     e n (A+xj B) dxj . (12)
+all necessary to be familiar with this formalism, as all                        −∞
+derivations can be understood with little more than a pass-       The third step is to expand the exponents of the operator ex-
+ing familiarity with Gaussian integrals and a tolerance
+                                                                  ponentials in Fe s, collect terms to O(1/n2 ), and then carry
+for lengthy derivations using discretisations [27]. At this
+                                                                  out the integrals over xj :
+stage it is sufficient to comment that a Brownian motion or                          Z Y n
+Wiener process Wt is characterised by the following four
+properties: (1) W0 = 0; (2) Wt is (almost surely) continu-                                  F (kj−1 − kj ) dµ,             (13)
+                                                                                         j=1
+ous; (3) Wt has independent increments; and (4) Wt − Ws
+is distributed according to the normal distribution with a        where
+mean of zero and variance t − s for 0 ≤ s ≤ t. We will                           it                  t2
+                                                                  F (y) ≡ I +       (A + iγ 2 nyB) − 2 (nγ 2 − n2 γ 4 y 2 )B 2
+also encounter stochastic differential equations (SDE) of                        n                  2n
+the form dy = f ds + g dW . At this stage, it is sufficient                                                               (14)
+to regard these as equations that, upon discretisation, define    and
+                                                                            s
+new random variables y in terms of W . For further details                      n(nγ 2 )n−1 − nγ2 2 kT Mk
+on stochastic calculus see, e.g., [28, 29].                          dµ ≡                  e              dk1 · · · dkn−1 ,            (15)
+                                                                                 (2π)n−1
+   A stochastic integral representation.— In this section we
+summarise the salient features of the derivation of our in-       with
+tegral representation, with an emphasis on the physical                       2 −1 0 0 · · · 0
+                                                                                                        
+foundations of the argument. As explained previously, for                  −1 2 −1 0 · · · 0
+Hamiltonians of the form (1), it is sufficient to restrict our      M=
+                                                                           
+                                                                              0 −1 2 −1                0 = 2I − Pn−1 . (16)
+attention to the study of the quantity                                      .                    . . .. 
+                                                                            ..                      . .
+                    S(t) ≡ Ex [eitH(x) ].                  (7)                0 ···           0 −1 2
+For simplicity, we focus on Hamiltonians of the form              In physical terms, µ is the (discretisation of the) equilib-
+H(x) = A + xB , where x is a single Gaussian-distributed          rium probability distribution for a free particle with the
+random variable, and A and B are N × N matrices. (The             Hamiltonian H = −∇2 , which is diffusively moving on
+extension to Hamiltonians of the form from Eq. (1) is             the interval [0, 1] with vanishing Dirichlet boundary condi-
+entirely straightforward and requires no additional tech-         tions.
+niques.) We derive our representation in four steps. The             By employing the approximation
+                                      itH                                                                      t2 2 2
+        is to break the propagator e     into n small pieces               F (y) ≈ e n (A+inγ (kj−1 −kj )B )− 2n γ B ,
+                                                                                       it       2
+first
+ step                                                                                                                    (17)
+   it
+        n
+ e n H , introduce n independent Gaussian-distributed             valid to O(1/n2 ), we have already arrived at an approxi-
+variables xj , j = 1, 2, . . . , n, and enforce equality via      mation of great utility in tensor-network simulations (this
+delta functions:                                                  will be the subject of a forthcoming paper):
+                                        n                                      n
+              1                                                                                                        √
+                  Z                                                        Z Y
+                       kxk2                                                               2             t2 2 2
+                     −                       it                                    it
+                                       Y
+  S(t) = √          e 2nγ 2 δ(f (x))       e n (A+xj B) dx,       S(t) ≈         e n A−tγ (kj−1 −kj )B− 2n γ B dµ+O(1/ n).
+              2πγ                      j=1                                     j=1
+                                                          (8)                                                                          (18)
+                                                                                                                             3
+
+The final step is to recognise the integral measure in the        The stochastic Dyson series:            diffusions and
+limit of n → ∞ as the path measure for the Brownian            fluctuations.—In this section we describe a Dyson se-
+bridge [28], which is a continuous-time stochastic process     ries procedure to develop the integral in a power series
+with the same conditional probability distribution as the      in the disorder parameter γ . This series has several
+Wiener process, but subject to the condition that at s = 0     extremely desirable features with the following physical
+and s = 1 it is pinned to 0, i.e., B1 = 0. The Brownian        interpretations. The first term in the series already ex-
+bridge is defined by                                           plicitly incorporates disorder corrections and describes a
+                                                               completely positive evolution with diffusive behaviour.
+                   zs = Ws − sWs=1 .                   (19)    The subsequent terms incorporate quantum fluctuation
+                                                               corrections around the diffusions. This solution exhibits
+Note that the increments of the Brownian bridge are not        excellent large t behaviour (in contrast to a direct Dyson
+independent. This allows us to take the continuum limit:       series approximation of the propagator followed by a
+                   Z     R1         R1                         disorder average).
+           S(t) = T e 0 K ds+γt 0 B dz dµ,           (20)         We focus, again for simplicity, on the simplified case
+                                                               H = A + xB , and make an expansion of the inte-
+where T is the time-ordering operation,                        gral Eq. (20) for S(t) in powers of the stochastic term
+                                                                  R1
+                                                               γt 0 B dz in the exponent. We do this by first defining
+                                γ 2 t2 2                       B(s) ≡ esK Be−sK and writing
+                  K = itA −           B ,              (21)
+                                  2                                                    Z       R1
+                                                                           e−K S(t) = T eγt 0 B(s) dz dµ(z).         (27)
+and the increment dz obeys the stochastic differential equa-
+tion:                                                          Expanding the exponential with a standard Dyson series
+                           z                                   leads to
+                dz = −         ds + dW.                 (22)
+                        1−s                                                         Z 1
+                                                                   −K
+                                                                  e S(t) = E I + γt      B(s) dz+
+It is important to note that Eq. (20) is an equality — this                                0
+formula is not an approximation. In this way we have ob-               2 2 Z 1Z 1
+                                                                      γ t
+                                                                                                                       
+tained a representation of the operator S via the operator                           T [B(s1 )B(s2 )] dz1 dz2 + · · · . (28)
+                                                                        2 0 0
+SDE:
+                                                               The next step is to employ the covariance of the Brownian
+               dS = itAS ds + γtBS dz.                 (23)    bridge, E[z(s)z(t)] = min{s(1 − t), t(1 − s)} = Cst ,
+                                                               from which we derive E[dz(s)dz(t)] = (δ(s−t)−1)dsdt,
+This representation may be subjected to a variety of solu-     so that, to O(γ 2 ), we have
+tion and approximation techniques, from direct sampling,                                  Z 1        Z s1
+moment expansions, and the Dyson series. These will all
+                                                                   e−K S(t) = I − γ 2 t2      ds1          ds2 B(s2 )B(s1 )+
+be the subject of future studies.                                                           0          0
+   By following the derivation described above we can im-                                            γ 2 t2 1
+                                                                                                           Z
+mediately write down the stochastic integral representation                                                    B(s)2 ds. (29)
+for Hamiltonians H of the form Eq. (1):                                                                 2 0
+             Z                                                 (We can compute higher-order terms using the classi-
+                    R1        Pm R 1
+                                                               cal Wick’s theorem, e.g., E[z(s1 )z(s2 )z(s3 )z(s4 )] =
+     S(t) = T e 0 K ds+γt j=1 0 Dj dzj dµ(z),          (24)
+                                                               Cs1 s2 Cs3 s4 + Cs1 s3 Cs2 s4 + Cs1 s4 Cs2 s3 . This will be the
+                                                               subject of a future paper.)
+where                                                              The expansion Eq. (29) admits a very pleasing physical
+                                                                                                                γ 2 t2 2
+                                    m
+                              γ 2 t2 X 2                       interpretation: the O(1) term S1 (t) = eitA− 2 B already
+               K = itH0 −             D ,              (25)    explicitly incorporates the effects of disorder in the form
+                                2 j=1 j                                                       γ 2 t2  2
+                                                               of diffusive corrections e− 2 B . When we apply this
+with                                                           technique to the disorder-averaged density operator ρ(t),
+                           zj                                  it leads to the expression
+                dzj = −       ds + dWj ,               (26)                          ρ(t) ≈ eL [ρ(0)],                    (30)
+                          1−s
+                                                               where
+and Wj are m independent Brownian motions.
+  An alternative derivation of our representation may be                                γ 2 t2
+                                                                 L(X) ≡ it[A, X] −             {B, X} + γ 2 t2 BXB (31)
+found by employing the Lie-Trotter formula eA+B ≈                                         2
+eA eB + O(k[A, B]k2 ) and an operator Hubbard-                 is a generator of Lindblad form, meaning that the evolution
+Stratonovich transformation.                                   eL is completely positive, hence physical.
+                                                                                                                                          4
+
+     1                                                                       1
+
+   0.8                                                                    0.8
+
+   0.6
+                                                                          0.6
+   0.4
+                                                                          0.4
+   0.2
+
+                                                                          0.2
+     0
+
+  -0.2                                                                       0
+         0          1         2          3           4           5               0              1    2          3          4          5
+
+FIG. 1. The quantity X(t) ≡ N       1
+                                      E[tr(eitH )] for the Anderson     FIG. 2. The spectral form factor N12 E[| tr(eitH )|2 ] for the An-
+model on 30 sites (the x axis is time in units where ~ = 1). (It        derson model on 30 sites (the x axis is time in units where
+turns out that the results for 30 sites are already indistinguishable   ~ = 1). Again, the results for 30 sites are indistinguishable
+from the N = ∞ limit.) Shown black is the result of numerical           from the N = ∞ limit. Shown black is the result of numer-
+sampling with 100 samples. Shown blue is X(t) = X0 (t) +                ical sampling with 100 samples. Shown blue is the zeroth or-
+X2 (t), the second order result calculated via the stochastic Dyson     der diffusion-corrected term from the stochastic Dyson series.
+series Eq. (34).                                                        Shown for comparison, in grey, is the zeroth order result from or-
+                                                                        dinary time-dependent perturbation theory. Note that the zeroth-
+                                                                        order stochastic Dyson series result already incorporates the de-
+   Because the diffusive solution generically supplies an               phasing decay resulting from the disorder average.
+exponential suppression in t, we see that all the sub-
+sequence fluctuation corrections are exponentially sup-                      PN              2πi
+                                                                        √1                    N kl
+                                                                                            |ki, which have the corresponding eigen-
+pressed. Further, one can argue that the resulting series                N           k=1 e
+                                                                                                                         2 2
+in O(γ) is actually convergent, in contrast to some field-              values: ωl = i 2 − 2 cos 2π          l t − γ 2t . Using these
+                                                                                                               
+                                                                                                          N
+theoretic approaches.                                                   observations we have (see the supplementary material), in
+   Application 1: the density of states for the Anderson                the limit N → ∞:
+model.—Here we detail the calculations for the Anderson                                                    γ 2 t2 sin(2t)
+model. We focus on the quantity                                                          (ii) = γ 2 te2it− 2              .            (36)
+                                                                                                                     4
+                            1                                           Similarly, to second order in γ , we find:
+                    X(t) ≡    E[tr(eitH(x) )],        (32)
+                           N                                                             2 2
+                                                                                              
+                                                                                                      γ 2 t2
+                                                                                                             
+                                                                                                                             γ2t
+                                                                                                                                        
+                                                                                   2it− γ 2t
+whose Fourier transform directly yields the density of                  X(t) = e                 1+              J0 (2t) −       sin(2t) .
+                                                                                                        2                     4
+states. Following the previous section, we develop a Dyson                                                                             (37)
+series for this representation in powers of γ :                         Taking the Fourier transform of this solution gives us the
+             X(t) = X0 (t) + X1 (t) + X2 (t) + · · · ,          (33)    density of states (this is calculated in the Supplementary
+                                                                        material). We see that the diffusion correction gives a sim-
+where                                                                   ple convolution of the DOS for the tight-binding model
+                   1                    γ 2 t2                          with a Gaussian of width γ . The second-order corrections
+      X0 (t) =       tr(eK ) −→ e2it− 2 J0 (2t),         (34)
+                   N         N →∞                                       incorporate the effects of level repulsion. We depict the
+                                                                        quantity X(t), calculated to second order, in Fig. 1 instead
+J0 (t) is the Bessel function of the first kind, K ≡ itT −
+γ 2 t2                                                                  of the DOS as it is easier to see the difference between the
+  2
+       I, X1 (t) = 0, and X2 (t) is a complicated expression.           numerical solution and the approximation in the temporal
+We can express X2 (t) as a sum of two integrals, (i) + (ii),            domain.
+                 2 2
+where (i) = γ 2t X0 (t) and                                               Application 2: spectral form factors and out-of-time-
+                                                                        order correlation functions.—Here we approximate the
+                     N Z
+                  1 X 1
+                              Z s1
+                                                                        k = 1 spectral form factor Eq. (5) and the OTOC Eq. (6)
+  (ii) = γ 2 t2           ds1      ds2 hj|e(1−s1 +s2 )K |ji×            for the Anderson model. This is expedited by noting that
+                  N j=1 0      0
+                                                                        the spectral form factor may be calculated from S(2) (t),
+                                          hj|e(s1 −s2 )K |ji. (35)      the average propagator for two copies of the Hamiltonian,
+                                                                        H(2) = H1 ⊗ I2 − I1 ⊗ H2 . The OTOC is equal to
+To go further we must diagonalise K . This is achieved                                                                          
+upon introducing the eigenvectors of K , |Wl i ≡                                  tr A ⊗ B ⊗ C ⊗ DS(4) (t)SWAP1234 ,                   (38)
+                                                                                                                                        5
+
+where S(4) (t) is the average propagator for four copies of                 International School of Physics “Enrico Fermi”, Vol. 151
+the Hamiltonian, H(4) = H1 ⊗ I234 − I1 ⊗H2 ⊗ I34 + I12 ⊗                    (IOS Press, The Netherlands, 2003).
+H3 ⊗ I4 − I123 ⊗ H4 , and SWAP1234 is the unitary permuta-              [7] I. V. Lerner, B. L. Althsuler, V. I. Fal’ko, and T. Gia-
+tion that cycles the four copies. We can now directly apply                 marchi, eds., Strongly Correlated Fermions and Bosons in
+the integral representation to both S(2) (t) and S(4) (t) and               Low-Dimensional Disordered Systems, Nato Science Series
+                                                                            II: (Springer, The Netherlands, 2002).
+derive the diffusion approximations:
+                                                                        [8] K. Efetov, Supersymmetry in disorder and chaos (Cam-
+                                  γ 2 t2 P N                                bridge University Press, Cambridge, 1997).
+                                               (Dj )2(2k)
+         S(2k) (t) = eit(H0 )(2k) − 2      j=1              .   (39)
+                                                                        [9] M. R. Zirnbauer, J. Phys. A 29, 7113 (1996).
+Choosing the initial local perturbation to be A = C =                  [10] A. Kamenev and A. Levchenko, Adv. Phys. 58, 197 (2009).
+|1ih1| and the observation site to be B = D = |`ih`|                   [11] A. Kamenev and A. Andreev, Phys. Rev. B 60, 2218 (1999).
+yields                                                                 [12] A. Kamenev, Field Theory of Non-Equilibrium Systems, 1st
+                                                                            ed. (Cambridge University Press, New York, 2011).
+                    h0`0`|S(4) (t)|`0`0i                        (40)   [13] D. M. Basko, I. L. Aleiner, and B. L. Altshuler, Ann. Phys.
+                                                                            321, 1126 (2006).
+for the OTOC. We have depicted the spectral form factor in             [14] F. Alet and N. Laflorencie, (2018), arXiv:1711.03145.
+Fig 2. The OTOC is numerically more intensive and will                 [15] R. Nandkishore and D. A. Huse, Ann. Rev. Conden. Ma. P.
+be the subject of a forthcoming study.                                      6, 15 (2015).
+   Conclusions and further directions.—In this Letter we               [16] E. Altman and R. Vosk, Ann. Rev. Conden. Ma. P. 6, 383
+have introduced an exact representation for the disorder-                   (2015).
+averaged propagator of a quantum system in terms of a                  [17] D. A. Abanin and Z. Papić, Ann. Phys. 529, 1700169
+stochastic integral over a time-ordered operator expression                 (2017).
+which involves a Lindblad generator and a temporally ran-              [18] Y. Liao, A. Levchenko, and M. S. Foster, Ann. Phys. 386,
+dom external field, with the path measure given by the                      97 (2017), arXiv:1706.07066.
+Brownian bridge. This expression was then expanded in                  [19] A.      Kitaev,   “Alexei      Kitaev:        2015      Break-
+                                                                            through Prize Fundamental Physics Symposium,”
+a stochastic Dyson series to yield a power series in the dis-
+                                                                            Https://www.youtube.com/watch?v=OQ9qN8j7EZI.
+order parameter whose O(1) term explicitly includes dif-               [20] B. Swingle and D. Chowdhury, Phys. Rev. B 95 (2017),
+fusive disorder effects. Fluctuations around the diffusive                  arXiv:1608.03280.
+solution arise from the higher-order terms. The representa-            [21] A. I. Larkin and Y. N. Ovchinnikov, Sov. Phys. JETP 28,
+tion was exploited to calculate the density of states, spectral             1200 (1969).
+form factor, and OTOC for the Anderson model. Much fur-                [22] P. Kos, M. Ljubotina, and T. Prosen, Phys. Rev. X 8, 021062
+ther work remains to be done, including investigating the                   (2018) .
+higher-order corrections, applying tensor-network numeri-              [23] B. Bertini, P. Kos,            and T. Prosen,          (2018),
+cal methods, studying moments, and applications to MBL.                     arXiv:1805.00931.
+This will be the subject of several future papers.                     [24] The restriction to a Gaussian-distributed disorder is not fun-
+                                                                            damental and the techniques developed here are easily gen-
+   Acknowledgments.—This work was supported by the
+                                                                            eralised to any divisible disorder distribution.
+DFG through SFB 1227 (DQ-mat), the RTG 1991, and the                   [25] J. Cotler, N. Hunter-Jones, J. Liu, and B. Yoshida, J. High
+Max Planck Society through the IMPRS-QST.                                   Energy Phys. 2017, 48 (2017).
+                                                                       [26] For example, we can calculate ρ(t) from S2 (t) =
+                                                                                              T
+                                                                            Ex [eit(H⊗I−I⊗H ) ].
+                                                                       [27] The elementary derivation via Gaussian integrals of the
+                                                                            main representation is carried out in the supplementary ma-
+ [1] P. W. Anderson, Phys. Rev. 109, 1492 (1958).
+                                                                            terial.
+ [2] A. Lagendijk, B. van Tiggelen, and D. S. Wiersma, Phys.
+                                                                       [28] B. Øksendal, Stochastic Differential Equations, sixth ed.,
+     Today 62, 24 (2009).
+                                                                            Universitext (Springer-Verlag, Berlin, 2003).
+ [3] O. Schenk, M. Bollhöfer, and R. Römer, SIAM Rev. 50, 91
+                                                                       [29] C. W. Gardiner, Handbook of Stochastic Methods: For
+     (2008).
+                                                                            Physics, Chemistry and the Natural Sciences, 2nd ed.,
+ [4] E. Abrahams, P. W. Anderson, D. C. Licciardello, and T. V.
+                                                                            Springer Series in Synergetics No. 13 (Springer-Verlag,
+     Ramakrishnan, Phys. Rev. Lett. 42, 673 (1979).
+                                                                            Berlin, 1997).
+ [5] F. Wegner, Z. Phys. B Con. Mat. 35, 207 (1979).
+ [6] B. Altshuler, V. Tognetti, and A. Tagliacozzo, eds., Quan-
+     tum Phenomena in Mesoscopic Systems, Proceedings of the
+                                                                                                                                                                  6
+
+                                                          SUPPLEMENTARY MATERIAL
+
+                DISORDER AVERAGE OF THE PROPAGATOR FOR AN ARBITRARY IMPURITY MODEL
+
+  In this section we exemplify the general method employed to obtain disorder averages of dynamical processes for
+disordered systems. The prototype system we consider has a Hamiltonian of the type
+                                                                     H(x) = A + xB,                                                                             (41)
+where A and B are D×D matrices and x ∈ R. The parameter x is chosen randomly according to the Gaussian distribution
+                                                                                            2
+                                                                                      − x
+                                                                               e 2γ 2
+                                                                      gγ (x) ≡ √      ,                                                                         (42)
+                                                                                 2πγ
+with variance γ 2 .
+  We want to be able to calculate disorder averages of all kinds of things. To begin, we’ll focus on a simple nontrivial
+case, namely the disorder-averaged propagator:
+                                                    Z
+                                            Sγ (t) ≡ gγ (x)eit(A+xB) dx.                                           (43)
+
+This is, generally, hard to do. One approach to take is to sample x many times and form the empirical average. This works
+well enough for this example, but scales badly as we reach bigger systems. Also, the large-time limit is noisy.
+  We are going to need to complete the square numerous times. To this end, we record the following formula:
+                                                                           2
+                                                             √                   β2
+                                                            
+                                             2                         β
+                                       − αx + βx = −           αx − √         +     .                                (44)
+                                                                     2 α         4α
+   Before we describe our approach we will evaluate Sγ (t) in the case where [A, B] = 0, as this is rather instructive; we
+find
+                                                                                          γ 2 t2   2
+                                                                   Sγ (t) = eitA e− 2 B .                                                                       (45)
+  The first step is to break up the evolution into small pieces:
+                                                     Z          it   n
+                                            Sγ (t) ≡ gγ (x) e n (A+xB) dx.                                                                                      (46)
+
+The next step is to introduce n independent variables x1 , x2 , . . . , xn and enforce equality via delta functions:
+                                                                                       n
+                                                                                                      !
+                                   x2            x2
+                        1
+                            Z
+                                    1
+                                − 2nγ          −  n                                   Y     it
+          Sγ (t) = √           e      2
+                                        · · · e 2nγ 2 δ(x2 − x1 ) · · · δ(xn − xn−1 )     e n (A+xj B) dx1 · · · dxn .                                          (47)
+                        2πγ                                                           j=1
+
+We eliminate the delta functions by employing the formula
+                                                                                    Z ∞
+                                                                                1
+                                                              δ(x) ≡                      eikx dk,                                                              (48)
+                                                                               2π   −∞
+
+and find:
+                                                                                                    n
+                                                                                                                           !
+              1       1
+                                Z
+                                        kxk2
+                                    − 2nγ 2                                                                   it
+                                                                                                    Y
+                                                   ik1 (x2 −x1 )          ikn−1 (xn −xn−1 )                   n (A+xj B)
+  Sγ (t) =      n−1
+                    √               e          e                   ···e                                   e                    dx1 · · · dxn dk1 · · · dkn−1 . (49)
+           (2π)      2πγ                                                                            j=1
+
+Introducing two auxiliary variables, k0 = kn = 0, we find:
+                                                                                                   n
+                                                                                                                          !
+               1        1
+                             Z
+                                    kxk2
+                                  − 2nγ 2 ix1 (k0 −k1 )                                                      it
+                                                                                                   Y
+   Sγ (t) =          √          e        e              · · · eixn (kn−1 −kn )                           e   n (A+xj B)       dx1 · · · dxn dk1 · · · dkn−1 .   (50)
+            (2π)n−1 2πγ                                                                            j=1
+
+Consider the expression
+                                                                          x2
+                                                                           j
+                                                                     −
+                                                                    e 2nγ 2 eixj (kj−1 −kj ) .                                                                  (51)
+                                                                                                                                                                   7
+
+In the exponent we use:
+                                                               1
+                                                       α=           ,                 and β = i(kj−1 − kj ).                                                     (52)
+                                                              2nγ 2
+Complete the square to reexpress it as:
+                                    x2
+                                                                                              √n                    2
+                                                                                                                                nγ 2
+                                    j
+                                                                         −       √1  x −i        2 γ(kj−1 −kj )
+                                − 2nγ                                                                                                           2
+                                           ixj (kj−1 −kj )
+                               e      2
+                                          e                      =e               2nγ j
+                                                                                                                          e− 2 (kj−1 −kj ) .                     (53)
+Substitute this value into Sγ (t):
+                                                                                                         n
+                                                                                                                                         !
+                             1       1
+                                                         Z            2 Pn
+                                                                 − nγ                   2                Y
+                 Sγ (t) =          √                         e      2    j=1 (kj−1 −kj )                       Fej (kj−1 − kj )              dk1 · · · dkn−1 ,   (54)
+                          (2π) n−1
+                                    2πγ                                                                  j=1
+
+where
+                                                             Z ∞                               √n                       2
+                                                                             −       √1  x −i        2 γ(kj−1 −kj )
+                                                                                                                               it
+                               Fej (kj−1 − kj ) =                        e            2nγ j
+                                                                                                                              e n (A+xj B) dxj .                 (55)
+                                                                 −∞
+
+ We turn to the calculation of the Fe operators. We expand the values in powers of 1/n and retain only the terms to
+O(n−1 ):
+                                            Z ∞                                2
+
+                                                 e 2nγ 2 ( j
+                                                  − 1     x −inγ 2 (kj−1 −kj ))    it
+                          Fj (kj−1 − kj ) =
+                          e                                                      e n (A+xj B) dxj .            (56)
+                                                                  −∞
+
+Then we introduce
+                                                                         κj ≡ n(kj−1 − kj ),                                                                     (57)
+(this will later become − dW
+                           ds
+                              ), so that
+                                                                         Z ∞                                   2
+
+                                                                                     e 2nγ 2 ( j
+                                                                                       −   1
+                                                                                                x −iγ 2 κj )        it
+                                        Fej (kj−1 − kj ) =                                                         e n (A+xj B) dxj .                            (58)
+                                                                             −∞
+
+The next step is to expand the exponential in its powers:
+                               Z ∞
+                                                                              t2
+                                                                                                 
+                                          1
+                                      − 2nγ 2 (xj −iγ κj )
+                                                     2    2
+                                                                it                        2
+            Fj (kj−1 − kj ) ≈
+            e                       e                        I + (A + xj B) − 2 (A + xj B) + · · · dxj .                                                         (59)
+                                −∞                              n            2n
+The O(1) term is
+                                   Z ∞                                       2
+                                                                                               Z ∞                                  √
+                                                        2 (xj −iγ κj )
+                                                                 2
+                                                      1
+                                                  − 2nγ                                                −   1
+                                                                                                               x2
+                                              e                                  dxj =                e 2nγ 2 j dxj =                   2πnγ.                    (60)
+                                     −∞                                                        −∞
+
+  The first-order contribution is calculated using
+                   Z ∞                           2
+                                                         Z ∞                                       √
+                                   2 (xj −iγ κj )
+                                            2
+                                 1
+                             − 2nγ                                           − 1 x2
+                         xj e                      dxj =     (xj + iγ 2 κj )e 2nγ 2 j dxj = iγ 2 κj 2πnγ.                                                        (61)
+                     −∞                                                          −∞
+
+Thus, we find:
+                                                                                                           it √
+                               Z ∞
+                          it                                         2
+
+                                         e 2nγ 2 ( j
+                                          −       1
+                                                      x −iγ 2 κj )
+                                                                                                                2πnγ A + iγ 2 κj B .
+                                                                                                                                  
+                                                                         (A + xj B) dxj =                                                                        (62)
+                          n        −∞                                                                      n
+  The second-order contribution may be calculated using
+   Z ∞                            2
+                                          Z ∞                                  Z ∞                             √
+         x2j e 2nγ 2 ( j
+              − 1     x −iγ 2 κj )                              − 1 x2                   − 1 x2
+                                    dxj =     (xj + iγ 2 κj )2 e 2nγ 2 j dxj =      x2j e 2nγ 2 j dxj − γ 4 κ2j 2πnγ
+     −∞                                    −∞                                   −∞                                                                               (63)
+                                                                                                √
+                                                                             = (nγ 2 − γ 4 κ2j ) 2πnγ.
+Then we calculate
+        Z ∞                                                Z ∞
+    t2                            2
+                                                        t2                           2
+
+             e 2nγ 2 ( j
+                      x −iγ 2 κj )
+                                                               e 2nγ 2 ( j
+              − 1                                               − 1     x −iγ 2 κj )
+ − 2                                (A + xj B)2 dxj = − 2                              (A2 + 2xj {A, B} + x2j B 2 ) dxj (64)
+   2n −∞                                               2n −∞
+                                                                                                                         8
+
+and find that only the x2j B 2 term is of the order of t/n:
+                       t2
+                            Z ∞                        2
+                                                                             t2                     √
+                                  e 2nγ 2 ( j
+                                   − 1     x −iγ 2 κj )
+                    − 2                                  (A + xj B)2 dxj = − 2 B 2 (nγ 2 − γ 4 κ2j ) 2πnγ.            (65)
+                      2n −∞                                                 2n
+  Putting this all together, we find:
+                            √        
+                                             it     2              t2  2   2 4            2  2
+                                                                                               
+        Fej (kj−1 − kj ) ≈     2πnγ I + (A + iγ n(kj−1 − kj )B) − 2 (nγ − n γ (kj−1 − kj ) )B .                       (66)
+                                             n                    2n
+                                                 √
+  It is convenient to take out the overall factor 2πnγ and define
+                                                                       Fej (kj−1 − kj )
+                                                 Fj (kj−1 − kj ) =          √           .                             (67)
+                                                                              2πnγ
+  Now that we have the formula for the F and Fe operators, we can put together the normalisations and we find:
+                                                                           n
+                                                                                             !
+                      1       1
+                                             Z
+                                                   nγ 2 Pn              2
+                                         2 n
+                                                                          Y
+                                                 −          (k    −k  )
+         Sγ (t) =          √      (2πnγ ) 2 e 2 j=1           j−1   j
+                                                                              Fj (kj−1 − kj ) dk1 · · · dkn−1 .       (68)
+                  (2π)n−1 2πγ                                             j=1
+
+Let’s work out the normalisation required to make the integral over the k s a probability measure. To this end we write the
+exponent in matrix form:
+                                                  nγ 2 Pn                       nγ 2
+                                                            (kj−1 −kj )2               T
+                                                e− 2    j=1                = e− 2 k Mk ,                              (69)
+where k = (k1 , . . . , kn−1 ) and the (n − 1) × (n − 1) matrix M is given by
+                                               2 −1 0 0 · · · 0
+                                                                      
+                                            −1 2 −1 0 · · · 0
+                                      M=
+                                            
+                                               0 −1 2 −1             0 = 2I − Pn−1 .                                (70)
+                                             .                 . . .. 
+                                             ..                   . .
+                                               0 ···        0 −1 2
+Pn−1 is the adjacency matrix of the path graph. The matrix M can be diagonalised, which gives the eigenvalues
+                                                    
+                                                     πj
+                                    λj = 2 − 2 cos         , j = 1, 2, . . . , n − 1.                                 (71)
+                                                     n
+The corresponding eigenvector is given by
+                                                                                   (n − 1)πj
+                                                                                       
+                                   1      πj       1       2πj              1
+                           vj =      sin         , sin             , . . . , sin                .              (72)
+                                   2       n       2        n               2          n
+                                                                             p
+(These eigenvectors need to be normalised; the normalisation of vj is (n)/8.) We’ve also gathered, from the Laplace
+expansion (twice), that det(M) = n.
+  We need the gaussian integral formula
+                                                                            r
+                                                                              (2π)n
+                                         Z
+                                             − 21 xT Ax
+                                            e           dx1 · · · dxn =             .                          (73)
+                                                                              det A
+In our case, we have
+                                                                                s
+                                                                                     (2π)n−1
+                                        Z         2
+                                            − nγ  T
+                                               2 k Mk
+                                            e               dk1 · · · dkn−1 =                   ,                     (74)
+                                                                                    n(nγ 2 )n−1
+which means that
+                                                 s
+                                                      n(nγ 2 )n−1 − nγ2 2 kT Mk
+                                        dµ ≡                     e              dk1 · · · dkn−1                       (75)
+                                                       (2π)n−1
+is a probability measure.
+                                                                                                                                                  9
+
+  Putting this together, we find:
+                                        s                                                      !                                        !
+                                                                     n                                              n
+             1      1                         (2π)n−1
+                                                            Z                                                   Z
+                                  n
+                                                                     Y                                              Y
+ Sγ (t) =     n−1
+                  √     (2πnγ 2 ) 2                                        Fj (kj−1 − kj )             dµ =               Fj (kj−1 − kj )   dµ. (76)
+          (2π)      2πγ                      n(nγ 2 )n−1             j=1                                            j=1
+
+   The next step is to identify the measure dµ. Our contention is that it is the (discretised) Brownian bridge measure.
+                                                                                                  t
+Before we do this, we make a basic consistency check: suppose B = 0; then we have that F ≈ ei n A , so Sγ (t) = eitA , as
+it should. The other case we can directly calculate is for A = 0. Using the exponential form,
+                                                                                                   t2
+                                      Fj (kj−1 − kj ) ≈ e n (A+inγ (kj−1 −kj )B )− 2n γ B ,
+                                                                it              2                       2   2
+                                                                                                                                                (77)
+we find, in the case of A = 0,
+                                                                           2                  t2   2    2
+                                           Fj (kj−1 − kj ) ≈ e−tγ (kj−1 −kj )B− 2n γ B .                                                        (78)
+Substituting this into Sγ (t) we find:
+                               Z Y   n
+                                                      !       n 
+                                                            Z Y
+                                                                                    t2 2 2
+                                                                     2
+                                                                                           
+                      Sγ (t) =         Fj (kj−1 − kj ) dµ =      e−tγ (kj−1 −kj )B− 2n γ B dµ.                                                  (79)
+                                     j=1                                            j=1
+
+The sum in the exponential collapses to zero and we are left with
+                                                                               γ 2 t2   2
+                                                          Sγ (t) = e− 2 B ,                                                                     (80)
+as required.
+  The next stage of our argument is to realise Sγ (t) as the expectation value of the operator
+                             n                           n
+                                                                                                   t2
+                                                               e n (A+inγ (kj−1 −kj )B )− 2n γ B ≡ U (k)
+                             Y                           Y      it              2                       2   2
+                                   Fj (kj−1 − kj ) ≈                                                                                            (81)
+                             j=1                         j=1
+
+over random paths k ≡ (k0 = 0, k1 , . . . , kn−1 , kn = 0), sampled according to the path measure dµ.
+   We will eventually identify these paths as coming from the Brownian bridge. This requires several steps; we begin by
+first discussing the discretisation of Brownian motion and then move onto the bridge.
+   Recall that a Brownian motion or Wiener process Wt is characterised by the following four properties:
+   1. W0 = 0;
+   2. Wt is (almost surely) continuous;
+   3. Wt has independent increments; and
+   4. Wt − Ws is distributed according to the normal distribution with zero mean and variance t − s for 0 ≤ s ≤ t.
+This characterisation provides us with a recipe to approximate Wt : first discretise the interval [0, t] into n subintervals:
+                                           [0, t] = [0, nt ) ∪ [ nt , 2t
+                                                                      n
+                                                                         ) ∪ · · · ∪ [ (n−1)t
+                                                                                         n
+                                                                                              , t].                                             (82)
+Define
+                                                      ∆wj ≡ W jtn − W (j−1)t .                                                                  (83)
+                                                                                          n
+
+According to the fourth property, we know that ∆wj is distributed according the normal distribution with the probability
+distribution function
+                                                          r
+                                                              n − nt x22
+                                               pt,n (x) ≡        e       .                                         (84)
+                                                             2πt
+We also have that
+                                                          Xn
+                                                     Wt =     ∆wj .                                                (85)
+                                                                      j=1
+
+The probability distribution function for our discretisation is hence
+                                                 s
+                                                      nn − nt Pnj=1 (∆w2j )2
+                                                           e                 .                                                                  (86)
+                                                   (2πt)n
+                                                                                                                           10
+                                             Pj
+Let’s change variables from ∆wj to wj ≡           k=1 ∆wk . The Jacobian for this change of variables has the matrix elements:
+                                                                    (
+                                                     ∂wj             1,        k ≤ j,
+                                            [J]jk ≡      =                                                               (87)
+                                                    ∂∆wk             0,        otherwise,
+
+so that J is the lower-triangular matrix with 1s in all the nonzero entries:
+                                                           1 0 0 ··· 0
+                                                                         
+                                                        1 1 0 · · · 0
+                                                  J≡    ... ...  . . ..  .                                            (88)
+                                                                      . .
+                                                            1 1 1 ··· 1
+The inverse matrix J−1 is given by
+                                                        1 0 0                    ··· 0
+                                                                                        
+                                                      −1 1 0                    · · · 0
+                                            D ≡ J−1 ≡ 
+                                                      
+                                                        0 −1 1                   · · · 0.                              (89)
+                                                       .  ..                     . . .. 
+                                                       ..  .                        . .
+                                                        0 0 ···                  −1 1
+Thus we can express the probability density function for wj as
+                                                s
+                                                     nn − nt wT D2T Dw
+                                                          e            .                                                 (90)
+                                                   (2πt)n
+
+According to Donsker’s theorem, the continuum limit (N → ∞) of this construction tends (in distribution) to Wt . Note
+that the matrix DT D is a triangular matrix of the form
+                                                       2 −1 0 · · · 0
+                                                                        
+                                                     −1 2 −1 · · · 0 
+                                                      0 −1 2 · · · 0 
+                                                                        
+                                             T
+                                          D D =  ..     ..     ..    . .                                      (91)
+                                                      .   .        . .. 
+                                                                         
+                                                      0 0 · · · 2 −1
+                                                           0       0 · · · −1 1
+  The path measure for kj is, however, slightly different in a crucial way. To understand this measure, we introduce the
+variables
+                                                          j
+                                            bj ≡ wj −       wn ,      j = 0, 1, . . . , n.                               (92)
+                                                          n
+These variables are the discretisation of the Brownian bridge Bt , which is a continuous-time stochastic process with the
+same conditional probability distribution as the Wiener process, but subject to the condition that at t = 1 it is pinned to 0,
+i.e., B1 = 0. The Brownian bridge is defined by
+                                                       Bt = Wt − tWt=1 .                                                 (93)
+Note that the increments of the Brownian bridge are not independent.
+ These random variables have the property that b0 = bn = 0. In terms of the variables ∆wj we have:
+                                            j                  n
+                                            X             jX
+                                     bj =         ∆wk −         ∆wk ,          j = 0, 1, . . . , n.                      (94)
+                                            k=1
+                                                          n k=1
+
+The Jacobian relating b with ∆wj has matrix elements
+                                                                   (
+                                                   ∂bj              1 − nj ,        k ≤ j,
+                                       [Γ−1 ]jk ≡      =                                                                 (95)
+                                                  ∂∆wk              − nj ,          otherwise.
+                                                                                                                        11
+
+This matrix has the form
+                                             1 − n1 − n1   − n1 · · ·   − n1
+                                                                              
+                                            1 − 2 1 − 2 − 2 · · ·      − n2 
+                                                n       n   n                 
+                                            1 − 3 1 − 3 1 − 3 · · ·    − n3 
+                                                 n       n     n
+                                      Γ−1 = 
+                                                                              
+                                                                               .                                      (96)
+                                             ..     ..           ..      ..
+                                                                     .
+                                                                               
+                                             .       .                    .   
+                                             1      1      1                1
+                                                                               
+                                            
+                                               n     n      n
+                                                                 · · · −1 + n 
+                                               0     0      0 ···        0
+The matrix Γ (for which Γ−1 is the partial left inverse) is then given by
+                                                     1 0 0 0 ···     0
+                                                                       
+                                                  −1 1 0 0 · · ·    0
+                                                   0 −1 1 0 · · ·   0
+                                                                       
+                                            Γ≡    ..      .. ..       .
+                                                                     .. 
+                                                                       ..                                              (97)
+                                                   .        . .      .  .
+                                                   0 · · · 0 −1 1   0
+                                                      0 · · · 0 0 −1 0
+Since the (n − 1) × (n − 1) matrix M is determined by the (n − 1) × (n − 1) submatrix of ΓT Γ, we have that its inverse
+M−1 is given by the corresponding (n − 1) × (n − 1) submatrix of Γ−1 (Γ−1 )T . Calculating the matrix elements, we
+have:
+                                    [M−1 ]j,k = min j 1 − nk , k 1 − nj .
+                                                                          
+                                                                                                                   (98)
+Now that we have a formula for the inverse of M, we are able to calculate moments via the generating function:
+                         s
+                             n(nγ 2 )n−1
+                                         Z          2 T
+                                               − nγ        T
+                                                  2 k Mk e` k dk · · · dk
+                                                                                    1
+                                                                                        `T M−1 `
+                                    n−1
+                                             e                  1         n−1 = e
+                                                                                  2nγ 2          .                     (99)
+                              (2π)
+Thus we obtain, e.g., for j ≤ j 0 :
+                                                                                         j0
+                                                                                           
+                                      ∂ ∂ 2nγ1 2 `T M−1 `        1     −1        1 j
+                        hkj kj 0 i =         e                =      [M ]j,j 0 = 2    1−      .                       (100)
+                                     ∂`j ∂`k              `=0   nγ 2            γ n      n
+
+
+                                                     The continuum limit
+
+  Taking the continuum limit will yield a coupled set of stochastic differential equations (SDE). Our starting point is the
+expression
+                             s                                                     !
+                                                                n
+                                n(nγ 2 )n−1
+                                             Z        2 T
+                                                 − nγ
+                                                               Y
+                                                       k  Mk
+                    Sγ (t) =                    e 2                Fj (kj−1 − kj ) dk1 · · · dkn−1 .                 (101)
+                                  (2π)n−1                      j=1
+
+We first scale out γ by defining lj = γkj ; we obtain:
+                                 s                           n                               !
+                                      nn
+                                                                        
+                                                                            1
+                                             Z
+                                                   n T
+                                                             Y
+                       Sγ (t) =                 e− 2 l Ml          Fj         (lj−1 − lj )        dl1 · · · dln−1 .   (102)
+                                    (2π)n−1                  j=1
+                                                                            γ
+
+Thus, by substituting for Fj it follows:
+           s                             n                      2
+                  nn
+                                                                                        
+                                               it               t
+                         Z
+                                   T
+                             −n
+                                        Y
+                                 l   Ml                              2   2 2      2   2
+  Sγ (t) =                 e 2              I + A + tγ(∆lj )B − 2 (nγ − n γ (∆lj ) )B     dl1 · · · dln−1 ,           (103)
+              (2π)n−1                   j=1
+                                               n               2n
+
+where
+                                                      ∆lj = lj − lj−1 .                                               (104)
+As we explained earlier, lj may be identified with a discretisation of the standard Brownian bridge.
+                                                                                                                  12
+
+  We define
+                                  k 
+                                                            t2
+                                                                                   
+                                  Y        it                    2   2 2      2  2
+                           Xk ≡         I + A + tγ(∆lj )B − 2 (nγ − n γ (∆lj ) )B .                            (105)
+                                  j=1
+                                           n               2n
+
+Using this expression we have:
+                                                    t2
+                                                                          
+                                   it                    2   2 2      2  2
+                         Xk+1 = I + A + tγ(∆lk )B − 2 (nγ − n γ (∆lk ) )B Xk .                                 (106)
+                                   n               2n
+The difference between Xk+1 − Xk is thus
+                                                                     t2
+                                                                                                 
+                                                  it
+                   ∆Xk ≡ Xk+1 − Xk =                 A + tγ(∆lk )B − 2 (nγ 2 − n2 γ 2 (∆lk )2 )B 2 Xk .        (107)
+                                                  n                 2n
+We define
+                                                                         t
+                                                       dzs=k/n = ∆lk                                           (108)
+                                                                         n
+and
+                                                       Xs=k/n ≡ ∆Xk ,                                          (109)
+and write the increment ∆Xk as dXs in the limit of N → ∞. By putting this together we obtain the system of stochastic
+differential equations:
+
+                                              dXs = itAXs ds + tγBXs dzs ,
+                                                        zs                                                     (110)
+                                               dzs = −     ds + dWs .
+                                                       1−s
+This is a consequence of the fact that, in the distribution,
+                                                                  1   1
+                                                      (∆lk )2 =     − 2,                                       (111)
+                                                                  n n
+and the second term is negligible in the limit.
+
+
+                                     CALCULATIONS FOR THE ANDERSON MODEL
+
+  Here we detail the calculations for the Anderson model. We focus on the quantity
+                                                         1
+                                                   X(t) ≡  E[tr(eitH(x) )].                                    (112)
+                                                         n
+By employing the stochastic integral representation we have :
+                                       1
+                                         Z
+                                                           γ 2 t2
+                                               R1                  Pn R 1        
+                             X(t) =         tr T e 0 itT − 2 I ds+γt j=1 0 Dj dzj dµ(z).                       (113)
+                                       n
+By following the previous section, we develop a Dyson series for this representation in powers of γ :
+                                          X(t) = X0 (t) + X1 (t) + X2 (t) + · · · ,                            (114)
+where
+                                                                 1
+                                                      X0 (t) =     tr(eK ),                                    (115)
+                                                                 n
+with
+                                                                    γ 2 t2
+                                                      K ≡ itT −            I,                                  (116)
+                                                                      2
+
+                                                          X1 (t) = 0,                                          (117)
+                                                                                                                                                                     13
+
+and X2 (t) is a complicated expression. We can express X2 (t) = (i) + (ii) in terms of two integrals:
+                       n Z                                    n Z 1
+              γ 2 t2 1 X 1  (1−s)K
+                                                                         Z s1
+                                                       2 21
+                                                           X                                                           
+  X2 (t) =                 tr e         Dj esK
+                                                 ds − γ t            ds1        ds2 tr e(1−s1 )K Dj e(s1 −s2 )K Dj es2 K .
+                2 n j=1 0                                 n j=1 0          0
+                                                                                                                        (118)
+The first is simple:
+                                          n Z
+                                 γ 2 t2 1 X 1  (1−s)K                      γ 2 t2
+                                                 tr e      Dj esK ds =              X0 (t).                             (119)
+                                   2 n j=1 0                                   2
+We can slightly simplify the second integral:
+                                         n Z 1     Z s1
+                                  2 21
+                                        X
+                          (ii) = γ t           ds1      ds2 hj|e(1−s1 +s2 )K |jihj|e(s1 −s2 )K |ji.                                                                (120)
+                                     n j=1 0        0
+
+To go further, we must diagonalise K . This is achieved upon introducing the eigenvectors of K ,
+                                                                                           n
+                                                                         1 X 2πi
+                                                                |Wl i ≡ √       e n kl |ki,                                                                        (121)
+                                                                          n k=1
+which have the corresponding eigenvalues:
+                                                                                  γ 2 t2
+                                                                          
+                                                                       2π
+                                                    ωl = i 2 − 2 cos      l    t−        .                                                                         (122)
+                                                                        n           2
+Note that
+                                                                              1 2πi
+                                                                   hj|Wl i = √ e n kl ,                                                                            (123)
+                                                                               n
+so that
+                                                                                                    1
+                                                                       hj|Wl ihWl |ji =               .                                                            (124)
+                                                                                                    n
+Using these observations we have:
+                                                            n Z 1                     Z s1
+                                                 1          X
+                                   (ii) = γ 2 t2 2                              ds1            ds2 e(1−s1 +s2 )ωk1 e(s1 −s2 )ωk2 .                                 (125)
+                                                n       k1 ,k2 =1       0              0
+
+Expanding the exponents:
+                                                     n   Z 1     Z s1
+                                         2 2   1 X
+                            2 2 2it− γ 2t
+                                                                      ds2 e2it(1−s1 +s2 ) cos( n k1 ) e2it(s1 −s2 ) cos( n k2 ) .
+                                                                                              2π                        2π
+                (ii) = γ t e                                 ds1                                                                                                   (126)
+                                               n2 k ,k =1 0       0
+                                                    1   2
+
+
+We now take the limit of N → ∞ and define
+                                                                   2π                                     2π
+                                                            z1 ≡      k1 ,            and z2 ≡               k2 ,                                                  (127)
+                                                                    n                                      n
+with
+                                                                                               n            Z 2π
+                                                             2π                       1 X     1
+                                                 dz2 = dz1 ≈    ;                           ≈                       dz1 .                                          (128)
+                                                              n                       n k =1 2π               0
+                                                                                               1
+
+
+In this way we obtain
+                             Z 1         Z s1                   Z 2π                                                       Z 2π                             
+                       2 2
+            2 2 2it− γ 2t                                    1                  2it(1−s1 +s2 ) cos(z1 )           1                2it(s1 −s2 ) cos(z2 )
+    (ii) = γ t e                   ds1          ds2                         e                              dz1 ×                   e                       dz2 .   (129)
+                               0          0                 2π     0                                             2π          0
+
+We recognise these integrals as representations for the Bessel function of the first kind J0 (x):
+                                        2 2
+                                            Z 1      Z s1
+                              2 2 2it− γ 2t
+                      (ii) = γ t e              ds1       ds2 J0 (2t(1 − s1 + s2 ))J0 (2t(s1 − s2 )).                                                              (130)
+                                                            0            0
+                                                                                                                  14
+
+Using the series representation,
+                                                              X (−1)l
+                                                   J0 (x) =                   x2l ,                             (131)
+                                                              l=0
+                                                                  22l (l!)2
+and integrating explicitly, one can show that the double integral evaluates to:
+                             Z 1     Z s1
+                                                                                       sin(2t)
+                                 ds1      ds2 J0 (2t(1 − s1 + s2 ))J0 (2t(s1 − s2 )) =         ,                (132)
+                              0       0                                                   4t
+so we have
+                                                                  γ 2 t2   sin(2t)
+                                                 (ii) = γ 2 te2it− 2               .                            (133)
+                                                                              4
+Similarly, for X0 (t) we find:
+                                                         n
+                                           1     γ 2 t2 X                         γ 2 t2
+                                                            e2it cos( n k) = e2it− 2 J0 (2t).
+                                                                     2π
+                                   X0 (t) = e2it− 2                                                             (134)
+                                           n            k=1
+
+Thus we have, to second order in γ :
+                                        γ 2 t2 2it− γ 22t2           γ 2 t 2it− γ 22t2
+                                             
+                             X(t) = 1 +         e          J0 (2t) −      e            sin(2t).                 (135)
+                                          2                           4
+  Taking the Fourier transform of X(t) gives us the density of states:
+                2 2 2 !
+                  i     γ d       √          2 2 2
+                                        2 − π γ2 k     rect( k2 − 2π
+                                                                   1
+                                                                     )
+                                                                          
+                                                                             i d γ2 √
+                                                                                               2 2 2
+                                                                                           2 − π γ2 k
+X(k) = 1 +
+b                                   2πγ  e         ? q                   −             2πγ  e         ?(δ(k− π2 )−δ(k)).
+                 2π      2 dk 2                        1 − π (k − π )
+                                                               2     1 2    2π dk   8i
+                                                                                                                 (136)
+

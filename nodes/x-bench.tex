@@ -1,0 +1,94 @@
+\nodehead{x-bench}{The phase-one benchmark, its target and its 29 method calculations}{numerics}{none}
+\units{physical units, with hopping $1$ ($J=1$) and the uniform disorder width $W$; $\sigma=W/\sqrt{12}$ converts to the dictionary's disorder strength}
+\provenance{bench/ (SPEC.md, METHODS\_TABLE.md, EVAL.md, FRONTIER.md), NORTH\_STAR.md and README.md, through the digest \texttt{consolidation/inventory/bench.md}}{not refereed}{sampled references with stated probabilistic intervals; method verdicts as recorded in METHODS\_TABLE.md}
+\begin{statement}
+This node records the benchmark of the first phase of the project. It is a record of a numerical protocol and of its outcome, not a theorem.
+
+\medskip\noindent\textbf{(a) The benchmark cell.} The model is $H=-\sum_{\langle x,y\rangle}(\lvert x\rangle\langle y\rvert+\lvert y\rangle\langle x\rvert)+\sum_xv_x\lvert x\rangle\langle x\rvert$ on $\ell^2(\Z^2)$, with hopping amplitude $1$ ($\hbar=1$, time in units of the inverse hopping). \emph{The reference data and the target of phase one are for uniform disorder:} the $v_x$ are independent and uniform on $[-W/2,W/2]$, of variance $W^2/12$; $W$ is the full width. Other distributions (Gaussian $N(0,W^2/12)$, Cauchy with half-width $W/2$, Bernoulli $\pm W/(2\sqrt3)$) were allowed only if a method needed them, with the variance kept at $W^2/12$. The box is $\Lambda_R=\{x\in\Z^2:\abs{x}_\infty\le R\}$ of side $2R+1$. The initial state is $\lvert0\rangle\langle0\rvert$ at the centre site (initial state A; all scoring uses it). The observable is
+\[
+ P_{\mathrm{esc}}(t;W,R)=1-\E\sum_{x\in\Lambda_R}\langle x\rvert\ee^{-\ii tH}\rho_0\,\ee^{\ii tH}\lvert x\rangle,\tag{1}
+\]
+the disorder-averaged probability of being outside the box at time $t$ ($R=0$ is one minus the averaged return probability). The grid of SPEC.md is $W\in\{1,2,4,8,16\}$, $R\in\{0,3,10\}$, core times $t\in\{0.25,0.5,1,2,4,8,16,32,64\}$ and extended times $\{128,256,\infty\}$ (the last three only in selected cells). A method counts as \emph{accurate} in a cell if it is within $0.01$ of the reference, and cells are counted only when $0.01<P_{\mathrm{ref}}<0.99$.
+
+\smallskip\noindent\textbf{(b) The conversion to the dictionary's disorder.} The dictionary treats Gaussian disorder with strength $\sigma$ in $H=-JA+\sigma\,\diag(v)$ and standard normal $v_x$. The phase-two decision of 2026-12-04 (banner of NORTH\_STAR.md) reads the phase-one target at equal variance: the uniform law of width $W$ has standard deviation $W/\sqrt{12}$, and the Gaussian disorder strength is taken as $\sigma=W/\sqrt{12}$. Thus $W=8J$ gives $\sigma=8/\sqrt{12}=2.309$ (so $\sigma/J=2.309$, $R=10$), and the stretch value $W=4$ gives $\sigma=1.155$. \emph{No Gaussian reference data existed at that stage}: the banner says that the numbers of NORTH\_STAR.md ``are for uniform disorder and serve as a guide until Gaussian reference data exist; the variance-matched grid is a working default''. The file \texttt{bench/reference/reference.csv} contains 144 rows, all with the disorder label \texttt{uniform}. Equal variance is not equal law: the Gaussian law has different tails from the uniform one.
+
+\smallskip\noindent\textbf{(c) The target (the north star).} NORTH\_STAR.md \S1 states it, for uniform disorder, as: ``For the 2D Anderson model with uniform disorder of width $W=8$, particle started on the centre site, box half-width $R=10$: produce the whole curve $t\mapsto P_{\mathrm{esc}}(t)$ for all $t$ in $[0,\infty]$, including the infinite-time value, with a guaranteed error of at most $0.01$ uniformly in time.'' ``Guaranteed'' means ``a two-sided interval with a proof behind it: deterministic, or computer-assisted with an explicitly bounded failure probability of at most $10^{-3}$ that covers the infinite-volume and infinite-time limits, not only a finite box at a finite time''. The stretch target is the same at $W=4$ with $R=10$ and $R=40$. In the phase-two reading it is the escape curve for all times at $\sigma=2.309\,J$, $R=10$ (stretch $\sigma=1.155\,J$, $R=10$ and $40$).
+
+\smallskip\noindent\textbf{(d) Reference values and stated uncertainties.} The reference calculation M01 propagates each disorder sample by Chebyshev propagation with exact locality (propagation error $\le5\cdot10^{-7}$) and averages with Hoeffding and empirical-Bernstein $99.9\%$ intervals; \texttt{reference.csv} has $256$ to $32768$ samples per row and the bound type \texttt{rigorous-probabilistic} with $\delta=0.001$ per number. It has no $t=\infty$. The stated half-widths are $0.001$--$0.006$ for $t\le16$, $0.01$--$0.08$ at $t=64$ and $0.04$--$0.13$ at $t=128$--$256$ (METHODS\_TABLE.md); README.md gives $0.03$--$0.11$ at $W\ge8$, $t\ge64$ as a known limitation. The earlier file \texttt{reference\_v0.csv} had $N=200$ samples and a statistical error of about $10^{-2}$. Values quoted in NORTH\_STAR.md and read from \texttt{reference.csv} (all for \emph{uniform} disorder of width $W$, not Gaussian; $R$ is the box half-width):
+\begin{center}\small\begin{tabular}{@{}p{40mm}p{28mm}p{34mm}@{}}
+cell & value & stated interval or error\\\hline
+$W=4$, $R=3$, $t=8$ & $0.7256$ & $\pm0.003$ (rung 1)\\
+$W=8$, $R=3$, $t=16$ & $0.4595$ & $\pm0.012$ (rung 1)\\
+$W=1$, $R=10$, $t=16$ and $64$ & $0.871$, $0.969$ & (rung 2; no error quoted)\\
+$W=8$, $R=10$, $t=16$ & $0.0248$ & $[0.0189,0.0307]$\\
+$W=8$, $R=10$, $t=32$ & $0.0707$ & $[0.0578,0.0836]$\\
+$W=8$, $R=10$, $t=64$ & $0.1325$ & $[0.1061,0.1589]$\\
+$W=8$, $R=10$, $t=16,32,64,256,1024$ & $0.025$, $0.071$, $0.133$, $0.248$, $0.314$ & sampled (NORTH\_STAR.md \S2)
+\end{tabular}\end{center}
+The infinite-time values, again for uniform disorder of width $W$, come from the calculation M22 (diagonalization up to $113\times113$ sites, graded ``plausible'' by its own worker), not from \texttt{reference.csv}: at $W=8$, $0.942\pm0.011$, $0.663\pm0.036$, $0.305\pm0.060$ for $R=0,3,10$; at $W=16$, $0.681\pm0.025$, $0.139\pm0.027$, $0.008\pm0.014$. At $W=8$, $R=10$ the four tail-law fits give plateaux between $0.28$ and $0.42$; at $t=1024$, $P_{\mathrm{esc}}=0.314$ ($W=8$, $R=10$) and $0.905$ ($W=4$, $R=10$).
+
+\smallskip\noindent\textbf{(e) The 29 method calculations.} Each row of the following tables is one dedicated calculation with its own report \texttt{bench/methods/Mxx\_*/REPORT.md}. The verdict column is the verdict as recorded in METHODS\_TABLE.md (columns ``trustable regime'' and ``where it stops'' and the scorecard), condensed in the pass-one digest; ``certified'' means the method supplies a proven two-sided interval, ``vacuous'' that its best interval is $[0,1]$. $W$ is the uniform width.
+
+\smallskip
+{\small\noindent Sampling methods.}
+\begin{center}\small\begin{tabular}{@{}l p{38mm} p{58mm}@{}}
+id & method & verdict\\\hline
+M01 & Chebyshev exact-locality sampling (the reference) & certified at every finite grid time; wide at long $t$\\
+M02 & exact diagonalization of boxes ($L\le24$) & good at short and mid $t$; $t=\infty$ only partial\\
+M03 & propagator zoo (Chebyshev, Krylov, Trotter, \dots) & does not change the sampling problem\\
+M10 & UQ sampling (quasi-Monte Carlo, multilevel, \dots) & plain Monte Carlo is as good as anything; collocation untrustworthy\\
+M14 & strong-disorder expansions (dimer, 4-site clusters, nested squares) & works only as a sampler or at $W\ge32$\\
+M15 & real-time path-integral Monte Carlo & exponential in $t$; dead by $t=2$--$4$\\
+M16 & cavity, Bethe lattice, typical medium & not applicable beyond $t\approx1$\\
+M22 & infinite-time brute force (diagonalization up to $113\times113$) & plausible, uncertified\\
+M23 & finite-volume localization criterion (computer-assisted) & not usable at $W\le16$\\
+M25 & constructive strong disorder (Jacobi rotations, cluster series) & the ``RG'' part fails\\
+M26 & sampling II (betting sequences, importance sampling, \dots) & probabilistically certified at finite times, to $t\approx10^3$ and beyond at $W=16$; cannot certify $t=\infty$
+\end{tabular}\end{center}
+{\small\noindent Methods that work with the disorder average: exact expansions.}
+\begin{center}\small\begin{tabular}{@{}l p{38mm} p{58mm}@{}}
+id & method & verdict\\\hline
+M04 & exact averaged Taylor series and hopping expansion & certified at short times only\\
+M05 & bare disorder perturbation theory & small $Wt$ only\\
+M08 & TCL and Nakajima--Zwanzig master equations & weak coupling, short time\\
+M09 & augmented space, polynomial chaos, ancilla & certified; hits the time wall\\
+M17 & moment-problem bounds & optimal and tight; short times only\\
+M18 & SDP bootstrap & certified; time wall at $t\sim2$--$4$\\
+M20 & tensor-train / low-rank compression & incompressible state\\
+M27 & influence-functional tensor network in time & time wall again\\
+M28 & diagrammatic Monte Carlo, dressed Duhamel, GKBA & short time only\\
+M29 & Kure\v{c}i\'c--Osborne stochastic-integral representation & completely positive and trace preserving at all times; accurate at short times with one correction; fails at long time (Zeno freezing)
+\end{tabular}\end{center}
+{\small\noindent Closures, effective media, field theory; rigorous all-time statements.}
+\begin{center}\small\begin{tabular}{@{}l p{38mm} p{58mm}@{}}
+id & method & verdict\\\hline
+M06 & coherent potential approximation, ladder, Cooperon & diffusive-regime closure; fails to localize\\
+M07 & kinetic theory (Boltzmann, diffusion) & good only at weak $W$, long $t$\\
+M12 & self-consistent theory with scaling & best averaged closure for localization, uncontrolled\\
+M13 & supersymmetric $\sigma$-model & weak disorder, long time only\\
+M19 & extrapolation in time (transfer tensors, \dots) & no predictive power in the hard cells\\
+M21 & cluster effective medium (molecular CPA, DCA) & no localization; 14 CPU-hours\\
+M11 & Lieb--Robinson, fractional-moment bounds with explicit constants & rigorous, but only at huge $W$ or short $t$\\
+M24 & convex bounds at $t=\infty$ & one-sided only
+\end{tabular}\end{center}
+\end{statement}
+\begin{remark}
+\textbf{Scope.} The benchmark and every number of this node are for uniform disorder; the north star in the dictionary's setting ($\sigma=2.309\,J$, Gaussian) has no reference data of its own, and all rung numbers of NORTH\_STAR.md \S3 are for uniform disorder with no Gaussian counterpart. The reference intervals at long times are wide (half-width $0.03$--$0.11$ at $W\ge8$, $t\ge64$), enough to separate success from failure but not to score a method at the level $0.01$; NORTH\_STAR.md \S6 says rung 3 needs them tightened to $\le0.003$. The statement that no method reaches the hard cells concerns the 29 method families implemented with modest compute (one niced core each); the literature recall of the sweep was measured at $54$--$74\%$. The workers were language-model agents and their derivations were not independently re-derived; M29's inequality $1-P_{\mathrm{esc}}\ge\exp(-8\pi t/W)$ is ``reported as rigorous by the worker and not independently checked''. The infinite-time values are sampled and uncertified.
+
+\smallskip\noindent\emph{Open bookkeeping items} found by the digest in the phase-one files (none has been resolved here):
+\begin{itemize}
+\item NORTH\_STAR.md says ``681-entry literature database''; README.md, INDEX.md, COVERAGE.md and \texttt{methods.jsonl} say $693$.
+\item NORTH\_STAR.md \S1 states the target for uniform $W=8$ and \S6 calls the disorder law ``an open decision (register lead L2)'', while the banner of the same file records the phase-two decision for Gaussian disorder; the banner post-dates the body and \S6 was not updated.
+\item M22 at $W=4$, $R=10$: METHODS\_TABLE.md says ``box $L=36$ gives $0.82$'', NORTH\_STAR.md rung 6 says ``a $73\times73$ box gives $0.82$''. It is unresolved whether $L$ is a half-width, since M22's $113\times113$ variant is called \texttt{chebyshev\_L112}.
+\item The long-time reference half-widths are quoted differently: README.md ``$0.03$--$0.11$ at $W\ge8$, $t\ge64$''; NORTH\_STAR.md \S6 ``$0.026$--$0.08$ at $t=64$ for $W\ge8$, up to $0.11$ at $t=256$''; METHODS\_TABLE.md for M01 ``$0.01$--$0.08$ at $t=64$, $0.04$--$0.13$ at $t=128$--$256$'' (all $W$); the ranges are over different subsets.
+\item NORTH\_STAR.md \S6 says three low-rank-type variants were only partly tried; README.md names dynamical low-rank evolution, disorder-averaged iPEPS and the Hermite block continued fraction, the last of which is not low-rank-type.
+\item The scorecard of METHODS\_TABLE.md \S3 has no rows for M03, M10 and M23; EVAL.md's primary-variant list and tables omit M01 and M23, and M23 produces no $P_{\mathrm{esc}}$ numbers.
+\item SPEC.md \S4 fixes about one CPU-hour per worker ``unless your brief says otherwise''; METHODS\_TABLE.md reports $3.3$ CPU-hours for M01 and $14$ for M21, which is consistent with the proviso but not explained.
+\item SPEC.md \S3 describes \texttt{reference.csv} as future and \texttt{reference\_v0.csv} as $N=200$ with error about $10^{-2}$; the files in \texttt{bench/reference/} are now 144 rows with $N=256$ to $32768$, not described in SPEC.md.
+\item README.md's phrase ``every deterministic error bound stops between $t=1$ and $t=4$'' glosses over certificates in trivial cells that reach $t=4$ (M11 non-trivial at $R=10$ through $t=4$; FRONTIER.md deterministic width $0.04$ at $W=8$, $R=10$, $t=4$).
+\item COVERAGE.md's per-worker ``entries covered'' column sums to $412$, above $228+39=267$, because entries are credited to several workers; the column cannot be added.
+\end{itemize}
+\end{remark}
+\begin{remark}
+\textbf{Check.} The verdicts were not recomputed here. The table values of (d) for $W=4$, $R=3$, $t=8$; $W=8$, $R=3$, $t=16$; and $W=8$, $R=10$, $t=16,32,64$ were read against \texttt{bench/reference/reference.csv}; the other values are quoted from NORTH\_STAR.md and METHODS\_TABLE.md. The disorder-label count (144 rows, all uniform) and the sample range ($256$ to $32768$) were read from \texttt{reference.csv}.
+\end{remark}

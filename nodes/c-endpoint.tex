@@ -1,0 +1,59 @@
+\nodehead{c-endpoint}{Exact two-endpoint integration at positive energy width}{checked}{\nref{s-distance}, \nref{s-remainder}, \nref{in-averaging}, dictionary}
+\units{$\sigma$-units (energies divided by $\sigma$, dimensionless time $s=\sigma t$)}
+\provenance{REPORT6 \S3, steps 1 to 3, displays (2) to (6) (lines 66 to 96); summary lines 7 to 11; \S3.7 for the check}{REVIEW6, table row ``\S3.1--3, (2)--(6)'': ``Correct as written''; \S1, lines 40 to 42; the check of \S3.7: ``Correct as written'' (table, line 8; \S1, line 54)}{identity check on one fixed $3\times3$ configuration, rerun by the referee: $0.000765333621872$ for both integrals; right side of the resolution bound $0.00225687777908$ (see the remark \emph{Check})}
+\begin{statement}
+Work in $\sigma$-units: $\widetilde H=\diag(v)-hA$, $v=(v_x)$ independent standard Gaussians, $\rho$ the standard Gaussian density, $h=J/\sigma>0$. Let $\Gamma$ be a finite patch or $\Z^2$, let $o\ne x$ be two sites of $\Gamma$, $C=\{o,x\}$ and $D=\Gamma\setminus C$ (the \emph{depleted lattice}, whose potentials $v_D$ form the \emph{sea}). Let $\widetilde H_D$ be the restriction of $\widetilde H$ to $D$. Fix the sea $v_D$, a real energy $E$ and $\eta>0$, put $z=E+\ii\eta$, $G=(\widetilde H_D-z)^{-1}$ and
+\[
+ b_i=hA_{Di}\ (i=o,x),\quad w_i=Gb_i,\quad \mathcal W=(w_o,w_x),\quad a_i=b_i^TGb_i,\quad g=hA_{ox}+b_o^TGb_x
+\]
+(ordinary transpose; $g$ is the endpoint coupling).
+
+\emph{(a) Endpoint block.} The $\{o,x\}$ block of $(\widetilde H-z)^{-1}$ is the inverse of
+\[
+ \begin{pmatrix}v_o-z-a_o&-g\\-g&v_x-z-a_x\end{pmatrix}. \tag{1}
+\]
+With $r=g/(v_x-z-a_x)$ put
+\[
+ D(r)=1+\abs{r}^2+\norm{w_o+r\,w_x}^2,\qquad \zeta=z+a_o+gr. \tag{2}
+\]
+Applied to a source at $o$, the full column of $(\widetilde H-z)^{-1}$ is $(1,r,w_o+rw_x)/(v_o-\zeta)$ in the ordering endpoint $o$, endpoint $x$, sea, and $\im\zeta=\eta D(r)$.
+
+\emph{(b) Exponential window.} For the exponential window of rate $2\eta$ in the dimensionless time $s=\sigma t$,
+\[
+ \mathcal P_\eta(x)=2\eta\int_0^\infty\ee^{-2\eta s}p_{s/\sigma}(x)\,\dd s=\int_{\R}\E_D I_\eta(E)\,\dd E,\qquad
+ I_\eta(E)=\frac\eta\pi\,\E_{v_o,v_x}\abs{(\widetilde H-z)^{-1}_{xo}}^2, \tag{3}
+\]
+where $\E_D$ is the expectation over the sea and $I_\eta(E)$ is conditional on the sea. With the Poisson kernel $\mathrm{Poi}_b(u)=b/[\pi(u^2+b^2)]$,
+\[
+ I_\eta(E)=\int\rho(v_x)\,\bigl(\mathrm{Poi}_{\eta D(r)}*\rho\bigr)(\re\zeta)\,\frac{\abs{r}^2}{D(r)}\,\dd v_x . \tag{4}
+\]
+Equations (1) to (4) hold on $\Z^2$ at every $\eta>0$.
+
+\emph{(c) Zero width.} Let $\Gamma$ be a finite patch and $E$ real, off the poles of $G$. Then
+\[
+ I_0(E)=\abs{g}\int\frac{\rho(E+a_o+gr)\,\rho(E+a_x+g/r)}{1+r^2+\norm{w_o+r\,w_x}^2}\,\dd r , \tag{5}
+\]
+where now $g,a_i,w_i$ are the real quantities at $\eta=0$, and $I_0(E)=0$ if $g=0$ (disconnected endpoints). Equation (5) is \nref{s-distance} (1), identified as the zero-width member of the family (4); the equality after energy integration also follows from spectral averaging at the root.
+\end{statement}
+\begin{proof}
+\step{1}{1} The $\{o,x\}$ block of $(\widetilde H-z)^{-1}$ is the inverse of the matrix (1), with off-diagonal entry $-g$.
+\pf Schur complement of the sea: eliminating the two cross blocks $-B$ and $-B^T$ ($B=hA_{DC}$) gives the effective diagonal $v_i-z-a_i$ and the off-diagonal entry $-g$ (REVIEW6 \S1, line 40).
+\step{1}{2} The full column and $\im\zeta=\eta D(r)$.
+\pf Solve the equation of $x$ and then that of the root: this gives the column $(1,r,w_o+rw_x)/(v_o-\zeta)$ (REVIEW6, line 40). Taking the imaginary part of the resolvent equation, or the norm of that column, gives $\im\zeta=\eta D(r)$: for $G_{\mathrm{full}}=(\widetilde H-z)^{-1}$ one has $\im(G_{\mathrm{full}})_{oo}=\eta\norm{G_{\mathrm{full}}\delta_o}^2$, and the common denominator cancels.
+\step{1}{3} The window identity (3).
+\pf The Fourier transform of $\one_{s>0}\ee^{-\eta s}\ee^{-\ii s\widetilde H}$ at $E$, with kernel $\ee^{\ii Es}$, is $-\ii(\widetilde H-E-\ii\eta)^{-1}$. Plancherel gives the first equality of (3), with $I_\eta$ conditional on the sea; the rate $2\eta$ converts the Plancherel factor $1/(2\pi)$ into $\eta/\pi$ (REVIEW6, line 40).
+\step{1}{4} The positive formula (4).
+\pf Integrate the root potential $v_o$ against its Gaussian density in $(\eta/\pi)\abs{(v_o-\zeta)^{-1}}^2\abs{r}^2$ (the $(x,o)$ entry is $r/(v_o-\zeta)$ by step $\langle1\rangle2$ and (1)). Since $\im\zeta=\eta D(r)$ is independent of $v_o$ and $\re\zeta$ does not depend on $v_o$, this is exactly the normalised Poisson convolution of $\rho$ at $\re\zeta$ with width $\eta D(r)$, times $\abs{r}^2/D(r)$ (REVIEW6, line 40). This integrates the disorder on the retained endpoints and keeps the full random sea.
+\step{1}{5} Equations (1) to (4) hold on $\Z^2$ for $\eta>0$.
+\pf The resolvent is bounded and the coupling to the endpoints has finite rank, so the Schur complement and the square-summable columns exist (REPORT6 \S3.2, last sentence; REVIEW6, line 42).
+\step{1}{6} The zero-width formula (5).
+\pf On a finite patch at a real energy off the depleted poles, $r$ is real and, at the pole, $v_x=E+a_x+g/r$ and $v_o=E+a_o+gr$. With $\dd v_x=\abs{g}\,\dd r/r^2$ as positive Jacobian, which cancels the factor $r^2$ in (4), (4) at $\eta=0$ gives (5). Bounded convergence in $v_x$ at generic $E$ suffices: at fixed real $E$ off the deleted poles the integrand in $v_x$ converges for almost every $v_x$ and is bounded by $M\rho(v_x)$; if the real $g$ vanishes the limit is zero; at fixed sea and $v_x$, averaging over the root excludes expected root mass at the finitely many deleted poles (REVIEW6, line 42). The equality after energy integration follows from real-energy spectral averaging at the root (\nref{in-averaging}, \nref{s-remainder} (4), \nref{s-distance} (1)).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ are the parts (a), (b), (c).
+\end{proof}
+\begin{remark}
+\emph{Check.} (Small system: a check of the formulas and of code, not evidence about the lattice.) Open $3\times3$ square, opposite axial endpoints, seven fixed sea potentials, $h=1/2.309$, $z=0.17+0.35\ii$. Direct quadrature over the two independent Gaussian endpoints using the full nine-site inverses gave $0.000765333621872$; equation (4), using the depleted matrix and a Voigt density, gave the same displayed digits. The right side of the resolution bound of \nref{c-resolution} (1) in this configuration was $0.00225687777908$. The referee reran the supplied script on one pinned core and obtained $0.000765333621872$ for both integrals and $0.00225687777908$ for the bound; the first printed ``cap'' in the script's output is a distinct asymmetric upper bound, not the bound (1) of \nref{c-resolution}. The check is an identity at one fixed configuration. It estimates no disorder-averaged population and says nothing about the lattice. REPORT6 does not state in words which normalisation of the endpoint integral the quoted value carries. Since the report says that its equation (5), that is (4) above, reproduced the same digits, the value is the right side of (4), namely $I_\eta(E)$ with its factor $\eta/\pi$ at $E=0.17$, $\eta=0.35$, for that sea; this is also the quantity that the bound of \nref{c-resolution} (1) controls.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Equations (1) to (4) are identities at fixed sea and positive width; (5) is on a finite patch at real energy. Nothing here uses the size of $h$.
+\end{remark}

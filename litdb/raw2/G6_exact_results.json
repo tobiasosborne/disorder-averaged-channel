@@ -1,0 +1,1270 @@
+{
+ "sector": "G6 — exact results for averaged dynamics (completion)",
+ "entries": [
+  {
+   "id": "g6-lloyd-two-particle-open",
+   "name": "Lloyd model beyond one particle: status of averaged two-particle functions",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For Cauchy (Lorentzian) on-site disorder the averaged one-particle resolvent equals the clean resolvent at z+i*gamma*sgn(Im z) (Lloyd 1969), so E[<x|e^{-itH}|y>] is exactly the clean propagator times exp(-gamma t). The averaged two-particle function E[G(z)(x,y) G*(z')(y,x)] is NOT reducible by the same analyticity trick because G and G* have poles in opposite half planes; the exact closed-form is known only in special mean-field-type generalisations (Neu-Speicher free-variable/n-orbital Lloyd embedding), and for the correlated Lloyd model only the one-particle average and DOS are exact (Kozlov; Disertori-Lager). No closed-form for the averaged return probability or MSD of the Lloyd model on Z^d is known.",
+   "computes": "averaged one-particle propagator (exact); two-particle (open except mean-field embeddings)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle lattice, Cauchy on-site disorder, any d",
+   "rigor": "theorem",
+   "error_control": "One-particle average: exact identity (no error). Two-particle/density: none known on Z^d; Neu-Speicher solve it exactly only in their N=infinity free-variable model which satisfies CPA equations of the Anderson model.",
+   "cost": "closed form for one-particle; two-particle needs new method",
+   "limitations": "The averaged amplitude decays as e^{-gamma t}, which is a statement about the coherent amplitude, not about the averaged probability; it cannot be used to bound P(outside box,t) by itself (positivity of E|psi|^2 is not captured).",
+   "refs": [
+    {
+     "authors": "P. Neu, R. Speicher",
+     "title": "Rigorous mean field model for CPA: Anderson model with free random variables",
+     "venue": "J. Stat. Phys. 80, 1279 (1995) [journal inferred from related DOI, unconfirmed]",
+     "year": 1995,
+     "arxiv": "cond-mat/9410064",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract page seen: one- and two-particle Green functions computed exactly in free-variable model; shows how Lloyd model fits"
+    },
+    {
+     "authors": "P. Neu, R. Speicher",
+     "title": "Random matrix theory for CPA: generalization of Wegner's n-orbital model",
+     "venue": "J. Phys. A 28, 427 (1995) [venue inferred from DOI 10.1088/0305-4470/28/3/004]",
+     "year": 1995,
+     "arxiv": "cond-mat/9410063",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "one-/two-particle GF and conductivity exact for n->infinity with randomly rotated matrices; Lloyd case embedded"
+    },
+    {
+     "authors": "P. Lloyd",
+     "title": "Wave propagation through an assembly of spheres: II. The density of single-particle eigenstates",
+     "venue": "Proc. Phys. Soc. 90, 207",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "original Lloyd model (Cauchy); recorded from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows exactly where the Lloyd solvability stops: amplitude yes, probability no.",
+   "related_ids": [
+    "s10-lloyd-model",
+    "s09-lloyd-model",
+    "s07-cauchy-lorentz-exact"
+   ],
+   "keywords": [
+    "Lloyd",
+    "Cauchy",
+    "two-particle",
+    "Neu-Speicher",
+    "free probability"
+   ]
+  },
+  {
+   "id": "g6-lloyd-correlated-kozlov-disertori",
+   "name": "Correlated Lloyd model: exact averaged Green function and DOS",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Generalised Lloyd model where the Cauchy-distributed potential is a linear transform of independent Cauchy variables (linearly correlated). Kozlov shows the averaged Green function is again the clean one at complex energy and independent of the correlation radius. Disertori-Lager derive a supersymmetric (polar-coordinate) dual representation valid for heavy-tailed (Cauchy) distributions with no finite moments, recover the exact DOS for non-negative correlation, and show the DOS is well approximated for a small negative localized interaction, uniformly in volume.",
+   "computes": "averaged one-particle Green function, DOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-particle lattice Z^d, correlated Cauchy disorder",
+   "rigor": "theorem",
+   "error_control": "Exact for one-particle average; Disertori-Lager give a quantitative approximation of the DOS for small negative correlations (see paper for constants).",
+   "cost": "analytic",
+   "limitations": "Only one-particle quantities; two-particle/dynamical probability still open.",
+   "refs": [
+    {
+     "authors": "G. G. Kozlov",
+     "title": "The correlated Lloyd model: exact solution",
+     "venue": "Theor. Math. Phys. 2014 [venue inferred from DOI 10.1007/s11232-014-0220-8]",
+     "year": 2014,
+     "arxiv": "1402.5754",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    },
+    {
+     "authors": "M. Disertori, M. Lager",
+     "title": "Supersymmetric polar coordinates with applications to the Lloyd model",
+     "venue": "Math. Phys. Anal. Geom. 23(2) (2020)",
+     "year": 2020,
+     "arxiv": "1906.06976",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Extends the exactly averaged amplitude to correlated disorder.",
+   "related_ids": [
+    "g6-lloyd-two-particle-open"
+   ],
+   "keywords": [
+    "Lloyd",
+    "correlated disorder",
+    "supersymmetry",
+    "heavy tails"
+   ]
+  },
+  {
+   "id": "g6-lloyd-nonhermitian-mudry",
+   "name": "Non-Hermitian Lloyd model: localisation length from DOS of a non-Hermitian Hamiltonian",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Mudry-Brouwer-Halperin-Gurarie-Zee examine the claim that for Lloyd/Cauchy-type averages the localisation length follows from the DOS of a non-Hermitian random Hamiltonian. The averaged-Green-function identity persists for |Im z| above a threshold, but they argue the DOS of the non-Hermitian model remains an unsolved problem, contrary to earlier claims. This is the main negative result on 'linear-in-G is exact, quadratic is not'.",
+   "computes": "averaged Green function of non-Hermitian Lloyd model; DOS",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D/quasi-1D random non-Hermitian Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Not an error bound; states the exact regime and the unresolved strip.",
+   "cost": "n/a",
+   "limitations": "Open core problem identified by the authors.",
+   "refs": [
+    {
+     "authors": "C. Mudry, P. W. Brouwer, B. I. Halperin, V. Gurarie, A. Zee",
+     "title": "Density of states in the non-hermitian Lloyd model",
+     "venue": "Phys. Rev. B 58, 13539",
+     "year": 1998,
+     "arxiv": "cond-mat/9807391",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Negative knowledge on extending Lloyd exactness.",
+   "related_ids": [
+    "g6-lloyd-two-particle-open"
+   ],
+   "keywords": [
+    "non-Hermitian",
+    "Lloyd",
+    "localization length"
+   ]
+  },
+  {
+   "id": "g6-lloyd-cpa-shiba-kumar",
+   "name": "Lloyd model inside the CPA/ATA hierarchy (Shiba; Kumar-Baskaran)",
+   "aliases": [],
+   "family": "effective-medium",
+   "summary": "Shiba and Kumar-Baskaran showed the CPA is exact for the Lloyd model (Lorentzian site energies) as a one-particle theory, with the ATA/CPA hierarchy collapsing to Lloyd's formula. Useful as the one disorder law for which a mean-field theory has zero error in the averaged Green function; at the level of two-particle (vertex) corrections CPA is still not exact on finite-d lattices.",
+   "computes": "averaged Green function (exact), vertex corrections (not exact)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single-band lattice models",
+   "rigor": "theorem",
+   "error_control": "Exact for G; none for two-particle vertex corrections.",
+   "cost": "analytic",
+   "limitations": "Vertex corrections / localisation not captured by CPA.",
+   "refs": [
+    {
+     "authors": "H. Shiba",
+     "title": "A reformulation of the coherent potential approximation and its applications",
+     "venue": "Prog. Theor. Phys. 46, 77",
+     "year": 1971,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "N. Kumar, T. V. Baskaran",
+     "title": "Coherent potential approximation, averaged T-matrix approximation and Lloyd's model",
+     "venue": "J. Phys. C 6, 2209 (?)",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; volume/page unconfirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Context only.",
+   "related_ids": [
+    "s01-cpa-self-consistent-single-site",
+    "s09-lloyd-model"
+   ],
+   "keywords": [
+    "CPA",
+    "Lloyd",
+    "Shiba"
+   ]
+  },
+  {
+   "id": "g6-lloyd-thouless-johnston-kunz",
+   "name": "Johnston-Kunz and Lloyd-model localisation length analyses",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Johnston and Kunz (1983) analyse the localisation length via Thouless/Herbert-Jones relation using Cauchy disorder where the complex DOS is exactly known, giving a closed expression for the Lyapunov exponent at all energies in 1D; analysis also treats subleading corrections. Provides the only family where a time-asymptotic quantity (inverse localisation length controlling dynamical localisation scale) is available in closed form.",
+   "computes": "Lyapunov exponent / localisation length",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D Lloyd",
+   "rigor": "theorem",
+   "error_control": "exact formula",
+   "cost": "analytic",
+   "limitations": "1D only; gives length, not dynamics.",
+   "refs": [
+    {
+     "authors": "D. Johnston, H. Kunz",
+     "title": "A method for calculating the localisation length, with an analysis of the Lloyd model",
+     "venue": "J. Phys. C 16, 3895",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives an exact localisation length in a solvable 1D case; not the escape probability.",
+   "related_ids": [
+    "s10-lloyd-thouless"
+   ],
+   "keywords": [
+    "Lloyd",
+    "Thouless",
+    "Lyapunov"
+   ]
+  },
+  {
+   "id": "g6-wegner-ninf-exact-two-particle",
+   "name": "Wegner n=infinity limit: exact averaged one- and two-particle functions (diffusion for all times)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "In Wegner's n-orbital model (n states per site, Gaussian random n x n blocks), the n->infinity limit gives exact one- and two-particle Green functions; the two-particle function is the pure ladder (diffuson) sum, so the model has a nonzero conductivity and diffusive spreading at every disorder strength (no localised phase). Khorunzhy-Pastur (1993) give the rigorous version for the IDS and conductivity in the limits of infinite interaction radius, dimension and number of components. Neu-Speicher extend to non-Gaussian (randomly rotated) blocks. Sacksteder (2021) argues a localised phase survives in a double scaling N->inf with N*K fixed.",
+   "computes": "averaged G, averaged two-particle function, conductivity, IDS in N->inf",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "n-orbital / block random Schrodinger operators",
+   "rigor": "theorem",
+   "error_control": "Exact in the limit; finite-n corrections via the 1/n expansion (Oppermann-Wegner) without a rigorous remainder bound known to the author of this entry.",
+   "cost": "moderate",
+   "limitations": "Limit excludes localisation; finite n at fixed d near d=2 not controlled; time-domain statements go via Fourier transform of frequency formulas.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "Disordered system with n orbitals per site: n = infinity limit",
+     "venue": "Phys. Rev. B 19, 783",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "confirmed via search result: one- and two-particle GF exact for n=inf"
+    },
+    {
+     "authors": "A. M. Khorunzhy, L. A. Pastur",
+     "title": "Limits of infinite interaction radius, dimensionality and the number of components for random operators with off-diagonal randomness",
+     "venue": "Commun. Math. Phys. 153, 605",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "10.1007/BF02096955",
+     "url": "",
+     "verified": true,
+     "note": "confirmed via search result (CMP 153, 605-646)"
+    },
+    {
+     "authors": "V. E. Sacksteder IV",
+     "title": "Existence of a phase with finite localization length in the double scaling limit of N-orbital models",
+     "venue": "Ann. Phys. 2021",
+     "year": 2021,
+     "arxiv": "2101.12394",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly solved diffusion in a disordered lattice model, a benchmark for ladder-level theories (but with no localisation correction).",
+   "related_ids": [
+    "s01-wegner-n-orbital",
+    "s02-oppermann-wegner-large-n",
+    "s03-wegner-orbital-block-anderson"
+   ],
+   "keywords": [
+    "n-orbital",
+    "large N",
+    "diffuson",
+    "free probability"
+   ]
+  },
+  {
+   "id": "g6-pastur-deformed-semicircle",
+   "name": "Pastur's global-regime/deformed semicircle approach and free-probability CPA",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Pastur's method (resolvent identities + concentration/Gaussian decoupling) yields a self-consistent closed equation (deformed semicircle / Pastur equation) for the limiting averaged resolvent of random matrices with variance profile; Neu-Speicher interpret CPA as exact for 'free' site energies. Averaged time-domain objects (e.g. E tr e^{-itH}) follow by Fourier transform with controlled error for finite size in the RMT literature.",
+   "computes": "averaged resolvent / IDS / characteristic function",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Wigner-type matrices with variance profile; block models",
+   "rigor": "theorem",
+   "error_control": "Local-law-type error O(N^{-1}) type bounds exist in the RMT literature (not recorded verbatim here).",
+   "cost": "moderate",
+   "limitations": "Mean-field geometry only; no short-range lattice geometry in d=2.",
+   "refs": [
+    {
+     "authors": "L. A. Pastur, M. Shcherbina",
+     "title": "Eigenvalue Distribution of Large Random Matrices",
+     "venue": "AMS Math. Surveys Monogr. 171",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "book, from memory"
+    },
+    {
+     "authors": "L. Pastur",
+     "title": "A simple approach to the global regime of Gaussian ensembles of random matrices",
+     "venue": "Ukr. Math. J. 57, 936",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for mean-field comparisons.",
+   "related_ids": [
+    "g6-wegner-ninf-exact-two-particle"
+   ],
+   "keywords": [
+    "Pastur",
+    "free probability",
+    "resolvent"
+   ]
+  },
+  {
+   "id": "g6-dichotomous-tb-chain-exact",
+   "name": "Exact averaged tight-binding dynamics under dichotomous (telegraph) site-energy noise and its static limit",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a particle coupled to a random telegraph process (Kubo-Anderson, Shapiro-Loginov differentiation formula), the averaged density matrix obeys a closed linear system on the doubled space (state of the telegraph x density operator): Bourret-Frisch-Pouquet for oscillators, Kitahara-Haus, Inaba, Sumi, Kassner-Reineker, Ezaki-Shibata, Chvosta-Reineker, Warns-Reineker and Barvik et al. for tight-binding chains. Taking the flip rate nu->0 reproduces pre-averaged static disorder for a single binary variable (finite average over 2 values) -- but for a field of many independent telegraph sites the exact closure is 2^N dimensional and only closes at N=1 (or with translationally invariant/factorised noise as in Haken-Strobl-Reineker limit).",
+   "computes": "averaged density matrix, closed linear equations (small number of noise variables)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "few-level systems; chains with a single noisy site/bond; with N noisy sites 2^N blow-up",
+   "rigor": "theorem",
+   "error_control": "Exact (finite linear system); no approximation.",
+   "cost": "exponential in number of independent telegraph variables",
+   "limitations": "Does not give the quenched many-site static disorder average beyond N=O(10) sites unless a closure is used.",
+   "refs": [
+    {
+     "authors": "A. Bourret, U. Frisch, A. Pouquet",
+     "title": "Brownian motion of harmonic oscillator with stochastic frequency",
+     "venue": "Physica 65, 303",
+     "year": 1973,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "K. Inaba",
+     "title": "Exact results for a quantum particle in a fluctuating (dichotomous) potential",
+     "venue": "(journal unconfirmed)",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "title taken from the brief; venue unconfirmed"
+    },
+    {
+     "authors": "V. E. Shapiro, V. M. Loginov",
+     "title": "Formulae of differentiation and their use for solving stochastic equations",
+     "venue": "Physica A 91, 563",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives an exact averaged channel in the case of N<=~15 binary sites; relevant as ancilla-doubling of a classical Markov noise process.",
+   "related_ids": [
+    "s07-dichotomous-noise-exact",
+    "s07-haken-strobl-reineker"
+   ],
+   "keywords": [
+    "telegraph",
+    "Kubo-Anderson",
+    "Shapiro-Loginov",
+    "kangaroo"
+   ]
+  },
+  {
+   "id": "g6-kangaroo-process",
+   "name": "Kangaroo process (Kubo-Anderson) generalisation: renewal-type noise with exact average",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Piecewise-constant noise whose value is redrawn from an arbitrary distribution at Poisson times gives, via Kubo-Anderson, a closed (Dyson-like) equation for the averaged propagator in terms of the static-average propagator at shifted frequency: Gbar(z)=Gstatic(z+nu)/(1-nu Gstatic(z+nu)). Thus the pre-averaged static problem is exactly the nu->0 limit and its difficulty is inherited by all nu. This is the cleanest exact link between static-disorder and temporally fluctuating disorder: static averaged resolvent knowledge gives noisy-disorder averaged amplitude.",
+   "computes": "averaged amplitude/Green function under renewal disorder",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any Hamiltonian with parameter redrawn at Poisson times",
+   "rigor": "theorem",
+   "error_control": "Exact renewal equation for the averaged amplitude; density matrix (two-copy) needs the corresponding doubled renewal equation.",
+   "cost": "analytic",
+   "limitations": "Requires the static average itself; two-copy renewal needs E over pairs.",
+   "refs": [
+    {
+     "authors": "R. Kubo",
+     "title": "A stochastic theory of line-shape",
+     "venue": "Adv. Chem. Phys. 15, 101",
+     "year": 1969,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "P. W. Anderson",
+     "title": "A mathematical model for the narrowing of spectral lines by exchange or motion",
+     "venue": "J. Phys. Soc. Jpn. 9, 316",
+     "year": 1954,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows how static-averaged results propagate to a family of noisy averaged dynamics.",
+   "related_ids": [
+    "g6-dichotomous-tb-chain-exact"
+   ],
+   "keywords": [
+    "Kubo-Anderson",
+    "kangaroo",
+    "renewal",
+    "Poisson"
+   ]
+  },
+  {
+   "id": "g6-central-spin-static-field-average",
+   "name": "Frozen nuclear (Overhauser) field average: Merkulov-Efros-Rosen exact averaged spin dynamics",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a spin in a static random Gaussian magnetic field B (hyperfine/Overhauser field), the averaged spin vector is E[S(t)] = exact Gaussian integral over rotation about B: closed form with a characteristic dephasing time T*_2 and a 1/3 residual (non-decaying) polarisation in zero external field. This is exactly the disorder-averaged channel for a spin-1/2 in quenched random field, evaluated analytically. Khaetskii-Loss-Glazman computed the quantum (non-frozen) correction giving 1/ln-type decay on time ~N/A.",
+   "computes": "averaged spin polarisation (channel on a two-level system)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin-1/2 in Gaussian static random field; quantum dot hyperfine",
+   "rigor": "theorem",
+   "error_control": "Merkulov et al: frozen-field exact; Khaetskii et al: systematic expansion in 1/N with explicit corrections (error estimates in the paper in terms of 1/N).",
+   "cost": "closed form",
+   "limitations": "Frozen-field approximation neglects nuclear dynamics, valid on t << N/A; beyond it, 1/N-expansion needed.",
+   "refs": [
+    {
+     "authors": "A. V. Khaetskii, D. Loss, L. Glazman",
+     "title": "Electron spin decoherence in quantum dots due to interaction with nuclei",
+     "venue": "Phys. Rev. Lett. 88, 186802",
+     "year": 2002,
+     "arxiv": "cond-mat/0201303",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    },
+    {
+     "authors": "I. A. Merkulov, Al. L. Efros, M. Rosen",
+     "title": "Electron spin relaxation by nuclei in semiconductor quantum dots",
+     "venue": "Phys. Rev. B 65, 205309",
+     "year": 2002,
+     "arxiv": "cond-mat/0202271",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen: frozen nuclear fluctuation"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact averaged channel for a 2-level system in a random static field: single-site analog of the Anderson average.",
+   "related_ids": [
+    "s07-spin-bath-exact-averaging"
+   ],
+   "keywords": [
+    "Overhauser",
+    "Kubo-Toyabe",
+    "frozen field",
+    "hyperfine"
+   ]
+  },
+  {
+   "id": "g6-central-spin-bethe-ansatz",
+   "name": "Exact (Bethe-ansatz/Gaudin) dynamics of the inhomogeneous central-spin model",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "The central-spin (Gaudin) model with arbitrary couplings is integrable; Bortz-Stolze give an exact formula for central-spin dynamics from Bethe ansatz for a fully polarised bath (persistent oscillations, no asymptotic decay). Averaging over random couplings would need averaging this exact formula, which is not available in closed form. Complementary to frozen-field average.",
+   "computes": "central spin dynamics for fixed couplings",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaudin/central-spin model, polarised bath",
+   "rigor": "theorem",
+   "error_control": "exact for given couplings",
+   "cost": "exponential in Nb for general states, tractable for polarised bath",
+   "limitations": "Disorder average over couplings not performed analytically; unpolarised bath is hard.",
+   "refs": [
+    {
+     "authors": "M. Bortz, J. Stolze",
+     "title": "Exact dynamics in the inhomogeneous central-spin model",
+     "venue": "Phys. Rev. B 76, 014304",
+     "year": 2007,
+     "arxiv": "cond-mat/0612382",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates integrable realisations where per-sample dynamics is exact but averaging is open.",
+   "related_ids": [
+    "g6-central-spin-static-field-average"
+   ],
+   "keywords": [
+    "Gaudin",
+    "Bethe ansatz",
+    "central spin"
+   ]
+  },
+  {
+   "id": "g6-gaussian-decoherence-random-couplings",
+   "name": "Gaussian decoherence from random spin environments (Zurek-Cucchietti-Paz)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For a central spin coupled to N environment spins with random couplings, the decoherence factor is the Fourier transform of the energy distribution of the environment; with finite-variance couplings it is Gaussian by a CLT; Lorentzian couplings give exponential decay. This is an exact characterisation of the averaged decoherence functional in the limit of many spins (CLT-level), with the Loschmidt-echo connection.",
+   "computes": "averaged decoherence factor / Loschmidt echo",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin-star with random couplings",
+   "rigor": "controlled-expansion",
+   "error_control": "CLT-type error O(1/sqrt N) presumably; not stated precisely in this entry.",
+   "cost": "analytic",
+   "limitations": "non-Gaussian long-time algebraic tails when central-spin Hamiltonian dominates.",
+   "refs": [
+    {
+     "authors": "W. H. Zurek, F. Cucchietti, J. P. Paz",
+     "title": "Gaussian decoherence from random spin environments",
+     "venue": "Acta Phys. Polon. B 38, 1685 / quant-ph/0312207",
+     "year": 2003,
+     "arxiv": "quant-ph/0312207",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv listing seen via search"
+    },
+    {
+     "authors": "F. M. Cucchietti, J. P. Paz, W. H. Zurek",
+     "title": "Decoherence from spin environments",
+     "venue": "Phys. Rev. A 72, 052113",
+     "year": 2005,
+     "arxiv": "quant-ph/0508184",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv listing seen via search"
+    }
+   ],
+   "relevance_to_escape_problem": "CLT mechanism for the averaged channel's short-time form.",
+   "related_ids": [
+    "s07-spin-bath-exact-averaging"
+   ],
+   "keywords": [
+    "spin star",
+    "decoherence",
+    "Loschmidt echo",
+    "Gaussian"
+   ]
+  },
+  {
+   "id": "g6-flambaum-izrailev-decay",
+   "name": "Fermi-golden-rule decay into random bands: Lorentzian LDOS and non-exponential averaged survival",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For banded/two-body random-interaction models, the local density of states of an initial basis state is Breit-Wigner/Lorentzian at strong coupling, giving exponential averaged survival probability with a rate by Fermi's golden rule, followed by non-exponential regimes (Gaussian at short times, power-law at long times set by band edges). Flambaum-Izrailev derived the survival law in TBRE; the Borgonovi-Izrailev-Santos-Zelevinsky review collects results.",
+   "computes": "averaged survival/return probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "two-body random ensembles, banded random matrices",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Averages over ensemble; no rigorous bound; compare to numerical.",
+   "cost": "analytic + numerics",
+   "limitations": "Applies to mean-field Hilbert-space structure; real-space Anderson geometry not covered.",
+   "refs": [
+    {
+     "authors": "V. V. Flambaum, F. M. Izrailev",
+     "title": "Unconventional decay law for excited states in closed many-body systems",
+     "venue": "Phys. Rev. E 64, 026124",
+     "year": 2001,
+     "arxiv": "quant-ph/0102088",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv abstract seen"
+    },
+    {
+     "authors": "F. Borgonovi, F. M. Izrailev, L. F. Santos, V. G. Zelevinsky",
+     "title": "Quantum chaos and thermalization in isolated systems of interacting particles",
+     "venue": "Phys. Rep. 626, 1",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Template for extracting averaged escape from initial energy-shell structure.",
+   "related_ids": [
+    "s10-survival-correlation-hole",
+    "s10-rosenzweig-porter-survival"
+   ],
+   "keywords": [
+    "survival",
+    "Fermi golden rule",
+    "LDOS",
+    "TBRE"
+   ]
+  },
+  {
+   "id": "g6-quantum-rem-dynamics",
+   "name": "Quantum random energy model: dynamics and non-ergodic extended phase",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "Quantum REM = hypercube with i.i.d. Gaussian energies plus transverse field Gamma. Baldwin et al. characterise the MBL phase and give analytic criteria; Faoro-Feigel'man-Ioffe find a non-ergodic extended phase with slow but nonzero dynamics (hyperglass vs glass); Smelyanskiy et al. study population transfer within a narrow band via heavy-tailed sub-band widths. Dynamics is treated via the forward-approximation/cavity resonance counting.",
+   "computes": "averaged return probability/population transfer in QREM",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "hypercube random energy models, p-spin",
+   "rigor": "controlled-expansion",
+   "error_control": "cavity/forward-approximation level (see papers); not rigorous bounds.",
+   "cost": "numerics + analytic",
+   "limitations": "Not a short-range lattice geometry; exponentially large Hilbert space.",
+   "refs": [
+    {
+     "authors": "C. L. Baldwin, C. R. Laumann, A. Pal, A. Scardicchio",
+     "title": "The many-body localized phase of the quantum random energy model",
+     "venue": "Phys. Rev. B 93, 024202",
+     "year": 2016,
+     "arxiv": "1509.08926",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "L. Faoro, M. V. Feigel'man, L. Ioffe",
+     "title": "Non-ergodic extended phase of the Quantum Random Energy model",
+     "venue": "Ann. Phys. 409, 167916",
+     "year": 2019,
+     "arxiv": "1812.06016",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "V. N. Smelyanskiy et al.",
+     "title": "Non-ergodic delocalized states for efficient population transfer within a narrow band of the energy landscape",
+     "venue": "Phys. Rev. X 10, 011017 [year/volume unconfirmed]",
+     "year": 2020,
+     "arxiv": "1802.09542",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv listing seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides time-domain averaged population transfer in a solvable random-energy graph.",
+   "related_ids": [
+    "s12-quantum-glass-dynamics"
+   ],
+   "keywords": [
+    "QREM",
+    "non-ergodic extended",
+    "RP"
+   ]
+  },
+  {
+   "id": "g6-syk-real-time-exact-large-N",
+   "name": "SYK real-time averaged dynamics: large-N Schwinger-Dyson / quench solutions and mixed SYK",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "At large N the disorder average of SYK reduces to closed Kadanoff-Baym equations for G(t,t'), exact at N=infinity; quench protocols (Eberlein et al. 2017) and mixed q=2/q=4 SYK (Larzul-Schiro 2022) show prethermalisation. These are exact averaged two-time functions at N->inf, with 1/N corrections not controlled rigorously.",
+   "computes": "averaged two-time Green function G(t,t')",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "SYK and mixed SYK",
+   "rigor": "controlled-expansion",
+   "error_control": "1/N expansion; no rigorous error bound in the time domain known to this entry.",
+   "cost": "O(T^2) per step for KB",
+   "limitations": "All-to-all; not applicable to short-range lattice disorder.",
+   "refs": [
+    {
+     "authors": "A. Larzul, M. Schiro",
+     "title": "Quenches and (pre)thermalization in a mixed Sachdev-Ye-Kitaev model",
+     "venue": "Phys. Rev. B 105, 045105",
+     "year": 2022,
+     "arxiv": "2107.07781",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv entry seen"
+    },
+    {
+     "authors": "A. Eberlein, V. Kasper, S. Sachdev, J. Steinberg",
+     "title": "Quantum quench of the Sachdev-Ye-Kitaev model",
+     "venue": "Phys. Rev. B 96, 205123",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Same exact-averaging mechanism (replica-diagonal) used in large-N.",
+   "related_ids": [
+    "s08-syk-kadanoff-baym",
+    "s12-syk"
+   ],
+   "keywords": [
+    "SYK",
+    "Kadanoff-Baym",
+    "large N"
+   ]
+  },
+  {
+   "id": "g6-kicked-rotor-rigorous-bourgain",
+   "name": "Rigorous localisation for the quantum kicked rotor and Anderson-type kicked rotors",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Bourgain (2002) proves Anderson localisation for the quasi-periodic kicked rotor for a.e. parameters via Green function estimates / multiscale analysis; later work (Yuan et al. 2019, Diophantine frequencies) refine this. For the kicked rotor with true random phases the averaged channel is a classical diffusion (random-phase approximation). The rigorous results are about eigenfunctions, not averaged channels with explicit constants.",
+   "computes": "dynamical localisation (eigenfunction decay), averaged dynamics bounds",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "quasi-periodic kicked rotor, band models",
+   "rigor": "theorem",
+   "error_control": "Not quantitative in t; implies uniform-in-time bounds on moments only via localisation length (non explicit).",
+   "cost": "n/a",
+   "limitations": "No time-explicit bound; the random-phase version is heuristic/exactly diffusive by assumption.",
+   "refs": [
+    {
+     "authors": "J. Bourgain",
+     "title": "Estimates on Green's functions, localization and the quantum kicked rotor model",
+     "venue": "Ann. Math. 156, 249",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.2307/3597190",
+     "url": "",
+     "verified": true,
+     "note": "publisher metadata seen"
+    },
+    {
+     "authors": "J. Bourgain, S. Jitomirskaya",
+     "title": "Anderson localization for the band model",
+     "venue": "Lecture Notes in Math. 1745",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "cited in Yuan et al. reference list seen"
+    },
+    {
+     "authors": "(Yuan et al.)",
+     "title": "Anderson localization for the quantum kicked rotor model",
+     "venue": "arXiv 1909.13763",
+     "year": 2019,
+     "arxiv": "1909.13763",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen in result list; authors unconfirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Localisation-based confinement bounds in 1D-like systems.",
+   "related_ids": [
+    "s10-kicked-rotor",
+    "s04-unitary-qw"
+   ],
+   "keywords": [
+    "kicked rotor",
+    "Bourgain",
+    "Green function estimates"
+   ]
+  },
+  {
+   "id": "g6-random-phase-kicked-exact-diffusion",
+   "name": "Random-phase approximation for kicked maps: exact diffusion and noise-induced delocalisation",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "If independent random phases are inserted between kicks the averaged dynamics is a Markov semigroup on diagonal/ coherence sectors, giving exact classical diffusion; adding weak noise to a localised kicked rotor leads to diffusion with rate depending on noise (Ott-Antonsen-Hanson; Cohen 1991; Casati-Guarneri). This is exact averaged channel for a *temporally* disordered system, not static.",
+   "computes": "averaged momentum distribution",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "kicked rotor with random phases / noise",
+   "rigor": "theorem",
+   "error_control": "Exact for the random-phase model by construction.",
+   "cost": "analytic",
+   "limitations": "Different from static disorder; exposes the static/dynamic gap.",
+   "refs": [
+    {
+     "authors": "E. Ott, T. M. Antonsen, J. D. Hanson",
+     "title": "Effect of noise on time-dependent quantum chaos",
+     "venue": "Phys. Rev. Lett. 53, 2187",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "D. Cohen",
+     "title": "Quantum chaos, dynamical correlations, and the effect of noise on localization",
+     "venue": "Phys. Rev. A 44, 2292",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast: temporal noise gives exact diffusion, static gives localisation.",
+   "related_ids": [
+    "s08-floquet-noisy-averaging"
+   ],
+   "keywords": [
+    "noise",
+    "kicked rotor",
+    "diffusion"
+   ]
+  },
+  {
+   "id": "g6-qw-random-coin-asymptotics",
+   "name": "Quantum walks with random coins: averaged asymptotic position distribution",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For temporally random coins (Markov or i.i.d. in time) the averaged one-step map on density matrices is a completely positive map; Ahlbrecht-Vogts-Werner-Werner compute the asymptotic (diffusive or ballistic-peaked) position distribution via perturbation theory of the eigenvalue 1; Joye proves/treats random time-dependent QWs; Hamza-Joye extend to correlated Markov coins. Static spatial randomness (Joye-Merkli; Ahlbrecht-Scholz-Werner) gives dynamical localisation in 1D.",
+   "computes": "averaged position distribution asymptotics",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D quantum walks",
+   "rigor": "theorem",
+   "error_control": "Theorems on diffusion matrix and asymptotic distribution; non-asymptotic bounds not provided.",
+   "cost": "analytic",
+   "limitations": "Temporal randomness: diffusion; static: localisation, different regimes.",
+   "refs": [
+    {
+     "authors": "A. Ahlbrecht, H. Vogts, A. H. Werner, R. F. Werner",
+     "title": "Asymptotic evolution of quantum walks with random coin",
+     "venue": "J. Math. Phys. 52, 042201",
+     "year": 2011,
+     "arxiv": "1009.2019",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "A. Joye",
+     "title": "Random time-dependent quantum walks",
+     "venue": "Commun. Math. Phys. 307, 65",
+     "year": 2011,
+     "arxiv": "1010.4006",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen via search"
+    },
+    {
+     "authors": "E. Hamza, A. Joye",
+     "title": "Correlated Markov quantum walks",
+     "venue": "Ann. Henri Poincare 13, 1767",
+     "year": 2012,
+     "arxiv": "1110.4862",
+     "doi": "10.1007/s00023-012-0168-x",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "A. Ahlbrecht, V. B. Scholz, A. H. Werner",
+     "title": "Disordered quantum walks in one lattice dimension",
+     "venue": "J. Math. Phys. 52, 102201",
+     "year": 2011,
+     "arxiv": "1101.2298",
+     "doi": "10.1063/1.3643768",
+     "url": "",
+     "verified": true,
+     "note": "seen"
+    },
+    {
+     "authors": "A. Joye, M. Merkli",
+     "title": "Dynamical localization of quantum walks in random environments",
+     "venue": "J. Stat. Phys. 140, 1025",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited in Hamza-Joye reference list; arXiv not seen"
+    }
+   ],
+   "relevance_to_escape_problem": "Exact averaged-channel results for walks with temporal disorder; static case localised.",
+   "related_ids": [
+    "s04-unitary-qw"
+   ],
+   "keywords": [
+    "quantum walk",
+    "random coin",
+    "Markov"
+   ]
+  },
+  {
+   "id": "g6-random-dirac-exact-zero-mode",
+   "name": "Random Dirac fermions / random gauge field: exact zero-energy states and exact exponents",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "For massless 2D Dirac fermions in a random abelian vector potential (and chiral classes) exact zero-energy wavefunctions exist (Aharonov-Casher-type) and the model maps to a conformal field theory with exact multifractal spectra (Ludwig-Fisher-Shankar-Grinstein; Nersesyan-Tsvelik-Wenger), giving exactly known dynamic exponent z and DOS singularities. Static averages of the Green function are exact for this solvable line; real-time averaged dynamics is not worked out exactly.",
+   "computes": "averaged DOS, scaling exponents at E=0",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "2D random Dirac, random gauge field",
+   "rigor": "theorem",
+   "error_control": "Exact exponents; no time-domain error bounds.",
+   "cost": "analytic",
+   "limitations": "Special symmetry (single abelian gauge disorder) only.",
+   "refs": [
+    {
+     "authors": "A. W. W. Ludwig, M. P. A. Fisher, R. Shankar, G. Grinstein",
+     "title": "Integer quantum Hall transition: an alternative approach and exact results",
+     "venue": "Phys. Rev. B 50, 7526",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "A. A. Nersesyan, A. M. Tsvelik, F. Wenger",
+     "title": "Disorder effects in two-dimensional d-wave superconductors",
+     "venue": "Phys. Rev. Lett. 72, 2628",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Not directly applicable to scalar Anderson on Z^2.",
+   "related_ids": [
+    "s10-chiral-dyson"
+   ],
+   "keywords": [
+    "Dirac",
+    "zero mode",
+    "chiral"
+   ]
+  },
+  {
+   "id": "g6-moments-locator-series-enumeration",
+   "name": "High-order moment and locator series enumeration for the Anderson model",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Moments of the DOS of the Anderson model are sums over closed walks with averaged site-moment weights; exact enumeration to high order was carried out for various lattices (Brouers et al.; Stein-Krey locator series 1979-80; Soukoulis-Economou; Haydock-Te recursion). These give short-time Taylor coefficients of E[return amplitude]; the averaged return PROBABILITY needs the 2-copy moment sums. No published high-order series for the averaged escape probability on Z^2 is known to this entry.",
+   "computes": "short-time Taylor coefficients; moments",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "Anderson model lattices",
+   "rigor": "controlled-expansion",
+   "error_control": "Radius of convergence in t set by bandwidth; remainder from Taylor with ||H||^n t^n/n! (generic).",
+   "cost": "exponential in order",
+   "limitations": "Divergent/asymptotic for unbounded disorder; slow convergence at t>~1/||H||.",
+   "refs": [
+    {
+     "authors": "T. Stein, U. Krey",
+     "title": "Locator expansion for localization",
+     "venue": "Z. Phys. B (1979/80)",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory, details unconfirmed"
+    },
+    {
+     "authors": "R. Haydock",
+     "title": "Localization from the recursion method",
+     "venue": "(unconfirmed)",
+     "year": 0,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "Recursion-method reference; title/venue from memory, unconfirmed"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives short-time exact expansions.",
+   "related_ids": [
+    "s08-moment-expansion-short-time",
+    "s01-anderson-locator"
+   ],
+   "keywords": [
+    "moments",
+    "series",
+    "enumeration"
+   ]
+  },
+  {
+   "id": "g6-kutlin-khaymovich-lloyd-richardson",
+   "name": "Energy-stratified / Richardson-type correlated random models (Kutlin-Khaymovich)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Kutlin and Khaymovich study random matrix models interpolating between the fully localised Richardson model (fully correlated hoppings) and Rosenzweig-Porter; weakening correlations yields non-ergodic delocalised phases contradicting cooperative-shielding predictions. A later paper argues no RMT model with statistically homogeneous diagonal disorder and uncorrelated off-diagonal terms can host a genuine multifractal phase. Relevant as solvable mean-field dynamics with controlled return-probability scaling.",
+   "computes": "eigenstate statistics / return probability scaling in RMT",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "long-range random matrix models",
+   "rigor": "controlled-expansion",
+   "error_control": "Analytic scaling plus numerics; no rigorous time-domain bound.",
+   "cost": "analytic",
+   "limitations": "Mean-field geometry.",
+   "refs": [
+    {
+     "authors": "A. G. Kutlin, I. M. Khaymovich",
+     "title": "Emergent fractal phase in energy stratified random models",
+     "venue": "SciPost Phys. 11, 101",
+     "year": 2021,
+     "arxiv": "2106.03864",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv/SciPost seen"
+    },
+    {
+     "authors": "A. G. Kutlin, I. M. Khaymovich",
+     "title": "Anatomy of the eigenstates distribution: a quest for a genuine multifractality",
+     "venue": "(2023)",
+     "year": 2023,
+     "arxiv": "2309.06468",
+     "doi": "",
+     "url": "",
+     "verified": true,
+     "note": "arXiv id seen via search; title as in brief"
+    }
+   ],
+   "relevance_to_escape_problem": "Mean-field analog only.",
+   "related_ids": [
+    "s10-rosenzweig-porter-survival"
+   ],
+   "keywords": [
+    "Richardson",
+    "Rosenzweig-Porter",
+    "fractal"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g6-f1",
+   "statement": "No exact closed form is known for the disorder-averaged two-particle Green function, MSD or return probability of the Lloyd (Cauchy) model on Z^d; only the one-particle average (and DOS, also for correlated Lloyd) is exact.",
+   "status": "open",
+   "evidence": "Kozlov 2014 (1402.5754); Disertori-Lager (1906.06976); Neu-Speicher (cond-mat/9410063) solve only a mean-field analogue.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f2",
+   "statement": "The DOS of the non-Hermitian Lloyd model, needed to turn exact linear-in-G averages into localisation-length information, remains unsolved (Mudry et al. 1998).",
+   "status": "open",
+   "evidence": "cond-mat/9807391",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f3",
+   "statement": "Wegner's n=infinity limit gives exact diffusion with no localisation at every disorder; whether finite-n corrections are controlled by a rigorous remainder in 2D and localisation is recovered is open; Sacksteder (2021) argues a localised phase exists at fixed N*K.",
+   "status": "partially-solved",
+   "evidence": "Wegner 1979; Khorunzhy-Pastur 1993; Sacksteder 2101.12394",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f4",
+   "statement": "Static disorder average of many-site telegraph-noise chains does not close below 2^N dimension; the exact tau_c->infinity limit does not give closed averaged dynamics for lattice disorder.",
+   "status": "open",
+   "evidence": "Dichotomous-noise literature; entry g6-dichotomous-tb-chain-exact (refs partly unverified)",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f5",
+   "statement": "Frozen-field averages (Merkulov-Efros-Rosen) are exact for a spin in a Gaussian static field; extension to many-site lattice problems has no analog of the closed form.",
+   "status": "folklore",
+   "evidence": "cond-mat/0202271",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f6",
+   "statement": "The central-spin/Gaudin model has Bethe-ansatz exact per-sample dynamics for polarised baths but no disorder-averaged closed formula over couplings.",
+   "status": "open",
+   "evidence": "Bortz-Stolze cond-mat/0612382",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f7",
+   "statement": "Rigorous kicked-rotor localisation results (Bourgain 2002 and successors) are non-quantitative in time; no explicit bound for averaged channel at finite t.",
+   "status": "open",
+   "evidence": "Bourgain 2002; arXiv 1909.13763",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f8",
+   "statement": "For temporally random quantum walks the averaged asymptotic position distribution is known; for static randomness only dynamical localisation (qualitative) is proved, with no explicit error bound in t.",
+   "status": "partially-solved",
+   "evidence": "Ahlbrecht et al. 1009.2019, 1101.2298; Joye-Merkli",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f9",
+   "statement": "No published high-order short-time series for the averaged escape probability of the 2D Anderson model was found in this sweep; claim is based on a limited number of searches (search budget exhausted) and should be re-checked.",
+   "status": "open",
+   "evidence": "search log",
+   "year_checked": 2026
+  },
+  {
+   "id": "g6-f10",
+   "statement": "SYK and QREM averaged dynamics are exact or controlled only at N->infinity or via cavity approximations; no rigorous time-domain error bound at finite N located.",
+   "status": "open",
+   "evidence": "Larzul-Schiro 2107.07781; Faoro et al. 1812.06016",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Bortz Stolze central spin",
+  "Kutlin Khaymovich fractal phase",
+  "Ahlbrecht quantum walk random coin",
+  "Smelyanskiy population transfer",
+  "Khaetskii Loss Glazman",
+  "Bourgain kicked rotor",
+  "Flambaum Izrailev",
+  "Zurek Cucchietti Paz",
+  "Larzul Schiro",
+  "Faoro Feigelman Ioffe",
+  "Merkulov Efros Rosen",
+  "Khorunzhy Pastur",
+  "Lloyd model two-particle",
+  "Baldwin QREM",
+  "Hamza Joye / Joye Merkli",
+  "Ahlbrecht Scholz Werner",
+  "Wegner n orbital",
+  "Bourgain Jitomirskaya",
+  "fetched arXiv abs: cond-mat/9410064, 9410063, 1402.5754, 1906.06976, 2101.12394, 9807391",
+  "Search budget exhausted afterwards: telegraph noise, Dobrovitski, Cohen, Ludwig, SYK Eberlein, Borgonovi not searched => unverified"
+ ]
+}

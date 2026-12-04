@@ -1,0 +1,47 @@
+\nodehead{l-bridge}{Relative coefficient as bridge probability and its rates}{accepted}{\nref{l-axial}, \nref{l-volume}, \nref{s-coefficient}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT5 page one (third paragraph) and \S4, steps 1 to 3, displays (9) and (10)}{REVIEW5 table lines 18 and 19 and \S4 (lines 98 to 104): bridge measure and (9), ``correct as written''; rate and order of limits (10), ``correct as written''}{none; no numerical check}
+\begin{statement}
+Let $d\ge2$, $n=d-1$, and $C_d(\tau)=k_dV_d(\tau)$ as in \nref{l-volume}. Let $X_1,\dots,X_d$ be independent uniform variables on $[-1,1]$ given their conditional law given $\sum X_i=0$ (by density disintegration), $Z_i=X_1+\dots+X_i$ the partial sums, and $\Omega=\max Z_i-\min Z_i$ the range. Let $f^{\mathrm{step}}_d$ denote the density of the sum of $d$ independent uniform variables on $[-1,1]$.
+
+(a) \emph{Probability representation.} Cyclic rotation just after the minimum of the partial sums maps the bridge law to the normalized flat law on the nonnegative excursions of \nref{l-volume} (the slice measure is invariant); the maximal height of the excursion is $\Omega$, and its largest adjacent sum $Y_\ast$ satisfies $2\Omega-1\le Y_\ast\le2\Omega$. Hence
+$C_d(\tau)/C_d(\infty)=\Prob(Y_\ast\le\tau)$.
+
+(b) \emph{The missing-fraction rate.} Let $\tau_d/d\to\alpha\in(0,1)$. Then
+\begin{multline*}
+ \lim_{d\to\infty}-d^{-1}\log\{1-C_d(\tau_d)/C_d(\infty)\}
+ = I(\alpha),\\ I(\alpha)=\alpha s-\log(\sinh(s)/s),\quad \coth(s)-1/s=\alpha, \tag{1}
+\end{multline*}
+with $s>0$ the unique solution; equivalently $I(\alpha)=\sup_{s>0}\{s\alpha-\log(\sinh(s)/s)\}$.
+
+(c) \emph{The requested rate, in the iterated limit.} Let $d=R+1$ (integer rounding of $R$ permitted), $\theta\in(0,\infty)$ and $\tau_d/d\to1/\theta$. Then
+\[
+ \lim_{d\to\infty}\lim_{h\downarrow0}
+ -\frac1d\log\frac{\bar P_{d-1}(h^{-\tau_d}/J)}{h^d\ell^{d-1}}
+ =-\log\sqrt{8/\pi}\qquad(\tau_d/d\to1/\theta,\ 0<\theta<\infty). \tag{2}
+\]
+Here $h\downarrow0$ is taken first at each fixed $d$; both limits concern the infinite lattice. Relative to the plateau the rate is zero everywhere on this scale. The full coefficient is first reached at $\tau=d-1$: for $\tau_d\ge d-1$ the missing coefficient $C_d(\infty)-C_d(\tau_d)$ is identically zero; for $0<\tau_d<d-1$ it is strictly positive, although at every fixed linear slope it is negligible relative to the plateau; at slope one, offsets decide exact equality. The factor four in (1) of \nref{l-axial} does not affect the rate.
+\end{statement}
+\begin{proof}
+\step{1}{1} (The relative coefficient is a bridge probability.) (a) holds.
+\pf Give $d$ independent uniforms on $[-1,1]$ their conditional law given sum zero, using density disintegration. Write $Z_i$ for the partial sums and $\Omega=\max Z_i-\min Z_i$. Cyclically rotate just after the minimum. The unique nonnegative excursion in almost every orbit has precisely the normalized uniform height law of \nref{l-volume} (the slice measure is invariant). Its maximal height is $\Omega$, and its largest adjacent sum $Y_\ast$ satisfies $2\Omega-1\le Y_\ast\le2\Omega$. Thus $C_d(\tau)/C_d(\infty)=\Prob(Y_\ast\le\tau)$. In particular the denominator in the question still contains the exponential growth factor of the uncut slice.
+\step{1}{2} (The missing-fraction rate.) (1) holds.
+\step{2}{1} Upper bound for the missing fraction $\Prob(Y_\ast>\tau_d)=1-C_d(\tau_d)/C_d(\infty)$.
+\pf $\Omega>\tau_d/2$ requires a cyclic block with sum $>\tau_d/2$. The complementary block has its negative. For a block of length $k$ integrate the product of the two sum densities at $x,-x$, then divide by the density $f^{\mathrm{step}}_d(0)$. Tilting the increments by $s,-s$ respectively bounds the integral by $\ee^{-s\tau_d}(\sinh(s)/s)^d$ times the supremum of a tilted one-step density, at most $\ee^s/[2(\sinh(s)/s)]$. Convolution cannot increase that supremum. Multiply by at most $d^2$ blocks and use $f^{\mathrm{step}}_d(0)\sim\sqrt{3/(2\pi d)}$ from REPORT2 (\nref{s-coefficient}).
+\step{2}{2} Lower probability bound.
+\pf To reverse the exponential estimate, take $k=\lfloor d/2\rfloor$ and integrate $x$ in a unit interval starting at $\beta d/2$, for $\alpha<\beta<1$. This forces $2\Omega-1>\tau_d$. Choose $s$ with tilted mean $\beta$. The two tilted densities there are each bounded below by $c_\beta/\sqrt d$.
+\step{2}{3} The local limit estimate used in step $\langle2\rangle2$.
+\pf For completeness, Fourier inversion about the tilted mean gives the ordinary local Gaussian limit. The centered characteristic function is $1-v_su^2/2+O_s(\abs{u}^3)$ with $v_s>0$, has modulus strictly below one on compact sets away from zero, and is $O_s(1/\abs{u})$ in the tail by integrating the exponential density on its bounded interval. These bounds prove the local estimate even for displacement $O(1)$ from the respective means.
+\qedstep{2}
+\pf Undo the tilts and send $\beta\downarrow\alpha$. Strict convexity of the log moment generating function gives the unique optimizer. This proves (1).
+\step{1}{3} (What the requested rate measures.) (2) and the statements after it hold.
+\pf With $d=R+1$ and integer rounding of $R$ permitted, \nref{l-axial} (1), (1) above, monotonicity of the \emph{coefficient}, and \nref{s-coefficient} (2) imply (2). For $\tau_d\ge d-1$ the missing coefficient is identically zero. For $0<\tau_d<d-1$ it is strictly positive, although at every fixed linear slope it is negligible relative to the plateau. At slope one, offsets decide exact equality. (1) with comparison at every $\alpha<1$ gives superexponential fractional smallness when there is a deficit. The factor four does not affect the rate. Both limits in (2) concern the infinite lattice.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The use of \nref{l-axial} (1) in (2) is an iterated, fixed-$d$ result: $h\downarrow0$ at each fixed $d$ and $\tau_d$, then $d\to\infty$. It is not a joint limit and no fixed-disorder time-asymptotic claim is made (REVIEW5 line 104). The joint prediction for growing $d$ is the conjecture \nref{l-conjecture}. The error in \nref{l-axial} (1) is additive and so cannot by itself certify the exponentially small deficit.
+\end{remark}
+\begin{remark}
+\emph{Referee's notes.} The referee notes that the polynomial factor $d^2/f^{\mathrm{step}}_d(0)$ has zero rate by REPORT2 \S5.1 step 7, that in step $\langle2\rangle1$ the tilting contributes $(\sinh(s)/s)^d\ee^{-2sx}$ for a block sum $x>\tau_d/2$, that for the lower bound the two tilted arguments lie at distance $O(1)$ from their centres, with $\beta=\tfrac{\dd}{\dd s}\log(\sinh(s)/s)$, and that $I(\alpha)\uparrow\infty$ as $\alpha\uparrow1$ (used for the superexponential deficit at slope one). For positive linear slopes the relative coefficient tends to one by (1) or by monotone comparison with any smaller slope in $(0,1)$; \nref{s-coefficient} (2) then gives $-\log\sqrt{8/\pi}$ for the rate with the denominator of (2), and the relative rate is zero.
+\end{remark}

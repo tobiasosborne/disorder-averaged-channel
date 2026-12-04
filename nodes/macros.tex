@@ -1,0 +1,58 @@
+% Shared macros for all node files. Node files use only these (plus amsmath/amssymb).
+% Notation itself is fixed in ../dictionary.tex; these are typing aids, not definitions.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\id}{\mathrm{id}}
+% the project's standing symbols (meanings in the dictionary)
+\newcommand{\hop}{h}                       % h = J/sigma
+\newcommand{\el}{\ell}                     % ell = log(sigma/J)
+\newcommand{\Mg}{M}                        % M = 1/sqrt(2 pi)
+\newcommand{\base}{b_{\ast}}               % b_* = 4 M h ell, the strong-disorder base
+\newcommand{\pbar}{\bar p}                 % Cesaro-averaged population
+\newcommand{\Pinf}{\Pi}                    % plateau kernel Pi_{xo}
+\newcommand{\Qhalf}{Q}                     % half-plane population Q_d
+\newcommand{\Pesc}{P}                      % square escape P_R
+\newcommand{\Sp}{\mathsf{P}}               % spectral projections: \Sp_I, \Sp_{\{E\}}, \Sp_\gamma
+\newcommand{\treepoly}{\mathcal{T}}        % spanning-tree polynomial
+\newcommand{\tps}{\mathbb{T}}              % trace per site
+\newcommand{\Mend}{\mathsf{M}}             % endpoint matrix M(r)
+% units of a node: \units{sigma} or \units{physical} or \units{both}; placed right after \nodehead
+\newcommand{\units}[1]{\par\noindent{\small\textbf{Units:} #1.}\par}
+% Lamport-style steps: \step{level}{number} Claim. \pf justification
+\newcommand{\step}[2]{\par\smallskip\noindent\hspace*{\dimexpr\parindent*2*(#1-1)\relax}$\langle#1\rangle#2.$\ }
+\newcommand{\pf}{\par\noindent\hspace*{2em}\textsc{Proof:}\ }
+\newcommand{\qedstep}[1]{\step{#1}{\textsc{qed}}}
+% Node header: \nodehead{id}{title}{status}{depends-on}
+\newcommand{\nodehead}[4]{\clearpage\section*{\texttt{#1}: #2}\addcontentsline{toc}{section}{\texttt{#1}: #2}
+  \noindent\textbf{Status:} #3.\quad\textbf{Depends on:} #4.\par\medskip}
+% Provenance: \provenance{source report and anchors}{referee report, verdict, repairs applied}{checks}
+\newcommand{\provenance}[3]{\par\smallskip\noindent{\small\textbf{Source:} #1.\quad\textbf{Referee:} #2.\quad\textbf{Checks:} #3.}\par\medskip}
+% a reference to a node by id; in the paper this becomes a linked lemma number
+\newcommand{\nref}[1]{\texttt{#1}}
+\newtheorem*{statement}{Statement}
+\newtheorem*{remark}{Remark}

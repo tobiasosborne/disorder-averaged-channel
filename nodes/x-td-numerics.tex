@@ -1,0 +1,47 @@
+\nodehead{x-td-numerics}{Time-domain return probability: coefficients, direct propagation, control variate, strong side, methods}{numerics}{dictionary}
+\units{units $J=\hbar=1$ as in the session code (so $\sigma$ is in units of $J$ and $a=t$)}
+\provenance{REGISTER \S6 rows TD-1 to TD-6; session directory \texttt{time\_observables/} (\texttt{calculate.py}, \texttt{fourth.py}, \texttt{control.py}, \texttt{strong.py}, the CSV files \texttt{return\_2d.csv}, \texttt{return\_3d.csv}, \texttt{fourth\_q12\_r9.csv}, \texttt{fourth\_q14\_r11.csv}, \texttt{control\_2d.csv}, \texttt{control\_3d.csv}, \texttt{strong.csv}, the logs, \texttt{README.md}) and report \texttt{Anderson\_Time\_Domain.tex}}{not refereed}{rows TD-1 to TD-5: refinement checks or sampling errors as stated; row TD-6: none}
+\begin{statement}
+\emph{Setting (all parts).} The Hamiltonian is $H=-JA+\sigma\diag(v_y)$ with $A$ the nearest-neighbour adjacency of the open square ($\mathsf d=2$) or simple cubic ($\mathsf d=3$) lattice of side $19$ (side $13$ for $\sigma=8$) with the origin $o$ at the centre, the $v_y$ independent standard real Gaussians, and $J=\hbar=1$. The observable is the return probability $R_{\mathsf d}(t)=\E\lvert\langle o\rvert\ee^{-\ii tH}\lvert o\rangle\rvert^2$, whose value without disorder is $R_{\mathsf d}(t;\sigma=0)=\mathrm J_0(2Jt)^{2\mathsf d}$ (Bessel function). This is the return probability of the infinite lattice up to the boxes' boundary effects stated below, not the box escape probability $P_{\mathrm{esc}}$ of the benchmark. All sampling used fixed seeds. The quantities below are numbers produced by the session's code; no statement is proved, and each statement records the register's number with its error as stated.
+
+\emph{(a) Analytic coefficients of the weak-disorder expansion.} Write $G_y(s)=\langle y\rvert\ee^{\ii JAs}\lvert o\rangle$, $F=G_o$, expand the sample amplitude as $\langle o\rvert\ee^{-\ii tH}\lvert o\rangle=F(t)+\sigma\,\mathsf a_1+\sigma^2\mathsf a_2+\cdots$ with random $\mathsf a_n$, and set $R_{\mathsf d}=F(t)^2+\sigma^2B_{\mathsf d}(t)+\sigma^4C_{\mathsf d}(t)+\cdots$. With all hopping retained,
+\begin{gather}
+B_{\mathsf d}=\sum_y\Bigl\lvert\int_0^tG_{-y}(t-s)G_y(s)\,\dd s\Bigr\rvert^2-2F(t)\int_0^t(t-s)F(s)F(t-s)\,\dd s,\notag\\
+C_{\mathsf d}=2\re\,\E[F^*\mathsf a_4+\mathsf a_1^*\mathsf a_3]+\E\lvert\mathsf a_2\rvert^2, \tag{1}
+\end{gather}
+where the first term of $B_{\mathsf d}$ is evaluated, with $\mathsf j_n(s)=\mathrm J_n(2Js)\mathrm J_n(2J(t-s))$, as $\int_0^t\!\!\int_0^t[\sum_{n\in\Z}\mathsf j_n(s)\mathsf j_n(u)]^{\mathsf d}\dd s\,\dd u$, a one-dimensional site sum raised to the power $\mathsf d$. Each of the three terms of $C_{\mathsf d}$ has three Wick pairings (crossed pairings included); for each spatial axis one sums its two site labels and multiplies the free Bessel kernels of all intervals on each branch (the kernel for a directed increment $q$ is $\ii^q\mathrm J_q(2J\Delta t)$ on the ket and its conjugate on the bra), takes the $\mathsf d$-th power of the one-axis sum at fixed times and fixed pairing, and then integrates over the two ordered time simplices. The production calculation used $12$ Gauss--Legendre nodes per insertion and site labels $-9,\dots,9$ per axis; repeating at $14$ nodes and cutoff $11$ at six times changed $C_{\mathsf d}$ by at most $1.2\times10^{-10}$ in two dimensions and $3.6\times10^{-8}$ in three. These are refinement checks and not bounds on the neglected powers of $\sigma$. The separate $B_{\mathsf d}$ quadratures (orders $40$ and $64$, cutoffs $20$ and $28$) agree to $5\times10^{-16}$ on the time grid. [TD-1]
+
+\emph{(b) Direct propagation.} Chebyshev propagation with $16{,}384$ samples at $21$ times $t\le2.5$ and $\sigma\in\{0.35,1.5\}$, with a sampled Gershgorin enclosure for the unbounded Gaussian and a propagator truncation of $10^{-13}$ in exact arithmetic. The probability error from the finite box (a missing closed walk must hit an exterior face) is at most
+\[
+4\mathsf d\,\mathrm I_{20}(2t)\,\mathrm I_0(2t)^{\mathsf d-1}<4.5\times10^{-7}\quad\text{on the whole grid}, \tag{2}
+\]
+independently of the disorder ($\mathrm I_m$ the modified Bessel function). [TD-2]
+
+\emph{(c) Failure of low orders.} In two dimensions at $\sigma=1.5$, $t=2.5$: the expansion through $\sigma^2$ gives $0.0613$, through $\sigma^4$ gives $-0.0111$ (negative), and direct propagation gives $0.0608\pm0.0006$ (one standard error; the data file has $0.06081\pm0.00058$). At $\sigma=0.35$, $t=1$ the value through $\sigma^4$ is within $1.2$ (two dimensions) and $1.5$ (three dimensions) standard errors of direct propagation. [TD-3]
+
+\emph{(d) Control variate.} For the same realisation let $\mathsf B=\lvert\mathsf a_1\rvert^2+2\re(F^*\mathsf a_2)$ (the sample's second-order term), and use the estimator $\widehat R_{\mathrm{cv}}=S^{-1}\sum_{j=1}^S[P_j-\sigma^2(\mathsf B_j-\E\mathsf B)]$, $P=\lvert\langle o\rvert\ee^{-\ii tH}\lvert o\rangle\rvert^2$, where $\E\mathsf B$ is the exact mean (evaluated by quadrature for the same open box, differing from the infinite-lattice mean by less than $5.4\times10^{-12}$); it has the same expectation as the ordinary estimator. The variance ratios (raw sample variance over residual sample variance, independent $2048$-sample experiment) are, in two and three dimensions:
+\begin{center}
+\begin{tabular}{ccrr}
+$\sigma$&$t$&2D&3D\\\hline
+0.35&0.5&2878&5630\\
+0.35&1.0&169&231\\
+0.35&2.0&14.7&17.7\\
+0.35&2.5&5.7&5.7\\
+1.50&1.0&1.06&2.13\\
+1.50&2.0&0.23&0.39
+\end{tabular}
+\end{center}
+At $\sigma=1.5$ the ratios are $1.06$ (2D) and $2.13$ (3D) at $t=1$ and $0.23$ and $0.39$ at $t=2$; the latter are worse than plain sampling. Cost-adjusted gains (raw propagation time over the combined propagation, derivative and mean time, charging the full derivative cost to each $\sigma$) are $49$ (2D) and $56$ (3D) at $\sigma=0.35$, $t=1$. The register records no efficiency claim against an optimised code. [TD-4]
+
+\emph{(e) Strong side.} At $\sigma=8$ (side $13$, $8192$ samples, direct standard errors as stated), for the leading-hop value / single-bond resummation / direct value:
+\begin{gather*}
+0.619\,/\,0.652\,/\,0.698\pm0.002\ \ (\mathsf d=2,\ t=0.5),\\
+0.176\,/\,0.425\,/\,0.548\pm0.003\ \ (\mathsf d=2,\ t=1),
+\end{gather*}
+and the leading-hop value is negative in three dimensions at $t=1$. Here the leading-hop value is one minus $2\mathsf d$ single-hop transfers, each equal to $J^2[\sqrt\pi\,t\,\operatorname{erf}(\sigma t)/\sigma-(1-\ee^{-\sigma^2t^2})/\sigma^2]$, and the single-bond resummation replaces each transfer by $\E_{\delta\sim N(0,2\sigma^2)}\frac{J^2}{J^2+\delta^2/4}\sin^2\bigl(t\sqrt{J^2+\delta^2/4}\bigr)$; the latter omits paths using two different bonds. [TD-5]
+
+\emph{(f) Methods (literature).} A qualitative comparison of method families: propagation, diagonalisation, kernel polynomial method, diagrams, supersymmetry, self-consistent theory, transfer matrices, effective media. For supersymmetry in an infinite multichannel metallic wire the scaled diffusive return for orthogonal symmetry is $F_{\mathrm O}(z)=1+\frac{\ee^{-z}}3[(3z+5)\mathrm I_0(z)+(3z+4)\mathrm I_1(z)]$ (Khalaf and Ostrovsky), with $F_{\mathrm O}(0)=8/3$; the session found no evaluated formula for the microscopic on-site return in the bulk square or cubic lattice. The register states that this row is a subset of the benchmark's method table. [TD-6]
+\end{statement}
+\begin{remark}
+\emph{Scope.} Grades of the register (its own definitions): C means a computed number with a statistical or refinement error, from the session's code and data; L means a result from the literature quoted by the session. TD-1 to TD-5 have grade C and TD-6 has grade L. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). Not located: the closed form of $C_{\mathsf d}$ as a single displayed formula (the report gives the recipe of part (a) and the code \texttt{fourth.py}); the code was not re-run for this node. The statistics of the sampled rows are marginal means; points from the same dimension are correlated across times and strengths (the same samples are used), and in the CSV files the sample errors are one standard error. The register states the relations: TD-3 is consistent with the benchmark's series runs (the low orders fail by $t\approx2$ at moderate disorder); TD-4 is new as a calculation, and in benchmark units it helps at $W\approx1.2$, $t\le2$ and already loses at $W\approx5.2$, $t=2$, so it does not touch the hard cells. The session's strengths $\sigma=0.35,1.5,8$ correspond, at equal variance, to uniform widths $W\approx1.2,5.2,27.7$ in the benchmark's units (the register's section 1).
+\end{remark}

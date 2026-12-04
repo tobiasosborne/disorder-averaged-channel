@@ -1,0 +1,55 @@
+% How the volume was made, and where each result comes from. Input by paper.tex.
+\section{How the results were produced}
+The second phase of the project ran on 4 December 2026 as a sequence of eleven reports. Each
+report was written by one AI model (\texttt{gpt-6.2-astra}) from a brief by the owner model, and
+was then read by a different AI model (\texttt{gpt-6.2-sol}) acting as referee, which returned a
+verdict for each claim: correct as written, correct with a stated repair, unproved, or wrong.
+The first report was refereed only in part. The reports and the referee reports are kept
+unchanged in \texttt{theory/large\_t/}.
+
+\par\medskip\noindent\makebox[\textwidth][l]{\small
+\begin{tabular}{@{}l@{\hskip 5mm}p{66mm}@{\hskip 5mm}p{58mm}@{}}
+prefix & source & referee report\\\hline
+\texttt{e} & REPORT.md & REVIEW.md (parts of sections 2 to 4 and 8)\\
+\texttt{s} & REPORT2.md & REVIEW2.md\\
+\texttt{f} & REPORT3.md & REVIEW3.md\\
+\texttt{h} & REPORT4.md & REVIEW4.md\\
+\texttt{l} & REPORT5.md & REVIEW5.md\\
+\texttt{c} & REPORT6.md & REVIEW6.md\\
+\texttt{g} & REPORT7.md & REVIEW7.md\\
+\texttt{k} & REPORT8.md & REVIEW8.md\\
+\texttt{w} & REPORT9.md & REVIEW9.md\\
+\texttt{b} & REPORT10.md & REVIEW10.md; REVIEW10b.md for the input lemma\\
+\texttt{t} & REPORT11.md & REVIEW11.md\\
+\texttt{x} & the working register and the session manuscripts & none\\
+\texttt{n} & EXP1.md & none\\
+\texttt{in} & \raggedright the paper itself for \texttt{in-ko}; the notes \texttt{LIT\_*.md} for
+  \texttt{in-bhk}, \texttt{in-fm}, \texttt{in-stz}, \texttt{in-layercake}, \texttt{in-range};
+  the reports for the other four, for which no source was read & none
+\end{tabular}}\par\medskip
+
+\section{How this volume was made}
+The results printed here are the files \texttt{nodes/<id>.tex}, read unchanged. Each was
+transcribed from its source report into the notation of the dictionary by a third AI model
+(Claude Sonnet) under a written brief (\texttt{consolidation/NODE\_BRIEF.md}): the statement and
+the proof follow the report, every repair required by the referee is applied and recorded in a
+remark, and whatever the referee did not review is kept out of the statement of a result marked
+as refereed. The status of a result was fixed by the owner model from the referee report and
+could not be changed by the transcriber. For each result, \texttt{reviews/<id>.md} quotes the
+referee, and \texttt{consolidation/rename/} records every change of notation.
+
+\InputIfFileExists{audit-note}{}{}
+
+The referee read the source report, not the node file. A status mark therefore certifies the
+argument of the source report; it does not certify that the transcription is free of error.
+Where the two differ, the source report and its referee report are authoritative.
+
+The graph of results is \texttt{dag.md}; the program \texttt{tools/dag.py} checks it against the
+node files (identifiers, dependencies, cycles, statuses) and generates the order of the results,
+the figures that open each division and the counts in the slug line of every page. Each
+assertion of the prose of this volume is listed in \texttt{paper/LEDGER.md} with the results
+that support it and their status.
+
+\section{The results, by file}
+The table lists every result with its number in this volume, its status mark, its file and its
+title.

@@ -1,0 +1,65 @@
+\nodehead{k-corner}{Plateau as the corner of the Fermi energy and decay of the Gaussian response}{accepted}{\nref{k-cut}, \nref{k-fermi-element}, dictionary}
+\units{both: (a) and (b) in physical units for a finite open box; (c) is proved in dimensionless energies and stated with its factors of $\sigma$}
+\provenance{REPORT8, \S6 F4 steps 1 to 3 (lines 220 to 243), displays (13), (14)}{REVIEW8 table rows ``F4.1--2, identity (13), Gaussian response, checks, and square summability'' and ``F4.3, spatial Gaussian response bound (14)'': each ``Correct as written''; \S8 (lines 174 to 183)}{identities checked algebraically (integrated identities, Bessel); no numerical check}
+\begin{statement}
+Let $H=\sigma\diag(v)-JA$ with Gaussian disorder, $J,\sigma>0$, $M=1/\sqrt{2\pi}$, $h=J/\sigma$. For a cut $\gamma$ put $n_x(\gamma)=(\Sp_\gamma)_{xx}$.
+
+(a) \emph{Corner identity in a finite open box.} Let $u_i$ be the real normalized eigenvectors, $E_i$ the eigenvalues (almost surely simple), $\mathcal F_\gamma=\sum_i\min(E_i-\gamma,0)$ (whose derivative in the potential $\sigma v_x$ is $n_x$ away from crossings), $a^x_{ij}=u_i(x)u_j(x)$. As distributions in $\gamma$,
+\begin{gather*}
+ -\sigma^{-1}\partial_{v_y}n_x=\chi_{xy}(\gamma)+\pi_{xy}(\gamma),\\
+ \chi_{xy}=2\sum_{E_i<\gamma<E_j}\frac{a^x_{ij}a^y_{ij}}{E_j-E_i},\quad
+ \pi_{xy}=\sum_i\delta(\gamma-E_i)\,\abs{u_i(x)u_i(y)}^2. \tag{1}
+\end{gather*}
+The two matrices $(\chi_{xy})$ and $(\pi_{xy})$ are positive semidefinite as quadratic forms in the measure sense, but $\chi_{xy}$ need not have either sign for a specified pair. Gaussian integration by parts gives, as an identity of measures in $\gamma$ (the right side being a density),
+\[
+ \E(\chi_{xy}+\pi_{xy})=-\sigma^{-1}\E[v_yn_x].
+\]
+
+(b) \emph{Two checks and a bound.} Sample by sample, $\int\pi_{xy}\dd\gamma=\sum_E\abs{\Sp_{\{E\}}(x,y)}^2$ and $\int\chi_{xy}\dd\gamma=\delta_{xy}-\int\pi_{xy}\dd\gamma$; the integrated Gaussian right side is exactly $\delta_{xy}$. At each cut, on the infinite lattice as well as in a box,
+\[
+ \sum_y\bigl\lvert\sigma^{-1}\E[v_yn_x(\gamma)]\bigr\rvert^2\le\Var(n_x)/\sigma^2\le\frac1{4\sigma^2}.
+\]
+
+(c) \emph{Spatial decay of the one-projection response.} On $\Z^2$, for a deterministic cut $\gamma$ and $x\ne y$ with $d=\abs{x-y}_\infty$ and $\hat\varkappa=\hat\varkappa_d=h/\sqrt{n_{\mathrm{even}}n_{\mathrm{odd}}}$ the optimized endpoint constant of \nref{k-fermi-element} (b) for this pair,
+\[
+ \bigl\lvert\sigma^{-1}\E[v_yn_x(\gamma)]\bigr\rvert\le\frac{2M\sqrt{\ee}\,\hat\varkappa}{\sigma}. \tag{2}
+\]
+Since $\hat\varkappa<2h/d$ this gives algebraic decay in $\abs{x-y}_\infty$, and together with (b) square-summability in $y$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a), identity (1) as distributions.
+\step{2}{1} Test against a smooth compactly supported function $\varphi$ of $\gamma$.
+\pf Put $f(s)=\int_s^\infty\varphi(\gamma)\dd\gamma$, so that $\int\varphi(\gamma)n_x(\gamma)\dd\gamma=f(H)_{xx}$. This smooth occupation has the usual divided-difference derivative: the Fr\'echet derivative of $f(H)$ in the direction of the site projection at $y$ has matrix elements $f^{[1]}(E_i,E_j)(\lvert y\rangle\langle y\rvert)_{ij}$.
+\step{2}{2} The divided differences.
+\pf For $E_i<E_j$, $-f^{[1]}(E_i,E_j)=\int_{E_i}^{E_j}\varphi(\gamma)\dd\gamma/(E_j-E_i)$, and the diagonal derivative is $-f'(E_i)=\varphi(E_i)$. Using real eigenvectors, $-\partial f(H)_{xx}/\partial(\sigma v_y)=\int\varphi\,(\chi_{xy}+\pi_{xy})\dd\gamma$ with the positive sign, the factor two from the ordered pairs $i<j$ and $j<i$, and the corner weight $\abs{u_i(x)u_i(y)}^2$ from the diagonal derivative. Simplicity holds almost surely because the discriminant in the diagonal potentials is a nonzero polynomial, as seen by choosing widely separated potentials at fixed hopping.
+\step{2}{3} Positivity as quadratic forms.
+\pf For $\varphi\ge0$ both coefficient matrices are sums of nonnegative weights times real outer products. Entrywise, the off-diagonal entries of $\chi$ can be signed; matrix positivity gives no entrywise sign.
+\step{2}{4} The expectation.
+\pf The Gaussian integration by parts of the bounded occupation after the $\gamma$ test gives $\E(\chi_{xy}+\pi_{xy})=-\sigma^{-1}\E[v_yn_x]$ as an identity of measures in $\gamma$. If pointwise left sides are desired, in a finite box common Gaussian shift averaging gives continuous density representatives; the distributional interpretation already suffices for (1).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} Part (b), the integrated identities.
+\pf Integrating the corner term in $\gamma$ adds all squared atomic coefficients, $\int\pi_{xy}\dd\gamma=\sum_i\abs{u_i(x)u_i(y)}^2=\sum_E\abs{\Sp_{\{E\}}(x,y)}^2$. Integrating $\chi_{xy}$ adds all complementary ordered pairs, since each straddling interval has length $E_j-E_i$, so $\int\chi_{xy}\dd\gamma=\sum_{i\ne j}u_i(x)u_j(x)u_i(y)u_j(y)$. Orthonormal completeness gives $\sum_iu_i(x)u_i(y)=\delta_{xy}$, whose square is $\delta_{xy}$; hence $\int\chi_{xy}\dd\gamma=\delta_{xy}-\int\pi_{xy}\dd\gamma$ sample by sample.
+\step{1}{3} Part (b), the Gaussian right side integrates to $\delta_{xy}$.
+\pf Subtract the potential-independent reference $\one_{\{\gamma>0\}}$ and integrate $n_x-\one_{\{\gamma>0\}}$ to get $-H_{xx}$ (scalar calculus and the finite first moment of the local spectral measure; Fubini against $\sigma v_y$ follows from $\int\abs{n_x(\gamma)-\one_{\gamma>0}}\dd\gamma\le\norm{H\delta_x}$ and Gaussian square integrability). Hence $\int(-\sigma^{-1}\E[v_yn_x])\dd\gamma=\sigma^{-2}\E[(\sigma v_y)H_{xx}]=\delta_{xy}$, since $H_{xx}=\sigma v_x$.
+\step{1}{4} Part (b), the Bessel bound.
+\pf The variables $v_y$ are orthonormal in disorder $L^2$. Center $n_x$ by its mean and use Bessel: $\sum_y\abs{\E[v_yn_x]}^2\le\Var(n_x)$. As $0\le n_x\le1$, $\Var(n_x)\le1/4$. The covariance identity integrated in $\gamma$ and the Bessel argument work directly on the lattice.
+\step{1}{5} Part (c), inequality (2).
+\step{2}{1} The smoothed response in dimensionless energies.
+\pf Use dimensionless energies, the occupation $f_\epsilon(\widetilde H)=\tfrac12-\pi^{-1}\int_\epsilon^\infty\re G(E_0+\ii\eta)\dd\eta$ of \nref{k-cut}, $E_0=\gamma/\sigma$, and $\partial_{v_y}G=-G\Lambda_yG$ ($\Lambda_y=\lvert y\rangle\langle y\rvert$ the site projection, $G$ symmetric). Gaussian integration by parts expresses the covariance $\E[v_y(f_\epsilon)_{xx}]$ through $\pi^{-1}\int_\epsilon^\infty\re\,\E G_{xy}^2\,\dd\eta$ (the sign follows from the minus sign in the occupation integral and in $\partial_{v_y}G$; the matrix is symmetric, hence the square rather than the squared modulus).
+\step{2}{2} First bound on the integrand: $\abs{\E G_{xy}^2}\le\ee$.
+\pf Shift the two endpoint variables $v_x,v_y$ down by $\ii$; this costs $\ee$ in total (a factor $\ee^{1/2}$ for each Gaussian). For the shifted $R=G|_{\{x,y\}}$, the imaginary-part resolvent inequality gives $\im R\ge(\eta+1)R^\ast R$, so testing on a vector gives $(\eta+1)\norm{Ru}^2\le\norm u\norm{Ru}$ and $\norm R\le1/(\eta+1)\le1$. This gives $\ee$ on the modulus of the unshifted expected square, i.e.\ the integrand before $1/\pi$ is at most $\ee$.
+\step{2}{3} Second bound: $\abs{\E G_{xy}^2}\le\pi^2M^2\hat\varkappa^2/\eta^2$.
+\pf \nref{k-fermi-element} (1) with $\varkappa_\ast=\hat\varkappa$ (for the pair $(x,y)$) gives $\E\abs{G_{xy}}^2\le\pi^2M^2\hat\varkappa^2/(\eta\sqrt{\hat\varkappa^2+\eta^2})\le\pi^2M^2\hat\varkappa^2/\eta^2$.
+\step{2}{4} Integration of the minimum.
+\pf Splitting at $\eta_\ast=\pi M\hat\varkappa/\sqrt{\ee}$: $\int_0^{\eta_\ast}\ee\,\dd\eta+\int_{\eta_\ast}^\infty\pi^2M^2\hat\varkappa^2\eta^{-2}\dd\eta=\pi M\sqrt{\ee}\hat\varkappa+\pi M\sqrt{\ee}\hat\varkappa=2\pi M\sqrt{\ee}\,\hat\varkappa$. Restoring $1/\pi$ and $1/\sigma$ gives the right side of (2) for $\sigma^{-1}\E[v_yn_x]$ (dimensionless response $\E[v_y(f_\epsilon)_{xx}]$ divided by $\sigma$).
+\step{2}{5} Removal of the smoothing and the box limit.
+\pf First remove the smoothing at the deterministic cut, then take coupled boxes to the lattice. Strong spectral convergence with the cut atom absent gives the occupation limit, and the bound by $\abs{v_y}$ permits convergence in disorder (bounded convergence of the occupations against the integrable $v_y$). The resulting pointwise bound and the separate Bessel bound concern the combined covariance response.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The finite-box decomposition into corners need not commute with the thermodynamic limit; a sequence of corner measures may include levels that contribute to continuous spectrum in the limit. Only the combined covariance response, not the atomic corner term alone, is controlled on the lattice: the integrated value of the response off the diagonal illustrates the cancellation between an atomic intensity and the smooth response exactly, so even short range of the \emph{sum} in (1) would allow such cancellation. The bound (2) is algebraic decay and square-summability; absolute summability or exponential decay at all disorders has not been established. It gives no further interval for the benchmark escape.
+\end{remark}

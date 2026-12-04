@@ -1,0 +1,40 @@
+\nodehead{w-gluing}{Gluing estimate implies the spatial rate exists}{accepted}{\nref{w-window}, \nref{w-brackets}, \nref{w-congruence}, \nref{w-upper}, \nref{s-series}, \nref{g-additivity}, \nref{g-bounds}, dictionary}
+\units{$\sigma$-units (the plateau $Q_d(\infty)$ is dimensionless; $h=J/\sigma$)}
+\provenance{REPORT9 \S8.1 (lines 266--271), display (10); \S8.2--8.3 (lines 273--275)}{REVIEW9 Claim D (lines 6--7) and \S7 (lines 98--102): the implication is ``Correct as written''; the gluing estimate (10) itself is ``Unproved'' (it ``is posed as an open estimate, and its bounds do not compare two joined segments under their plateau-weighted disorder law''); on the obstructions: ``The limitations are accurate for the estimates used''}{none}
+\begin{statement}
+Fix $0<h\le e^{-6}$ and write $Q_d(\infty)$ for the half-plane plateau of the infinite lattice and $\Lambda_d=-\log Q_d(\infty)$.
+
+(a) \emph{Hypothesis (gluing estimate).} Suppose there is $C(h)<\infty$ with
+\[
+ \left|\log\frac{Q_{m+n}(\infty)}{Q_m(\infty)Q_n(\infty)}\right|\le C(h)\sqrt{m+n}\qquad(m,n\ge1). \tag{1}
+\]
+\emph{Then} the spatial rate exists: for every $m\ge1$, $\limsup_d\Lambda_d/d$ and $\liminf_d\Lambda_d/d$ are both within $3C(h)/\sqrt m$ of $\Lambda_m/m$, hence they coincide; that is, $r_-=r_+$ in the notation of \nref{w-brackets}. More precisely: $\abs{\Lambda_{2^jm}-2^j\Lambda_m}\le3C(h)2^j\sqrt m$; for general $k$, writing $k$ in binary and joining the blocks in order of increasing size costs in total at most $5C(h)\sqrt{2km}$; a remainder smaller than $m$ costs $O_h(\sqrt{km+m})$.
+
+The estimate (1) itself is \textbf{not proved}; only the implication is.
+
+(b) \emph{Limitations of the methods of this report (not theorems about the model).}
+\begin{itemize}
+\item[(i)] For $0<h\le h_*$ the deterministic matrix bound of \nref{w-congruence} (c)(ii) uses a loss $(8/\upsilon)^{d+3}[40(K+1)]^d$ against a gain $h^2$, which eventually grows without bound at fixed $h$; the compact-path estimate of \nref{w-upper} accumulates $[1+18\log\ell/\ell]^{d-1}$. Hence simply applying \nref{w-window} (1) at fixed $h$ cannot identify the exponentially tilted measure on long marks.
+\item[(ii)] The bounds (5)--(9) of \nref{w-brackets} give a lower bound only: they compare a positive-width resolvent to the plateau in one direction and do not measure the weight of the companion spectral interval in the normalized plateau measure. They pay a constant per buffer site, so joining independent copies of that bound cannot give the sublinear error of (1).
+\item[(iii)] Shortest paths at one landing contribute through disjoint marked tubes at fixed distance as $h\to0$ (REPORT7 \S4, REVIEW7 \S3, \nref{g-additivity}); the first two-extra-edge detours to the axial site have multiplicity $d(d+1)$, and the half-plane also admits one-extra-edge landings; the fixed-distance statement gives no uniform renewal weights through the scale $dh\ell\asymp1$; the signed connected-set series of REPORT2 (\nref{s-series}) has absolute control over shell sums only in its certified range; a positive joint law on successive irreducible pieces has not been constructed.
+\item[(iv)] For every fixed $0<h\le1/17.40$ the marked spectral row and the first-crossing estimates are in REPORT7 \S\S1, 5 (\nref{g-bounds}); REVIEW7 \S4 gives the walk-tail repair through $1/11.85$.
+\end{itemize}
+\end{statement}
+\begin{proof}
+The proof is of part (a) and uses (1) as hypothesis. Part (b) lists limitations and has no proof.
+\step{1}{1} Doubling: $\abs{\Lambda_{2^jm}-2^j\Lambda_m}\le3C(h)2^j\sqrt m$.
+\pf Repeated doubling from length $m$ gives this by a geometric sum. The referee: dividing the error on a length-$2^jm$ block by $2^j$ gives at most $C(h)\sqrt m\sum_{i=1}^j2^{-i/2}<3C(h)\sqrt m$.
+\step{1}{2} Binary decomposition for general $k$.
+\pf For arbitrary $k$, write $k$ in binary, apply the bounds of step $\langle1\rangle1$ to its blocks and join them in order of increasing size. The latter joins cost in total at most $5C(h)\sqrt{2km}$, since each accumulated length is less than twice its last block length. The referee: the accumulated length at a join is less than twice the longer block $2^jm$, so the sum of join bounds is at most $C(h)\sqrt{2km}/(1-2^{-1/2})<5C(h)\sqrt{2km}$.
+\step{1}{3} The remainder.
+\pf Finally append the remainder less than $m$. At fixed $m$ it has bounded log mass and the last joining cost is $O_h(\sqrt{km+m})$. The referee: a nonzero remainder below $m$ has bounded log mass at fixed $m$ and costs one further $C(h)\sqrt{km+m}$ to append.
+\step{1}{4} Conclusion.
+\pf Consequently the $\limsup$ and $\liminf$ of $\Lambda_d/d$ are both within $3C(h)/\sqrt m$ of $\Lambda_m/m$ for each $m$, and coincide. The referee: both limiting slopes lie within $3C(h)/\sqrt m$ of $\Lambda_m/m$, and their difference tends to zero as $m$ increases.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The gluing estimate (1) is a \emph{hypothesis} here. It is an open estimate named by the author as sufficient for the existence part of the spatial-rate question (L3); it is not claimed. The report says it suffices to establish (1) for the actual positive half-plane marks with some effective finite $C(h)$. The time-fraction analogue (existence of the time law at fixed disorder) would require further spectral control of the companion interval, even if (1) were proved.
+
+\emph{Scope.} Part (b) records why the methods of \nref{w-window} and \nref{w-brackets} do not give (1); the referee judges these limitations accurate for the estimates used, and confirms the detour count $2\binom{d+1}{2}=d(d+1)$ (the choice of two distinct columns of the vertical steps). The referee adds that the rank-one deletion cost multiplies per buffer site, that the resolvent-to-plateau comparison gives a one-sided floor with no lower comparison at the scale of a product of the actual two plateau weights, that the previous disjoint tubes were controlled at fixed distance in the disorder limit and supply no renewal weights at $dh\ell\asymp1$, and that absolute bounds on shell sums of signed animals give no positive factorization.
+\end{remark}

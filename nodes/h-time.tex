@@ -1,0 +1,67 @@
+\nodehead{h-time}{Explicit time to the plateau for a square observation region}{accepted}{\nref{h-spatial}, \nref{h-certificate}, \nref{f-cut}, dictionary}
+\units{$\sigma$-units; the dimensionless time is $x=\sigma T$, a letter used only in this node}
+\provenance{REPORT4 \S8 steps 1 to 5, display (9) (lines 193 to 220)}{REVIEW4 \S7 (lines 119 to 125) and verdict table row 17: ``Correct as written''; ``The finite-patch estimate combines with both explicit truncations and the three examples round upward''}{exact closed-form evaluation of two explicit time formulas, \texttt{times.py} (output \texttt{times.out}); the referee reran it (\texttt{review4\_scratch/times.out}): the three examples round upward from $3.36499094809\ldots\times10^{10}$, $3.57211471004\ldots\times10^{14}$, $2.24859010289\ldots\times10^{18}$ in dimensionless time units. The node writer did not rerun anything}
+\begin{statement}
+Let $\sigma/J\ge11.85$ (\nref{h-certificate}), $s=6/7$, $h=J/\sigma$, and let $\nu=\mu\alpha(h)<1$, $\theta=-\log\nu$, $S$, $\Gamma_h$, $\mathcal U$, $C_h$ be as in \nref{h-spatial}. Let $R\ge0$, $\mathfrak m=(2R+1)^2$ (the number of sites of the observation square $B_R$), $x=\sigma T$. The error studied is the absolute mean-window deviation of the population of the observation square $B_R$ from its plateau (the report's ``combined deviation'' and ``desired error''; the report displays no formula for it).
+
+\textbf{(a) Finite patch (input).} On an $N$-site patch, for an observation set of $\mathfrak m$ sites, the expectation of the absolute mean-window deviation from its sample plateau is at most $(N-1)\mathfrak m^{3/4}\rho(0)/x$.
+
+\textbf{(b) Truncation costs.} For $L\ge R$ the finite-time population comparison between the patch of radius $L$ and the lattice costs at most $8hx\sqrt{\mathcal U}\,\ee^{-\theta L/4}$, and the static error (1) of \nref{h-spatial} costs at most $W\ee^{-\theta L/4}$, where
+\[
+ W=4+2(4h+2)C_hh^{s/2}S\sqrt{2\Gamma_hc}\,(2+\sqrt{32/\theta}).
+\]
+
+\textbf{(c)} For $x\ge1$, with $L=R+\lceil(8/\theta)\log(2x)\rceil$, the combined deviation is at most $C(1+\log x)^2/x$, where
+\[
+ C=W+8h\sqrt{\mathcal U}+\rho(0)\mathfrak m^{3/4}(2R+3+16/\theta)^2.
+\]
+Hence for $\epsilon>0$, $\mathcal B_\epsilon=\max(1,C/\epsilon)$ and
+\[
+ T_\epsilon=4\mathcal B_\epsilon[1+\log(4\mathcal B_\epsilon)]^2/\sigma,\tag{3}
+\]
+the error is at most $\epsilon$ for all $T\ge T_\epsilon$.
+
+\textbf{(d) A smaller sufficient time.} For $0<\epsilon\le1$ put $D_0=1+W+8h\sqrt{\mathcal U}$, $\mathcal G_\epsilon=\sqrt{2\rho(0)\mathfrak m^{3/4}/\epsilon}$, $C'=\mathcal G_\epsilon[2R+3+(8/\theta)\log(2D_0/\epsilon)]$, $D'=8\mathcal G_\epsilon/\theta$, $K'=\max(2,C'+2D')$. Then the error is at most $\epsilon$ for all $x\ge X$, where
+\[
+ X=\max\bigl(1,\,2[C'+2D'\log(2K')]\bigr)^2.\tag{4}
+\]
+At $R=10$, $\epsilon=.01$, sufficient values of $\sigma T$ are $3.365\cdot10^{10}$ at $\sigma/J=21$, $3.573\cdot10^{14}$ at $12$ and $2.249\cdot10^{18}$ at $11.85$. At $\sigma/J=21$ the simple count $4\cdot3^{n-1}$ of walks permits $\nu=3\alpha$ and $S=4/[3(1-\nu)]$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf The absolute mean-window deviation from its plateau is at most $(N-1)\mathfrak m^{3/4}\rho(0)/x$ at dimensionless time $x=\sigma T$: this is \nref{f-cut} (1), (2) and (4) (REPORT3 (24) to (26)). The index-cut curvature estimate controls every pair across at least one cut. The common diagonal shift on the observation region and on the source bounds the two squared matrix elements by concavity. Both the estimate and its all-disorder one-cut version have been independently refereed.
+\step{1}{2} Part (b).
+\step{2}{1} The Duhamel cost.
+\pf The finite-time population comparison by Duhamel costs at most $8hx\sqrt{\mathcal U}\,\ee^{-\theta L/4}$ since the cut hopping norm is at most $4h$ and its source is on the inner boundary.
+\step{2}{2} The static cost.
+\pf The static error (1) of \nref{h-spatial} with $K=4h+\sqrt{\theta L}$ costs at most $W\ee^{-\theta L/4}$. Indeed $\sqrt y\,\ee^{-y/8}\le2$ and $\sqrt{8L+4}\,\ee^{-\theta L/8}\le2+\sqrt{32/\theta}$. This uses the finite observation square for retention. Its error is exactly the error for complementary escape.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Part (c).
+\step{2}{1} The combined deviation.
+\pf Since $2L+1\le(2R+3+16/\theta)(1+\log x)$, the combined deviation is bounded by $C(1+\log x)^2/x$.
+\step{2}{2} The explicit time.
+\pf Put $u=1+\log(4\mathcal B_\epsilon)$. At $x=4\mathcal B_\epsilon u^2$, $1+\log x=u+2\log u\le2u$, using $2\log u\le u$ for $u>0$; hence $C(1+\log x)^2/x\le\epsilon$ at this endpoint, and the error envelope decreases thereafter (the function $(1+\log x)^2/x$ decreases for $x\ge\ee$). These constants sacrifice usable time scales near the threshold $\sigma/J=11.85$. They require no unspecified localisation constant.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Part (d).
+\step{2}{1} The static prefactor enters logarithmically.
+\pf In (3) the static prefactor enters $C$ linearly. It can instead enter logarithmically in the radius: for $x\ge X$ use $L=R+\lceil(4/\theta)\log(2D_0x/\epsilon)\rceil$. The two spatial costs sum to at most $\epsilon/2$.
+\step{2}{2} The spectral cost.
+\pf For the spectral cost it suffices that $y=\sqrt x\ge C'+2D'\log y$. At $\sqrt X$ this follows from $\log\sqrt X\le2\log(2K')$ (with $y_0=\sqrt X$: $K'\ge C'+2D'$ and $\log(2K')\ge1$ give $y_0\le2K'\log(2K')\le(2K')^2$); thereafter $y-2D'\log y$ increases (since $y_0\ge2D'$).
+\step{2}{3} The examples and the count at 21.
+\pf The numbers are evaluated by \texttt{times.py}; at $\sigma/J=21$ the simple count $4\cdot3^{n-1}$ permits $\nu=3\alpha$ and $S=4/[3(1-\nu)]$ as an upper bound including the trivial path.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Parts (a) to (d).
+\end{proof}
+\begin{remark}
+\emph{Supplied by the referee.} The steps of $\langle2\rangle2$ in part (c) ($1+\log x=u+2\log u\le2u$, the decrease of the envelope for $x\ge\ee$) and the inequalities $y_0\le2K'\log(2K')\le(2K')^2$ and $y_0\ge2D'$ in step $\langle2\rangle2$ of part (d) are from REVIEW4 lines 123 and 125; the report states only ``At $\sqrt X$ this follows from $\log(\sqrt X)\le2\log(2K')$; thereafter $y-2D'\log y$ increases'' and ``$1+\log(\sigma T_\epsilon)\le2[1+\log(4B)]$, and the error envelope decreases thereafter''.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement covers $\sigma/J\ge11.85$ only (logarithmic power $2$). The report states which formula the three example times belong to only in the paragraph on the smaller time $X$ (the values above); it does not say which row of the certificate table gives $\alpha(h)$ at $21$ and $12$. At the benchmark $\sigma/J=2.309$ the one-cut bound of REPORT3 applies, but summing over fixed-index cuts in an increasing square costs the number of levels; the curvature estimate on a prescribed cut does not bound the weight of close levels lying on the same side. The report obtains neither (23) of REPORT3 nor a benchmark version of (3). The verified negative curvature of the positive spanning-tree sheet also rules out applying a convex-density estimate directly to that sheet. Consequently there is no benchmark time bound here.
+\end{remark}
+\begin{remark}
+\emph{Check.} (3) and (4) and the three examples are exact closed-form evaluations, rerun by the referee (header); they verify the arithmetic of the two time formulas, not that the times are optimal. The referee also confirmed that the bound for a deterministic energy cut controls only pairs crossing that cut.
+\end{remark}

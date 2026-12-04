@@ -1,0 +1,505 @@
+{
+ "files": [
+  "raw/S03_kinetic_limits.json",
+  "raw/S04_rigorous_localisation.json"
+ ],
+ "coverage": [
+  {
+   "id": "s03-van-hove-weak-coupling-formal",
+   "status": "tried",
+   "by": [
+    "M07",
+    "M08"
+   ],
+   "reason": "Weak-coupling Born/ladder Markovian limit is the linear Boltzmann equation, implemented in M07 (and the Markov/TCL2 closure in M08)."
+  },
+  {
+   "id": "s03-ho-landau-wilkins-fermi-gas",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Positive-density Fermi gas; for the single-particle benchmark it reduces to the same Boltzmann limit already covered by M07, so nothing new."
+  },
+  {
+   "id": "s03-linear-boltzmann-weak-coupling-theorem",
+   "status": "context",
+   "by": [],
+   "reason": "Continuum R^3 theorem with weak convergence on smooth observables and no error bound; the equation it justifies is what M07 solved."
+  },
+  {
+   "id": "s03-chen-higher-mean-l3-boltzmann",
+   "status": "context",
+   "by": [],
+   "reason": "Z^3 convergence in r-th mean (quenched=annealed); knowledge only, d=3, no rate or computable bound."
+  },
+  {
+   "id": "s03-esy-quantum-diffusion-scaling-limit",
+   "status": "context",
+   "by": [],
+   "reason": "d>=3 continuum diffusive scaling theorem with tiny kappa_0 and no explicit bound; M11 surveyed it. Diffusion approximation itself is in M07."
+  },
+  {
+   "id": "s03-esy-renormalised-duhamel-stopping-rule",
+   "status": "partly-tried",
+   "by": [
+    "M05",
+    "M06"
+   ],
+   "reason": "M05 truncated the bare Dyson series (W^2, W^4) with remainder and M06 has the SCBA self-energy, but a Duhamel expansion with renormalised (self-energy-dressed) propagator and an a-priori-bounded stopping rule with certified remainder was not run. Sketch: dress free propagator with SCBA self-energy, expand to N collisions, bound the rest by unitarity+Cauchy-Schwarz; likely only useful at small W.",
+   "priority": "medium"
+  },
+  {
+   "id": "s03-hernandez-approximate-semigroup-quantitative",
+   "status": "partly-tried",
+   "by": [
+    "M19",
+    "M07",
+    "M08"
+   ],
+   "reason": "Core idea E_2t ~ E_t o E_t (approximate semigroup/Markov property of the averaged channel) is what the transfer-tensor and memory-kernel extrapolation (M19) and TCL/NZ (M08) test numerically; the wave-packet path-integral error bound itself is continuum, smooth-observable and not run. Unlikely to give site-resolved certified bounds.",
+   "priority": "low"
+  },
+  {
+   "id": "s03-lukkarinen-spohn-kinetic-limit-wave",
+   "status": "tried",
+   "by": [
+    "M07"
+   ],
+   "reason": "Lattice weak-coupling kinetic limit to linear Boltzmann; the same equation was solved in M07."
+  },
+  {
+   "id": "s03-low-density-limit-lbe",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Poisson dilute scatterers in the continuum with density -> 0; benchmark is dense iid lattice disorder with no small density parameter."
+  },
+  {
+   "id": "s03-poupaud-vasseur-transport",
+   "status": "context",
+   "by": [],
+   "reason": "Wigner-transform machinery for deriving kinetic equations; no finite-time bound or algorithm beyond the Boltzmann equation of M07."
+  },
+  {
+   "id": "s03-bal-papanicolaou-ryzhik-radiative-transport",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-dependent random potential (finite correlation time); static disorder has recollisions not captured."
+  },
+  {
+   "id": "s03-self-averaging-wigner-transforms",
+   "status": "context",
+   "by": [],
+   "reason": "Quenched-vs-annealed justification at kinetic scale; supplies knowledge only."
+  },
+  {
+   "id": "s03-chen-komorowski-ryzhik-average-wave-function",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "Averaged wavefunction with complex self-energy r(xi) is the Born/SCBA averaged Green function, contained in M06 (CPA/ladder) and M05."
+  },
+  {
+   "id": "s03-gu-ryzhik-homogenization-slow-decorrelation",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Slowly decorrelating time-dependent or long-range-correlated potential; benchmark is static iid."
+  },
+  {
+   "id": "s03-komorowski-ryzhik-long-time",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-dependent potentials / classical Hamiltonian flows; static quantum case explicitly not covered."
+  },
+  {
+   "id": "s03-fluctuations-around-kinetic-limit",
+   "status": "context",
+   "by": [],
+   "reason": "CLT for Wigner-function fluctuations in the time-dependent setting; benchmark needs only the mean."
+  },
+  {
+   "id": "s03-layered-media-ito-schrodinger-white-noise",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D layered / paraxial white-noise Ito-Schroedinger structure; static 2D lattice disorder has no such closure."
+  },
+  {
+   "id": "s03-schlag-shubin-wolff-location-lengths",
+   "status": "context",
+   "by": [],
+   "reason": "Eigenfunction frequency concentration at scale lambda^-2 in 2D; no computable bound on P_esc."
+  },
+  {
+   "id": "s03-bourgain-green-function-estimates",
+   "status": "context",
+   "by": [],
+   "reason": "Probabilistic Green-function estimates with non-explicit constants; cf. M11 survey of multiscale results."
+  },
+  {
+   "id": "s03-magnen-poirot-rivasseau-ward",
+   "status": "partly-tried",
+   "by": [
+    "M13",
+    "M12"
+   ],
+   "reason": "M13 (one-loop sigma-model RG) and M12 (scaling) cover the physical RG picture of weak localisation in 2D, but not the constructive RG with Ward identities and its controlled self-energy. Constructive control is not computationally implementable at benchmark W, so expect little change.",
+   "priority": "low"
+  },
+  {
+   "id": "s03-supersymmetric-sigma-model-quasi-diffusion",
+   "status": "context",
+   "by": [],
+   "reason": "Rigorous 3D hyperbolic H^{2|2} sigma-model result; the sigma-model computation applicable to 2D is M13."
+  },
+  {
+   "id": "s03-erdos-knowles-band-matrix-quantum-diffusion",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Random band matrices with independent entries (mean-field style ensemble, no on-site iid potential on Z^2); not the benchmark Hamiltonian."
+  },
+  {
+   "id": "s03-ekyy-diffusion-profile",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Band-matrix ensemble, d=1; resolvent ladder diagrams are anyway the M06 ladder for our model."
+  },
+  {
+   "id": "s03-yang-yau-yin-t-expansion",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Gaussian band matrices in d>=7; ensemble and dimension both mismatch."
+  },
+  {
+   "id": "s03-xu-yang-yau-yin-qu-universality",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "High-dimensional band matrices, eigenvector statistics; not our Hamiltonian or observable."
+  },
+  {
+   "id": "s03-dubova-yang-low-dim-delocalization",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Band matrices (1D/2D with growing bandwidth); delocalisation theorems that do not transfer to nearest-neighbour lattice Anderson, as the entry itself notes."
+  },
+  {
+   "id": "s03-wegner-orbital-block-anderson",
+   "status": "tried",
+   "by": [
+    "M06"
+   ],
+   "reason": "The N-orbital Wegner model at N->inf is exactly the free-probability model solved by M06; finite-N localisation-length bounds are context."
+  },
+  {
+   "id": "s03-diffusion-in-the-mean-markov-schenker",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs time-fluctuating Markov potential so that the averaged channel is a semigroup on augmented space; static disorder is the non-Markov limit (the static augmented-space route is M09)."
+  },
+  {
+   "id": "s03-markovian-anderson-pillet-tcheremchantsev",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Time-Markov noise potential; static disorder not covered."
+  },
+  {
+   "id": "s03-hkos-white-noise-schrodinger",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Delta-correlated-in-time noise gives exact Lindblad dephasing; not static disorder."
+  },
+  {
+   "id": "s03-de-roeck-froehlich-kupiainen-diffusion",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Particle coupled to a dynamic thermal bath or phonons in d>=3; disorder is not static."
+  },
+  {
+   "id": "s03-anderson-on-trees-ballistic",
+   "status": "context",
+   "by": [],
+   "reason": "Tree results (a.c. spectrum, ballistic); tree/cavity numerics are M16 and Z^2 is not a tree."
+  },
+  {
+   "id": "s03-lifshitz-tails-weak-disorder-dos",
+   "status": "context",
+   "by": [],
+   "reason": "Band-edge DOS asymptotics; supplies no usable explicit escape bound."
+  },
+  {
+   "id": "s03-kinetic-limit-many-body-weakly-interacting",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Weakly interacting many-body / nonlinear kinetic limits; benchmark is a single particle."
+  },
+  {
+   "id": "s03-anderson-localization-negative-results",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Fractional-moment dynamical-localisation bound on sup_t E|<x|e^{-itH}|y>| with explicit constants was worked out in M11."
+  },
+  {
+   "id": "s03-self-consistent-theory-note",
+   "status": "tried",
+   "by": [
+    "M12"
+   ],
+   "reason": "Vollhardt-Wolfle self-consistent theory implemented in M12."
+  },
+  {
+   "id": "s04-msa-fs",
+   "status": "context",
+   "by": [],
+   "reason": "Non-explicit constants; M11 surveyed what multiscale analysis gives and found nothing quantitative to evaluate."
+  },
+  {
+   "id": "s04-msa-bootstrap",
+   "status": "context",
+   "by": [],
+   "reason": "Strong dynamical localisation theorem with non-explicit constants, no 2D weak-disorder coverage; surveyed in M11."
+  },
+  {
+   "id": "s04-lecture-notes",
+   "status": "context",
+   "by": [],
+   "reason": "Reference hubs, no method."
+  },
+  {
+   "id": "s04-fmm-am",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Fractional-moment method with explicit constants and eigenfunction-correlator bounds in M11."
+  },
+  {
+   "id": "s04-fv-criteria",
+   "status": "partly-tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "M11 derived fractional-moment constants analytically; a numerical evaluation of the finite-volume criterion (compute E|G|^s on a box by MC/ED across W, E) and the resulting rigorous sup_t escape bound at W=8,16 (and the largest W the criterion certifies) was not reported. Sketch: evaluate the smallness condition with confidence intervals; could give the only rigorous t=infinity bound at large W.",
+   "priority": "high"
+  },
+  {
+   "id": "s04-schenker-critical",
+   "status": "partly-tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Explicit rigorous W_c for 2D is the same calculation M11 aimed at; unclear M11 evaluated Schenker-type constants for the uniform distribution at the benchmark W. A one-off table of W_c(2D) would say whether any benchmark W is rigorously localised.",
+   "priority": "medium"
+  },
+  {
+   "id": "s04-dyn-loc-correlators",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Eigenfunction-correlator bound for sup_t averaged escape was done in M11 (and the diagonal-ensemble correlator numerics in M02)."
+  },
+  {
+   "id": "s04-uniform-in-time-escape",
+   "status": "tried",
+   "by": [
+    "M11",
+    "M02"
+   ],
+   "reason": "Corollary sum of correlator over exterior sites; M11 bounds, M02 computes the t=infinity quantity directly."
+  },
+  {
+   "id": "s04-sule",
+   "status": "context",
+   "by": [],
+   "reason": "Structural hierarchy (pure point vs dynamical localisation); no computation."
+  },
+  {
+   "id": "s04-kunz-souillard",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Operator-norm method for the averaged kernel works only in 1D / quasi-1D (needs transfer-like integral-operator structure along one direction)."
+  },
+  {
+   "id": "s04-furstenberg-1d",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D transfer-matrix / Furstenberg structure; M12 used strip transfer matrices only as calibration."
+  },
+  {
+   "id": "s04-dyn-loc-1d",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D theorem via Lyapunov large deviations; no 2D analogue."
+  },
+  {
+   "id": "s04-wegner-minami",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Wegner/Minami estimates give explicit-constant bounds on resonance probability; could bound the probability that near-degenerate pairs spoil a perturbative/cluster or diagonal-ensemble truncation (feeds M14, M22 error terms). Useful ingredient, not a stand-alone estimate; expect minor effect.",
+   "priority": "low"
+  },
+  {
+   "id": "s04-lifshitz-tails",
+   "status": "context",
+   "by": [],
+   "reason": "Band-edge localisation phenomenon, qualitative; no computation of P_esc."
+  },
+  {
+   "id": "s04-bernoulli-singular",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Concerns singular (Bernoulli) disorder; benchmark is uniform. Bernoulli variant of augmented space was in M09 but the entry is a theorem."
+  },
+  {
+   "id": "s04-multiscale-jacobi",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Imbrie-type successive Jacobi/Schrieffer-Wolff diagonalisation (quasi-local unitary, i.e. Wegner-flow-like) is a numerical algorithm for strong disorder, distinct from locator/cluster expansions in M14: it yields approximate eigenbasis and error via rotation norms, from which t=inf and late-time P_esc follow. Sketch: run rotations to a tolerance, bound neglected off-diagonal norm. Could give controlled errors for W>=8 and escape from resonances.",
+   "priority": "medium"
+  },
+  {
+   "id": "s04-mbl-imbrie",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Many-body l-bits with conditional level-statistics hypothesis; interacting."
+  },
+  {
+   "id": "s04-zero-velocity-lr",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Spin chains mapped via Jordan-Wigner to free fermions in 1D; single-particle content reduces to correlator bound already in M11."
+  },
+  {
+   "id": "s04-xy-chain",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D XY chain free-fermion mapping, many-body entanglement quantities."
+  },
+  {
+   "id": "s04-xxz-droplet",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting XXZ chain in the droplet sector, 1D."
+  },
+  {
+   "id": "s04-mastropietro",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting fermions with quasi-periodic fields; not random, not single-particle."
+  },
+  {
+   "id": "s04-multi-particle",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "N-particle interacting localisation; benchmark is one particle."
+  },
+  {
+   "id": "s04-weak-disorder-2d-open",
+   "status": "context",
+   "by": [],
+   "reason": "Statement that 2D weak-disorder localisation is unproven; no method."
+  },
+  {
+   "id": "s04-lr-general",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Lieb-Robinson light-cone bound for t<L/v used in M11 (path counting)."
+  },
+  {
+   "id": "s04-ballistic-bound",
+   "status": "tried",
+   "by": [
+    "M11"
+   ],
+   "reason": "Radin-Simon ballistic bound is the same path-counting/LR short-time bound as M11."
+  },
+  {
+   "id": "s04-rage",
+   "status": "context",
+   "by": [],
+   "reason": "Spectral characterisation (RAGE); the t=infinity / Cesaro quantity is computed via diagonal ensemble in M02 and Cesaro bounds in M11."
+  },
+  {
+   "id": "s04-guarneri-last",
+   "status": "context",
+   "by": [],
+   "reason": "Lower bounds from spectral-measure dimension; needs spectral continuity not established in 2D, yields rates not numbers."
+  },
+  {
+   "id": "s04-transfer-matrix-transport",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Damanik-Tcheremchantsev outside-probability bounds rely on 1D Jost/transfer matrices on the complex energy line; no Z^2 transfer-matrix equivalent besides strips."
+  },
+  {
+   "id": "s04-bfg-fractal-dim",
+   "status": "context",
+   "by": [],
+   "reason": "Multifractal spectral measures at a critical point (3D); not 2D Anderson."
+  },
+  {
+   "id": "s04-random-polymer",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Correlated 1D disorder (random dimer) with resonant energies; benchmark is iid 2D."
+  },
+  {
+   "id": "s04-landau-deloc",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Needs strong magnetic field (Landau levels); benchmark has no magnetic field."
+  },
+  {
+   "id": "s04-tree-deloc",
+   "status": "context",
+   "by": [],
+   "reason": "A.c. spectrum on trees; tree cavity is M16, and the result does not transfer to Z^2."
+  },
+  {
+   "id": "s04-unitary-qw",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Unitary discrete-time random quantum walks / CMV matrices; benchmark is continuous-time Hamiltonian. Same fractional-moment idea covered by M11."
+  },
+  {
+   "id": "s04-computer-assisted",
+   "status": "context",
+   "by": [],
+   "reason": "Negative knowledge: no computer-assisted proofs found; motivates fv-criteria entry."
+  },
+  {
+   "id": "s04-many-body-slow-transport",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "Interacting disordered chains, energy transport."
+  },
+  {
+   "id": "s04-disordered-lr",
+   "status": "not-applicable",
+   "by": [],
+   "reason": "1D bounds that exploit random couplings; on-site potential drops out of commutators, so no disorder-aware LR gain here."
+  },
+  {
+   "id": "s04-log-lightcone",
+   "status": "context",
+   "by": [],
+   "reason": "MBL log light cone phenomenon; no computation for single-particle 2D."
+  },
+  {
+   "id": "s04-combes-thomas",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Explicit deterministic resolvent decay off the spectrum; with contour integral gives explicit bound for gapped windows or band edges (large W) and could feed M11 constants. Only applies away from the spectrum, so limited use for bulk escape.",
+   "priority": "low"
+  },
+  {
+   "id": "s04-spectral-averaging",
+   "status": "untried-applicable",
+   "by": [],
+   "reason": "Averaged spectral measure is a.c. with density bounded by 1/rho; gives explicit bound on time-averaged E<x|P_I|x> weights and a route to bounding resonance contributions in t=infinity; untried but unlikely to beat M02/M11.",
+   "priority": "low"
+  }
+ ]
+}

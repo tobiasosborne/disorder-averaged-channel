@@ -1,0 +1,60 @@
+\nodehead{h-bands}{Tail-band localisation criterion and certified band edges}{accepted}{\nref{s-energy}, \nref{h-spatial}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT4 \S4 steps 1 to 4, display (7) and the table of \S4 (lines 96 to 124)}{REVIEW4 \S3 (lines 65 to 71) and verdict table rows 8 and 9: ``Correct as written''; ``The positive mixture transfers the scalar test to complex shifts, and the one-coordinate walk sum gives (7)''; ``The signed quadrature and both tails give positive residuals with $Q<1$''}{exact integer lower sums with outward rounding for the scalar test (programs \texttt{bands.py}, \texttt{band\_edges.py}; outputs \texttt{bands.out}, \texttt{band\_edges.out}). The referee reran the band computations (\texttt{review4\_scratch/bands.out}, \texttt{band\_edges.out}) and an interval-arithmetic audit (\texttt{audit\_bands.out}): all multiplier sign comparisons in the actual cells were determinate; the 3.46 edge gives residual lower bounds $.0413191$ and $.6623316$ and $\mathcal Q\le.9991561$; the population band at 4 has $\mathcal Q\le.8548335$. The node writer did not rerun anything}
+\begin{statement}
+Let $0<s<1$, $h=J/\sigma$, and for $e>0$ define
+\[
+ \chi_s(e)=\inf_{a\in\R}\frac{\int(e-v)_+^s\,\abs{v-a}^{-s}\rho(v)\,\dd v}{\int\abs{v-a}^{-s}\rho(v)\,\dd v}.
+\]
+Let $0<\chi\le\chi_s(e)$ and $\mathcal Q=4h^s/\chi<1$.
+
+\textbf{(a)} Every bounded energy interval $I$ contained in $\{E\ge e\}$ satisfies the energy-resolved bound (17) of REPORT2 (\nref{s-energy} (1)) with $k_{E_0}$ replaced by $\chi$, $Q$ by $\mathcal Q$ and with this $s$: the radius-$L$ error of the energy-resolved series for any finite retention projection is at most $\abs I\,C_hh^{s/2}\sqrt{2(8L+4)/\chi}\,\mathcal Q^{L/2}/(1-\mathcal Q)$, with $C_h=3\norm\rho_\infty+2h\norm{\rho'}_\infty$ as in \nref{h-spatial}; the root spectral measure on $I$ is pure point. Negative energies follow by reflection.
+
+\textbf{(b)} Let $\Omega=(1-\mathcal Q/2+\sqrt{1-\mathcal Q})/(\mathcal Q/2)>1$ and $g_s=(s/2)^{s/2}(1-s/2)^{1-s/2}$. For an interval $I$ of length $\abs I$ in the band of (a), $d\ge1$, the contribution of $I$ to the plateau populations outside the square of distance $d$ (the four half-spaces $x_1\ge d$, $x_1\le-d$, $x_2\ge d$, $x_2\le-d$) is at most
+\[
+ \abs I\rho(0)\,g_s\,4\Omega^{-d}/\bigl[\sqrt{1-\mathcal Q}\,(1-1/\Omega)\bigr].\tag{2}
+\]
+
+\textbf{(c)} (computer-assisted) In units of $\sigma$, for the five disorders $\sigma/J$ below, the report certifies the half-widths of the columns ``first edge'' and ``further edge'' (``full spectrum'' meaning that no central interval is left uncovered); the last column gives the parameters $(e,s,\chi)$ of the second band used for population bounds:
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrl}
+$\sigma/J$ & prior edge & first edge & further edge & second band $(e,s,\chi)$\\\hline
+21 & 5.572 & 1.25 & full spectrum & 1.8, 3/4, .78\\
+12 & 6 & 1.65 & full spectrum & 2.1, 3/4, 1.02\\
+6 & 7 & 2.18 & 2.10 & 2.5, 4/5, 1.26\\
+4 & 8 & 2.64 & 2.54 & 3, 5/6, 1.50\\
+2.309 & 10.1971 & 3.60 & \textbf{3.46} & 4, 7/8, 2.25
+\end{tabular}}\end{center}
+At the benchmark $\sigma/J=2.309$ the second band beyond $4$ has $\mathcal Q<.854834$ and the edge $3.46$ has $\mathcal Q<.999157$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf The strict test $\chi\le\chi_s(e)$ and $\mathcal Q<1$ is the hypothesis. The sufficient uncovered central half-width as a function of disorder is obtained by taking the infimum of the $e$ satisfying the strict test (any strictly admissible $e$ may be used). At full-spectrum disorders the spatial series of \nref{h-spatial} covers the centre as well. The argument of step $\langle1\rangle2$ below gives the conditional multiplier for complex shifts, and the remaining arguments are those of REPORT2 \S7 (\nref{s-energy}). The explicit bound in (a) is (17) of REPORT2 (\nref{s-energy} (1)) with the substitutions of the report's first step, written out here.
+\step{1}{2} The multiplier bound $\chi$ also applies to complex Schur shifts.
+\step{2}{1} $((v-a)^2+b^2)^{-s/2}$ is a positive mixture of translates of $\abs{v-y}^{-s}$ with mixing density proportional to $b^{1-s}((y-a)^2+b^2)^{-1+s/2}$, $b>0$.
+\pf Combine the two powers in the convolution by the beta integral with parameters $s/2,1-s/2$, complete the square in $y$ and integrate it. The remaining beta integral has weight $x^{s/2-1}(1-x)^{(1-s)/2-1}$ times $(b^2+x(v-a)^2)^{-1/2}$. Substitution or the binomial beta integral gives the asserted power. Normalising the mixing density gives equality.
+\step{2}{2} The ratio $\chi_s(e)$ applies to complex shifts.
+\pf Integrating the real-shift test against the positive mixture of step $\langle2\rangle1$ gives the same $\chi$. Now $\abs{v-E-\ii\eta}^s\ge(e-v)_+^s$ for $E\ge e$.
+\step{2}{3} The row equation and sources.
+\pf Conditioning on row $i$ multiplies the moment by at least $\chi$ when the row is multiplied by $v_i-z$. The row equation iterates with step $h^s/\chi$ times adjacency. The point source for a column costs $1/\chi$, and the cavity source is the first hop out of $0$ with step weight $h^s/\chi$. The finite-volume comparison, positive-height limit and band-purity proof of REPORT2 \S7 now apply unchanged. Reflection covers negative energies.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Part (b), the sharpened exterior sum (2).
+\step{2}{1} The walk coefficients.
+\pf Sum ordinary walks over the transverse coordinate. The displacement-$m$ generating coefficient of $[1-\mathcal Q(2+\mathsf z+1/\mathsf z)/4]^{-1}$ is $\Omega^{-\abs m}/\sqrt{1-\mathcal Q}$.
+\step{2}{2} The root-averaged integrand.
+\pf $y^2/(1+y^2)\le g_sy^s$, and the root-averaged integrand is $\rho(\zeta)\norm{w_{\mathrm{out}}}^2/(1+\norm w^2)$ at real energy. Use $\norm{w_{\mathrm{out}}}^s\le\sum\abs{w_x}^s$, then a union bound over the four half-spaces.
+\step{2}{3} Passage to the lattice.
+\pf In an energy interval the finite-volume formula passes to the lattice by the spatial truncation just proved. Together with steps $\langle2\rangle1$ and $\langle2\rangle2$ this gives (2).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The scalar verification of $\chi\le\chi_s(e)$ in the rows of the table.
+\pf The numerator minus $\chi$ times the denominator is integrated directly. Use $y=v-a$, a mesh of width $1/80$ for $a$ and $y$, $\abs a\le16$, $\abs y\le24$. The Gaussian times $(e-v)_+^s-\chi$ has an explicit bin lower bound from its two monotone factors, using the upper density for negative terms. Integrate $\abs y^{-s}$ exactly in each cell. The remaining negative tail costs at most $\chi2^{(1-s)/2}c_s\ee^{-16}$ since $\abs v>8$. For $\abs a>16$, multiply by $\abs a^s$. On $\abs v\le8$ the ratio of powers is between $1.5^{-s}$ and $.5^{-s}$. Outside it is at most $1+\abs v^s/\abs{v-a}^s$, with $\abs v^s\rho_{\sqrt2}(v)\le4\rho_2(v)$ (subscripts denote standard deviation, checked by maximising $x^s\ee^{-x^2/8}$). The integer lower sums and both residuals are in the outputs.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$, $\langle1\rangle3$ and $\langle1\rangle4$ give (a), (b) and the table of (c).
+\end{proof}
+\begin{remark}
+\emph{Check.} The scalar test of step $\langle1\rangle4$ is an inequality verified by exact integer lower sums with outward rounding (reproduced by the referee, header). The referee adds that the coefficient $4$ in $\abs v^s\rho_{\sqrt2}\le4\rho_2$ is conservative, since the maximum of $\sqrt2\abs v^s\ee^{-v^2/8}$ is $\sqrt2(4s/\mathrm e)^{s/2}$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report does not list the exponent $s$ and multiplier $\chi$ behind the first and further edges of the table (only the second band), nor define the two edge columns beyond ``certified half-widths in units of $\sigma$''; the entries are transcribed as printed. The table concerns the tails of the spectrum; the central band at the benchmark is undetermined (the report: at $2.309$ ``the spatial series for the central interval $\abs E<3.46\sigma$ still lacks a small remainder''). The constant $c_s$ in step $\langle1\rangle4$ is written but not defined in the report; it is the constant $c=\E\abs v^{-s}$ at the exponent $s$ of the row (REPORT2 writes $c_s$ for it). The report words (2) as ``for plateau populations the exterior band contribution on an interval of length $H$''; the reading as the sum over the four half-spaces follows its proof (union bound over the four half-spaces). \emph{Assembled display.} The explicit bound displayed in (a) is not displayed in the report: the report says that every bounded interval in $\abs E\ge e$ ``satisfies REPORT2 (17) with these $k,Q,s$''. It is \nref{s-energy} (1) (REPORT2 (17)), $\abs I\,C_h\,h^{s/2}\sqrt{2(8L+4)/k_{E_0}}\,\Lambda_{\mathrm c}^{L/2}/(1-\Lambda_{\mathrm c})$, with $k_{E_0}$ replaced by $\chi$ and $\Lambda_{\mathrm c}=4h^s/k_{E_0}$ by $\mathcal Q=4h^s/\chi$. The condition $d\ge1$ in (b) and the description of the exterior as the four half-spaces at distance $d$ are the writer's reading (see above).
+\end{remark}

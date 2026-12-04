@@ -1,0 +1,78 @@
+\nodehead{e-square}{Rare escape law for a square growing as time squared}{draft}{\nref{in-ko}, dictionary}
+\units{physical units (the numerical checks use $J=1$)}
+\provenance{REPORT sec.\ 5, items 1--7 and eq.\ (5); summary line 9 and table line 197}{not refereed (derivation labelled D, numerics labelled N in the report)}{sampled finite-volume propagation, see the remark}
+\begin{statement}
+Let $H=-JA+V$ on $\Z^2$ with $V_x=\sigma v_x$ independent Gaussian, $J>0$ and $\sigma>0$ fixed. Let $d=R+1$ be the longitudinal distance to the square $B_R$, $\Lambda_d=(Jt)^d/d!$, $\delta_d=t^2/d$, and let $p_t(d,y)$ denote the population of the site $(d,y)$, so that $\sum_yp_t(d,y)$ is the population of the column $d$. Let $N$ be Poisson of mean $\sigma^2\delta$; given $N$, place $N$ independent uniform times in $[0,1]$, cutting $[0,1]$ into $N+1$ intervals, and take independent transverse momenta $\theta$ uniform on $[-\pi,\pi]$ on the $N+1$ intervals, so that $\theta(u)$ is piecewise constant. Put $\chi(u)=-2J\cos\theta(u)$ and $\Var_u\chi=\int_0^1\chi^2\dd u-\bigl(\int_0^1\chi\,\dd u\bigr)^2$.
+
+\medskip\noindent(a) \emph{Limit law.} As $d\to\infty$ with $0<\delta_d\to\delta<\infty$,
+\[
+\frac{\sum_yp_t(d,y)}{\Lambda_d^2}\ \longrightarrow\ \Psi(\delta),\qquad
+\frac{P_R(t)}{4\Lambda_d^2}\ \longrightarrow\ \Psi(\delta),\qquad
+\Psi(\delta)=\ee^{-(2J^2+\sigma^2)\delta}\,\E\,\ee^{-\delta\,\Var_u\chi}.\tag{1}
+\]
+The remaining average is an elementary Poisson series of compact simplex and momentum integrals. Disorder was averaged analytically. The large parameter is the number of longitudinal visits; the transverse kinetic energy retains its lattice dispersion.
+
+\medskip\noindent(b) \emph{Small $\delta$.} $\log\Psi(\delta)=-(2J^2+\sigma^2)\delta-\tfrac23J^2\sigma^2\delta^2+O(\delta^3)$.
+
+\medskip\noindent(c) \emph{Joint limit.} The first relative correction $-(2J^2+\sigma^2)\delta_d+o(\delta_d)$ holds also in the joint limit $t\to\infty$, $\delta_d\to0$; for $d\gg t^2$ the relative correction is $-(2J^2+\sigma^2)t^2/d$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Sum by horizontal words: the factor $\ee^{-2J^2\delta}$ in probability.
+\step{2}{1} Column words.
+\pf Treat each column exactly with the Hamiltonian $L_\perp+V_j$, where $L_\perp$ is the transverse hopping and $V_j$ the potential of column $j$. A word ending at column $d$ with $l$ backwards hops has $d+2l$ hops. Divided by $\ii^d\Lambda_d$, the sum at this order is $(-1)^lc_{d,l}$ times an average of products of unitary column evolutions, where $c_{d,l}=(Jt)^{2l}d!/[l!\,(d+l)!]$. Indeed there are $\binom{d+2l}{l}$ words and the normalised dwell vector is uniform Dirichlet with total time $t$. This gives the absolute bound $(J^2\delta_d)^l/l!$.
+\step{2}{2} Deleting dwells.
+\pf For fixed $l$, keep the first visit to each column $0,\dots,d$ and delete the other $2l$ dwells. The retained order is monotone. Rescale the retained durations to total $t$; they are again Dirichlet. The expected deleted time is $2lt/(d+2l+1)$. The total change in evolution norm is bounded by twice that time times the largest column Hamiltonian norm.
+\step{2}{3} Justification with Gaussian disorder.
+\pf Restrict transversely to a ring of length $4d+1$. Before reaching its boundary the transverse walk is identical to the infinite one; expanding only transverse hops, in all the successive column dwells, bounds the tail by $2\sum_{j\ge d}(2Jt)^j/j!$. The estimate is uniform over horizontal words and potentials. On the finite union of columns for fixed $l$, the expected maximum site potential is $O(\sigma\sqrt{\log(d+2l+2)})$, independent of the spacings.
+\step{2}{4} Conclusion.
+\pf The comparison error tends to zero in mean norm, also in mean square by boundedness. Dominated summation in $l$ gives the scalar amplitude factor $\ee^{-J^2\delta}$ relative to the all-forward, time-averaged product at the same disorder. This proves the $\ee^{-2J^2\delta}$ in probability.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} Average the forward pairs a column at a time.
+\step{2}{1} The column transfer.
+\pf Use two independent dwell schedules $a_j,c_j$ with total $t$, $j=0,\dots,d$ (the subscript distinguishes $a_j$ from $Jt$). A column sends $X$ to $\E[U_j(a_j)XU_j(c_j)^{\ast}]$, with $U_j$ the column evolution. Independence between columns is exact. Averaged transverse translation covariance and the final trace allow the initial site projector to be averaged over all its translates. The resulting matrices are diagonal in transverse momentum. To second order in the small dwells, the transfer is the free pair evolution followed, up to a third-order error, by
+\[
+I-\tfrac{\sigma^2}2(a_j^2+c_j^2)I+\sigma^2a_jc_j\,\mathcal P ,
+\]
+where $\mathcal P$ replaces the momentum density by its uniform average (site pinching). This follows by Taylor expansion and $\E[VXV]=\sigma^2\operatorname{diag}(X)$.
+\step{2}{2} Error control.
+\pf On the ring, the expected trace-norm map error is at most $C(J+\sigma\sqrt{\log d})^3(a_j+c_j)^3$, by the integral Taylor remainder for unitary left/right multiplication. Its expected sum is $O((1+\log d)^{3/2}t^3/d^2)$. Exact pair transfers are trace-norm contractions. With probability tending to one the quadratic no-jump coefficient is positive, and the sum of absolute coefficients is at most one since $2a_jc_j\le a_j^2+c_j^2$. One may discard exceptional schedules before approximation. These estimates justify the product replacement.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} A second Brownian bridge, with a different origin.
+\step{2}{1} Dwell schedules.
+\pf With independent unit exponentials $E_j$, write $a_j=tE_j/\sum_iE_i$, and similarly for $c_j$. As functions of $u=j/(d+1)$, the cumulative mismatch $D_j=\sum_{i<j}(a_i-c_i)$ converges to $\sqrt{2\delta}$ times a standard Brownian bridge by the functional central limit theorem and normalisation at the endpoint.
+\step{2}{2} Weights.
+\pf Partial sums of $a_j^2$, $c_j^2$, $a_jc_j$ converge uniformly in probability to $2\delta u$, $2\delta u$, $\delta u$, respectively, by the law of large numbers for exponentials and their products. Their maximum increments vanish. These facts give the no-jump factor $\ee^{-2\sigma^2\delta}$ and ordered jump measures $(\sigma^2\delta)^q\,\dd u_1\cdots\dd u_q$ on the ordered simplex.
+\step{2}{3} Justification and normalisation.
+\pf Expand the transfer product in jumps, use uniform convergence of the cumulative weights at each fixed $q$, and bound the series tail by the exponential of the sum of the weights on a high-probability bounded set. Continuity of the limiting bridge suffices. Finite-ring momentum sums converge to uniform integrals. Combining the extracted exponential with the Poisson normalisation leaves $\ee^{-\sigma^2\delta}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Gaussian saddle.
+\pf The product of free transverse phases is $\exp[-\ii\int\chi\,\dd D]$, defined by finite summation over the constant-momentum intervals. Conditional on the jump schedule and momenta, the limiting Gaussian action for $D$ is formally $\int\lvert\dot D\rvert^2/(4\delta)+\ii\int\chi\,\dd D$, with pinned ends. Completing the square in the finitely many relevant increments gives the complex saddle $\dot D^{\ast}=-2\ii\delta(\chi-\int\chi)$, positive real quadratic part, normalised determinant one, and characteristic function $\ee^{-\delta\Var_u\chi}$. This arrival-time bridge arises after the original Ku\v{r}e\v{c}i\'c--Osborne field (\nref{in-ko}) has been integrated out; its fluctuations remain of order one when $\delta>0$.
+\step{1}{5} From a column to the square.
+\step{2}{1} Columns beyond $d$.
+\pf The horizontal word bound for column $n\ge d$ is $\Lambda_n\ee^{J^2t^2/n}$ in amplitude norm. The sum of probabilities for $n>d$ divided by $\Lambda_d^2$ is $O((Jt/d)^2)$ for bounded $\delta_d$. Conditional on each horizontal word, reaching $\lvert y\rvert\ge d$ also costs a transverse hopping tail $\sum_{j\ge d}(2Jt)^j/j!$. Thus corner overlaps divided by $\Lambda_d^2$ vanish.
+\step{2}{2} Four half-spaces and Stirling.
+\pf Four equal half-spaces give (1). Stirling expansion identifies the longitudinal saddle of the forward time volume: coefficient extraction for $\ee^{Jtz}$ has real radius $d/(Jt)$, angular action $d(\ee^{\ii\theta}-1-\ii\theta)$ and fluctuation $1/\sqrt{2\pi d}$. The normalised amplitude includes the Stirling correction $-1/(12d)$ in $1/d!$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{6} First corrections, (b) and (c).
+\step{2}{1} Small $\delta$.
+\pf At small $\delta$, $\log\Psi=-(2J^2+\sigma^2)\delta-\tfrac23J^2\sigma^2\delta^2+O(\delta^3)$. The first transverse contribution comes from one jump, since $\E[u(1-u)]=1/6$ and two independent values of $\chi$ have mean square difference $4J^2$.
+\step{2}{2} The joint limit.
+\pf The first relative correction $-(2J^2+\sigma^2)\delta_d+o(\delta_d)$ holds also in the joint limit $t\to\infty$, $\delta_d\to0$. For this statement keep one backwards hop or one quadratic column insertion. Two of either kind cost $O(\delta_d^2)$ by the Dirichlet fourth moments and the factorial bound in step $\langle1\rangle1$. The backwards comparison costs $O(\delta_dt\sqrt{\log d}/d)$. The time-integrated quadratic loss uses $\E\sum_ja_j^2=2t^2/(d+2)$, $\E\sum_ja_jc_j=t^2/(d+1)$. At a single reset the free phase tends to one under its $a_jc_j$-weighted schedule: Cauchy--Schwarz, the Dirichlet fourth moments and $\E D_j^2=O(\delta_d)$ bound the error by $O(\delta_d^{3/2})$. The Taylor error of step $\langle1\rangle2$ is $o(\delta_d)$. These estimates also control the exceptional large dwells by higher Dirichlet moments.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ give (a) to (c).
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The whole section is a derivation by the report's author (label D, numerics N) and was not reviewed. The report states that the second Brownian bridge arises after the Ku\v{r}e\v{c}i\'c--Osborne field has been integrated out and has a different origin from the bridge of \nref{e-saddle}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The result measures rare transport well outside the clean front, far beyond the ballistic front, for Gaussian disorder only. The report states that the coefficient of the first finite-$d$ correction to $\Psi$ at fixed nonzero $\delta$ was not derived, and that the factorial domination and the column expansion deteriorate as $\delta_d\to\infty$. The limit (1) is an asymptotic statement along $d\to\infty$ with $\delta_d\to\delta$; it is not a statement at fixed $d$ (see the numerical remark).
+\end{remark}
+\begin{remark}
+\emph{Check.} Sampled numerics (finite-volume diagnostic, not a certified error estimate; files \texttt{scratch/tail.py}, \texttt{scratch/tail.out}, \texttt{scratch/extended.out}, \texttt{scratch/buffer.out}); parentheses are one sample standard error. The code propagates under a diagonal similarity $\ii^{-x}\ee^{\vartheta x}$, $\sinh\vartheta=d/(2Jt)$, subtracting the scalar growth $d$ in the dimensionless generator, and undoes the scaling analytically before reporting the one-sided probability divided by $\Lambda_d^2$ (a relative test far below ordinary underflow). At $\delta=0.04,0.15,0.4$ and $d=128$ it gave $0.7443(19)$, $0.3245(26)$, $0.04505(86)$ against the limits $0.74194$, $0.31352$, $0.03941$. At $\sigma=2.309$ (with $J=1$) and $\delta=0.4$, $\Psi=0.03941(3)$ and the one-sided ratios were $0.05043(103)$, $0.04505(86)$, $0.04296(72)$, $0.04076(38)$ at $d=64,128,256,512$. The formula omitting the transverse variance gives $0.0533$, above the $d=512$ result by more than $30$ sample standard errors. Clean outputs at $d=16,64,128$ agree with exact Bessel tails to $10^{-13}$. Enlarging both buffers at $d=64$, $\delta=0.4$ gave $0.05174(150)$ against $0.05043(103)$. The $d=256$, $\delta=0.008$ ratio was $0.94361(41)$, against $0.94282$ for (1) and $0.94135$ for its linearisation. The report calls this a finite-volume diagnostic, not a certified error estimate; the one-sided ratios at $\delta=0.4$ are above $\Psi$ at all four values of $d$.
+\end{remark}

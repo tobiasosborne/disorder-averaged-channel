@@ -1,0 +1,406 @@
+\nodehead{x-am-strong}{Strong-disorder occupation-time expansion, excursion laws and time windows}{draft}{\nref{in-ko}, dictionary}
+\units{physical units}
+\provenance{REGISTER \S3 rows AM-1 to AM-12; session manuscript \texttt{typeset/Anderson\_Model\_full.md} (sections 1 to 9 and the appendix; drafts \texttt{typeset/Polynomial\_Window.md}, \texttt{Dressed\_Window.md})}{not refereed}{none stated for any of the twelve rows}
+\begin{statement}
+\emph{Setting (all parts).} Let $G$ be a finite or countable simple undirected graph of degree at most $D<\infty$, $A$ its adjacency, $x$ the start vertex, $\deg x$ its degree. Let $(v_y)$ be independent standard real Gaussians and $H=c\,I-JA+\sigma\diag(v_y)$ with $c$ real, $J,\sigma>0$, $\hbar=1$, $U(t)=\ee^{-\ii tH}$, $P_{yx}(t)=\abs{U_{yx}(t)}^2$, $L_x(t)=1-P_{xx}(t)$. Put $h=J/\sigma$, $a=J\abs t$, $u=\sigma t$ (fixed $u$ and fixed $a$ are different limiting regimes). The Gaussian diagonal is self-adjoint on its multiplication domain and $\norm A\le D$, so the bounded-perturbation theorem defines $H$ on that domain even in infinite volume. On $\Z$: $D=\deg x=2$; on $\Z^2$: $D=\deg x=4$. By real symmetry $t\ge0$ may be assumed in proofs. Estimates on general graphs are uniform in the volume except for part (g), which is a fixed-volume statement, and part (j), which is a statement on a finite $N$-site graph. All $h$-dependent errors are in the order stated. The model differs from the benchmark's (uniform disorder) only through the Gaussian law; the register records ``GG'' (Gaussian, bounded-degree graphs) for all twelve rows.
+
+\emph{(a) Shared-disorder walk formula.} For a walk $\pi=(y_0,\dots,y_m)$ with nearest-neighbour steps, jump times $0<s_1<\dots<s_m<t$, $s_0=0$, $s_{m+1}=t$, its residence-time vector is $l_\pi=\sum_{j=0}^m(s_{j+1}-s_j)e_{y_j}$. A path for $U$ has sign $\epsilon=+1$, a conjugated path $\epsilon=-1$. Expand any product of $b$ matrix elements of $U$ and $\bar U$, all at the same time and in the same realisation, as a sum over $b$ walks $\pi_1,\dots,\pi_b$ with prescribed endpoints, of lengths $m_i$ and signs $\epsilon_i$. The integrand after averaging is
+\[
+\ee^{-\ii ct\sum_i\epsilon_i}\prod_{i=1}^b(\ii\epsilon_iJ)^{m_i}
+\exp\Bigl[-\frac{\sigma^2}{2}\Bigl\lVert\sum_{i}\epsilon_il_{\pi_i}\Bigr\rVert_2^2\Bigr], \tag{1}
+\]
+integrated over the product of the ordered time simplices (an empty time integral has mass one). Even on summing all permitted endpoints the absolute series is bounded by $\ee^{bDJt}$ when the starting vertices are fixed. Paths with matching occupations are undamped at any $\sigma$. The formula is the occupation-time form of the Kure\v{c}i\'c--Osborne bridge measure (\nref{in-ko}). [AM-1]
+
+\emph{(b) Bridge orders on $\Z$.} On $\Z$ put $X(t)=\ee^{\ii ct}\E\,U_{xx}(t)$ and $b_0=\sigma^2t^2/2$. Apply (1) with $b=1$ to a closed walk $\pi$ at $x$ and write $h_\pi=(\sigma^2/2)(t^2-\norm{l_\pi}^2)$, so that $\ee^{-\sigma^2\norm{l_\pi}^2/2}=\ee^{-b_0}\ee^{h_\pi}$. Replace $\ee^{-b_0}\ee^{h_\pi}$ by $\ee^{-b_0}\sum_{j=0}^{n_0}h_\pi^j/j!$ and call the resulting diagonal sum $X_{[n_0]}$. Then
+\[
+\abs{X-X_{[n_0]}}\le\ee^{2Jt}\Bigl(1-\ee^{-b_0}\sum_{j=0}^{n_0}b_0^j/j!\Bigr), \tag{2}
+\]
+and
+\[
+X_{[1]}=\ee^{-b_0}\Bigl[(1+b_0)\mathrm J_0(2Jt)-\frac{\sigma^2t}{4J}\sin(2Jt)\Bigr] \tag{3}
+\]
+($\mathrm J_0$ the Bessel function). This is the sign of Eq.~(37) and Supplement Eq.~(118) of Kure\v{c}i\'c and Osborne; the intervening positive expressions evaluate the magnitude of the subtracted contraction. At $n_0=1$ the bound (2) is at most $\ee^{2Jt}\sigma^4t^4/8$. The finite-order value can exceed $1$. [AM-2]
+
+\emph{(c) Gaussian rank estimate.} For integers $b,r\ge1$ let
+\[
+B_{b,r}(a,h)=\frac{(\sqrt{2\pi}\,bDh)^r}{\sqrt{r+1}}\,\ee^{bDa}. \tag{4}
+\]
+Suppose every walk in a product as in (a) starts at $x$. Restrict (1) to any family whose union visits at least $r+1$ vertices. The sum of its absolute values, integrated over time, is at most $B_{b,r}(a,h)$. Endpoint restrictions may be imposed or summed. [AM-3]
+
+\emph{(d) Excursion moments.} Put
+\[
+p_a(z)=\frac{\sin^2(a\sqrt{1+z^2})}{1+z^2},\qquad C_k(a)=\frac1{\sqrt\pi}\int_{\R}p_a(z)^k\,\dd z,\quad k=1,2,\dots \tag{5}
+\]
+(here $p_a(\cdot)$ is a function on the real line with a real argument, not the population $p_t(x)$ of the dictionary). The dimensionless half-gap $z=\sigma(v_y-v_x)/(2J)$ across an edge has density $h\ee^{-h^2z^2}/\sqrt\pi$. For every $a,h,k$,
+\[
+\Bigl\lvert\E L_x(t)^k-\frac{\deg x\,h}{\sqrt\pi}\int p_a(z)^k\ee^{-h^2z^2}\dd z\Bigr\rvert\le B_{2k,2}(a,h). \tag{6}
+\]
+Replacing the integral with its prefactor by $\deg x\,h\,C_k(a)$ costs at most $4\deg x\,h^2/\sqrt\pi$, uniformly in $a$ and $k$. For a specific neighbour $y$ the same estimates hold for $\E P_{yx}^k$ with $\deg x$ replaced by $1$ in the leading term and its flattening error. The sum of the mean probabilities beyond the nearest neighbours is at most $B_{2,2}$. [AM-4]
+
+\emph{(e) Rare-event law.} (i) For fixed $a>0$, on $(0,1]$ the measures $h^{-1}\Prob(L_x\in\dd q)$ converge vaguely, as $h\downarrow0$, to $\deg x/\sqrt\pi$ times the image of Lebesgue measure $\dd z$ under $p_a$, restricted to positive values. In particular for $0<\vartheta<1$,
+\[
+\lim_{h\downarrow0}h^{-1}\Prob(L_x>\vartheta)=\frac{\deg x}{\sqrt\pi}\,\bigl\lvert\{z:p_a(z)>\vartheta\}\bigr\rvert. \tag{7}
+\]
+(ii) In the joint limit $a\to\infty$, $h\,\ee^{2kDa}\to0$,
+\[
+h^{-1}\E L_x^k\longrightarrow\deg x\,\frac{\binom{2k}{k}}{4^k}\,\frac{\Gamma(k-\tfrac12)}{\Gamma(k)}. \tag{8}
+\]
+On the infinite chain the mean loss is asymptotic to $\sqrt\pi\,J/\sigma$, or $\sqrt\pi\,J/(2\sigma)$ per neighbour; on $\Z^2$ ($k=1$, $\deg x=4$) it is $2\sqrt\pi\,J/\sigma$ (the register's specialisation of (8), not a statement of the manuscript). (iii) For the site projectors $Q_x,Q_y$ and $B=U^\dagger Q_yU$, the unnormalised projector OTOC is $\Tr(Q_xBQ_xB)=P_{yx}^2$ and $\Tr([Q_x,B]^\dagger[Q_x,B])=2P_{yx}(1-P_{yx})$; thus (6) computes both on an adjacent pair (at infinite temperature on $N$ sites divide by $N$). An infinite-time plateau at a fixed disorder width is a different limit. [AM-5]
+
+\emph{(f) Typical samples.} Fix $K>0$ and let $0<a=a(h)\le h^{-K}$ with $a/h\to\infty$ as $h\downarrow0$. At a fixed vertex of any graph of the setting,
+\[
+\frac{L_x(t)}{h^2}\Longrightarrow Y_x=\sum_{y\sim x}\frac{4\sin^2(\Theta_y/2)}{(v_y-v_x)^2},\qquad
+\lim_{s\to\infty}\sqrt s\,\Prob(Y_x>s)=\frac{4\deg x}{\pi^{3/2}}, \tag{9}
+\]
+where $\Theta_y$ are independent uniform angles on $[0,2\pi]$, independent of the Gaussians, and the gaps in the denominators keep their correlations through $v_x$. The joint law of the individual neighbour probabilities divided by $h^2$ converges to the corresponding summands. For $\deg x>0$ the limit has infinite mean, so convergence in law cannot by itself give the coefficient in (6); the approximation in probability has no uniform integrability at this scale. [AM-6]
+
+\emph{(g) Infinite-time average first, in a fixed finite volume.} Fix a finite graph. For all $k\ge1$,
+\[
+\lim_{h\downarrow0}h^{-1}\,\E\Bigl[\lim_{T\to\infty}\frac1T\int_0^TL_x(t)^k\,\dd t\Bigr]
+=\deg x\,\frac{\binom{2k}{k}}{4^k}\,\frac{\Gamma(k-\tfrac12)}{\Gamma(k)}. \tag{10}
+\]
+The constants in the proof depend on the number of vertices; this is not a thermodynamic-limit statement. [AM-7]
+
+\emph{(h) Minimal interval on $\Z$.} Let $r=\abs{y-x}\ge1$, let $I$ be the $r+1$ sites between $x$ and $y$, indexed $0,\dots,r$ from $x$. For $\mathbf c\in\R^r$ let $K_I(\mathbf c)=\diag(0,c_1,\dots,c_r)-A_I$ ($A_I$ the adjacency of $I$) and $\Psi_{r,k}(a,\mathbf c)=\abs{\langle r\rvert\ee^{-\ii aK_I(\mathbf c)}\lvert0\rangle}^{2k}$. With $\Sigma_r=I_r+\mathbf 1\mathbf 1^{\mathsf T}$, $\gamma_r=(2\pi)^{-r/2}/\sqrt{r+1}$ and $\mathcal A_{r,k}(a)=\gamma_r\int_{\R^r}\Psi_{r,k}(a,\mathbf c)\,\dd\mathbf c$, for each integer $k\ge1$ on $\Z$:
+\[
+\Bigl\lvert\E P_{yx}^k-\gamma_rh^r\int\Psi_{r,k}(a,\mathbf c)\,\ee^{-h^2\mathbf c^{\mathsf T}\Sigma_r^{-1}\mathbf c/2}\,\dd\mathbf c\Bigr\rvert\le B_{2k,r+1}(a,h). \tag{11}
+\]
+At each fixed $a>0$, $0<\mathcal A_{r,k}(a)<\infty$ and
+\[
+\E P_{yx}^k=h^r\mathcal A_{r,k}(a)+o(h^r). \tag{12}
+\]
+The remainder in (11) is explicit; (12) does not give the same order of error after flattening the density in dimension $r$. On every bounded-degree graph, $\sum_{\dist(x,y)\ge r}\E P_{yx}\le B_{2,r}$. [AM-8]
+
+\emph{(i) Convergent strong-disorder expansion of the density of states.} Let $\nu_x$ be the averaged spectral measure of $(H-cI)/\sigma$ at $x$, $\hat\nu_x(q)=\int\ee^{-\ii qE}\dd\nu_x(E)$, and $\mathsf g_s(E)=(2\pi s)^{-1/2}\exp(-E^2/(2s))$ (a Gaussian of variance $s$). On $\Z^d$ this identifies with the density-of-states measure (translation invariance and growing boxes; the normalised expected trace of a fixed-time propagator tends to the one-site mean). Pick $\eta\ge0$, $\beta>0$ with
+\[
+\mathcal Q=\frac{Dh}{\beta}\exp\bigl((\eta+\beta)^2/2\bigr)<1,\qquad C=\sqrt{2/\pi}\,\exp\bigl((\eta+\beta)^2/2\bigr).
+\]
+Fourier inversion of the closed-walk series gives the continuous density $\varrho_x$ of $\nu_x$, with analytic extension to $\abs{\im E}<\eta$ when $\eta>0$. In the closed strip, deleting the terms of length $m\ge m_0$ costs at most
+\[
+C\sum_{m\ge m_0}\sqrt{m+1}\,\mathcal Q^m. \tag{13}
+\]
+For a bipartite graph (in particular $\Z^d$) only even lengths contribute, and
+\[
+\varrho_x(E)=\mathsf g_1(E)+\deg x\,h^2\int_0^1(1-s)\,\mathsf g''_{(1-s)^2+s^2}(E)\,\dd s+\mathcal R_4(E), \tag{14}
+\]
+where (13) applies with $m_0=4$. Thus $\norm{\mathcal R_4}_\infty=O_D(h^4)$ as $h\to0$, uniformly over the entire real scaled-energy line. For an explicit real-axis test one can take $\beta=1$, $\eta=0$ and $D\sqrt{\ee}\,h<1$. The error is absolute; it need not be small relative to the far Gaussian tails. [AM-9]
+
+\emph{(j) Spectral form factor.} On an $N$-site graph let $Z_N(t)=N^{-1}\Tr U(t)$ and $K_N(t)=\E\abs{Z_N(t)}^2$. Then
+\[
+0\le K_N(t)-\abs{\E Z_N(t)}^2\le\min(1,\sigma^2t^2/N). \tag{15}
+\]
+For finite $N$ and $\sigma>0$, $\lim_{T\to\infty}T^{-1}\int_0^TK_N(t)\,\dd t=1/N$. For $J=0$, $K_N(t)=N^{-1}+(1-N^{-1})\ee^{-\sigma^2t^2}$ exactly. [AM-10]
+
+\emph{(k) Local cutting.} Divide the Hamiltonian by $\abs J$; put $h=\abs J/\sigma$, $a=\abs{Jt}$, $\bar a=1+a$. Orient each edge $e=(i,j)$ arbitrarily; its dimensionless bare detuning is $\delta_e=(\sigma/\abs J)(v_i-v_j)$. The site fields are $\sigma v_i$ and every edge has hopping of modulus $\abs J\ne0$. Two models: (i) a single particle on a simple graph of bounded degree, at a specified vertex $x$, $Y=1-\abs{\langle x\rvert U\lvert x\rangle}^2$; (ii) the bulk of the nearest-neighbour chain with interaction $V\,n_jn_{j+1}$, $Z_x=2n_x-1$, $Y=1-2^{-L}\operatorname{tr}(Z_xU^*Z_xU)$ with the full infinite-temperature trace over $L$ sites, $v=V/(2\abs J)$ (here bare $v$ is this number; no potential appears without a site index). Let $\mathcal I$ be the set of edges meeting $x$, and $Y_e$ the loss with only the edge $e$ allowed to exchange particles locally (in model (ii) its two exterior occupations are frozen; they still participate in the trace and their diagonal interactions are retained); the isolated-bond observable has exactly the same random detuning as in the full model. All constants below are uniform in the volume and in the fields; they may depend on the degree bound, $\abs{V/J}$ and the integer $k\ge1$. For $0<h\bar a\le1$,
+\[
+\Bigl\lvert\E Y^k-\sum_{e\in\mathcal I}\E Y_e^k\Bigr\rvert\le C_k(h\bar a)^2\bigl[1+\log(1/(h\bar a))\bigr]^2. \tag{16}
+\]
+In particular the error is $o(h)$ uniformly on $0\le a\le h^{-\alpha}$ for every fixed $0\le\alpha<1/2$; this is a window in hopping units, not a bound uniform over all times. Moreover, with $u=\delta_e/2$ (density $(h/\sqrt\pi)\ee^{-h^2u^2}$), $f=p_a$ in model (i) and $f(u)=[p_a(u-v)+2p_a(u)+p_a(u+v)]/4$ in the bulk of model (ii), and $\zeta=\abs{\mathcal I}$,
+\[
+\E Y^k=\frac{\zeta h}{\sqrt\pi}\int_{\R}f(u)^k\,\dd u+O_k\Bigl(h^2+(h\bar a)^2\bigl[1+\log(1/(h\bar a))\bigr]^2\Bigr). \tag{17}
+\]
+The constants are not explicit. Only the local observable ($R=0$) is covered. [AM-11]
+
+\emph{(l) Dressed observable.} Energies in hopping units, $\phi_x=v_x/h$ (so $\phi_x\sim N(0,h^{-2})$), $v=V/(2\abs J)$, $\bar a=1+a$, $\mathcal L_h=1+\log(1/h)$ for $0<h\le1/2$. In the chain write $H=\mathsf D_0+\mathsf V+\mathfrak T$ with $\mathsf D_0=\sum_x\phi_xn_x$, $\mathsf V=2v\sum_xn_xn_{x+1}$ and $\mathfrak T=\sum_b\mathfrak T_b$ the nearest-neighbour hopping (unit modulus), $\delta_b=\phi_x-\phi_{x+1}$ for $b=(x,x+1)$; $Y$, $p_a$ and $f$ are as in part (k) and $g=f$, $I_k(a,v)=\int g^k\dd u$. \emph{Theorem:} uniformly in the chain length, for a marked bulk site, if $h\bar a\mathcal L_h\to0$ then
+\[
+\E Y^k=\frac{2h}{\sqrt\pi}I_k(a,v)+o(h).
+\]
+This covers $0\le a\le h^{-\alpha}$ for each fixed $\alpha<1$; more explicitly the additive error is at most $C_{k,v}\,h\sqrt{h\bar a\mathcal L_h}$, an absolute error. \emph{Corollary (Anderson graphs):} for a one-particle Hamiltonian on a simple graph of uniformly bounded degree with independent $N(0,h^{-2})$ site energies, unit nearest-neighbour hops and root $o$ of degree $\zeta$, $Y_{\mathrm A}=1-\abs{\langle o\rvert\ee^{-\ii aH}\lvert o\rangle}^2$ satisfies the same window and uniform error with leading term $\dfrac{\zeta h}{\sqrt\pi}\displaystyle\int p_a(u)^k\,\dd u$; the constants may depend on the degree bound and on $k$. The dressed projector $\mathsf Q_\ast=Z+\sum_i\mathsf p_i+\sum_{ij}\mathsf q_{ij}$ (see the proof) has $\norm{[H,\mathsf Q_\ast]}$ small off resonance. The proof also works at $v=0$; it does not control $a$ of order $h^{-1}$, where a typical second-order energy shift can accumulate a phase of order one. [AM-12]
+\end{statement}
+\begin{proof}
+\noindent\emph{Part (a).}
+\step{1}{1} Expand the hopping in the interaction picture of the static diagonal.
+\pf Between two hops a path at $y$ picks up $\ee^{-\ii(c+\sigma v_y)(s_{j+1}-s_j)}$. Their product is $\ee^{-\ii ct-\ii\sigma v\cdot l_\pi}$. The conjugate has the reversed signs. The time-ordered bounded perturbation expansion converges strongly with norm tail bounded by $\sum_{m>m_0}(DJt)^m/m!$.
+\step{1}{2} Multiply the expansions and average.
+\pf Each collection of walks uses a finite number of Gaussian variables. Their joint characteristic function equals the last exponential in (1). A path has at most $D^m$ choices and the time simplex has volume $t^m/m!$. The product of these majorants justifies expectation, endpoint sums, and rearrangements.
+\step{1}{3} Identify the Brownian-bridge measure.
+\pf On relative time $s\in[0,1]$, let $f_y(s)=\sum_i\epsilon_i\mathbf 1_{\{\pi_i(ts)=y\}}$, and $\mathsf B_y(s)=\mathsf B^0_y(s)-s\mathsf B^0_y(1)$ for independent Brownian motions $\mathsf B^0_y$. For the deterministic step function $f_y$, the bridge integral is a finite increment sum with variance $\int f_y^2-(\int f_y)^2$. Therefore the expectation of $\exp[-\tfrac12(\sigma t)^2\sum_y\int f_y^2+\sigma t\sum_y\int f_y\,\dd\mathsf B_y]$ equals the Gaussian in (1), since $t\int f_y=(\sum_i\epsilon_il_{\pi_i})_y$. This verifies the compensated bridge factors on each timed walk without an operator-valued stochastic integration convention.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (b).}
+\step{1}{1} The remainder is a Poisson tail.
+\pf All residence times are non-negative and sum to $t$, hence $0\le h_\pi\le b_0$. The scalar Taylor remainder after multiplication by $\ee^{-b_0}$ is bounded by its value at $h_\pi=b_0$. Apply part (a). The Poisson tail is at most $b_0^{n_0+1}/(n_0+1)!$ by the factorial moment bound.
+\step{1}{2} The constant part.
+\pf Fourier transformation on $\Z$ gives the free diagonal $k(t)=(2\pi)^{-1}\int_{-\pi}^{\pi}\ee^{2\ii Jt\cos q}\dd q=\mathrm J_0(2Jt)$. The constant part $1+b_0$ contributes $(1+b_0)k(t)$ inside the brackets.
+\step{1}{3} The term of first bridge order.
+\pf Insert two coincident-site indicators at ordered physical times. The identity $\norm{l_\pi}^2=2\int_{s_2<s_1}\mathbf 1_{\{\pi(s_1)=\pi(s_2)\}}\dd s_2\dd s_1$ makes the remaining term $-\sigma^2\int_0^t(t-v')k(v')k(t-v')\,\dd v'$ inside the brackets.
+\step{2}{1} Sum over the common site.
+\pf Sum over the common site of the two insertions. The middle free kernel is $k(v')$ and composition of the two outer kernels gives $k(t-v')$.
+\step{2}{2} Laplace transform.
+\pf Symmetry makes the integral $t(k*k)(t)/2$. The Laplace transform of $k$ is $(s^2+4J^2)^{-1/2}$ for $s>0$ by the defining angular integral. Its square is the transform of $\sin(2Jt)/(2J)$. Substitution gives (3).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (2) and (3).
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (c).}
+\step{1}{1} Select one jump variable per edge of a tree.
+\pf Choose $r$ traversed edges forming a connected tree on $r+1$ vertices; this is possible since every walk starts at $x$. Select one jump variable for each edge by a rule depending only on the discrete walks.
+\step{2}{1} The derivative of the occupation vector.
+\pf The derivative of $\epsilon l_\pi$ in jump time $s_j$ is $\epsilon(e_{y_{j-1}}-e_{y_j})$. Thus the signed occupation vector is $Ms+v'$ in the selected variables, where the $r$ columns of $M$ form an oriented tree incidence matrix up to signs.
+\step{2}{2} The determinant.
+\pf Every $r$-row minor obtained by deleting one of the $r+1$ tree rows has determinant $\pm1$, by orienting toward the deleted root and ordering remaining vertices by depth. Minors involving a zero row vanish. Cauchy--Binet gives $\det(M^{\mathsf T}M)=r+1$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The Gaussian integral over the selected variables.
+\pf Fix the other jump times and enlarge the selected integration domain to $\R^r$. Orthogonal projection onto the column space of $M$ and the elementary Gaussian integral bound the result by $(2\pi)^{r/2}/(\sigma^r\sqrt{r+1})$, uniformly in $v'$.
+\step{1}{3} The remaining simplex and the sum over lengths.
+\pf If the $i$-th walk supplies $r_i$ variables, the remaining ordered simplex has volume at most $t^{m_i-r_i}/(m_i-r_i)!$. Put $m=\sum m_i$ and $(m)_r=m!/(m-r)!$.
+\step{2}{1} Selection of slots.
+\pf $\prod_i(m_i)_{r_i}\le(m)_r$ since selecting ordered distinct slots within prescribed walks gives a subset of all ordered selections. Multiplying the remaining volume by the hopping and path-count bounds gives at most $(DJ)^mt^{m-r}(m)_r/\prod_im_i!$ times the Gaussian constant.
+\step{2}{2} Summation.
+\pf For total length $m$, $\sum_{\sum m_i=m}1/\prod_im_i!=b^m/m!$. Summing $m\ge r$ gives $(bDJ)^r\ee^{bDJt}$. This proves (4), including $t=0$ by continuity.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (d).}
+\step{1}{1} Expansion of $L_x^k$.
+\pf By unitarity $L_x=\sum_{y\ne x}P_{yx}$. Expand its $k$-th power and apply part (a) to $2k$ paths, pairing conjugates with equal endpoints. The expansion is absolutely summable.
+\step{1}{2} The two-site part and the remainder.
+\pf At least two sites are visited. With exactly two sites every path traverses the same edge $xy$, and every endpoint different from $x$ equals $y$. Summing all hopping orders on that edge recovers exactly the $k$-th power of the transition probability on the isolated two-site restriction. The remaining paths visit at least three vertices, so part (c) bounds their sum. The same argument applies to a prescribed neighbour. For endpoints farther away every pair of paths visits at least three vertices.
+\step{2}{1} The two-site transition probability.
+\pf Subtract the mean diagonal energy from the two-site matrix. The resulting traceless matrix squares to $J^2(1+z^2)I$. Exponentiation gives $p_a(z)$. Averaging its $k$-th power gives the integral in (6). Neighbouring gaps sharing $v_x$ are correlated. This calculation needs only the one-edge marginal, since all mixed-edge terms are in the remainder.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the preceding paragraph.
+\step{1}{3} Flattening.
+\pf Use $0\le p_a^k\le(1+z^2)^{-1}$ and $1-\ee^{-h^2z^2}\le\min(1,h^2z^2)$. Integrating separately over $\abs z\le1/h$ and its complement bounds the flattening integral by $4h$ before the prefactor.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (e).}
+\step{1}{1} Vague convergence and (7).
+\pf Define finite measures $\dd\mu_h(q)=h^{-1}q\,\dd\Prob(L_x\in\dd q)$ on $[0,1]$. Part (d) gives all their moments, including the total mass. The proposed limit weighted by $q$ has those moments and finite mass by (5). Polynomial approximation on $[0,1]$ implies weak convergence, hence vague convergence after division by $q$ on compact sets away from zero. The non-constant real analytic function $p_a$ has level sets of Lebesgue measure zero for $\vartheta>0$, and $p_a(z)\to0$ at infinity. The boundary criterion gives (7).
+\step{1}{2} The joint limit (8).
+\pf In (5) expand $\sin^{2k}w$ into its finite cosine series with constant coefficient $\binom{2k}{k}/4^k$. For non-zero harmonics, changing variable from $z>0$ to $s=\sqrt{1+z^2}$ gives the Fourier transform of an integrable density on $[1,\infty)$, which vanishes at infinity. The remaining integral is $\int_{\R}(1+z^2)^{-k}\dd z=\sqrt\pi\,\Gamma(k-\tfrac12)/\Gamma(k)$. Divide (6) by $h$ and apply the assumed scale condition.
+\step{1}{3} The projector OTOC.
+\pf Since $Q_xBQ_x=P_{yx}Q_x$, the OTOC is $P_{yx}^2$. Expanding the norm square of the commutator and using $Q_x^2=Q_x$, $B^2=B$ completes the trace calculation.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (f).}
+\step{1}{1} Quasimodes. Build finite-support quasimodes to any fixed order $n_1>K+1$.
+\pf Work in units of $\sigma$, writing $H_h=\diag(v)+hS$ with $S=-A$ and dimensionless evolution time $u=a/h$. For each $j\in\{x\}\cup\{y:y\sim x\}$ set $v_{j,0}=e_j$, $b_{j,0}=v_j$. Seek $v_j=\sum_{n=0}^{n_1}h^nv_{j,n}$ and $b_j=\sum_{n=0}^{n_1}h^nb_{j,n}$ with $(v_{j,n})_j=0$ for $n>0$.
+\step{2}{1} The recursion.
+\pf For $1\le n\le n_1$ use the explicit recursion $b_{j,n}=(Sv_{j,n-1})_j$ and, for $\ell\ne j$,
+\[
+(v_{j,n})_\ell=\frac{(Sv_{j,n-1})_\ell-\sum_{p'=1}^nb_{j,p'}(v_{j,n-p'})_\ell}{v_j-v_\ell}.
+\]
+Define the coefficient to be zero outside the radius-$n$ ball. All denominators needed are non-zero almost surely since there are finitely many distinct variables involved. Induction shows the indicated support and cancellation of all coefficients through order $n_1$ in $(H_h-b_j)v_j$. Thus $\norm{(H_h-b_j)v_j}\le C_\omega h^{n_1+1}$ for $0<h\le1$, with finite realisation-dependent $C_\omega$. The coefficients are smooth functions of the finitely many Gaussian variables on the open set excluding those coincidences. This construction needs no spectral gap to energies elsewhere on the infinite graph.
+\step{2}{2} The evolved vector.
+\pf Duhamel gives $\norm{\ee^{-\ii uH_h}v_j-\ee^{-\ii ub_j}v_j}\le C_\omega ah^{n_1}$. Since $w_y=(v_{x,1})_y=S_{yx}/(v_x-v_y)$ on neighbours and vanishes elsewhere, $e_x=v_x-h\sum_{y\sim x}w_yv_y+O_\omega(h^2)$ in norm. Evolve this expression and project orthogonally to $e_x$. The result is $h\sum_{y\sim x}w_y(\ee^{-\ii ub_x}-\ee^{-\ii ub_y})e_y+O_\omega(h^2+ah^{n_1})$ in norm. After division by $h$ the error vanishes almost surely under the time hypothesis. The sum of the leading amplitudes divided by $h$ has bounded norm for each fixed realisation.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} Joint convergence of the Gaussians and of the angles.
+\pf The Gaussian variables and the angles $u(b_y-b_x)$ modulo $2\pi$ converge jointly in law to the same variables and independent uniform angles.
+\step{2}{1} Equidistribution.
+\pf For each non-zero integer vector $m=(m_y)$, write $\phi_h=\sum_ym_y(b_y-b_x)$. On compact subsets away from the finite coincidences this converges in $C^2$ to the linear function $\sum_ym_y(v_y-v_x)$. Pick $y$ with $m_y\ne0$. The derivative in $v_y$ is bounded away from zero there for small $h$. For any smooth test of the finitely many fields supported in such a compact set, integration by parts in $v_y$ bounds its Gaussian-weighted integral against $\ee^{\ii u\phi_h}$ by $C/u\to0$. Removing the cutoff and approximating bounded continuous tests in Gaussian $L^1$ is valid since the coincidence sets have measure zero. Trigonometric polynomial approximation on the angle torus proves the joint convergence.
+\step{2}{2} The limit law.
+\pf Apply this convergence to the continuous amplitude formula away from the zero-gap sets, which have probability zero. The squared norm is the sum of the squared neighbour amplitudes. The vanishing error from step $\langle1\rangle1$ gives (9) and the joint neighbour statement.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} The tail coefficient.
+\pf For one summand, its gap is $N(0,2)$ with density at zero $1/(2\sqrt\pi)$. Conditional on its angle, exceeding $s$ requires a gap of absolute value below $2\abs{\sin(\Theta/2)}/\sqrt s$. Density continuity and $\E\abs{\sin(\Theta/2)}=2/\pi$ give tail coefficient $4/\pi^{3/2}$.
+\step{2}{1} Several neighbours.
+\pf For two different neighbours, the joint gap vector has non-singular covariance with diagonals two and off-diagonal one. Its bounded density implies that two summands both exceeding $\delta's$ has probability $O_{\delta'}(s^{-1})$. For $\deg x\ge2$ and $0<\delta'<1$, if the sum exceeds $s$ but its maximum is at most $(1-\delta')s$, then at least two summands exceed $\delta's/\deg x$ (one may replace the strict bounds by non-strict bounds). A union bound and the single-term tail sandwich the coefficient between $4\deg x/\pi^{3/2}$ and $4\deg x/(\pi^{3/2}\sqrt{1-\delta'})$. Let $\delta'\downarrow0$. For $\deg x=0,1$ the result follows directly.
+\qedstep{2}
+\pf Step $\langle2\rangle1$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (g).}
+\step{1}{1} A deterministic bound away from resonances.
+\pf The inner mean exists since in finite dimension $L_x^k$ is a finite sum of exponentials. Work with $H_h=\diag(v)-hA$ in units of $\sigma$. Write $\gamma_\ast=\min_{y\ne x}\abs{v_y-v_x}$. A graph with one vertex is immediate. Fix $\Xi>4D$.
+\step{2}{1} The projection.
+\pf On $\gamma_\ast>\Xi h$, the circle centred at $v_x$ of radius $\gamma_\ast/2$ separates a rank-one spectral projection $\mathcal P$ of $H_h$ with $\norm{\mathcal P-Q_x}\le4Dh/\gamma_\ast$. Indeed, on the circle the unperturbed resolvent norm is at most $2/\gamma_\ast$ and the perturbed one at most $4/\gamma_\ast$. Integrating the resolvent identity gives the bound and continuity along the perturbation preserves rank. Since $\mathcal P$ commutes with the dynamics, $\norm{(1-Q_x)U(t)e_x}\le2\norm{\mathcal P-Q_x}$. Thus $L_x^k\le L_x\le64D^2h^2/\gamma_\ast^2$ for every time.
+\step{2}{2} The contribution of the far event.
+\pf The law of $\gamma_\ast$ on the positive half-line is dominated by the sum of the laws of $\abs{v_y-v_x}$, whose densities are bounded by $1/\sqrt\pi$. Consequently the contribution of $\gamma_\ast>\Xi h$, divided by $h$, is $O_N(D^2/\Xi)$ uniformly in time ($N$ the number of vertices). Two distinct gaps within $\Xi h$ have probability $O_N(\Xi^2h^2)$ by bounded two-gap densities. Thus at fixed $\Xi$ only the sum of single near-gap events contributes in the limit.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The near event: a single doublet.
+\pf On $\abs{v_y-v_x}\le\Xi h$ change variable $v_y=v_x+hz$, $\abs z\le\Xi$. For fixed other fields, exclude the null set where some other energy equals $v_x$. The limiting diagonal matrix has an isolated doublet on $\{x,y\}$.
+\step{2}{1} The eigenvectors.
+\pf Write $\mathcal P_0=Q_x+Q_y$. At fixed $z$ the perturbation of that limiting matrix is $h(zQ_y-A)$. Its isolated rank-two spectral projection tends to $\mathcal P_0$ by the same circle argument. On the doublet the first-order matrix is $\mathsf m_1=\mathcal P_0(zQ_y-A)\mathcal P_0$. To see that the two eigenvectors converge up to phases to its eigenvectors when its eigenvalues differ, take normalised eigenvectors along any subsequence. Their components outside $\mathcal P_0$ are $O(h)$, their eigenvalue shifts divided by $h$ are bounded by Weyl's inequality, and projection of the eigenvalue equation gives $\mathsf m_1\psi=\lambda\psi$ for any limiting pair. The two orthogonal limits exhaust the simple eigenspaces. For adjacent $x,y$ this matrix has gap $\sqrt{z^2+4}$. For non-adjacent $x,y$ it is diagonal with distinct entries whenever $z\ne0$, enough almost everywhere.
+\step{2}{2} The loss on the doublet.
+\pf Let $p_\pm$ be the exact squared overlaps of $e_x$ with the two eigenvectors and $\lambda_\pm$ their exact eigenvalues. All other squared overlaps sum to $o(1)$. Uniformly for all times, $L_x(t)$ differs by $o(1)$ from $4p_+p_-\sin^2((\lambda_+-\lambda_-)\sigma t/2)$, by the spectral expansion of $U_{xx}$. Raising to fixed power $k$ preserves this error. The time mean of $\sin^{2k}$ at any non-zero frequency is $\binom{2k}{k}/4^k$. For adjacent $x,y$, $4p_+p_-\to4/(z^2+4)$ by the two-site diagonalisation. For non-adjacent $x,y$ the product tends to zero for almost every $z$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} The density and the limit.
+\pf After division by $h$, the change of variable gives the product of Gaussian densities $\rho(v_x)\rho(v_x+hz)$ for this pair; the remaining independent densities integrate to one. Dominated convergence on bounded $z$ applies since $\rho$ is bounded and $\rho(v_x)$ integrable. The $v_x$ integral tends to $\int\rho^2=1/(2\sqrt\pi)$. Sum the $\deg x$ contributing neighbours, let $\Xi\to\infty$ using step $\langle2\rangle2$ of step $\langle1\rangle1$, and substitute $z=2s$. The integral of $(1+s^2)^{-k}$ gives (10) by the beta integral of part (e). The constants controlling distant and double gaps depend on $N$, preventing a thermodynamic conclusion from this proof.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (h).}
+\step{1}{1} Identification of the leading part.
+\pf Each walk from $x$ to $y$ visits all of $I$. If the union visits precisely $r+1$ sites it lies in $I$, so this part of (1) is the exact averaged isolated interval moment. All other terms visit at least $r+2$ sites. Part (c) proves (11), since subtracting the first diagonal energy yields $c_j=\sigma(v_j-v_0)/J$ with covariance $h^{-2}\Sigma_r$ and $\det\Sigma_r=r+1$. The last assertion follows directly from distance and part (c).
+\step{1}{2} The order of the remainder and (12).
+\pf On the isolated graph $I$, every path contributing to the endpoint probability also visits at least $r+1$ sites. Part (c) therefore bounds the entire positive isolated expectation by $B_{2k,r}$. Divide by $h^r$ and send $h$ down to zero. Monotone convergence bounds the flat integral by a finite constant. Equation (11), divided by $h^r$, gives (12).
+\step{1}{3} Strict positivity of $\mathcal A_{r,k}(a)$.
+\pf It suffices to find one $\mathbf c$ with non-zero amplitude, as finite matrix exponentials are continuous.
+\step{2}{1} Large linear detunings.
+\pf Take $c_j=Lj$ and let $L$ tend to infinity. The eigenvalues $\lambda_j$ of $K_I$ satisfy $\lambda_j=Lj+O(L^{-1})$. Indeed, dividing by $L$ perturbs the diagonal matrix with simple eigenvalues $j$ by $-A_I/L$. The roots are analytic near zero perturbation by the implicit function theorem for the characteristic polynomial, and their linear coefficients are the zero diagonal entries of $-A_I$ (differentiate the simple-eigenvalue equation).
+\step{2}{2} The endpoint entry.
+\pf By polynomial interpolation of the exponential on the distinct eigenvalues, its endpoint entry is $(-1)^r\sum_{j=0}^r\ee^{-\ii a\lambda_j}/\prod_{\ell'\ne j}(\lambda_j-\lambda_{\ell'})$. Indeed lower powers have zero endpoint entry and $(K_I^r)_{r0}=(-1)^r$ because the shortest path is unique. Multiplying by $L^r$, the expression equals $(-1)^r(\ee^{-\ii aL}-1)^r/r!+O_{a,r}(L^{-1})$ by the binomial identity. Choose $L=(2m+1)\pi/a$. The leading magnitude is $2^r/r!$, giving the required non-zero amplitude.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (i).}
+\step{1}{1} The size of a length-$m$ term.
+\pf For a walk of length $m$ the residence fractions on relative time $[0,1]$ sum to one on at most $m+1$ sites. Cauchy--Schwarz bounds the sum of their squares below by $1/(m+1)$. The absolute length-$m$ contribution to $\hat\nu_x(q)$ is therefore at most $(Dh\abs q)^m\ee^{-q^2/(2(m+1))}/m!$.
+\step{1}{2} Inversion and (13).
+\pf Fourier inversion at complex $E$ costs $\ee^{\eta\abs q}/(2\pi)$. Since $\abs q^m/m!\le\ee^{\beta\abs q}\beta^{-m}$, completing the square yields $\frac1{2\pi}\int_{\R}\ee^{(\eta+\beta)\abs q-q^2/(2(m+1))}\dd q\le\sqrt{2(m+1)/\pi}\,\ee^{(m+1)(\eta+\beta)^2/2}$. Summing establishes absolute inversion and the error (13). Integrable Fourier transform gives the continuous density, and each summand is entire by Gaussian integrability. Local uniform convergence proves analyticity.
+\step{1}{3} The length-two term.
+\pf For length two a closed walk is $x,y,x$ with $y$ a neighbour. If $s$ is the fraction spent at $y$, the other two pieces sum to $1-s$ and the simplex measure becomes $(1-s)\,\dd s$. The scaled Fourier coefficient is $-\deg x\,h^2q^2\int_0^1(1-s)\ee^{-q^2[(1-s)^2+s^2]/2}\dd s$. Fourier inversion gives (14). Bipartiteness excludes odd closed walks.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (j).}
+\step{1}{1} The connected part is a variance.
+\pf The difference in (15) is a variance. Differentiating the exponential by Duhamel and using cyclicity gives $\partial_{v_j}Z_N=-\ii\sigma t\,U_{jj}(t)/N$. The Gaussian Poincar\'e inequality now bounds the variance by $\sigma^2t^2/N$, since $\abs{U_{jj}}\le1$. Also $\abs{Z_N}\le1$.
+\step{2}{1} The Poincar\'e inequality in the Hermite basis.
+\pf For a complex function of independent standard Gaussians expand in the normalised multivariate Hermite basis. The variance is the sum of squared coefficients of positive degree. The mean squared gradient is that sum with each summand multiplied by its degree, by Hermite differentiation. Polynomial closure gives the inequality for the bounded smooth trace with square-integrable gradient here.
+\qedstep{1}
+\pf Step $\langle2\rangle1$ and the preceding estimates.
+\step{1}{2} Simple spectrum.
+\pf The finite spectrum is simple almost surely. The discriminant of the characteristic polynomial is a polynomial in the diagonals. It is non-zero for one choice with diagonal gaps bigger than $2DJ$, since the disjoint Weyl intervals each contain one eigenvalue. Its zero set has Lebesgue measure zero under the Gaussian law.
+\step{1}{3} The Ces\`aro limit and $J=0$.
+\pf In $N^{-2}\sum_{j,k}\ee^{\ii t(E_k-E_j)}$, the Ces\`aro average of each off-diagonal term vanishes for a simple spectrum. The diagonal terms sum to $1/N$. Bounded convergence passes through expectation. For $J=0$ each distinct pair of independent diagonal energies has averaged phase $\ee^{-\sigma^2t^2}$, giving the last formula.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (k): proof of the cutting estimate.}
+\step{1}{1} Deleting one hopping edge $e$ changes the full unitary in operator norm by at most $C\,m_e$, where $m_e=\min\{1,\bar a/\abs{\delta_e}\}$ (set $m_e=1$ at $\delta_e=0$), also after any subset of other hopping edges has been deleted.
+\step{2}{1} The rotation generator.
+\pf Write the remaining Hamiltonian as $H=F+\mathsf B$, with $F$ the site fields. Write the hopping term as $K_e=\mathsf a_e+\mathsf a_e^*$, choosing its oriented partial isometry (including its phase) so that $[F,\mathsf a_e]=\delta_e\mathsf a_e$. If $\delta_e\ne0$, set $S_e=(\mathsf a_e-\mathsf a_e^*)/\delta_e$. Then $S_e^*=-S_e$, $[S_e,F]=-K_e$, and $\norm{S_e}\le2/\abs{\delta_e}$.
+\step{2}{2} The conjugated Hamiltonian.
+\pf Only boundedly many terms of $\mathsf B$ meet $e$; all other terms commute with $S_e$. Hence $\norm{[S_e,\mathsf B]}+\norm{[S_e,K_e]}\le C/\abs{\delta_e}$. The same statement holds on one-particle graphs and for the even fermionic terms on the chain. For $\mathcal R_e=\ee^{S_e}H\ee^{-S_e}-(H-K_e)$, integrate the conjugation derivative from zero to one. The field part of $\mathcal R_e$ is $K_e-\int_0^1\ee^{sS_e}K_e\ee^{-sS_e}\,\dd s$, of norm at most $\norm{[S_e,K_e]}/2$. The remaining term has norm at most $\norm{[S_e,\mathsf B]}$.
+\step{2}{3} Duhamel.
+\pf Duhamel's formula for two unitary evolutions gives a propagator difference at most $a\norm{\mathcal R_e}$ in the rotated basis. Undoing the rotation costs at most $2\norm{\ee^{S_e}-1}\le2\norm{S_e}$. Taking the smaller of this estimate and the trivial bound $2$ proves the assertion, including $\delta_e=0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Deleting a set $\mathcal D$ of edges costs at most $C\sum_{b'\in\mathcal D}m_{b'}$.
+\pf Apply step $\langle1\rangle1$ successively and use the triangle inequality. The constant in each step is independent of the deletions.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (k): proof of (16).}
+\step{1}{1} The square root $\mathsf a(U)=\sqrt Y$ is non-negative, bounded, and Lipschitz in $U$ with volume-independent constant.
+\pf For the particle, $\mathsf a(U)=\norm{(1-\lvert x\rangle\langle x\rvert)U\lvert x\rangle}$. For the spin, $\mathsf a(U)=\norm{[Z_x,U]}_{2,\mathrm{tr}}/\sqrt2$, where $\norm{A'}_{2,\mathrm{tr}}^2=2^{-L}\operatorname{tr}(A'^*A')$. Expand the square and use $Z_x^2=1$ and unitarity. The trace of the product of the two Hermitian spins is real by cyclicity. The triangle inequality gives Lipschitz constants $1$ and $\sqrt2$, respectively.
+\step{1}{2} Choose the edge of smallest detuning.
+\pf Choose $e\in\mathcal I$ of smallest $\abs{\delta_e}$, breaking ties deterministically. Write $\mathsf a_e'=\sqrt{Y_e}$. Then $\mathsf a(U)+\mathsf a_e'\le Cm_e$ and $\abs{\mathsf a(U)-\mathsf a_e'}\le C\sum_{b'\in\mathcal D(e)}m_{b'}$, where $\mathcal D(e)$ is a bounded set disjoint from $\{e\}$.
+\step{2}{1} The sum.
+\pf Deleting all edges in $\mathcal I$ gives zero loss, since $\lvert x\rangle$ is then an eigenvector or $Z_x$ commutes with the Hamiltonian. By the cutting estimate and Lipschitz continuity, $\mathsf a(U)\le C\sum_{b'\in\mathcal I}m_{b'}\le C\abs{\mathcal I}m_e$. Deleting $e$ in the isolated-bond experiment likewise gives $\mathsf a_e'\le Cm_e$. If $\mathcal I$ is empty the theorem holds identically.
+\step{2}{2} The difference.
+\pf In the particle case take $\mathcal D(e)$ to consist of every other edge touching either endpoint of $e$. In the spin case, for $e=(i,i+1)$ delete the hopping on $(i-2,i-1),(i-1,i),(i+1,i+2),(i+2,i+3)$ when present. Both exterior occupation operators are then conserved. On fixing their values, the dimer and distant regions evolve independently up to scalar terms, so that the local full trace gives precisely $Y_e$. The analogous statement for the particle follows from its invariant two-site subspace. Apply the cutting estimate to these deletions.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Pointwise bound on $Y^k-\sum_{b'\in\mathcal I}Y_{b'}^k$.
+\pf Pointwise, relative to the selected edge, the difference between $Y^k$ and $\sum_{b'\in\mathcal I}Y_{b'}^k$ is bounded in absolute value by a sum of $C_km_{b'}m_{c'}$ over a fixed bounded set of pairs of \emph{distinct} edges, independently of the choice of $e$.
+\step{2}{1} Factorisation.
+\pf Since $\mathsf a(U)$ and $\mathsf a_e'$ are bounded, factorising the difference of their $2k$-th powers gives $\abs{Y^k-Y_e^k}\le C_k(\mathsf a(U)+\mathsf a_e')\abs{\mathsf a(U)-\mathsf a_e'}$. Apply step $\langle1\rangle2$. For every omitted $b'\in\mathcal I$, $Y_{b'}^k\le C_km_{b'}^2\le C_km_em_{b'}$. Take the union of the possible pairs over all choices of $e$. The number of pairs depends only on the degree. This step uses the factor $\mathsf a(U)+\mathsf a_e'$; estimating the difference of the two moments by a first power of the unitary error alone loses a disorder factor.
+\qedstep{2}
+\pf Step $\langle2\rangle1$.
+\step{1}{4} For two distinct edges of a simple graph and $0<h\bar a\le1$, $\E[m_{b'}m_{c'}]\le C(h\bar a)^2[1+\log(1/(h\bar a))]^2$.
+\step{2}{1} The Gaussian integral.
+\pf The centred Gaussian vector $(h\delta_{b'},h\delta_{c'})$ has variances $2$ and covariance $0$ or $\pm1$ according to whether the edges meet. The joint density is bounded by $C\exp[-c(s^2+u'^2)]$ with absolute positive constants. Thus the expectation is at most a constant times the square of $\int_{\R}\ee^{-cs^2}\min(1,h\bar a/\abs s)\,\dd s$. Split the integral at $\abs s=h\bar a$ and $\abs s=1$ to obtain the bound.
+\qedstep{2}
+\pf Step $\langle2\rangle1$.
+\step{1}{5} Conclusion.
+\pf Take expectations in step $\langle1\rangle3$ and insert step $\langle1\rangle4$. Dividing the bound by $h$ gives a quantity tending to zero uniformly in the stated time window. All bounds hold in every finite volume with the prescribed local geometry. Passing to the infinite-volume local observable at fixed parameters preserves them, by bounded convergence and the local thermodynamic limit. For the particle this limit also follows by a hopping expansion with bounded hopping in the interaction picture of $F$. For the spin chain a nearest-neighbour locality estimate after removing the site fields applies.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (k): proof of (17).}
+\step{1}{1} The isolated edge.
+\pf The transition matrix on the singly occupied dimer, up to a scalar and a choice of hopping phase, is the exponential of $u\sigma_z+\sigma_x$ (Pauli matrices). Squaring this matrix's generator gives $(1+u^2)I$ and evaluating its exponential gives $p_a$. For the spin, half the central configurations are flippable, and a flip changes the spin product from $+1$ to $-1$. The outside occupations shift $u$ by $-v,0,v$ with probabilities $1/4,1/2,1/4$. This proves $Y_e=f(u)$.
+\step{1}{2} The flattening.
+\pf Uniformly in time, $0\le f^k\le f\le C_v/(1+u^2)$. The error in replacing $\ee^{-h^2u^2}$ by one inside the integral, including its prefactor, is $O_v(h^2)$. Indeed $1-\ee^{-h^2u^2}\le\min(1,h^2u^2)$ and the two pieces at $\abs u=1/h$ have the required order. Substitution in (16) proves (17).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (l): proof of the theorem (chain).}
+\step{1}{1} Establish local estimates for deleting hops.
+\step{2}{1} The edge-deletion estimate.
+\pf Write $\Gamma_b=c_x^\dagger c_{x+1}$, $\mathfrak T_b=\Gamma_b+\Gamma_b^\dagger$, and $S_b=(\Gamma_b-\Gamma_b^\dagger)/\delta_b$ whenever $\delta_b\ne0$. Then $[\mathsf D_0,S_b]=\mathfrak T_b$. If $H'=H-\mathfrak T_b$, then $HS_b-S_bH'=\mathfrak T_b+[\mathsf V+\mathfrak T,S_b]+S_b\mathfrak T_b$. Only finitely many local terms occur in the commutator, so the norm of the last two terms is at most $C_v/\abs{\delta_b}$. Integration of the derivative of $\ee^{-\ii(a-s)H}S_b\ee^{-\ii sH'}$, followed by Duhamel's formula, gives $\norm{\ee^{-\ii aH}-\ee^{-\ii aH'}}\le C_v\min(1,\bar a/\abs{\delta_b})$. The same proof works with any subset of the other hopping terms present.
+\step{2}{2} Isolating a dimer.
+\pf To isolate an incident dimer, delete the bonds crossing the boundaries of that dimer and the outer incident bonds of its two spectator sites. There are at most four deleted bonds, none equal to the dimer bond. The spectators are conserved. Conditioning on their occupations splits the dimer and exterior Hamiltonians into commuting factors, giving exactly the singleton $Y_i=g(\delta_i/2)$ in the normalised trace. The memory difference is at most twice the unitary norm difference, and $x\mapsto x^k$ is Lipschitz on $[0,2]$. Thus the error in $Y^k$ on isolating dimer $i$ is bounded by $C_{k,v}\sum_{b\text{ deleted}}\min(1,\bar a/\abs{\delta_b})$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} Construct an almost conserved spin when the two incident gaps are large. Let $i$ range over the two incident bonds. Work on the event $G_\Delta=\{\min_i\abs{\delta_i}>\Delta\}$, with $\Delta\ge1+4\abs v$.
+\step{2}{1} The first-order dressing.
+\pf For $i=(x,x+1)$, $[\mathsf D_0+\mathsf V,\Gamma_i]=\Omega_i\Gamma_i$, where $\Omega_i=\delta_i+2v(n_{x-1}-n_{x+2})$ and a missing spectator occupation is taken as zero. Let $\varepsilon_i=1$ if $0$ is the left endpoint and $\varepsilon_i=-1$ if $0$ is the right endpoint. Since $[\mathfrak T_i,Z]=-2\varepsilon_i(\Gamma_i-\Gamma_i^\dagger)$, the Hermitian operator $\mathsf p_i=2\varepsilon_i\Omega_i^{-1}\mathfrak T_i$ satisfies $[\mathsf D_0+\mathsf V,\mathsf p_i]=-[\mathfrak T_i,Z]$. The inverse acts only on exterior spectator occupations, commutes with $\mathfrak T_i$, and has norm at most $2/\abs{\delta_i}$. Thus $[\mathfrak T_i,\mathsf p_i]=0$.
+\step{2}{2} The second-order dressing.
+\pf The remaining commutators $\mathsf c_{ij}=[\mathfrak T_j,\mathsf p_i]$ involve only $j\ne i$ at index distance at most $2$. Split each into at most four oriented commutators $\mathsf c_{ij}^{\sigma'\rho'}=[\Gamma_j^{\rho'},2\varepsilon_i\Omega_i^{-1}\Gamma_i^{\sigma'}]$, where $\Gamma^+=\Gamma$, $\Gamma^-=\Gamma^\dagger$, and the signs $\sigma',\rho'$ in frequencies have values $\pm1$. By the derivation property and commutation of $\mathsf D_0$ with $\Omega_i$, $[\mathsf D_0,\mathsf c_{ij}^{\sigma'\rho'}]=(\sigma'\delta_i+\rho'\delta_j)\mathsf c_{ij}^{\sigma'\rho'}$ and $\norm{\mathsf c_{ij}^{\sigma'\rho'}}\le8/\abs{\delta_i}$. All these non-constant Gaussian denominators are non-zero almost surely. Put $\mathsf q_{ij}=-\sum_{\sigma',\rho'}\mathsf c_{ij}^{\sigma'\rho'}/(\sigma'\delta_i+\rho'\delta_j)$. This operator is Hermitian: adjunction negates the commutator and negates the frequency of its oppositely oriented term. It has fixed bounded support and $[\mathsf D_0,\mathsf q_{ij}]=-\mathsf c_{ij}$.
+\step{2}{3} The bound (18).
+\pf Set $\mathsf Q_\ast=Z+\sum_i\mathsf p_i+\sum_{ij}\mathsf q_{ij}$. All first-order terms and the $\mathsf c_{ij}$ cancel. Only $[H,\mathsf Q_\ast]=\sum_{ij}[\mathsf V+\mathfrak T,\mathsf q_{ij}]$ remains. Each summand is bounded by $C_v\norm{\mathsf q_{ij}}$, because only a bounded number of terms overlap the support. The exact inequality $\norm{Z(a)-Z}\le2\norm{\mathsf Q_\ast-Z}+a\norm{[H,\mathsf Q_\ast]}$ now gives on $G_\Delta$
+\[
+\norm{Z(a)-Z}\le C_v\sum_i\frac1{\abs{\delta_i}}+C_v\bar a\sum_{i,j,\sigma',\rho'}\frac1{\abs{\delta_i}\,\abs{\sigma'\delta_i+\rho'\delta_j}}. \tag{18}
+\]
+No small-denominator truncation of $\mathsf q_{ij}$ is required in this pointwise inequality.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Average (18) on the far event.
+\step{2}{1} Conditional densities.
+\pf For $i\ne j$ the two gaps have variances $2h^{-2}$ and covariance of magnitude at most $h^{-2}$. Thus $\delta_j\mid\delta_i=x'$ has density bounded by $Ch$, uniformly in $x'$. The same holds for $y'=\sigma'\delta_i+\rho'\delta_j$ conditional on $\delta_i=x'$. For every $a'>0$, integrating the cap on the line gives $\E[\min(1,a'/\abs{y'})^2\mid x']\le Cha'$. The first term of (18) squared and integrated on $\abs{x'}>\Delta$ costs at most $Ch/\Delta$. For a product term in (18), use the displayed bound with $a'=\bar a/\abs{x'}$. Then integrate $x'$ on $\abs{x'}>\Delta\ge1$; splitting at $1/h$ gives $\E[\abs{x'}^{-1};\abs{x'}>\Delta]\le Ch\mathcal L_h$.
+\step{2}{2} The moment on the far event.
+\pf The trace identity $Y=\tfrac12\langle(Z(a)-Z)^2\rangle$, together with $Y\le2$, bounds $Y^k$ by a constant times the square of the norm in (18) capped at $1$. There is a bounded number of terms, and $\min(1,\sum u_j)^2\le N\sum\min(1,u_j)^2$ for $N$ non-negative summands. Step $\langle2\rangle1$ consequently shows $\E[Y^k;G_\Delta]\le C_{k,v}(h/\Delta+h^2\bar a\mathcal L_h)$. Each singleton has $Y_i^k\le C_v/(1+\delta_i^2)$, so both singleton contributions on this event cost at most $C_vh/\Delta$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Compare with the two singletons on the near event.
+\step{2}{1} The selected bond.
+\pf In $G_\Delta^c$, choose one incident bond $i$ with $\abs{\delta_i}\le\Delta$ by a fixed priority. Bound the error on its selection event by the error on $\abs{\delta_i}\le\Delta$. For every deleted $b'\ne i$ the conditional Gaussian bound, integration on $\abs{\delta_{b'}}\le1/h$ and the trivial tail bound give $\E[\min(1,\bar a/\abs{\delta_{b'}})\mid\delta_i=x']\le Gh\bar a\mathcal L_h$ for an absolute constant $G$, when $1\le\bar a\le1/h$. Also $\Prob(\abs{\delta_i}\le\Delta)\le Gh\Delta$. By step $\langle1\rangle1$ the error in the selected single-dimer comparison costs at most $Gh^2\Delta\bar a\mathcal L_h$.
+\step{2}{2} The unselected incident dimer.
+\pf The unselected incident dimer $j$ on the same event costs at most $Gh^2\Delta$, because its integrable envelope $C_v/(1+\delta_j^2)$ has conditional expectation at most $C_vh$. This includes configurations with both incident gaps small.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{5} Optimise and pass to the bulk.
+\pf Together these bounds give $\bigl\lvert\E Y^k-\sum_{i\text{ incident}}\E Y_i^k\bigr\rvert\le C_{k,v}[h/\Delta+h^2(\Delta+1)\bar a\mathcal L_h]$. Set $\Delta=(h\bar a\mathcal L_h)^{-1/2}$, which eventually exceeds $1+4\abs v$. The exact singletons differ from their flat-density leading coefficient by $O_v(h^2)$, absorbed in the stated bound. Every estimate is uniform over finite open chains; the factorial locality lemma of the chain (register row IC-3, whose proof does not use this node) gives the infinite-volume statement at each $h,a$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{proof}
+\noindent\emph{Part (l): proof of the corollary (Anderson graphs).}
+\step{1}{1} Reduction to the chain proof.
+\pf Use $Z=2\lvert o\rangle\langle o\rvert-1$, $\Gamma_i=\lvert x\rangle\langle y\rvert$, and $\mathsf V=0$. For rank-one projections, $\norm{Z(a)-Z}=2\sqrt{Y_{\mathrm A}}$: restrict to the span of $\lvert o\rangle$ and $\ee^{\ii aH}\lvert o\rangle$ and diagonalise their projection difference. The mean-value bound on the memory when deleting edges also follows directly from $\bigl\lvert\abs{U_{oo}}^2-\abs{U'_{oo}}^2\bigr\rvert\le2\norm{U-U'}$.
+\step{1}{2} The dressing terms.
+\pf Sum $\mathsf p_i$ over the $\zeta$ root edges and $\mathsf q_{ij}$ over overlapping edges. The matrix-unit commutators and bare frequency eigenoperator identities from the chain proof apply unchanged. Each term now has support on at most three vertices. The number of terms and the number of overlaps in every residual commutator are bounded using the degree bound. Distinct simple edges have the same two-gap covariance bound whether or not they share a vertex.
+\step{1}{3} Near event and infinite volume.
+\pf In the near event, select any root edge of gap at most $\Delta$ by priority and cut every other edge incident to its two endpoints. This leaves an isolated dimer with $Y_i=p_a(\delta_i/2)$. There are at most $2(\deg_{\max}-1)$ deleted edges. The other root dimers each have integrable envelopes. Apply the same far and near estimates and sum $\zeta$ identical single-edge densities. For an infinite bounded-degree graph the adjacency operator is bounded and the diagonal random operator is self-adjoint on its multiplication domain. Finite-ball dynamics converge on the root vector: expand in the diagonal interaction picture, where the hopping norm is bounded by the degree bound, and retain words of order less than the graph distance to the boundary. The remaining exponential-series tail tends to zero at fixed time.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Grades of the register (its own definitions): P means a proof written out in a session manuscript (hierarchical steps), produced by AI agents in that session, not independently checked by the register's author unless also marked A or N. All twelve rows AM-1 to AM-12 have grade P and no other check (``none stated''); the register's two arithmetic statements (below) carry no grade. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). The proofs above are transcribed from the manuscript with its steps unchanged except for the renamings of \texttt{consolidation/rename/x.md}; AM-11 and AM-12 are stated in the manuscript for both the single particle and the interacting chain and are transcribed as such. The register records that the constants in AM-11 and AM-12 are not explicit, and that every error bound grows like $\ee^{bDa}$ or holds only on a window $a\ll1/h$: nothing here is uniform in time, and the manuscript says that the factor $\ee^{bDa}$ ``precludes an all-time deduction''.
+\end{remark}
+\begin{remark}
+\emph{Register arithmetic, Z$^2$ specialisations (grade none).} (i) For (d) on $\Z^2$ ($D=4$, $J=1$): $B_{2,2}=(8\sqrt{2\pi}\,h)^2\ee^{8a}/\sqrt3$ exceeds $1$ for every $\sigma<15$ even as $a\to0$ (the register's arithmetic), so the bound is empty for all benchmark strengths. (ii) For (e): on $\Z^2$ the leading mean loss is $2\sqrt\pi/\sigma=3.54/\sigma$ (with $J=1$), not small for $\sigma\le4.6$. (iii) For (h): the register's own specialisation is the escape ceiling $P_{\mathrm{esc}}(t;R)\le B_{2,R+1}=(8\sqrt{2\pi}\,h)^{R+1}\ee^{8t}/\sqrt{R+2}$ on $\Z^2$ ($J=1$), non-trivial only for $\sigma\gtrsim15$--$20$ and short $t$; the register suggests comparing it with the benchmark runs before use. These are the register author's arithmetic, not a statement of the manuscript.
+\end{remark}
+\begin{remark}
+\emph{Scope of the rows.} The register's judgments: (a) occupation-time form of the user's stochastic integral; the same formula as the benchmark's M29 (its ``path influence''); paths with matching occupations are undamped at any $\sigma$, ``this is where localisation has to come from''. (b) Confirms the reading of the paper's equations (an open follow-up of the first session); the finite-order value can exceed $1$. (c) The engine of the section: each extra visited site costs one power of $h$; the factor $\ee^{bDa}$ is the price of summing absolute values. (d) Resonant pairs carry the whole $O(h)$ loss at fixed $a$. (f) The mean (order $h$) and the typical value (order $h^2$) are carried by different samples; relevant to variance reduction. (g) Explicitly not a thermodynamic-limit statement. (i) Density of states only, not the escape problem. (j) A side result: the paper's Fig.~2 observable. (k) The first bound with polynomial, not exponential, time dependence; local observable only. (l) The technique closest to a local-integral-of-motion argument; fails at $a\sim1/h$, where second-order energy shifts dephase.
+\end{remark}
+\begin{remark}
+\emph{Hidden dependency on the chain node.} The infinite-volume step of part (l) (step $\langle1\rangle5$ of the proof for the chain) uses the factorial locality lemma of the random-field chain, which is held in \nref{x-ic-xxz} (register row IC-3), and \nref{x-ic-xxz} in turn depends on this node. The node graph therefore omits this dependency: this node cites the lemma by register row and not by node id, so that the graph stays acyclic. The proofs are not circular, because the proof of the lemma uses neither this node nor any result of it. The finite-volume estimates of part (l) do not use the lemma. The manuscript's step $\langle1\rangle5$ of the proof of (16) also appeals to ``a nearest-neighbour locality estimate'' for the infinite-volume spin chain; this is presumably the same lemma, but the manuscript does not say so, and the transcriber has not identified it.
+\end{remark}
+\begin{remark}
+\emph{Not transcribed.} The manuscript also contains (i) the rare-event distribution (P4) for the models of part (k), proved by the same moment argument as (7); (ii) section 9, a comparison with the literature (resonant-pair and cluster methods, all-time localisation, density of states, spectral statistics, weak disorder), which makes no claim of this node; (iii) the variant of the cutting argument in the chain section of \nref{x-ic-xxz}. Neither (i) nor (iii) has a register row of its own. The manuscript also contains: (iv) in section 3, the statement that the normalised averaged trace on rings tends to $\ee^{-\ii ct}X(t)$ (a closed walk of length $m<N$ on the $N$-ring lifts to $\Z$, tails at most $2\sum_{m\ge N}(2Jt)^m/m!$), and the remark that the factor $\ee^{-b_0}$ in (3) alone gives no uniform relative control when $\sigma t$ grows; (v) after (8), the remark that $a=o(\log(1/h))$ allows (8) at each fixed moment order; (vi) in (f), the sentence that the hypothesis includes every fixed non-zero hopping time and arbitrary fixed polynomial powers of $\sigma/J$; (vii) in (i), the relation of the physical density to $\varrho_x$ and the check that the correction in (14) integrates to zero with second moment $\deg x\,h^2$; (viii) the closing remark on cutoffs and frequency denominators (the threshold $\Delta$ belongs only to the large-time estimate of part (l)); (ix) in the appendix, the window in physical units $\abs t\le\abs J^{-1}(\sigma/\abs J)^\alpha$, $\alpha<1/2$.
+\end{remark}
+\begin{remark}
+\emph{Sampled evidence.} None. The statements of this node are analytic; no number in the register rows AM-1 to AM-12 was obtained by sampling.
+\end{remark}

@@ -1,0 +1,78 @@
+\nodehead{s-series}{Plateau as atomic weight and the signed site-set series}{accepted}{\nref{in-rage}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT2, section 1 steps 1--4 with displays (1), (2); section 2 steps 1--3 with display (3); section 5 step 6 is in \nref{s-distance}}{REVIEW2, table rows ``section 1 steps 1--4'' and ``section 2 steps 1--3'': ``Correct as written''; REVIEW2 section 2 (lines 72--76)}{report author: square plaquette at $\sigma/J=4$, opposite endpoints, (3) gives $0.08186(6)$ and independent exact diagonalisation gives $0.08202(15)$ (both sampled); the referee did not rerun this; the cross term $-1$ of part (e) is an exact computation re-derived by the referee}
+\begin{statement}
+Throughout, $h=J/\sigma>0$ is arbitrary, energies are in $\sigma$-units, $H=-hA+\diag(v)$ on $\ell^2(\Z^2)$, and $\mathcal O\subseteq\Z^2$ is a set of sites. For $x\in\Z^2$ let $\mu_{xo}$ be the complex spectral measure of $H$ for the pair $(x,o)$.
+
+\emph{(a) Plateau identity.} Both the Ces\`aro average $T^{-1}\int_0^T p_t(x)\,\dd t$ and the Abel average with window density $2\eta\ee^{-2\eta t}$ of the population converge, as $T\to\infty$ resp.\ $\eta\downarrow0$, to
+\[
+\Pi_{xo}=\E\sum_E\abs{\ip{x}{\Sp_{\{E\}}o}}^2,\qquad
+P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}. \tag{1}
+\]
+This holds at every disorder strength and allows continuous spectrum. If the spectral measure of $o$ is almost surely pure point, the sum of the exterior atomic weights $\sum_{x\notin B_R}\Pi_{xo}$ equals $P_R(\infty)$.
+
+\emph{(b) Site-set series.} For a finite set $U$ with its induced Dirichlet graph and eigenpairs $(E_j,u_j)$ let $\Omega_U(x)=\E\sum_j\abs{u_j(o)u_j(x)}^2$, with $\Omega_U(x)=0$ if an endpoint ($o$ or $x$) is missing from $U$ or if the endpoints are disconnected in $U$, and $\Omega_U(\mathcal O)=\sum_{x\in U\cap\mathcal O}\Omega_U(x)$. For a finite site set $S$ put
+\[
+W_S(\mathcal O)=\sum_{U\subseteq S}(-1)^{\abs S-\abs U}\Omega_U(\mathcal O),\qquad
+\Omega_{B_L}(\mathcal O)=\sum_{S\subseteq B_L}W_S(\mathcal O). \tag{2}
+\]
+For $\mathcal O=B_R^c$ this is the exterior weight. A component of $S$ away from the root cancels, so only rooted, connected, embedded site sets contribute; orientations and translations relative to the root count separately. A coefficient $W_S(\mathcal O)$ can be computed without integration over any absent site. Equivalently, if $\chi_U(E)=\det(E-H_U)$, each eigenvalue contributes the square of the relevant cofactor divided by $\chi'_U(E)^2$.
+
+\emph{(c) Spectral facts.} On a finite patch, the population weight of pairs of hopping words whose union support is exactly $S$ is the M\"obius difference of the unrestricted populations; this holds before and after the time average. Almost surely: distinct connected restrictions have disjoint spectra, the spectrum is simple, and eigenvectors are nonzero at every vertex. Disconnected restrictions can share their root component exactly.
+
+\emph{(d) The stronger conjecture is false.} Different exact-support amplitudes are not orthogonal after time averaging: at return, for a bond incident to $o$, the exact-support amplitude is the bond propagator minus the singleton propagator, and its Ces\`aro inner product with the singleton is $-1$.
+
+\emph{(e) Graph integral.} Let $U\ni o$ be connected with $k$ sites. Normalise a real eigenvector by $u_o=1$, sum over the signs of all other entries, and put $z_i=\log\abs{u_i}$ for $i\in U\setminus\{o\}$, $q_i=\sum_{j\sim i}u_j/u_i$, $\bar q=k^{-1}\sum_{i\in U}q_i$, $D=\sum_iu_i^2$. Every eigenpair supplies $v_i=E+hq_i$, and conversely these equations construct it. With $\treepoly(u)=\sum_{\mathfrak t}\prod_{ij\in\mathfrak t}u_iu_j$ over undirected spanning trees of $U$ (unit empty tree for $k=1$), the absolute Jacobian from $(E,z)$ to $v$ is $h^{k-1}D\,\abs{\treepoly(u)}/\prod_iu_i^2$, and for $x\in U$, every $k$,
+\[
+\Omega_U(x)=\frac{h^{k-1}}{(2\pi)^{(k-1)/2}\sqrt{k}}
+ \sum_{\mathrm{signs}}\int_{\R^{k-1}}
+ \exp\Bigl[-\tfrac12h^2\sum_i(q_i-\bar q)^2\Bigr]
+ \frac{\abs{\treepoly(u)}\,u_x^2}{D\prod_iu_i^2}\,\dd z . \tag{3}
+\]
+On a path of $d$ edges with sites $0,1,\dots,d$ (index $0$ denotes $o$), with $y_i=\log\abs{u_i/u_{i-1}}$, $\varsigma_i=\sum_{m\le i}y_m$, $\varsigma_0=0$ and signed ratios $r_i=u_i/u_{i-1}$, the rational factor in (3) for endpoint-to-endpoint transfer ($x=d$) is $\ee^{\varsigma_d}/\sum_{i=0}^d\ee^{2\varsigma_i}$, the vector $q$ is $(r_1,1/r_1+r_2,\dots,1/r_{d-1}+r_d,1/r_d)$, and there is no cancellation between tree terms in this chain integral. The first nonzero site-number term for square escape ($d=R+1$) is four copies of this $d$-edge integral; every site deletion breaks the endpoint connection.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the identity (1).
+\pf With $\mu_{xo}$ the complex spectral measure of $H$ for $(x,o)$, expand the population as a double spectral integral. The Ces\`aro kernel is bounded by one and tends to the indicator of equal energies. Dominated convergence for the finite total-variation product measure, then for the disorder, gives (1). It holds at every disorder, allows continuous spectrum, and works also for the Abel window of density $2\eta\ee^{-2\eta t}$. A sum of exterior atomic weights equals the escape when the root spectral measure is pure point. This is the spectral-measure proof of Wiener's theorem (\nref{in-rage}).
+\step{1}{2} Part (b): the formulas (2).
+\pf For a finite set $U$ use its induced Dirichlet graph and define $\Omega_U$ as in the statement. A component of $S$ away from the root cancels by the binomial theorem. Only rooted, connected, embedded site sets contribute, orientations and translations relative to the root counting separately. A coefficient can be computed without integration over any absent site. Equivalently, with $\chi_U(E)=\det(E-H_U)$, each eigenvalue contributes the square of the relevant cofactor divided by $\chi'_U(E)^2$. The determinant and its cofactors have their usual signed permutation expansions.
+\step{1}{3} Part (c): union supports and spectral facts.
+\step{2}{1} Union support.
+\pf To see what happened to the ket and bra, expand the finite-patch unitary in hopping words and invert its supports by inclusion--exclusion. On a given patch the population weight of pairs whose union is $S$ is exactly the M\"obius difference of the unrestricted populations. This is valid before and after the time average because there are only finitely many restrictions.
+\step{2}{2} Distinct connected restrictions have disjoint spectra almost surely.
+\pf The multi-affine polynomial $\det(\diag v+hA)$ of a connected graph is irreducible. A factorization would partition its variables, since each has degree one. The coefficient missing any single variable vanishes, and the coefficient missing two neighbours is $-h^2$. These facts exclude an edge across the partition. Shifting every variable by $E$ preserves irreducibility in the polynomial ring including $E$. Distinct vertex sets give nonassociate polynomials, hence a nonzero resultant in $E$ (Gauss's lemma and monicity). Its zero set has Gaussian measure zero.
+\step{2}{3} Simplicity and nonvanishing of eigenvectors.
+\pf The same reasoning or widely spaced diagonals gives simplicity. Generic eigenvectors are nonzero at every vertex, by applying the resultant argument to the components after deleting that vertex.
+\step{2}{4} Disconnected restrictions.
+\pf Disconnected restrictions can share their root component exactly.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} Part (d): the cross term.
+\pf The stronger conjecture that different exact-support amplitudes are orthogonal after time averaging is false. At return, for a bond incident to $o$ the exact-support amplitude is the bond propagator minus the singleton propagator. Its Ces\`aro inner product with the singleton is $-1$. Identical connected restrictions in the two inclusion--exclusions survive, with their signs. Formula (2) implements their net contribution. Equations (1) and (2) do not use the uncut simplex estimate.
+\step{1}{5} Part (e): the Jacobian and the formula (3).
+\step{2}{1} The absolute Jacobian from $(E,z)$ to $v$ is $h^{k-1}D\abs{\treepoly(u)}/\prod_iu_i^2$.
+\pf Fix $U$ connected with $k$ sites. Normalise a real eigenvector by $u_o=1$, sum over signs of all other entries and set $z_i=\log\abs{u_i}$. Write $q_i=\sum_{j\sim i}u_j/u_i$, $D=\sum_iu_i^2$. Every eigenpair supplies $v_i=E+hq_i$. Conversely these equations construct it. Multiply each differential row by $u_i^2$. The $E$ column becomes $(u_i^2)_i$ and the other columns are columns of minus the weighted Laplacian with conductances $hu_iu_j$. Cofactor expansion and the matrix-tree theorem give the claim, including sign changes of conductances. The finite-dimensional area formula counts each preimage once. Degeneracies and nodes have zero probability by step $\langle1\rangle3$.
+\step{2}{2} Integration over the common energy.
+\pf It is Gaussian. With the convention of a unit empty tree the result for every $k$ is (3).
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$. Thus the disorder average requires a finite integral of explicit functions of the embedded graph.
+\step{1}{6} The path case.
+\pf On a path of $d$ edges use $y_i=\log\abs{u_i/u_{i-1}}$, $\varsigma_i=\sum_{m\le i}y_m$, $\varsigma_0=0$, and signed ratios $r_i=u_i/u_{i-1}$. For endpoint-to-endpoint transfer the rational factor in (3) is $\ee^{\varsigma_d}/\sum_{i=0}^d\ee^{2\varsigma_i}$. The $q$ vector is $(r_1,1/r_1+r_2,\dots,1/r_{d-1}+r_d,1/r_d)$. There is no cancellation between tree terms in this chain integral. The first nonzero site-number term for square escape is four copies of exactly this $d$-edge integral for $d=R+1$. Every site deletion breaks its endpoint connection.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement that the sum of exterior atomic weights equals the escape needs the root spectral measure to be almost surely pure point. The report proves this in the range of its spatial certificate (\nref{s-rate} (1), \nref{s-energy} for the energy tails); it is not part of this node. The unbounded log-amplitude coordinates prevent an immediate termwise Taylor expansion of (3) at $h=0$. Equation (3) and the signed subset sum (2) specify all the weights; no claim is made here about size ordering of the animals (see \nref{s-remainder}).
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} The report's remark that finite-patch M\"obius inversion is standard in linked-cluster work, and that earlier project reports (M14, M25) used finite rooted clusters and rectangular regroupings for uniform disorder, was not refereed.
+\end{remark}
+\begin{remark}
+\emph{Transcription.} The report writes $\bar q$ in (3) without defining it; here $\bar q$ is the mean of the $q_i$, which is what completing the square in the common energy gives (the referee: ``Completing the square in the common energy yields $(2\pi)^{-(k-1)/2}/\sqrt k$''). The condition ``$u_0=1$'' of the report is $u_o=1$ at the launch site.
+\end{remark}
+\begin{remark}
+\emph{Transcription.} In part (b) the report says ``for a finite set $U$'' and ``zero if an endpoint is missing, and zero if the endpoints are disconnected''; the node states it in this form, so $U\not\ni o$ is allowed in (2) and gives $\Omega_U=0$. The symbol $\Omega_U$ is the report's $F_U$ (table of renamings).
+\end{remark}
+\begin{remark}
+\emph{Check.} Square plaquette at $\sigma/J=4$ with opposite endpoints: the integral (3), including the signed tree cofactor inside its absolute value, gives $0.08186(6)$ and exact diagonalisation gives $0.08202(15)$; the errors are sampling errors of the report's quadrature and the two values agree to about one combined standard error. This checks the cyclic-graph Jacobian on one four-site graph; it is a check of the formula and of the code, not evidence about the lattice. The referee did not rerun it.
+\end{remark}

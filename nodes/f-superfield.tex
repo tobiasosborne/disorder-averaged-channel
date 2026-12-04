@@ -1,0 +1,172 @@
+\nodehead{f-superfield}{One-superfield-per-site representation, Ward identities, squared minor}{accepted}{\nref{f-measure}, \nref{f-gap}, \nref{s-cofactor}, \nref{in-averaging}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S8 ``One superfield per site'' items 1--3, ``Retarded and advanced fields, symmetry and Ward identities'' items 1--5, ``An actual fermionic cancellation'' item 1; displays (18), (19), (22); one-page summary}{REVIEW3 \S2 (lines 53--57), \S3 (line 77) and table lines 8--10, 16: ``Correct as written''; for (22) the referee reads ``same level'' in the almost-sure simple setting, ``two distinct eigenvectors at a deterministic degenerate eigenvalue can contribute''}{the $O(t^4)$ displacement coefficient is checked by hand in the report; no files}
+\begin{statement}
+Let $\Lambda$ be a finite patch with adjacency $A$, $V\in\R^N$ a real potential, $H=-JA+\diag V$, $\Omega=\ii JA$,
+$\mathcal U(t)=\ee^{-\ii tH}$. At each site take a commuting complex field $\phi_i$ and independent odd symbols $\chi_i,\bar\chi_i$;
+put $\varsigma_i=\abs{\phi_i}^2+\bar\chi_i\chi_i$, $O_{xo}=\chi_x\bar\chi_o$, $S_\Omega=\bar\phi\Omega\phi+\bar\chi\Omega\chi$. Let
+$D\Xi$ be the flat measure $\prod_i\dd^2\phi_i/\pi$ times Berezin integration ordered so that $\int D\chi\,\ee^{-\bar\chi K\chi}=\det K$
+(in particular $\int D\chi_i\,\bar\chi_i\chi_i=-1$).
+
+(a) \emph{Marked fixed-time amplitude.} For $t>0$
+\begin{equation*}
+ \mathcal U(t)_{xo}=\int D\Xi\,O_{xo}\,\delta\Bigl(t-\sum_i\varsigma_i\Bigr)\exp\Bigl[S_\Omega-\ii\sum_iV_i\varsigma_i\Bigr].\tag{1}
+\end{equation*}
+The delta function is a distribution with a finite nilpotent Taylor expansion, its meaning fixed by pairing against smooth time tests,
+or by inverse Laplace transformation. Unmarked integrals have inverse time transform $\delta(t)$, which vanishes for $t>0$, so
+fixed-time amplitudes are \emph{marked}. The site-resolved version is
+$\prod_i\delta(l_i-\varsigma_i)=\exp[-\sum_i\bar\chi_i\chi_i\partial_{l_i}]\prod_i\delta(l_i-r_i)$, $r_i=\abs{\phi_i}^2$; together with
+$\ee^{\bar\chi\Omega\chi}$ the odd integral is exactly $\cof_{ox}(\operatorname{diag}\partial_l-\Omega)$, and commuting polar integration
+supplies $\mathbf 1_{l\ge0}\mathcal F_\Omega(l)$, which gives \nref{f-measure}~(1) with all supports, including the no-hop atom.
+
+(b) \emph{Population.} Let $\Xi^\pm$ be independent copies, with occupations $\varsigma_i^\pm$. The population $p_t(x)$ (with the
+disorder $V_i=\sigma v_i$ averaged out) equals
+\begin{equation*}
+ \int D\Xi^+D\Xi^-\,O^+_{xo}O^-_{xo}\prod_{\nu=\pm}\delta\Bigl(t-\sum_i\varsigma_i^\nu\Bigr)
+ \exp\Bigl[S^+_{\ii JA}+S^-_{-\ii JA}-{\sigma^2\over2}\sum_i(\varsigma_i^+-\varsigma_i^-)^2\Bigr],\tag{2}
+\end{equation*}
+where $S^\pm_{\pm\ii JA}$ is $S_\Omega$ on the branch $\pm$ with $\Omega=\pm\ii JA$. Rescaling every commuting and anticommuting
+variable by $\sqrt t$ gives unit constraints, hopping $a=Jt$ and interaction coefficient $b/2$, where $b=\sigma^2t^2$ (the identification of $b$ is the transcriber's, see the remark \emph{Scope}).
+
+(c) \emph{Symmetry.} In complex-linear, number-preserving notation the quadratic form at a site is $B_+-B_-$,
+$B_\nu=\bar\Xi^\nu\Xi^\nu$; the commuting body has signature $(1,1)$, and with the usual advanced convention (a minus sign
+absorbed into the independent fermionic dual of the advanced species) the fermionic body can be taken compact $U(2)$, giving the
+usual $U(1,1|2)$-type notation. The interaction permits independent site isometries of that form; the hopping contracts that same form
+across an edge, so connected hopping leaves a \emph{global} isometry. The two time constraints fix both sums of $B_\nu$ separately
+and break the continuous transformations mixing the branches, in particular the retarded--advanced boost; the remaining global block
+stabilizer is $U(1|1)_+\times U(1|1)_-$ with the corresponding dual conventions, or its algebraic complexification. In doubled real
+notation (real symmetric hopping) the kinetic symmetry before fixing the times is the orthosymplectic isometry of $B_+-B_-$ with boson
+body $O(2,2)$ and complexified odd-sector even block $Sp(4,\C)$; the fixed-time continuous group is the blockwise orthosymplectic
+stabilizer of the two forms (one $OSp(2|2)$-type block per branch, boson body $O(2)$ in each); the fermionic reality convention
+chooses the real form. Marked insertions transform as tensors and are sources in the identities. The discrete exchange of branches
+with complex conjugation leaves equal-time populations invariant. This does not identify the model with the unitary symmetry class.
+
+(d) \emph{Ward identities.} On each branch let $Q\phi_i=\chi_i$, $Q\bar\chi_i=-\bar\phi_i$, $Q\chi_i=Q\bar\phi_i=0$, extended by the
+graded product rule and summed over the sites. $Q$ annihilates each $\varsigma_i$ and $S_\Omega$, $Q^2=0$, and $\int QF=0$ for
+regulated test insertions; in particular $Q(\phi_x\bar\chi_o)=\chi_x\bar\chi_o-\phi_x\bar\phi_o$, so either propagating line in (2)
+can be marked by a boson or by a fermion. An arbitrary diagonal source shared by a branch's boson and fermion leaves its unmarked
+Laplace partition equal to one. None of these statements requires large time.
+
+(e) \emph{Mass identity.} Sample by sample, $\sum_x\mathcal U(s)_{xo}\overline{\mathcal U(s')_{xo'}}=\mathcal U(s-s')_{o'o}$, which at equal
+times is $\delta_{o'o}$. Equivalently, for $G(z)=(H-z)^{-1}$, $\eta\sum_x\abs{G_{xo}(E+\ii\eta)}^2=\im G_{oo}(E+\ii\eta)$, and at fixed
+energy the disorder-averaged right side is at most $\pi\norm{\rho_\sigma}_\infty$. This uniform bound on the total mass does not
+specify how far that mass travels, and it follows from the resolvent identity, not from the odd symmetry alone.
+
+(f) \emph{Further identities.} On the constraints $\sum_i(\varsigma_i^+-\varsigma_i^-)=0$ (a common energy shift cancels). With $\dd\mu$
+the unmarked integrand in (2), $\E[V_i\abs{\mathcal U_{xo}}^2]=-\ii\sigma^2\int(\varsigma_i^+-\varsigma_i^-)O^+O^-\,\dd\mu$. The continuity
+equation is $\dot p_t(x)=-\sum_{y\sim x}2J\,\E\im[\overline{\mathcal U_{xo}}\mathcal U_{yo}]$. On the infinite square lattice the mean-square
+displacement is $4J^2t^2-(2/3)J^2\sigma^2t^4+O(t^6)$. No Ward closure fixes the spreading law.
+
+(g) \emph{Squared minor.} For $z=E+\ii\eta$, $G=(H-z)^{-1}$, $I=\{i,j\}$,
+\begin{equation*}
+ \det[(\im G)_{I,I}]=\eta^2\sum_{a<b}\abs{\det G_{\{a,b\},I}}^2.\tag{3}
+\end{equation*}
+This is exactly the resolvent identity $\im G=\eta G^*G$ and Cauchy--Binet. In the energy basis a pair from the same level cancels
+identically (in the almost-sure simple setting, see the remark \emph{Repair}). The quantity is positive. Equations \nref{f-gap}~(1), (2) and the quantitative remainders \nref{f-gap}~(3) are consequences with no walk counting:
+$\E[1/\delta_{\min}]<\infty$ and a zero $1/T$ coefficient on every fixed patch at every $\sigma>0$. The Grassmann representation identifies and
+preserves this exclusion.
+\end{statement}
+\begin{proof}
+\step{1}{1} Formula (1) holds.
+\pf Use physical time and let $\Omega=\ii JA$. At each site take a commuting complex field $\phi_i$ and independent odd symbols
+$\chi_i,\bar\chi_i$. Put $\varsigma_i=\abs{\phi_i}^2+\bar\chi_i\chi_i$ and $O_{xo}=\chi_x\bar\chi_o$, $S_\Omega=\bar\phi\Omega\phi+\bar\chi\Omega\chi$.
+The delta function is a distribution with a \textbf{finite nilpotent Taylor expansion}. Its meaning is fixed by pairing against
+smooth time tests, or inverse Laplace transformation. Ordinary bosonic radii have compact support at fixed time after expansion.
+Gaussian damping can be used before inversion. The Berezin integral is not a probability expectation. Laplace transform (1) in $t$,
+keeping the full origin distribution as necessary. With $K=\mu I-\Omega+\ii V$, $\re\mu>0$, the bosonic integral is $1/\det K$ and
+the marked fermionic one is $\det K\,(K^{-1})_{xo}$. Their product is the required resolvent entry.
+\step{1}{2} The site-resolved version holds.
+\pf For the site-resolved version insert $\prod_i\delta(l_i-\varsigma_i)$ and keep the potential outside. For $r_i=\abs{\phi_i}^2$,
+$\prod_i\delta(l_i-\varsigma_i)=\exp[-\sum_i\bar\chi_i\chi_i\partial_{l_i}]\prod_i\delta(l_i-r_i)$. Together with $\ee^{\bar\chi\Omega\chi}$ the
+odd integral is exactly $\cof_{ox}(\operatorname{diag}\partial_l-\Omega)$. Commuting polar integration supplies
+$\mathbf 1_{l\ge0}\mathcal F_\Omega(l)$, including its zero extension. This gives \nref{f-measure}~(1) with all supports, including
+the no-hop atom, and fixes the insertion and its sign. It also shows how to include any site-time probe by evaluating that probe at
+$\varsigma$. The cofactor-to-Euler-trails identity and the time-derivative/face integration-by-parts rule are already proved and
+refereed in \nref{s-cofactor}.
+\step{1}{3} Unmarked fixed-time integrals vanish.
+\pf The unmarked resolvent partition integral equals one. Its inverse time transform is $\delta(t)$, which vanishes for strictly
+positive time. Hence fixed-time amplitudes are \textbf{marked} integrals and normalizing an unmarked fixed-time partition function
+would divide by zero. The same conventions apply to an independent advanced field.
+\step{1}{4} Formula (2) holds.
+\pf Let $\Xi^\pm$ be independent copies with occupations $\varsigma_i^\pm$. The $-$ copy represents complex conjugation of the
+propagator. In physical coordinates the exact population is (2). The Gaussian characteristic function holds termwise in the
+nilpotent algebra. The onsite interaction is local and quartic in the fields, with the boson, mixed and fermion parts all required.
+Rescaling every commuting and anticommuting variable by $\sqrt t$ gives unit constraints, hopping $a=Jt$, and interaction
+coefficient $b/2$. The bosonic and fermionic measure factors cancel. The factor $t$ of each marked insertion cancels its
+delta-function factor $1/t$.
+\step{1}{5} The symmetry statements (c) hold.
+\step{2}{1} Complex-linear notation.
+\pf In the complex-linear, number-preserving notation the quadratic form at a site is $B_+-B_-$, $B_\nu=\bar\Xi^\nu\Xi^\nu$. The
+interaction permits independent site isometries of that form. Its commuting bosonic body has signature $(1,1)$. With the usual
+advanced convention absorbing a minus sign into the \textbf{independent fermionic dual} of the advanced species, the fermionic body
+can be taken compact $U(2)$, giving the usual $U(1,1|2)$-type notation. The hopping contracts that same form across an edge, so
+connected hopping leaves a \emph{global} isometry. The two time constraints fix both sums of $B_\nu$ separately and break the
+continuous transformations mixing branches, in particular the retarded--advanced boost. In complex-linear notation the remaining
+global block stabilizer is $U(1|1)_+\times U(1|1)_-$ with the corresponding dual conventions or its algebraic complexification.
+Marked insertions transform as tensors and are sources in the identities.
+\step{2}{2} Doubled real notation.
+\pf For real symmetric hopping there is an extra convention behind any claim to a \emph{maximal} group. Allow mixing of fields with
+their conjugates and polarize the real quadratic superforms. Each branch has two real commuting components and a symplectic pair of
+odd generators. In doubled real notation the kinetic symmetry before fixing times is the orthosymplectic isometry of $B_+-B_-$, with
+boson body $O(2,2)$ and complexified odd-sector even block $Sp(4,\C)$. The fixed-time continuous group is the blockwise
+orthosymplectic stabilizer of the two forms (one $OSp(2|2)$-type block per branch, boson body $O(2)$ in each). The fermionic
+reality convention chooses the real form. These statements follow by polarization: preserving each quadratic form preserves its
+corresponding bilinear pairing, while preserving the edge contraction forces neighboring transformations to coincide. This
+specifies the symmetry without identifying this one-orbital real-symmetric model with the unitary symmetry class. The discrete
+exchange of branches with complex conjugation leaves equal-time populations invariant.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{6} The Ward identities (d) hold.
+\pf One explicit odd Ward operator on each branch is $Q\phi_i=\chi_i$, $Q\bar\chi_i=-\bar\phi_i$, $Q\chi_i=Q\bar\phi_i=0$, extended by
+the graded product rule and summed over the sites. It annihilates each $\varsigma_i$ and the combined hopping form $S_\Omega$ and
+satisfies $Q^2=0$. Flat Berezin integration and ordinary Cartesian integration by parts give $\int QF=0$ for regulated test
+insertions. In particular $Q(\phi_x\bar\chi_o)=\chi_x\bar\chi_o-\phi_x\bar\phi_o$, so either propagating line in (2) can be marked by
+a boson or by a fermion. An arbitrary diagonal source shared by a branch's boson and fermion leaves its unmarked Laplace partition
+equal to one. Differentiating gives all vacuum occupation-insertion cancellations, with the origin contact term of step
+$\langle1\rangle3$. None of these statements requires large time.
+\step{1}{7} The mass identity (e) holds.
+\pf The mass Ward identity has a useful off-equal-time version. On contracting the destination index at times $s,s'$, unitarity gives
+$\sum_x\mathcal U(s)_{xo}\overline{\mathcal U(s')_{xo'}}=\mathcal U(s-s')_{o'o}$, sample by sample. At equal times this is $\delta_{o'o}$.
+Equivalently for $G(z)=(H-z)^{-1}$, $G(z)-G(\bar z)=(z-\bar z)G(z)G(\bar z)$, whence
+$\eta\sum_x\abs{G_{xo}(E+\ii\eta)}^2=\im G_{oo}(E+\ii\eta)$. At fixed energy the disorder-averaged right side is at most
+$\pi\norm{\rho_\sigma}_\infty$ by one-site spectral averaging (\nref{in-averaging}). This uniform bound on total mass does not specify how far that mass
+travels. It follows already from the resolvent identity, so attributing it solely to an odd symmetry would be misleading.
+\step{1}{8} The identities (f) hold.
+\pf Additional identities include cancellation of a common energy shift ($\sum_i(\varsigma_i^+-\varsigma_i^-)=0$ on the constraints),
+Gaussian integration by parts ($\E[V_i\abs{\mathcal U_{xo}}^2]=-\ii\sigma^2\int(\varsigma_i^+-\varsigma_i^-)O^+O^-\,\dd\mu$ with $\dd\mu$
+the unmarked integrand in (2)), and the local continuity equation
+$\dot p_t(x)=-\sum_{y\sim x}2J\,\E\im[\overline{\mathcal U_{xo}}\mathcal U_{yo}]$. Reflection pins the ensemble first displacement moment on a
+symmetric patch. Higher moments involve unclosed current correlations. For instance on the infinite square lattice the mean-square
+displacement is $4J^2t^2-(2/3)J^2\sigma^2t^4+O(t^6)$. To check the disorder coefficient, the two one-hop amplitudes to any neighbor
+have Gaussian factor $\exp[-\sigma^2t^2(s-s')^2]$ on the two unit dwell intervals; its integral starts $1-\sigma^2t^2/6$. Other
+nonzero-displacement disorder corrections start at higher order, and the clean walk has exact MSD $4J^2t^2$ by Fourier
+transformation. There is no Ward closure fixing the spreading law.
+\step{1}{9} The squared-minor identity (3) holds.
+\pf Antisymmetrizing two propagators produces a positive observable after pairing the branches. In the resolvent version of (2) a
+four-Grassmann insertion on one branch gives the two-by-two minor of $G$ by Wick's rule, with bars in reverse order. Multiplying by
+its conjugate on the other branch gives the squared modulus. The harmless retarded/advanced Laplace prefactors cancel. This gives
+(3). It is exactly the resolvent Ward identity $\im G=\eta G^*G$ and Cauchy--Binet. In the energy basis a pair from the \textbf{same
+level cancels identically}. The quantity is positive, and the two-site integration of \nref{f-gap} retains the factor
+$\sqrt{(pq-v^2)/(pq+u^2)}$ from the effective hopping in the full graph. Replacing it by one at the outset loses the finite-patch
+level-repulsion gain. Equations \nref{f-gap}~(1), (2) and the quantitative remainders are consequences with no walk counting:
+$\E[1/\delta_{\min}]<\infty$ and a zero $1/T$ coefficient on every fixed patch at every $\sigma>0$. The Grassmann representation
+identifies and preserves this exclusion. The quantitative bound also requires spectral averaging and the connected-graph polynomial
+argument. Exterior algebra gives exactly the same proof without Grassmann notation. Ordinary mass conservation alone lacks the
+two-line cancellation.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle9$ are parts (a) to (g).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW3 \S3 (line 77): ``Two distinct eigenvectors at a deterministic degenerate eigenvalue can contribute, so read
+`same level' in the almost-sure simple setting.'' In (3) the statement ``a pair from the same level cancels identically'' is thus
+to be read for a Hamiltonian with simple spectrum (almost surely true for Gaussian disorder on a connected patch,
+\nref{f-density}); Cauchy--Binet excludes the same eigenvector index, not the same eigenvalue.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report does not define $b$ in \S8; $b=\sigma^2t^2$ is the transcriber's identification: the interaction of (2) is $-(\sigma^2/2)\sum_i(\varsigma_i^+-\varsigma_i^-)^2$, and rescaling the occupations by $t$ gives the coefficient $\sigma^2t^2/2=b/2$ (and $a=(J/\sigma)\sqrt b=Jt$ as used in the report's \S8). The measure $\dd\mu$ in (f) is, in the report's words, ``the unmarked integrand in (19)'' (here (2)); the report does not say more about it. The statements (c) and (d) are statements about the kinetic and interaction forms with the insertions treated as
+sources (REVIEW3 \S2). The representation (1)--(2) is an algebraic equality: it supplies no inequality on sums over growing
+supports and no benchmark plateau value (see \nref{f-target}). The checks of the report are by hand: the disorder coefficient in
+the mean-square displacement is checked from the one-hop amplitude Gaussian factor; the referee confirmed the sign of
+$Q(\phi_x\bar\chi_o)$, the integration-by-parts factor $-\ii\sigma^2(\varsigma_i^+-\varsigma_i^-)$, the one-hop term
+$-J^2\sigma^2t^4/6$ per neighbour, and that the clean higher-hop terms cancel in the fourth-order displacement moment.
+\end{remark}

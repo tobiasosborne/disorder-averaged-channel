@@ -1,0 +1,125 @@
+\nodehead{t-chain}{Fractional moment above one: pivot chain and square bounds}{accepted}{\nref{t-kernel}, \nref{t-floor}, \nref{w-congruence}, \nref{b-upper}, dictionary}
+\units{$\sigma$-units: energies $E$ and the Abel width $\eta$ are in units of $\sigma$, the hopping is $-h$}
+\provenance{REPORT11 \S4, items 1 to 4, and \S5, items 1 to 4, displays (4), (5), (6)}{REVIEW11 row D and \S1: correct as written (``the exact pivot recurrence produces the adjacent-sum cut, while a real congruence bounds the complex determinant and separates the off-axis allowances'')}{exact rational algebra check of the isolated sea, the real chain congruence, the transformed imaginary metric, the Schur determinant and cofactor, and the two-cut identity on a $5\times3$ patch (REVIEW11 \S1, last paragraph); the probability bounds are analytic and were not checked by computation}
+\begin{statement}
+Let $[\tau_-,\tau_+]\subset(0,\infty)$, $B=20+2\tau_++2/\tau_-$, and let $h=J/\sigma$ satisfy $\ell\ge\exp[(100B)^{1000}]$. Let $\tau_-/2\le\tau\le\tau_++1$, $\eta=h\ee^{-\tau\ell}$, $\lambda=\lambda(\tau)$ the top eigenvalue of \nref{t-kernel}, and
+\[
+\alpha=\ell^{1/32},\qquad s=1+\alpha/\ell,\qquad m=\lfloor\ell^{1/8}\rfloor,\qquad
+\Lambda=\lambda+1000B^4/\alpha,\qquad C=\ee^{2B\alpha}.
+\]
+Then $1/(10B)\le\lambda\le1$ and $\Lambda<2$, and:
+\begin{enumerate}
+\item[(a)] (Chain bound.) Let $\abs E\le\ell$, let $w_0,\dots,w_m$ be independent standard Gaussians restricted to $\abs{w_i}\le\ell$, and define the complex pivots $g_0=w_0-E-\ii\eta$, $g_i=w_i-E-\ii\eta-h^2/g_{i-1}$, and $\omega_i=h/\abs{g_i}$ ($0\le i\le m$). The endpoint resolvent modulus of the straight chain of $m+1$ sites with hopping $-h$ is $h^{-1}\prod_{i=0}^m\omega_i$. The chain bound for the $s$-moment of this modulus (integrated over the restricted Gaussians) is the left side of
+\begin{multline*}
+h^{-s}\base^{m+1}\Lambda^{m+1}\,100B^2\Bigl(1+\frac{B}{\Lambda-\lambda}\Bigr)\ee^{\alpha(\tau+1)}
+\ \le\ \ee^{3B\alpha}(\base\Lambda)^m.\tag{1}
+\end{multline*}
+\item[(b)] (Moment costs.) In any finite induced graph, for deterministic real $E$ and conditionally on all variables off the averaged sites, the $s$-moment at width $\eta$ of a single diagonal pivot inverse (also when its Gaussian has variance two) and of a two-site resolvent entry is at most $C$.
+\item[(c)] (Square bound.) In any square of radius $m$ about a site $x$, intersected with any deterministic induced graph, let $u'$ be a site of its geometric inner boundary and $G^{\mathrm{box}}$ the Dirichlet resolvent of the intersection. Then for every real $E$
+\begin{equation*}
+\E\abs{G^{\mathrm{box}}_{xu'}(E+\ii\eta)}^s\le\ee^{5B\alpha}(\base\Lambda)^m.\tag{2}
+\end{equation*}
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Reduction of the chain to a kernel.
+\pf Write $p_i=-\im g_i$ and $\omega_i=h/\abs{g_i}$. Thus $p_0=\eta$, $p_{i+1}=\eta+p_i\omega_i^2$, including a formal final update. The endpoint resolvent modulus is $h^{-1}\prod\omega_i$. Put $y=(2\ell)^{-1}\log(p_i/\eta)$, $x=\log\omega_i/\ell$, $y'=(2\ell)^{-1}\log(1+\ee^{2\ell(y+x)})$. Always $0\le y,y'\le\tau+1$, since $p_i\omega_i^2\le h^2/p_i$. The real part of each pivot varies affinely with $w_i$ with slope one at fixed past. Changing to $x$ on its two branches, bounding the density by $M$, and dividing the $\omega_i^s$-weighted integral by $\base$ gives the kernel bound
+\[
+\frac12\,\frac{\exp(\alpha x)\,\dd x}{\sqrt{1-\ee^{2\ell(x-X)}}},\qquad x<X=\tau-2y.
+\]
+We retain restrictions from the physical cube on each branch. Multiply each step by $\ee^{-\alpha(y'-y)}$; the total removed weight is at most $\ee^{\alpha(\tau+1)}$. The new numerator $\ee^{\alpha(y+x-y')}$ is at most one, and at most $\ee^{\alpha(y+x)}$ if $y+x<0$.
+\step{1}{2} (Regular transition.) Call a starting history \emph{regular} if it is initial or its previous $\omega\le4\ell/h$. At such a start $\abs{g_i}\le7\ell$. A regular step is one with $\omega_i\le4\ell/h$. It has $\abs x\le1+\log(8\ell)/\ell$. For every nonnegative bounded function $w$ on $[0,\tau+1]$ the conjugated mass times $w(y')$ on this step is at most
+\[
+(K_\tau w)(y)+\varsigma\,\norm w_\infty,\qquad\varsigma=20/\alpha.\tag{3}
+\]
+Here $K_\tau$ is extended by zero on the excess domain.
+\pf To check constants, the integral of the singular factor minus one over the whole half-line $x<X$ is $(\log2)/\ell$ by substitution. For the remaining flat integral the portion $y+x<0$ costs $1/\alpha$; the strip $0\le y+x\le\ell^{-1/2}$ costs $\ell^{-1/2}$. On the rest the derivative $\dd y'/\dd x\ge1-\ee^{-2\sqrt\ell}$ and $0\le y'-(y+x)\le1/\ell$. Thus $\abs{y'-y}\le1+(\log(8\ell)+1)/\ell$, $y+y'\le\tau+1/\ell$. The excess length beyond the target interval is at most $(2\log(8\ell)+3)/\ell$, including when it is empty. The small Jacobian error on the interval of length at most $3$ fits within (3). These bounds hold for each history, with arbitrary previous real part. They also apply if the future estimate is an envelope depending only on $y'$.
+\step{1}{3} (Forced pair.) At a regular start an exceptional step $\omega_i>4\ell/h$ has total conjugated mass at most $B$ and is followed by a regular history at cost at most $2B/\ell$ for the pair.
+\step{2}{1} Mass of the exceptional step.
+\pf At a regular start an exceptional step $\omega_i>4\ell/h$ has $x>1$ and total conjugated mass at most $B$, by $X\le\tau$ and the singular-excess integral.
+\step{2}{2} The successor pivot.
+\pf On both branches its successor has $h\omega_i-3\ell\le\abs{g_{i+1}}\le h\omega_i+3\ell$ by the cube bound.
+\step{2}{3} Mass of the pair.
+\pf The possible next log interval has length at most $\log7/\ell$, hence conjugated mass at most $2/\ell$, even at a pivot turning point. After this pair the history is regular since $\omega_{i+1}\le h/\ell$. Its total mass in the two normalized integrations is at most $2B/\ell$. At the final step an unpaired exception costs at most $B$.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} (Iteration.) The chain bound (1) holds.
+\step{2}{1} The test function.
+\pf Let $\lambda=\lambda(\tau)$ and $\Lambda=\lambda+1000B^4/\alpha$. Then $1/(10B)\le\lambda\le1$ and $\Lambda<2$ under the threshold, using the clique bound or the first-interval formula of \nref{t-kernel}. Use the positive bounded function
+\[
+w=\sum_{j\ge0}\Lambda^{-j}K^j\mathbf 1,\qquad1\le w\le1+B/(\Lambda-\lambda).
+\]
+Indeed $\norm{K^j\mathbf 1}_\infty\le\sqrt{\tau+1}\,\lambda^{j-1}$ for $j\ge1$ by Cauchy--Schwarz. Also $Kw=\Lambda(w-1)$.
+\step{2}{2} The inductive bound.
+\pf For $n'$ steps remaining at a regular start, the conjugated normalized integral is at most $C_0\Lambda^{n'}w(y)$, $C_0=100B^2$. This holds for zero or one step by steps $\langle1\rangle2$ and $\langle1\rangle3$ and $\Lambda\ge1/(10B)$ (for one step the regular mass is at most $1+\varsigma$).
+\step{2}{3} The induction.
+\pf For the induction, one regular step uses (3) and the exceptional pair costs $(2B/\ell)\norm w_\infty/\Lambda$ when the same power $\Lambda^{n'-1}$ is taken out. The sum of both errors is at most $\Lambda$ since
+\[
+(20/\alpha+2B/(\ell\Lambda))(1+B/(\Lambda-\lambda))\le\Lambda.
+\]
+This closes by the identity for $Kw$.
+\step{2}{4} Undoing the conjugation.
+\pf At the initial state, undoing the conjugation and including $h^{-s}$ gives the left side of (1), the chain bound. The inequality in (1) is the estimate of the extra factors by $\ee^{3B\alpha}$; the factor $h^{1-s}=\ee^{\alpha}$ is included. This chain lemma uses the sign sum from both branches and no independent ansatz for consecutive pivots. The report displays the bound (1) itself; it does not display the integral that the bound controls, which is the one of step $\langle1\rangle1$.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} (Moment costs, part (b).) Uniformly in any finite induced graph, in deterministic $E$, and conditionally on all variables off the averaged sites, a single diagonal pivot inverse or a two-site resolvent entry costs at most $C=\ee^{2B\alpha}$ in its $s$-moment.
+\step{2}{1} The diagonal case.
+\pf For the diagonal use $s_0=1-\ell^{-2}$, split the scalar integral at distance one for cost $1+2M/(1-s_0)$, and use $\eta^{-(s-s_0)}$ for the extra power. This holds for variance two as well.
+\step{2}{2} Two distinct sites at real energy.
+\pf For two distinct sites, first at a real energy condition on their Gaussian difference and integrate their independent common mean (variance $1/2$). Their two-site Schur complement is a real symmetric constant matrix plus this scalar times identity, so its inverse entry costs at most $2(1+2\ell^2)$ at $s_0$.
+\step{2}{3} Extension to positive height at the same $s_0$.
+\pf The bound extends to positive height at the \emph{same} $s_0$ by subharmonic Poisson majorization in the energy variable. In detail the finite resolvent entry is rational with real simple poles (spectral projections also cover repeated eigenvalues). For $\abs G^{s_0}$ the semicircle contours of radius $r$ around poles give vanishing $O(r^{1-s_0})$ boundary contributions at an interior observation point, equivalently apply Poisson on a raised line and use local $L^1$ convergence near each pole. The function decays at infinity. Integrate the resulting Poisson bound in the mean variable by Tonelli; the real estimate holds for a.e.\ energy for each fixed exterior.
+\step{2}{4} The extra power.
+\pf Now use $\abs G\le1/\eta$ for the extra power. The explicit $C$ dominates these costs because $(s-s_0)\log(1/\eta)\le(\alpha+\ell^{-1})(1+\tau)$.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{6} (Depleted paths and the discarded configurations.) Let $a=\ee^{-\sqrt\ell}$. Outside the good cubes with an intact straight segment the moment is controlled by the depleted-path sums, with four allowances (Gaussian, long-path, rare-sea and high-energy Neumann), each at most $(\base\Lambda)^m$.
+\step{2}{1} The path identity and its moments.
+\pf The usual depleted-path identity follows by successive one-site Schur expansions. For length $k$ its individual $s$-moment costs at most $C(Ch^s)^k$, conditionally on variables outside that path, by integrating in visit order.
+\step{2}{2} Sum over paths.
+\pf For the sum over paths Jensen costs at most $8^{(s-1)(k+1)}$ on each length-$k$ term by using weights $8^{-k-1}$ whose sum is below one. This handles $s>1$. On a bad event the same inequality holds before integration. There is at most one path of length $m$, necessarily straight. All lengths $k>m$ combined cost at most $4C(8Ch^s)^{m+1}$ (use $8^{s-1}\le2$).
+\step{2}{3} Bad potential cube.
+\pf For a bad potential cube, some $\abs{v_i}>\ell/2$, widen the Gaussian product to variance two and multiply the bound starting at $m$ by $2^{(2m+1)^2/2}\ee^{-\ell^2/16}$.
+\step{2}{4} High energy.
+\pf Inside the cube and for $\abs E>\ell$, direct Neumann summation gives $\abs{G^{\mathrm{box}}_{xu'}}\le(4/\ell)(8h/\ell)^m$.
+\step{2}{5} Rare sea at $\abs E\le\ell$.
+\pf At $\abs E\le\ell$ discard the event that any off-segment site lies within $a=\ee^{-\sqrt\ell}$ of $E$. On the straight term its conditional cost is at most $2M(2m+1)^2a\,8^{(s-1)(m+1)}C(Ch^s)^m$; use the preceding long-path bound for every other term. There is no straight term for interrupted or nonaxial segments.
+\step{2}{6} The four allowances.
+\pf Each of these four allowances is at most $(\base\Lambda)^m$: in the Gaussian, long and rare-sea errors the overhead besides the displayed small factors is bounded in logs by $10B(m+2)(\alpha+\log\ell)+(2m+1)^2$ (the dimension term is needed only for widening); this is below $\sqrt\ell/2$. For the Neumann bound use $\Lambda\ge1/(10B)$. Good cubes with an intact straight segment are handled as entire matrix elements in the next steps.
+\qedstep{6}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{7} (Proved input with constants checked here; \nref{w-congruence}, \nref{b-upper}.) At real $E$ on the good cube there is an invertible real matrix $L_E$ such that
+\[
+L_E^t(H_{\mathrm{box}}-E)L_E=(H_{\mathrm{ch}}(w)-E)\oplus D_{\mathrm{sea}},\qquad\norm{L_E-I}\le h^{1/2}.
+\]
+Here $D_{\mathrm{sea}}=H_{\mathrm{sea}}-E$; $\abs{w_i}\le\ell$. At fixed sea the joint physical density with its Jacobian in the $w$ coordinates is bounded by twice the product Gaussian density.
+\step{2}{1} Range check: shear and Schur entries.
+\pf To verify the range, real sea elimination costs a shear of norm at most $8h/a$. At either energy the entry errors in the segment Schur matrix obey $e_0h^{\abs{i-j}}$, $e_0=2h^2(8/a)^{m+3}$, by the length-$(\abs{i-j}+2)$ bypass bound.
+\step{2}{2} Clearing the nonnearest links.
+\pf At real energy, to clear row $i$ of nonnearest links subtract multiples of column $i+1$ from later columns and do the transposed row operations. The multipliers are at most $2e_ih^{j-i-1}$; the trailing errors retain their powers of $h$ since $j+k-2i-2\ge\abs{j-k}$. Each of the two linear and the quadratic corrections costs at most $4e_i(2\ell+2)h^{\abs{j-k}}$, so $e_i\le e_0[40(\ell+1)]^m\le h^{3/2}$.
+\step{2}{3} The norm of $L_E-I$.
+\pf Diagonal rescaling to restore the links costs $\abs{\log D_i}\le2mh^{3/2}$ recursively. These bounds give the stated norm by multiplying at most $m$ shears of norm deviation $2(m+1)h^{3/2}$.
+\step{2}{4} Injectivity of the change of variables.
+\pf Each output diagonal is affine in its own $v_i$ with slope $D_i^2$, the multipliers depending only on previous variables by their triangular column supports. Thus sequential inversion gives injectivity.
+\step{2}{5} Density and Jacobian.
+\pf The displacement is at most $20(m+1)(\ell+1)h^{3/2}$, so the total density and Jacobian log cost is below $\log2$.
+\qedstep{7}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{8} The integral on the good event, and (2).
+\step{2}{1} The complex determinant from the real congruence.
+\pf The real congruence controls the \emph{modulus of the complex determinant} without making the integrated potentials complex. Indeed the ordered singular values of $H_{\mathrm{box}}-E$ dominate those of the direct sum in step $\langle1\rangle7$ divided by $\norm{L_E}^2$. For any real symmetric $D$, $\abs{\det(D-\ii\eta)}=\prod_j(s_j(D)^2+\eta^2)^{1/2}$. Divide the full determinant by the unchanged $\abs{\det(D_{\mathrm{sea}}-\ii\eta)}$. The resulting complex Schur determinant is bounded below by the chain determinant modulus times $(1+h^{1/2})^{-2(2m+1)^2}$.
+\step{2}{2} The numerator.
+\pf For its \emph{numerator} use the physical complex Schur cofactor directly. Scale its minor as in \nref{t-floor}, step 3, this time with $q=\ell^2/h$. The bare diagonal contribution to the row and column sums off minus identity is at most $2/\ell+q^{-2}$. The sea contributes at most $(m+1)e_0(1+\ell^2)^{m+1}/(hq)<1/(2\ell)$, since $\abs{H_{ij}}q^{j-i}\le e_0\max(1,(hq)^m)$. The cofactor modulus is at most $h^m(1+3/\ell)^m$. For the tridiagonal chain its numerator is exactly $h^m$.
+\step{2}{3} Conclusion.
+\pf Hence the integral on the good event is at most $2(1+3/\ell)^{ms}(1+h^{1/2})^{2s(2m+1)^2}$ times the bound (1), even after removing all constraints except the $w$-cube there. This and step $\langle1\rangle6$ prove (2). The numerator estimate alone would lose the imaginary-pivot constraint.
+\qedstep{8}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle4$, part (b) is step $\langle1\rangle5$, and part (c) is steps $\langle1\rangle6$ to $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The referee reran an exact algebra check on a $5\times3$ square-lattice patch with rational entries at positive imaginary width: it checks the isolated sea, the real chain congruence, the transformed imaginary metric, the Schur determinant and cofactor, and the two-cut identity (scripts \texttt{review11\_scratch/check\_patch.py} and \texttt{check\_patch.out} in \texttt{theory/large\_t}). These are identities. The probability bounds and the scale of their costs follow from the estimates above and were not verified by computation.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The bounds hold at the fixed disorder $h$ satisfying the threshold, at the Abel width $\eta=h\ee^{-\tau\ell}$ with $\tau_-/2\le\tau\le\tau_++1$. In (a) the Gaussians are restricted to $\abs{w_i}\le\ell$ and $\abs E\le\ell$. In (c) the exponent $s=1+\alpha/\ell$ lies above one; the report's step 4 uses $h^{1-s}=\ee^{\alpha}$. The letter $w$ denotes both the chain variables $w_i$ (steps 1, 2, 7, 8) and the test function of step 4, as in the report; $x$ denotes both the log-ratio coordinate of steps 1 to 4 and the centre of the square in (c).
+\end{remark}

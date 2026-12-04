@@ -1,0 +1,132 @@
+\nodehead{f-cut}{Uniform interference bound across an energy cut}{accepted}{\nref{f-gap}, \nref{s-cesaro}, \nref{s-threshold}, \nref{in-averaging}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S8 ``A positive source response across an energy cut, uniform in volume'' items 1--6 and the benchmark application, displays (24), (25), (26); one-page summary}{REVIEW3 \S1 (lines 37--49) and table lines 3--7: ``Correct as written'' for the source response, concavity, curvature and (24); for (25), absolute sample interference and multiple cuts; for the deterministic-cut passage to the lattice; for the radius-10 constants and the factor two; and for (26) and the improved Ces\`aro rate}{arithmetic of the benchmark constant verified (exact rounding); the report's finite-difference check of the curvature identity was not rerun by the referee (see the remark \emph{Check})}
+\begin{statement}
+Let $\norm{\rho_\sigma}_\infty=1/(\sqrt{2\pi}\sigma)$ ($=M/\sigma$). Let $\Lambda$ be a finite patch (or the lattice where
+stated) with $H=-JA+\diag V$, with independent Gaussian potentials $V_i=\sigma v_i$ ($v_i$ standard), real normalized eigenvectors $u_i$ and eigenvalues $E_i$. Let
+$o$ be the launch site, $D$ a set of $n_D$ sites, $\one_D$ the multiplication by its indicator, and $B$ a finite observation set
+of $m$ sites. The cut is either a deterministic energy $E_*$ or a fixed index cut, chosen independently of the potentials; $\mathcal I_-$
+and $\mathcal I_+$ denote the indices of the levels below and above the cut.
+
+(a) \emph{Source response.} Conditional on the residuals and the other sites, the common mean $\bar V$ of the potentials on $D$ satisfies
+$\bar V\sim N(0,\sigma^2/n_D)$, independent, and $H(\bar V)=H(0)+\bar V\one_D$. Let $\mathcal F(\bar V)=\sum_{i\in\mathcal I_-}E_i(\bar V)$ (the lowest $k$ eigenvalues,
+$k$ fixed) or $\mathcal F(\bar V)=\sum_i\min(E_i(\bar V)-E_*,0)$. Then $\mathcal F$ is concave in $\bar V$, with all slopes in $[0,n_D]$, and $-\mathcal F''$ is a positive
+measure of total mass at most $n_D$; on simple charts away from changes of $\mathcal I_-$,
+$-\mathcal F''(\bar V)=2\sum_{i\in\mathcal I_-,j\in\mathcal I_+}\abs{\langle u_i,\one_Du_j\rangle}^2/(E_j-E_i)$, and other contributions to the curvature
+measure at corners are nonnegative.
+
+(b) \emph{Interference bounds.}
+\begin{equation*}
+ 2\,\E\sum_{i\in\mathcal I_-,\,j\in\mathcal I_+}{\abs{\langle u_i,\one_Du_j\rangle}^2\over E_j-E_i}\le n_D^{3/2}\norm{\rho_\sigma}_\infty,\tag{1}
+\end{equation*}
+\begin{equation*}
+ 2\,\E\sum_{i\in\mathcal I_-,\,j\in\mathcal I_+}{\abs{u_i(o)u_j(o)\langle u_i,\one_Bu_j\rangle}\over E_j-E_i}\le m^{3/4}\norm{\rho_\sigma}_\infty.\tag{2}
+\end{equation*}
+Hence the interference between the below-cut and above-cut components in the ordinary time average over $[0,T]$ at a single
+landing has absolute ensemble expectation bound $\norm{\rho_\sigma}_\infty/T=1/(\sqrt{2\pi}\sigma T)$, and for the set $B$ the bound
+$m^{3/4}\norm{\rho_\sigma}_\infty/T$, uniformly on all patches and also for the expectation of the \emph{absolute sample} cross
+contribution. The bands may touch at the cut; no decay of states in space is asserted. For several deterministic cuts, deleting
+all cross-band terms costs at most the number of cuts times this bound. For a deterministic energy cut the bounds pass to the
+lattice for each fixed time window and finite $B$.
+
+(c) \emph{Benchmark application.} Let $E_*=0$. Let $\bar P_{10}(T)$ be the ordinary time average of the escape probability from
+the square $\abs{x-o}_\infty\le10$. Then, on the infinite lattice as well as on centered open squares containing the retention box,
+\begin{equation*}
+ \Bigl|\bar P_{10}(T)-{2\over T}\int_0^T\E\!\!\sum_{\abs{x-o}_\infty>10}\!\abs{\langle x|\ee^{-\ii tH}\mathbf 1_{H<0}|o\rangle}^2\dd t\Bigr|
+ \le{441^{3/4}\over\sqrt{2\pi}\,\sigma T}.\tag{3}
+\end{equation*}
+At $\sigma/J=2.309$ the right side is $16.6271/(JT)$ (the exact value is $16.627045108\ldots/(JT)$; rounded upward), that is $0.01624$
+at $JT=1024$ and $0.00812$ at $JT=2048$ (rounded upward). It bounds exactly the error from deleting the interference between
+opposite energy signs; dynamics within the lower half-band still enter the reduced observable.
+
+(d) \emph{Fixed patch.} On an $N$-site patch, using the $N-1$ fixed-index cuts, the expectation of the absolute sample error of the
+finite-box time average in $B$ from its sample plateau is at most
+\begin{equation*}
+ {(N-1)\,m^{3/4}\over\sqrt{2\pi}\,\sigma T}.\tag{4}
+\end{equation*}
+
+(e) \emph{Improved strong-disorder rate (conditional).} Assume the regime certified in \nref{s-cesaro} for the refereed spatial
+truncation, in particular $\sigma/J\ge17.40$ (\nref{s-threshold}); write $h=J/\sigma$. Put $T'=\sigma T$ and take the truncation
+radius $L=C_h\log(2+T')$, with $C_h$ sufficiently large, so that the known finite-time boundary error and plateau truncation error
+are $O_h((T')^{-2})$ and $N=(2L+1)^2=O_h((1+\log T')^2)$. Then, with $\bar p^\infty_T(B)$ the ordinary time average of the
+infinite-lattice population in $B$ and $\Pi^\infty(B)=\sum_{x\in B}\Pi^\infty_{xo}$,
+\begin{equation*}
+ \abs{\bar p^\infty_T(B)-\Pi^\infty(B)}=O_{h,B}\bigl((1+\log T')^2/T'\bigr)
+\end{equation*}
+for fixed finite $B$, and $O_h((1+\log T')^{7/2}/T')$ uniformly over all site projections (using $m\le N$ on the truncated patch).
+The earlier refereed uniform bound of \nref{s-cesaro} had the logarithmic exponent $13/2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The concavity statement (a) holds.
+\pf Write $\one_D$ for the projection on a set $D$ of $n_D$ sites, and decompose their Gaussian potentials into the common mean $\bar V$
+and centered residuals. Conditional on the residuals and the other sites, $\bar V\sim N(0,\sigma^2/n_D)$ is independent and
+$H(\bar V)=H(0)+\bar V\one_D$. Choose either the lowest $k$ eigenvalues for fixed $k$, or those below the fixed energy $E_*$. Denote the
+selected indices by $\mathcal I_-$ and the upper ones by $\mathcal I_+$. In the first case let $\mathcal F(\bar V)=\sum_{i\in\mathcal I_-}E_i(\bar V)$, and in the
+second $\mathcal F(\bar V)=\sum_i\min(E_i(\bar V)-E_*,0)$. Both functions are concave. The first is the minimum of $\Tr(P'H(\bar V))$ over rank-$k$
+projections $P'$. The second is the infimum of $\Tr(P'(H(\bar V)-E_*))$ over positive contractions $P'$. Both have all slopes in $[0,n_D]$.
+Their distributional negative second derivatives are positive measures of total mass at most $n_D$.
+\step{1}{2} The bound (1) holds.
+\pf On simple charts away from changes of $\mathcal I_-$, second-order perturbation theory and cancellation of the pairs internal to
+$\mathcal I_-$ give $-\mathcal F''(\bar V)=2\sum_{i\in\mathcal I_-,j\in\mathcal I_+}\abs{\langle u_i,\one_Du_j\rangle}^2/(E_j-E_i)$. Other contributions to the
+curvature measure at corners are nonnegative. Fubini gives simple charts for almost every conditional configuration and almost every
+$\bar V$. Flat integration and the maximum density of the common mean prove (1). Equivalently one can integrate by parts in $\bar V$ against the
+Gaussian density, with $\mathcal F'$ the occupied spectral weight in $D$. The occupied/unoccupied pairing is essential to the sign. This works
+even if the global minimum gap is extremely small. The common spectral cutoff or fixed index must be chosen independently of the
+potentials.
+\step{1}{3} The bound (2) and its consequences hold.
+\pf For the population in $B$, apply Cauchy--Schwarz in the combined level-pair and disorder measure $1/(E_j-E_i)$. Use (1) for
+$D=\{o\}$ on one factor and $D=B$ on the other. The resulting bound is (2). The real eigenvectors give a cosine for each pair, whose
+time average is $\sin(Tg)/(Tg)$. Thus (2) proves the stated interference bound, even for the expectation of the \emph{absolute sample}
+cross contribution. For several deterministic energy cuts, deleting all cross-band terms costs at most the number of cuts times this
+bound. This already holds at $\sigma/J=2.309$, with no asserted decay of states in space. It passes to the lattice for each fixed
+time window and finite $B$: Dirichlet strong resolvent convergence gives the projected dynamics for a deterministic cutoff almost
+surely, since the expected spectral mass of a single deterministic energy is zero by one-site spectral averaging (\nref{in-averaging}).
+\step{1}{4} The benchmark bound (3) holds.
+\pf Take $E_*=0$. The checkerboard sign matrix $S$ satisfies $SH(V)S=-H(-V)$, and $V,-V$ have the same Gaussian law. The lower- and
+upper-half-band squared amplitudes therefore have the same disorder mean at every site and time (complex conjugation reverses time
+for the real matrix). Their cross interference sums to zero over all destinations by orthogonality of the spectral projections. For
+the escape from the radius-$10$ square one may thus evaluate only the negative-energy component, giving (3) with $m=441=\abs{B}$
+the number of sites of the square, by (2). This applies directly on the infinite lattice as well as centered open squares
+containing the retention box. Almost surely there is no spectral atom at the prescribed cut. At $\sigma/J=2.309$, the bound is
+$16.6271/(JT)$, or $0.01624$ at $JT=1024$ and $0.00812$ at $JT=2048$, rounded upward. It bounds exactly the error from deleting
+interference between opposite energy signs. Dynamics within the lower half-band still enter the reduced observable.
+\step{1}{5} The fixed-patch bound (4) holds.
+\pf On an $N$-site patch use the $N-1$ fixed-index cuts in (2). Every unordered distinct pair crosses at least one of them. The
+expectation of the absolute sample error of the finite-box time average in $B$ from its sample plateau is bounded by (4). In
+particular the weighted inverse gaps needed to prove that the \emph{ensemble} coefficient at $1/T$ vanishes in \nref{f-gap}~(3) are
+already integrable by a source derivative. The stronger minimum-gap estimate \nref{f-gap}~(1) provides a quantitative improvement of
+the finite-box power.
+\step{1}{6} The improved rate (e) holds, conditionally.
+\pf Combining (4) with the spatial truncation of \nref{s-cesaro} (\S6.1--3 of the earlier report) improves its infinite-volume
+time-average estimate. Put $T'=\sigma T$, and take the same radius $L=C_h\log(2+T')$ in the regime certified there (in particular
+$\sigma/J\ge17.40$). The known finite-time boundary error and plateau truncation error are $O_h((T')^{-2})$ by choosing $C_h$
+sufficiently large. Then $N=(2L+1)^2=O_h((1+\log T')^2)$. For fixed finite $B$, (4) gives the first bound. Uniformly over all site
+projections use $m\le N$ on the truncated patch and obtain $O_h((1+\log T')^{7/2}/T')$. The earlier refereed bound used the exponent
+$13/2$ uniformly. Neither improvement changes the strength needed for that spatial truncation. No Minami bound, tree enumeration or
+Grassmann saddle is used in this improvement. It comes from retaining the local matrix elements in the spectral response, with the
+Gaussian common shift providing the explicit volume factor.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ are parts (a) to (e).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The bounds concern the deletion of cross-band interference only; within-band dynamics remain. (ii) The cut must
+be deterministic, or a fixed index cut independent of the potentials; the passage to the lattice (REVIEW3 \S1) is for deterministic
+energy cuts and ``requires no infinite-volume interpretation of a fixed-index cut or of the finite spectral sum in (25)'' (the report's display (25), here (2)). (iii) The
+bound cannot be summed over infinitely many cuts at fixed cost; closely spaced levels on the \emph{same} side of all chosen cuts are
+the unresolved part of the open estimate \nref{f-target}. (iv) The rate in (e) is conditional on the refereed truncation and on
+$\sigma/J\ge17.40$; it is not a statement at the benchmark $\sigma/J=2.309$, where (3) is the benchmark statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} No repair was required by the referee, and no sampling was run by the referee. The decimal $16.627045108\ldots$ is the referee's value, ``the three reported
+upward roundings are valid''; the node writer recomputed $441^{3/4}/(\sqrt{2\pi}\cdot2.309)=16.627045108\ldots$ and its quotients by
+$1024$ and $2048$ ($0.0162374\ldots$, $0.0081187\ldots$). The report mentions a $9\times9$ finite-difference check of the curvature
+identity in its \texttt{minor\_check.out}; the referee did not rerun it (REVIEW3 reruns only the STZ curvature certificate). It is
+an identity check on one small system, not evidence about the bound. The referee supplies the following details, recorded here and not added to the proof: the curvature measure has an absolutely continuous density equal to the displayed expression and a possible additional singular
+part (corners, an atom equal to the downward jump of the slope), so that retaining only the density gives a lower bound on the
+measure; the conditional density bound used in (1) is $\sqrt{n_D}\norm{\rho_\sigma}_\infty$ (the conditional density of the common
+mean is at most $\sqrt{n_D}\norm{\rho_\sigma}_\infty$, multiplied by the curvature mass bound $n_D$); in (2) the two squared integrals
+are at most $\norm{\rho_\sigma}_\infty/2$ and $m^{3/2}\norm{\rho_\sigma}_\infty/2$; the exterior interference satisfies
+$I_{B^c}(t)=-I_B(t)$ exactly, with $\psi_\pm(t)=\ee^{-\ii tH}\Sp_\pm\delta_o$ and $I_B(t)=2\re\langle\psi_-(t),\one_B\psi_+(t)\rangle$; and
+for the improved rate the two spatial errors in units $T'=\sigma T$ are bounded by a constant times $T'(1+L)^{1/4}\ee^{-\theta L/2}$ and
+$(1+L)\ee^{-\theta L/2}$, and increasing the logarithmic cutoff coefficient makes each $O_h(T'^{-2})$.
+\end{remark}

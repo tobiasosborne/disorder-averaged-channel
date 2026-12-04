@@ -1,0 +1,111 @@
+\nodehead{b-walk}{Confined signed walk: cofactor and determinant bounds}{checked}{\nref{b-shell}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S4, steps 1--8, displays (3)--(6)}{REVIEW10, table row A-lower: ``Correct as written''; \S2 lines 59--73}{exact rational arithmetic verified identities on an open $6\times3$ patch (author, REPORT10 \S4.8) and an open $7\times5$ patch (referee, REVIEW10 \S7); identities only}
+\begin{statement}
+Let $0<h\le\exp[-\exp(10000)]$, $\ell\ge\ee^{10000}$, $p=\ell^{1/8}$, $M=1/\sqrt{2\pi}$, and
+\[
+ \alpha=\ee^{-\sqrt\ell},\quad\Delta_\ast=\ell-4\sqrt\ell,\quad\omega=p\ell,\quad\eta=\ee^{-10\omega},\quad\epsilon=\ee^{-\sqrt\ell/2},\quad n=d+1.
+\]
+Energies are in $\sigma$-units; index $0$ denotes the site $o$. In the setting of \nref{b-shell} (strip around the axial segment $\mathcal P$ with vertices $0,\dots,d$, detuned sites $\abs{v_j}>\alpha$), eliminate the detuned sites of the island onto $\mathcal P$. Let $\Psi(z)$ be the segment Schur matrix; its diagonal contains the adjustable physical potentials with slope one, and its entries are those of the bare path minus $zI$ plus $\chi_{ij}(z)$.
+\begin{enumerate}
+\item[(a)] For $z=0,\ii\eta$ and $k=\abs{i-j}$,
+\begin{equation*}
+ \abs{\chi_{ij}(z)}\le\chi_k:=\frac{32h^2}{\alpha}(4h/\alpha)^k,\qquad
+ \norm{\Psi(\ii\eta)-\Psi(0)}\le2\eta. \tag{1}
+\end{equation*}
+\item[(b)] Choose real signed amplitudes $u_0=1$, $u_i=\pm\ee^{\varsigma_i}$, $1\le i\le n$, with $\abs{\varsigma_i}\le\omega$, $\abs{\varsigma_i-\varsigma_{i-1}}\le\Delta_\ast$, $\varsigma_0=0$; let $u$ be their vector through index $d$. Solve for the $n$ physical segment potentials from
+\begin{equation*}
+ \Psi(0)u=h\,u_ne_d. \tag{2}
+\end{equation*}
+Each row gives exactly one potential, and all $\abs{v_i}\le3\ee^{-4\sqrt\ell}$.
+\item[(c)] For $z=0$ and $z=\ii\eta$ the endpoint cofactor of $\Psi(z)$ has modulus at least $h^d(1-\epsilon)^d$.
+\item[(d)] The parametrization (2) is injective on the union of all sign sheets in the specified domain. Its absolute Jacobian (log-moduli coordinates) is $h\,\abs{\operatorname{cof}_{0d}\Psi(0)}\,\abs{u_n}$, which is at least $h^n(1-\epsilon)^d\ee^{-\omega}$. The independent Gaussian density on the segment is at least $[M\exp(-5\ee^{-8\sqrt\ell})]^n$.
+\item[(e)] For independent uniform increments on $[-\Delta_\ast,\Delta_\ast]$ the probability to stay within $[-\omega,\omega]$ through $n$ steps is at least $\sinc(\pi\Delta_\ast/(2\omega))^n\ge(1-p^{-2})^n$. Hence the probability of the constructed segment set, conditional on any allowed island sea, is at least
+\begin{equation*}
+ \ee^{-\omega}(1-\epsilon)^d\bigl[4Mh\Delta_\ast\,\ee^{-5\ee^{-8\sqrt\ell}}(1-p^{-2})\bigr]^n. \tag{3}
+\end{equation*}
+(The factor $4$ consists of two signs at every free amplitude and the two sides of the increment interval of width $2\Delta_\ast$.)
+\item[(f)] With $g=32\eta\,\ee^{4\omega}/h$,
+\begin{equation*}
+ \abs{\det\Psi(\ii\eta)}\le h^n\ee^{\omega}\exp[n(\epsilon+\pi\sqrt g)],\qquad
+ \abs{G^{\rm island}_{0d}(\ii\eta)}\ge h^{-1}\ee^{-\omega}(1-\epsilon)^d\ee^{-n(\epsilon+\pi\sqrt g)}. \tag{4}
+\end{equation*}
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a) holds.
+\pf A walk contributing to the correction passes through at least $k+1$ detuned vertices and has length at least $k+2$. Summing $4^lh^l\alpha^{1-l}$ gives the first bound. The eliminated block has resolvents of norm at most $2/\alpha$ at both energies and the coupling has norm at most $4h$. Their difference uses the resolvent identity and costs at most $64h^2\eta/\alpha^2$ in addition to the bare $\eta$.
+\step{1}{2} (b) holds.
+\pf Each row of (2) gives exactly one potential. The two nearest ratios, including the terminal forward ratio where appropriate, cost at most $2h\ee^{\Delta_\ast}$. The sea costs at most $\chi_0+2\sum_{k\ge1}\chi_k\ee^{k\Delta_\ast}$. Since $4h\ee^{\Delta_\ast}/\alpha=4\ee^{-3\sqrt\ell}$, all $\abs{v_i}\le3\ee^{-4\sqrt\ell}$. The changes in the diagonal implement the real self-energy of every allowed sea.
+\step{1}{3} (c) holds.
+\step{2}{1} Take the submatrix of $\Psi(z)$ with rows $0,\dots,d-1$ and columns $1,\dots,d$, divide by $h$, and conjugate so that the entry in row $i$, original column $j$, is multiplied by $\mathsf q^{j-1-i}$, $\mathsf q=\ee^{\ell-2\sqrt\ell}$. Conjugation does not affect the determinant.
+\step{2}{2} Its bare part is minus identity plus a first subdiagonal of modulus at most $(3\ee^{-4\sqrt\ell}+\eta)/(h\mathsf q)$ and a second of modulus $\mathsf q^{-2}$.
+\pf This uses the small \emph{physical} potentials constructed in step $\langle1\rangle2$.
+\step{2}{3} The row and column sums of the absolute sea error are at most
+\begin{equation*}
+ \frac{\chi_0}{h\mathsf q}+\frac1{h\mathsf q}\sum_{k\ge1}\chi_k(\mathsf q^k+\mathsf q^{-k})\le\frac{3\chi_0}{h\mathsf q}. \tag{5}
+\end{equation*}
+\pf Since $4h\mathsf q/\alpha=4\ee^{-\sqrt\ell}$.
+\step{2}{4} The operator-norm error from minus identity is at most $\epsilon$.
+\pf Use the geometric mean of the maximal row and column sums, combining $\langle2\rangle2$ and $\langle2\rangle3$.
+\qedstep{2}
+\pf The endpoint cofactor is the determinant of this submatrix times $h^d$, so its modulus is at least $h^d(1-\epsilon)^d$ at both energies.
+\step{1}{4} (d) holds.
+\step{2}{1} Injectivity.
+\pf Given the potentials, the first $d$ rows, with $u_0=1$, have a unique solution for $u_1,\dots,u_d$ by the cofactor bound of (c); the last row gives $u_n$ uniquely.
+\step{2}{2} The Jacobian.
+\pf Differentiating (2) with respect to the free amplitudes gives $\diag(u_i)\,\dd v=h\,e_d\,\dd u_n-\Psi(0)\,\dd u$, with $\dd u_0=0$. Expansion along the last column and conversion to log moduli gives the absolute Jacobian $h\abs{\operatorname{cof}_{0d}\Psi(0)}\abs{u_n}$, at least $h^n(1-\epsilon)^d\ee^{-\omega}$.
+\step{2}{3} The Gaussian density on the segment is at least $[M\exp(-5\ee^{-8\sqrt\ell})]^n$.
+\pf By step $\langle1\rangle2$. These estimates are uniform even for paths whose signed amplitudes change sign at each site.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} (e) holds.
+\step{2}{1} The confinement probability.
+\pf For independent uniform increments on $[-\Delta_\ast,\Delta_\ast]$ the probability to stay within $[-\omega,\omega]$ through $n$ steps is at least $\sinc(\pi\Delta_\ast/(2\omega))^n\ge(1-p^{-2})^n$. For the killed walk apply its positive kernel to $\cos(\pi x/(2\omega))$ on this interval. Removing the negative part of the cosine outside the interval can only increase its full convolution there, since $\Delta_\ast<\omega$. Iterate from $x=0$ and use that the cosine is at most one.
+\step{2}{2} Display (3).
+\pf From steps $\langle1\rangle4$ and $\langle2\rangle1$ the probability of the constructed segment set, conditional on any allowed island sea, is at least (3). The factor $4$ consists of two signs at every free amplitude and the two sides of the increment interval of width $2\Delta_\ast$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{6} The quadratic form in gradient coordinates.
+\step{2}{1} Put $\Upsilon=\diag(u_0,\dots,u_d)$, $(\Theta v)_i=v_i-v_{i+1}$ for $i<d$, $(\Theta v)_d=v_d$ (here $\Theta$ denotes a matrix only in steps $\langle1\rangle6$ and $\langle1\rangle7$), and $\Gamma_0=\diag(h\abs{u_iu_{i+1}})_{i=0}^d$, including the free terminal amplitude. In coordinates $w=\Gamma_0^{1/2}\Theta v$ the real quadratic form $v^t\Upsilon\Psi(0)\Upsilon v$ has a matrix of norm at most $1+\epsilon$.
+\pf By (2), the row sums of $\Upsilon\Psi(0)\Upsilon$ are zero except for the terminal $hu_du_n$. Thus the form is a sum of signed edge squares with conductances $-\Psi_{ij}(0)u_iu_j$ and terminal term $hu_du_nv_d^2$. The bare conductances and terminal term give a diagonal sign matrix in $w$.
+\step{2}{2} For an error edge $i<j$ with $k=j-i$,
+\begin{equation*}
+ \abs{v_i-v_j}^2\le k\sum_{r=i}^{j-1}\abs{v_r-v_{r+1}}^2,\qquad
+ \abs{u_iu_j}/\abs{u_ru_{r+1}}\le\ee^{(k-1)\Delta_\ast}. \tag{6}
+\end{equation*}
+At most $k$ intervals of length $k$ cover any fixed bond.
+\step{2}{3} The form error relative to $\norm w^2$ is at most $\sum_{k\ge1}k^2\chi_k\ee^{(k-1)\Delta_\ast}/h\le\epsilon$, a geometric-power sum with ratio $4\ee^{-3\sqrt\ell}$.
+\pf By $\langle2\rangle2$ and (1). This uses the row-sum identity also for all diagonal sea corrections; a separate per-site bound on those diagonal terms in gradient coordinates would grow with distance.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{7} (f) holds.
+\step{2}{1} Put $\mathsf S=\Upsilon\Theta^{-1}\Gamma_0^{-1/2}$. Then $\mathsf S^t\Psi(0)\mathsf S$ is the matrix of step $\langle1\rangle6$.
+\step{2}{2} The decreasing singular values obey $\operatorname{sv}_j(\mathsf S)\le2n\ee^{2\omega}/(j\sqrt h)$, $1\le j\le n$.
+\pf Those of $\Theta^{-1}$ are $[2\sin((2j-1)\pi/(4n+2))]^{-1}\le2n/j$, by the difference equation of $\Theta^t\Theta$ with one free and one anchored end (eigenvectors $\cos((i+1/2)(2j-1)\pi/(2n+1))$). Also $\norm\Upsilon\le\ee^\omega$ and $\norm{\Gamma_0^{-1/2}}\le\ee^\omega/\sqrt h$.
+\step{2}{3} The perturbation $\mathsf S^t[\Psi(\ii\eta)-\Psi(0)]\mathsf S$ has $j$-th decreasing singular value at most $g(n/j)^2$, $g=32\eta\ee^{4\omega}/h$.
+\pf From (1) and the singular-value product inequality $\operatorname{sv}_{2j-1}(AB)\le\operatorname{sv}_j(A)\operatorname{sv}_j(B)$. The product inequality follows by restricting inputs to the intersection of the subspace for the second factor and the preimage of that for the first; their codimensions add.
+\step{2}{4} Adding the real matrix of norm $1+\epsilon$ gives singular values at most $1+\epsilon+g(n/j)^2$. Therefore the normalized absolute determinant is at most $\exp[n(\epsilon+\pi\sqrt g)]$.
+\pf Since $\sum_{j=1}^n\log(1+g(n/j)^2)\le n\int_0^\infty\log(1+g/x^2)\,\dd x=\pi n\sqrt g$ by integration by parts.
+\step{2}{5} $\abs{\det\mathsf S}^{-2}=h^n\abs{u_n}$.
+\pf By telescoping.
+\step{2}{6} The first inequality of (4).
+\pf Steps $\langle2\rangle4$ and $\langle2\rangle5$, with $\abs{u_n}\le\ee^\omega$.
+\step{2}{7} The second inequality of (4).
+\pf It uses step $\langle1\rangle3$ at the \emph{same} imaginary energy and the block inverse formula. The determinant estimate keeps the cumulative effect of the small imaginary part exponential in $n\sqrt g$ uniformly in length.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$.
+\step{1}{8} Algebra check.
+\pf Exact rational arithmetic on a six-by-three two-dimensional patch verifies both Jacobian determinant identities, the common Laplacian cofactor, the anchored gradient form and the reconstructed marked vector. The inequalities in this section follow from steps $\langle1\rangle1$ to $\langle1\rangle7$ for every allowed strip.
+\qedstep{1}
+\pf Items (a) to (f) are $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle3$, $\langle1\rangle4$, $\langle1\rangle5$ and $\langle1\rangle7$ (with $\langle1\rangle6$).
+\end{proof}
+\begin{remark}
+\emph{Check.} Exact rational arithmetic on an open $6\times3$ patch (author) and an open $7\times5$ patch (referee) verified identities only: both coordinate Jacobian determinant identities, the common Laplacian cofactor, the anchored gradient form, the reconstructed marked vector, the Schur reconstruction with signed cofactors, the path congruence and the deletion identity at nonzero imaginary energy. They do not test any inequality of the section; all inequalities are analytic. The files are \texttt{theory/large\_t/scratch10/cofactor\_check.py} and \texttt{theory/large\_t/review10\_scratch/check\_exact.py}. The status \emph{checked} refers to these identity checks.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report's display (3) is typeset with a misprint (\texttt{qquad} without a backslash); the display (1) above is read as intended, with the two bounds separated by a quad. The statement is for the strip of \nref{b-shell}, with the constants $\alpha$, $\eta$, $\epsilon$, $\Delta_\ast$, $\omega$ of this node. The relation to REPORT9 \S6.3 is a comparison of constants and is in \nref{b-lower}.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} Nothing is excluded: REVIEW10 \S2 lines 59--73 checks the row and column sums $3\chi_0/(h\mathsf q)$ (with $4h\mathsf q/\alpha=4\ee^{-\sqrt\ell}$ and $4h/(\alpha\mathsf q)$), the error norm $(3\ee^{-4\sqrt\ell}+\eta+3\chi_0)/(h\mathsf q)+\mathsf q^{-2}\le\epsilon$, the singular values of $\Theta^{-1}$ (eigenvectors $\cos((i+1/2)\phi_j)$, $\phi_j=(2j-1)\pi/(2n+1)$) and the product inequality (index $j=\lfloor(k+1)/2\rfloor\ge k/2$).
+\end{remark}

@@ -1,0 +1,1938 @@
+{
+ "nodes": [
+  {
+   "id": "x-ch-series",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [],
+   "statement": "Averaged channel on Z^𝗱 (𝗱=2,3): lazy-walk series with hafnian of the Gram matrix of e_x−e_y, tail Σ_{m+2n>L}B^mΛ^n/(m!n!), B=4𝗱\\|Jt\\|, Λ=σ²t²; dimension lift to 𝗱 Bessel factors; divided-difference form; checks at σ=0, J=0 and the nearest-neighbour transfer; one 4-site numerical check.",
+   "source": "REGISTER §2 CH-1, CH-3, CH-4, CH-5, CH-11; Anderson_Channel_2D_3D_full.md",
+   "referee": "not refereed",
+   "checks": "CH-11: 4-site square quadrature vs truncated Hermite generator, 9×10⁻¹⁵ over 16 entries (N)"
+  },
+  {
+   "id": "x-ch-dilation",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "x-ch-series"
+   ],
+   "statement": "Hopping-resummed series with ‖Φ_t−Φ_t^{[N]}‖_◇ ≤ Σ_{n>N}(2σ²t²)^n/n!; Kraus form by Hermite chaos, CP trace-non-increasing truncation with ‖Φ_t−Φ_{<m}‖_◇ ≤ e^{m−Λ}(Λ/m)^m; block continued fraction of the vacuum compression of e^{−itL} on Fock space.",
+   "source": "REGISTER §2 CH-2, CH-8, CH-10; Anderson_Channel_2D_3D_full.md Theorems 2, K, C",
+   "referee": "not refereed",
+   "checks": "register author rechecked the arithmetic of the bounds (A)"
+  },
+  {
+   "id": "x-ch-laplace",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "x-ch-anylaw",
+    "x-ch-dilation",
+    "x-ch-series"
+   ],
+   "statement": "Cutoff (1+itH/N)^{−N}: entries are finite walk sums with one erfcx value, error ≤ t²C/N+Σ_{q>m₀}C(2N+q−1,q)(a/N)^q; Laplace transform of the channel from the two-resolvent formula with Υ_{1,1}=[𝒢(z)+𝒢(w)]/(z+w), valid for p>4𝗱\\|J\\|. Gaussian law only.",
+   "source": "REGISTER §2 CH-7, CH-9; Anderson_Channel_2D_3D_full.md Theorems E, R",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
+   "id": "x-ch-anylaw",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "x-ch-series"
+   ],
+   "statement": "For any site law μ and η>D\\|J\\|, K_{xy;uw}(t)=e^{2ηt}/(4π²t²) Σ(−J)^{m+n}∬e^{−i(E−E′)t}∂_z∂_wΨ_{α,β}dEdE′, site factors μ_{a,b} from the Stieltjes transform, μ_{1,1}=[g(w)−g(z)]/(z−w); truncation error e^{2ηt}/(4η²t²)Σ_{q>N}C(q+3,3)(D\\|J\\|/η)^q.",
+   "source": "REGISTER §2 CH-6; Anderson_Channel_2D_3D_full.md Theorem F",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
+   "id": "x-am-strong",
+   "group": "A",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "in-ko"
+   ],
+   "statement": "Gaussian bounded-degree graphs: shared-disorder walk formula; Gaussian rank bound B_{b,r}=(√(2π) bDh)^r e^{bDa}/√(r+1); mean loss E L_x = deg x·h·C_1(a)+O(h²), rare-event and typical laws (infinite mean), minimal-interval order h^r, density of states, form factor, polynomial windows a≲h^{−α}, α<1 (explicit window, constants not explicit).",
+   "source": "REGISTER §3 AM-1 to AM-12; Anderson_Model_full.md",
+   "referee": "not refereed",
+   "checks": "none; Z² specialisation: B_{2,2}>1 for σ<15 (register arithmetic)"
+  },
+  {
+   "id": "x-pl-planb",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "x-ch-dilation"
+   ],
+   "statement": "Plan-B sketches: plateau A_{B,L}=E∫p_σ(a(E))w_B(E)dE with the launch site integrated out and a regulated infinite-volume Voigt form; no non-trivial common fixed point in Hilbert–Schmidt class; \\|S_B′\\|≤2‖Γ‖√(S_B(1−S_B))≤‖Γ‖ (‖Γ‖=√2J for R≥1, 2J for R=0); finite-graph dephasing without volume uniformity.",
+   "source": "REGISTER §6a PL-2, PL-3, PL-5, PL-6; PLAN_B D4, D7, D10, D6",
+   "referee": "not refereed",
+   "checks": "PL-2: six small systems (formula and code checks, not lattice evidence) at σ=2.0, 2.309 within 1.2 standard errors, per-sample sd lower 2.4–5.3× (d4_check.py)"
+  },
+  {
+   "id": "x-pl-ko",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "in-ko",
+    "x-am-strong"
+   ],
+   "statement": "Interpolation family F(μ,t) of the stochastic-integral series (μ=0 Lindblad, μ=1 exact): Zeno limit exp[2h²Δ/(1−μ)], termwise limits and non-commuting limits, three large-t regions, jump resummation G=(1/a₀)T(1−(κ/a₀)T)^{−1}, outer 2D diffusivity without logarithm, memory kernel, bridge Fourier modes.",
+   "source": "REGISTER §6a PL-7 to PL-13; PLAN_A R6, PLAN_C §§1–2; scratch_A, scratch_C, scratch_D",
+   "referee": "not refereed",
+   "checks": "dimer, 5-site chain, 2-site, 13×13 torus samplings and quadratures as recorded; PL-11 reran by the register author"
+  },
+  {
+   "id": "e-saddle",
+   "group": "A",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [
+    "in-ko",
+    "x-pl-ko",
+    "x-am-strong",
+    "e-cone"
+   ],
+   "statement": "Exact shifted saddle of the Kurečić–Osborne bridge field for one pair of histories: minimum at φ_n* = √b χ_n, Hessian I, exactly e^(−b‖u‖²/2), shift z*, determinant one; mode truncation factor exp[−(b/2)Σ_{n>N}‖χ_n‖²] with tail Σ‖ζ_j‖²/(π²N); no uniform adiabatic gap.",
+   "source": "REPORT.md sec. 1",
+   "referee": "not refereed",
+   "checks": "one deterministic nine-site truncation check (≈32 at N up to 131072)"
+  },
+  {
+   "id": "e-cone",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Pair term of the word expansion is exactly ∫_K e^(−b‖u‖²/2) 1{s≤1} B(u;1) du; Gaussian expansion (2π)^(r/2) k^(−1/2) (σt)^(−ϖ){E[1_K B_e(Z)] + E[1_K B_(e+1)(Z)]/(σt) + O((σt)^(−2))}, ϖ = r+e; leading polynomial; Euler-trail word count Ω(k) = τ_x(k) Π(ω_i−1+δ_ix)!/Π k_ij!; Fourier quadrature of cone constants.",
+   "source": "REPORT.md sec. 2 items 1-3, 5, 6, eqs (1), (2)",
+   "referee": "accepted: steps 1, 2, 3, 5, 6 correct as written; examples of step 4 not reviewed",
+   "checks": "exact enumeration to length 8 (identity); sampled/quasi-random cubature agreement; referee recomputations of plaquette values"
+  },
+  {
+   "id": "e-tree",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "e-cone"
+   ],
+   "statement": "For a finite connected support S: exact ket density D_S(l) = (ia)^(k−1) Σ_t [z^(q_t)] exp(ia Σ l_i z_i/z_j), equivalently Bessel currents ∏ l_i^(q_i/2) Σ_(div f = q) ∏ i^f J_f(2a√(l_i l_j)); exact skeleton sum over support pairs; exact-support amplitude bounded by 2^(size of S) at every time.",
+   "source": "REPORT.md sec. 4 items 1-3, eq. (4)",
+   "referee": "accepted: steps 1, 2, 3 correct as written; angular saddle and relation to KO series not reviewed",
+   "checks": "fixed-potential identity checks: referee 1e-15; report nine-site cubature (sampled)"
+  },
+  {
+   "id": "e-split",
+   "group": "A",
+   "kind": "bound",
+   "status": "draft",
+   "deps": [
+    "e-front",
+    "x-pl-ko"
+   ],
+   "statement": "At fixed b = σ²t², σ = √b/t, the weak-disorder bound is O(t^(−1) log²t); the variance-split series has absolute static sum ≤ exp(2·abs(μ)·b), measurement sum ≤ exp[(abs(1−μ)−1+Re μ)b], product ≤ e^(4rb) on abs(μ) = r > 1, Taylor tail after order K at μ = 1 ≤ e^(4rb) r^(−K)/(r−1); loose majorant, not a series in Jt.",
+   "source": "REPORT.md sec. 8.1",
+   "referee": "not refereed",
+   "checks": "none specific"
+  },
+  {
+   "id": "s-cofactor",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "in-bhk",
+    "e-cone",
+    "s-series"
+   ],
+   "statement": "Cofactor (adjugate) identity adj(Ξ)_{ab} = (s_a/s_b) Σ_{trees→b} Π C_ij with coefficient N_b(k)/Πk_ij! for every hopping degree, continued to imaginary hopping from the Brydges–van der Hofstad–König cofactor; fixed-time integration by parts I_T(W∂_iF) = ∂_T I_T(WF) − I_T(F∂_iW) − I_{T,i=0}(WF).",
+   "source": "REPORT2 §6, BHK and integration-by-parts paragraphs",
+   "referee": "REVIEW2 table rows §6 step 5/IBP and BHK: correct as written; cited text not checked",
+   "checks": "exact-rational plaquette check to degree 7 (author), not rerun"
+  },
+  {
+   "id": "f-measure",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "in-bhk"
+   ],
+   "statement": "For any finite complex matrix B (arbitrary diagonal), the residence measure D_xo(B) = cof_ox(diag ∂_l − B)[1_{l≥0}∫e^{ψ*Bψ}dθ] has Laplace transform ((Z−B)^{-1})_xo, slices at every T>0 (word expansion, all faces); with B = iaA the exact population is p_t(x) = ∫∫ D_xo(dl) conj(D_xo(dl')) e^{−σ²t²∣l−l'∣²/2}; smooth sphere form also given.",
+   "source": "REPORT3 §1 items 1–4, (1); §2 items 1–2 and sphere formula, (2)",
+   "referee": "REVIEW3 §5 lines 97–103, table rows 21–22: correct as written",
+   "checks": "identity check on one open four-cycle: simplex order 9 vs 262,144 sampled fields, differences within sampling error (sampled, small system)"
+  },
+  {
+   "id": "f-expansion",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "f-measure",
+    "e-cone",
+    "e-count",
+    "s-cone"
+   ],
+   "statement": "At fixed a = Jt, ε = 1/(σt): p_t(x) = ε^d 𝒜_d + ε^{d+1} ℬ_d + O(ε^{d+2}) from exact face-overlap decomposition; nearest neighbours p = δ_o + εL(a)Σ(δ_y−δ_o) + O(ε²), L(a) = √π a² ∫₀¹ J₀(2a√(s(1−s)))² ds; tail ≤ (√(2π)ε)^j Σ(1+n)^j(8∣a∣)^n/n!; all-orders shell error ≤ e^{−ϰ}/(1−e^{−ϰ/8}), ϰ = 2b/N − 16a > 0.",
+   "source": "REPORT3 §3 items 1–4 and 6, (3), (5)–(9)",
+   "referee": "REVIEW3 §6 lines 105–113, table rows 23–24: correct as written",
+   "checks": "referee's Bessel asymptotics (analytic): L(a)/a → √π/2; no numerics"
+  },
+  {
+   "id": "f-stationary",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "f-measure",
+    "f-density"
+   ],
+   "statement": "Stationary geometry of matched sphere pairs: orbital divided-difference identity (1); angular stationarity (common equations suffice when copies coincide; referee repair); multiplier equations (2); cut adjacency A_c u = μu, gap 2Jμ, codimension N−q ≥ N/2; local Morse–Bott phase (2π/t)^{c_*/2}…; clean 10×10 square repeated-level pair; common-angle Bessel formula; tilted normal Gaussian factor e^{−∣g∣²/(2σ²)}.",
+   "source": "REPORT3 §3 tilted Gaussian items 1–3; §4 items 1–6; common-angle integral",
+   "referee": "REVIEW3 §6 lines 113–117, table rows 24–28: correct as written, except §4.2 last sentence wrong and §4.3 repairable gap (both repaired)",
+   "checks": "exact clean-square example; no numerics"
+  },
+  {
+   "id": "f-superfield",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "f-measure",
+    "f-gap",
+    "s-cofactor",
+    "in-averaging"
+   ],
+   "statement": "Marked fixed-time one-superfield-per-site representation (1) of (e^{−itH})_xo; population (2) with interaction −(σ²/2)Σ(ς⁺−ς⁻)², a = Jt, b = σ²t²; branch symmetry U(1∣1)×U(1∣1) after fixing times; Ward operator Q, Q² = 0; mass identity η Σ_x∣G_xo∣² = Im G_oo ≤ π‖ρ_σ‖∞ on average; MSD 4J²t² − (2/3)J²σ²t⁴ + O(t⁶); squared minor (3) = η² Σ∣det G_{ab,I}∣².",
+   "source": "REPORT3 §8 superfield items 1–3, retarded-advanced items 1–5, fermionic cancellation item 1; (18), (19), (22)",
+   "referee": "REVIEW3 §2 lines 53–57, §3 line 77, table rows 8–10, 16: correct as written; \"same level\" read in a.s. simple setting",
+   "checks": "by-hand check of the t⁴ displacement coefficient in the report; no files"
+  },
+  {
+   "id": "f-obstructions",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "f-measure",
+    "f-superfield",
+    "f-stationary",
+    "f-expansion",
+    "f-density",
+    "s-series",
+    "in-stz"
+   ],
+   "statement": "Naive hard-constraint reduction fails at fixed σ/J: expansion (1), cone-tip contact (normalized limit diverges if F₀₀(0,0) ≠ 0), null cone, finite normal tilt e^{−∣g∣²/(2σ²)}; STZ map exact on the ground-state sheet only, density (2) differs from STZ; positive-sheet density on the open 9×9 square is not log-concave: curvature −22034019179215868/1104271171568661 ≈ −19.95345 at J = 1, σ = 2.309.",
+   "source": "REPORT3 §8 hard-constraint items 1–4, (20); horospherical items 1–5, (21)",
+   "referee": "REVIEW3 §2 lines 59–63, §3 lines 67–75, table rows 11–15: correct as written; general \"no autonomous model\" claim unproved (excluded)",
+   "checks": "exact rational arithmetic (80×80 rooted Laplacian), rerun by referee; curvature combination of the three terms recomputed"
+  },
+  {
+   "id": "c-mellin",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "c-log",
+    "c-resolution",
+    "c-blowup",
+    "s-coefficient"
+   ],
+   "statement": "Local Mellin integral ∫_0^1 u^{z−1}[ρ(E+u)+ρ(E−u)]du = 2ρ(E)/z + O_E(1); proper-time representation 1/√(p²+δ²) = π^{-1}∬ e^{−δ(ω_++ω_-)−ip(ω_+−ω_-)}/√(ω_+ω_-); Gaussian average gives 2ρ(E)/ω̄ + O_E(ω̄^{-3}), so the logarithm is ∫dω̄/ω̄; static multi-pivot count gives h^d log^{d−1}(1/h)∏dt_j.",
+   "source": "REPORT6 §5.3–5.4, (10)",
+   "referee": "REVIEW6 §2, table row 13: correct as written; higher-distance time cutoff unproved (row 31)",
+   "checks": "none"
+  },
+  {
+   "id": "c-blowup",
+   "group": "A",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "f-superfield",
+    "f-measure",
+    "f-expansion",
+    "f-obstructions",
+    "f-stationary",
+    "c-endpoint",
+    "s-threshold",
+    "in-fm"
+   ],
+   "statement": "Blow-up of the marked two-branch superintegral by √σ: exact formula (1); Laplace/linearised sea gives shared-disorder retarded and advanced Green correlations (branch condition ν Im z_ν>0); exact Schur elimination with zero remainder and cumulant series with no controlled truncation on the physical ray; faces, contact term, dilation identity (3), fixed-a first-order kernel.",
+   "source": "REPORT6 §1.1–1.5, §2.1–2.4, (1)",
+   "referee": "REVIEW6 §3, table rows 15 to 24 correct; row 18 (positive imaginary parts) wrong, repaired; row 25 (reference (3)) wrong, repaired; H4 expansion unproved (row 32)",
+   "checks": "none"
+  },
+  {
+   "id": "e-count",
+   "group": "B",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "e-cone"
+   ],
+   "statement": "For a ≥ 2 and σ/J ≥ 21: ‖p_t − C_t‖₁ ≤ e^(−1.64a)/(1−e^(−1.64a/8)) + (3/2) e^(−βa)/(1−e^(−βa/8)), β = 24 log(3/e) = 2.3667; ‖C_t‖₁ ≤ 1 + that; first-shell subtraction; finite-degree count (degree ≤ ⌈24a⌉) with error e^(−1.52a)/(1−e^(−7.04a/8)) + (3/2)e^(−βa) for σ/J ≥ 12.",
+   "source": "REPORT.md sec. 3, claim (3), steps 1-4",
+   "referee": "accepted: claim (3) and finite-degree version correct as written; step 5 correct for the stated power counting",
+   "checks": "envelope log sums (deterministic); referee shell-domination check at 49,152 sampled points"
+  },
+  {
+   "id": "e-cesaro",
+   "group": "B",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "e-count",
+    "e-cone"
+   ],
+   "statement": "For σ ≥ 12J and a fixed box, window averages (T<t<2T) of the finite count of degree ≤ ⌈24Jt⌉, given by an elementary difference of powers, converge as T→∞ to the infinite-volume Cesàro plateau Σ_x Π_xo, with error ≤ e^(−1.52JT)/(1−e^(−7.04JT/8)) + (3/2)e^(−βJT) (JT ≥ 2); no pure-point assumption.",
+   "source": "REPORT.md sec. 8.3",
+   "referee": "accepted: correct as written",
+   "checks": "none numerical"
+  },
+  {
+   "id": "s-remainder",
+   "group": "B",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-series",
+    "in-fm"
+   ],
+   "statement": "For admissible fractional-moment exponent s and tilt θ (a_s μ_SAW<1), the truncation error of the signed site-set series on B_L is ≤ 4e^{−(K−4h)²/2} + 2K C_h h^{s/2} √(2 D_L (8L+4) c_s X) for kernel elements, finite retentions and escape; O_h((1+L)e^{−θL/2}) with K = 4h+√(θL); shell sums summable.",
+   "source": "REPORT2 §3 steps 1–7, (4)–(6)",
+   "referee": "REVIEW2 table row §3 steps 1–7: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "s-threshold",
+   "group": "B",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "s-remainder"
+   ],
+   "statement": "μ_SAW ≤ 2.693851 by exact integer transfer on 1,604,149 words; hence a_s μ_SAW<1 for σ/J ≥ 17.40 (minimiser 17.39754 at s≈0.67057); perfect SAW counting cannot reach 12 by this test (needs >14); at 21, X<17, X_θ<205 (e^θ=1.43) and (6) at K=9, L=224 is <4·10⁻¹³.",
+   "source": "REPORT2 §3 steps 8–9",
+   "referee": "REVIEW2 table rows §3 step 8, step 9: correct as written; code comment on 4·10⁻¹⁷ tail wrong, no effect",
+   "checks": "integer, rational and block certificates rerun by referee (states 1,604,149; ratio 17.39754 float; 31,164,683 extensions; bound <3.590·10⁻¹³)"
+  },
+  {
+   "id": "s-rate",
+   "group": "B",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-series"
+   ],
+   "statement": "sup_t P_R(t) ≤ [√(2K‖ρ‖_∞ D_d) + √2 e^{−(K−4h)²/4}]² (O_h((1+√d)e^{−θd})); P_R(∞) ≥ (ω³/8) b^{−2d}, ω=1/(4\\|B_l\\|), b=3+(K_0+√(2/π))/h; rates bracketed in [θ, 2 log b]; P_R(∞)=[Σ W_S](1+O(e^{−δd})); small h: ℓ−log ℓ−log(e√(2/π)) ≤ rate ≤ 2ℓ+2 log(3+√(2/π)).",
+   "source": "REPORT2 §4 steps 1–5, (7)–(9)",
+   "referee": "REVIEW2 table row §4 steps 1–5: correct as written",
+   "checks": "scalar: θ=log 1.43=0.3576744, 2 log b=8.92619 at σ/J=21"
+  },
+  {
+   "id": "s-energy",
+   "group": "B",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-series",
+    "s-rate",
+    "in-fm"
+   ],
+   "statement": "At every h>0, s=3/4, E₀=5+12h: tilted fractional moment gives contraction Λ_c=4/(.96·12^{3/4})<.647, an energy-resolved radius-L error (17) for \\|E\\| ≥ E₀ with pure point spectrum there; at σ/J=2.309, Π_oo ≥ m²/(4\\|B_l\\|) > 1.8·10⁻⁷¹ (l=177, m>3.1·10⁻³³), so P_10(∞) ≤ 1−1.8·10⁻⁷¹.",
+   "source": "REPORT2 §7 steps 1–4, (17)",
+   "referee": "REVIEW2 table row §7 steps 1–4: correct as written",
+   "checks": "referee scalar checks: Λ_c=0.6462533744, m=3.1186431·10⁻³³, allowance 8.98904·10⁻³⁴"
+  },
+  {
+   "id": "h-criterion",
+   "group": "B",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [],
+   "statement": "If a function f with d ≤ f ≤ 1 satisfies the signed two-site integral inequality (1) with constant Λ at hopping h0 (σ-units, fractional exponent s), then E\\|G_xy(z)\\|^s ≤ c Σ over self-avoiding paths x→y of α*^\\|γ\\|, α* = c h0^s Λ, on every finite induced subgraph of Z², for Im z ≥ 0.",
+   "source": "REPORT4 §1, (1), (2)",
+   "referee": "REVIEW4 §1, verdict table rows 1 to 3: Correct as written",
+   "checks": "exact rational 5×5 check of the two Schur identities, rerun by the referee"
+  },
+  {
+   "id": "h-certificate",
+   "group": "B",
+   "kind": "theorem",
+   "status": "checked",
+   "deps": [
+    "h-criterion",
+    "s-threshold"
+   ],
+   "statement": "At s = 6/7 the scalar loss condition (3) holds for 1/h0 = 12, 11.90, 11.85 with Λ = .5522, .5483, .5464, giving walk contraction μα(h0) < .999664, .999749, .999887 (μ = 2.693851); hence the criterion applies for every σ/J ≥ 11.85, with edge weight (4).",
+   "source": "REPORT4 §2, (3), (4), table",
+   "referee": "REVIEW4 §2, rows 4 to 6: Correct as written",
+   "checks": "exact integer sums (pivot.py), rerun by the referee; margins .0000709, .0000867, .00000026"
+  },
+  {
+   "id": "h-spatial",
+   "group": "B",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-certificate",
+    "h-criterion",
+    "s-threshold",
+    "s-remainder",
+    "s-rate"
+   ],
+   "statement": "For σ/J ≥ 11.85, with ν = μα(h) < 1, θ = −log ν, S = 4·3^51/(1−ν): endpoint sums ≤ S e^(−θd); finite-square plateau error (1); sup_t P_R(t) ≤ U e^(−θd/2) with U = 4ρ(0)Γ_h S(4h+1) + 4; root measure pure point.",
+   "source": "REPORT4 §3, (5), (6)",
+   "referee": "REVIEW4 §1 (spatial constants), row 7: Correct as written",
+   "checks": "none beyond the certificate"
+  },
+  {
+   "id": "h-bands",
+   "group": "B",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "s-energy",
+    "h-spatial"
+   ],
+   "statement": "If χ ≤ χ_s(e) and 𝒬 = 4h^s/χ < 1, the REPORT2 (17) energy-resolved bound and pure point type hold in \\|E\\| ≥ e; exterior plateau population ≤ \\|I\\| ρ(0) g_s 4 Ω^(−d)/[√(1−𝒬)(1−1/Ω)]; certified edges at σ/J = 21, 12, 6, 4, 2.309 (first edges 1.25, 1.65, 2.18, 2.64, 3.60; further 2.10, 2.54, 3.46).",
+   "source": "REPORT4 §4, (7), table",
+   "referee": "REVIEW4 §3, rows 8 and 9: Correct as written",
+   "checks": "exact integer lower sums (bands.py, band_edges.py), rerun by the referee"
+  },
+  {
+   "id": "h-direct",
+   "group": "B",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-certificate",
+    "h-bands",
+    "h-return-lower",
+    "h-floor",
+    "s-rate",
+    "s-remainder"
+   ],
+   "statement": "At σ/J = 21: P_10(∞) < .001949, P_4(∞) < .2727, Π_oo > .00897; and the inverse rate of P_R(∞) is bracketed: liminf ≥ log 2.26 = .8153648 (tilt 2.26, contraction < .999797), limsup ≤ 2 log((υ+√(υ²+4))/2) ≤ 5.868644, υ = 2 + √(2/π)/h; ratio below 7.20; no limiting rate.",
+   "source": "REPORT4 §6 step 4, §7",
+   "referee": "REVIEW4 §5 (disorder 21) and §6, rows 14 and 16: Correct as written",
+   "checks": "exact integer and rational arithmetic (side.py), rerun by the referee"
+  },
+  {
+   "id": "h-obstruction",
+   "group": "B",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "h-certificate",
+    "s-threshold"
+   ],
+   "statement": "At σ/J = 8, s = 6/7 the verification (3) cannot hold: it needs loss > .609782 (contraction Λ < .390218) but the certified loss at k = a = 0 is at most 1/2 for any quadrature and U; not a necessity theorem for the model.",
+   "source": "REPORT4 §9, last paragraph",
+   "referee": "REVIEW4 §8, row 18: Correct as written",
+   "checks": "closed-form numbers recomputed by the referee (.3902179538198, .6097820461801)"
+  },
+  {
+   "id": "k-weak-tail",
+   "group": "B",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "s-coefficient"
+   ],
+   "statement": "Obstruction: with tail P{h/\\|v−z\\|>θ}≤min(1,α/θ), α=2Mh, the exact product tail of d envelope factors is α^d Σ_{i<d}(d log(1/α))^i/i!; its fixed-d coefficient is (2M)^d d^{d−1}/(d−1)!, d-th root → 2Me=e√(2/π), a factor e/2 above 4M. Scalar comparison only, not a bound for the Gaussian plateau.",
+   "source": "REPORT8 one page, §6 F3.1–3, (12)",
+   "referee": "REVIEW8: correct as written; scope repair applied",
+   "checks": "none (exact formula)"
+  },
+  {
+   "id": "k-two-pivot",
+   "group": "B",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "k-weak-tail"
+   ],
+   "statement": "Conjecture of the report's author: a two-successive-pivot tail inequality retaining the ratio of the induced column norms gives a strict gain over the independent weak-tail envelope on a set of pivot heights of positive area. The author's subjective estimate: about 1 in 3 for a volume-uniform gain, below 1 in 10 for the sharp coefficient and an improved threshold together.",
+   "source": "REPORT8 one page (conjectural next theorem and odds)",
+   "referee": "REVIEW8: unproved (a conjecture)",
+   "checks": "none"
+  },
+  {
+   "id": "s-series",
+   "group": "C",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "in-rage"
+   ],
+   "statement": "Cesàro and Abel averages of the population tend to the atomic weight Π_xo = E Σ_E \\|⟨x,P_{E}o⟩\\|² at every disorder, P_R(∞) = 1 − Σ_{x∈B_R} Π_xo; exterior atomic weights equal the escape if the root measure is pure point; plateau = signed sum over connected site sets (2); bond cross term −1; Gaussian-integrated weight on a connected graph (3) with spanning-tree Jacobian.",
+   "source": "REPORT2 §1 steps 1–4, §2 steps 1–3, (1)–(3)",
+   "referee": "REVIEW2 table rows §1, §2: correct as written",
+   "checks": "plaquette σ/J=4: 0.08186(6) vs ED 0.08202(15), sampled, not rerun by referee"
+  },
+  {
+   "id": "s-distance",
+   "group": "C",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-series"
+   ],
+   "statement": "At fixed d=R+1, as h↓0, P_R(∞) = 4Π_{(d,0)o} + O(h^{d+1}ℓ^d) = Θ(h^d ℓ^{d−1}); Π_{e₁o}=(√π/2)h+o(h), Π_oo=1−2√π h+o(h); endpoint integral I(E) (10); the straight-trimer weight in the lattice series is ~ h² ℓ/√3, so an embedded weight need not be O(h^{\\|S\\|−1}).",
+   "source": "REPORT2 §5 steps 1–6, (10)–(12)",
+   "referee": "REVIEW2 table rows §5 steps 1–2, 3–5, 6: correct as written",
+   "checks": "none in node"
+  },
+  {
+   "id": "s-coefficient",
+   "group": "C",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-distance",
+    "s-remainder",
+    "s-series"
+   ],
+   "statement": "For fixed d, P_{d−1}(∞) = 4 C_d h^d ℓ^{d−1} [1+O_d(ℓ^{−1/4})], C_d = 2^{d−1}π (2π)^{−d/2}(d+1)^{−1/2} (1/d!) Σ_j (−1)^j C(d,j)(d−2j)^{d−1} (C_4=0.379607, C_11=1.447370); the coefficient is the same for the bare path, via the pivot polytope; iterated limit C_d = √(3π/8)(√(8/π))^d d^{−2}(1−13/(20d)+O(d^{−2})).",
+   "source": "REPORT2 §5.1 steps 1–8, (13)–(14)",
+   "referee": "REVIEW2 table rows §5.1 steps 1–4, 5–7, 8: correct as written",
+   "checks": "volumes d=2..11 vs cube slices (author); sampled lattice ratios d=2,4 (author); referee 7×7 patch d=2: 0.6243(28), 0.61327(66), 0.60186(52) vs 0.5774, sampled"
+  },
+  {
+   "id": "f-density",
+   "group": "C",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "s-series"
+   ],
+   "statement": "On a connected N-site patch, a.s. simple spectrum and full-support eigenvectors; Π_xo = ∫_Δ l_x l_o w(l) dl with explicit positive counting density w (total mass N, ∫l_o w = 1) from the matrix-tree Jacobian ∣𝒯_J(u)∣/∏l_i and Gaussian common-energy integral; all σ>0, J>0; Π_xo > 0 at every landing.",
+   "source": "REPORT3 §5 items 1–3, (12)",
+   "referee": "REVIEW3 §4 lines 81–83, table row 18: correct as written",
+   "checks": "none new (numerical check is in REPORT2 §2)"
+  },
+  {
+   "id": "f-intensity",
+   "group": "C",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "f-density",
+    "s-remainder",
+    "in-rage",
+    "in-averaging"
+   ],
+   "statement": "Finite patch, all t: p_t(x) = Σ_s ∫ w_s u_x u_o [cos(tK_s)]_xo dl with K_s = −JA + diag ω, K_s u = 0; lattice plateau Π^∞_xo = E Σ_μ ∣⟨x∣P_{μ}o⟩∣² (2); positive root integral Π^∞_xo = E∫_𝒢 ρ_σ(E+m) ∣𝒰_x∣²/D dE (3), no threshold; finite-simplex limit (4) with T_L = (L+1)/(8eJ), box error ≤ 2^{−L}/(1−1/(2e)), every σ>0.",
+   "source": "REPORT3 §7 items 1–5, (15), (16); finite-simplex limit items 1–3, (17)",
+   "referee": "REVIEW3 §7 lines 121–127, table row 29: correct as written",
+   "checks": "identity check on one 9×9 sample at t = 2.3: population 0.0496562743044 matches direct propagation (sampled)"
+  },
+  {
+   "id": "h-return-lower",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-bands",
+    "in-averaging"
+   ],
+   "statement": "Expected root mass of [e,K] ≥ m = p(e)(1−p(e))^4 − p(K−4h); return plateau ≥ 2(m−b_l)/(2l+1)²; retention in B_10 ≥ 2(m−b_l)/(2⌈l/11⌉+1)²; sparse-site bound (2); certified return lower endpoints .0006720, .00007190, .000006780, 7.27e−8 at σ/J = 12, 6, 4, 2.309.",
+   "source": "REPORT4 §5 steps 1 to 3",
+   "referee": "REVIEW4 §4, row 10: Correct as written",
+   "checks": "exact formula evaluations, no sampling (rare.py), rerun by the referee; 7.2725272334e−8 at 2.309"
+  },
+  {
+   "id": "h-floor",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-rate"
+   ],
+   "statement": "Positive explicit lower bounds on P_R(∞) at every disorder: directed floor (1); polynomial test 4h^(2d)/[(N^(1/3)+4^(1/3))³ E‖P(H)δ‖²] with a Hermite sum; P_R(t) ≤ (N^(1/3)+1)³ P_R(∞); whole-column bounds giving P_10(∞) ≥ 6.32e−34, 1.14e−28, 1.78e−22, 2.97e−19, 1.10e−15 at σ/J = 21, 12, 6, 4, 2.309.",
+   "source": "REPORT4 §5 steps 4 to 7",
+   "referee": "REVIEW4 §4, rows 11 and 12: Correct as written",
+   "checks": "exact finite sums, rerun by the referee; 1.108414202578e−15 at Jt = 1.62"
+  },
+  {
+   "id": "h-return-upper",
+   "group": "C",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "h-return-lower"
+   ],
+   "statement": "Π_oo ≤ E‖ϱ_o − [H,B]‖²_HS for finitely supported real antisymmetric B; scalar trial Π_oo ≤ 1 − 8h²L/(1+11h²L0); certified return upper endpoints .91707, .87519, .79333, .68201, .490328 at σ/J = 21, 12, 6, 4, 2.309 (frozen 355-term witness .49032736); escape upper endpoints .96868, .98835, .99867, .99999750 at 12, 6, 4, 2.309.",
+   "source": "REPORT4 §6 steps 1 to 3, (8)",
+   "referee": "REVIEW4 §5, row 13: Correct as written",
+   "checks": "exact integer evaluation of the trial norms, rerun by the referee; witness norm in [.49032735, .49032736]"
+  },
+  {
+   "id": "l-alltime",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-energy",
+    "s-remainder",
+    "s-rate",
+    "f-cut",
+    "l-propagation"
+   ],
+   "statement": "All-time bounds: P̄_R(T) ≤ 1 - Π_oo/2; at σ = 2.309 J, R = 10: ≤ 1 - 9e-72, improved to 1 - 2.8e-27 for every T; energy-cut cross term abs(P̄_R - 2P̄_R^-) ≤ (2R+1)^{3/2}/(√(2π) σT), ≤ 16.6271/(JT) at the benchmark; walk-sum spatial bound where contracting.",
+   "source": "REPORT5 §5 steps 2-4",
+   "referee": "REVIEW5 lines 22-24, §5: correct as written",
+   "checks": "referee recomputed the constants (ω = 0.94796, b = 0.11192, p > 5.896e-18, 2.8422e-27, 16.62704510828)"
+  },
+  {
+   "id": "c-endpoint",
+   "group": "C",
+   "kind": "formula",
+   "status": "checked",
+   "deps": [
+    "s-distance",
+    "s-remainder",
+    "in-averaging"
+   ],
+   "statement": "Exact elimination of the two endpoint potentials at fixed sea and width η>0, in σ-units: endpoint block is the inverse of [[v_o−z−a_o, −g],[−g, v_x−z−a_x]], Im ζ = ηD(r), exponential-window population 𝒫_η(x) = ∫E_D I_η(E)dE with I_η = ∫ρ(v_x)(Poi_{ηD(r)}*ρ)(Re ζ)∣r∣²/D(r) dv_x; zero-width formula (REPORT2 (10)); holds on Z² for η>0.",
+   "source": "REPORT6 §3.1–3.3, (2)–(6); §3.7",
+   "referee": "REVIEW6 §1, table rows 3 and 8: correct as written",
+   "checks": "3×3 configuration, h=1/2.309, z=0.17+0.35i: both integrals 0.000765333621872 (author and referee rerun); right side of resolution bound 0.00225687777908"
+  },
+  {
+   "id": "c-resolution",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "c-endpoint"
+   ],
+   "statement": "For every sea, E and η>0 (any h, any volume): I_η(E) ≤ min{M, (1/2)ϰ²/√(ϰ²+η²)}, ϰ=∣g∣/√det(I+𝒲*𝒲); and the commutator bound ϰ ≤ 2h/d, d=∣x−o∣_∞, hence I_η(E) ≤ h/d.",
+   "source": "REPORT6 §3.4–3.5, (7), (7a)",
+   "referee": "REVIEW6 §1, table rows 4 and 5: correct as written",
+   "checks": "referee 7×7 sampled check, 1,600 cases: max dϰ/(2h)=0.4999712515, identity discrepancy 4.39e-10; report: 3×3 identity to 1e-12"
+  },
+  {
+   "id": "c-plateau",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "c-endpoint",
+    "c-resolution",
+    "s-remainder",
+    "s-series"
+   ],
+   "statement": "Disorder-averaged plateau per landing on Z² (any h>0): Π_{xo} ≤ inf_{K>4h}{2Kh/d + 2exp(−(K−4h)²/2)}, order O_h(√log d/d); example h=1/2.309, d=100, K=5.031437819: Π_{xo} ≤ 0.05224285681. Samplewise reading is false (referee counterexample).",
+   "source": "REPORT6 §3.6, (7b); REVIEW6 §1 line 52",
+   "referee": "REVIEW6 §1, table rows 6 (correct) and 7 (samplewise reading: wrong)",
+   "checks": "referee recomputed the benchmark value 0.05224285681"
+  },
+  {
+   "id": "k-fermi-tail",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [],
+   "statement": "For a fixed deterministic cut γ, Σ_{\\|x−o\\|₂≥r} E\\|P_γ(x,o)\\|² ≤ [u/(1−e^{−u²/2})]·√(Mh/2)/r for all u,r>0 (expectation over Gaussian disorder at every σ>0). Benchmark u=1.6, r=11: below 0.060 outside the radius-10 square.",
+   "source": "REPORT8 one page, §2, (1)",
+   "referee": "REVIEW8: correct as written; scope repair applied",
+   "checks": "closed-form value 0.0592162 (referee); no simulation"
+  },
+  {
+   "id": "k-fermi-element",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "c-resolution"
+   ],
+   "statement": "E\\|P_γ(x,o)\\|² ≤ M²κ̂²[5/2+log(c/κ̂)]² for d=\\|x−o\\|_∞≥4, κ̂=h/√(n_even n_odd)<2h/d, c=b₀√(L/κ̂), L=2h/(d−2n₀), b₀=2h/n₀, 1≤n₀<d/2; O(h²/d²); also ≤1/4 at every distance. Benchmark: 0.01528 at d=11, 0.000203 at d=100.",
+   "source": "REPORT8 §3.1–4, 3.7, (3), (4)",
+   "referee": "REVIEW8: correct as written; repair (d≥4, Gaussian expectation) applied",
+   "checks": "closed-form values 0.01527357, 0.00020287 (referee)"
+  },
+  {
+   "id": "k-plateau",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "k-fermi-element",
+    "s-energy",
+    "h-bands",
+    "s-remainder"
+   ],
+   "statement": "Atomic mass of a landing in an interval: Π_I(x,o) ≤ \\|I\\|κ̂/2. Single landing: Π_xo ≤ 𝓔κ̂ + 2(K−𝓔)M𝒬₀^d/(1−𝒬₀) + 2e^{−(K−4h)²/2}, 𝓔=5+12h, 𝒬₀=4/(.96·12^{3/4}); K=𝓔+d gives O_h(1/d). Benchmark 𝓔=4, 𝒬₀=0.854834, K=12, d=100: below 0.03432.",
+   "source": "REPORT8 §3.5–6, (5), (6)",
+   "referee": "REVIEW8: correct as written",
+   "checks": "closed-form value 0.0343125 (referee)"
+  },
+  {
+   "id": "k-retention",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "k-entropy",
+    "h-return-upper"
+   ],
+   "statement": "Ky Fan retention K_m(B)=Σ_{i≤m}λ_i=inf_γ{Tr(B−γ)_++mγ}; Cesàro state converges in Hilbert–Schmidt norm to B_*; slope bound 2(√(σ²+4J²)+4J)√(μ(1−μ)); Tr B_*² ≤ Π_oo so K_m(B_*) ≤ √(mΠ_oo). Benchmark: retention below 0.70024 (m=1), 0.99029 (m=2).",
+   "source": "REPORT8 §6 F2.1–4",
+   "referee": "REVIEW8: correct as written",
+   "checks": "square roots 0.700234, 0.990281 (referee)"
+  },
+  {
+   "id": "k-corner",
+   "group": "C",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "k-cut",
+    "k-fermi-element"
+   ],
+   "statement": "Finite box: −σ⁻¹∂_{v_y}n_x = χ_xy+π_xy (smooth plus corner term), E(χ+π)=−σ⁻¹E[v_y n_x]; integrated identities and Σ_y\\|σ⁻¹E[v_y n_x]\\|² ≤ 1/(4σ²); for x≠y, \\|σ⁻¹E[v_y n_x(γ)]\\| ≤ 2M√e κ̂/σ (algebraic decay, square-summable).",
+   "source": "REPORT8 §6 F4.1–3, (13), (14)",
+   "referee": "REVIEW8: correct as written",
+   "checks": "integrated identities checked algebraically; no numerics"
+  },
+  {
+   "id": "e-square",
+   "group": "D",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "in-ko"
+   ],
+   "statement": "At fixed Gaussian σ, d = R+1, t²/d → δ ∈ (0,∞): column population and P_R/4 over ((Jt)^d/d!)² → Ψ(δ) = e^(−(2J²+σ²)δ) E e^(−δ Var_u χ) (Poisson jumps, uniform transverse momenta); log Ψ = −(2J²+σ²)δ − (2/3)J²σ²δ² + O(δ³); first correction −(2J²+σ²)t²/d.",
+   "source": "REPORT.md sec. 5, eq. (5)",
+   "referee": "not refereed",
+   "checks": "sampled finite-volume diagnostics at σ = 2.309 (Ψ = 0.03941; ratios 0.0504 to 0.0408 for d = 64 to 512)"
+  },
+  {
+   "id": "e-front",
+   "group": "D",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [],
+   "statement": "Weak disorder σ = t^(−α): block error ε(s), mean error Θ(t) ≤ c_J[σ²t log²(2+t) + σ³t² log(2+t)], population error ≤ 4Θ; velocity law 1 − [2 arcsin(v/2J)/π]² for α > 2/3; Airy front P_R = 4a^(−1/3) I(z) + a^(−2/3)[2Ai(z)² − 4I(z)²] + o(a^(−2/3)) for 8/9 < α < 1 (leading term α > 7/9); constants uncalibrated.",
+   "source": "REPORT.md sec. 6, eqs (6), (7)",
+   "referee": "not refereed",
+   "checks": "clean second coefficient 0.2348 vs 0.2341; sampled open-square escapes at σ = t^(−0.97)"
+  },
+  {
+   "id": "e-gap",
+   "group": "D",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [],
+   "statement": "Open square patch of N sites: simple spectrum, no constant gap, L¹ gap density, lim p_t(x) = E Σ ψ_i(x)²ψ_i(o)²; regular critical pairs satisfy A_c u = μu, gap 2Jμ, V_y = E_i + J(Au)_y/u_y; stratum codimension c = N − q ≥ N/2, nonsingular normal Hessian, leading term (2π/t)^(c/2) ... and first local correction; finite patch only.",
+   "source": "REPORT.md sec. 7, eq. (8)",
+   "referee": "not refereed",
+   "checks": "deterministic geometry checks on a 10² patch (gap 2.000000, residual 7e-15)"
+  },
+  {
+   "id": "s-cesaro",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-rate",
+    "in-minami"
+   ],
+   "statement": "In the range of (6), \\|T⁻¹∫₀ᵀ p_t(O)dt − Π(O)\\| = O_h((1+log T)^{13/2}/T) for T ≥ 2 (dimensionless), uniformly over site sets; relative convergence of the Cesàro escape to P_{R(T)}(∞) for R(T)=o(log T).",
+   "source": "REPORT2 §6 steps 1–4, (15)",
+   "referee": "REVIEW2 table row §6 steps 1–4: correct as written",
+   "checks": "none; Minami bound verified directly by referee"
+  },
+  {
+   "id": "s-cone",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-cesaro",
+    "s-remainder",
+    "e-cone",
+    "e-count",
+    "e-cesaro"
+   ],
+   "statement": "On a fixed patch of k sites the all-order cone-extension error is ≤ Σ_{j≥0} exp(16 Jt v_j − 2(σt)² v_j²/k), v_j=1+j/8; the window average of the earlier cone count on [T,2T] estimates the static plateau with error O_h((1+log σT)^{13/2}/(σT)) + r(T), for σ/J ≥ 17.40 (finite degree) or ≥ 21 (all order).",
+   "source": "REPORT2 §6 step 5, (16), and corollary",
+   "referee": "REVIEW2 table rows §6 step 5 and BHK/cone corollary: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "f-gap",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "On a fixed connected patch, N ≥ 2: P(δ_min < η) ≤ Cη^{1+γ}, γ = 1/[2(N+1)], so E[1/δ_min] < ∞; ensemble Cesàro correction (2/T)Σ E[q_ij sin(Tg_ij)/g_ij] is o(1/T) (Riemann–Lebesgue only); with D_* = 2N(N−1)², β_N = γ/[8D_*(2+γ)]: ∣p_t − Π∣ = O(t^{−1/(8D_*)}), ∣p̄_T − Π∣ = O(T^{−1−β_N}).",
+   "source": "REPORT3 §6 items 1–5 and quantitative remainder items 1–4, (13), (14), (4)",
+   "referee": "REVIEW3 §4 lines 85–95, table rows 19–20: correct as written; §6.5 power-rate attribution repaired",
+   "checks": "identity check on one 9×9 patch (σ = 2.309, E = 0.7): flat-minor formula matches to ten decimals; not an exponent"
+  },
+  {
+   "id": "f-cut",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "f-gap",
+    "s-cesaro",
+    "s-threshold",
+    "in-averaging"
+   ],
+   "statement": "For a deterministic energy cut or fixed index cut and n_D-site set D: 2E Σ_{i<cut<j}∣⟨u_i,1_D u_j⟩∣²/(E_j−E_i) ≤ n_D^{3/2}‖ρ_σ‖∞, ‖ρ_σ‖∞ = 1/(√(2π)σ); for m observed sites, m^{3/4}‖ρ_σ‖∞; cross-band interference in the ordinary average ≤ m^{3/4}‖ρ_σ‖∞/T; benchmark radius-10 escape: error ≤ 441^{3/4}/(√(2π)σT) = 16.6271/(JT) at σ/J = 2.309; N−1 cuts give (N−1)m^{3/4}/(√(2π)σT); conditional (σ/J ≥ 17.40) rate O((1+log σT)²/(σT)).",
+   "source": "REPORT3 §8 source response items 1–6, benchmark application, (24)–(26)",
+   "referee": "REVIEW3 §1 lines 37–49, table rows 3–7: correct as written",
+   "checks": "constant 16.627045108… recomputed; no sampling; report's 9×9 curvature check not rerun"
+  },
+  {
+   "id": "f-target",
+   "group": "D",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "f-density",
+    "f-intensity"
+   ],
+   "statement": "Open target (1): for B = {∣x−o∣∞ ≤ 10}, all boxes ⊇ B, σ = 2.309J, ∃ α ∈ (0,1) and volume-independent C_B with E Σ_{0<∣E_i−E_j∣≤δ}∣u_i(o)u_j(o)⟨u_i,1_B u_j⟩∣ ≤ C_B(δ/J)^α for 0<δ<J. Proved only: (1) implies error O_B((JT)^{−α}) of the finite-box time average, uniformly in the box. Author's odds ≈ 20% (source-response route).",
+   "source": "REPORT3 §8 fermionic-cancellation items 2–3, source-response item 6, §9, (23)",
+   "referee": "REVIEW3 §3 line 77, table row 17: unproved (implication correct)",
+   "checks": "none"
+  },
+  {
+   "id": "h-time",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-spatial",
+    "h-certificate",
+    "f-cut"
+   ],
+   "statement": "For σ/J ≥ 11.85 the averaged square population is within ε of its plateau for T ≥ T_ε = 4B[1+log 4B]²/σ, B = max(1, C/ε) (log power 2); smaller sufficient σT = X; at R = 10, ε = .01: 3.365e10 (σ/J = 21), 3.573e14 (12), 2.249e18 (11.85); no benchmark bound.",
+   "source": "REPORT4 §8, (9)",
+   "referee": "REVIEW4 §7, row 17: Correct as written",
+   "checks": "closed-form evaluation (times.py), rerun by the referee"
+  },
+  {
+   "id": "l-propagation",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [],
+   "statement": "For every realization, P̄_{d-1}(T) ≤ U(a): (a/ϖ_d)^{2d}/(2d+1) for a ≤ ϖ_d = (d!/2)^{1/d}, else 1 - 2d ϖ_d/((2d+1)a); for a ≥ a0, ≤ 1 - (1 - U(a0)) a0/a; at d = 11: 4.579e-10, 0.001921, 0.44888 at JT = 2, 4, 8 and 0.72444, 0.93111, 0.99570 at 16, 64, 1024.",
+   "source": "REPORT5 §5 step 1, (12)",
+   "referee": "REVIEW5 line 21, §5: correct as written",
+   "checks": "referee recomputed U_11 at six values (REVIEW5 lines 112-121)"
+  },
+  {
+   "id": "k-cut",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "f-cut",
+    "in-averaging"
+   ],
+   "statement": "Cross term across a deterministic energy cut in the Cesàro window, any real observation projection, any volume: E\\|X_T\\| ≤ (M/(2σT))[2+log(σT/M)] for T≥M/σ; mean escape equals twice the lower band within this (benchmark: below 0.000902 at JT=1024, 0.000481 at 2048). Rank-m sites: E\\|X_T\\| ≤ (M/σ)√(mΓ_m)/T, Γ_m=min{√m, 1+√e·log2+log√(2m/π)}.",
+   "source": "REPORT8 one page, §4.1–5, (2), (7), (8)",
+   "referee": "REVIEW8: correct as written",
+   "checks": "referee closed forms (0.000901615, 0.000480046, Γ_441=4.9615); owner's sampled check, 41×41 patch, 24 samples, supports (2) but does not prove it"
+  },
+  {
+   "id": "k-sumrules",
+   "group": "D",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "in-rage"
+   ],
+   "statement": "Four exact single-operator results: O1 layer-cake and Cesàro-kernel formulas; O2 detuning-weighted column bounds 16J² (sample), 4J² (expected, fixed cut), 8J² (atomic sum); O3 E Σ_x x_j²\\|f(H)_{xo}\\|² ≤ 2J²Lip(f)²; O4 finite-box axial f-sum with double commutator +J times axial adjacency.",
+   "source": "REPORT8 §1.2–1.5 (O1–O4)",
+   "referee": "REVIEW8: correct as written (each)",
+   "checks": "none"
+  },
+  {
+   "id": "k-moment",
+   "group": "D",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "k-sumrules",
+    "in-averaging"
+   ],
+   "statement": "Σ_x x_j² p̄_T(x) = ∫K_T dν_j, K_T=2(1−sinc Tω)/ω², ν_j mass 2J²; Cesàro ballistic bounds (mean-square 4J²T²/3, half-plane J²T²/(3r²)); individual times 2J²t²; linear moments ⇔ ν_j([−s,s])≤D s (constants 4/√3, 60/19); one-bond estimate E Tr(P_I j P_I j) ≤ 2π²J²(M/σ)²\\|I\\|².",
+   "source": "REPORT8 §5.1–6, (9)",
+   "referee": "REVIEW8: correct as written; ballistic-constant repair applied",
+   "checks": "none"
+  },
+  {
+   "id": "k-entropy",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "in-layercake",
+    "k-moment",
+    "h-spatial"
+   ],
+   "statement": "Entropy of the averaged state: \\|dS/dt\\| ≤ n∫Hb(P{σv>s})ds in a box; local rate (10) with free centers; lattice rate 2(√(σ²+4J²)+4J)√(Tr B(log B+S)²); envelope S ≤ 2log coth(ζ/2)+2√2 ζJ\\|t\\| (≤2log(3+2J\\|t\\|)+2√2); time-uniform bound for σ/J≥11.85. Uses an external finite-dimensional commutator bound.",
+   "source": "REPORT8 one page, §6 F1.1–4, (10), (11)",
+   "referee": "REVIEW8: correct as written; positive-definiteness repair applied; cited literature scope unproved",
+   "checks": "none"
+  },
+  {
+   "id": "l-axial",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-distance",
+    "s-coefficient",
+    "f-expansion"
+   ],
+   "statement": "Fixed d ≥ 2, fixed τ = log(JT)/ℓ, h → 0 on the infinite lattice: P̄_{d-1}(T)/(4h^d ℓ^{d-1}) = C_d(τ) + O(ℓ^{-1/8}), also instantaneously and per axial landing (factor four removed); C_d = k_d V_d, additive error; d = 1 neighbour crossovers (coefficient √π/2 as a → ∞, o(h) for τ < 0).",
+   "source": "REPORT5 page one (1), §1 steps 1-6, (2)-(4)",
+   "referee": "REVIEW5 lines 5-12, §1: correct as written; escape from the square correct with a repairable gap (repair applied)",
+   "checks": "none; no patch simulation"
+  },
+  {
+   "id": "l-volume",
+   "group": "E",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "l-axial",
+    "s-series",
+    "s-coefficient"
+   ],
+   "statement": "The cut of the pivot polytope at q < τ has volume V_d(τ) = volume of the bounded-step excursions with adjacent sums ≤ τ; V_d is an integer-knot spline of degree ≤ d-1 (zero for τ ≤ 0, constant for τ ≥ d-1, E_n τ^n/n! on [0,1]), with finite-sum formulas and tables for d = 2, 3, 4.",
+   "source": "REPORT5 page one tables, §2 steps 1-5, (5)-(7)",
+   "referee": "REVIEW5 lines 13-15, §2: correct as written",
+   "checks": "exact polynomial and derivative recomputation for d = 2, 3, 4 (review5_scratch/check.out)"
+  },
+  {
+   "id": "l-two",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "l-axial",
+    "e-cone",
+    "e-count",
+    "f-measure",
+    "f-expansion",
+    "s-distance"
+   ],
+   "statement": "Distance two: fixed-a coefficient Ψ(a) = (2π a²/√3)∫ J0(2a√(l0 l1))² J0(2a√(l1 l2))² ~ π a²/√3 (a → 0), ~ log(a)/√3 (a → ∞); for JT = a ≤ h^(-φ), P̄_1(T) ~ (4/√3) h² log min(a, 1/h), both observables.",
+   "source": "REPORT5 §3 steps 1-6, (8)",
+   "referee": "REVIEW5 lines 16-17, §3: correct as written",
+   "checks": "Gauss-Legendre quadrature of the coefficient at a = 16 to 1024 (review5_scratch/check.py); no patch simulation"
+  },
+  {
+   "id": "l-bridge",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "l-axial",
+    "l-volume",
+    "s-coefficient"
+   ],
+   "statement": "C_d(τ)/C_d(∞) = P(largest adjacent sum ≤ τ) for the uniform bridge excursion; for τ_d/d → α in (0,1) the missing fraction has rate I(α) = sup_s{sα - log(sinh s/s)}; in the iterated limit (h → 0, then d → ∞) the rate of P̄_{d-1}/(h^d ℓ^{d-1}) is -log√(8/π) at every slope.",
+   "source": "REPORT5 page one, §4 steps 1-3, (9)-(10)",
+   "referee": "REVIEW5 lines 18-19, §4: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "l-sqrt",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "l-bridge",
+    "l-volume"
+   ],
+   "statement": "If τ_d/√d → ξ > 0 then C_d(τ_d)/C_d(∞) → Σ_j (1 - 4j²z²) e^(-2j²z²) = F(z), z = √3 ξ/2, the Brownian-bridge range distribution.",
+   "source": "REPORT5 §4 step 4, (11)",
+   "referee": "REVIEW5 line 20, §4: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "l-conjecture",
+   "group": "E",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "l-bridge"
+   ],
+   "statement": "Conjecture: along d = ⌊√ℓ⌋, τ_d = d/θ, P̄_{d-1}/(4h^d ℓ^{d-1} C_d(τ_d)) → 1, and the rate -log√(8/π); the author's subjective odds about 60% (relative) and 80% (rate). Later nodes g-joint and w-window prove a joint limit only in stated windows.",
+   "source": "REPORT5 §4 step 5",
+   "referee": "not refereed as a claim (REVIEW5 line 104: expressly a conjecture)",
+   "checks": "none"
+  },
+  {
+   "id": "c-log",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "c-endpoint",
+    "c-resolution",
+    "s-remainder",
+    "s-coefficient",
+    "in-fm"
+   ],
+   "statement": "h→0, η/h→0, U=min(1,h²/η), L=log(U/h)→∞: 𝒫_η(B_1^c) ~ (4/√3)h²L (four axial distance-two endpoints, 2π∫ρ³=1/√3 each) on a fixed square and on Z²; and for the ordinary window, along every h↓0, JT→∞: P̄_1(T) ~ (4/√3)h² log min{JT,1/h}.",
+   "source": "REPORT6 §4, §5.1, §5.2, (8), (9), (A)",
+   "referee": "REVIEW6 §2, table rows 9 to 12 correct; row 14 (opening explanation of upper cutoff) wrong, repaired",
+   "checks": "none numerical; spatial comparison error O(h^{25/4}) (n=40, K=h^{-4}) confirmed analytically"
+  },
+  {
+   "id": "c-intensity",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "f-density",
+    "f-gap",
+    "f-superfield",
+    "c-endpoint",
+    "c-log",
+    "s-remainder",
+    "s-distance",
+    "s-rate"
+   ],
+   "statement": "Fixed h>0, finite connected patch: weak large-time limit E Σ_j ∣u_j(o)u_j(x)∣² e^{−i(f−f')·l_j} = ∫e^{−i(f−f')·l} l_o l_x w(l)dl (distributional); full support a.s.; at the axial distance-two pair, −log l_m/(2 log(1/h)) ⇒ Uniform[0,1] as h↓0, on a patch and on Z² (marked by ∣u(o)u(x)∣², mass ~ h²log(1/h)/√3).",
+   "source": "REPORT6 §6, (11), (12)",
+   "referee": "REVIEW6 §4, table rows 26 to 29: correct as written; (11) is finite-patch",
+   "checks": "none"
+  },
+  {
+   "id": "c-open",
+   "group": "E",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "c-endpoint",
+    "c-resolution",
+    "c-log",
+    "c-plateau",
+    "c-intensity",
+    "c-mellin",
+    "s-energy",
+    "f-cut"
+   ],
+   "statement": "Proposals with the author's subjective odds, not theorems: crossover function of order h² at JT≍1/h (difference: about even odds), two-pivot area for the axial three-edge path, residence probes of size s^{-α}, and a plateau value at σ=2.309J from (7b) (below 10% odds without a new spatial estimate).",
+   "source": "REPORT6 summary line 25; §5.4; §7.1–7.4",
+   "referee": "REVIEW6 table row 31: unproved; opening reference to (6) must read (5)",
+   "checks": "none"
+  },
+  {
+   "id": "g-marked",
+   "group": "E",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "l-axial",
+    "s-distance",
+    "c-endpoint",
+    "c-resolution"
+   ],
+   "statement": "Exact identity p^K_T(x)/Π = E_ν[1 + Σ_{k≠j} (b_k/b_j) K(σT(E_k−E_j))] for ordinary (sinc) and Abel kernels, any h, d; explicit marked measure \\|g\\| ρ(E+a_o+gr) ρ(E+a_x+g/r)/D(r) dP_D dE dr after deleting the two endpoints; positive-width form with η = 1/(2σT).",
+   "source": "REPORT7 §1.1–2, (2)–(3)",
+   "referee": "REVIEW7 table row §1 and §2 lines 45: correct as written",
+   "checks": "none specific (analytic); Jacobians given by the referee"
+  },
+  {
+   "id": "g-companion",
+   "group": "E",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "g-marked",
+    "l-axial"
+   ],
+   "statement": "Sufficient criterion: with k_* the minimal ratio b_k/b_j and Y = log(h/\\|E_{k_*}−E_j\\|), the row differs from 1−K(e^{log(JT)−Y}) by at most E_ν e_j; bad set of ν-mass β costs ≤ sqrt(Nβ p/Π), smooth test ≤ 2β; endpoint pencil gives a second level near \\|g(r+1/r)\\|. No gap law under ν is derived.",
+   "source": "REPORT7 §1.3–4",
+   "referee": "REVIEW7 §1 row and §2 line 47: correct as written",
+   "checks": "analytic; quadratic inequality X ≤ 2+o(1)+sqrt(NβX) re-derived by referee"
+  },
+  {
+   "id": "g-path",
+   "group": "E",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "g-marked",
+    "s-series",
+    "l-volume"
+   ],
+   "statement": "On the isolated path (not the lattice): exact marked density (4); at energy 0 reference density e^{−h²cosh2y}/K_0(h²), variance/ℓ² → 1/3; Π_path ≥ 3e^{−6√(dϑ_h)}/(4(d+1)^{3/2}) [2hK_0(h²)/√(2π)]^d; exact rate (2h/√(2π))Λ_max(Γ), Λ_max = K_0 + (π²/8+o(1))/K_0.",
+   "source": "REPORT7 §2.1–6, (4), (5), (5a)",
+   "referee": "REVIEW7 §2 rows and lines 49–55: correct as written",
+   "checks": "analytic; (5a) not tested numerically"
+  },
+  {
+   "id": "g-clt",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "g-path"
+   ],
+   "statement": "At fixed h>0, in the zero-energy transfer ensemble of g-path before weighting by ω, s_d/√d is asymptotically centered Gaussian with variance (log Λ)''(0) > 0, Λ(u) the leading eigenvalue of the tilted Bessel matrix Γ(u), \\|Re u\\| ≤ u_0 < 1/2, Λ(u) = Λ(−u).",
+   "source": "REPORT7 §2.7",
+   "referee": "REVIEW7 §2 row and line 57: correct as written",
+   "checks": "analytic"
+  },
+  {
+   "id": "g-window",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "g-companion",
+    "s-remainder",
+    "s-rate",
+    "s-distance",
+    "s-coefficient",
+    "l-axial",
+    "l-volume"
+   ],
+   "statement": "Joint window 2 ≤ d ≤ ⌊10^{−3} log ℓ⌋, 0 ≤ τ = log(JT)/ℓ ≤ d: absolute errors of p̄_T(d,0)/Θ_d = C_d(τ) and Π/Θ_d = C_d(∞) are ≤ ℓ^{−1/10} for large ℓ, Θ_d = h^d ℓ^{d−1}; square escape divide by 4Θ_d; C_d(∞) ≤ 4^d.",
+   "source": "REPORT7 §3, steps 1–8, (6)",
+   "referee": "REVIEW7 table rows §3.1–8 and §1: correct as written (report: not separately refereed by its author)",
+   "checks": "analytic exponent bookkeeping; no numerical test of (6)"
+  },
+  {
+   "id": "g-joint",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "g-window",
+    "g-marked",
+    "s-coefficient",
+    "l-sqrt",
+    "l-bridge",
+    "in-range"
+   ],
+   "statement": "Joint limit h→0, d→∞, d ≤ 10^{−3} log ℓ, d = ⌊[log(JT)/(ξℓ)]²⌋, R = d−1: P̄_R(T)/P_R(∞) → F(√3 ξ/2) (bridge-range law), P_R(∞) ~ 4√(3π/8)/(ℓd²) (√(8/π) hℓ)^d; half plateau at ξ ≃ 1.41276.",
+   "source": "REPORT7 answer paragraph, (1); §3 step 8",
+   "referee": "REVIEW7 table rows 1–2 and §1 line 41: correct as written",
+   "checks": "referee solved F(z)=1/2: z = 1.2234880…, ξ = 1.4127623…; prefactor 4.3416075…"
+  },
+  {
+   "id": "g-additivity",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "g-window",
+    "g-companion"
+   ],
+   "statement": "Fixed d = \\|x\\|_1 ≥ 2, h→0: plateau m_x C_d Θ_d and population Θ_d[m_x C_d(τ)+o(1)], m_x = C(d,\\|x_1\\|); d(d+1) detour paths of length d+2, 2d plaquette substitutions; shells: half-plane 1, strip 2, square 4 landings, diamond 4(2^d−1); 2P_half ≤ P_square ≤ 4P_half at fixed h.",
+   "source": "REPORT7 §4.1–5",
+   "referee": "REVIEW7 table rows §4.1, §4.2–4, §4.5 and §3 lines 61–67: correct as written",
+   "checks": "path counts enumerated through d=8 by referee"
+  },
+  {
+   "id": "g-open",
+   "group": "E",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "g-marked",
+    "g-companion",
+    "g-joint",
+    "g-window"
+   ],
+   "statement": "Conjectures of the report's author: square-root scale with bridge-range shape ~45% (subjective), cube-root for the median ~10%; missing marked-row limit law at fixed small h; proposed finite-patch test at σ = 2.309 J (better than even to discriminate one-pair from multi-level).",
+   "source": "REPORT7 line 27 and §7",
+   "referee": "REVIEW7 table row §7: unproved (open, presented as open)",
+   "checks": "none"
+  },
+  {
+   "id": "w-window",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "w-volume",
+    "w-congruence",
+    "w-upper",
+    "w-retained",
+    "g-marked",
+    "l-sqrt",
+    "s-coefficient",
+    "in-range"
+   ],
+   "statement": "For h ≤ exp[-exp(10000)], 2 ≤ d ≤ ℓ^{1/1000}, 0 ≤ τ ≤ d (ℓ = log(1/h)): \\|Q_d(∞)/U_d − 1\\| + \\|Q̄_d(T)/U_d − V_d(τ)/V_d(∞)\\| ≤ ℓ^{-1/20}, U_d = h^d ℓ^{d−1} k_d V_d(∞); as d → ∞, f_d(T) → F(√3 ξ/2) and Q_d(∞) ~ √(3π/8)/(ℓ d²) (√(8/π) hℓ)^d; the square has 4 times this plateau.",
+   "source": "REPORT9 p.1, §1.1, §5.1–5.2, (1)",
+   "referee": "REVIEW9 Claim A, §1–4: correct as written",
+   "checks": "none beyond w-congruence"
+  },
+  {
+   "id": "w-volume",
+   "group": "E",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "l-volume",
+    "s-coefficient",
+    "g-window"
+   ],
+   "statement": "The pivot polytope cut by q < τ has volume V_d(τ); V_d(∞) = 2^d f_d^step(0)/d (no restriction on h); V_d(∞) ≥ 2^d/(3 d^{3/2}) and U_d ≥ h^d ℓ^{d−1}/[100(d+1)²].",
+   "source": "REPORT9 §1.2–1.3",
+   "referee": "REVIEW9 §1: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "w-congruence",
+   "group": "E",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [
+    "w-volume",
+    "s-remainder",
+    "s-rate",
+    "s-distance",
+    "g-marked",
+    "in-averaging"
+   ],
+   "statement": "In the patch of radius 32(d+1) with \\|E\\| ≤ ℓ^{1/100}, \\|v_i\\| ≤ ℓ^{1/100} on the axial segment and sea detunings > exp(−ℓ^{1/4}): truncation errors < h^{d+1}, exclusions < U_d ℓ^{-2}, and a triangular congruence with ‖L_E − I‖ ≤ h^{1/2} reduces the patch to the bare path, up to a factor in [1 − h^{1/3}, 1 + h^{1/3}] after spectral averaging.",
+   "source": "REPORT9 §1.4–1.5, §2.1–2.6, (3)–(5)",
+   "referee": "REVIEW9 §1–2: correct as written",
+   "checks": "exact rational identities on a 5×3 patch (author) and 7×3 patch (referee) at h = 1/16, E = 0; identities, not inequalities"
+  },
+  {
+   "id": "w-upper",
+   "group": "E",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "w-volume",
+    "w-congruence",
+    "g-path"
+   ],
+   "statement": "On \\|E\\| ≤ K, \\|w_i\\| ≤ 2K (K = ℓ^{1/100}) the bare path mass is at most (1 + ℓ^{-1/2}) U_d in the window, so the axial patch plateau is at most (1 + 2ℓ^{-1/2}) U_d.",
+   "source": "REPORT9 §3.1–3.4",
+   "referee": "REVIEW9 §3: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "w-retained",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "w-volume",
+    "w-congruence",
+    "w-upper",
+    "l-axial",
+    "s-distance"
+   ],
+   "statement": "On retained marks (margin δ = ℓ^{-1/4}, \\|r\\| in [1/ℓ, ℓ], \\|E\\| ≤ K/4) the plateau and the cut mass differ from U_d and U_d V_d(τ)/V_d(∞) by at most U_d ℓ^{-1/6}/4; a companion level splits by \\|Δ\\| ≈ \\|g_0 (r + 1/r)\\|; the normalized time row differs from 1_{q<τ} by at most exp(−ℓ^{1/3}).",
+   "source": "REPORT9 §4.1–4.6",
+   "referee": "REVIEW9 §4: correct as written",
+   "checks": "none beyond w-congruence"
+  },
+  {
+   "id": "w-crossing",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "w-window",
+    "w-retained",
+    "l-sqrt",
+    "in-range"
+   ],
+   "statement": "In the window with d → ∞, for fixed 0 < f < 1 the first crossing satisfies log(J T_f(d))/(ℓ √d) → (2/√3) F^{-1}(f), without monotonicity of the time fraction.",
+   "source": "REPORT9 §5.2–5.3",
+   "referee": "REVIEW9 §4: correct as written",
+   "checks": "none"
+  },
+  {
+   "id": "w-correction",
+   "group": "E",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "w-congruence",
+    "w-volume",
+    "w-upper",
+    "g-path",
+    "s-coefficient"
+   ],
+   "statement": "For h ≤ exp[−exp(10000)] and d = floor(ℓ/100): liminf Q_d(∞)/U_d ≥ exp[(log 2 − γ − E_1(8))/200] > 1.0004; the square exceeds 4U_d likewise. The plateau equivalent of the log window cannot extend to d ≤ h^{-c}.",
+   "source": "REPORT9 p.1, §7.1–7.6, (11), (12)",
+   "referee": "REVIEW9 Claim B, §5: correct as written",
+   "checks": "inequalities log 2 > .69, γ < .59, E_1(8) < .001 only"
+  },
+  {
+   "id": "g-bounds",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-threshold",
+    "s-rate",
+    "s-cesaro",
+    "l-propagation"
+   ],
+   "statement": "For h ≤ 1/17.40: c 𝔟^{−2d} ≤ P_{d−1}(∞) ≤ [√(2KMD_d)+√2 e^{−(K−4h)²/4}]², 𝔟 = 3+(4h+3+√(2/π))/h; Duhamel (JT)^{2d} bound; first crossing JT_f(d) ≥ (d!)^{1/d}𝔟^{−1}[fc(2d+1)/4]^{1/2d}, ≤ h𝔟^{2d}d^{13/2+ε}; growing radius with ratio 1+O((log σT)^{−ε}).",
+   "source": "REPORT7 §5.1–3, (7)",
+   "referee": "REVIEW7 table row §5: correct as written at 17.40; extension to 11.85 with the original walk tail marked Wrong (needs REPORT4 tail, h-spatial)",
+   "checks": "analytic; Duhamel and Stirling steps re-derived"
+  },
+  {
+   "id": "w-brackets",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-rate",
+    "s-cesaro",
+    "g-bounds",
+    "k-weak-tail"
+   ],
+   "statement": "At fixed 0 < h ≤ e^{-6}: −log b_+ ≤ r_− ≤ r_+ ≤ −log b_-, b_+ ≤ 6hℓ with b_+/(hℓ) → 2e/√(2π), b_- ≥ 10^{-5} hℓ with b_-/(hℓ) → 1/√(2π); both inverse rates are ℓ − log ℓ + O(1); limsup_{h↓0}(r_+ − r_−) ≤ log(2e); limsup_d d^{-1} log(J T_f(d)) ≤ −log b_-.",
+   "source": "REPORT9 p.1, §6.1–6.6, (2), (6)–(9)",
+   "referee": "REVIEW9 Claim C, §6: correct as written",
+   "checks": "exact check of the rank-one deletion identity and buffer separation (referee); identity only"
+  },
+  {
+   "id": "w-gluing",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "w-window",
+    "w-brackets",
+    "w-congruence",
+    "w-upper",
+    "s-series",
+    "g-additivity",
+    "g-bounds"
+   ],
+   "statement": "At fixed 0 < h ≤ e^{-6}: if \\|log Q_{m+n}(∞)/(Q_m(∞) Q_n(∞))\\| ≤ C(h) √(m+n) for all m, n (hypothesis, not proved), then the spatial rate exists. Part (b) lists why the window and plateau-floor methods do not give this estimate.",
+   "source": "REPORT9 §8.1–8.3, (10)",
+   "referee": "REVIEW9 Claim D, §7: implication correct as written; the estimate (10) unproved",
+   "checks": "none"
+  },
+  {
+   "id": "w-conjectures",
+   "group": "F",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "w-window",
+    "w-brackets"
+   ],
+   "statement": "Conjectures of the report's author: the spatial rate exists at every fixed 0 < h ≤ e^{-6} (author's subjective odds 65%); at fixed h ≤ h_* the time fraction tends to the bridge-range law after a disorder-dependent rescaling of √d (odds 40%).",
+   "source": "REPORT9 \"Next theorem and odds\", items 1–2",
+   "referee": "not refereed (odds noted as explicitly conjectural, REVIEW9 §8)",
+   "checks": "none"
+  },
+  {
+   "id": "b-bracket",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "b-upper",
+    "b-lower"
+   ],
+   "statement": "For 0<h≤exp[−exp(10000)], with ℓ=log(1/h), p=ℓ^{1/8}, m=⌊p⌋, b*=4Mhℓ: −log b* − 20 log ℓ/(m+2) ≤ r₋ ≤ r₊ ≤ −log b* + 10/p², at fixed h; hence lim_{h→0}[r_±(h) − (ℓ − log ℓ)] = −log(4M). Enclosure width is positive at every fixed h; existence of the rate at fixed h is not proved.",
+   "source": "REPORT10 one page, (1); §§2–5",
+   "referee": "REVIEW10 rows A, D, E: correct as written; one-page wording corrected (rate constant as h→0 limit)",
+   "checks": "explicit error sizes at ℓ=e^{10000} and thresholds 1122^8, 15429^8 evaluated by the referee; no sampling"
+  },
+  {
+   "id": "b-inputs",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "s-rate",
+    "in-fm",
+    "in-averaging"
+   ],
+   "statement": "Inputs on finite induced graphs at σ-units: fractional-moment path bound c_s^{k+1}h^{sk}, c_s ≤ 1+2M/(1−s); root plateau integrand ≤ M Σ E\\|w_y\\|^s; root mass outside [−K,K] ≤ 2exp[−(K−4h)²/2]; static error of replacing the lattice by a square of radius L, 4e^{−(K−4h)²/2} + 2KC_h h^{1/4}√(2D_L(8L+4)c_{1/2}X).",
+   "source": "REPORT10 §1.1–1.3 (cited from REPORT2, REVIEW7)",
+   "referee": "REVIEW10b: correct with the stated repairs (K > 4h stated; X, D_L defined, 0 < h < 1/64 stated); REVIEW10 uses it without review",
+   "checks": "referee, closed form: c_{1/2} = 1.720079974649… < 2"
+  },
+  {
+   "id": "b-upper",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "b-inputs",
+    "in-fm"
+   ],
+   "statement": "For ℓ≥e^{10000}, δ=ℓ^{−2}, s=1−δ, C=4ℓ²: in a box of radius m, E\\|G_{xu}(E)\\|^s ≤ ℓ⁶ b*^m at all real E; two-cut expansion with E\\|G_{vw}\\|^s ≤ 2C; weighted coefficient ≤ ℓ^{−5} for θ = −log b* − 20 log ℓ/(m+2); half-plane plateau ≤ c_h(1+K)e^{−θd}, so r₋ ≥ θ. Factor 4M from the joint constraint on consecutive ratios.",
+   "source": "REPORT10 §2, (2)",
+   "referee": "REVIEW10 rows A, A-upper: correct as written",
+   "checks": "exact identities (two-cut, path congruence) on 7×5 (referee) and 6×3 (author) patches; estimates analytic"
+  },
+  {
+   "id": "b-shell",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [],
+   "statement": "At width η=e^{−10ω}, ω=pℓ, in a strip of sites with \\|v_j\\|>α=e^{−√ℓ} at distances 1..2ϰ (ϰ=⌈100p⌉) from the axial segment, probability ≥ (1−2Mα)^{4ϰd+8ϰ²+4ϰ}; each shell-site deletion obeys \\|ζ\\| ≤ ζ*=η+16h²/α and E_j\\|G_{0d}\\|² ≥ (1+ζ*/α)^{−2}\\|G'_{0d}\\|².",
+   "source": "REPORT10 §3",
+   "referee": "REVIEW10 row A-lower: correct as written",
+   "checks": "deletion identity at nonzero imaginary energy checked exactly on 7×5 patch; estimates analytic"
+  },
+  {
+   "id": "b-walk",
+   "group": "F",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [
+    "b-shell"
+   ],
+   "statement": "On the strip, the segment Schur matrix has \\|χ_{ij}\\| ≤ (32h²/α)(4h/α)^{\\|i−j\\|}; signed amplitudes u_i=±e^{ς_i}, \\|ς_i\\|≤ω, \\|ς_i−ς_{i−1}\\|≤Δ*=ℓ−4√ℓ: cofactor ≥ h^d(1−ε)^d, Jacobian ≥ h^n(1−ε)^d e^{−ω}, probability (3) with factor 4Mh, and \\|det Ψ(iη)\\| ≤ h^n e^{ω}exp[n(ε+π√g)].",
+   "source": "REPORT10 §4, (3)–(6)",
+   "referee": "REVIEW10 row A-lower: correct as written",
+   "checks": "exact rational arithmetic on 6×3 (author) and 7×5 (referee) patches: identities only"
+  },
+  {
+   "id": "b-lower",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "b-shell",
+    "b-walk",
+    "b-inputs"
+   ],
+   "statement": "Patch plateau Σ_j\\|u_j(0)u_j(d)\\|² ≥ (η²/N)\\|G_{0d}(iη)\\|²; liminf of the d-th root of the plateau at (d,0) is ≥ b*e^{−10/p²} (product of strip, deletion, walk factors), which passes to the lattice axial plateau: r₊ ≤ −log b* + 10/p², for ℓ≥e^{10000}.",
+   "source": "REPORT10 §5, (7)",
+   "referee": "REVIEW10 row A-lower: correct as written",
+   "checks": "six error terms each ≤ p^{−2} verified by the referee; analytic"
+  },
+  {
+   "id": "b-soft",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "b-inputs",
+    "b-walk",
+    "g-path",
+    "g-joint",
+    "in-averaging"
+   ],
+   "statement": "Along h→0, d→∞, d≤h^{−1/1000}: liminf Q_d(∞)/{√(3π/8)(ℓd²)^{−1}[2Mh Z_h]^d} ≥ 1, with Z_h=K₀(h²) kept in full; explicit version (10). Consequence: any candidate law with base 4Mhℓ(1+c₀/ℓ+o(1/ℓ)) on d≤ℓ^c, c>1, has c₀ ≥ (log 2 − γ)/2. One-sided.",
+   "source": "REPORT10 §6, (8)–(11)",
+   "referee": "REVIEW10 rows B, D: correct as written; wording repaired (full normaliser K₀(h²) retained, \\|Y\\| ≤ 9ℓ/8 − log 512)",
+   "checks": "identities on 6×3 and 7×5 patches; Fourier and tail steps analytic"
+  },
+  {
+   "id": "b-no-uniform",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "s-coefficient",
+    "g-window",
+    "g-additivity"
+   ],
+   "statement": "With Q_d ~ h^dℓ^{d−1}C_d and V₂=1, V₃=1, V₄=4/3: lim_{h→0} (2²Q₂)(4²Q₄)/(3²Q₃)² = 1024/(243√15) ≈ 1.08805 ≠ 1, whereas any common 𝒜(h)d^{−2}λ(h)^d(1+o(1)) gives 1; so no such equivalent holds uniformly down to d=2.",
+   "source": "REPORT10 §7.1",
+   "referee": "REVIEW10 row C: correct as written",
+   "checks": "closed-form arithmetic recomputed by the referee"
+  },
+  {
+   "id": "b-chain",
+   "group": "F",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "g-path",
+    "g-clt"
+   ],
+   "statement": "Isolated chain only: at marked energy 0 the rate is 2MhΛ_h, Λ_h the top eigenvalue of T_ij=(h²)^{i+j}K_{i−j}(h²)/√((2i)!(2j)!); Z_h(Λ_h−Z_h)→π²/8, so log(Λ_h/Z_h)=(π²/8+o(1))/Z_h²; candidate range scale s_path=2√((log Λ_h(ϑ))″\\|_{ϑ=0}); a CLT, not a bridge or gap law.",
+   "source": "REPORT10 §7.2 (cited from REPORT7)",
+   "referee": "REVIEW10 §4: cited results, correct; not separately re-derived",
+   "checks": "none"
+  },
+  {
+   "id": "b-criteria",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "b-soft",
+    "b-inputs",
+    "b-chain",
+    "b-bracket",
+    "b-lower",
+    "g-marked",
+    "s-rate",
+    "in-range"
+   ],
+   "statement": "Three implications with unverified hypotheses: (a) μ(S^c)=o(B_d) and the bare marked integral ≤(1+o(1))B_d give Q_d(∞)~B_d for d≤ℓ^{3/2}; (b) a coupling (13) with the bridge range gives the bridge-range time profile and log(JT_f)/(s√d)→F^{−1}(f); (c) 𝓛_{i+j} ≤ 𝓛_i+𝓛_j+C(h)√(i+j) gives existence of the rate.",
+   "source": "REPORT10 §§7.3–7.5, (12)–(14)",
+   "referee": "REVIEW10 row C: correct as written; hypotheses unverified",
+   "checks": "none"
+  },
+  {
+   "id": "b-conjectures",
+   "group": "F",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "b-bracket"
+   ],
+   "statement": "Author's conjectures with subjective odds: Q_d(∞)~B_d for d≤ℓ^{3/2} (65%); the fixed-disorder rate exists for h≤exp[−exp(10000)] (70%); the time fraction has Brownian-bridge range shape with scale 2ℓ/√3 for d≤ℓ^{3/2} (45%).",
+   "source": "REPORT10 closing section, items 1–3",
+   "referee": "not reviewed as claims; odds noted as conjectural (REVIEW10 §5)",
+   "checks": "none"
+  },
+  {
+   "id": "t-rate",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "t-kernel",
+    "t-floor",
+    "t-chain",
+    "t-summation",
+    "t-windows"
+   ],
+   "statement": "For compact [τ₋,τ₊]⊂(0,∞), B=20+2τ₊+2/τ₋ and ℓ ≥ exp[(100B)^1000], at every fixed such disorder and τ in [τ₋,τ₊] the liminf and limsup in d of −(1/d)log Q^A_d(he^{−τℓ}) and of −(1/d)log Q̄_d(T_d), JT_d=de^{τℓ}, lie within ℓ^{−1/64} of −log b_* − log λ(τ). No positive onset: for τ≤0 the excess over −log b_* diverges as h→0 (Abel; ordinary by direct comparison).",
+   "source": "REPORT11 one page, (1), (2)",
+   "referee": "REVIEW11 rows (2), F, G, H: correct as written for the brackets; repairs on τ≤0 observable and Abel convention applied",
+   "checks": "threshold arithmetic at [1,4]: log ℓ ≥ 3000^1000 (hand)"
+  },
+  {
+   "id": "t-kernel",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "w-volume",
+    "l-bridge"
+   ],
+   "statement": "Height kernel ½·1{\\|y−y'\\|≤1}·1{y+y'≤τ} on [0,min(τ,(τ+1)/2)]: top eigenvalue λ(τ) simple, positive eigenfunction, min(1,τ)/8 ≤ λ < 1, continuous, strictly increasing, λ(cτ) ≥ cλ(τ), λ=τ/π for τ≤1; pinned volume ratio V_d(τ)/V_d(∞) between (a c_*²/4)·d·λ^(d−2) and 3d^(3/2)‖ψ‖²λ^(d−2).",
+   "source": "REPORT11 §1",
+   "referee": "REVIEW11 row A: correct as written",
+   "checks": "numerical evaluation of the closed-form kernel (Galerkin, 64 and 128 cells per unit), no disorder samples"
+  },
+  {
+   "id": "t-wall",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "t-kernel"
+   ],
+   "statement": "For L=τ/2 ≥ 10^12, k=π/(L+a₀+a₁), λ(τ) ≥ sinc(π/L), \\|λ−sin k/k\\| ≤ 10^13 k³/√L and −log λ(τ)=π²/(6(L+a₀+a₁)²)+O(L^(−7/2)) (remainder ≤ 10^16 L^(−7/2)); a_j are uniform-step exit-endpoint constants (\\|a_j\\|≤3/2, geometric rate q=1−10^−6); leading terms 2π²/(3τ²) − 8π²(a₀+a₁)/(3τ³).",
+   "source": "REPORT11 §2, display (3)",
+   "referee": "REVIEW11 row B: correct as written",
+   "checks": "numerical evaluation of the closed-form kernel, no disorder samples: a₀≈0.297952, a₁=1/2 exact, λ(τ) for 0.25≤τ≤256"
+  },
+  {
+   "id": "t-floor",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "t-kernel",
+    "b-shell",
+    "b-walk"
+   ],
+   "statement": "At fixed disorder with ℓ ≥ exp[(100B)^1000], τ in [τ₋/2,τ₊+1], η=he^{−τℓ}: liminf_d Q^A_d(η)^(1/d) ≥ b_*λ(τ)(D/ℓ)(1−2Ma)^(4R₀)(1+β/a)^(−4)e^(−5e^(−8√ℓ))(1−ε)³e^(−2(ε+π√g)), D=ℓ−4√ℓ, so the upper inverse rate is ≤ −log b_*−log λ(τ)+ℓ^(−1/4).",
+   "source": "REPORT11 §3",
+   "referee": "REVIEW11 row C: correct as written",
+   "checks": "none (hand checks of widths and losses)"
+  },
+  {
+   "id": "t-chain",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "t-kernel",
+    "t-floor",
+    "w-congruence",
+    "b-upper"
+   ],
+   "statement": "With α=ℓ^(1/32), s=1+α/ℓ, m=⌊ℓ^(1/8)⌋, Λ=λ(τ)+1000B⁴/α: the s-moment of a straight chain endpoint resolvent is ≤ e^(3Bα)(b_*Λ)^m; single-site and two-site moments cost ≤ e^(2Bα); for any square of radius m, E\\|G^box_{xu'}(E+iη)\\|^s ≤ e^(5Bα)(b_*Λ)^m for all real E.",
+   "source": "REPORT11 §§4–5, (4), (5), (6)",
+   "referee": "REVIEW11 row D: correct as written",
+   "checks": "exact rational algebra check on a 5×3 patch (identities only); probability bounds not computed"
+  },
+  {
+   "id": "t-summation",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "t-chain",
+    "t-floor",
+    "t-kernel",
+    "b-bracket"
+   ],
+   "statement": "With θ=−log(b_*Λ)−20Bα/(m+2): weighted susceptibility Σ_y e^(θ\\|y₁−x₁\\|)E\\|G^Ω_{xy}\\|^s ≤ 2(2m+3)²Ce^(θ(m+1)); Q^A_d(η) ≤ c(h,η)d e^(−θd)+2d(πη)^(−1)(20/√d)^(2d); hence liminf and limsup of the Abel inverse rate lie within ℓ^(−1/64)/4 of −log b_*−log λ(τ).",
+   "source": "REPORT11 §6",
+   "referee": "REVIEW11 row E: correct as written",
+   "checks": "none (scale inequalities by hand)"
+  },
+  {
+   "id": "t-windows",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "t-summation",
+    "t-floor",
+    "t-chain",
+    "t-kernel",
+    "l-propagation",
+    "g-bounds",
+    "l-volume"
+   ],
+   "statement": "Ordinary-window comparison (1) with η₋=η/ℓ², η₊=2ℓη gives ordinary rates within ℓ^(−1/64); the ℓ^k variant is not quantified in the report; fixed-horizon norm ≤ (Jt)^d/d!; Abel rates in [−log(100h²/η), −log(10^(−7)h²/η)] for h≤η≤1, h≤10^(−3); τ≤0: Abel excess ≥ log(4Mℓ/100), ordinary r₋ ≥ ℓ−log100−2h/η.",
+   "source": "REPORT11 §7 and REVIEW11 §4",
+   "referee": "REVIEW11 row F: §7.1–2 correct as written; §7.3 and τ≤0 correct with stated repair, applied",
+   "checks": "hand check (.2/25)²(.48/25)=1.2288×10^−6 > 10^−7"
+  },
+  {
+   "id": "t-next",
+   "group": "F",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "t-rate",
+    "b-criteria"
+   ],
+   "statement": "Conjectures of the report author: (a) at sufficiently small h and fixed positive width the Abel spatial rate exists (70%, the author's subjective estimate), sufficient estimate l_{i+j} ≤ l_i+l_j+C(h,η)√(i+j); (b) at JT_d=de^{τℓ} the instantaneous population has the same rate correction (45%), via Q_d ≥ e^(−d o_h(1)−o_d(d)) Q̄_d.",
+   "source": "REPORT11 last section",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
+   "id": "x-td-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Time-domain return probability on boxes of side 19 (Gaussian): closed σ², σ⁴ coefficients (σ⁴ at σ=1.5, t=2.5, 2D: −0.0111 against direct 0.0608±0.0006); control variate with variance ratios 2878/5630 (σ=0.35, t=0.5) down to 0.23/0.39 (σ=1.5, t=2); strong side σ=8; method comparison.",
+   "source": "REGISTER §6 TD-1 to TD-6; time_observables/",
+   "referee": "not refereed",
+   "checks": "sampled (16,384 samples; fixed seeds); quadrature refinement 1.2×10⁻¹⁰ (2D), 3.6×10⁻⁸ (3D); finite-box error <4.5×10⁻⁷"
+  },
+  {
+   "id": "x-pl-small",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Dimer transfer (a separate model) p_2=(√π/2)h e^{h²}erfc(h)−h cos(2a+π/4)/(2√a)+O_h(a^{−3/2}), sampled 2D loss at σ=20, 40 follows 4× this; sampled 2D plateau: 1−A_o−2√π h=(6.0±0.5)h² (σ=20), (8.8±1.4)h² (σ=40). Tiny-system work withdrawn as evidence about the lattice.",
+   "source": "REGISTER §6a PL-1, PL-4; PLAN_A, PLAN_B D5; scratch_A/tail_check.py",
+   "referee": "not refereed",
+   "checks": "sampling at σ=20, 40 (9×9 box, 30,000 samples); dimer formula rechecked by hand"
+  },
+  {
+   "id": "x-bench",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Phase-one benchmark: 2D Anderson escape probability from a box, uniform disorder width W (σ = W/√12; W = 8 gives σ = 2.309 J); target: whole curve for t in [0, ∞] at W = 8, R = 10 with a proven two-sided error ≤ 0.01; sampled references with stated half-widths; table of 29 method calculations with recorded verdicts; no Gaussian reference data at that stage.",
+   "source": "bench/ and NORTH_STAR.md",
+   "referee": "not refereed",
+   "checks": "sampled references; verdicts as recorded, not recomputed; bookkeeping inconsistencies listed"
+  },
+  {
+   "id": "e-reference",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled fixed-box reference: open square patches (side 23, 33, 41; 96, 64, 32 draws) at σ = 2.309 J, R = 10; values at t = 4 to 1024 and the exact diagonal ensemble (0.0676(25), 0.222(10), 0.300(19)); size dependence visible at late times; no infinite-volume plateau or exponent verified.",
+   "source": "REPORT.md sec. 9",
+   "referee": "not refereed",
+   "checks": "sampled, one standard error, no multiple-testing coverage"
+  },
+  {
+   "id": "e-obstructions",
+   "group": "G",
+   "kind": "obstruction",
+   "status": "draft",
+   "deps": [
+    "e-count",
+    "e-cone",
+    "e-gap",
+    "e-split",
+    "e-saddle",
+    "e-tree",
+    "e-square",
+    "e-front"
+   ],
+   "statement": "The report's stated obstructions at σ = 2.309 J: cone theorem needs σ/J ≥ 21 (12 finite-degree) and Jt ≥ 2; nine-site direct/leading ratio 2.99e-6 at b = 3 (correction 27.08/√b); no overlap at fixed σ; table of six formulations; author's subjective odds 85%, <20%, even, <10%.",
+   "source": "REPORT.md sec. 8.2, sec. 9, table",
+   "referee": "not refereed (REVIEW line 3 consistent with thresholds)",
+   "checks": "nine-site geometry output"
+  },
+  {
+   "id": "s-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "s-series",
+    "s-remainder",
+    "s-threshold",
+    "s-distance",
+    "s-coefficient"
+   ],
+   "statement": "Sampled evidence: summed open-square series vs periodic diagonal ensembles at σ/J = 21, 12, 6, 4, 2.309 (return .8157(20)…0.0714(27); P_10 4.59(48)·10⁻⁸ at 21, .406(11) at 2.309, finite-volume value near 0.4), embedded 3-site terms, radius slopes, pointwise 95% intervals at 21 (P_10 ≤ 0.0084); volume uncertified below 17.40.",
+   "source": "REPORT2 summary table, §8.1–8.3, §8.2 step 5",
+   "referee": "not refereed except sampler description in §8.2 step 1 (wrong, corrected); aggregates reproduced",
+   "checks": "sampled; production runs not rerun; aggregates and interval endpoints reproduced from raw draws"
+  },
+  {
+   "id": "l-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "l-two"
+   ],
+   "statement": "Owner's open 7×7 Cesàro check at h = 0.01 reports the near-unit slope in units of 4h²/√3 and a plateau above the leading value, consistent with the logarithmic law at distance two; the report gives no data, samples or errors.",
+   "source": "REPORT5 §6 (N, owner's check)",
+   "referee": "not refereed",
+   "checks": "owner's script owner_check3/logtime_check.py (not located); finite patch, sampled evidence only"
+  },
+  {
+   "id": "g-strip",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "g-marked",
+    "g-companion"
+   ],
+   "statement": "Sampled marked-strip experiment (open (d+3)×{3,5} strips): log(JT) at half Abel plateau, e.g. 2.87(5) at h=1/21, d=4, width 3; effective sample sizes 561 down to 1.85 (d=18); sqrt and cube-root offset fits both fit (residual sums 1.00, 1.14); exponent undecided; evidence only.",
+   "source": "REPORT7 answer table and §6",
+   "referee": "REVIEW7 table row §6 and §5 lines 79–83: correct as written; experiment not rerun by the referee",
+   "checks": "sampled; bootstrap errors; independent 64,000-strip check agrees"
+  },
+  {
+   "id": "n-exp1",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled half-plane populations on open Gaussian squares (1,816 fields; σ/J = 6, 4, 3, 2.309, sides 33, 43, 53, 81): plateau decay per step 0.538, 0.281, 0.174, 0.092 (log); half-time fits of four distance laws (log, cube root, root, linear) at 0.0125 level; Brownian-bridge curve fails quartile-width tests at all four; benchmark plateau depends strongly on patch size.",
+   "source": "EXP1.md and exp1/",
+   "referee": "not refereed",
+   "checks": "sampled; bootstrap errors conditional on fields and patch; numerical resolution audits reported"
+  },
+  {
+   "id": "x-ic-xxz",
+   "group": "O",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "x-am-strong",
+    "in-ko"
+   ],
+   "statement": "Random-field XXZ chain (another model): E Y^k=(2h/√π)I_k(a,v)+O(h²), I_k=∫g^k, bond inclusion–exclusion, locality tail Σ(4β_va)^m/m!, ⅜∫p²<I_2<∫p², second coefficient from seven pair supports, I_2→19π/128 (v→0 after a→∞), crossover B(λ) with ratio 19/24, typical samples Y/h² with infinite mean.",
+   "source": "REGISTER §4 IC-1 to IC-8; Interacting_Chain_full.md",
+   "referee": "not refereed",
+   "checks": "none; the second-order coefficients are not evaluated numerically"
+  },
+  {
+   "id": "x-ct-continuum",
+   "group": "O",
+   "kind": "formula",
+   "status": "draft",
+   "deps": [],
+   "statement": "Continuum white-noise Hamiltonian on R², R³ (another model): averaged channel of mollified Hamiltonians converges in trace norm given the literature's strong resolvent convergence; Gaussian momentum integrals give det^{−1} (2D), det^{−3/2} (3D); zero-mode scattering σ²t/(4ϰ) (2D), σ²√t/(√2π^{3/2}ϰ^{3/2}) (3D); the 3D √t onset is non-analytic.",
+   "source": "REGISTER §5 CT-1 to CT-4; chat/04_continuum.md",
+   "referee": "not refereed",
+   "checks": "none (chat sketch, no manuscript); constants rechecked by hand by the node writer"
+  },
+  {
+   "id": "in-ko",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Kurečić–Osborne: for H = H0 + Σ x_j D_j with Gaussian x_j of standard deviation γ, the averaged propagator S(t) = E[e^{itH}] equals a time-ordered exponential integrated over the Brownian-bridge measure, with K = itH0 − (γ²t²/2)ΣD_j²; expanded in γ the leading term is e^{itA − γ²t²B²/2} and the density operator is e^L ρ(0) with L of Lindblad form. Convergence of the series is argued, not proved, in the pages read.",
+   "source": "kurecic2018 (arXiv:1809.04341)",
+   "referee": "input; not refereed",
+   "checks": "full text read (pages 1–8 of the local PDF)"
+  },
+  {
+   "id": "in-fm",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Fractional-moment method: E\\|G_xy\\|^s ≤ C e^{−μ\\|x−y\\|} at large disorder (Aizenman–Molchanov; hypotheses not verified); Schenker Thm 1: E\\|G\\|^{1−1/ln λ} ≤ (ln λ) C_γ(x−y) with per-step factor e ln(λ)/λ (upper bound on a fractional moment only). The reports re-derive the criteria they use.",
+   "source": "aizenman1993; schenker2015; aizenmannd",
+   "referee": "input; not refereed",
+   "checks": "Schenker full text read (hypotheses mu_d gamma<1, uniform disorder lambda>e restored in node); Aizenman–Molchanov search snippets only, hypotheses not verified; finite-volume criteria not searched"
+  },
+  {
+   "id": "in-averaging",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Spectral averaging for a rank-one perturbation with bounded coupling density ρ: the averaged spectral measure of δ_x has density ≤ ‖ρ‖∞, equivalently E Im G_xx(E+iη) ≤ π‖ρ‖∞; Simon–Wolff criterion for the spectral type. Statement not verified against the source.",
+   "source": "simonnd; kotaninnd",
+   "referee": "input; not refereed",
+   "checks": "not verified (memory)"
+  },
+  {
+   "id": "in-wegner",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Wegner estimate (bounded density of states for bounded single-site density); the reports use the one-site bound E Im G_ii ≤ π M, M = max of the site density, derived in place in REPORT8. Statement not verified against the source.",
+   "source": "wegnernd",
+   "referee": "input; not refereed",
+   "checks": "not verified (memory)"
+  },
+  {
+   "id": "in-minami",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Minami-type bound for the finite-volume Anderson model with bounded density: E[N_I(N_I−1)] ≤ (‖ρ‖∞ N \\|I\\|)² (form derived by the referee of REPORT2), hence P(g_min < r, ‖H‖ ≤ K) ≤ C(K+1)N²r. Theorem statement not verified against the source.",
+   "source": "minami1996; combes2009",
+   "referee": "input; not refereed",
+   "checks": "not verified (named with a DOI in REPORT2; not read)"
+  },
+  {
+   "id": "in-rage",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Wiener's theorem: for a finite complex measure μ, (1/T)∫0^T \\|μ̂(t)\\|² dt → Σ_E \\|μ({E})\\|²; consequence: Cesàro/Abel averages of populations tend to the atomic part of the spectral measure; RAGE theorem in words. Statements not verified against the sources.",
+   "source": "wienernd",
+   "referee": "input; not refereed",
+   "checks": "not verified (memory)"
+  },
+  {
+   "id": "in-bhk",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Brydges–van der Hofstad–König Thm 2.1: for a conservative generator A, fixed time T, endpoint b and range R, the local-time density on the simplex is ρ_ab^(R)(l) = cofactor_ab(−A + ∂/∂l) applied to ∫ exp(Σ A_xy √(l_x l_y) e^{i(θ_x−θ_y)}) dθ/(2π)^R; Prop 2.5 gives equivalent forms (derivative-free form).",
+   "source": "brydges2007; brydges2006",
+   "referee": "input; not refereed",
+   "checks": "extended version full text read; published version abstract page"
+  },
+  {
+   "id": "in-range",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "The range of a standard Brownian bridge has distribution function F(z) = Σ_{j∈Z} (1 − 4j²z²) e^{−2j²z²}, z > 0 (Kuiper); discrete bridges of d steps: range/√(d/3) converges to it, so the limiting fraction is F(√3 ξ/2). Statement not verified against the sources.",
+   "source": "perman2014; biane2001",
+   "referee": "input; not refereed",
+   "checks": "search results only"
+  },
+  {
+   "id": "in-layercake",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Stottmeister Thm 1: for trace-class 0 ≤ A ≤ B, Tr A = p, Tr B = 1, [A, log B] is trace class and ‖[A, log B]‖₁ ≤ h₂(p) = −p log p − q log q, q = 1−p, sharp; via the operator layer cake theorem. Hypotheses not certified from the note (REVIEW8).",
+   "source": "stottmeister2026; cheng2025a; cheng2025b; frenkel2023",
+   "referee": "input; not refereed",
+   "checks": "Stottmeister full text read per the note (file not in refs/); the others abstract only"
+  },
+  {
+   "id": "in-stz",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Sabot–Tarrès–Zeng: Thm 1 (2/π)^{n/2}∫1{2β−P>0} e^{−⟨θ,β⟩}\\|2β−P\\|^{−1/2}dβ = e^{−Σ W_ij √(θ_iθ_j)} Π θ_i^{−1/2}; Prop 2 and Thm 3: β ↦ (u, γ) with Jacobian 2^{−(\\|V\\|−1)} e^{−2Σu} D(W,u) (matrix-tree), u distributed as the VRJP mixing measure.",
+   "source": "sabot2017",
+   "referee": "input; not refereed",
+   "checks": "full text read"
+  }
+ ],
+ "cross_group": {
+  "A->B": 2,
+  "A->D": 1,
+  "A->E": 6,
+  "A->G": 4,
+  "A->O": 1,
+  "B->A": 2,
+  "B->C": 13,
+  "B->D": 9,
+  "B->E": 9,
+  "B->F": 9,
+  "B->G": 3,
+  "C->A": 7,
+  "C->B": 6,
+  "C->D": 2,
+  "C->E": 27,
+  "C->F": 2,
+  "C->G": 3,
+  "D->A": 3,
+  "D->C": 4,
+  "D->E": 2,
+  "D->F": 4,
+  "D->G": 3,
+  "E->A": 1,
+  "E->F": 16,
+  "E->G": 3,
+  "I->A": 8,
+  "I->B": 2,
+  "I->C": 5,
+  "I->D": 7,
+  "I->E": 5,
+  "I->F": 5,
+  "I->O": 1
+ }
+}

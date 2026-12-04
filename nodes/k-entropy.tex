@@ -1,0 +1,85 @@
+\nodehead{k-entropy}{Entropy of the disorder-averaged state: rate bounds and logarithmic envelope}{accepted}{\nref{in-layercake}, \nref{k-moment}, \nref{h-spatial}, dictionary}
+\units{physical units}
+\provenance{REPORT8, one page (line 21) and \S6 F1 steps 1 to 4 (lines 145 to 172), displays (10), (11)}{REVIEW8 table rows ``\S1.1 and F1.1, finite-dimensional layer cake and entropy commutator'': ``Correct with a stated repair''; ``\S1.1, exact scope of the cited literature theorems'': ``Unproved''; ``F1.1--3, entropy reduction, threshold bound, (10), and global rate'': ``Correct as written''; ``F1.4, logarithmic entropy envelope and uniform strong-disorder bound (11)'': ``Correct as written''; \S4 (lines 99 to 108), \S6 (lines 138 to 152)}{none (no numerical check)}
+\begin{statement}
+Let $H_v=\sigma\diag(v)-JA$ with Gaussian disorder, $J,\sigma>0$, $U_v(t)=\ee^{-\ii tH_v}$, $\varrho_v(t)=U_v(t)\lvert o\rangle\langle o\rvert U_v(t)^\ast$, $B=B(t)=\E\varrho_v(t)$, $\Lambda_x=\lvert x\rangle\langle x\rvert$, $\mathcal C_x=\E[\sigma v_x\varrho_v(t)]$, $w_x^v=(\varrho_v)_{xx}$, $p_t(x)=B_{xx}$, $\operatorname{Ent}(B)=-\Tr B\log B$, $\dot S=\frac{\dd}{\dd t}\operatorname{Ent}(B(t))$, $L=\log B$ on the support of $B$, and $\operatorname{Hb}(p)=-p\log p-(1-p)\log(1-p)$ the binary entropy with natural logarithm. Put $\varpi_s=\Prob\{\sigma v_x>s\}$.
+
+\emph{External input} (finite dimension; \nref{in-layercake}): if $B$ is a positive definite density matrix (or $\log B$ is taken on the support of $B$), $0\le\mathcal A\le B$ and $\Tr\mathcal A=p$, then $\norm{[\mathcal A,\log B]}_1\le\operatorname{Hb}(p)$.
+
+(a) \emph{Finite box.} In a finite open box of $n$ sites, $\dot B=-\ii[-JA,B]-\ii\sum_x[\Lambda_x,\mathcal C_x]$; the hopping drops out of $\dot S=-\Tr\dot B\log B$, and
+\[
+ \abs{\dot S}\le n\int_0^\infty\operatorname{Hb}(\varpi_s)\,\dd s, \tag{1}
+\]
+an explicit Gaussian integral constant times $n\sigma$, finite by Gaussian decay, with no finite infinite-volume limit.
+
+(b) \emph{Local rate.} For all real constants $\alpha_x,c_x$ (which may depend on $B$ and $t$),
+\[
+ \abs{\dot S}\le2\sum_x\sqrt{\E\bigl[(\sigma v_x-\alpha_x)^2w_x^v\bigr]}\;
+ \sqrt{\langle x\rvert(L-c_x)B(L-c_x)\lvert x\rangle}. \tag{2}
+\]
+For $p_t(x)>0$ the optimal centers are $\alpha_x=\E[\sigma v_xw_x^v]/p_t(x)$ and $c_x=(BL)_{xx}/p_t(x)$; a site of zero occupation contributes zero. With $\mathcal A_{x,\pm,s}=\E[\one_{\{\pm\sigma v_x>s\}}\varrho_v]$ (so $0\le\mathcal A\le B$, $\Tr\mathcal A=\varpi_s$, and $\mathcal C_x=\int_0^\infty(\mathcal A_{x,+,s}-\mathcal A_{x,-,s})\dd s$), each threshold term satisfies $\abs{\Tr\Lambda_x[\mathcal A,L]}\le\min\{\operatorname{Hb}(\varpi_s)/2,\;2\sqrt{\mathcal A_{xx}\langle x\rvert(L-c_x)B(L-c_x)\lvert x\rangle}\}$. These steps hold for mixed initial states whenever the pairings exist.
+
+(c) \emph{Global rate on the lattice.} On $\ell^2(\Z^2)$, (2) holds for almost every $t$, and with $\alpha_x=0$, $c_x=-\operatorname{Ent}(B)$,
+\[
+ \abs{\dot S}\le2\bigl(\sqrt{\sigma^2+4J^2}+4J\bigr)\sqrt{\Tr B\bigl(\log B+\operatorname{Ent}(B)\bigr)^2}.
+\]
+Here $\bigl(\E\norm{\sigma\diag(v)U_v\delta_o}^2\bigr)^{1/2}\le\bigl(\E\norm{H_v\delta_o}^2\bigr)^{1/2}+4J=\sqrt{\sigma^2+4J^2}+4J$, and on compact time intervals $\abs{(U_v)_{xo}}\le\exp(4\ee J\abs t-\abs{x-o}_1)$.
+
+(d) \emph{Logarithmic envelope.} For every disorder strength, every $t$ and every $\zeta>0$,
+\[
+ \operatorname{Ent}(B)\le2\log\coth(\zeta/2)+2\sqrt2\,\zeta J\abs t. \tag{3}
+\]
+For $\zeta=(1+J\abs t)^{-1}$ this is at most $2\log(3+2J\abs t)+2\sqrt2$. In the certified regime $\sigma/J\ge11.85$, with the constants $\mathcal U$ and $\theta=-\log\nu>0$ of \nref{h-spatial} (2) ($\nu<1$; the report's $U_0$, $q$, $\beta=-\tfrac12\log q$ are $\mathcal U$, $\nu$, $\theta/2$), $\sum_x\abs{x-o}_1p_t(x)\le2\mathcal U/(\ee^{\theta/2}-1)$ uniformly in time, so (3) holds with its last term replaced by $2\zeta\mathcal U/(\ee^{\theta/2}-1)$, and the entropy is bounded uniformly in time there.
+\end{statement}
+\begin{proof}
+\step{1}{1} The equation for $\dot B$ and the vanishing of the hopping term.
+\pf Differentiating $\varrho_v$ and averaging gives the displayed commutator equation (the potential $\sigma\diag v=\sum_x\sigma v_x\Lambda_x$). Since $\Tr\dot B=0$, $\dot S=-\Tr\dot B\log B$. The hopping contribution vanishes because $\Tr([A,B]\log B)=0$, $B$ commuting with $\log B$.
+\step{1}{2} The layer-cake representation.
+\pf Conditioning on the sign of one potential leaves infinitely many different Hamiltonians within each class, and the two conditional states do not in general have unitary dynamics under a pair of fixed Hamiltonians; replacing them by a pair of fixed unitary evolutions is unjustified. Instead use the scalar layer cake for each $\sigma v_x$: $\mathcal C_x=\int_0^\infty(\mathcal A_{x,+,s}-\mathcal A_{x,-,s})\dd s$ with $\mathcal A_{x,\pm,s}=\E[\one_{\{\pm\sigma v_x>s\}}\varrho_v(t)]$. These satisfy $0\le\mathcal A\le B$ and, by symmetry, $\Tr\mathcal A=\varpi_s$ for both signs. The two positive conditional operators at level $s$ give the signed integral for $\mathcal C_x$ in trace norm.
+\step{1}{3} Inequality (1).
+\step{2}{1} $\dot S=\ii\sum_x\Tr\Lambda_x[\mathcal C_x,L]$, and for each threshold $\abs{\Tr\Lambda_x[\mathcal A,L]}\le\tfrac12\operatorname{Hb}(\varpi_s)$.
+\pf $\Tr([\Lambda_x,\mathcal C_x]L)=\Tr(\Lambda_x[\mathcal C_x,L])$. The trace of a commutator vanishes, so $\Tr\Lambda_x[\mathcal A,L]=\Tr(\Lambda_x-I/2)[\mathcal A,L]$, of modulus at most $\tfrac12\norm{[\mathcal A,L]}_1\le\tfrac12\operatorname{Hb}(\varpi_s)$ by the external input, since $\norm{\Lambda_x-I/2}=1/2$.
+\step{2}{2} Regularization.
+\pf For finite dimension and singular $B$, divide both $B+\epsilon I$ and $\mathcal A$ by $r_\epsilon=\Tr(B+\epsilon I)$ and apply the theorem. The bound on the unnormalized commutator is $r_\epsilon\operatorname{Hb}(\varpi_s/r_\epsilon)$, which tends to $\operatorname{Hb}(\varpi_s)$ as $\epsilon\downarrow0$, with tails integrable uniformly for small $\epsilon$. Equivalently one can work on the support in the unregularized trace pairing.
+\step{2}{3} Adding the two signs and summing over $x$ gives (1).
+\pf Each sign contributes at most $\tfrac12\int_0^\infty\operatorname{Hb}(\varpi_s)\dd s$ per site; the integral scales as $\sigma$ and is finite by Gaussian decay.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Inequality (2).
+\pf By step $\langle1\rangle3$ (first line), $\dot S=\ii\sum_x(\langle x\rvert\mathcal C_xL\lvert x\rangle-\langle x\rvert L\mathcal C_x\lvert x\rangle)$ is a sum of imaginary parts of $\E\,\sigma v_x\langle x\rvert\varrho_vL\lvert x\rangle$, times $-2$. Subtracting $\alpha_x$ replaces $\mathcal C_x$ by $\mathcal C_x-\alpha_xB$, and the diagonal of $BL$ is real since $B$ and $L$ commute; subtracting $c_x$ from $L$ likewise adds only a real diagonal. For each sample, $\abs{\langle x\rvert\varrho_v(L-c_x)\lvert x\rangle}\le\sqrt{w_x^v}\sqrt{\langle x\rvert(L-c_x)\varrho_v(L-c_x)\lvert x\rangle}$. Multiplying by the centered potential and applying Cauchy--Schwarz first in the positive state and then in disorder gives (2). The two optimal centers follow by separate scalar quadratic minimization for $p_t(x)>0$; a zero occupation gives zero by positivity of the states. Pairing with $\mathcal A$ first gives the same local estimate with $\mathcal A_{xx}$ and $\mathcal A$ in the logarithmic factor; $\mathcal A\le B$ supplies the weaker displayed bound, and the other branch of the minimum is step $\langle1\rangle3$. The first factor in (2) accounts for the covariance between occupation and potential; substituting the unconditioned Gaussian variance at each occupied site would discard that dependence.
+\step{1}{5} Part (c).
+\step{2}{1} The global bound from (2).
+\pf Take $\alpha_x=0$, $c_x=-\operatorname{Ent}(B)$ and Cauchy--Schwarz over sites: $\sum_x\sqrt{\E[\sigma^2v_x^2w_x^v]}\sqrt{\langle x\rvert(L+\operatorname{Ent})B(L+\operatorname{Ent})\lvert x\rangle}\le\bigl(\E\norm{\sigma\diag(v)U_v\delta_o}^2\bigr)^{1/2}\bigl(\Tr B(L+\operatorname{Ent})^2\bigr)^{1/2}$.
+\step{2}{2} The potential energy bound.
+\pf By energy conservation $\norm{H_vU_v\delta_o}=\norm{H_v\delta_o}$, with $\E\norm{H_v\delta_o}^2=\sigma^2+4J^2$. Since $\sigma\diag(v)=H_v+JA$ and $\norm A\le4$, Minkowski in disorder gives $(\E\norm{\sigma\diag(v)U_v\delta_o}^2)^{1/2}\le\sqrt{\sigma^2+4J^2}+4J$.
+\step{2}{3} Envelope for matrix elements.
+\pf On compact time intervals the interaction-picture hopping expansion has phases of modulus one, and $n$ hops cost at most $(4J\abs t)^n/n!$ for a column matrix element. A hop changes the distance $\abs{x-o}_1$ by at most one, so paths reaching $x$ have $n\ge\abs{x-o}_1$; inserting $\ee^n\ee^{-\abs{x-o}_1}\ge1$ on these paths gives $\abs{(U_v)_{xo}}\le\exp(4\ee J\abs t-\abs{x-o}_1)$.
+\step{2}{4} $\Tr B^{1/2}<\infty$ locally uniformly in $t$.
+\pf Concavity of the square root (diagonal Jensen) gives $\Tr B^{1/2}\le\sum_x\sqrt{p_t(x)}$, which is finite and locally uniform in $t$ by step $\langle2\rangle3$. This controls both the entropy and the tails of $\Tr B\abs{\log B}^2$ uniformly at small eigenvalues, since $s^{1/2}\abs{\log s}^2\to0$.
+\step{2}{5} Removal of the regularization; (2) a.e.\ in time on the lattice.
+\pf Use $L_\epsilon=\log(B+\epsilon I)$ as the entropy derivative, up to a scalar, of the regularized scalar primitive vanishing at zero with derivative $\log(s+\epsilon)$. For fixed $\epsilon>0$ the trace derivative is $\Tr\dot B\log(B+\epsilon I)$; it follows, for example, by uniform polynomial approximation to the derivative on the spectral interval and trace-norm differentiability of $B$, which follows by averaging the sample rank-one derivative, uniformly bounded in trace norm by $2\norm{H_v\delta_o}$ (Schr\"odinger equation and the energy bound). Integrate first in time, then take the regularization away by dominated convergence: $\Tr B\abs{\log(B+\epsilon I)-\log B}^2\to0$ on the support, with a locally uniform integrable bound, using the coefficient tending to zero times $\sqrt s$. The potential pairing passes by the energy bound and Cauchy--Schwarz, the common hopping remaining cancelled, and the entropy traces converge by the same spectral-tail domination. This gives a locally absolutely continuous entropy and (2) a.e.\ in time on the lattice. At each fixed time the launched state vectors lie in the support of $B$ almost surely, because their averaged positive operator is $B$; no differentiability at changes of rank is needed, and the centered site estimates follow directly by Cauchy--Schwarz in the limiting trace pairing.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{6} Inequality (3) and its consequence.
+\step{2}{1} $\operatorname{Ent}(B)\le2\log\coth(\zeta/2)+\zeta\sum_x\abs{x-o}_1p_t(x)$.
+\pf Dephasing in position increases entropy: $\operatorname{Ent}(B)\le-\sum_xp_t(x)\log p_t(x)$ (spectral Jensen, or relative entropy). Take as reference the classical probability proportional to $\ee^{-\zeta\abs{x-o}_1}$ on $\Z^2$, whose normalizer is $\coth^2(\zeta/2)$; relative entropy of $(p_t(x))$ against it is nonnegative.
+\step{2}{2} $\sum_x\abs{x-o}_1p_t(x)\le2\sqrt2\,J\abs t$.
+\pf By \nref{k-moment} (b), the instantaneous coordinate second moment is at most $2J^2t^2$ per coordinate. By Cauchy--Schwarz each coordinate's first absolute moment is at most $\sqrt2J\abs t$.
+\step{2}{3} Inequality (3); and the special case $\zeta=(1+J\abs t)^{-1}$.
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ give (3). Since $\coth(\zeta/2)=1+2/(\ee^\zeta-1)\le1+2/\zeta$, for $\zeta=(1+J\abs t)^{-1}$ one has $2\log\coth(\zeta/2)\le2\log(3+2J\abs t)$ and $2\sqrt2\zeta J\abs t\le2\sqrt2$.
+\step{2}{4} The certified regime $\sigma/J\ge11.85$.
+\pf By \nref{h-spatial} (2) the threshold test gives $\nu<1$ on the whole half-line $\sigma/J\ge11.85$, and $\sup_tP_{d-1}(t)\le\mathcal U\ee^{-\theta d/2}$ with $\theta=-\log\nu$ (the report's $U_0\ee^{-\beta d}$, $\beta=-\tfrac12\log q$, with $q=\nu$). Since $\abs{x-o}_1\le2\abs{x-o}_\infty$ and $\sum_x\abs{x-o}_\infty p_t(x)=\sum_{d\ge1}P_{d-1}(t)$, summing over $d\ge1$ gives $\sum_x\abs{x-o}_1p_t(x)\le2\mathcal U/(\ee^{\theta/2}-1)$ uniformly in time. Inserting this in step $\langle2\rangle1$ replaces the last term of (3) by $2\zeta\mathcal U/(\ee^{\theta/2}-1)$, a time-uniform entropy bound.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a), step $\langle1\rangle4$ gives (b), step $\langle1\rangle5$ gives (c), step $\langle1\rangle6$ gives (d).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW8 (table, row ``\S1.1 and F1.1'') required stating the positive-definiteness hypothesis for the logarithm, or restricting to the support, and identifying the finite-dimensional layer cake as the external input. The statement above carries this hypothesis in the external input (with the regularization $B+\epsilon I$ in step $\langle2\rangle2$ of step $\langle1\rangle3$) and names the input as an external finite-dimensional inequality.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} REVIEW8 (table, row ``\S1.1, exact scope of the cited literature theorems'': ``Unproved''; lines 99 to 101) records that the supplied literature note gives a finite-dimensional layer-cake statement and a summary of Stottmeister's theorem, but leaves unchecked the original kernel and unbounded-logarithm domain hypotheses and the general hockey-stick conventions, and that the original theorems were not independently checked; for the raw trace positive part the reciprocity under swapping arguments needs a trace correction. The report needs only the finite-dimensional inequality of the external input, with $\log B$ on its support or the stated regularization. The referee derives that inequality independently from the finite-dimensional layer cake as quoted (REVIEW8 lines 101 to 106; with $\mathcal A=p\varsigma_1$, $B-\mathcal A=(1-p)\varsigma_0$, $\varsigma_1,\varsigma_0$ density matrices, integrating $D\log[q\sigma_0+t\mathcal A](\mathcal A)$ over $t\in[0,1]$ and bounding the commutators by $1$ and $1/r$ to obtain $\operatorname{Hb}(p)$), and shows that the constant one is sharp for the abstract inequality (line 108); the node relies on that finite-dimensional inequality only.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The results are upper bounds. Neither (1)--(2) nor (3) proves an entropy growth law or a saturation time: the local-rate inequality is not a growth law, the all-disorder envelope is logarithmic in time, and bounded entropy is proved here only for $\sigma/J\ge11.85$. Constancy of a limiting entropy, monotone growth and a logarithmic pre-saturation asymptotic do not follow. The population law of REPORT5 concerns populations in specified windows in a strong-disorder limit, and is distinct from an entropy growth or saturation law at fixed disorder. The finite-box bound (1) has no finite infinite-volume limit.
+\end{remark}

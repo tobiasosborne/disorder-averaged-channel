@@ -1,0 +1,2438 @@
+{
+ "sector": "S12 — disorder-averaged real-time dynamics in interacting many-body lattice systems: numerics, analytics, error control, rigorous status",
+ "entries": [
+  {
+   "id": "s12-full-ed-sampling",
+   "name": "Full exact diagonalisation with disorder sampling",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Diagonalise H for N_s independent disorder realisations (L up to ~20-24 spins), evolve rho(0) exactly via eigendecomposition, and average observables (imbalance, return probability, entanglement entropy, autocorrelators) over samples. The standard reference for quench dynamics in disordered spin chains and the benchmark for all approximate methods.",
+   "computes": "Disorder-averaged observables (and sample-to-sample distributions) at any t for small systems",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting spin/fermion chains, L<=~24 (Hilbert space 2^L)",
+   "rigor": "numerical-statistical",
+   "error_control": "Per-sample exact up to floating point; the averaged quantity carries a statistical error sigma/sqrt(N_s) estimated from the sample variance (central limit, no rigorous finite-N_s bound beyond Hoeffding/Chebyshev given boundedness). No control of the finite-size error L -> infinity.",
+   "cost": "O(4^L) memory-time per sample for full spectrum; cost per sample 2^{3L}",
+   "limitations": "Exponential in L; finite-size effects dominate precisely at long times and near the MBL transition (see s12-mbl-stability-debate).",
+   "refs": [
+    {
+     "authors": "D. J. Luitz, N. Laflorencie, F. Alet",
+     "title": "Many-body localization edge in the random-field Heisenberg chain",
+     "venue": "Phys. Rev. B 91, 081103",
+     "year": 2015,
+     "note": "ED/shift-invert study of the mobility edge in finite chains",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.91.081103",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "F. Alet, N. Laflorencie",
+     "title": "Many-body localization: an introduction and selected topics",
+     "venue": "C. R. Physique 19, 498",
+     "year": 2018,
+     "note": "review of numerical methods and finite-size analysis",
+     "arxiv": "",
+     "doi": "10.1016/j.crhy.2018.03.003",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Analogue: for single-particle Anderson, ED of L^2 x L^2 matrices with sampling gives the benchmark of the averaged escape probability, with only statistical error.",
+   "related_ids": [
+    "s12-shift-invert",
+    "s12-krylov-chebyshev"
+   ],
+   "keywords": [
+    "exact diagonalisation",
+    "disorder sampling",
+    "MBL"
+   ]
+  },
+  {
+   "id": "s12-shift-invert",
+   "name": "Shift-invert and POLFED spectral-interior diagonalisation",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "Sparse shift-invert Lanczos targets eigenstates at a chosen energy density, giving eigenstate statistics (gap ratio, entanglement, ETH diagnostics) for L up to ~22; POLFED replaces the inversion by polynomial filtering and reaches larger L. These give eigenstate-resolved information that fixes infinite-time (diagonal-ensemble) averages and spectral statistics of the averaged dynamics.",
+   "computes": "Eigenpairs in an energy window per realisation; diagonal-ensemble long-time averages; spectral form factor input",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting spin chains, L<=~24 (shift-invert), larger with POLFED for fixed windows",
+   "rigor": "numerical-statistical",
+   "error_control": "Eigenpair residuals controllable per sample; sample average carries statistical error; no control of finite-size extrapolation.",
+   "cost": "shift-invert: factorisation of sparse H, memory-limited; POLFED lower memory",
+   "limitations": "Gives eigenstates not dynamics; time-domain info only through the diagonal ensemble and for times below Heisenberg time.",
+   "refs": [
+    {
+     "authors": "D. J. Luitz, N. Laflorencie, F. Alet",
+     "title": "Many-body localization edge in the random-field Heisenberg chain",
+     "venue": "Phys. Rev. B 91, 081103",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.91.081103",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "P. Sierant, M. Lewenstein, J. Zakrzewski",
+     "title": "Polynomially filtered exact diagonalization approach to many-body localization",
+     "venue": "Phys. Rev. Lett. 125, 156601",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.125.156601",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Long-time limit of the averaged return/escape probability equals the average of the diagonal-ensemble value; this is how one gets t->infinity ground truth for small systems.",
+   "related_ids": [
+    "s12-full-ed-sampling"
+   ],
+   "keywords": [
+    "shift-invert",
+    "POLFED",
+    "eigenstates"
+   ]
+  },
+  {
+   "id": "s12-krylov-chebyshev",
+   "name": "Krylov / Chebyshev time propagation to L~30",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Propagate a pure initial state exp(-iHt)|psi0> with Chebyshev polynomial or Lanczos/Krylov expansions without diagonalising H, giving real-time dynamics for L up to ~26-32 with a sample average. Used for imbalance decay, entanglement growth and transport in the random-field Heisenberg chain.",
+   "computes": "Time-evolved pure state per sample; disorder average of imbalance, entanglement, autocorrelators",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin-1/2 chains, L<=~32 with symmetries",
+   "rigor": "numerical-statistical",
+   "error_control": "Chebyshev expansion has a rigorous truncation error bound: Bessel coefficients J_k(t||H||) decay super-exponentially once k > t||H||, so per-sample propagation error is controlled to machine precision (Tal-Ezer–Kosloff; Fehske et al. KPM). Sample-average has statistical error only; finite-size error uncontrolled.",
+   "cost": "O(t ||H|| * D) per sample, D = Hilbert-space dimension",
+   "limitations": "Time reached limited to times where finite-size effects have not set in; cost scales with t.",
+   "refs": [
+    {
+     "authors": "S. Bera, G. De Tomasi, F. Weiner, F. Evers",
+     "title": "Density propagator for many-body localization: finite-size effects, transient subdiffusion, and exponential decay",
+     "venue": "Phys. Rev. Lett. 118, 196801",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.118.196801",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "V. K. Varma, A. Lerose, F. Pietracaprina, J. Goold, A. Scardicchio",
+     "title": "Energy diffusion in the ergodic phase of many body localizable systems",
+     "venue": "J. Stat. Mech. 053101",
+     "year": 2017,
+     "note": "Krylov-based dynamics to L~26-30",
+     "arxiv": "",
+     "doi": "10.1088/1742-5468/aa668b",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Iitaka, T. Ebisuzaki",
+     "title": "Random phase vector for calculating the trace of a large matrix",
+     "venue": "Phys. Rev. E 69, 057701",
+     "year": 2004,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physreve.69.057701",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "H. Tal-Ezer, R. Kosloff",
+     "title": "An accurate and efficient scheme for propagating the time dependent Schrödinger equation",
+     "venue": "J. Chem. Phys. 81, 3967",
+     "year": 1984,
+     "note": "Chebyshev propagator and its super-exponential error bound",
+     "arxiv": "",
+     "doi": "10.1063/1.448136",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Template for how to compute the single-particle averaged escape probability for large L: repeated sparse propagation with Chebyshev error bounds.",
+   "related_ids": [
+    "s12-full-ed-sampling",
+    "s12-typicality"
+   ],
+   "keywords": [
+    "Chebyshev",
+    "Krylov",
+    "time propagation"
+   ]
+  },
+  {
+   "id": "s12-typicality",
+   "name": "Dynamical quantum typicality (random-vector trace estimators)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Replace the trace over Hilbert space by a single random pure state (Haar or random-phase): <psi|A(t)|psi>/<psi|psi> approximates Tr A(t)/D with a relative error that is exponentially small in the system size (concentration of measure). Combined with Krylov/Chebyshev propagation, it gives infinite-temperature correlation functions for L up to ~30-40 and is the work-horse for spin and energy transport.",
+   "computes": "Infinite-temperature (or canonical) autocorrelators and time-evolved expectation values, per disorder realisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin chains, ladders, 2D clusters; clean and disordered",
+   "rigor": "rigorous-numerics",
+   "error_control": "Rigorous concentration of measure (Bartsch-Gemmer; Popescu-Short-Winter): for a random pure state the deviation of <psi|A(t)|psi> from the trace average is exponentially small in the effective dimension, with a bound of the form exp(-c eps^2 D_eff) (precise constants in refs). For a disorder average one can use one random vector per sample; errors from random vectors and disorder sampling then add in quadrature and are reduced together by N_s.",
+   "cost": "Cost one wave-function propagation per (realisation, vector), O(D t)",
+   "limitations": "Error bound is for infinite-temperature or microcanonical trace; at low D_eff (large gaps, finite-size) the bound weakens; bounds are in D and do not control the finite-size extrapolation.",
+   "refs": [
+    {
+     "authors": "C. Bartsch, J. Gemmer",
+     "title": "Dynamical typicality of quantum expectation values",
+     "venue": "Phys. Rev. Lett. 102, 110403",
+     "year": 2009,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.102.110403",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "R. Heitmann, J. Richter, D. Schubert, R. Steinigeweg",
+     "title": "Selected applications of typicality to real-time dynamics of quantum many-body systems",
+     "venue": "Z. Naturforsch. A 75, 421",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1515/zna-2020-0010",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "S. Popescu, A. J. Short, A. Winter",
+     "title": "Entanglement and the foundations of statistical mechanics",
+     "venue": "Nature Phys. 2, 754",
+     "year": 2006,
+     "note": "canonical typicality / concentration of measure underlying the method",
+     "arxiv": "",
+     "doi": "10.1038/nphys444",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Typicality allows trace estimation for large systems; for single-particle problems the trace is trivial (sum over sites) but the Hutchinson idea gives unbiased estimators of averaged local-density quantities.",
+   "related_ids": [
+    "s12-krylov-chebyshev",
+    "s12-full-ed-sampling"
+   ],
+   "keywords": [
+    "typicality",
+    "Hutchinson",
+    "random state"
+   ]
+  },
+  {
+   "id": "s12-tdmrg-tebd",
+   "name": "tDMRG / TEBD for disordered chains",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Time-adaptive DMRG / TEBD evolve an MPS with Trotter steps and bond truncation; for each disorder realisation it gives local observables and the entanglement growth up to times limited by the growth of bond dimension. Used for MBL imbalance, entanglement growth (log growth), and spin transport in large chains (L ~ 50-100+).",
+   "computes": "Per-realisation time-evolved MPS; disorder average of local observables, entanglement entropies, autocorrelators",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (works best at strong disorder with slow entanglement growth)",
+   "systems": "1D spin chains and fermions; quasi-1D",
+   "rigor": "numerical-statistical",
+   "error_control": "Per-sample: discarded-weight (truncation error) monitor and Trotter error O(dt^p); heuristically, extrapolation in bond dimension chi; error in local observables is typically much smaller than discarded weight but without rigorous bound; for the average the statistical error is the usual sigma/sqrt(N_s).  Doggen et al. benchmark MPS dynamics against ED/Chebyshev at small L and monitor convergence in bond dimension and time step.",
+   "cost": "poly(chi) per step, chi grows with entanglement entropy (exponential in time for generic quenches, log in MBL)",
+   "limitations": "Entanglement barrier: exponential bond dimension growth at weak disorder; time limited to t where S ~ log chi; no rigorous error bound for observables.",
+   "refs": [
+    {
+     "authors": "M. Žnidarič, T. Prosen, P. Prelovšek",
+     "title": "Many-body localization in the Heisenberg XXZ magnet in a random field",
+     "venue": "Phys. Rev. B 77, 064426",
+     "year": 2008,
+     "note": "",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false
+    },
+    {
+     "authors": "J. H. Bardarson, F. Pollmann, J. E. Moore",
+     "title": "Unbounded growth of entanglement in models of many-body localization",
+     "venue": "Phys. Rev. Lett. 109, 017202",
+     "year": 2012,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.109.017202",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "E. V. H. Doggen, F. Schindler, K. S. Tikhonov, A. D. Mirlin, T. Neupert, D. G. Polyakov, I. V. Gornyi",
+     "title": "Many-body localization and delocalization in large quantum chains",
+     "venue": "Phys. Rev. B 98, 174202",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.98.174202",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "U. Schollwöck",
+     "title": "The density-matrix renormalization group in the age of matrix product states",
+     "venue": "Ann. Phys. 326, 96",
+     "year": 2011,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.aop.2010.09.012",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "For the 2D Anderson escape problem MPS truncation is not applicable at large L; it is relevant only for quasi-1D strips.",
+   "related_ids": [
+    "s12-tdvp",
+    "s12-tdmrg-2d-mbl",
+    "s12-ancilla-infinite"
+   ],
+   "keywords": [
+    "tDMRG",
+    "TEBD",
+    "MPS",
+    "truncation error"
+   ]
+  },
+  {
+   "id": "s12-tdvp",
+   "name": "Time-dependent variational principle (TDVP) on MPS",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Project the Schrödinger evolution onto the MPS tangent space (fixed bond dimension, 1-site) or onto an adaptive tangent space (2-site); it conserves energy and norm exactly (1-site) and avoids Trotter error but incurs a projection error. For disordered chains it was used to access large L and long times, with known failure modes.",
+   "computes": "Per-realisation MPS trajectories; averaged observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D disordered chains",
+   "rigor": "numerical-statistical",
+   "error_control": "1-site TDVP has projection error to the tangent-space which is not adaptively controlled (no entanglement growth beyond fixed chi, error not monitored by discarded weight); Kloss-Bar Lev-Reichman analyse how projection/truncation errors of TDVP can produce spurious long-time behaviour, e.g. for MBL dynamics; two-site TDVP has Trotter-like truncation error. No rigorous bound for observables.",
+   "cost": "O(chi^3) per step",
+   "limitations": "Known artefacts: projection error is not adaptively controlled; Chanda-Sierant-Zakrzewski compare TDVP with TEBD/ED for MBL and discuss reliability; results at too small chi can mimic slow dynamics.",
+   "refs": [
+    {
+     "authors": "B. Kloss, Y. Bar Lev, D. Reichman",
+     "title": "Time-dependent variational principle in matrix-product state manifolds: Pitfalls and potential",
+     "venue": "Phys. Rev. B 97, 024307",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.97.024307",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "J. Haegeman, C. Lubich, I. Oseledets, B. Vandereycken, F. Verstraete",
+     "title": "Unifying time evolution and optimization with matrix product states",
+     "venue": "Phys. Rev. B 94, 165116",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.94.165116",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Chanda, P. Sierant, J. Zakrzewski",
+     "title": "Time dynamics with matrix product states: Many-body localization transition of large systems revisited",
+     "venue": "Phys. Rev. B 101, 035148",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.101.035148",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable to 2D Anderson; caution transferable: truncated tensor-network dynamics gives no bound on the averaged long-time tail.",
+   "related_ids": [
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "TDVP",
+    "projection error",
+    "MBL artefacts"
+   ]
+  },
+  {
+   "id": "s12-tdmrg-2d-mbl",
+   "name": "Large-scale tensor-network / 2D MBL dynamics studies",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Extending tDMRG-based disordered dynamics beyond strictly 1D chains. Doggen-Gornyi-Mirlin-Polyakov study delocalisation in quasi-2D geometries with tensor-network and complementary methods and report slow delocalisation (see paper).",
+   "computes": "Disorder-averaged imbalance/entanglement in strips and 2D patches",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D disordered Heisenberg-type models in cylindrical geometries",
+   "rigor": "numerical-statistical",
+   "error_control": "Same as tdmrg-tebd: discarded weight; cross-checked against ED/Chebyshev; no rigorous bound.",
+   "cost": "exponential in cylinder width",
+   "limitations": "Only narrow strips reachable; thermodynamic-limit and long-time extrapolation uncontrolled.",
+   "refs": [
+    {
+     "authors": "E. V. H. Doggen, I. V. Gornyi, A. D. Mirlin, D. G. Polyakov",
+     "title": "Slow many-body delocalization beyond one dimension",
+     "venue": "Phys. Rev. Lett. 125, 155701",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.125.155701",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Closest MPS-based result for two-dimensional disordered dynamics.",
+   "related_ids": [
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "2D MBL",
+    "cylinders"
+   ]
+  },
+  {
+   "id": "s12-ancilla-infinite",
+   "name": "Infinite-system MPS with ancilla-averaged disorder (cross-reference)",
+   "aliases": [],
+   "family": "augmented-space-ancilla",
+   "summary": "Represent the disorder average of a quench by coupling the system to classical ancillas or by letting the state live on an enlarged space where the disorder distribution is encoded as a mixed state (purification); the average is taken exactly in an iTEBD-type evolution at the cost of larger bond dimension. Andraschko-Enss-Sirker (2014) and Enss-Andraschko-Sirker (2017) use a purification/ancilla scheme for disorder averaging in 1D with discrete disorder; Paredes-Verstraete-Cirac (2005) introduced exact disorder averaging for MPS via ancillas, and Hubig-Cirac (2019) extend ideas to iPEPS. Cross-reference to the augmented-space sector.",
+   "computes": "Exact (up to MPS truncation) disorder-averaged density matrix of the system in the thermodynamic limit",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any (binary or discrete disorder)",
+   "systems": "1D interacting chains with discrete disorder",
+   "rigor": "numerical-statistical",
+   "error_control": "Truncation error per time step of the (mixed-state) MPS; no sampling error for the averaged quantity; no bound.",
+   "cost": "poly(chi) with chi growing with time",
+   "limitations": "Disorder with continuous distribution must be discretised; entanglement of the averaged state (operator entanglement) grows linearly.",
+   "refs": [
+    {
+     "authors": "B. Paredes, F. Verstraete, J. I. Cirac",
+     "title": "Exploiting quantum parallelism to simulate quantum random many-body systems",
+     "venue": "Phys. Rev. Lett. 95, 140501",
+     "year": 2005,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.95.140501",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "F. Andraschko, T. Enss, J. Sirker",
+     "title": "Purification and many-body localization in cold atomic gases",
+     "venue": "Phys. Rev. A 89, 013617",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.113.217201",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Enss, F. Andraschko, J. Sirker",
+     "title": "Many-body localization in infinite chains",
+     "venue": "Phys. Rev. B 95, 045121",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.95.045121",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "C. Hubig, J. I. Cirac",
+     "title": "Time-dependent study of disordered models with infinite projected entangled pair states",
+     "venue": "SciPost Phys. 6, 031",
+     "year": 2019,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.21468/scipostphys.6.3.031",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Directly addresses 'averaging the channel' instead of sampling it; but not for 2D.",
+   "related_ids": [
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "purification",
+    "iTEBD",
+    "averaged channel"
+   ]
+  },
+  {
+   "id": "s12-nlce",
+   "name": "Numerical linked-cluster expansion for quenches",
+   "aliases": [],
+   "family": "cluster-series-expansion",
+   "summary": "Sum contributions of finite connected clusters with inclusion-exclusion subtraction (NLCE), applied to quenches in clean and disordered systems; for disorder, one averages over sampling of the cluster Hamiltonian (or, for a translation-invariant disorder model, per-site expansions). Converges in the cluster size up to a time scale set by the correlation-spreading light cone.",
+   "computes": "Thermodynamic-limit observables after a quench, converging at times below the cluster light-cone",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice models in 1D/2D; disordered sampling",
+   "rigor": "numerical-statistical",
+   "error_control": "Empirical convergence in cluster order; no rigorous bound in general; for the strictly finite-speed (Lieb–Robinson) case the neglected terms are bounded by exponentially small tails e^{-(l - vt)/xi} in the outside-the-light-cone region; this gives a heuristic error estimate.",
+   "cost": "Cost grows with maximum cluster size",
+   "limitations": "Converges only for t < t*(cluster size)/v; resummation (Euler/Wynn) needed.",
+   "refs": [
+    {
+     "authors": "B. Tang, E. Khatami, M. Rigol",
+     "title": "A short introduction to numerical linked-cluster expansions",
+     "venue": "Comput. Phys. Commun. 184, 557",
+     "year": 2013,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.cpc.2012.10.008",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Devakul, R. R. P. Singh",
+     "title": "Early breakdown of area-law entanglement at the many-body delocalization transition",
+     "venue": "Phys. Rev. Lett. 115, 187201",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.115.187201",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Rigol, T. Bryant, R. R. P. Singh",
+     "title": "Numerical linked-cluster approach to quantum lattice models",
+     "venue": "Phys. Rev. Lett. 97, 187202",
+     "year": 2006,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.97.187202",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "A cluster expansion in the box size is analogous; error estimates tied to light-cone tails.",
+   "related_ids": [
+    "s12-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "NLCE",
+    "cluster expansion",
+    "quench"
+   ]
+  },
+  {
+   "id": "s12-lieb-robinson-truncation",
+   "name": "Lieb–Robinson-based rigorous truncation of local dynamics",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "For a local Hamiltonian the Heisenberg evolution of a local observable is approximated, to precision epsilon, by the evolution generated by H restricted to a ball of radius r ~ v t + O(log 1/epsilon) around the support. This is the basis for light-cone/cluster methods and for provable bounds on how far finite-region simulations differ from the infinite system; with disorder, uniform-in-disorder LR bounds still apply.",
+   "computes": "Bound on the difference between finite-region and infinite-volume local expectation values (any state, any disorder realisation, hence also on the average)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice systems with bounded local interactions",
+   "rigor": "theorem",
+   "error_control": "Rigorous: ||[tau_t(A),B]|| <= C ||A|| ||B|| min(|X|,|Y|) e^{-mu (d(X,Y) - v t)}; truncation error of A(t) to ball radius r is <= C e^{-mu (r - v t)}, uniform in disorder and therefore valid for the average. v ~ O(||h||)",
+   "cost": "Cost of exact simulation within a ball of volume (vt)^d: exponential in (vt)^d",
+   "limitations": "Velocity v is of order of the bare interaction strength, so the bound is useful for only short times for strong hopping/disorder; polynomial ball size in t is required for rigorous exact simulation (exponential in t^d).",
+   "refs": [
+    {
+     "authors": "E. H. Lieb, D. W. Robinson",
+     "title": "The finite group velocity of quantum spin systems",
+     "venue": "Commun. Math. Phys. 28, 251",
+     "year": 1972,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/978-3-662-10018-9_25",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "S. Bravyi, M. B. Hastings, F. Verstraete",
+     "title": "Lieb-Robinson bounds and the generation of correlations and topological quantum order",
+     "venue": "Phys. Rev. Lett. 97, 050401",
+     "year": 2006,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.97.050401",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "B. Nachtergaele, R. Sims",
+     "title": "Lieb-Robinson bounds in quantum many-body physics",
+     "venue": "Contemp. Math. 529, 141",
+     "year": 2010,
+     "note": "review of LR bounds",
+     "arxiv": "",
+     "doi": "10.1090/conm/529/10429",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Gives a rigorous (if pessimistic) bound for the escape probability beyond the light-cone: P(outside at distance R, time t) <= C e^{-mu(R - vt)} uniformly in disorder.",
+   "related_ids": [
+    "s12-disordered-lr",
+    "s12-enss-sirker-lightcone"
+   ],
+   "keywords": [
+    "Lieb-Robinson",
+    "truncation",
+    "light cone"
+   ]
+  },
+  {
+   "id": "s12-enss-sirker-lightcone",
+   "name": "Light-cone renormalisation group",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Evolve only the finite region influenced by the observable's light cone, using DMRG-like truncation in time-evolution, then renormalise; handles inhomogeneous disorder in infinite systems with cost depending on the light-cone width.",
+   "computes": "Time-dependent local observables in infinite systems after local or global quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Truncation error monitored via discarded weight; the light-cone cutoff gives LR-type exponentially small neglected terms; no rigorous bound on the final error.",
+   "cost": "cost grows with the light-cone width",
+   "limitations": "limited to times where entanglement is moderate.",
+   "refs": [
+    {
+     "authors": "T. Enss, J. Sirker",
+     "title": "Light cone renormalization and quantum quenches in one-dimensional Hubbard models",
+     "venue": "New J. Phys. 14, 023008",
+     "year": 2012,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/14/2/023008",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual precedent for light-cone restriction.",
+   "related_ids": [
+    "s12-lieb-robinson-truncation",
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "light cone",
+    "LCRG"
+   ]
+  },
+  {
+   "id": "s12-heisenberg-mpo-dbf",
+   "name": "Heisenberg-picture MPO evolution and density-matrix truncation",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Evolve the operator A(t) as a matrix-product operator in the operator space with truncation; White-Zaletel-Mong-Refael's DMT (density-matrix truncation) removes the operator-space entanglement that does not affect local correlation functions, gaining access to long-time hydrodynamic tails, applicable also to disorder-averaged quantities by averaging samples.",
+   "computes": "Autocorrelation functions and local expectation values at infinite temperature",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D lattice models",
+   "rigor": "numerical-statistical",
+   "error_control": "No rigorous bound; truncation tolerance and convergence in bond dimension; DMT preserves conservation laws and reaches long times in hydrodynamic regimes.",
+   "cost": "poly(chi)",
+   "limitations": "operator entanglement grows linearly; only practical via truncation of non-local operator content.",
+   "refs": [
+    {
+     "authors": "C. D. White, M. Zaletel, R. S. K. Mong, G. Refael",
+     "title": "Quantum dynamics of thermalizing systems",
+     "venue": "Phys. Rev. B 97, 035127",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.97.035127",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "MPO-style is for 1D only.",
+   "related_ids": [
+    "s12-dissipation-assisted"
+   ],
+   "keywords": [
+    "MPO",
+    "DMT",
+    "operator spreading"
+   ]
+  },
+  {
+   "id": "s12-dissipation-assisted",
+   "name": "Dissipation-assisted operator evolution (DAOE)",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Evolve an operator in the Pauli-string basis, damping strings by weight (a fictitious dissipation), then truncate; for local observables the error is bounded by the amount of damping and can be accompanied by a rigorous (or semi-rigorous) bound that the result is within epsilon of the exact evolution for times up to ~ O(1/gamma). Gives hydrodynamic transport coefficients.",
+   "computes": "Autocorrelation functions, diffusion constants at infinite temperature",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D and higher-D spin systems",
+   "rigor": "numerical-statistical",
+   "error_control": "Per the authors, damping suppresses long operator strings; the truncation error is controlled by the damping rate and checked by convergence/extrapolation; whether a fully rigorous error bound for general models is given should be checked in the paper (unverified from memory). No disorder-average-specific bound.",
+   "cost": "poly in damping parameter",
+   "limitations": "not rigorous at long times; non-interacting disordered case degenerate.",
+   "refs": [
+    {
+     "authors": "T. Rakovszky, C. W. von Keyserlingk, F. Pollmann",
+     "title": "Dissipation-assisted operator evolution method for capturing hydrodynamic transport",
+     "venue": "Phys. Rev. B 105, 075131",
+     "year": 2022,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.105.075131",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Possible route for finite-error averaged dynamics; not applied to Anderson.",
+   "related_ids": [
+    "s12-heisenberg-mpo-dbf",
+    "s12-pauli-propagation"
+   ],
+   "keywords": [
+    "DAOE",
+    "operator dissipation"
+   ]
+  },
+  {
+   "id": "s12-pauli-propagation",
+   "name": "Sparse Pauli dynamics / Pauli-path truncation",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Expand the Heisenberg-evolved observable in Pauli strings and keep only strings of weight/size under thresholds or coefficient magnitude; for Trotterized or circuit dynamics this gives classical simulation with controlled error. Begušić–Chan introduce sparse Pauli dynamics, with error control from truncation of small coefficients; Schuster et al. and Angrisani et al. prove polynomial-time algorithms with provable average-case error over random circuits (random angles / noise).",
+   "computes": "Expectation values of local (or low-weight) observables",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "qubit circuits, spin Hamiltonians (Trotter), noisy circuits",
+   "rigor": "theorem",
+   "error_control": "Average-case guarantees (from memory of the papers, to be checked): Angrisani et al. show that for noiseless circuits with random (e.g. Haar/random-angle) gates, truncating low-weight Pauli paths gives, with high probability over the random circuit, small mean-squared error with quasi-polynomial/polynomial runtime; Schuster et al. prove noise-induced exponential damping of high-weight Pauli paths gives a polynomial-time algorithm for noisy random circuits with small average error. Begusic-Chan sparse Pauli dynamics: error control by coefficient threshold and convergence, no rigorous bound. All rigorous guarantees are averages over the circuit ensemble, not per-instance.",
+   "cost": "poly(n) for fixed truncation, exponential in truncation",
+   "limitations": "Guarantees require randomness in gate parameters (anticoncentration) or noise; not established for a fixed static-disorder Hamiltonian evolved over long times, where the average is over a potential rather than over circuit angles.",
+   "refs": [
+    {
+     "authors": "T. Begušić, G. K.-L. Chan",
+     "title": "Real-time operator evolution in two and three dimensions via sparse Pauli dynamics",
+     "venue": "PRX Quantum 6, 020302",
+     "year": 2025,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/prxquantum.6.020302",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Schuster, C. Yin, X. Gao, N. Y. Yao",
+     "title": "A polynomial-time classical algorithm for noisy quantum circuits",
+     "venue": "arXiv:2407.12768",
+     "year": 2024,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/xct1-7kf2",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Angrisani, A. Schmidhuber, M. S. Rudolph, M. Cerezo, Z. Holmes, H.-Y. Huang",
+     "title": "Classically estimating observables of noiseless quantum circuits",
+     "venue": "arXiv:2409.01706",
+     "year": 2024,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/lh6x-7rc3",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Averaging over random parameters is exactly the setting; for static disorder with a single random potential the relevant ensemble differs from circuit angles.",
+   "related_ids": [
+    "s12-dissipation-assisted"
+   ],
+   "keywords": [
+    "Pauli path",
+    "random angles",
+    "average-case"
+   ]
+  },
+  {
+   "id": "s12-twa",
+   "name": "Truncated Wigner / discrete TWA for disordered spin models",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "Sample initial conditions from the Wigner function (or discrete Wigner for spins) and evolve classical equations of motion; for disordered systems average also over disorder. Systematically captures first-order quantum corrections and works for large 2D/3D lattices.",
+   "computes": "Equal-time and two-time correlators, imbalance, spreading",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak-to-moderate interactions, large spin",
+   "systems": "bosons, spin models (any dimension)",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Controlled only formally as expansion in 1/S or the interaction (O(hbar^2) correction); no a priori bound; benchmark against ED. The method fails at long times (no genuine quantum interference/localisation effects, classical mixing).",
+   "cost": "classical trajectories, polynomial",
+   "limitations": "Fails at long times (no genuine quantum interference); for quadratic (non-interacting) bosonic Hamiltonians TWA is exact, but spin/fermion mappings need discrete-phase-space variants.",
+   "refs": [
+    {
+     "authors": "J. Schachenmayer, A. Pikovski, A. M. Rey",
+     "title": "Many-body quantum spin dynamics with Monte Carlo trajectories on a discrete phase space",
+     "venue": "Phys. Rev. X 5, 011022",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevx.5.011022",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Polkovnikov",
+     "title": "Phase space representation of quantum dynamics",
+     "venue": "Ann. Phys. 325, 1790",
+     "year": 2010,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.aop.2010.02.006",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "For non-interacting fields TWA is exact (quadratic Hamiltonians) so can reproduce the Anderson averaged density exactly by sampling.",
+   "related_ids": [
+    "s12-hartree-fock"
+   ],
+   "keywords": [
+    "TWA",
+    "Wigner",
+    "semiclassical"
+   ]
+  },
+  {
+   "id": "s12-hartree-fock",
+   "name": "Self-consistent / time-dependent Hartree–Fock for disordered fermions",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Mean-field decoupling of the interaction reduces the problem to a non-interacting one in a self-consistent potential; real-time TDHF evolves single-particle orbitals. Weidinger-Gopalakrishnan-Knap use self-consistent HF to study MBL and find a localisation transition within HF.",
+   "computes": "Single-particle density matrix dynamics per realisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak interaction",
+   "systems": "disordered interacting fermions",
+   "rigor": "uncontrolled-approx",
+   "error_control": "No bound; error is O(U^2)/O(1/N) and at long times the approximation misses dephasing/entanglement.",
+   "cost": "poly",
+   "limitations": "misses correlation effects, entanglement growth, thermalisation (HF-evolution doesn't thermalise).",
+   "refs": [
+    {
+     "authors": "S. A. Weidinger, S. Gopalakrishnan, M. Knap",
+     "title": "Self-consistent Hartree-Fock approach to many-body localization",
+     "venue": "Phys. Rev. B 98, 224205",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.98.224205",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Reduces to exact Anderson result if U=0.",
+   "related_ids": [
+    "s12-kadanoff-baym",
+    "s12-twa"
+   ],
+   "keywords": [
+    "Hartree-Fock",
+    "mean field"
+   ]
+  },
+  {
+   "id": "s12-kadanoff-baym",
+   "name": "Nonequilibrium Green's functions (Kadanoff–Baym, second Born) with disorder",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Self-consistent second-Born approximation to the Kadanoff-Baym equations with disorder; Lev-Reichman used it to study dynamics of MBL showing power-law/slow relaxation. Conserving approximation but no a posteriori error bounds; dependent on the expansion order.",
+   "computes": "One-body Green's function G^<(t,t'), density relaxation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "weak interaction",
+   "systems": "disordered lattice fermions",
+   "rigor": "controlled-expansion",
+   "error_control": "Formal expansion in interaction U (second order O(U^2) error); the disorder averaging often implemented via SCBA or per-realisation propagation. No rigorous bound.",
+   "cost": "O(N_t^3) memory/time for time-stepping; memory kernel",
+   "limitations": "accuracy degrades at strong interaction and long times; known failure for MBL (discussed in Lev–Reichman).",
+   "refs": [
+    {
+     "authors": "Y. Bar Lev, D. R. Reichman",
+     "title": "Dynamics of many-body localization",
+     "venue": "Phys. Rev. B 89, 220201",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.89.220201",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Direct route to two-time averaged Green's functions with interaction; for U=0 reduces to Anderson CPA/SCBA.",
+   "related_ids": [
+    "s12-hartree-fock"
+   ],
+   "keywords": [
+    "Kadanoff-Baym",
+    "NEGF",
+    "self-consistent Born"
+   ]
+  },
+  {
+   "id": "s12-neq-dmft",
+   "name": "Nonequilibrium DMFT for disorder",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Dynamical mean-field theory on the Keldysh contour with disorder averaging via local self-energy (CPA analogue). Exact in infinite coordination, uncontrolled in finite dimension; disordered real-time version via statistical DMFT.",
+   "computes": "Local Green's function, double occupancy dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "infinite-coordination lattices",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact in the limit of infinite coordination; 1/d corrections uncontrolled; no bound.",
+   "cost": "cost grows with t^3",
+   "limitations": "no localisation physics beyond mean-field.",
+   "refs": [
+    {
+     "authors": "H. Aoki, N. Tsuji, M. Eckstein, M. Kollar, T. Oka, P. Werner",
+     "title": "Nonequilibrium dynamical mean-field theory and its applications",
+     "venue": "Rev. Mod. Phys. 86, 779",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.86.779",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-kadanoff-baym"
+   ],
+   "keywords": [
+    "DMFT",
+    "Keldysh"
+   ]
+  },
+  {
+   "id": "s12-influence-matrix",
+   "name": "Influence-matrix / space-time duality approach",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Represent the environment of a subsystem as an influence matrix that is a fixed point of a space-time transfer matrix; for random-field circuits Sonner-Lerose-Abanin applied to disordered Floquet systems with exact averaging in the transfer-matrix picture. Cross-reference to circuit sector.",
+   "computes": "Local observables, exact for dual-unitary; approximate otherwise",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "kicked/Floquet chains",
+   "rigor": "controlled-expansion",
+   "error_control": "Truncation error in IM-MPS bond dimension; no rigorous bound except in dual-unitary solvable points.",
+   "cost": "poly(chi)",
+   "limitations": "exact only at special points.",
+   "refs": [
+    {
+     "authors": "M. Sonner, A. Lerose, D. A. Abanin",
+     "title": "Influence functional of many-body systems: Temporal entanglement and matrix-product state representation",
+     "venue": "Ann. Phys. 435, 168677",
+     "year": 2021,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.aop.2021.168677",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Lerose, M. Sonner, D. A. Abanin",
+     "title": "Influence matrix approach to many-body Floquet dynamics",
+     "venue": "Phys. Rev. X 11, 021040",
+     "year": 2021,
+     "note": "",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false
+    }
+   ],
+   "relevance_to_escape_problem": "Averaging over disorder with iid is amenable in the influence functional.",
+   "related_ids": [
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "influence functional",
+    "temporal entanglement"
+   ]
+  },
+  {
+   "id": "s12-nqs",
+   "name": "Neural quantum states for time evolution",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Parametrise psi(t) with a neural network and evolve via TDVP/stochastic reconfiguration or supervised infidelity minimisation; applicable to higher-D disordered systems.",
+   "computes": "Wavefunction dynamics",
+   "time_domain": "direct",
+   "time_regime": [
+    "short"
+   ],
+   "disorder_regime": "any",
+   "systems": "spin lattices in 1D-2D",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Estimators with MC statistical error; systematic representation error uncontrolled; no bounds.",
+   "cost": "poly",
+   "limitations": "Sign structure, optimisation instability at long times.",
+   "refs": [
+    {
+     "authors": "G. Carleo, M. Troyer",
+     "title": "Solving the quantum many-body problem with artificial neural networks",
+     "venue": "Science 355, 602",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1126/science.aag2302",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-tdvp"
+   ],
+   "keywords": [
+    "neural network",
+    "VMC"
+   ]
+  },
+  {
+   "id": "s12-experiments-analog",
+   "name": "Analog quantum simulator experiments with disorder",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "Cold atoms in optical lattices with speckle/quasi-periodic disorder, trapped ions, superconducting qubits measure imbalance, entanglement, correlation spreading after a quench; disorder averaging is done in the experiment by repeating with different realisations; they act as 'methods' providing ground truth beyond classical reach.",
+   "computes": "Imbalance, density, correlators after quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "cold atoms, ions, superconducting qubits",
+   "rigor": "experiment",
+   "error_control": "Statistical error from shots and disorder realisations; systematic: heating, decoherence, finite size, finite times.",
+   "cost": "—",
+   "limitations": "Coherence times limit access to long times; no certified error vs ideal model.",
+   "refs": [
+    {
+     "authors": "M. Schreiber, S. S. Hodgman, P. Bordia, H. P. Lüschen, M. H. Fischer, R. Vosk, E. Altman, U. Schneider, I. Bloch",
+     "title": "Observation of many-body localization of interacting fermions in a quasirandom optical lattice",
+     "venue": "Science 349, 842",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1126/science.aaa7432",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "J. Choi, S. Hild, J. Zeiher, P. Schauß, A. Rubio-Abadal, T. Yefsah, V. Khemani, D. A. Huse, I. Bloch, C. Gross",
+     "title": "Exploring the many-body localization transition in two dimensions",
+     "venue": "Science 352, 1547",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false
+    },
+    {
+     "authors": "J. Smith, A. Lee, P. Richerme, B. Neyenhuis, P. W. Hess, P. Hauke, M. Heyl, D. A. Huse, C. Monroe",
+     "title": "Many-body localization in a quantum simulator with programmable random disorder",
+     "venue": "Nature Phys. 12, 907",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1038/nphys3783",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Rispoli, A. Lukin, R. Schittko, S. Kim, M. E. Tai, J. Léonard, M. Greiner",
+     "title": "Quantum critical behaviour at the many-body localization transition",
+     "venue": "Nature 573, 385",
+     "year": 2019,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1038/s41586-019-1527-2",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Experiments with programmable disorder could in principle measure the averaged channel directly.",
+   "related_ids": [
+    "s12-full-ed-sampling"
+   ],
+   "keywords": [
+    "optical lattice",
+    "ions",
+    "qubits"
+   ]
+  },
+  {
+   "id": "s12-liom-phenomenology",
+   "name": "l-bit / LIOM phenomenology of MBL dynamics",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Assume an extensive set of quasi-local conserved charges (l-bits); the dynamics follows from dephasing among them: power-law relaxation of local observables, logarithmic entanglement growth, exponentially decaying interaction between l-bits with distance.",
+   "computes": "Averaged decay of local observables, entanglement growth",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "MBL phase",
+   "rigor": "heuristic",
+   "error_control": "Phenomenological; not proven; the quantitative control of exponent comes from numerics; dephasing scale t ~ e^{x/xi}.",
+   "cost": "analytic",
+   "limitations": "Existence of the full LIOM structure is not proven except in Imbrie's assumptions; fails near transition.",
+   "refs": [
+    {
+     "authors": "M. Serbyn, Z. Papić, D. A. Abanin",
+     "title": "Local conservation laws and the structure of the many-body localized states",
+     "venue": "Phys. Rev. Lett. 111, 127201",
+     "year": 2013,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.111.127201",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "D. A. Huse, R. Nandkishore, V. Oganesyan",
+     "title": "Phenomenology of fully many-body-localized systems",
+     "venue": "Phys. Rev. B 90, 174202",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.90.174202",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Serbyn, Z. Papić, D. A. Abanin",
+     "title": "Universal slow growth of entanglement in interacting strongly disordered systems",
+     "venue": "Phys. Rev. Lett. 110, 260601",
+     "year": 2013,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.110.260601",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "For the Anderson model without interaction: l-bits = exponentially localized eigenstates, averaged escape probability tends to a static limit.",
+   "related_ids": [
+    "s12-kim-chandran-abanin",
+    "s12-imbrie"
+   ],
+   "keywords": [
+    "LIOM",
+    "l-bits",
+    "dephasing"
+   ]
+  },
+  {
+   "id": "s12-kim-chandran-abanin",
+   "name": "Logarithmic light cone from LIOMs",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "If LIOMs exist with exponentially decaying tails, information propagates only logarithmically in time: the light cone satisfies x(t) ~ xi log t, and the OTOC/commutator is bounded by a log light cone. Friesdorf et al. show rigorously that local constants of motion with localised support imply a bound on information propagation.",
+   "computes": "Bound on the commutator / information-propagation front",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "MBL systems with assumed LIOMs",
+   "rigor": "theorem",
+   "error_control": "Conditional statement: given the existence of quasi-local conserved charges (assumed), commutator bounds of form |[A(t),B]| <= ... e^{-(d - xi log t)/...}.",
+   "cost": "—",
+   "limitations": "Conditional on assumptions (LIOM); not proven for generic MBL.",
+   "refs": [
+    {
+     "authors": "I. H. Kim, A. Chandran, D. A. Abanin",
+     "title": "Local integrals of motion and the logarithmic lightcone in many-body localized systems",
+     "venue": "",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false
+    },
+    {
+     "authors": "M. Friesdorf, A. H. Werner, W. Brown, V. B. Scholz, J. Eisert",
+     "title": "Many-body localization implies that eigenvectors are matrix-product states",
+     "venue": "Phys. Rev. Lett. 114, 170505",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.114.170505",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Friesdorf, A. H. Werner, M. Goihl, J. Eisert, W. Brown",
+     "title": "Local constants of motion imply information propagation",
+     "venue": "New J. Phys. 17, 113054",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/17/11/113054",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Single-particle Anderson: exact exponentially localised eigenfunctions would give a rigorous version.",
+   "related_ids": [
+    "s12-liom-phenomenology"
+   ],
+   "keywords": [
+    "log light cone",
+    "OTOC"
+   ]
+  },
+  {
+   "id": "s12-mbl-stability-debate",
+   "name": "Stability of MBL and finite-size/finite-time extrapolation problems",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Debate on whether numerical evidence for MBL at accessible L survives in the thermodynamic limit: Šuntajs et al. argue from spectral form factor / Thouless time scaling that the transition drifts to infinite disorder; Abanin et al., Morningstar et al. and Sierant et al. counter argue; avalanche theory (De Roeck–Huveneers) predicts instability in d>=... and the transition's character. The conclusion: numerical results for long-time averaged dynamics in finite systems cannot be extrapolated without controlled error.",
+   "computes": "critical analysis of numerics",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "MBL",
+   "rigor": "heuristic",
+   "error_control": "None: no rigorous control of the extrapolation L -> infinity, t -> infinity; Thouless-time scaling used instead.",
+   "cost": "—",
+   "limitations": "The core problem: results depend on finite-size scaling ansatz.",
+   "refs": [
+    {
+     "authors": "J. Šuntajs, J. Bonča, T. Prosen, L. Vidmar",
+     "title": "Quantum chaos challenges many-body localization",
+     "venue": "Phys. Rev. E 102, 062144",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physreve.102.062144",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "D. A. Abanin, J. H. Bardarson, G. De Tomasi, S. Gopalakrishnan, V. Khemani, S. A. Parameswaran, F. Pollmann, A. C. Potter, M. Serbyn, R. Vasseur",
+     "title": "Distinguishing localization from chaos: Challenges in finite-size systems",
+     "venue": "Ann. Phys. 427, 168415",
+     "year": 2021,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.aop.2021.168415",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Morningstar, L. Colmenarez, V. Khemani, D. J. Luitz, D. A. Huse",
+     "title": "Avalanches and many-body resonances in many-body localized systems",
+     "venue": "Phys. Rev. B 105, 174205",
+     "year": 2022,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.105.174205",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "P. Sierant, M. Lewenstein, A. Scardicchio, L. Vidmar, J. Zakrzewski",
+     "title": "Many-body localization in the age of classical computing",
+     "venue": "Rep. Prog. Phys. 88, 026502",
+     "year": 2025,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1088/1361-6633/ad9756",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "W. De Roeck, F. Huveneers",
+     "title": "Stability and instability towards delocalization in many-body localization systems",
+     "venue": "Phys. Rev. B 95, 155129",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.95.155129",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "A cautionary note about extrapolation from small samples.",
+   "related_ids": [
+    "s12-full-ed-sampling",
+    "s12-imbrie"
+   ],
+   "keywords": [
+    "avalanches",
+    "Thouless time"
+   ]
+  },
+  {
+   "id": "s12-imbrie",
+   "name": "Rigorous MBL: Imbrie's proof for the random-field Ising chain (under assumption)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Imbrie (2016) proves, for a quantum spin chain with strong quenched disorder and under an unproven assumption of limited level attraction, existence of a full set of quasi-local integrals of motion (l-bits) and exponential clustering of eigenstates. Imbrie-Ros-Scardicchio review the construction. Later work (De Roeck-Huveneers avalanche theory) shows how rare resonant regions may destabilise MBL in a generic system.",
+   "computes": "Existence of LIOMs, localisation of eigenstates",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "1D spin chains with random field",
+   "rigor": "theorem",
+   "error_control": "Theorem (under an unproven level-statistics assumption): LIOMs exist with exponentially decaying tails for sufficiently strong disorder; no explicit finite-time bound on averaged dynamics follows.",
+   "cost": "—",
+   "limitations": "assumption unproven; not extended to interacting 2D.",
+   "refs": [
+    {
+     "authors": "J. Z. Imbrie",
+     "title": "On many-body localization for quantum spin chains",
+     "venue": "J. Stat. Phys. 163, 998",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/s10955-016-1508-x",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "J. Z. Imbrie, V. Ros, A. Scardicchio",
+     "title": "Local integrals of motion in many-body localized systems",
+     "venue": "Ann. Phys. (Berlin) 529, 1600278",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1002/andp.201600278",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "W. De Roeck, F. Huveneers",
+     "title": "Stability and instability towards delocalization in many-body localization systems",
+     "venue": "Phys. Rev. B 95, 155129",
+     "year": 2017,
+     "note": "avalanche mechanism, constraints on stability",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.95.155129",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the rigorous template for static-disorder control in interacting systems.",
+   "related_ids": [
+    "s12-liom-phenomenology"
+   ],
+   "keywords": [
+    "Imbrie",
+    "LIOM",
+    "proof"
+   ]
+  },
+  {
+   "id": "s12-disordered-lr",
+   "name": "Disordered Lieb–Robinson bounds and zero-velocity bounds",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "For disordered quantum spin chains with localisation (XY chain in random field, XXZ in the droplet spectrum) one proves zero-velocity Lieb-Robinson bounds in the averaged sense: E[ sup_t ||[tau_t(A),B]|| ] <= C e^{-eta d(X,Y)}. Burrell-Osborne for the random XY chain; Hamza-Sims-Stolz for dynamical localisation; Gebert-Lemm for polynomial bounds in decaying fields; Elgart-Klein for XXZ.",
+   "computes": "Bounds on the disorder-averaged commutator uniformly in time",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "XY chain in random field; random XXZ (droplet spectrum)",
+   "rigor": "theorem",
+   "error_control": "Rigorous: E sup_t ||[tau_t(A),B]|| <= C e^{-eta dist}; proven for free-fermion (XY) chain and for restricted energy windows in XXZ; polynomial in decaying field.",
+   "cost": "—",
+   "limitations": "Interacting generic case open.",
+   "refs": [
+    {
+     "authors": "C. K. Burrell, T. J. Osborne",
+     "title": "Bounds on the speed of information propagation in disordered quantum spin chains",
+     "venue": "Phys. Rev. Lett. 99, 167201",
+     "year": 2007,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.99.167201",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "E. Hamza, R. Sims, G. Stolz",
+     "title": "Dynamical localization in disordered quantum spin systems",
+     "venue": "Commun. Math. Phys. 315, 215",
+     "year": 2012,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/s00220-012-1544-6",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Gebert, M. Lemm",
+     "title": "On polynomial Lieb-Robinson bounds for the XY chain in a decaying random field",
+     "venue": "J. Stat. Phys. 164, 667",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/s10955-016-1558-0",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Elgart, A. Klein",
+     "title": "Localization in the random XXZ quantum spin chain",
+     "venue": "Commun. Math. Phys.",
+     "year": 2023,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1017/fms.2024.119",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Exactly the analogue of localisation bounds for the averaged propagation probability, but these are not quantitative in the weak-disorder 2D regime.",
+   "related_ids": [
+    "s12-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "zero-velocity",
+    "dynamical localisation"
+   ]
+  },
+  {
+   "id": "s12-free-fermion-averaged",
+   "name": "Free-fermion disordered XX / transverse-field Ising dynamics",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "The random-field XX chain and random transverse-field Ising chain map by Jordan-Wigner to non-interacting fermions, so the quench dynamics is governed by single-particle Anderson-type propagation; the disorder average reduces to averaged single-particle Green's function quantities (Anderson localisation in 1D). Thus all single-particle methods (sectors on Anderson) apply.",
+   "computes": "Disorder-averaged spin dynamics via Anderson single-particle propagator",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D XX/TFIM with disorder",
+   "rigor": "theorem",
+   "error_control": "Exactly mapped; error = whichever bound applies to the single-particle problem.",
+   "cost": "poly",
+   "limitations": "only for free-fermion points.",
+   "refs": [
+    {
+     "authors": "E. Lieb, T. Schultz, D. Mattis",
+     "title": "Two soluble models of an antiferromagnetic chain",
+     "venue": "Ann. Phys. 16, 407",
+     "year": 1961,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/978-3-662-06390-3_35",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "C. K. Burrell, T. J. Osborne",
+     "title": "Bounds on the speed of information propagation in disordered quantum spin chains",
+     "venue": "Phys. Rev. Lett. 99, 167201",
+     "year": 2007,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.99.167201",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "The 2D Anderson problem is the single-particle analogue.",
+   "related_ids": [
+    "s12-disordered-lr"
+   ],
+   "keywords": [
+    "Jordan-Wigner"
+   ]
+  },
+  {
+   "id": "s12-syk",
+   "name": "SYK and SYK-chain disordered models",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Random all-to-all interactions with Gaussian disorder; at large N the disorder average is exactly captured by Schwinger–Dyson equations (melonic), giving real-time Green's functions and Lyapunov exponent; SYK chains show diffusion.",
+   "computes": "averaged two-point functions at large N",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "SYK, SYK chains",
+   "rigor": "controlled-expansion",
+   "error_control": "Large-N exactness at leading order; 1/N corrections controlled but not bounded rigorously.",
+   "cost": "poly in t",
+   "limitations": "only at large N.",
+   "refs": [
+    {
+     "authors": "Y. Gu, X.-L. Qi, D. Stanford",
+     "title": "Local criticality, diffusion and chaos in generalized Sachdev-Ye-Kitaev models",
+     "venue": "JHEP 05, 125",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/jhep05(2017)125",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Eberlein, V. Kasper, S. Sachdev, J. Steinberg",
+     "title": "Quantum quench of the Sachdev-Ye-Kitaev model",
+     "venue": "Phys. Rev. B 96, 205123",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.96.205123",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-quantum-glass-dynamics"
+   ],
+   "keywords": [
+    "SYK",
+    "large N"
+   ]
+  },
+  {
+   "id": "s12-quantum-glass-dynamics",
+   "name": "Mean-field quantum spin glass real-time dynamics",
+   "aliases": [],
+   "family": "path-integral",
+   "summary": "For infinite-range quantum spin glasses (e.g. p-spin), averaging over disorder with Keldysh path integral gives closed dynamical equations; Thomson–Urbani–Schiró study quench dynamics.",
+   "computes": "Correlation and response functions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "fully connected quantum glass",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact in N->infinity; finite-N corrections not bounded.",
+   "cost": "poly",
+   "limitations": "fully connected; no lattice geometry.",
+   "refs": [
+    {
+     "authors": "L. F. Cugliandolo, G. Lozano",
+     "title": "Real-time nonequilibrium dynamics of quantum glassy systems",
+     "venue": "Phys. Rev. B 59, 915",
+     "year": 1999,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.59.915",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "G. Biroli, O. Parcollet",
+     "title": "Out-of-equilibrium dynamics of a quantum Heisenberg spin glass",
+     "venue": "Phys. Rev. B 65, 094402",
+     "year": 2002,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.65.094414",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "S. J. Thomson, P. Urbani, M. Schiró",
+     "title": "Quantum quenches in isolated quantum glasses out of equilibrium",
+     "venue": "Phys. Rev. Lett. 125, 120602",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.125.120602",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-syk"
+   ],
+   "keywords": [
+    "spin glass",
+    "Keldysh"
+   ]
+  },
+  {
+   "id": "s12-disorder-free-localisation",
+   "name": "Disorder-free localisation as exact binary-disorder average",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "Lattice gauge theories with Gauss-law superselection sectors: the initial state is a superposition over background charge sectors, each sector has effectively static disorder; the exact average over sectors yields the dynamics. Smith et al. 2017.",
+   "computes": "Exact averaged dynamics via sector decomposition",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "lattice gauge theories (Z2)",
+   "rigor": "theorem",
+   "error_control": "Exact (sector sum).",
+   "cost": "—",
+   "limitations": "special models.",
+   "refs": [
+    {
+     "authors": "A. Smith, J. Knolle, D. L. Kovrizhin, R. Moessner",
+     "title": "Disorder-free localization",
+     "venue": "Phys. Rev. Lett. 118, 266601",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1007/978-3-030-20851-6",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Shows exact disorder average equivalent to a quantum superposition.",
+   "related_ids": [
+    "s12-free-fermion-averaged"
+   ],
+   "keywords": [
+    "Gauss law"
+   ]
+  },
+  {
+   "id": "s12-random-floquet-circuits",
+   "name": "Random circuits with static randomness (Floquet)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Floquet circuits with random time-independent phases and gates: average over static randomness yields entanglement growth and spectral form factor; Chan-De Luca-Chalker use random Floquet circuits with solvable large-q limit.",
+   "computes": "Spectral form factor and entanglement",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "random Floquet circuits",
+   "rigor": "theorem",
+   "error_control": "Exact in a large-q limit.",
+   "cost": "—",
+   "limitations": "special classes.",
+   "refs": [
+    {
+     "authors": "A. Chan, A. De Luca, J. T. Chalker",
+     "title": "Solution of a minimal model for many-body quantum chaos",
+     "venue": "Phys. Rev. X 8, 041019",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevx.8.041019",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-sff"
+   ],
+   "keywords": [
+    "Floquet",
+    "random circuit"
+   ]
+  },
+  {
+   "id": "s12-sff",
+   "name": "Spectral form factor of disordered many-body systems",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "K(t) = E|Tr e^{-iHt}|^2 as disorder average of a time-domain quantity; Šuntajs et al. use it to extract the Thouless time; non-self-averaging requires averaging over realisations (Prange 1997).",
+   "computes": "averaged |Tr U(t)|^2",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "disordered spin chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Sample average; self-averaging is absent (Prange), so relative error of one sample is O(1), requiring many samples; use of time-averaged smoothing.",
+   "cost": "ED",
+   "limitations": "non-self-averaging.",
+   "refs": [
+    {
+     "authors": "J. Šuntajs, J. Bonča, T. Prosen, L. Vidmar",
+     "title": "Quantum chaos challenges many-body localization",
+     "venue": "Phys. Rev. E 102, 062144",
+     "year": 2020,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physreve.102.062144",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "R. E. Prange",
+     "title": "The spectral form factor is not self-averaging",
+     "venue": "Phys. Rev. Lett. 78, 2280",
+     "year": 1997,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.78.2280",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Prakash, J. H. Pixley, M. Kulkarni",
+     "title": "Universal spectral form factor for many-body localization",
+     "venue": "Phys. Rev. Research 3, L012019",
+     "year": 2021,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevresearch.3.l012019",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Highlights that time-domain averages of quantities are not self-averaging.",
+   "related_ids": [
+    "s12-mbl-stability-debate",
+    "s12-random-floquet-circuits"
+   ],
+   "keywords": [
+    "SFF",
+    "self-averaging"
+   ]
+  },
+  {
+   "id": "s12-griffiths-subdiffusion",
+   "name": "Griffiths effects and subdiffusion on the ergodic side",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Rare insulating regions block transport leading to power-law tails and anomalous subdiffusion in the ergodic phase near the MBL transition; evidence from numerics; RG predictions.",
+   "computes": "averaged transport exponents",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "disordered spin chains",
+   "rigor": "heuristic",
+   "error_control": "Heuristic RG; numerics limited by finite size.",
+   "cost": "—",
+   "limitations": "contested.",
+   "refs": [
+    {
+     "authors": "K. Agarwal, S. Gopalakrishnan, M. Knap, M. Müller, E. Demler",
+     "title": "Anomalous diffusion and Griffiths effects near the many-body localization transition",
+     "venue": "Phys. Rev. Lett. 114, 160401",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.114.160401",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "M. Žnidarič, A. Scardicchio, V. K. Varma",
+     "title": "Diffusive and subdiffusive spin transport in the ergodic phase of a many-body localizable system",
+     "venue": "Phys. Rev. Lett. 117, 040601",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.117.040601",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "D. J. Luitz, Y. Bar Lev",
+     "title": "The ergodic side of the many-body localization transition",
+     "venue": "Ann. Phys. (Berlin) 529, 1600350",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1002/andp.201600350",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Heavy tails of averaged dynamics originate from rare regions.",
+   "related_ids": [
+    "s12-mbl-stability-debate"
+   ],
+   "keywords": [
+    "Griffiths",
+    "subdiffusion"
+   ]
+  },
+  {
+   "id": "s12-vosk-potter-rg",
+   "name": "Phenomenological RG of the MBL transition",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Real-space RG for the transition with Griffiths regions.",
+   "computes": "critical exponents",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "1D",
+   "rigor": "heuristic",
+   "error_control": "None.",
+   "cost": "—",
+   "limitations": "phenomenological.",
+   "refs": [
+    {
+     "authors": "R. Vosk, D. A. Huse, E. Altman",
+     "title": "Theory of the many-body localization transition in one-dimensional systems",
+     "venue": "Phys. Rev. X 5, 031032",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevx.5.031032",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. C. Potter, R. Vasseur, S. A. Parameswaran",
+     "title": "Universal properties of many-body delocalization transitions",
+     "venue": "Phys. Rev. X 5, 031033",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevx.5.031033",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-griffiths-subdiffusion"
+   ],
+   "keywords": [
+    "RG"
+   ]
+  },
+  {
+   "id": "s12-keldysh-perturbative-mbl",
+   "name": "Perturbative real-time analysis of MBL (Basko-Aleiner-Altshuler, Gornyi-Mirlin-Polyakov)",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Perturbation theory in interactions over localized single-particle states: delocalisation at finite temperature above a critical energy.",
+   "computes": "transition temperature",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "fermions with disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Self-consistent Born; physical-level, not rigorous.",
+   "cost": "—",
+   "limitations": "not rigorous.",
+   "refs": [
+    {
+     "authors": "D. M. Basko, I. L. Aleiner, B. L. Altshuler",
+     "title": "Metal-insulator transition in a weakly interacting many-electron system with localized single-particle states",
+     "venue": "Ann. Phys. 321, 1126",
+     "year": 2006,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.aop.2005.11.014",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "I. V. Gornyi, A. D. Mirlin, D. G. Polyakov",
+     "title": "Interacting electrons in disordered wires: Anderson localization and low-T transport",
+     "venue": "Phys. Rev. Lett. 95, 206603",
+     "year": 2005,
+     "note": "",
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false
+    }
+   ],
+   "relevance_to_escape_problem": "Real-time perturbation in interactions.",
+   "related_ids": [
+    "s12-kadanoff-baym"
+   ],
+   "keywords": [
+    "BAA"
+   ]
+  },
+  {
+   "id": "s12-elgart-klein-slow",
+   "name": "Slow propagation of information in random XXZ (droplet spectrum) and related results",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Elgart-Klein prove, for the random XXZ chain with Ising anisotropy in a spectral window at the bottom of the spectrum (droplet spectrum), a form of dynamical localisation / slow propagation of information, extending zero-velocity bounds to a truly interacting disordered model; Elgart-Klein-Stolz proved the many-body localisation in the 'droplet' regime. Related: Baldwin et al. and other recent works on slow propagation.",
+   "computes": "Bounds on disorder-averaged commutators / correlation spreading in the low-energy droplet sector",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "random XXZ chain, droplet spectrum (low-energy window)",
+   "rigor": "theorem",
+   "error_control": "Rigorous bounds on averaged operator norm quantities valid for all times, but only in the low-energy droplet spectrum, with constants not optimised.",
+   "cost": "—",
+   "limitations": "Does not cover the bulk of the spectrum, nor infinite temperature states; not applicable to 2D.",
+   "refs": [
+    {
+     "authors": "A. Elgart, A. Klein",
+     "title": "Localization in the random XXZ quantum spin chain",
+     "venue": "Commun. Math. Phys. 401, 351",
+     "year": 2023,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1017/fms.2024.119",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "A. Elgart, A. Klein, G. Stolz",
+     "title": "Many-body localization in the droplet spectrum of the random XXZ quantum spin chain",
+     "venue": "J. Funct. Anal. 275, 211",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1016/j.jfa.2017.11.001",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Shows what is rigorously provable for averaged information spreading in interacting systems.",
+   "related_ids": [
+    "s12-disordered-lr",
+    "s12-imbrie"
+   ],
+   "keywords": [
+    "XXZ",
+    "droplet spectrum"
+   ]
+  },
+  {
+   "id": "s12-lmbl-eigenstate-mps",
+   "name": "Eigenstate structure from local constants of motion (matrix-product eigenstates)",
+   "aliases": [],
+   "family": "rigorous-transport-bounds",
+   "summary": "Friesdorf et al. show that assuming MBL (suitably defined: localized LIOMs), eigenvectors can be approximated by MPS with polynomial bond dimension; a counting argument links localisation to efficient classical representability, formalising why tensor networks work in MBL.",
+   "computes": "Efficient classical representability of eigenvectors",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "MBL systems",
+   "rigor": "theorem",
+   "error_control": "Conditional rigorous statement: approximation error of eigenstates by MPS of bond dimension chi decays as exp(-chi^{...}) given assumptions.",
+   "cost": "poly",
+   "limitations": "conditional on LIOM assumption.",
+   "refs": [
+    {
+     "authors": "M. Friesdorf, A. H. Werner, W. Brown, V. B. Scholz, J. Eisert",
+     "title": "Many-body localization implies that eigenvectors are matrix-product states",
+     "venue": "Phys. Rev. Lett. 114, 170505",
+     "year": 2015,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.114.170505",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-kim-chandran-abanin"
+   ],
+   "keywords": [
+    "MPS",
+    "eigenvectors"
+   ]
+  },
+  {
+   "id": "s12-statistical-error-sampling",
+   "name": "Statistical error control for disorder sampling (concentration inequalities)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "For an observable O_omega(t) bounded in [a,b], the Hoeffding inequality bounds the deviation of the N_s-sample mean from the disorder average: P(|mean - E O| > eps) <= 2 exp(-2 N_s eps^2/(b-a)^2); for non-self-averaging quantities (e.g. SFF) sample variance is O(1) relative. This is the only rigorous statistical error in sampling methods; the unavoidable cost is N_s ~ (b-a)^2/eps^2.",
+   "computes": "Error of Monte Carlo estimates of E[O(t)]",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any (bounded observables)",
+   "rigor": "theorem",
+   "error_control": "Hoeffding/Bernstein bounds: non-asymptotic, valid for iid disorder; efficient variance-reduction (quasi-MC) can improve it.",
+   "cost": "O(1/eps^2) samples",
+   "limitations": "Does not address discretisation or finite-size error; variance may be large for rare-event observables (escape tails).",
+   "refs": [
+    {
+     "authors": "W. Hoeffding",
+     "title": "Probability inequalities for sums of bounded random variables",
+     "venue": "J. Amer. Statist. Assoc. 58, 13",
+     "year": 1963,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1002/0471667196.ess2066",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Sampling error for the averaged escape probability P(t) in [0,1] needs N_s ~ 1/(2 eps^2) log(2/delta) samples for confidence 1-delta.",
+   "related_ids": [
+    "s12-typicality"
+   ],
+   "keywords": [
+    "Hoeffding",
+    "Monte Carlo"
+   ]
+  },
+  {
+   "id": "s12-self-averaging",
+   "name": "Self-averaging and sample-to-sample fluctuations of time-domain observables",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Whether an extensive observable's disorder average equals the typical value; for local observables at finite time in a large system, fluctuations vanish with volume, but quantities like the SFF are not self-averaging (Prange 1997). Self-averaging controls whether a single realisation approximates the average channel.",
+   "computes": "Relative variance of time-domain observables across disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "disordered systems",
+   "rigor": "heuristic",
+   "error_control": "Variance scaling known case by case; rigorous for sums of weakly correlated local terms.",
+   "cost": "—",
+   "limitations": "Not available generally.",
+   "refs": [
+    {
+     "authors": "R. E. Prange",
+     "title": "The spectral form factor is not self-averaging",
+     "venue": "Phys. Rev. Lett. 78, 2280",
+     "year": 1997,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.78.2280",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "For escape probability from a box the observable is not extensive; fluctuations across realisations remain O(1) in finite box.",
+   "related_ids": [
+    "s12-sff"
+   ],
+   "keywords": [
+    "self-averaging"
+   ]
+  },
+  {
+   "id": "s12-loschmidt-return",
+   "name": "Return probability / Loschmidt echo averaged over disorder",
+   "aliases": [],
+   "family": "direct-numerics",
+   "summary": "Disorder-averaged return probability E|<psi0|e^{-iHt}|psi0>|^2 computed from ED/Krylov or MPS; in MBL it shows power-law/log decay due to l-bit dephasing, see Serbyn-Papić-Abanin.",
+   "computes": "Averaged return probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "interacting spin chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Same as underlying method.",
+   "cost": "—",
+   "limitations": "finite-size saturation at the inverse level spacing.",
+   "refs": [
+    {
+     "authors": "M. Serbyn, Z. Papić, D. A. Abanin",
+     "title": "Quantum quenches in the many-body localized phase",
+     "venue": "Phys. Rev. B 90, 174302",
+     "year": 2014,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.90.174302",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Return probability is the complementary of 'stay in the initial state', direct analogue of staying in the box.",
+   "related_ids": [
+    "s12-liom-phenomenology"
+   ],
+   "keywords": [
+    "Loschmidt echo",
+    "return probability"
+   ]
+  },
+  {
+   "id": "s12-dmrg-xxz-chebyshev-kpm",
+   "name": "Kernel polynomial / Chebyshev MPS methods",
+   "aliases": [],
+   "family": "tensor-network",
+   "summary": "Chebyshev expansion combined with MPS (Holzner et al.) gives spectral functions with controlled resolution; used for disordered chains.",
+   "computes": "spectral functions, dynamical structure factors",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D chains",
+   "rigor": "numerical-statistical",
+   "error_control": "Kernel-smoothing resolution error O(1/N_Cheb); MPS truncation uncontrolled.",
+   "cost": "—",
+   "limitations": "Broadening limits time-domain accuracy.",
+   "refs": [
+    {
+     "authors": "A. Holzner, A. Weichselbaum, I. P. McCulloch, U. Schollwöck, J. von Delft",
+     "title": "Chebyshev matrix product state approach for spectral functions",
+     "venue": "Phys. Rev. B 83, 195115",
+     "year": 2011,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.83.195115",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-tdmrg-tebd"
+   ],
+   "keywords": [
+    "KPM"
+   ]
+  },
+  {
+   "id": "s12-avalanche-theory",
+   "name": "Avalanche theory of MBL instability",
+   "aliases": [],
+   "family": "strong-disorder-rg",
+   "summary": "Rare ergodic inclusions (thermal bubbles) can thermalise their neighbourhood if the localisation length exceeds a critical value, giving a mechanism for destabilising MBL at large times/sizes; De Roeck-Huveneers formulate it; Thiery et al. build a RG (quantum avalanche) description; Morningstar et al. test numerically. The prediction: averaged dynamics acquires extremely slow but nonzero relaxation, with strongly size-dependent numerics.",
+   "computes": "Predicted long-time relaxation of disorder-averaged local observables",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "1D (and higher-D) interacting localised systems",
+   "rigor": "heuristic",
+   "error_control": "Phenomenological/perturbative argument; no rigorous theorem, nor quantitative error bars for averaged dynamics.",
+   "cost": "—",
+   "limitations": "Debated whether MBL is stable in the thermodynamic limit.",
+   "refs": [
+    {
+     "authors": "W. De Roeck, F. Huveneers",
+     "title": "Stability and instability towards delocalization in many-body localization systems",
+     "venue": "Phys. Rev. B 95, 155129",
+     "year": 2017,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.95.155129",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "T. Thiery, F. Huveneers, M. Müller, W. De Roeck",
+     "title": "Many-body delocalization as a quantum avalanche",
+     "venue": "Phys. Rev. Lett. 121, 140601",
+     "year": 2018,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.121.140601",
+     "url": "",
+     "verified": true
+    },
+    {
+     "authors": "W. De Roeck, F. Huveneers, M. Müller, M. Schiulaz",
+     "title": "Absence of many-body mobility edges",
+     "venue": "Phys. Rev. B 93, 014203",
+     "year": 2016,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevb.93.014203",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Illustrates that long-time averaged dynamics can be controlled by rare regions.",
+   "related_ids": [
+    "s12-mbl-stability-debate",
+    "s12-imbrie"
+   ],
+   "keywords": [
+    "avalanche"
+   ]
+  },
+  {
+   "id": "s12-yin-eigenstate-localization",
+   "name": "Rigorous eigenstate localisation in a many-body system (Yin-Nandkishore-Lucas 2024)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Yin, Nandkishore and Lucas prove eigenstate localisation (in a precise sense) for a many-body quantum system; one of few rigorous results for interacting disorder-like localisation beyond free fermions.",
+   "computes": "Eigenstate localisation property",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "specific many-body model (see ref)",
+   "rigor": "theorem",
+   "error_control": "Theorem; no time-dependent bound stated in the abstract as far as seen (unverified).",
+   "cost": "—",
+   "limitations": "scope limited to the model in the paper.",
+   "refs": [
+    {
+     "authors": "C. Yin, R. Nandkishore, A. Lucas",
+     "title": "Eigenstate localization in a many-body quantum system",
+     "venue": "Phys. Rev. Lett. 133, 137101",
+     "year": 2024,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.133.137101",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal.",
+   "related_ids": [
+    "s12-imbrie"
+   ],
+   "keywords": [
+    "rigorous",
+    "eigenstate localisation"
+   ]
+  },
+  {
+   "id": "s12-provable-hamiltonian-simulation",
+   "name": "Provable Hamiltonian simulation using Lieb-Robinson locality",
+   "aliases": [],
+   "family": "quantum-algorithm",
+   "summary": "Haah-Hastings-Kothari-Low give quantum algorithms for simulating e^{-iHt} for a geometrically local H on n sites with gate complexity near-optimal O(nt polylog(nt/eps)), using Lieb-Robinson light cone to decompose U; applies for any (hence disordered) H realisation, error eps in operator norm. Cross-reference to the quantum-algorithm sector.",
+   "computes": "Unitary e^{-iHt} to operator-norm error eps for each realisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "local lattice Hamiltonians",
+   "rigor": "theorem",
+   "error_control": "Rigorous: operator-norm error eps in O(nt polylog(nt/eps)) gates, per realisation; averaging then costs sampling error only.",
+   "cost": "O(nt polylog)",
+   "limitations": "Quantum resource; classical simulation requires exponential cost.",
+   "refs": [
+    {
+     "authors": "J. Haah, M. B. Hastings, R. Kothari, G. H. Low",
+     "title": "Quantum algorithm for simulating real-time evolution of lattice Hamiltonians",
+     "venue": "SIAM J. Comput. 52, FOCS18-250",
+     "year": 2021,
+     "note": "",
+     "arxiv": "",
+     "doi": "10.1109/focs.2018.00041",
+     "url": "",
+     "verified": true
+    }
+   ],
+   "relevance_to_escape_problem": "Provides rigorous cost for per-sample + sampling approach.",
+   "related_ids": [
+    "s12-lieb-robinson-truncation"
+   ],
+   "keywords": [
+    "Hamiltonian simulation"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s12-f1",
+   "statement": "No rigorous, quantitative error bound is known for any tensor-network time-evolution method (TEBD, TDVP, MPO/DMT, DAOE) applied to a disorder-averaged local observable beyond the monitored discarded weight; TDVP in particular has an uncontrolled projection error.",
+   "status": "open",
+   "evidence": "Kloss-Bar Lev-Reichman 2018; Chanda-Sierant-Zakrzewski 2020; Schollwöck 2011 (entries tdvp, tdmrg-tebd).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f2",
+   "statement": "The only rigorous error statements for disorder averaging by sampling are statistical (Hoeffding/Chebyshev) plus per-sample numerical bounds (Chebyshev/Krylov propagator, Haah et al. simulation); the L->infinity and t->infinity extrapolation of finite-size numerics is uncontrolled.",
+   "status": "partially-solved",
+   "evidence": "entries statistical-error-sampling, krylov-chebyshev, provable-hamiltonian-simulation.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f3",
+   "statement": "Whether many-body localisation is stable as t, L -> infinity is disputed; finite-size numerics (ED, Krylov, TEBD) cannot settle it, and Thouless-time scaling arguments challenge earlier extrapolations.",
+   "status": "disputed",
+   "evidence": "Šuntajs et al. 2020; Abanin et al. 2021; Morningstar et al. 2022; Sierant et al. 2025 review (entry mbl-stability-debate).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f4",
+   "statement": "Rigorous results on averaged dynamics of interacting disordered systems are restricted to the free-fermion points (random XY/XX), the droplet spectrum of random XXZ, and conditional (assumption-based) results (Imbrie); no unconditional proof of MBL for a generic interacting chain in the middle of the spectrum.",
+   "status": "open",
+   "evidence": "Burrell-Osborne 2007; Hamza-Sims-Stolz 2012; Elgart-Klein 2023; Imbrie 2016.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f5",
+   "statement": "Rigorous average-case bounds for Pauli-path truncation exist for random-angle or noisy circuits (averages over circuit ensemble); there is no known analogue for a fixed Hamiltonian with static quenched disorder averaged over the potential.",
+   "status": "open",
+   "evidence": "Schuster et al. 2024; Angrisani et al. 2024 (entry pauli-propagation); stated as absence in the sweep, not found in a survey.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f6",
+   "statement": "Lieb-Robinson bounds give a rigorous, disorder-uniform truncation of the dynamics at a ball radius r ~ v t, but with exponential cost in (vt)^d, so they do not yield a polynomial-time rigorous algorithm for the averaged channel at long times.",
+   "status": "folklore",
+   "evidence": "Lieb-Robinson 1972; Nachtergaele-Sims review (entry lieb-robinson-truncation).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f7",
+   "statement": "Time-domain disorder-averaged quantities like the spectral form factor are not self-averaging, so single-realisation numerics do not suffice and the number of samples needed is controlled only by the variance.",
+   "status": "partially-solved",
+   "evidence": "Prange 1997; Šuntajs et al. 2020 (entries sff, self-averaging).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f8",
+   "statement": "The logarithmic light cone (information propagation) of MBL is derived assuming LIOMs; there is no unconditional proof for generic interacting systems.",
+   "status": "open",
+   "evidence": "Kim-Chandran-Abanin 2014; Friesdorf et al. 2015 (entry kim-chandran-abanin).",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f9",
+   "statement": "TWA, Hartree-Fock, second-Born Kadanoff-Baym and NQS dynamics for disordered interacting systems are uncontrolled approximations without error bounds against the exact averaged dynamics.",
+   "status": "open",
+   "evidence": "entries twa, hartree-fock, kadanoff-baym, nqs.",
+   "year_checked": 2026
+  },
+  {
+   "id": "s12-f10",
+   "statement": "Exact disorder averaging via ancilla/purification MPS exists only for discrete (binary) disorder in 1D; no method with certified error is known in 2D for continuous disorder.",
+   "status": "open",
+   "evidence": "Andraschko-Enss-Sirker 2014; Hubig-Cirac 2019 (entry ancilla-infinite).",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Crossref bibliographic queries for every cited title (title + first-author surname, similarity threshold 0.88)",
+  "arXiv API title queries for entries not in Crossref (similarity 0.9)",
+  "Crossref queries: Yin-Nandkishore-Lucas, De Roeck et al., Haah et al., Begušić-Chan",
+  "Not used: WebSearch, Consensus, Scite (time constraints)"
+ ]
+}

@@ -1,0 +1,2670 @@
+{
+ "sector": "S02 — field-theoretic methods for disorder averaging: replicas, supersymmetry, Keldysh; nonlinear sigma models; scaling theory",
+ "entries": [
+  {
+   "id": "s02-replica-trick",
+   "name": "Replica trick for quenched averages",
+   "aliases": [
+    "replica limit"
+   ],
+   "family": "field-theory",
+   "summary": "Quenched averages of ln Z (or of ratios like Green-function products with det denominators) are obtained from annealed averages of n copies of the system via ln Z = lim_{n->0} (Z^n-1)/n. For non-interacting disordered fermions/bosons it yields an effective field theory in n copies with disorder-induced quartic coupling, later decoupled by Hubbard-Stratonovich into a matrix field Q. The n->0 limit is an analytic continuation that is not controlled in general.",
+   "computes": "Disorder-averaged Green-function products <G^R G^A>, hence (after Fourier transform) the averaged two-particle propagator / density spreading; also averaged free energies.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Any disordered system with a known disorder distribution; standard for non-interacting electrons, spin glasses.",
+   "rigor": "heuristic",
+   "error_control": "No general error bound; the n->0 continuation is formal. Perturbative results can be cross-checked against SUSY (which gives the same perturbation theory) and exact RMT results; non-perturbative replica results exist for 0D but have shown subtle failures (replica symmetry breaking, wrong non-perturbative terms) vs SUSY.",
+   "cost": "Analytical; each order of perturbation theory requires diagram evaluation.",
+   "limitations": "Analytic continuation n->0 uncontrolled non-perturbatively; for time-domain use a Fourier transform in energy difference is required.",
+   "refs": [
+    {
+     "authors": "S. F. Edwards, P. W. Anderson",
+     "title": "Theory of spin glasses",
+     "venue": "J. Phys. F 5, 965",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "10.1088/0305-4608/5/5/017",
+     "url": "",
+     "verified": true,
+     "note": "replica trick for quenched averages (Crossref hit)"
+    },
+    {
+     "authors": "F. Wegner",
+     "title": "The mobility edge problem: continuous symmetry and a conjecture",
+     "venue": "Z. Phys. B 35, 207",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1007/bf01319839",
+     "url": "",
+     "verified": true,
+     "note": "replica nonlinear sigma model, scaling conjecture"
+    },
+    {
+     "authors": "A. Kamenev, M. Mezard",
+     "title": "Level correlations in disordered metals: the replica sigma-model",
+     "venue": "Phys. Rev. B 60, 3944",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.3944",
+     "url": "",
+     "verified": true,
+     "note": "nonperturbative (replica) treatment of 0D form factor beyond asymptotics"
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual starting point for sigma-model derivations of the averaged channel; the averaged return/escape probability is a <G^R G^A> quantity.",
+   "related_ids": [
+    "s02-wegner-replica-nlsm",
+    "s02-susy-method",
+    "s02-keldysh-no-replicas"
+   ],
+   "keywords": [
+    "replica",
+    "quenched",
+    "n->0"
+   ]
+  },
+  {
+   "id": "s02-wegner-replica-nlsm",
+   "name": "Replica nonlinear sigma model for Anderson localisation",
+   "aliases": [
+    "NLSM",
+    "Wegner sigma model"
+   ],
+   "family": "field-theory",
+   "summary": "Averaging n replicas of retarded and advanced Green-function products over Gaussian (white-noise) disorder and performing a Hubbard-Stratonovich decoupling gives a matrix field theory; at the saddle point (SCBA) a manifold of Goldstone modes Q(r) on a coset space (orthogonal/unitary/symplectic class) remains. Gradient expansion yields the nonlinear sigma model with action (pi nu/8) Tr[ D (grad Q)^2 + 2i w Lambda Q ], derived independently by Wegner, Schaefer-Wegner, Efetov-Larkin-Khmelnitskii and (via Lagrangian/hyperbolic formulation) others. The coupling is the dimensionless conductance; diffuson and cooperon are the Gaussian modes.",
+   "computes": "Averaged diffusion propagator, density-density response, conductivity, localisation length (via RG), corrections to diffusion.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Non-interacting electrons in random potentials, Gaussian/white-noise limit, d=2+epsilon and d>2; extends to chiral and BdG classes.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "The derivation is a saddle-point + gradient expansion (small parameter 1/(k_F l) and slow variation on scales >> l); no rigorous bound on the neglected terms exists for the lattice Anderson model. Within the model, the perturbative loop expansion is asymptotic and its error is not bounded.",
+   "cost": "Perturbative RG: loop orders up to 4 (Wegner 1989) in 2+epsilon.",
+   "limitations": "Requires weak disorder, diffusive scales; non-Gaussian disorder, strong disorder and lattice effects near band edges are not controlled; n->0 continuation.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "The mobility edge problem: continuous symmetry and a conjecture",
+     "venue": "Z. Phys. B 35, 207",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1007/bf01319839",
+     "url": "",
+     "verified": true,
+     "note": "replica nonlinear sigma model, scaling conjecture"
+    },
+    {
+     "authors": "L. Schaefer, F. Wegner",
+     "title": "Disordered system with n orbitals per site: Lagrange formulation, hyperbolic symmetry, and Goldstone modes",
+     "venue": "Z. Phys. B 38, 113",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "10.1007/bf01598751",
+     "url": "",
+     "verified": true,
+     "note": "derivation of the sigma model with hyperbolic symmetry"
+    },
+    {
+     "authors": "K. B. Efetov, A. I. Larkin, D. E. Khmelnitskii",
+     "title": "Interaction of diffusion modes in the theory of localization",
+     "venue": "Sov. Phys. JETP 52, 568 (Zh. Eksp. Teor. Fiz. 79, 1120)",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "independent derivation of replica sigma model; from memory"
+    },
+    {
+     "authors": "S. Hikami",
+     "title": "Anderson localization in a nonlinear-sigma-model representation",
+     "venue": "Phys. Rev. B 24, 2671",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.24.2671",
+     "url": "",
+     "verified": true,
+     "note": "two-loop beta function, orthogonal/symplectic"
+    },
+    {
+     "authors": "A. J. McKane, M. Stone",
+     "title": "Localization as an alternative to Goldstone's theorem",
+     "venue": "Ann. Phys. 131, 36",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "10.1016/0003-4916(81)90182-2",
+     "url": "",
+     "verified": true,
+     "note": "sigma-model for localisation (correct title as found in Crossref)"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the diffusive regime of the averaged channel and the leading weak-localisation corrections; does not give a controlled escape probability for the lattice Anderson model.",
+   "related_ids": [
+    "s02-rg-beta-functions",
+    "s02-susy-method",
+    "s02-weak-localization-time-domain"
+   ],
+   "keywords": [
+    "sigma model",
+    "Goldstone modes",
+    "diffuson",
+    "cooperon"
+   ]
+  },
+  {
+   "id": "s02-oppermann-wegner-large-n",
+   "name": "Orbital model with n orbitals per site, 1/n expansion",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Disordered system with n orbitals per site: for n -> infinity the SCBA becomes exact, and a 1/n expansion produces the sigma model (Lagrange formulation) with hyperbolic noncompact symmetry. It supplies a family of models in which the sigma-model is the leading term of a systematic expansion, at least formally.",
+   "computes": "Averaged Green functions / two-point functions in a model with a large parameter.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Orbital (N-band) random Hamiltonians with unitary-invariant-type disorder, Wegner N-orbital model.",
+   "rigor": "controlled-expansion",
+   "error_control": "Formal 1/n expansion; rigorous control of N-orbital models is limited to special cases (Wegner's orbital model, large N) - see rigorous-supersymmetric entries for analyticity of density of states.",
+   "cost": "Analytic.",
+   "limitations": "Not the standard lattice Anderson model (n=1); no bound at n=1.",
+   "refs": [
+    {
+     "authors": "R. Oppermann, F. Wegner",
+     "title": "Disordered system with n orbitals per site: 1/n expansion",
+     "venue": "Z. Phys. B 34, 327",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1007/bf01325199",
+     "url": "",
+     "verified": true,
+     "note": "large-n orbital model (Crossref hit; page number from memory)"
+    },
+    {
+     "authors": "L. Schaefer, F. Wegner",
+     "title": "Disordered system with n orbitals per site: Lagrange formulation, hyperbolic symmetry, and Goldstone modes",
+     "venue": "Z. Phys. B 38, 113",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "10.1007/bf01598751",
+     "url": "",
+     "verified": true,
+     "note": "derivation of the sigma model with hyperbolic symmetry"
+    },
+    {
+     "authors": "F. Constantinescu, G. Felder, K. Gawedzki, A. Kupiainen",
+     "title": "Analyticity of density of states in a gauge-invariant model for disordered electronic systems",
+     "venue": "J. Stat. Phys. 48, 365",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "10.1007/bf01019679",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "A route to a controlled expansion, but only for the n-orbital version of the problem, not Z^2 Anderson.",
+   "related_ids": [
+    "s02-wegner-replica-nlsm",
+    "s02-cfgk-analyticity-dos"
+   ],
+   "keywords": [
+    "Wegner orbital model",
+    "large N"
+   ]
+  },
+  {
+   "id": "s02-rg-beta-functions",
+   "name": "Perturbative RG and beta functions of the localisation sigma models (2+epsilon, up to four loops)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Renormalisation of the sigma-model coupling in d=2+epsilon gives beta(t) = epsilon t - a t^2 - b t^3 ... for the orthogonal, unitary and symplectic classes; one-parameter scaling and critical exponents nu follow. Two-loop by Hikami; four-loop by Wegner (and Bernreuther-Wegner). The orthogonal and symplectic classes localise in d=2 (weak antilocalisation for symplectic gives a metallic phase with positive beta), the unitary class beta-function vanishes through two loops but is negative at three loops (Hikami/Wegner).",
+   "computes": "Scale dependence of the dimensionless conductance, localisation length in 2D, critical exponents.",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Non-interacting disordered fermions in d=2+epsilon; the unitary class has beta ~ -t^4 type terms (Wegner 1986/89).",
+   "rigor": "controlled-expansion",
+   "error_control": "Asymptotic series in epsilon; exponent estimates at d=3 from the 4-loop series do not satisfy the Chayes bound nu>=2/d (discussed in Evers-Mirlin 2008), illustrating that the series cannot be trusted at finite epsilon without resummation. No rigorous error bound.",
+   "cost": "Analytical multi-loop calculation.",
+   "limitations": "Asymptotic; no non-perturbative information; Pruisken theta term modifies unitary class.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "Four-loop-order beta-function of nonlinear sigma-models in symmetric spaces",
+     "venue": "Nucl. Phys. B 316, 663",
+     "year": 1989,
+     "arxiv": "",
+     "doi": "10.1016/0550-3213(89)90063-1",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "W. Bernreuther, F. J. Wegner",
+     "title": "Four-loop-order beta function for two-dimensional nonlinear sigma models",
+     "venue": "Phys. Rev. Lett. 57, 1383",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.57.1383",
+     "url": "",
+     "verified": true,
+     "note": "title abbreviated in Crossref; DOI hit confirms PRL 57, 1383"
+    },
+    {
+     "authors": "S. Hikami",
+     "title": "Anderson localization in a nonlinear-sigma-model representation",
+     "venue": "Phys. Rev. B 24, 2671",
+     "year": 1981,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.24.2671",
+     "url": "",
+     "verified": true,
+     "note": "two-loop beta function, orthogonal/symplectic"
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Predicts that in 2D Anderson (orthogonal) all states localise with ln xi ~ g_0 (weak localisation), i.e. the long-time escape probability saturates; the prefactor is not controlled.",
+   "related_ids": [
+    "s02-wegner-replica-nlsm",
+    "s02-scaling-theory-localisation",
+    "s02-pruisken-theta"
+   ],
+   "keywords": [
+    "beta function",
+    "four-loop",
+    "2+epsilon",
+    "one-parameter scaling"
+   ]
+  },
+  {
+   "id": "s02-scaling-theory-localisation",
+   "name": "Scaling theory of localisation (gang of four) and Thouless scaling",
+   "aliases": [],
+   "family": "other",
+   "summary": "One-parameter scaling hypothesis: the dimensionless conductance g(L) obeys d ln g / d ln L = beta(g), with beta -> d-2 for large g and ln g for small g, implying no metallic state in d<=2 for orthogonal class and a mobility edge in d=3. Thouless's block-scaling argument relates g to the ratio of level shift to level spacing. Phenomenological but confirmed qualitatively by sigma-model RG and numerics (finite-size scaling).",
+   "computes": "Size dependence of conductance/localisation length; critical exponents.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Non-interacting electron lattice/continuum models.",
+   "rigor": "heuristic",
+   "error_control": "Not derived rigorously; known violations of strict one-parameter scaling for distributions (Altshuler-Kravtsov-Lerner) and in the unitary class with theta-term.",
+   "cost": "-",
+   "limitations": "Static quantity; time-domain consequences (diffusion constant D(L), t-dependent D) are heuristic.",
+   "refs": [
+    {
+     "authors": "E. Abrahams, P. W. Anderson, D. C. Licciardello, T. V. Ramakrishnan",
+     "title": "Scaling theory of localization: absence of quantum diffusion in two dimensions",
+     "venue": "Phys. Rev. Lett. 42, 673",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.42.673",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "D. J. Thouless",
+     "title": "Electrons in disordered systems and the theory of localization",
+     "venue": "Phys. Rep. 13, 93",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Qualitative statement that in 2D the averaged probability to leave the box saturates at long times (localisation length), but no rigorous time-dependent bound.",
+   "related_ids": [
+    "s02-rg-beta-functions"
+   ],
+   "keywords": [
+    "gang of four",
+    "one-parameter scaling",
+    "Thouless conductance"
+   ]
+  },
+  {
+   "id": "s02-weak-localization-time-domain",
+   "name": "Quantum corrections to diffusion and return probability (weak localisation) in the time domain",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "The sigma-model gives the Gaussian diffuson propagator P(r,t) = (4 pi D t)^{-d/2} exp(-r^2/4Dt) and, at one loop, corrections from the cooperon: the diffusion coefficient acquires a time-dependent correction delta D(t)/D ~ -(1/(pi nu)) * integral of the return probability of the Cooperon, i.e. a ln(t) correction in d=2 (orthogonal class) and t^{-1/2} in d=1, t^{-(d-2)/2}-type in general. This is the time-domain version of the weak-localisation correction to conductivity (Gor'kov-Larkin-Khmelnitskii; Abrahams et al.). Self-consistent versions (Vollhardt-Woelfle) resum a class of such corrections.",
+   "computes": "Averaged mean-square displacement <r^2(t)>, D(t), return probability P(0,t); also the averaged probability to remain in a region at intermediate/long times in the diffusive regime.",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "d=2 orthogonal/unitary/symplectic Anderson-like models in the diffusive regime t >> tau_el, for time scales t << t_loc.",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansion in 1/g (g = dimensionless conductance, ~ k_F l in 2D); the first correction is O(1/g) and the next is parametrically smaller; no rigorous bound; the series breaks down on the scale t_loc ~ exp(2 pi g) in 2D.",
+   "cost": "Analytical; one-loop in Cooperon loop.",
+   "limitations": "Fails at long times (t_loc) where localisation sets in; lattice-specific short-time/ballistic corrections not captured.",
+   "refs": [
+    {
+     "authors": "L. P. Gor'kov, A. I. Larkin, D. E. Khmelnitskii",
+     "title": "Particle conductivity in a two-dimensional random potential",
+     "venue": "JETP Lett. 30, 228",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "weak-localisation log correction; from memory"
+    },
+    {
+     "authors": "E. Abrahams, P. W. Anderson, D. C. Licciardello, T. V. Ramakrishnan",
+     "title": "Scaling theory of localization: absence of quantum diffusion in two dimensions",
+     "venue": "Phys. Rev. Lett. 42, 673",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.42.673",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. D. Mirlin",
+     "title": "Statistics of energy levels and eigenfunctions in disordered systems",
+     "venue": "Phys. Rep. 326, 259",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1016/s0370-1573(99)00091-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "This is the established analytic prediction for the time-dependent spreading in 2D at weak disorder; the escape probability from a box is the integral of the diffuson over the exterior, with a log-type correction to D(t).",
+   "related_ids": [
+    "s02-wegner-replica-nlsm",
+    "s02-anomalous-states-long-time-tails",
+    "s02-self-consistent-localisation"
+   ],
+   "keywords": [
+    "return probability",
+    "weak localisation",
+    "D(t)"
+   ]
+  },
+  {
+   "id": "s02-self-consistent-localisation",
+   "name": "Self-consistent theory of localisation (Vollhardt-Woelfle) - placeholder pointer",
+   "aliases": [],
+   "family": "other",
+   "summary": "Self-consistent resummation of maximally-crossed (cooperon) diagrams yields a self-consistent equation for D(omega) that predicts localisation in d<=2 and a mobility edge in d=3 with nu=1 (s=1). Developed by Vollhardt and Woelfle (1980) as an alternative to RG; widely used for time-domain wave-packet dynamics (D(omega) -> -i omega xi^2 in localised phase). Recorded by name only; main treatment belongs to the perturbative-diagrammatic sector.",
+   "computes": "Frequency-dependent diffusion coefficient D(omega), hence <r^2(t)>.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "d>=1 non-interacting random systems.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None; not systematically derived (critical exponent nu=1 in d=3 conflicts with numerics nu~1.57).",
+   "cost": "Analytical/numerical.",
+   "limitations": "Uncontrolled.",
+   "refs": [
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Provides a closed form for D(omega) in 2D and thus a heuristic for the long-time saturation of the escape probability.",
+   "related_ids": [
+    "s02-weak-localization-time-domain"
+   ],
+   "keywords": [
+    "self-consistent theory",
+    "Vollhardt-Woelfle"
+   ]
+  },
+  {
+   "id": "s02-susy-method",
+   "name": "Supersymmetry (Efetov) method for disorder averaging",
+   "aliases": [
+    "SUSY method",
+    "supersymmetric sigma model"
+   ],
+   "family": "field-theory",
+   "summary": "Green-function products are written as ratios of determinants and expressed as Gaussian integrals over a supervector (commuting + Grassmann components), so the normalisation constant is exactly 1 and averaging over disorder needs no replica trick and no n->0 limit. Averaging and Hubbard-Stratonovich decoupling gives a supermatrix sigma model with the same perturbation theory as the replica model but with exact non-perturbative structure (compact fermion-fermion and noncompact boson-boson sectors). Introduced for disordered metals by Efetov (1983) following Parisi-Sourlas.",
+   "computes": "Disorder-averaged products of retarded/advanced Green functions, hence diffuson/cooperon propagators, level statistics, eigenfunction statistics, conductance distribution.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Non-interacting disordered fermions (and bosonic waves); Gaussian or generalised disorder; RMT; band matrices.",
+   "rigor": "heuristic",
+   "error_control": "Exact reformulation (the supersymmetric integral representation is an identity), but the reduction to the sigma model uses saddle point + gradient expansion without rigorous control; rigorous results exist only for modified models (see Disertori-Spencer-Zirnbauer).",
+   "cost": "Analytic; exact results for 0D and quasi-1D (transfer matrix).",
+   "limitations": "Sigma-model reduction uncontrolled; interactions not included.",
+   "refs": [
+    {
+     "authors": "G. Parisi, N. Sourlas",
+     "title": "Random magnetic fields, supersymmetry, and negative dimensions",
+     "venue": "Phys. Rev. Lett. 43, 744",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.43.744",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "K. B. Efetov",
+     "title": "Supersymmetry and theory of disordered metals",
+     "venue": "Adv. Phys. 32, 53",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "10.1080/00018738300101531",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "K. Efetov",
+     "title": "Supersymmetry in Disorder and Chaos",
+     "venue": "Cambridge Univ. Press",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1017/cbo9780511573057",
+     "url": "",
+     "verified": true,
+     "note": "monograph (Crossref lists 1996 online date)"
+    },
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "Supersymmetry methods in random matrix theory",
+     "venue": "Encyclopedia of Mathematical Physics (Elsevier)",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1016/b0-12-512666-2/00068-7",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Exact averaging machinery for <G^R G^A>; needed to access beyond-perturbative effects such as localised tails in the time domain.",
+   "related_ids": [
+    "s02-replica-trick",
+    "s02-superbosonization",
+    "s02-symmetric-superspaces-tenfold",
+    "s02-zero-dim-rmt-form-factor"
+   ],
+   "keywords": [
+    "supersymmetry",
+    "Grassmann",
+    "supervector"
+   ]
+  },
+  {
+   "id": "s02-zero-dim-rmt-form-factor",
+   "name": "Zero-dimensional sigma model: RMT limit, form factors, survival probability and echo",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "For a system with Thouless energy E_Th much larger than the energy window, the sigma-model reduces to zero modes and an integral over the supermanifold reproduces the Wigner-Dyson correlation functions exactly (Efetov 1983; Verbaarschot-Weidenmueller-Zirnbauer 1985 for scattering). In the time domain this gives the spectral form factor K(t), return/survival probability P(t) and its ensemble average for t >> t_Th, including the Heisenberg-time structure. Non-perturbative in 1/g, valid also for t beyond the Heisenberg time.",
+   "computes": "Averaged spectral form factor, return probability, time-delay and related two-point quantities for RMT-like systems.",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random matrices (GOE/GUE/GSE), chaotic quantum dots; also Rosenzweig-Porter-type ensembles.",
+   "rigor": "theorem",
+   "error_control": "For Gaussian random matrices the SUSY computation is an exact evaluation; for physical disordered/chaotic systems the equivalence to RMT is conjectural (BGS) or approximate (zero-mode approximation, with corrections in 1/g).",
+   "cost": "Closed forms (Bessel/sine kernels).",
+   "limitations": "Applies only to ergodic regimes (t >> t_Th) where the system is zero-dimensional; not to the diffusive regime of a large 2D sample.",
+   "refs": [
+    {
+     "authors": "K. B. Efetov",
+     "title": "Supersymmetry and theory of disordered metals",
+     "venue": "Adv. Phys. 32, 53",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "10.1080/00018738300101531",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. J. M. Verbaarschot, H. A. Weidenmueller, M. R. Zirnbauer",
+     "title": "Grassmann integration in stochastic quantum physics: the case of compound-nucleus scattering",
+     "venue": "Phys. Rep. 129, 367",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(85)90070-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Altland, A. Kamenev",
+     "title": "Wigner-Dyson statistics from the Keldysh sigma-model",
+     "venue": "Phys. Rev. Lett. 85, 5615",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.85.5615",
+     "url": "",
+     "verified": true,
+     "note": "title mangled by Crossref; DOI hit confirms PRL 85, 5615"
+    },
+    {
+     "authors": "A. Kamenev, M. Mezard",
+     "title": "Level correlations in disordered metals: the replica sigma-model",
+     "venue": "Phys. Rev. B 60, 3944",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.3944",
+     "url": "",
+     "verified": true,
+     "note": "nonperturbative (replica) treatment of 0D form factor beyond asymptotics"
+    },
+    {
+     "authors": "G. De Tomasi, M. Amini, S. Bera, I. M. Khaymovich, V. E. Kravtsov",
+     "title": "Survival probability in Generalized Rosenzweig-Porter random matrix ensemble",
+     "venue": "SciPost Phys. 6, 014",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.21468/scipostphys.6.1.014",
+     "url": "",
+     "verified": true,
+     "note": "time-domain survival probability of RMT-like model, direct comparison with numerics"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives an exact reference for long-time saturation if a finite box were a closed chaotic system; for the open escape problem it is only the t -> infinity RMT limit of a finite sample.",
+   "related_ids": [
+    "s02-susy-method",
+    "s02-keldysh-no-replicas",
+    "s02-quasi-1d-transfer-matrix"
+   ],
+   "keywords": [
+    "spectral form factor",
+    "Wigner-Dyson",
+    "survival probability",
+    "Heisenberg time"
+   ]
+  },
+  {
+   "id": "s02-symmetric-superspaces-tenfold",
+   "name": "Zirnbauer's Riemannian symmetric superspaces and the tenfold classification",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "The target manifolds of the supersymmetric sigma models for random-matrix and disordered systems are Riemannian symmetric superspaces; every Altland-Zirnbauer symmetry class of disordered fermions (ten classes) corresponds to a symmetric space of the Cartan classification, and its supersymmetric extension gives the target of the sigma model. Heinzner-Huckleberry-Zirnbauer give a rigorous derivation of the classification for disordered fermions.",
+   "computes": "Classification of sigma-model targets / symmetry classes; fixes universal long-time behaviour of the averaged channel per class.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Non-interacting fermions with arbitrary discrete symmetries (time reversal, particle-hole, chiral).",
+   "rigor": "theorem",
+   "error_control": "The classification is a theorem (Cartan + Heinzner-Huckleberry-Zirnbauer), but says nothing about the quantitative accuracy of the sigma model for a given Hamiltonian.",
+   "cost": "-",
+   "limitations": "Does not apply to interacting systems without further structure.",
+   "refs": [
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "Riemannian symmetric superspaces and their origin in random-matrix theory",
+     "venue": "J. Math. Phys. 37, 4986",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1063/1.531675",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Altland, M. R. Zirnbauer",
+     "title": "Nonstandard symmetry classes in mesoscopic normal-superconducting hybrid structures",
+     "venue": "Phys. Rev. B 55, 1142",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.55.1142",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. Heinzner, A. Huckleberry, M. R. Zirnbauer",
+     "title": "Symmetry classes of disordered fermions",
+     "venue": "Commun. Math. Phys. 257, 725",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; rigorous derivation of the ten classes"
+    },
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "Supersymmetry methods in random matrix theory",
+     "venue": "Encyclopedia of Mathematical Physics (Elsevier)",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1016/b0-12-512666-2/00068-7",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Fixes which symmetry class the Z^2 Anderson Hamiltonian belongs to (orthogonal, real hopping) and hence the universality of the long-time behaviour.",
+   "related_ids": [
+    "s02-susy-method",
+    "s02-wegner-replica-nlsm"
+   ],
+   "keywords": [
+    "tenfold way",
+    "symmetric superspace",
+    "AZ classes"
+   ]
+  },
+  {
+   "id": "s02-superbosonization",
+   "name": "Superbosonization",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "An exact duality that replaces the Hubbard-Stratonovich transformation by an integral over a supermatrix with the same symmetry as the (super)vector bilinears, valid for invariant (non-Gaussian) random matrix ensembles; originated in Efetov's work, proven by Littelmann-Sommers-Zirnbauer and given an alternative derivation by Bunder et al. Allows sigma-model reductions for non-Gaussian disorder (e.g. non-Gaussian band matrices, sparse ensembles) where HS fails.",
+   "computes": "Exact supersymmetric integral representations of averaged Green-function products for unitarily/orthogonally invariant ensembles.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Invariant random-matrix ensembles; finite N exact.",
+   "rigor": "theorem",
+   "error_control": "Exact identity (a theorem) for invariant ensembles at finite N.",
+   "cost": "Analytic.",
+   "limitations": "Needs invariance of the ensemble; lattice Anderson model with iid on-site potential is not invariant.",
+   "refs": [
+    {
+     "authors": "P. Littelmann, H.-J. Sommers, M. R. Zirnbauer",
+     "title": "Superbosonization of invariant random matrix ensembles",
+     "venue": "Commun. Math. Phys. 283, 343",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1007/s00220-008-0535-0",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. E. Bunder, K. B. Efetov, V. E. Kravtsov, O. M. Yevtushenko, M. R. Zirnbauer",
+     "title": "Superbosonization formula and its application to random matrix theory",
+     "venue": "J. Stat. Phys. 129, 809",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1007/s10955-007-9405-y",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant if one wants an exact non-Gaussian-disorder SUSY representation; the Anderson model's diagonal disorder is handled via cumulant expansion not superbosonization.",
+   "related_ids": [
+    "s02-susy-method"
+   ],
+   "keywords": [
+    "superbosonization",
+    "non-Gaussian disorder"
+   ]
+  },
+  {
+   "id": "s02-colour-flavour-transformation",
+   "name": "Colour-flavour transformation",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Zirnbauer's exact duality that trades an integral over gauge-group-averaged quartic fermion/boson interactions for an integral over a sigma-model field on a non-compact/compact coset, giving a different derivation of sigma models for disordered systems (esp. network and lattice gauge-like formulations) with some control of the lattice theory.",
+   "computes": "Exact transformation of averaged generating functionals to a sigma-model-type integral.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Systems with unitary-gauge-invariant averages (random hopping on networks, lattice models).",
+   "rigor": "theorem",
+   "error_control": "The transformation itself is an exact identity; the subsequent saddle-point approximation is not controlled.",
+   "cost": "Analytic.",
+   "limitations": "Not directly applicable to iid on-site disorder.",
+   "refs": [
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "The colour-flavour transformation (Zirnbauer's 1996 paper introducing it; exact title/venue not confirmed)",
+     "venue": "(venue not confirmed)",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cite the Encyclopedia article for a verified overview"
+    },
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "Supersymmetry methods in random matrix theory",
+     "venue": "Encyclopedia of Mathematical Physics (Elsevier)",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1016/b0-12-512666-2/00068-7",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Alternative route to the same sigma model; does not by itself yield a bound.",
+   "related_ids": [
+    "s02-susy-method"
+   ],
+   "keywords": [
+    "colour-flavour",
+    "Zirnbauer"
+   ]
+  },
+  {
+   "id": "s02-keldysh-sigma-model",
+   "name": "Keldysh nonlinear sigma model for disordered systems",
+   "aliases": [
+    "Keldysh sigma model",
+    "KNLSM"
+   ],
+   "family": "field-theory",
+   "summary": "Disorder average is performed directly on the closed-time-path (Keldysh) action, where the generating functional is normalised to Z=1 for any disorder realisation, so no replicas or supersymmetry are needed. The Keldysh sigma model has a matrix Q in Keldysh x time space with constraint Q^2=1; its saddle point is the Usadel/quantum kinetic equation, and fluctuations give diffusons and the weak-localisation corrections. Developed by Horbach-Schoen (1993), Kamenev-Andreev (1999) and reviewed by Kamenev-Levchenko; also in Kamenev's book. The framework handles interactions (collision integral, dephasing) and non-equilibrium initial states.",
+   "computes": "Disorder-averaged real-time Green functions/Wigner functions and non-equilibrium observables (density, currents, noise); in the non-interacting case equivalent to the SUSY RA-sector.",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Non-interacting and interacting fermions/bosons with Gaussian disorder, weak disorder k_F l >> 1.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Same saddle-point + gradient expansion as the replica/SUSY models; expansion parameter 1/g. Higher-order corrections computed in perturbation theory for specific problems (dephasing, Altshuler-Aronov); no bound.",
+   "cost": "Analytical; kinetic equations from saddle point.",
+   "limitations": "Gradient expansion assumes scales >> mean free path; Gaussian disorder; nonperturbative regime requires special treatments (instantons).",
+   "refs": [
+    {
+     "authors": "M. L. Horbach, G. Schoen",
+     "title": "Nonlinear sigma-model for disordered systems: Keldysh approach",
+     "venue": "Ann. Physik 2, 51",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; Crossref query did not return it"
+    },
+    {
+     "authors": "A. Kamenev, A. Andreev",
+     "title": "Electron-electron interactions in disordered metals: Keldysh formalism",
+     "venue": "Phys. Rev. B 60, 2218",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.2218",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev, A. Levchenko",
+     "title": "Keldysh technique and non-linear sigma-model: basic principles and applications",
+     "venue": "Adv. Phys. 58, 197",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1080/00018730902850504",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev",
+     "title": "Field Theory of Non-Equilibrium Systems",
+     "venue": "Cambridge Univ. Press",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1017/cbo9781139003667",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "The framework is natively time-domain and applies directly to E_t(rho(0)), including non-equilibrium initial conditions; but it is a diffusive-scale effective theory without error bounds.",
+   "related_ids": [
+    "s02-keldysh-no-replicas",
+    "s02-wegner-replica-nlsm",
+    "s02-msr-dedominicis",
+    "s02-interacting-keldysh-mbl"
+   ],
+   "keywords": [
+    "Keldysh",
+    "closed time path",
+    "Usadel",
+    "non-equilibrium"
+   ]
+  },
+  {
+   "id": "s02-keldysh-no-replicas",
+   "name": "Normalisation of the closed-time-path functional: quenched averaging without replicas",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "On the Keldysh contour the partition function Z[0]=1 identically for every disorder realisation (forward and backward evolution cancel), so the disorder average of the generating functional equals the generating functional of the average and no n->0 limit or SUSY is required. For observables that are second-order in the evolution operator, e.g. E[U rho U^dagger], this is exactly the structure of the averaged channel; the disorder average acts as an effective local interaction between the forward and backward branches. This is the structural reason the Keldysh technique is natural for the averaged channel E_t.",
+   "computes": "Exact identity: E[ <O(t)> ] = functional integral with disorder-averaged Keldysh action; averaged channel as an influence functional.",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "General (also interacting) lattice systems with known disorder distribution; for non-Gaussian disorder the averaged action contains all cumulants.",
+   "rigor": "theorem",
+   "error_control": "Exact statement (normalisation identity); not an approximation. Approximations enter only afterwards (saddle point, gradient expansion).",
+   "cost": "-",
+   "limitations": "The averaged action is non-local in time (disorder couples branches at different times); exact evaluation is as hard as the original problem.",
+   "refs": [
+    {
+     "authors": "A. Kamenev, A. Levchenko",
+     "title": "Keldysh technique and non-linear sigma-model: basic principles and applications",
+     "venue": "Adv. Phys. 58, 197",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1080/00018730902850504",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev",
+     "title": "Field Theory of Non-Equilibrium Systems",
+     "venue": "Cambridge Univ. Press",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1017/cbo9781139003667",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. Kamenev, A. Andreev",
+     "title": "Electron-electron interactions in disordered metals: Keldysh formalism",
+     "venue": "Phys. Rev. B 60, 2218",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.2218",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Justifies a replica-free path-integral formulation of E_t(rho(0)) for the escape problem.",
+   "related_ids": [
+    "s02-keldysh-sigma-model",
+    "s02-msr-dedominicis"
+   ],
+   "keywords": [
+    "Z=1",
+    "influence functional",
+    "quenched average"
+   ]
+  },
+  {
+   "id": "s02-msr-dedominicis",
+   "name": "Martin-Siggia-Rose / De Dominicis dynamic functional for quenched disorder",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For classical stochastic or deterministic dynamics with quenched random parameters, the Martin-Siggia-Rose-Janssen-De Dominicis response functional is normalised to unity for any realisation, so averaging over quenched disorder is done without replicas (De Dominicis 1978, 'dynamics as a substitute for replicas'). Used for spin-glass dynamics (Sompolinsky-Zippelius; Cugliandolo-Kurchan) and classical random-walk-in-random-environment problems. Quantum analogue is the Keldysh functional.",
+   "computes": "Disorder-averaged correlation and response functions of classical dynamics (including aging in glassy systems).",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Classical stochastic dynamics with quenched disorder, spin glasses, random-field models.",
+   "rigor": "controlled-expansion",
+   "error_control": "Formal diagrammatic expansion; exact closed equations exist in mean-field models (Cugliandolo-Kurchan, SK model, p-spin) where the dynamics reduces to closed integro-differential equations; no bound for finite-dimensional models.",
+   "cost": "Numerical solution of closed equations in mean-field models.",
+   "limitations": "Finite-dimensional models are only treated perturbatively; fluctuation and activated dynamics not captured.",
+   "refs": [
+    {
+     "authors": "C. De Dominicis",
+     "title": "Dynamics as a substitute for replicas in systems with quenched random impurities",
+     "venue": "Phys. Rev. B 18, 4913",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.18.4913",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "H. Sompolinsky, A. Zippelius",
+     "title": "Relaxational dynamics of the Edwards-Anderson model and the mean-field theory of spin-glasses",
+     "venue": "Phys. Rev. B 25, 6860",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.25.6860",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "L. F. Cugliandolo, J. Kurchan",
+     "title": "Analytical solution of the off-equilibrium dynamics of a long-range spin-glass model",
+     "venue": "Phys. Rev. Lett. 71, 173",
+     "year": 1993,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.71.173",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptual classical analogue of E_t; a classical lattice-gas/random-walk escape problem could use it.",
+   "related_ids": [
+    "s02-keldysh-no-replicas"
+   ],
+   "keywords": [
+    "MSR",
+    "response functional",
+    "aging",
+    "dynamic mean field"
+   ]
+  },
+  {
+   "id": "s02-ballistic-sigma-model",
+   "name": "Ballistic sigma model",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "A sigma model whose matrix field Q(r,p) lives on phase space, derived for weakly disordered or chaotic systems at scales below the mean free path; the Gaussian action is the Liouville operator (or Fokker-Planck operator for smooth disorder), and the diffusive sigma model emerges after coarse graining. Muzykantskii-Khmelnitskii (1995) and Andreev-Agam-Simons-Altshuler (1996) derived it and used it to compute spectral statistics beyond the diffusive regime and for non-perturbative effects (Perron-Frobenius eigenvalues of the classical operator control the relaxation).",
+   "computes": "Averaged correlators for ballistic/chaotic systems; spectral form factor from classical Perron-Frobenius spectrum; long-time relaxation via saddle points of the ballistic action.",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Chaotic cavities and disordered ballistic conductors; semiclassical regime.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Semiclassical/gradient expansion; no rigorous error bound; corrections organised in 1/g and h-bar.",
+   "cost": "Analytic.",
+   "limitations": "Semiclassical; not valid for strongly localised lattice problems.",
+   "refs": [
+    {
+     "authors": "B. A. Muzykantskii, D. E. Khmelnitskii",
+     "title": "Nearly localized states in weakly disordered conductors",
+     "venue": "Phys. Rev. B 51, 5480",
+     "year": 1995,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.51.5480",
+     "url": "",
+     "verified": true,
+     "note": "ballistic-sigma-model/optimal-fluctuation treatment of long-time tails; Crossref title (the 'effective action' phrase in the brief is the ballistic-sigma-model idea of the same paper)"
+    },
+    {
+     "authors": "A. V. Andreev, O. Agam, B. D. Simons, B. L. Altshuler",
+     "title": "Quantum chaos, irreversible classical dynamics, and random matrix theory",
+     "venue": "Phys. Rev. Lett. 76, 3947",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.76.3947",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. V. Andreev, O. Agam, B. D. Simons, B. L. Altshuler",
+     "title": "Semiclassical field theory approach to quantum chaos",
+     "venue": "Nucl. Phys. B 482, 536",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1016/s0550-3213(96)00473-7",
+     "url": "",
+     "verified": true,
+     "note": "venue/page from memory; DOI hit confirms Nucl. Phys. B"
+    }
+   ],
+   "relevance_to_escape_problem": "Handles the crossover from ballistic to diffusive dynamics, relevant to short-time escape from a box.",
+   "related_ids": [
+    "s02-anomalous-states-long-time-tails",
+    "s02-keldysh-sigma-model"
+   ],
+   "keywords": [
+    "ballistic sigma model",
+    "Perron-Frobenius",
+    "chaotic cavity"
+   ]
+  },
+  {
+   "id": "s02-anomalous-states-long-time-tails",
+   "name": "Anomalously localised states and long-time relaxation tails from sigma-model optimal fluctuations",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Non-perturbative saddle points (optimal fluctuations) of the sigma-model describe rare prelocalised states and give log-normal tails of distributions of eigenfunction amplitudes, local density of states, conductance and long-time relaxation of the return probability: P(t) ~ exp(-C ln^{d}(t)..) type tails (Altshuler-Kravtsov-Lerner 1986/1991; Muzykantskii-Khmelnitskii 1995; Fal'ko-Efetov 1995). In the time domain these determine the asymptotics of the averaged survival/return probability in finite, disordered samples (Heisenberg-time and Thouless-time tails).",
+   "computes": "Tails of distributions and long-time relaxation of the disorder-averaged return probability / survival probability.",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "d=1,2,3 weakly disordered conductors, quasi-ballistic and diffusive regimes.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Saddle-point approximation to the sigma-model; relative corrections of order 1/g^{(d..)} are estimated parametrically; exponents in the log-normal tails have no rigorous basis.",
+   "cost": "Analytic.",
+   "limitations": "Log-normal form is valid only in a limited range; far tails are cut off by lattice effects or by the discrete spectrum.",
+   "refs": [
+    {
+     "authors": "B. L. Altshuler, V. E. Kravtsov, I. V. Lerner",
+     "title": "Distribution of mesoscopic fluctuations and relaxation processes in disordered conductors",
+     "venue": "in Mesoscopic Phenomena in Solids (North-Holland), p. 449",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1016/b978-0-444-88454-1.50016-4",
+     "url": "",
+     "verified": true,
+     "note": "log-normal tails, relaxation via anomalous states (Crossref chapter hit)"
+    },
+    {
+     "authors": "B. A. Muzykantskii, D. E. Khmelnitskii",
+     "title": "Nearly localized states in weakly disordered conductors",
+     "venue": "Phys. Rev. B 51, 5480",
+     "year": 1995,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.51.5480",
+     "url": "",
+     "verified": true,
+     "note": "ballistic-sigma-model/optimal-fluctuation treatment of long-time tails; Crossref title (the 'effective action' phrase in the brief is the ballistic-sigma-model idea of the same paper)"
+    },
+    {
+     "authors": "V. I. Fal'ko, K. B. Efetov",
+     "title": "Statistics of prelocalized states in disordered conductors",
+     "venue": "Phys. Rev. B 52, 17413",
+     "year": 1995,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.52.17413",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. D. Mirlin",
+     "title": "Statistics of energy levels and eigenfunctions in disordered systems",
+     "venue": "Phys. Rep. 326, 259",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1016/s0370-1573(99)00091-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Controls the very long-time asymptotics of the average return/escape probability in finite disordered systems but not the leading diffusive part.",
+   "related_ids": [
+    "s02-weak-localization-time-domain",
+    "s02-ballistic-sigma-model",
+    "s02-multifractal-wavepacket-dynamics"
+   ],
+   "keywords": [
+    "log-normal tails",
+    "prelocalised states",
+    "optimal fluctuation",
+    "instanton"
+   ]
+  },
+  {
+   "id": "s02-mirlin-phys-rep",
+   "name": "Eigenfunction and level statistics from the sigma model (review compendium)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Comprehensive treatment (Mirlin 2000) of the SUSY sigma model for eigenfunction statistics, local density of states, level correlations, and their time-domain content (return probability, IPR, ergodic-to-localised crossover), with exact results in 0D and quasi-1D and perturbative results in 2D and 3D. Also Evers-Mirlin RMP 2008 for critical-point behaviour.",
+   "computes": "Distributions of eigenfunction amplitudes, IPRs, level correlations; averaged return probability.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Disordered metals, RMT, band matrices.",
+   "rigor": "heuristic",
+   "error_control": "Exact only for 0D and quasi-1D; otherwise perturbation theory plus saddle-point.",
+   "cost": "-",
+   "limitations": "-",
+   "refs": [
+    {
+     "authors": "A. D. Mirlin",
+     "title": "Statistics of energy levels and eigenfunctions in disordered systems",
+     "venue": "Phys. Rep. 326, 259",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1016/s0370-1573(99)00091-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Primary compendium of sigma-model results relevant to long-time return probability.",
+   "related_ids": [
+    "s02-susy-method",
+    "s02-anomalous-states-long-time-tails",
+    "s02-multifractal-wavepacket-dynamics"
+   ],
+   "keywords": [
+    "review",
+    "IPR",
+    "eigenfunction statistics"
+   ]
+  },
+  {
+   "id": "s02-multifractal-wavepacket-dynamics",
+   "name": "Wave-packet dynamics and return probability at criticality (multifractality)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "At the Anderson transition the return probability P(t) ~ t^{-D2/d} and the spreading <r^2(t)>^{1/2} ~ t^{1/d_w} with anomalous diffusion exponent eta = d-2 in d dimensions (Chalker-Daniell 1988; Chalker 1990), connecting dynamics to the correlation dimension D2 of the multifractal eigenstates (Huckestein-Schweitzer 1994; Ketzmerick-Petschel-Geisel 1992). The sigma model supports the scaling structure; exponents are from numerics except in special cases (2+epsilon, Wegner's anomalous dimensions, spin QH exact classical-percolation exponents).",
+   "computes": "Averaged return probability and moments of spreading at criticality.",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "3D Anderson transition, integer quantum-Hall network, spin quantum Hall (2D class C).",
+   "rigor": "controlled-expansion",
+   "error_control": "Scaling relations are derived under scaling assumptions; epsilon-expansion for multifractal exponents (Wegner, Mirlin-Evers) is asymptotic; numerical exponents carry statistical errors; Chalker's relation D2 <-> eta is a scaling argument.",
+   "cost": "Numerical finite-size scaling; analytical in 2+epsilon.",
+   "limitations": "Not applicable to 2D Anderson orthogonal (no transition); critical point not accessible analytically in d=3.",
+   "refs": [
+    {
+     "authors": "J. T. Chalker, G. J. Daniell",
+     "title": "Scaling, diffusion, and the integer quantized Hall effect",
+     "venue": "Phys. Rev. Lett. 61, 593",
+     "year": 1988,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.61.593",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. T. Chalker",
+     "title": "Scaling and eigenfunction correlations near a mobility edge",
+     "venue": "Physica A 167, 253",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; spectral-function/eigenfunction correlation scaling, source of D2 <-> return-probability exponent"
+    },
+    {
+     "authors": "B. Huckestein, L. Schweitzer",
+     "title": "Relation between the correlation dimensions of multifractal wave functions and spectral measures in integer quantum Hall systems",
+     "venue": "Phys. Rev. Lett. 72, 713",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.72.713",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Ketzmerick, G. Petschel, T. Geisel",
+     "title": "Slow decay of temporal correlations in quantum systems with Cantor spectra",
+     "venue": "Phys. Rev. Lett. 69, 695",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.69.695",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Brandes, B. Huckestein, L. Schweitzer",
+     "title": "Critical dynamics and multifractal exponents at the Anderson transition in 3d disordered systems",
+     "venue": "Ann. Physik 5, 633",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1002/andp.2065080803",
+     "url": "",
+     "verified": true,
+     "note": "Crossref hit; volume/page from memory"
+    },
+    {
+     "authors": "A. D. Mirlin, F. Evers",
+     "title": "Multifractality and critical fluctuations at the Anderson transition",
+     "venue": "Phys. Rev. B 62, 7920",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.62.7920",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Not directly relevant to Z^2 orthogonal Anderson, but gives the reference for power-law time dependence at critical points and for Ketzmerick-Petschel-Geisel spectral-measure/decay relation.",
+   "related_ids": [
+    "s02-anomalous-states-long-time-tails",
+    "s02-wegner-high-gradient"
+   ],
+   "keywords": [
+    "multifractality",
+    "anomalous diffusion",
+    "return probability",
+    "correlation dimension"
+   ]
+  },
+  {
+   "id": "s02-wegner-high-gradient",
+   "name": "High-gradient operators and symmetry of multifractal spectra",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Wegner's analysis of anomalous dimensions of high-gradient operators in the sigma model shows that operators with 2s gradients acquire dimensions that become relevant at high order in epsilon, threatening the one-parameter scaling; related to multifractality and to the symmetry of the singularity spectrum, Gruzberg-Mirlin-Zirnbauer et al. And exact results via conformal methods (Gruzberg-Ludwig-Read for spin quantum Hall).",
+   "computes": "Scaling dimensions / multifractal exponents at 2+epsilon and exact 2D criticality for class C.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "Sigma models in 2+epsilon; class C network model.",
+   "rigor": "controlled-expansion",
+   "error_control": "Loop expansions; exact results by mapping to classical percolation in the spin-QH problem.",
+   "cost": "-",
+   "limitations": "Applies at critical points; unrelated to the time-domain 2D orthogonal problem.",
+   "refs": [
+    {
+     "authors": "F. Wegner",
+     "title": "Anomalous dimensions of high-gradient operators in the n-vector model in 2+epsilon dimensions",
+     "venue": "Z. Phys. B 78, 33",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "10.1007/bf01317354",
+     "url": "",
+     "verified": true,
+     "note": "Crossref hit; page from memory"
+    },
+    {
+     "authors": "I. A. Gruzberg, A. D. Mirlin, M. R. Zirnbauer et al.",
+     "title": "Symmetries of multifractal spectra and field theories of Anderson localization",
+     "venue": "Phys. Rev. Lett. 107, 086403",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.107.086403",
+     "url": "",
+     "verified": true,
+     "note": "author list not checked (Crossref first author Gruzberg)"
+    },
+    {
+     "authors": "I. A. Gruzberg, A. W. W. Ludwig, N. Read",
+     "title": "Exact exponents for the spin quantum Hall transition",
+     "venue": "Phys. Rev. Lett. 82, 4524",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.82.4524",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. D. Mirlin, F. Evers",
+     "title": "Multifractality and critical fluctuations at the Anderson transition",
+     "venue": "Phys. Rev. B 62, 7920",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.62.7920",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Marginal for the 2D Anderson escape problem; recorded as negative knowledge about one-parameter scaling.",
+   "related_ids": [
+    "s02-multifractal-wavepacket-dynamics",
+    "s02-rg-beta-functions"
+   ],
+   "keywords": [
+    "high-gradient operators",
+    "multifractality",
+    "percolation"
+   ]
+  },
+  {
+   "id": "s02-pruisken-theta",
+   "name": "Theta term and instantons in the unitary-class sigma model (quantum Hall)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For the unitary class in d=2 a topological theta term sigma_xy Tr epsilon_{ij}Q d_iQ d_jQ appears; instanton gas calculations (Pruisken) give the two-parameter scaling flow for (sigma_xx, sigma_xy) and a plateau structure. Relevant for time-reversal-breaking 2D disorder.",
+   "computes": "Scaling flow of longitudinal and Hall conductivity.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D disordered fermions in strong magnetic field / broken T.",
+   "rigor": "controlled-expansion",
+   "error_control": "Dilute-instanton approximation; no rigorous control.",
+   "cost": "-",
+   "limitations": "Not for orthogonal class.",
+   "refs": [
+    {
+     "authors": "A. M. M. Pruisken",
+     "title": "On localization in the theory of the quantized Hall effect: a two-dimensional realization of the theta-vacuum",
+     "venue": "Nucl. Phys. B 235, 277",
+     "year": 1984,
+     "arxiv": "",
+     "doi": "10.1016/0550-3213(84)90101-9",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    },
+    {
+     "authors": "A. M. M. Pruisken",
+     "title": "Dilute instanton gas as the precursor to the integral quantum Hall effect",
+     "venue": "Phys. Rev. B 32, 2636",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.32.2636",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Not relevant for time-reversal-invariant Anderson model on Z^2; recorded for completeness.",
+   "related_ids": [
+    "s02-rg-beta-functions"
+   ],
+   "keywords": [
+    "theta term",
+    "quantum Hall",
+    "instanton"
+   ]
+  },
+  {
+   "id": "s02-quasi-1d-transfer-matrix",
+   "name": "Quasi-1D exact solution of the sigma model by transfer-matrix / super Fourier analysis",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For wires of length L >> width, the sigma model reduces to a 1D supersymmetric quantum mechanics (transfer-matrix Hamiltonian = Laplace-Beltrami operator on the supermanifold), solved exactly by Efetov-Larkin (1983) for the unitary class and in general by Zirnbauer (1992) and Mirlin-Mueller-Groeling-Zirnbauer (1994) using Fourier analysis on supersymmetric spaces. Yields localisation, exact distributions of conductance and eigenfunctions, and in time domain the exact return probability and dynamics in the localised regime.",
+   "computes": "Exact averaged correlation functions in quasi-1D: localisation length, IPR, return probability, level statistics.",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Quasi-1D disordered wires in the sigma-model regime (number of channels N >> 1, localisation length xi ~ N l).",
+   "rigor": "theorem",
+   "error_control": "Exact solution of the sigma model (mathematically a theorem for the model); the physical error is the sigma-model approximation (1/N corrections to the model, not bounded).",
+   "cost": "Analytic.",
+   "limitations": "1D geometry only; not for 2D.",
+   "refs": [
+    {
+     "authors": "K. B. Efetov, A. I. Larkin",
+     "title": "Kinetics of a quantum particle in a long metallic wire",
+     "venue": "Sov. Phys. JETP 58, 444",
+     "year": 1983,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; first exact quasi-1D SUSY transfer-matrix solution"
+    },
+    {
+     "authors": "M. R. Zirnbauer",
+     "title": "Super Fourier analysis and localization in disordered wires",
+     "venue": "Phys. Rev. Lett. 69, 1584",
+     "year": 1992,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.69.1584",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. D. Mirlin, A. Mueller-Groeling, M. R. Zirnbauer",
+     "title": "Conductance fluctuations of disordered wires: Fourier analysis on supersymmetric spaces",
+     "venue": "Ann. Phys. 236, 325",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "10.1006/aphy.1994.1115",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Gives the exact long-time localised saturation in quasi-1D; closest exactly solvable analogue of escape-probability saturation.",
+   "related_ids": [
+    "s02-susy-method",
+    "s02-band-matrix-sigma-model",
+    "s02-skvortsov-ostrovsky"
+   ],
+   "keywords": [
+    "transfer matrix",
+    "localisation length",
+    "super Fourier"
+   ]
+  },
+  {
+   "id": "s02-band-matrix-sigma-model",
+   "name": "Sigma model for random band matrices (Fyodorov-Mirlin)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For random banded matrices of bandwidth b, SUSY gives a 1D sigma model with diffusion constant ~ b^2 and localisation length xi ~ b^2, predicting the delocalisation transition at b ~ N^{1/2}; later extended to sparse matrices (Mirlin-Fyodorov). The sigma-model predictions are conjectured to be exact in the large-b limit; rigorous proofs are only partially available (see Shcherbina, Disertori-Pinson-Spencer, Erdős et al.).",
+   "computes": "Averaged correlators / localisation length for band matrices; density of states.",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D and quasi-1D random band matrices, sparse matrices.",
+   "rigor": "heuristic",
+   "error_control": "Derived by SUSY with a formal saddle-point; partial rigorous confirmation: bulk universality at W >> N^{6/7} (Shcherbina-Shcherbina) and delocalisation/diffusion-profile results for W >> N^{c} with c<1 (Erdős-Knowles-Yau-Yin, Bao-Erdős), see separate entries.",
+   "cost": "Analytic.",
+   "limitations": "Sigma-model is not rigorously derived; band-matrix transition b ~ N^{1/2} open as theorem.",
+   "refs": [
+    {
+     "authors": "Y. V. Fyodorov, A. D. Mirlin",
+     "title": "Scaling properties of localization in random band matrices: a sigma-model approach",
+     "venue": "Phys. Rev. Lett. 67, 2405",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.67.2405",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "Y. V. Fyodorov, A. D. Mirlin",
+     "title": "Localization in ensemble of sparse random matrices",
+     "venue": "Phys. Rev. Lett. 67, 2049",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.67.2049",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "A. D. Mirlin, Y. V. Fyodorov",
+     "title": "Universality of level correlation function of sparse random matrices",
+     "venue": "J. Phys. A 24, 2273",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1088/0305-4470/24/10/016",
+     "url": "",
+     "verified": true,
+     "note": "page from memory"
+    },
+    {
+     "authors": "T. Spencer",
+     "title": "SUSY statistical mechanics and random band matrices",
+     "venue": "in Quantum Many Body Systems, Lecture Notes in Math. 2051 / Oxford (Cetraro lectures)",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1093/acprof:oso/9780199652495.003.0007",
+     "url": "",
+     "verified": true,
+     "note": "Crossref chapter hit; lecture notes surveying SUSY and the conjectured band-matrix transition"
+    }
+   ],
+   "relevance_to_escape_problem": "Band matrices are a solvable proxy for strongly spatially-structured disorder; not the iid on-site Anderson model.",
+   "related_ids": [
+    "s02-quasi-1d-transfer-matrix",
+    "s02-shcherbina-susy-band",
+    "s02-dps-dos-band"
+   ],
+   "keywords": [
+    "band matrices",
+    "localisation length",
+    "b^2"
+   ]
+  },
+  {
+   "id": "s02-skvortsov-ostrovsky",
+   "name": "Local correlations of eigenfunctions in a disordered wire and related SUSY dynamic correlators",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Exact SUSY calculation (transfer-matrix / Fourier analysis on superspaces) of the correlation of local densities of states and of different eigenfunctions at the same point in the quasi-1D wire, uses the exactly solved sigma model for all ratios of ln scale vs xi; gives non-trivial time-domain content (relaxation of local density correlations).",
+   "computes": "Correlations of eigenfunctions / LDOS at different energies (= time-domain correlations of the local propagator).",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Quasi-1D wires.",
+   "rigor": "theorem",
+   "error_control": "Exact for the sigma-model.",
+   "cost": "Analytic.",
+   "limitations": "1D only.",
+   "refs": [
+    {
+     "authors": "M. A. Skvortsov, P. M. Ostrovsky",
+     "title": "Local correlations of different eigenfunctions in a disordered wire",
+     "venue": "JETP Lett. 85, 72",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1134/s0021364007010158",
+     "url": "",
+     "verified": true,
+     "note": "Crossref hit (JETP Letters 2007)"
+    },
+    {
+     "authors": "A. D. Mirlin, A. Mueller-Groeling, M. R. Zirnbauer",
+     "title": "Conductance fluctuations of disordered wires: Fourier analysis on supersymmetric spaces",
+     "venue": "Ann. Phys. 236, 325",
+     "year": 1994,
+     "arxiv": "",
+     "doi": "10.1006/aphy.1994.1115",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Shows what exact time-dependent correlators from SUSY look like in the localised regime.",
+   "related_ids": [
+    "s02-quasi-1d-transfer-matrix"
+   ],
+   "keywords": [
+    "eigenfunction correlations",
+    "wire"
+   ]
+  },
+  {
+   "id": "s02-virial-almost-diagonal",
+   "name": "Virial expansion and strong-multifractality results for almost-diagonal random matrices / Rosenzweig-Porter",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Yevtushenko-Kravtsov developed a systematic virial expansion in the hopping amplitude for power-law random banded and almost-diagonal ensembles (Levitov model), giving exact perturbative results (including multifractal exponents, level statistics) in the strongly localised regime of the critical ensemble; Kravtsov et al. extended to Rosenzweig-Porter with localisation and ergodic transitions, with time-domain survival-probability results (De Tomasi et al.).",
+   "computes": "Level correlation functions, multifractal exponents, survival probability.",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Critical power-law banded RMT (PRBM), generalised Rosenzweig-Porter ensemble.",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansion in a small parameter (1/b in PRBM); error not bounded rigorously; checked against numerics.",
+   "cost": "Analytic.",
+   "limitations": "Special ensembles, not lattice Anderson.",
+   "refs": [
+    {
+     "authors": "O. M. Yevtushenko, V. E. Kravtsov",
+     "title": "Virial expansion for almost diagonal random matrices",
+     "venue": "J. Phys. A 36, 8265",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "10.1088/0305-4470/36/30/305",
+     "url": "",
+     "verified": true,
+     "note": "page from memory"
+    },
+    {
+     "authors": "V. E. Kravtsov, I. M. Khaymovich, E. Cuevas, M. Amini",
+     "title": "A random matrix model with localization and ergodic transitions",
+     "venue": "New J. Phys. 17, 122002",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/17/12/122002",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "G. De Tomasi, M. Amini, S. Bera, I. M. Khaymovich, V. E. Kravtsov",
+     "title": "Survival probability in Generalized Rosenzweig-Porter random matrix ensemble",
+     "venue": "SciPost Phys. 6, 014",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.21468/scipostphys.6.1.014",
+     "url": "",
+     "verified": true,
+     "note": "time-domain survival probability of RMT-like model, direct comparison with numerics"
+    }
+   ],
+   "relevance_to_escape_problem": "Strong-disorder-expansion route with explicit time-domain survival probability; analogy only.",
+   "related_ids": [
+    "s02-zero-dim-rmt-form-factor"
+   ],
+   "keywords": [
+    "virial expansion",
+    "PRBM",
+    "Rosenzweig-Porter"
+   ]
+  },
+  {
+   "id": "s02-kamenev-mezard-replica",
+   "name": "Non-perturbative replica sigma model (0D and Kamenev-Mezard)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Replica sigma model evaluated beyond perturbation theory in the zero-mode regime reproduces the Wigner-Dyson correlation including oscillating terms; Kamenev-Mezard (1999) obtained the oscillatory non-perturbative part from an unusual saddle point with replica symmetry breaking; Altland-Kamenev (2000) obtained the same in the Keldysh sigma model with no replicas.",
+   "computes": "Level correlation function R_2(omega) and its Fourier transform (spectral form factor) beyond perturbation theory.",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "0D / ergodic regime, random matrices.",
+   "rigor": "theorem",
+   "error_control": "Agrees with exact RMT results; for RMT the identification is exact.",
+   "cost": "-",
+   "limitations": "Zero-dimensional regime only.",
+   "refs": [
+    {
+     "authors": "A. Kamenev, M. Mezard",
+     "title": "Level correlations in disordered metals: the replica sigma-model",
+     "venue": "Phys. Rev. B 60, 3944",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.3944",
+     "url": "",
+     "verified": true,
+     "note": "nonperturbative (replica) treatment of 0D form factor beyond asymptotics"
+    },
+    {
+     "authors": "A. Altland, A. Kamenev",
+     "title": "Wigner-Dyson statistics from the Keldysh sigma-model",
+     "venue": "Phys. Rev. Lett. 85, 5615",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.85.5615",
+     "url": "",
+     "verified": true,
+     "note": "title mangled by Crossref; DOI hit confirms PRL 85, 5615"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives non-perturbative time-domain structure (beyond Heisenberg time) in the ergodic limit.",
+   "related_ids": [
+    "s02-zero-dim-rmt-form-factor",
+    "s02-keldysh-sigma-model"
+   ],
+   "keywords": [
+    "replica symmetry breaking",
+    "oscillating terms"
+   ]
+  },
+  {
+   "id": "s02-interacting-keldysh-mbl",
+   "name": "Keldysh treatment of interacting disordered fermions: dephasing and MBL perturbation theory",
+   "aliases": [],
+   "family": "many-body-dynamics",
+   "summary": "The Keldysh sigma model with Coulomb interaction (Kamenev-Andreev 1999) yields the Altshuler-Aronov corrections and dephasing rate; perturbation theory in weak interaction about the Anderson-localised single-particle basis (Basko-Aleiner-Altshuler 2006) gives a many-body localisation transition at finite temperature, derived by self-consistent treatment of the resonant-pair diagrams. Time-domain thermalisation/dephasing rates follow from the Keldysh action.",
+   "computes": "Dephasing rate, conductivity corrections, MBL critical temperature (perturbative).",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Interacting disordered fermions; weak interactions.",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Perturbative; no bound; later numerics show MBL regime specifics are debated.",
+   "cost": "Analytic.",
+   "limitations": "Interacting-system results are not controlled; MBL transition perturbative treatment not rigorous.",
+   "refs": [
+    {
+     "authors": "A. Kamenev, A. Andreev",
+     "title": "Electron-electron interactions in disordered metals: Keldysh formalism",
+     "venue": "Phys. Rev. B 60, 2218",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/physrevb.60.2218",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "I. L. Aleiner, B. L. Altshuler, M. E. Gershenson",
+     "title": "Interaction effects and phase relaxation in disordered systems",
+     "venue": "Waves in Random Media 9, 201",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    },
+    {
+     "authors": "D. M. Basko, I. L. Aleiner, B. L. Altshuler",
+     "title": "Metal-insulator transition in a weakly interacting many-electron system with localized single-particle states",
+     "venue": "Ann. Phys. 321, 1126",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Relevant only if many-body extension of the escape problem is considered.",
+   "related_ids": [
+    "s02-keldysh-sigma-model"
+   ],
+   "keywords": [
+    "dephasing",
+    "MBL",
+    "Altshuler-Aronov"
+   ]
+  },
+  {
+   "id": "s02-dsz-quasi-diffusion",
+   "name": "Quasi-diffusion in the 3D supersymmetric hyperbolic (H^{2|2}) sigma model",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Disertori-Spencer-Zirnbauer proved, using supersymmetric Ward identities (localisation) together with a rigorous multiscale/cluster-type analysis, that the 3D H^{2|2} sigma model at low temperature (weak disorder, large beta) has a quasi-diffusive phase: the relevant expectation values behave like those of a diffusive (massless, small-field) propagator, i.e. no exponential decay. The H^{2|2} model is a toy sigma model (no Hamiltonian), but is the hyperbolic sector of the SUSY sigma model for the orthogonal-class band matrices/ Anderson problem.",
+   "computes": "Averaged Green-function-type correlators in the H^{2|2} sigma model (static, via SUSY localisation, Ward identities).",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "3D lattice H^{2|2} model at large beta, small field epsilon; not the Anderson Hamiltonian itself.",
+   "rigor": "theorem",
+   "error_control": "Rigorous statement in the stated regime (weak disorder/large beta, d=3), with quantitative estimates in the paper (not summarised here); no statement for the physical Anderson Hamiltonian.",
+   "cost": "-",
+   "limitations": "Model is a simplified hyperbolic sigma model, not a derived sigma model for a given Hamiltonian; static not dynamic.",
+   "refs": [
+    {
+     "authors": "M. Disertori, T. Spencer, M. R. Zirnbauer",
+     "title": "Quasi-diffusion in a 3D supersymmetric hyperbolic sigma model",
+     "venue": "Commun. Math. Phys. 300, 435",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s00220-010-1117-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Spencer",
+     "title": "SUSY statistical mechanics and random band matrices",
+     "venue": "in Quantum Many Body Systems, Lecture Notes in Math. 2051 / Oxford (Cetraro lectures)",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1093/acprof:oso/9780199652495.003.0007",
+     "url": "",
+     "verified": true,
+     "note": "Crossref chapter hit; lecture notes surveying SUSY and the conjectured band-matrix transition"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest rigorous support for the statement that SUSY sigma-model diffusion exists in 3D; no time-domain channel statement.",
+   "related_ids": [
+    "s02-ds-localization",
+    "s02-vrjp-hyperbolic",
+    "s02-bhs-recurrence"
+   ],
+   "keywords": [
+    "H2|2",
+    "quasi-diffusion",
+    "SUSY localisation"
+   ]
+  },
+  {
+   "id": "s02-ds-localization",
+   "name": "Anderson localisation for the supersymmetric hyperbolic sigma model (strong disorder)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Disertori-Spencer: for the H^{2|2} model at high temperature (small beta, strong disorder) correlations decay exponentially, proven by a rigorous analysis of the SUSY integral (the non-compact bosonic factor is handled via SUSY localisation, which makes the weight a positive measure).",
+   "computes": "Exponential decay of averaged correlators in the H^{2|2} model.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "strong",
+   "systems": "Any d >= 1; H^{2|2} model; relates to localisation of random-Schroedinger-type operators through the Sabot-Tarres correspondence.",
+   "rigor": "theorem",
+   "error_control": "Rigorous exponential decay with explicit constants (theorem).",
+   "cost": "-",
+   "limitations": "Applies to the H^{2|2} model; transfer to the Anderson model requires the exact VRJP correspondence.",
+   "refs": [
+    {
+     "authors": "M. Disertori, T. Spencer",
+     "title": "Anderson localization for a supersymmetric sigma model",
+     "venue": "Commun. Math. Phys. 300, 659",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1007/s00220-010-1124-6",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "C. Sabot, P. Tarres",
+     "title": "Edge-reinforced random walk, vertex-reinforced jump process and the supersymmetric hyperbolic sigma model",
+     "venue": "J. Eur. Math. Soc. 17, 2353",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.4171/jems/559",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous (static) localisation statement for a supersymmetric disordered model.",
+   "related_ids": [
+    "s02-dsz-quasi-diffusion",
+    "s02-vrjp-hyperbolic"
+   ],
+   "keywords": [
+    "H2|2",
+    "exponential decay"
+   ]
+  },
+  {
+   "id": "s02-vrjp-hyperbolic",
+   "name": "Vertex-reinforced jump process and H^{2|2}: Sabot-Tarres correspondence and the random Schroedinger operator",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Sabot-Tarres showed that the mixing measure of the vertex-reinforced jump process (and via time change of edge-reinforced random walk) is the marginal of the H^{2|2} supersymmetric hyperbolic sigma model; Sabot-Tarres-Zeng identified the VRJP field with a random Schroedinger operator whose Green function is an exact functional of the H^{2|2}-type field (a Gaussian-free-field/Dirichlet-type potential distribution). This gives probabilistic proofs of recurrence/transience and localisation/delocalisation statements: transience of ERRW in d>=3 at weak reinforcement (Disertori-Sabot-Tarres 2015), localisation in strips (Disertori-Merkl-Rolles), monotonicity (Poudevigne).",
+   "computes": "Exact identities linking the averaged SUSY model to a random-walk and a random Schroedinger operator; rigorous bounds on the VRJP.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "VRJP/ERRW on Z^d and general graphs; particular random Schroedinger operators with inverse-gamma-type potentials.",
+   "rigor": "theorem",
+   "error_control": "Exact identities and rigorous theorems; the random operator is not iid Gaussian/uniform on-site Anderson.",
+   "cost": "Probabilistic.",
+   "limitations": "Special correlated potential; unclear if dynamical (time-domain) statements are accessible.",
+   "refs": [
+    {
+     "authors": "C. Sabot, P. Tarres",
+     "title": "Edge-reinforced random walk, vertex-reinforced jump process and the supersymmetric hyperbolic sigma model",
+     "venue": "J. Eur. Math. Soc. 17, 2353",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.4171/jems/559",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "C. Sabot, P. Tarres, X. Zeng",
+     "title": "The vertex reinforced jump process and a random Schroedinger operator on finite graphs",
+     "venue": "Ann. Probab. 45, 3967",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; exact identification of the VRJP mixing field with a random Schroedinger operator"
+    },
+    {
+     "authors": "M. Disertori, C. Sabot, P. Tarres",
+     "title": "Transience of edge-reinforced random walk",
+     "venue": "Commun. Math. Phys. 339, 121",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1007/s00220-015-2392-y",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    },
+    {
+     "authors": "M. Disertori, F. Merkl, S. W. W. Rolles",
+     "title": "Localization for a nonlinear sigma model in a strip related to vertex reinforced jump processes",
+     "venue": "Commun. Math. Phys. 332, 783",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1007/s00220-014-2102-1",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    },
+    {
+     "authors": "R. Poudevigne-Auboiron",
+     "title": "Monotonicity and phase transition for the VRJP and the ERRW",
+     "venue": "J. Eur. Math. Soc. 24",
+     "year": 2022,
+     "arxiv": "",
+     "doi": "10.4171/jems/1298",
+     "url": "",
+     "verified": true,
+     "note": "proves VRJP/ERRW phase transition in d>=3 monotonicity statements (volume from memory)"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides an exactly solvable (but non-iid) random-operator model with proven phase transition in the class of SUSY sigma models.",
+   "related_ids": [
+    "s02-dsz-quasi-diffusion",
+    "s02-ds-localization",
+    "s02-bhs-recurrence"
+   ],
+   "keywords": [
+    "VRJP",
+    "ERRW",
+    "mixing measure",
+    "random Schroedinger operator"
+   ]
+  },
+  {
+   "id": "s02-bhs-recurrence",
+   "name": "Mermin-Wagner theorems and recurrence for H^{2|2} in 2D; random spanning forests",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Bauerschmidt-Helmuth-Swan prove, using a Ward identity and a Dynkin-type isomorphism that is the discrete shadow of SUSY localisation, that the 2D H^{2|2} model has exponential decay of correlations at all temperatures (Mermin-Wagner / localisation in 2D) and hence the 2D VRJP is recurrent; related results on random spanning forests (Bauerschmidt-Crawford-Helmuth-Swan; the geometry of random-walk isomorphism theorems). This is the rigorous counterpart of '2D always localises' for a SUSY model.",
+   "computes": "Exponential decay of H^{2|2} correlators in 2D at all coupling; recurrence of 2D VRJP.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "2D lattice H^{2|2} model, VRJP on Z^2.",
+   "rigor": "theorem",
+   "error_control": "Theorem, with quantitative decay estimates for the model (details not checked here).",
+   "cost": "-",
+   "limitations": "Static; H^{2|2} model.",
+   "refs": [
+    {
+     "authors": "R. Bauerschmidt, T. Helmuth, A. Swan",
+     "title": "Dynkin isomorphism and Mermin-Wagner theorems for hyperbolic sigma models and recurrence of the two-dimensional vertex-reinforced jump process",
+     "venue": "Ann. Probab. 47, 3375",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1214/19-aop1343",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Bauerschmidt, T. Helmuth, A. Swan",
+     "title": "The geometry of random walk isomorphism theorems",
+     "venue": "Ann. Inst. H. Poincare Probab. Statist. 57",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.1214/20-aihp1083",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Bauerschmidt, N. Crawford, T. Helmuth, A. Swan",
+     "title": "Random spanning forests and hyperbolic symmetry",
+     "venue": "Commun. Math. Phys. 381, 1223",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.1007/s00220-020-03921-y",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Rigorous 2D localisation analogue for a SUSY model; shows that in 2D the long-time escape probability must saturate for this toy model.",
+   "related_ids": [
+    "s02-dsz-quasi-diffusion",
+    "s02-vrjp-hyperbolic"
+   ],
+   "keywords": [
+    "Mermin-Wagner",
+    "recurrence",
+    "Dynkin isomorphism"
+   ]
+  },
+  {
+   "id": "s02-shcherbina-susy-band",
+   "name": "Shcherbina-Shcherbina: transfer-operator SUSY analysis of 1D band matrices",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Rigorous derivation, for Gaussian 1D random band matrices, of the SUSY integral representation, then a transfer-operator analysis with control of the sigma-model approximation: gives the density of states and (with Shcherbina) the bulk universality of the local spectral statistics (sine-kernel) for bandwidth W >> N^{6/7}, via SUSY sigma-model approximation with explicit error bounds. First rigorous use of SUSY transfer operators for the actual random operator, not a toy sigma model.",
+   "computes": "Density of states and local correlation functions (sine-kernel) of 1D Gaussian band matrices.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Gaussian 1D random band matrices (also block versions), W >> N^{6/7}.",
+   "rigor": "theorem",
+   "error_control": "Theorems with error terms in W and N for the approximation of the SUSY integral by the sigma-model (exact rates not checked here); universality proved in the regime W>>N^{6/7}.",
+   "cost": "Analytic.",
+   "limitations": "Gaussian ensembles; bandwidth threshold N^{6/7} is not the conjectured N^{1/2}; static quantities only.",
+   "refs": [
+    {
+     "authors": "M. Shcherbina, T. Shcherbina",
+     "title": "Transfer matrix approach to 1d random band matrices: density of states",
+     "venue": "J. Stat. Phys. 164, 1233",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/s10955-016-1593-x",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "M. Shcherbina, T. Shcherbina",
+     "title": "Universality for 1d random band matrices: sigma-model approximation",
+     "venue": "J. Stat. Phys. 172, 627",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "10.1007/s10955-018-1969-1",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "M. Shcherbina, T. Shcherbina",
+     "title": "Universality for 1d random band matrices",
+     "venue": "Commun. Math. Phys. 385",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.1007/s00220-021-04135-6",
+     "url": "",
+     "verified": true,
+     "note": "volume from memory; bulk universality at bandwidth W >> N^{6/7}"
+    }
+   ],
+   "relevance_to_escape_problem": "One of the few rigorous SUSY-with-error-bound results for an actual random operator; but static spectral statistics, not time evolution.",
+   "related_ids": [
+    "s02-dps-dos-band",
+    "s02-band-matrix-sigma-model"
+   ],
+   "keywords": [
+    "band matrices",
+    "transfer operator",
+    "universality"
+   ]
+  },
+  {
+   "id": "s02-dps-dos-band",
+   "name": "Density of states for random band matrices via SUSY (Disertori-Pinson-Spencer; 2D and 1D variants)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Rigorous SUSY analysis giving smoothness/bounds for the density of states of d-dimensional random band matrices with large bandwidth W, via a controlled saddle-point of the SUSY integral (Disertori-Pinson-Spencer 2002; extended to 2D in Disertori-Lager 2017 and to a transfer-operator analysis in 1D).",
+   "computes": "Averaged density of states / resolvent trace, with bounds.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "d-dimensional Gaussian band matrices, large W, energy inside the bulk.",
+   "rigor": "theorem",
+   "error_control": "Theorems giving bounds for the averaged resolvent/DOS in large-W regimes (exact form of error terms not checked here).",
+   "cost": "-",
+   "limitations": "Static; Gaussian band ensembles; fails at the localisation scale.",
+   "refs": [
+    {
+     "authors": "M. Disertori, H. Pinson, T. Spencer",
+     "title": "Density of states for random band matrices",
+     "venue": "Commun. Math. Phys. 232, 83",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; Crossref did not return it for the query"
+    },
+    {
+     "authors": "M. Disertori, M. Lager",
+     "title": "Density of states for random band matrices in two dimensions",
+     "venue": "Ann. Henri Poincare 18",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "10.1007/s00023-017-0572-3",
+     "url": "",
+     "verified": true,
+     "note": "author list from memory; title/DOI from Crossref"
+    },
+    {
+     "authors": "M. Disertori et al.",
+     "title": "The density of states of 1D random band matrices via a supersymmetric transfer operator",
+     "venue": "J. Spectral Theory 11",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.4171/jst/338",
+     "url": "",
+     "verified": true,
+     "note": "author list not checked (Crossref first author Disertori)"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows rigorous SUSY handles averaged resolvent quantities with error terms.",
+   "related_ids": [
+    "s02-shcherbina-susy-band",
+    "s02-band-matrix-sigma-model"
+   ],
+   "keywords": [
+    "density of states",
+    "band matrices",
+    "SUSY"
+   ]
+  },
+  {
+   "id": "s02-cfgk-analyticity-dos",
+   "name": "Analyticity of the density of states in a gauge-invariant orbital model (rigorous renormalisation-group + SUSY)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Constantinescu-Felder-Gawedzki-Kupiainen proved analyticity of the density of states for a gauge-invariant model of disordered electronic systems (Wegner's orbital model at large n with a small parameter) using a rigorous block-spin RG; part of the program making Wegner's N-orbital model rigorous.",
+   "computes": "Averaged density of states; analytic structure.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Orbital model with many orbitals per site and gauge-invariant disorder.",
+   "rigor": "theorem",
+   "error_control": "Theorem (analyticity); no explicit time-domain statement.",
+   "cost": "-",
+   "limitations": "Static, special model.",
+   "refs": [
+    {
+     "authors": "F. Constantinescu, G. Felder, K. Gawedzki, A. Kupiainen",
+     "title": "Analyticity of density of states in a gauge-invariant model for disordered electronic systems",
+     "venue": "J. Stat. Phys. 48, 365",
+     "year": 1987,
+     "arxiv": "",
+     "doi": "10.1007/bf01019679",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "R. Oppermann, F. Wegner",
+     "title": "Disordered system with n orbitals per site: 1/n expansion",
+     "venue": "Z. Phys. B 34, 327",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1007/bf01325199",
+     "url": "",
+     "verified": true,
+     "note": "large-n orbital model (Crossref hit; page number from memory)"
+    }
+   ],
+   "relevance_to_escape_problem": "Methodologically shows rigorous RG can control orbital models; not Z^2 Anderson.",
+   "related_ids": [
+    "s02-oppermann-wegner-large-n"
+   ],
+   "keywords": [
+    "analyticity",
+    "orbital model"
+   ]
+  },
+  {
+   "id": "s02-susy-rg-saw",
+   "name": "Rigorous renormalisation group with supersymmetry (self-avoiding walk, hierarchical models)",
+   "aliases": [],
+   "family": "rigorous-localisation",
+   "summary": "Brydges and collaborators use SUSY to represent weakly self-avoiding walk (Green functions) as a ratio-free integral, then control it by a rigorous RG (Brydges-Imbrie hierarchical; Bauerschmidt-Brydges-Slade general). Methodologically the model class is the same (SUSY representation + rigorous RG), a possible tool for analysing sigma-model corrections.",
+   "computes": "Averaged correlators / Green function of SAW with rigorous asymptotics.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "Weakly self-avoiding walk in d=4 and 4-epsilon; hierarchical models.",
+   "rigor": "theorem",
+   "error_control": "Theorems with error control for the studied models.",
+   "cost": "-",
+   "limitations": "Different physical problem from Anderson localisation; no sigma-model for disordered quantum systems proven this way.",
+   "refs": [
+    {
+     "authors": "R. Bauerschmidt, D. C. Brydges, G. Slade",
+     "title": "Introduction to a Renormalisation Group Method",
+     "venue": "Lecture Notes in Mathematics 2242 (Springer)",
+     "year": 2019,
+     "arxiv": "",
+     "doi": "10.1007/978-981-32-9593-3",
+     "url": "",
+     "verified": true,
+     "note": "includes chapter 'Self-avoiding walk and supersymmetry'"
+    },
+    {
+     "authors": "D. C. Brydges, J. Z. Imbrie",
+     "title": "Green's function for a hierarchical self-avoiding walk in four dimensions",
+     "venue": "Commun. Math. Phys. 239, 549",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "10.1007/s00220-003-0886-5",
+     "url": "",
+     "verified": true,
+     "note": "volume/page from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Shows a template for rigorous SUSY+RG control; not directly applicable.",
+   "related_ids": [
+    "s02-dsz-quasi-diffusion"
+   ],
+   "keywords": [
+    "renormalisation group",
+    "SAW",
+    "SUSY"
+   ]
+  },
+  {
+   "id": "s02-band-matrix-diffusion-cross",
+   "name": "Rigorous diffusion profile / delocalisation for band matrices (non-SUSY; cross-sector)",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Erdős-Knowles-Yau-Yin proved quantum diffusion/diffusion profile of the resolvent and delocalisation for random band matrices with bandwidth W large compared to a power of N (N^{4/5}-type scale in the original work; later improved) using resolvent (Schwinger-Dyson) expansion; Bao-Erdős extended; recent works treat high-dimensional band matrices with self-energy renormalisation (Yang et al., 2026). Cross-sector pointer to the kinetic-limits sector.",
+   "computes": "Averaged resolvent / diffusion profile of band matrices (a true time-domain content: quantum diffusion).",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random band matrices; d=1 with W large and high-d.",
+   "rigor": "theorem",
+   "error_control": "Theorem with explicit error terms in N and W.",
+   "cost": "-",
+   "limitations": "Specific ensembles.",
+   "refs": [
+    {
+     "authors": "L. Erdos, A. Knowles, H.-T. Yau, J. Yin",
+     "title": "Delocalization and diffusion profile for random band matrices",
+     "venue": "Commun. Math. Phys. 323, 367",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1007/s00220-013-1773-3",
+     "url": "",
+     "verified": true,
+     "note": "page from memory; non-SUSY, belongs to kinetic-limit/random-matrix sector"
+    },
+    {
+     "authors": "Z. Bao, L. Erdos",
+     "title": "Delocalization for a class of random block band matrices",
+     "venue": "Probab. Theory Relat. Fields 167",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "10.1007/s00440-015-0692-y",
+     "url": "",
+     "verified": true,
+     "note": "non-SUSY"
+    }
+   ],
+   "relevance_to_escape_problem": "Cross-sector reference; the rigorous time-domain quantum diffusion for band matrices at large W.",
+   "related_ids": [
+    "s02-band-matrix-sigma-model"
+   ],
+   "keywords": [
+    "quantum diffusion",
+    "band matrices"
+   ]
+  },
+  {
+   "id": "s02-parisi-sourlas-dimreduction",
+   "name": "Parisi-Sourlas dimensional reduction and failure of SUSY for disordered classical systems",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "For random-field systems the replica-free SUSY of the dynamic action maps the d-dim random field problem to a (d-2)-dim pure problem to all orders in perturbation theory; this breaks down non-perturbatively (due to metastable states), a cautionary example of formal SUSY gap. Cardy gave instanton treatment of 1D localisation in the same era.",
+   "computes": "Averaged correlators in random-field models.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Random-field Ising/O(N) models.",
+   "rigor": "heuristic",
+   "error_control": "Dimensional reduction fails for the random-field Ising in d<5 (non-perturbative); exact in perturbation theory.",
+   "cost": "-",
+   "limitations": "Not quantum dynamics.",
+   "refs": [
+    {
+     "authors": "G. Parisi, N. Sourlas",
+     "title": "Random magnetic fields, supersymmetry, and negative dimensions",
+     "venue": "Phys. Rev. Lett. 43, 744",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.43.744",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "J. L. Cardy",
+     "title": "Electron localisation in disordered systems and classical solutions in Ginzburg-Landau field theory",
+     "venue": "J. Phys. C 11, L321",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "10.1088/0022-3719/11/8/006",
+     "url": "",
+     "verified": true,
+     "note": "page from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Warning example that SUSY formal manipulations can fail non-perturbatively.",
+   "related_ids": [
+    "s02-susy-method"
+   ],
+   "keywords": [
+    "dimensional reduction",
+    "random field"
+   ]
+  },
+  {
+   "id": "s02-frg-disorder",
+   "name": "Functional RG for disordered systems",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Functional renormalisation group for elastic manifolds in random media and random-field models, flowing a full disorder correlator function; relevant to classical disordered dynamics (depinning, creep). No established rigorous time-domain version for quantum lattice Anderson problems.",
+   "computes": "Scaling of disorder-averaged static and dynamic observables for elastic disordered systems.",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Elastic manifolds, random-field models; classical.",
+   "rigor": "controlled-expansion",
+   "error_control": "Epsilon-expansion; two-loop FRG gives cusp but non-perturbative problems remain.",
+   "cost": "Analytic.",
+   "limitations": "Classical; not Anderson.",
+   "refs": [
+    {
+     "authors": "K. J. Wiese (review); D. S. Fisher",
+     "title": "Functional renormalization group for disordered elastic systems / random-field (Fisher 1985 PRL 56, 1964)",
+     "venue": "various",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory; generic pointer to FRG literature"
+    },
+    {
+     "authors": "Y. Imry, S.-K. Ma",
+     "title": "Random-field instability of the ordered state of continuous symmetry",
+     "venue": "Phys. Rev. Lett. 35, 1399",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Not applicable to quantum escape, recorded for sector completeness.",
+   "related_ids": [
+    "s02-parisi-sourlas-dimreduction"
+   ],
+   "keywords": [
+    "FRG",
+    "random manifold",
+    "cusp"
+   ]
+  },
+  {
+   "id": "s02-time-delay-susy",
+   "name": "SUSY for time-delay and scattering quantities in chaotic cavities",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Supersymmetric averages over S-matrices/Hamiltonians (VWZ 1985) give the distribution of Wigner-Smith time delays and dwell times, directly time-domain quantities: exact for GUE/GOE/GSE cavities (Brouwer-Frahm-Beenakker 1997). Open-system escape dynamics (decay rates) from the same technology.",
+   "computes": "Distribution of Wigner-Smith time-delays; resonance widths; escape-time statistics in chaotic cavities.",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "Chaotic cavities with ideal leads (RMT).",
+   "rigor": "theorem",
+   "error_control": "Exact in the RMT model; the connection to a real Hamiltonian is a universality conjecture.",
+   "cost": "Analytic.",
+   "limitations": "Ergodic cavities only.",
+   "refs": [
+    {
+     "authors": "J. J. M. Verbaarschot, H. A. Weidenmueller, M. R. Zirnbauer",
+     "title": "Grassmann integration in stochastic quantum physics: the case of compound-nucleus scattering",
+     "venue": "Phys. Rep. 129, 367",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(85)90070-5",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "P. W. Brouwer, K. M. Frahm, C. W. J. Beenakker",
+     "title": "Quantum mechanical time-delay matrix in chaotic scattering",
+     "venue": "Phys. Rev. Lett. 78, 4737",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1103/physrevlett.78.4737",
+     "url": "",
+     "verified": true,
+     "note": ""
+    }
+   ],
+   "relevance_to_escape_problem": "Conceptually the closest to an escape-time problem: open quantum dot escape rates; but ergodic, not 2D diffusive Anderson.",
+   "related_ids": [
+    "s02-zero-dim-rmt-form-factor",
+    "s02-susy-method"
+   ],
+   "keywords": [
+    "time delay",
+    "dwell time",
+    "resonances"
+   ]
+  },
+  {
+   "id": "s02-wegner-nlsm-error",
+   "name": "What is (not) known about the validity of the sigma-model reduction (error-control summary)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "The reduction from lattice Anderson Hamiltonian to the sigma model is (i) exact for the averaging step (SUSY or Keldysh), (ii) a saddle-point approximation (SCBA) in 1/(k_F l), (iii) gradient expansion in q l, (iv) neglect of massive modes. None of these steps comes with a rigorous bound for the lattice Anderson model; rigorous work verifies the sigma-model picture only in special models (RMT, band matrices at large W, H^{2|2}, Wegner orbital model with small parameter).",
+   "computes": "Meta-entry on error control.",
+   "time_domain": "static-only",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "General.",
+   "rigor": "heuristic",
+   "error_control": "See summary: bounds exist only for band matrices (Shcherbina-Shcherbina), H^{2|2} (Disertori-Spencer-Zirnbauer, BHS), analytic orbital model (CFGK).",
+   "cost": "-",
+   "limitations": "-",
+   "refs": [
+    {
+     "authors": "F. Evers, A. D. Mirlin",
+     "title": "Anderson transitions",
+     "venue": "Rev. Mod. Phys. 80, 1355",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/revmodphys.80.1355",
+     "url": "",
+     "verified": true,
+     "note": ""
+    },
+    {
+     "authors": "T. Spencer",
+     "title": "SUSY statistical mechanics and random band matrices",
+     "venue": "in Quantum Many Body Systems, Lecture Notes in Math. 2051 / Oxford (Cetraro lectures)",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1093/acprof:oso/9780199652495.003.0007",
+     "url": "",
+     "verified": true,
+     "note": "Crossref chapter hit; lecture notes surveying SUSY and the conjectured band-matrix transition"
+    },
+    {
+     "authors": "M. Shcherbina, T. Shcherbina",
+     "title": "Universality for 1d random band matrices",
+     "venue": "Commun. Math. Phys. 385",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.1007/s00220-021-04135-6",
+     "url": "",
+     "verified": true,
+     "note": "volume from memory; bulk universality at bandwidth W >> N^{6/7}"
+    }
+   ],
+   "relevance_to_escape_problem": "States the main limitation: no sigma-model error bound for the Z^2 Anderson model.",
+   "related_ids": [
+    "s02-susy-method",
+    "s02-dsz-quasi-diffusion",
+    "s02-shcherbina-susy-band"
+   ],
+   "keywords": [
+    "error control",
+    "gradient expansion",
+    "SCBA"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s02-f1",
+   "statement": "No rigorous derivation, with an error bound, of the diffusive sigma model (or its replica/SUSY/Keldysh version) for the standard lattice Anderson model (iid on-site potential) at weak disorder in d=2 or 3 is known; the reduction steps (saddle point, gradient expansion, dropping massive modes) are uncontrolled.",
+   "status": "open",
+   "evidence": "Spencer 2012 lecture notes; Evers-Mirlin 2008; the rigorous results (Shcherbina-Shcherbina, DSZ) concern band matrices and H^{2|2}. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f2",
+   "statement": "Rigorous SUSY results with error terms exist for 1D Gaussian band matrices (bulk universality for W >> N^{6/7}, Shcherbina-Shcherbina), but the conjectured transition at W ~ N^{1/2} is not proven.",
+   "status": "partially-solved",
+   "evidence": "Shcherbina-Shcherbina 2016/2018/2021; Spencer 2012 (conjecture). (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f3",
+   "statement": "Quasi-diffusion in the 3D H^{2|2} model at weak disorder is proven (DSZ 2010); transfer to the physical Anderson Hamiltonian is not established; no time-domain statement.",
+   "status": "partially-solved",
+   "evidence": "Disertori-Spencer-Zirnbauer 2010; Sabot-Tarres 2015. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f4",
+   "statement": "In 2D, localisation of all states for the orthogonal-class Anderson model is predicted by sigma-model RG and one-parameter scaling (AALR 1979, Hikami, Wegner) but not proven for the iid lattice model with weak disorder; rigorous 2D results exist for H^{2|2} (BHS 2019, recurrence of 2D VRJP).",
+   "status": "partially-solved",
+   "evidence": "Abrahams et al. 1979; Bauerschmidt-Helmuth-Swan 2019. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f5",
+   "statement": "The loop expansion of the beta function (up to four loops, Wegner 1989) is asymptotic and yields critical exponents violating the Chayes bound nu>=2/d at d=3; no controlled resummation known.",
+   "status": "disputed",
+   "evidence": "Evers-Mirlin 2008. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f6",
+   "statement": "The Keldysh functional gives an exact replica-free formulation of E[U rho U^dagger] (Z=1), but no controlled evaluation of the averaged channel for the lattice Anderson model in the time domain is known beyond the diffusive weak-localisation corrections.",
+   "status": "open",
+   "evidence": "Kamenev-Levchenko 2009; Kamenev 2011. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f7",
+   "statement": "Exact time-domain SUSY results (return probability, wave-packet dynamics, relaxation) exist only for zero-dimensional (RMT) and quasi-1D geometries; in 2D and 3D only perturbative and saddle-point results exist.",
+   "status": "folklore",
+   "evidence": "Efetov 1983/1997; Zirnbauer 1992; Mirlin 2000. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f8",
+   "statement": "Long-time relaxation tails (log-normal, anomalous localised states) are derived via optimal-fluctuation saddle points of the sigma model without rigorous error bounds.",
+   "status": "open",
+   "evidence": "Altshuler-Kravtsov-Lerner 1991; Muzykantskii-Khmelnitskii 1995; Fal'ko-Efetov 1995. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f9",
+   "statement": "Rigorous SUSY machinery is available only for models where the SUSY action is positive/representable (band matrices, H^{2|2}, VRJP); there is no known rigorous SUSY treatment of the lattice Anderson model with iid on-site potential in d=2,3.",
+   "status": "open",
+   "evidence": "Spencer 2012; Disertori-Spencer-Zirnbauer 2010; Sabot-Tarres-Zeng 2017. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f10",
+   "statement": "The replica trick lacks a general error control; non-perturbative replica results require symmetry breaking and can fail relative to SUSY/Keldysh.",
+   "status": "folklore",
+   "evidence": "Kamenev-Mezard 1999; Altland-Kamenev 2000. (ref key verified=True)",
+   "year_checked": 2026
+  },
+  {
+   "id": "s02-f11",
+   "statement": "Interacting extension: Keldysh/perturbative treatments of dephasing and MBL (Basko-Aleiner-Altshuler) are uncontrolled; no bounds on the averaged many-body channel.",
+   "status": "open",
+   "evidence": "Aleiner-Altshuler-Gershenson 1999; Basko et al. 2006. (ref key verified=False)",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Crossref bibliographic queries for ~110 references (primary verification; arXiv ids not seen, left empty)",
+  "Scite verify_papers (unavailable: requires paid plan)",
+  "WebSearch not used; network via Crossref only",
+  "Seed list from the brief",
+  "arXiv API unreachable via curl (no output)"
+ ]
+}

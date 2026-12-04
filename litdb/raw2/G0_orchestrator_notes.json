@@ -1,0 +1,117 @@
+{
+ "sector": "G0 orchestrator notes (cross-cutting frontier items)",
+ "entries": [
+  {
+   "id": "g0-kurecic-osborne-stochastic-integral",
+   "name": "Stochastic (Itô) integral representation of disorder-averaged dynamics",
+   "aliases": [
+    "Kurečić–Osborne representation",
+    "stochastic integral representation for disordered systems"
+   ],
+   "family": "exact representations of the averaged channel / stochastic calculus",
+   "summary": "Exact representation of disorder-averaged quantities for (interacting) quantum systems as an Itô stochastic integral. Expanding the integral gives a hierarchy of approximations: the first is manifestly completely positive and already contains all diffusive corrections; adding fluctuations gives a series of systematic corrections stated to be convergent. Stated to be compatible with tensor-network methods. Worked examples for the Anderson model: density of states, spectral form factor, out-of-time-order correlators. (Summary from the abstract; details to be filled from the full text by benchmark worker M29.)",
+   "computes": "disorder-averaged time-dependent quantities (channel level): DOS, spectral form factor, OTOCs; in principle any averaged observable",
+   "time_domain": "yes (real time)",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long (claimed via convergent series; to be tested)"
+   ],
+   "disorder_regime": "general (to be determined from full text which disorder laws; Gaussian natural)",
+   "systems": "interacting lattice systems with static disorder; Anderson model as example",
+   "rigor": "exact representation; approximations systematic; convergence of the correction series stated in the abstract",
+   "error_control": "systematic series of corrections, stated convergent; whether an explicit remainder bound for a truncated series exists is to be checked from the full text (M29)",
+   "cost": "to be determined (M29)",
+   "limitations": "to be determined (M29); MISSED by the automated literature sweep rounds 1-2 and added by hand after the project owner pointed it out",
+   "refs": [
+    {
+     "authors": "I. Kurečić, T. J. Osborne",
+     "title": "Stochastic integral representation for the dynamics of disordered systems",
+     "venue": "Phys. Rev. A 107, 042213",
+     "year": 2023,
+     "arxiv": "1809.04341",
+     "doi": "10.1103/physreva.107.042213",
+     "url": "https://arxiv.org/abs/1809.04341",
+     "verified": true,
+     "note": "arXiv abstract and Crossref record both seen 2026-12-04"
+    }
+   ],
+   "relevance_to_escape_problem": "Directly applicable: an exact channel-level representation whose first approximation is completely positive (unlike TCL2/NZ2 in M08, which lose positivity at W t ~ 1) and contains diffusion. Being tested on the benchmark as M29.",
+   "related_ids": [
+    "s07-kropf-effective-dynamics-eom",
+    "s07-chenu-classical-noise-simulation",
+    "s07-quenched-as-environment",
+    "s07-tcl2-second-order-cumulant",
+    "g3-wiener-hermite",
+    "s06-gpc-galerkin"
+   ],
+   "keywords": [
+    "Ito calculus",
+    "stochastic integral",
+    "disorder average",
+    "completely positive",
+    "diffusive corrections",
+    "Anderson model",
+    "tensor networks"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "g0-pure-point-2d-claim",
+   "statement": "Claim (unrefereed preprint attributed to OpenAI, September 2026) that the 2D Anderson model has pure point spectrum at all disorder strengths. No primary copy was located by the sweep; the accompanying Lean formalisation reportedly covers only the spectrum as a set, not the spectral type. Treat as CLAIMED / UNVERIFIED. Even if true, pure point spectrum alone gives no quantitative bound on P_esc(t).",
+   "status": "claimed-unverified",
+   "evidence": "Round-two sweep (G-sector agents) found secondary mentions only; no arXiv id or journal reference confirmed.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-no-escape-benchmark-in-literature",
+   "statement": "No paper was found that computes or bounds the disorder-averaged box-escape probability P_esc(t;W,R) for the 2D Anderson model as a function of time. Closest: large-scale 2D wave-packet numerics at strong disorder (Mu, Gong, Lemarié), return-probability and wave-packet-width studies.",
+   "status": "open (not found)",
+   "evidence": "G1 targeted sweep, 22 query families (see raw2/G1_escape_problem.json search_log).",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-only-operator-norm-bound",
+   "statement": "The only explicit operator-norm type bound on the disorder-averaged channel found is Hernández, arXiv:2206.12998 (continuum, smooth observables, constants not explicit). Kinetic-limit theorems (Erdős–Yau; Erdős–Salmhofer–Yau) are limit statements without convergence rates usable at finite W.",
+   "status": "established gap",
+   "evidence": "S03, S04, G5 sweeps.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-benchmark-certified-frontier",
+   "statement": "Benchmark finding (this project, 2026-12): for the 2D Anderson model with uniform disorder W in [1,16], no method produced a deterministic certified two-sided interval of width <= 1e-2 for P_esc at t >= 4. Deterministic certificates die at t ~ 0.6–1.2 (exact series, M04), t ~ 1–2 (augmented space, M09), W t ~ 0.5–1 (perturbative remainders, M05/M08); localisation theorems give all-time bounds only for W >~ 57 (R=10) to 254 (R=0) (M11). Beyond that only probabilistic (sampling) intervals exist.",
+   "status": "benchmark result",
+   "evidence": "bench/EVAL.md, bench/methods/M04, M05, M08, M09, M11 REPORT.md",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-infinite-time-uncontrolled",
+   "statement": "Benchmark finding: the infinite-time escape probability P_esc(inf) at intermediate disorder (W = 4–8) is not controlled by any method tried: finite-box ED at W = 8, R = 10 shifts by ~0.1 between box sizes; self-consistent theory gives 0.08 or 0.40 depending on calibration; strong-disorder cluster expansions diverge; no theorem applies.",
+   "status": "benchmark result",
+   "evidence": "bench/methods/M02, M12, M14 REPORT.md",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-moment-sdp-never-applied",
+   "statement": "Classical moment-problem bounds (Gordon 1968; Platz–Gordon 1973) and semidefinite bootstrap bounds for dynamics (Lawrence–McPeak–Neill 2024; Araújo–Garner–Navascués 2024) had not been applied to disorder-averaged dynamics before this project (benchmark workers M17, M18 are first attempts).",
+   "status": "open (not found) -> attempted here",
+   "evidence": "G4 sweep; T2 prior-art check.",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-ttm-never-applied-static",
+   "statement": "CORRECTED 2026-12-04: the transfer-tensor method HAS been applied to static-disorder ensemble averages: Anderson & Chuang, 'Transfer tensor analysis of localization in the Anderson and Aubry-André-Harper models' (2026, doi 10.1103/y49y-7vhp), found by the citation-graph sweep (entry r3-transfer-tensor-ensemble-averaged-disorder). Earlier keyword sweeps had reported 'not found'. No error bound is stated in its abstract; benchmark worker M19 tests TTM and other extrapolators quantitatively against a certified reference.",
+   "status": "prior art exists (earlier 'not found' was wrong)",
+   "evidence": "raw2/R3_citation_graph.json",
+   "year_checked": 2026
+  },
+  {
+   "id": "g0-sweep-recall-miss",
+   "statement": "Recall check: the automated sweep (12 sector agents + 7 gap agents + 2 top-ups, 618 entries) MISSED Kurečić & Osborne, Phys. Rev. A 107, 042213 (2023), a directly on-topic exact representation of disorder-averaged dynamics. The database must therefore not be treated as complete; a citation-neighbourhood sweep and an independent recall test were launched in response (raw2/T3). Measured recall: 74% on an independently assembled list of 39 essential papers (raw2/T3), and 54% on 80 on-topic papers citing nine seed papers (raw2/R3) before the gap sweeps R1-R3; a systematic citation-graph harvest (CG files) followed.",
+   "status": "known defect",
+   "evidence": "grep of all raw files 2026-12-04; paper confirmed via Crossref and arXiv API.",
+   "year_checked": 2026
+  }
+ ]
+}

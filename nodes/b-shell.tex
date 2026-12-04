@@ -1,0 +1,52 @@
+\nodehead{b-shell}{Buffered strip and lower comparison at narrow width}{accepted}{dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT10 \S3, steps 1--3}{REVIEW10, table row A-lower: ``Correct as written''; \S2 lines 53--57}{the deletion identity at nonzero imaginary energy was verified exactly on an open $7\times5$ patch by the referee (REVIEW10 \S7); the estimates are analytic}
+\begin{statement}
+Let $0<h\le\exp[-\exp(10000)]$, $\ell\ge\ee^{10000}$, $p=\ell^{1/8}$, $M=1/\sqrt{2\pi}$, and put
+\[
+ \alpha=\ee^{-\sqrt\ell},\quad\omega=p\ell,\quad\varkappa=\lceil100p\rceil,\quad\eta=\ee^{-10\omega},\quad L=100(d+\varkappa+1).
+\]
+Energies are in $\sigma$-units. In the open square of radius $L$ let $\mathcal P$ be the horizontal segment with vertices $0,\dots,d$ (index $0$ denotes the site $o$); distances from $\mathcal P$ are graph distances.
+\begin{enumerate}
+\item[(a)] \emph{Strip.} The event that $\abs{v_j}>\alpha$ at every site at distance $1\le k\le2\varkappa$ from $\mathcal P$ has probability at least $(1-2M\alpha)^{4\varkappa d+8\varkappa^2+4\varkappa}$, since the size of shell $k$ is $2d+4k$. The conditional potentials there are independent with an even density. All sites beyond the strip are left free; all estimates below are uniform over the allowed potentials.
+\item[(b)] \emph{Deletion.} Delete every site of the shell at distance $\varkappa$, one at a time, at energy $z=\ii\eta$. If $j$ is the next site and $G'$ the resolvent with it deleted as well,
+\begin{equation*}
+ G_{0d}=G'_{0d}+c/(v_j-\zeta),\qquad\zeta=\ii\eta+B_j^tG'B_j,\qquad\norm{B_j}\le2h, \tag{1}
+\end{equation*}
+where $B_j$ is the hopping vector to the surviving neighbours; signs in $c$ are immaterial. Moreover $\abs\zeta\le\zeta_\ast:=\eta+16h^2/\alpha$ uniformly during all deletions.
+\item[(c)] \emph{Lower comparison.} Conditionally on all other potentials,
+\begin{equation*}
+ \E_j\abs{G_{0d}}^2\ge(1+\zeta_\ast/\alpha)^{-2}\abs{G'_{0d}}^2. \tag{2}
+\end{equation*}
+After all deletions this gives a lower comparison at the narrow width $\eta$ with factor $(1+\zeta_\ast/\alpha)^{-2(2d+4\varkappa)}$. The remaining endpoint element is that of the finite island at distances $<\varkappa$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a) holds.
+\pf Shell $k$ has $2d+4k$ sites, which gives the exponent $4\varkappa d+8\varkappa^2+4\varkappa$ after summing over $1\le k\le2\varkappa$ (the referee verifies: shell $k$ has $2(d+1)$ points with horizontal coordinate on the segment and $4k-2$ beyond its two ends, and all shells through $2\varkappa$ lie inside the square). Each site is detuned with probability at least $1-2M\alpha$, and the conditional joint law remains a product with each detuned site's density even.
+\step{1}{2} The identity (1).
+\pf The one-site Schur complement.
+\step{1}{3} Bound for $\zeta$: $\abs\zeta\le\zeta_\ast$ uniformly during all deletions.
+\step{2}{1} Intersect the surviving graph with the graph-distance ball of radius $\varkappa-2$ about $j$, using the original lattice metric. All its sites satisfy the detuning requirement.
+\step{2}{2} Its Dirichlet inverse has norm at most $2/\alpha$, and the compression between neighbours of $j$ and the inner boundary has norm at most $(2/\alpha)(4h/\alpha)^{\varkappa-3}$.
+\pf By the operator-norm Neumann series, whose terms of order below the indicated distance vanish between the two sets.
+\step{2}{3} Reconnect the ball by a hopping operator of norm at most $4h$. The neighbour-to-neighbour compression is at most $2/\alpha+(8h/(\alpha\eta))(4h/\alpha)^{\varkappa-3}\le4/\alpha$.
+\pf The resolvent identity and $\norm{G'}\le1/\eta$ bound it by the middle expression. The last inequality follows from $\log(\alpha/(4h))\ge.9\ell$ and $\varkappa-3\ge90p$.
+\qedstep{2}
+\pf By $\norm{B_j}\le2h$ the shift is at most $\eta+4h^2\cdot4/\alpha=\zeta_\ast$. This gives the asserted bound despite arbitrary poles in both components away from the deleted shell.
+\step{1}{4} Inequality (2).
+\pf In the squared Schur formula replace the denominator by $(\abs{v_j}+\zeta_\ast)^2$. The term linear in $v_j$ in the squared numerator integrates to zero against the even conditional density times the even reciprocal bound. The quadratic term alone gives (2).
+\step{1}{5} The total factor.
+\pf Iterate (2) over the $2d+4\varkappa$ shell sites. The remaining endpoint element is that of the finite island at distances $<\varkappa$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$, $\langle1\rangle3$, $\langle1\rangle4$ and $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} None required; REVIEW10 table row A-lower accepts the section as written.
+\end{remark}
+\begin{remark}
+\emph{Scope.} This verifies the reverse deletion algebra of REPORT9 \S6.2 (\nref{w-brackets}) and changes its estimate for the Schur shift: the global norm bound $4h^2/\eta$ used there would be too expensive at the present width. The cut removes every connection from distance $<\varkappa$ to distance $>\varkappa$ by the unit change of distance under a hop. No bound for the island endpoint element is given here; it is treated in \nref{b-walk}.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's expansion of step $\langle1\rangle4$: write the squared numerator over the Schur denominator as $\abs{v_jG'_{0d}+c-\zeta G'_{0d}}^2$; the constant term is nonnegative and $v_j^2/(\abs{v_j}+\zeta_\ast)^2\ge(1+\zeta_\ast/\alpha)^{-2}$ on the support. Iteration over $2d+4\varkappa$ sites is legitimate because all earlier constants are uniform over all later potentials. With $q=4h/\alpha$ the local inverse norm is at most $1/[\alpha(1-q)]$; the check $\log(4h/\eta)+(\varkappa-3)\log q\le\log(4h)+10p\ell-81p\ell<0$ gives the bound $4/\alpha$ (REVIEW10 \S2 line 55). The deletion identity at nonzero imaginary energy was reproduced exactly on a $7\times5$ patch; this is an identity check, not a check of the inequalities.
+\end{remark}

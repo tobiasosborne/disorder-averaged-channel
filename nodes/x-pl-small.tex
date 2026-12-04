@@ -1,0 +1,30 @@
+\nodehead{x-pl-small}{Dimer transfer law and sampled second-order correction of the two-dimensional strong-disorder plateau}{numerics}{dictionary}
+\units{units $\hbar=1$; $h=J/\sigma$, $a=Jt$}
+\provenance{REGISTER \S6a rows PL-1 and PL-4; plans \texttt{theory/plans/PLAN\_A\_claude.md} (\S4) and \texttt{theory/plans/PLAN\_B\_astra.md} (D5); check script \texttt{theory/plans/scratch\_A/tail\_check.py}; PL-4: no script named by the register}{not refereed}{PL-1: sampling check as stated; PL-4: sampling as stated}
+\begin{statement}
+\emph{Setting.} Part (a) is an exact formula for a two-site (dimer) system, and the statement of part (a) concerns that separate model; its only content for the square lattice is the sampling check in the last sentence. Part (b) is a sampling result for the square lattice $\Z^2$. Let $H=-JA+\sigma\diag(v_y)$ with the $v_y$ independent standard real Gaussians, $J>0$, $\sigma>0$, $h=J/\sigma$, $a=Jt$.
+
+\emph{(a) Resonant dimer, Gaussian (a derivation sketched in two plans, grade D; the formula is for a two-site system).} For the two-site system $\{1,2\}$ with hopping $-J$ and independent Gaussian fields $\sigma v_1,\sigma v_2$, initially on site $1$ and observed on site $2$, with $z=\sigma(v_1-v_2)/(2J)$ (density $h\ee^{-h^2z^2}/\sqrt\pi$), the transfer probability is
+\begin{gather}
+p_2(t)=\frac h{\sqrt\pi}\int_{\R}\ee^{-h^2z^2}\frac{\sin^2(a\sqrt{1+z^2})}{1+z^2}\,\dd z\notag\\
+=\frac{\sqrt\pi}{2}\,h\,\ee^{h^2}\operatorname{erfc}(h)-\frac{h\cos(2a+\pi/4)}{2\sqrt a}+O_h(a^{-3/2}). \tag{1}
+\end{gather}
+The oscillation comes from the square-root threshold of the density of the gap $\omega=2J\sqrt{1+z^2}$ at $\omega=2J$; the continuous part of the gap density vanishes near $\omega=0$. The register records, for the two-dimensional lattice at $\sigma=20$ and $\sigma=40$ (the register's sampling, $9\times9$ box), that the sampled loss at the origin follows four times this expression through every oscillation for $t\le400$. The mean-loss expression of Plan A for the lattice is $\E L_o(t)=4h[\sqrt\pi/2-\cos(2a+\pi/4)/(2\sqrt a)]+O(h^2\log)$; it is the dimer expression times the degree $4$, it is a derivation sketched in the plan (grade D), and its remainder $O(h^2\log)$ is the plan's expectation, not a result. [PL-1; grade D for the dimer formula, with the sampling check N on the lattice]
+
+\emph{(b) Strong-disorder return plateau in two dimensions beyond leading order (sampled, grade N).} For $\Z^2$, with $A_{o}$ the infinite-time return plateau at the origin, the sampled difference
+\[
+1-A_{o}-2\sqrt\pi\,h=(6.0\pm0.5)\,h^2\quad(\sigma=20),\qquad(8.8\pm1.4)\,h^2\quad(\sigma=40), \tag{2}
+\]
+obtained on a $9\times9$ box with $30{,}000$ samples each. The register notes that the Gaussian flattening term alone would give $-4h^2$ and that the data suggest a term of order $h^2\log(1/h)$. This is a sampled number, not a derivation. [PL-4]
+\end{statement}
+\begin{remark}
+\emph{Scope.} Grades of the register (its own definitions): D means a derivation sketched in a plan, not written out; N means checked numerically in the session, the check being named. PL-1 has grade D (derived in both plans independently) with the numerical check N named above; PL-4 has grade N only. The register states that nothing in it was independently verified (its wording: ``Nothing in this register has been re-derived or re-computed independently yet''). The register names no script for PL-4; the script \texttt{tail\_check.py} that is named for PL-1 also prints the plateau excess $(\text{inf}-\text{leading})/h^2$ of PL-4 on the same $9\times9$ box and the same $30{,}000$ samples, and Plan A is the text that states it. Not located: a manuscript for PL-1.
+
+\emph{The owner's withdrawal of tiny-system work.} The dimer and trimer rows are checks of a formula or exact results for separate models, and they are not evidence about the lattice. The project owner withdrew this work: the synthesis of the two plans records, on the same day it was written, that its merged first week is ``withdrawn'' and gives the owner's objection that the two-site and three-site systems are exactly solvable, that their asymptotics are standard, and that nothing transfers from them to the north star; the synthesis records this as accepted, adding that their role here was verification and the strong-disorder theorem, neither of which bears on $\sigma=2.3$. Accordingly the only lattice content of this node is the sampling check of (a) at $\sigma=20,40$ and the sampled coefficient of (b), and neither is used as support for any statement about the lattice at $\sigma\approx2.3$. The same reading applies to the dimer, trimer, five-site chain and two-site numerical checks attached to rows PL-2, PL-7, PL-8, PL-9 and PL-13.
+\end{remark}
+\begin{remark}
+\emph{Sketch of (1) (plan D5, not a proof).} Diagonalise the traceless $2\times2$ Hamiltonian after subtracting the common energy; the difference of two independent Gaussians supplies the displayed density. Replace $\sin^2$ by one half minus half the cosine; the constant part is integrated with the Gaussian Cauchy transform $\int\ee^{-h^2z^2}(1+z^2)^{-1}\dd z=\pi\ee^{h^2}\operatorname{erfc}(h)$; stationary phase at $z=0$ gives the second term, since $2\sqrt{1+z^2}=2+z^2+O(z^4)$; a smooth cutoff there and repeated integration by parts outside give the remainder at fixed $h$. The plan notes that a naive even analytic expansion in $J$ after taking infinite time fails already on two sites, and calls the dimer a test case for any proposed small-frequency inference.
+\end{remark}
+\begin{remark}
+\emph{Check (by hand, not in the register).} The leading term of (1) equals $\frac h{2\sqrt\pi}\int\ee^{-h^2z^2}(1+z^2)^{-1}\dd z=\frac{\sqrt\pi}2h\ee^{h^2}\operatorname{erfc}(h)$ by the Cauchy-transform identity, and the stationary-phase term of the cosine part is $-\frac h{2\sqrt\pi}\re[\ee^{2\ii a}\int\ee^{\ii az^2}\dd z]=-\frac{h}{2\sqrt a}\cos(2a+\pi/4)$, which reproduces the displayed expression. This verifies the formula (1) as a statement about the dimer integral and nothing more.
+\end{remark}

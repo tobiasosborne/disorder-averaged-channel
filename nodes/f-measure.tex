@@ -1,0 +1,150 @@
+\nodehead{f-measure}{Cofactor residence measure and exact population formula}{accepted}{\nref{in-bhk}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S1 items 1--4, display (1); \S2 items 1--2 and the smooth sphere formula, display (2); one-page summary}{REVIEW3 \S5 (lines 97--103) and table lines 21--22: ``Correct as written'' for (1), general complex matrices and all faces, and for (2), the angle constant term and the smooth sphere version}{numerical identity check on the open four-cycle, a single small system, never evidence about the lattice (see the remark \emph{Check})}
+\begin{statement}
+Let $N\ge1$, let $B\in\C^{N\times N}$ be any finite complex matrix, with $B_{ji}$ the weight of the hop $i\to j$ and
+arbitrary diagonal entries, and let $o,x$ be sites. Put $\psi_i=\sqrt{l_i}\,\ee^{\ii\theta_i}$ for
+$l\in[0,\infty)^N$, let $\dd\theta$ be the probability Haar measure on the angles $\theta\in[0,2\pi)^N$, and
+$\mathcal F_B(l)=\int\ee^{\psi^*B\psi}\,\dd\theta$. Let $\cof_{ox}(Z-B)$ be the cofactor of $Z-B$ that deletes row $o$
+and column $x$, $Z=\diag(z_i)$, so that $\cof_{ox}(Z-B)/\det(Z-B)=((Z-B)^{-1})_{xo}$ (column-vector convention).
+
+(a) \emph{The measure.} The distribution on $[0,\infty)^N$
+\begin{equation*}
+ \mathcal D_{xo}(B)=\cof_{ox}(\operatorname{diag}\partial_l-B)\Bigl[\mathbf 1_{l\ge0}\int \ee^{\psi^*B\psi}\,\dd\theta\Bigr]\tag{1}
+\end{equation*}
+(the derivatives act on the zero extension $\mathbf 1_{l\ge0}\mathcal F_B$, so that all faces, all boundary atoms and
+the one-site return are generated and no normal derivative of a delta measure occurs) is a measure whose
+multivariate Laplace transform is $\int\ee^{-z\cdot l}\,\mathcal D_{xo}(B)(\dd l)=((Z-B)^{-1})_{xo}$ for all $z$ with
+every $\re z_i$ sufficiently large; and $1/\det(Z-B)=\int_{\C^N}\ee^{-\phi^*(Z-B)\phi}\prod_i\dd^2\phi_i/\pi=\int_{l\ge0}\ee^{-z\cdot l}\mathcal F_B(l)\,\dd^Nl$.
+
+(b) \emph{Slices and words.} For a word $o=i_0,\dots,i_m=x$ with support $S$ and with $n_i$ the number of occurrences of
+$i$ (endpoints included), the contribution to $\mathcal D_{xo}(B)$ is
+\begin{equation*}
+ (\text{weights of the hops})\ \ee^{\sum_iB_{ii}l_i}\prod_{i\in S}\frac{l_i^{\,n_i-1}}{(n_i-1)!}\,\dd l_i
+ \prod_{j\notin S}\delta_0(\dd l_j)\tag{2}
+\end{equation*}
+on the orthant (the weight of the hops is the ordered product of the off-diagonal entries of $B$ along the word).
+Disintegrating in $T=\sum_il_i$, with unit Jacobian after dropping one visited coordinate, gives the fixed-time Dyson
+expansion. It converges absolutely on compact $T$-intervals, so the slice of $\mathcal D_{xo}(B)$ at $\sum_il_i=T$ exists at
+every $T>0$. If the slice at $T$ is integrated against $\ee^{\upsilon\cdot l}$, $\upsilon\in\C^N$, the result is
+$(\ee^{T(B+\diag\upsilon)})_{xo}$. Fraction coordinates (total mass one) are obtained from $TB$.
+
+(c) \emph{Faces.} Let $S$ be a set of sites containing $o$ and $x$. On the interior of the $S$-face $\mathcal D_{xo}(B)$ has
+the density $\cof_{ox}(\operatorname{diag}\partial_S-B_{SS})\mathcal F_{B_{SS}}$, with the cofactor sign of the induced ordering.
+A one-site return has unit mass for zero diagonal. When $B$ is a Markov generator these are the range-resolved
+densities of \nref{in-bhk} (Theorem 2.1 and Proposition 2.5 there). For $|z_i|=1$ put $r_i(z)=\sum_jB_{ij}z_i/z_j$.
+Then $\mathcal F_B(l)=[z^0]\exp(\sum_il_ir_i(z))$, and on its open face the density is the angle average of
+\begin{equation*}
+ \cof_{ox}(\operatorname{diag}r-B)\exp\Bigl(\sum_il_ir_i\Bigr)\tag{3}
+\end{equation*}
+with $B$ restricted to that face.
+
+(d) \emph{Population on a finite patch.} Let $\Lambda$ be a finite patch with adjacency $A$, $H=-JA+\sigma\diag(v)$, $t>0$,
+$a=Jt$. Let $D_{xo}$ be the slice at $\sum_il_i=1$ of $\mathcal D_{xo}(B)$ with $B=\ii aA$ (so $T=1$); it is a complex
+measure of finite total variation at fixed $a$, on the probability simplex. Then
+\begin{equation*}
+ p_t(x)=\int D_{xo}(\dd l)\,\overline{D_{xo}(\dd l')}\,\ee^{-\sigma^2t^2\abs{l-l'}^2/2}.\tag{4}
+\end{equation*}
+In (4) the cofactor measure carries the potential as the phase $\ee^{-\ii tV\cdot l}$ outside the clean cofactor, and the
+second factor is the conjugate representation with the same potential $V=\sigma v$.
+
+(e) \emph{Smooth form.} Let $\dd\nu$ be the Haar probability measure on the unit sphere of $\C^N$, $s,s'>0$,
+$k\in\R^N$, $l_i=\abs{\psi_i}^2$, $l'_i=\abs{\psi'_i}^2$, $b=\sigma^2t^2$, and
+\begin{equation*}
+ \mathcal I(s,s',k)=\frac{(ss')^{N-1}}{[(N-1)!]^2}\int\dd\nu(\psi)\,\dd\nu(\psi')\,
+ \ee^{s\psi^*B\psi+s'\overline{\psi'^*B\psi'}}\ee^{-b\abs{k+sl-s'l'}^2/2}.
+\end{equation*}
+Then, with $B=\ii aA$ and $I_N$ the identity matrix,
+\begin{equation*}
+ p_t(x)=\Bigl.\cof_{ox}(\partial_sI_N-B-\operatorname{diag}\partial_k)\,
+ \cof_{ox}(\partial_{s'}I_N-\bar B+\operatorname{diag}\partial_k)\,\mathcal I(s,s',k)\Bigr|_{s=s'=1,\ k=0}.\tag{5}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} The Gaussian and Laplace identities of (a) hold, and (1) is the inverse Laplace transform of $((Z-B)^{-1})_{xo}$.
+\step{2}{1} For $\re z_i$ large, $1/\det(Z-B)=\int_{\C^N}\ee^{-\phi^*(Z-B)\phi}\prod_i\dd^2\phi_i/\pi$.
+\pf The first equality follows for positive Hermitian matrices by unitary diagonalization and extends to strictly
+accretive matrices by holomorphy (alternatively triangularize by a unitary and integrate successively).
+\step{2}{2} $\int_{\C^N}\ee^{-\phi^*(Z-B)\phi}\prod_i\dd^2\phi_i/\pi=\int_{l\ge0}\ee^{-z\cdot l}\mathcal F_B(l)\,\dd^Nl$.
+\pf Polar coordinates.
+\step{2}{3} Multiplying by $\cof_{ox}(Z-B)$ gives the $xo$ entry of the resolvent, and inverse multivariate Laplace
+transformation gives (1).
+\pf Distributional differentiation of a zero extension multiplies its Laplace transform by $z_i$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} The word expansion (2), the slice at every $T>0$ and the tilted total weight of (b) hold.
+\pf Expand the inverse in off-diagonal hops about $Z-\diag B$. A word $o=i_0,\dots,i_m=x$ on support $S$ has numerator
+the ordered product of its hop weights and a factor $(z_i-B_{ii})^{-n_i}$ for each visited $i$, with $n_i$ the number of
+occurrences including endpoints. Inverse transformation gives (2) on the orthant. Disintegrate in $T=\sum_il_i$, dropping
+one visited coordinate with Jacobian one. This produces the usual fixed-time Dyson expansion, including its endpoint mass.
+On compact $T$-intervals it converges absolutely by the exponential series for the absolute hopping matrix. This construction
+removes any ambiguity about restricting derivatives or delta functions to a hyperplane. Its slice exists at every $T>0$. The
+fraction coordinates are obtained equivalently by using $TB$ at total mass one. The total weighted slice with diagonal tilt
+$\upsilon$ is $(\ee^{T(B+\diag\upsilon)})_{xo}$ when the tilt is $\ee^{\upsilon\cdot l}$ in physical-time coordinates.
+\step{1}{3} The face densities of (c) hold.
+\pf Each $\partial_i$ occurs at most once in the minor. The product rule on the orthant gives either an interior derivative or
+$\mathcal F|_{l_i=0}\delta_0(\dd l_i)$. Selecting the delta option for all indices of the complement $S^c$ deletes those rows
+and columns as diagonal selections, leaving exactly $\cof_{ox}(\operatorname{diag}\partial_S-B_{SS})\mathcal F_{B_{SS}}$ in the
+interior of the $S$-face, with the cofactor sign in the induced ordering. Endpoints must belong to $S$. Disconnected extra
+components cancel by the word proof. There are no normal derivatives of delta measures. Regular boundary values follow also by
+balanced Fourier expansion because every surviving monomial has integer powers of the $l_i$. A one-site return has unit mass for
+zero diagonal. These are precisely the range-resolved BHK densities when the matrix is a Markov generator (\nref{in-bhk}).
+\step{1}{4} On the unit slice the polar variables parameterize the complex unit sphere, and a diagonal potential can be factored
+out of (1).
+\pf Its probability measure is $(N-1)!\,\dd l\,\dd\theta$ in the interior, dropping one density coordinate. Global angle is
+redundant. On projective space the site torus has moment map $l_i=\abs{\psi_i}^2$, with image the probability simplex. The law
+(1) is a complex measure obtained by acting on this polar representation. Integrating a smooth function just against sphere area
+would miss the proper faces. A diagonal potential can be factored out of (1) because conjugating $\partial_i-B_{ii}$ by
+$\ee^{B_{ii}l_i}$ removes $B_{ii}$, including in the distributional identity.
+\step{1}{5} The torus representation and the face density (3) hold.
+\pf Set $r_i(z)=\sum_jB_{ij}z_i/z_j$ with $\abs{z_i}=1$. Then $\mathcal F_B(l)=[z^0]\exp(\sum_il_ir_i(z))$. Both torus formulas
+retain exactly the same balanced monomials. Thus on its own open face the density is the angle average of
+$\cof_{ox}(\operatorname{diag}r-B)\exp(\sum_il_ir_i)$, with $B$ restricted to that face. This identity is entire in the
+occupations, also at zero. It avoids square-root differentiation. An identically singular full matrix can have nonzero cofactors.
+\step{1}{6} Formula (4) holds.
+\pf Set $T=1$ in (1), $B=\ii aA$, and put $\ee^{-\ii tV\cdot l}$ outside the clean cofactor. Multiply by the conjugate
+representation with the \emph{same} $V$. The independent Gaussian characteristic functions give (4), with total variation finite
+at fixed $a$. Equivalently (4) pairs the Gaussian with the tensor product of the two distributional determinants of (1), sliced
+separately after differentiation. This single closed-simplex integral includes the corners and all mixed-dimensional products. No
+integration by parts onto a function defined only on a simplex is needed.
+\step{1}{7} Formula (5) holds.
+\pf Take a one-variable resolvent Laplace transform for a fixed matrix $M'$. The inverse transform of $1/\det(\mu I-M')$ is
+$s^{N-1}\int\ee^{s\psi^*M'\psi}\,\dd\nu/(N-1)!$ on $s>0$. The adjugate numerator becomes $\cof_{ox}(\partial_sI_N-M')$.
+Evaluating at $s=1$ gives the exponential entry. Apply this twice with $M'=B-\ii tV$ and its conjugate, inserting
+$\ee^{-\ii tV\cdot k}$ before averaging. A ket numerator's $+\ii tV_i$ acts as $-\partial_{k_i}$, and a bra numerator has the
+opposite sign. The Gaussian average now gives $\mathcal I$. Differentiation under these compact sphere integrals is valid for each
+finite patch. In this version the radial and source derivatives carry exactly the lower-face contributions that are explicit
+measures in (1). Gaussian derivatives can equivalently be evaluated as ordinary Hermite polynomials.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$ are parts (a) to (e).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The report fixes the convention in \S1: $B_{ji}$ is the weight of $i\to j$ and the entry under discussion is
+$(\ee^{TB})_{xo}$ with the cofactor deleting row $o$, column $x$. In the row-as-source convention of the exact-arithmetic
+check (a script cited in the report) one transposes $B$, so that the entry is $ox$ and the cofactor deletes $x,o$; the angle
+reversal interchanges the two usual torus-exponent conventions. The report never defines $b$ in \S2. The identification $b=\sigma^2t^2$ used in (e) is \emph{supplied by the transcriber}, not stated in the report:
+it is the value for which the Gaussian in $\mathcal I$ at $s=s'=1$, $k=0$ equals the Gaussian of (4), and it
+agrees with $a=(J/\sigma)\sqrt b$ used elsewhere in the report (\S8). The report notes that the measure is identified uniquely against
+every continuous residence observable. The equality of (1) with the BHK densities is stated by the report for a Markov generator
+only; the extension to complex hopping is the resolvent argument of step $\langle1\rangle1$ (REVIEW3 \S5: ``the resolvent proof
+here extends the identity to complex hopping by strict accretivity at sufficiently large Laplace parameters'').
+\end{remark}
+\begin{remark}
+\emph{Check.} The report (\S2 item 3, labelled N) compares (4) with independent sampling on one small system, the open
+four-cycle launched at $0$: Gauss--Jacobi stick breaking on the simplex (order $6$ with $12$ angular nodes per angle, and order
+$9$ with $16$ nodes), periodic trapezoids for the angles, and the Gaussian of the difference summed directly over every pair of
+nodes including different faces, against $262{,}144$ independent four-site Gaussian fields with real symmetric diagonalization.
+The sampled column is evidence, not a result; its entries carry sampling standard errors. This checks the identity (4) only, on a
+four-site system, and says nothing about the lattice.
+\begin{center}\begin{tabular}{rrrl}
+landing & order 6, 12 nodes & order 9, 16 nodes & direct sampling (SE)\\\hline
+0 & .412363639 & .412362998 & .412569312 (.000396098)\\
+1 & .206582439 & .206582445 & .206545968 (.000264385)\\
+2 & .174472115 & .174472112 & .174251170 (.000187475)\\
+3 & .206582439 & .206582445 & .206633550 (.000265089)
+\end{tabular}\end{center}
+The order-$9$ kernel sums to one within the displayed rounding. The difference between the two quadrature orders is a
+convergence diagnostic, not an enclosure. The referee (REVIEW3 \S5) found the comparison ``consistent with the identity within its
+quoted sampling scale and presented as a diagnostic''. The report also cites an exact-arithmetic check of the row-as-source
+convention; it was not reproduced by the node writer.
+\end{remark}

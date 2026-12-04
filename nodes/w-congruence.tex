@@ -1,0 +1,83 @@
+\nodehead{w-congruence}{Truncation, exclusions and triangular congruence to the bare path}{checked}{\nref{w-volume}, \nref{s-remainder}, \nref{s-rate}, \nref{s-distance}, \nref{g-marked}, \nref{in-averaging}, dictionary}
+\units{both: energies and potentials in $\sigma$-units ($H=-hA+\diag(v)$, source at zero), the window $T$ in physical units}
+\provenance{REPORT9 \S1.4--1.5 and \S2.1--2.6, displays (3), (4), (5)}{REVIEW9 \S1 (lines 16--20) and \S2 (lines 24--39), Claim A: ``Correct as written''; the reviewer supplies the explicit envelope and norm bounds recorded in the proof}{exact rational check of the congruence, the five triangular slopes, both endpoint rows and the reconstructed marked nullvector on a $5\times3$ patch at $h=1/16$, $E=0$ (author, \texttt{scratch9/check\_congruence.py}); independent exact $7\times3$ check by the referee, also of the observable ratio and the rank-one deletion identity (\texttt{review9\_scratch/check\_identities.py} and \texttt{.out}); identities, not inequalities}
+\begin{statement}
+Let $h=J/\sigma\le h_*=\exp[-\exp(10000)]$, $\ell=\log(1/h)\ge e^{10000}$, $2\le d\le\ell^{1/1000}$. Put $L=32(d+1)$, let the patch be the centred open square of radius $L$, so $N=(2L+1)^2\le10^4d^2$ sites, and put $K=\ell^{1/100}$, $\upsilon=\exp(-\ell^{1/4})$. The \emph{axial segment} is the set of sites $0,1,\dots,d$ of the straight horizontal line, both endpoints included; the \emph{sea} is the rest of the patch. Let $v_i$ be the potentials (in $\sigma$-units) and $E$ the marked energy. The restriction (1) reads
+\[
+ \begin{aligned}
+ &|E|\le K,\quad |v_i|\le K\quad(i\text{ on the axial segment}),\\
+ &|v_j-E|>\upsilon\quad(j\text{ off the segment}).
+ \end{aligned}\tag{1}
+\]
+(a) \emph{Truncation.} The static and the ordinary-average errors for the half-plane from replacing the lattice by this patch are each below $h^{d+1}$.
+
+(b) \emph{Exclusions.} In this patch the diagonal mass of farther half-plane landings, and the axial mass excluded by any of the restrictions (1), are together below $U_d\ell^{-2}$, $U_d=h^d\ell^{d-1}k_dV_d(\infty)$ as in \nref{w-volume}; more precisely their sum divided by $h^d\ell^{d-1}$ is at most
+\[
+ 100^dN\,[10\,2^{N/2}e^{-K^2/16}+2K(8eh\ell+2N\upsilon)] . \tag{2}
+\]
+
+(c) \emph{Congruence.} On (1), with $D=H_{\rm sea}-E$ the sea block (inverse norm at most $2/\upsilon$):
+\begin{itemize}
+\item[(i)] the Schur matrix $K^{(0)}$ on the segment equals the bare tridiagonal matrix (diagonal $v_i-E$, links $-h$) up to entry errors at most $e_0h^{|i-j|}$, $e_0=2h^2(8/\upsilon)^{d+3}$;
+\item[(ii)] the shear elimination with $e_{i+1}=40(K+1)e_i$ keeps $e_0[40(K+1)]^d\le h^{3/2}$;
+\item[(iii)] a diagonal scaling $D_i'$ makes the links exactly $-h$, with $|\log D_i'|\le2dh^{3/2}$;
+\item[(iv)] with $w_i-E$ the diagonal of the resulting tridiagonal matrix and $L_E$ the total change of basis,
+\[
+ L_E^t(H-E)L_E=(H_{\rm path}(w)-E)\oplus D,\qquad
+ \|L_E-I\|\le h^{1/2}; \tag{3}
+\]
+\item[(v)] $w_i$ is affine in $v_i$ with slope $(D_i')^2$, all other coefficients depending only on earlier $v_j$; on the cube of (1), $|w_i-v_i|\le20(d+1)(K+1)h^{3/2}\le h$; any $|w_i|\le K/2$ has a unique preimage in the cube; the Jacobian for all variables before the last lies between $\exp(\pm4d^2h^{3/2})$;
+\item[(vi)] integrating the last physical potential $v_d$ by spectral averaging at fixed $E$ ($dv_d/dE=1/|u_j(d)|^2$), the full mark measure restricted to (1), in coordinates $E,w_0,\dots,w_{d-1}$ and the sea, is the bare-path mark measure times the original sea density times a factor in
+\[
+ [1-h^{1/3},1+h^{1/3}] \tag{4}
+\]
+on its image; the image lies in $|w_i|\le2K$ and contains the $K/2$ cube subject to the last-site eigenvalue equation; the surviving observable ratio is $1/\|L_Ev\|^2$, where $v$ is the normalized nullvector of the bare path.
+\end{itemize}
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf Use \nref{s-remainder} (5)--(6) and \nref{s-rate} (1) with $s=1/2$, $c_s<2$, $X<2$, $D_L\le4(6\sqrt h)^L$, energy cutoff $4h+\sqrt{2L\ell}$, and $C_h<3$. The static error is bounded by \nref{s-remainder} (6). For dynamics, the square root of \nref{s-rate} (1) bounds the expected boundary norm on the patch, and Duhamel multiplies it by at most $8JT\le8h^{-d}$. The resulting powers start at $h^{L/4-d}$ with prefactor at most $100(1+L\ell)^26^L$. The estimates for a half-plane follow by taking finite subsets in the uniform static comparison and exhausting the half-plane, as in REVIEW7 \S1 (see \nref{g-marked}). The referee checks that $64(d+1)+1\le96.5d$ for $d\ge2$, so $N\le10^4d^2$, that the minimum power in the dynamic bound is $L/4-d=7d+8$ (using $JT\le h^{-d}$), and that the logarithm of the printed prefactor is less than $\ell$ throughout the window.
+\step{1}{2} Part (b).
+\pf Use \nref{s-distance} (1)--(2).
+\step{2}{1} Endpoint integral.
+\pf Conditionally on the internal sites the endpoint integral is at most $\min(1,|g_{\rm eff}|)$ for either the standard or the variance-two Gaussian (the two constants in the majorants of \nref{s-distance} (1) are at most one).
+\step{2}{2} Walk sums.
+\pf At $s=1-1/\ell$, each walk of length $m$ costs at most $(eh)^m(2\ell)^{m-1}$ after successive integrations. Sum with at most $4^m$ choices. Starting at $d$ costs at most $100^dh^d\ell^n$, starting at $d+1$ costs at most this times $8eh\ell$. The referee: for paths starting at length $d$ the sum at fixed $E$ is at most $(8e)^dh^d\ell^{d-1}/[2(1-8eh\ell)]\le100^dh^d\ell^{d-1}$; $\min(1,|g_{\rm eff}|)\le|g_{\rm eff}|^s$ and the shifted negative moment is bounded by $1+2M\ell\le2\ell$.
+\step{2}{3} Violation of the first two bounds of (1).
+\pf Widen all Gaussians before the walk estimate (on the reconstructed full disorder density, including the endpoints). The density ratio is at most $2^{N/2}e^{-K^2/16}e^{-(|E|-4h)_+^2/8}$, since $\max|v_i|\ge(|E|-4h)_+$ at a mark. The referee: with $S=\sum_jv_j^2$ one has $S\ge(|E|-4h)_+^2$ by a maximal eigenvector component, and on the high-energy or segment-potential exception also $S\ge K^2/2$ since $K-4h\ge K/\sqrt2$; splitting $e^{-S/4}$ into two equal factors gives the envelope, and the residual energy envelope integrates to $8h+\sqrt{8\pi}<10$.
+\step{2}{4} Off-axis restriction.
+\pf On $|E|\le K$ the off-axis restriction costs at most $2MN\upsilon$ on the unique length-$d$ term, since its fractional-moment bound holds conditionally on all off-segment variables; the energy length within $[-K,K]$ is $2K$. All other terms have at least one extra hop. Even allowing a factor $N$ for the farther landings (every other half-plane landing is at graph distance at least $d+1$), the error divided by $h^d\ell^n$ is at most (2).
+\step{2}{5} The bound $U_d\ell^{-2}$.
+\pf Use $\ell\ge e^{10000}$, $d\le\ell^{.001}$ and \nref{w-volume} (2). The referee's explicit comparison: with $x=\log\ell$, after division by the lower bound of \nref{w-volume} (2), the positive logarithms, including $(N/2)\log2$ and the extra $2x$ needed for the target, are bounded by $10^6(e^{.002x}+x+1)$, which is less than $e^{.02x}/64$ at $x=10000$ and remains so by monotonicity of the ratios of the terms; the three suppression exponents in (2) are at least $e^{.02x}/16$ in magnitude before subtracting those positive logarithms.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$. Bad marks at the axial landing are converted to a time error only after the estimate on the total axial mass; farther landings cost at most $N$ times their diagonal mass.
+\step{1}{3} Part (c)(i).
+\pf Order the segment from $0$ to $d$ and eliminate the remaining sites at the real energy $E$ by a block unit triangular congruence. For the block matrix $\bigl(\begin{smallmatrix}A&C\\C^t&D\end{smallmatrix}\bigr)$ use the congruence with lower block $-D^{-1}C^t$ to produce $A-CD^{-1}C^t$. The block $D$ has inverse norm at most $(\upsilon-4h)^{-1}\le2/\upsilon$ on (1) and $\|C\|\le4h$; the congruence changes vectors by at most $8h/\upsilon$ in operator norm. On the segment its Schur matrix $K^{(0)}$ equals the bare tridiagonal matrix with diagonal $v_i-E$ and links $-h$, up to entry errors bounded by
+\[
+ e_0h^{|i-j|},\qquad e_0=2h^2(8/\upsilon)^{d+3}. \tag{5}
+\]
+Indeed every walk through the sea from $i$ to $j$ uses at least $|i-j|+2$ edges, including when it goes around an end. The Neumann sum of the absolute walk weights is bounded by $\sum_{m\ge|i-j|+2}4^mh^m\upsilon^{1-m}$. This uses the straight horizontal segment in two dimensions. The referee: for distinct axial indices the unique path of length $k=|i-j|$ is the interval itself and bipartite parity excludes length $k+1$; for a diagonal correction the departure and return take at least two edges, so the $k+2$ bound also holds when the first or last site of the interval is involved.
+\step{1}{4} Part (c)(ii).
+\pf For rows $i=0,\dots,d-2$, subtract $c_j=K_{ij}/K_{i,i+1}$ times column $i+1$ from each column $j>i+1$, and perform the transposed row operations. Entries in earlier rows already have tridiagonal form and stay so. If the surviving error bound has coefficient $e_i<1/2$, then $|c_j|\le2e_ih^{j-i-1}$. The new trailing block obeys the same bound with $e_{i+1}=40(K+1)e_i$. In fact its correction at $a,b\ge i+1$ is
+\[
+ -c_bK_{a,i+1}-c_aK_{i+1,b}+c_ac_bK_{i+1,i+1},\qquad c_{i+1}=0 . \tag{6}
+\]
+Use $|K_{a,i+1}|\le(2K+2)h^{a-i-1}$ and $a+b-2i-2\ge|a-b|$. In our range $e_0[40(K+1)]^d\le h^{3/2}$ by taking logs. In particular these eliminations divide only by links of modulus at least $h(1-h^{3/2})$, regardless of the sizes of intermediate diagonal pivots. The referee: the shear at row $i$ uses only columns $i+1$ and $j>i+1$, earlier rows are zero in these columns, the denominator is $-h+O(e_ih)$; the two linear corrections of (6) cost together at most $8(K+1)e_ih^{|a-b|}$ and the quadratic one at most $4(K+1)e_ih^{|a-b|}$ for $e_i<1/2$; the full envelope has logarithm at most
+\[
+ -2\ell+\log2+(d+3)(\log8+\ell^{1/4})+d(\log80+.01\log\ell)\le-2\ell+10\ell^{.251}\le-\tfrac32\ell ,
+\]
+which justifies the induction on the denominators.
+\step{1}{5} Part (c)(iii) and (iv).
+\pf Scale the remaining tridiagonal coordinates by $D_0'=1$, $D_i'=h/[(-K_{i-1,i})D_{i-1}']$. The resulting links are exactly $-h$, and $|\log D_i'|\le2dh^{3/2}$. Denote its diagonal by $w_i-E$ and the total change of basis by $L_E$, with the original segment coordinates ordered first. Then (3) holds. Indeed each column operation stage differs from the identity by at most $2dh^{3/2}$, and multiplying the norm bounds with the block congruence of step $\langle1\rangle3$ and the diagonal scaling gives (3). The rows at sites $0$ and $d$ on segment vectors give precisely the old coordinate $0$ and $D_d'$ times coordinate $d$, respectively. The shear operations only add earlier internal columns to later ones. The referee: each scaling is positive and its logarithm is the negative of the previous one plus a link-log error of magnitude at most $2h^{3/2}$; $\|L_E-I\|\le(1+8h/\upsilon)\exp[(2d^2+2d)h^{3/2}]-1\le h^{1/2}$; no shear uses column zero as a source and the last segment row is unchanged except for its scaling, which verifies both endpoint rows on extended segment vectors.
+\step{1}{6} Part (c)(v).
+\pf At fixed $E$ and fixed sea the map from the physical potentials to the $w_i$ is triangular. More precisely $w_i$ is affine in $v_i$ with slope $(D_i')^2$, and all other coefficients depend only on earlier $v_j$. Each accumulated column before scaling has its last nonzero segment coordinate at its own index, with coefficient one. Eliminating row $j$ only reads entries in that row, which can use physical diagonal variables up to $j$. Column $i$ has its final form after eliminating row $i-2$, and its scaling uses the link in row $i-1$. On the cube of (1), $|w_i-v_i|\le20(d+1)(K+1)h^{3/2}\le h$. Conversely, any $|w_i|\le K/2$ has a unique preimage in the cube: solve in increasing index order, using the images of $v_i=\pm K$ at each step (the referee: these images bracket $[-K/2,K/2]$). The Jacobian for all variables before the last lies between $\exp(\pm4d^2h^{3/2})$, in the sense of lower and upper endpoints (the referee: sum the $d$ logarithmic slope bounds).
+\step{1}{7} Part (c)(vi).
+\pf Integrate the last physical potential $v_d$ by spectral averaging (\nref{in-averaging}), with the marked energy fixed. Its derivative in the eigenvalue is $dv_d/dE=1/|u_j(d)|^2$, so the surviving observable is $|u_j(0)|^2$. Equivalently solve the last diagonal from the zero determinant. Outside null minors this is a unique solution at each energy. The bare path admits the same last-site integration. Its normalized nullvector $v$, extended by zero to the sea, gives the physical eigenvector $L_Ev/\|L_Ev\|$. In particular the ratio of the two remaining observables is $1/\|L_Ev\|^2$. The full mark measure restricted to (1), in coordinates $E,w_0,\dots,w_{d-1}$ and the sea, is the bare-path mark measure times the original sea density times a factor in (4) on its image. The factor is the inverse triangular Jacobian, the norm ratio, and $\prod_{i=0}^d\rho(v_i)/\rho(w_i)$, including the solved last potential. For the latter the log modulus of the ratio is at most $(d+1)(K+1)h$. The image lies in $|w_i|\le2K$ and contains the $K/2$ cube subject to the last-site eigenvalue equation. Spectral averaging here is done \emph{before} changing the remaining variables at fixed energy; differentiating an energy-dependent effective Hamiltonian as though it were a fixed operator would miss the norm factor. States with zero endpoint weight do not contribute. The referee: for fixed other physical potentials $\partial E_j/\partial v_d=|u_j(d)|^2$; off the principal-minor zero set the determinant is affine with nonzero coefficient in $v_d$, so a fixed real $E$ gives at most one physical solution; the excluded minor is a nonzero polynomial in the remaining physical diagonals for fixed $E$, and the same holds on the bare path; integration against $dv_d$ cancels the last endpoint weight exactly, leaving $|u_j(0)|^2$ and the density at the solved last potential; triangularity leaves $w_0,\dots,w_{d-1}$ independent of the solved potential, and at fixed $E$ the congruence maps the physical root to the bare root in $w_d$, so there is no further derivative along $E$ in the change of the pre-last coordinates. For the bare normalized kernel vector $v$ the first physical coordinate before physical normalization is exactly $v_0$, so the surviving ratio is $1/\|L_Ev\|^2$, the last-row scaling belonging to the weight that already canceled; the log of the norm factor is at most $3h^{1/2}$ in absolute value, the Jacobian contributes at most $4d^2h^{3/2}$, and the log density ratio at most $(d+1)(K+1)h$, which implies (4).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Check.} A separate exact rational calculation on a five-by-three open square-lattice patch verifies the congruence, all five triangular slopes, both endpoint rows, and the reconstructed marked nullvector at $h=1/16$, $E=0$ (REPORT9 \S2.6). The referee's independent $7\times3$ calculation places both axial ends in the interior and checks the observable ratio, in addition to the congruence and slopes, and the rank-one deletion identity used in \nref{w-brackets}. These are exact computations on small patches; they verify identities, not inequalities, and the inequalities (the envelopes in (b) and (c)) follow from the estimates of steps $\langle1\rangle1$ to $\langle1\rangle7$ only. A small patch is a check of the formulas, not evidence about the lattice.
+
+\emph{Scope.} The statement is for $h\le h_*$ and $d\le\ell^{1/1000}$. The deterministic matrix bound of (c)(i)--(ii) loses $(8/\upsilon)^{d+3}[40(K+1)]^d$ against a gain $h^2$, which grows without bound at fixed $h$; see \nref{w-gluing}, part (b). The strict-correction node \nref{w-correction} reruns the elimination with $K=64$ and a different treatment of the sea.
+\end{remark}

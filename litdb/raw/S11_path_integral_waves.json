@@ -1,0 +1,2334 @@
+{
+ "sector": "S11 — path-integral, semiclassical and wave-in-random-media approaches; matter-wave/optical expansion in disorder",
+ "entries": [
+  {
+   "id": "s11-pi-exact-gaussian-average",
+   "name": "Exact disorder average of the Feynman path integral for Gaussian disorder (nonlocal-in-time action)",
+   "aliases": [
+    "replica-free path integral"
+   ],
+   "family": "path-integral",
+   "summary": "For a Gaussian random potential with correlator W(r-r') the average of the (imaginary- or real-time) propagator can be performed exactly over the potential, because exp(-i int V) is a Gaussian functional. The result is a path integral with a retarded, two-time (nonlocal, infinite-memory) self-interaction S_int = (1/2) int dt dt' W(x(t)-x(t')) acting on the single-particle path. This is exactly the polaron-type action, which led to variational (Feynman-Jensen) and cumulant treatments. Edwards-Gulyaev (1964) and Zittartz-Langer (1966) introduced it for the density of states, Abram-Edwards, Samathiyakanit and Sa-yakanit developed it, and Khandekar-Lawande review exact results.",
+   "computes": "disorder-averaged one-particle propagator / Green function (and averaged density of states); only first-order-in-W^2 structure is exact: the action is exact, its evaluation is not",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "continuum Gaussian-disordered Schroedinger; lattice analogues straightforward; single particle",
+   "rigor": "controlled-expansion",
+   "error_control": "The reformulation is exact. Evaluation by Feynman-type variational bound (Jensen-Feynman inequality) gives a rigorous variational lower/upper bound on the free energy (imaginary time) but no error bar vs. exact; cumulant expansion has no remainder estimate. No bound on averaged real-time dynamics known.",
+   "cost": "analytic; path integral over nonlocal action is as hard as polaron problem",
+   "limitations": "The averaged object is the one-particle amplitude, not the channel rho(t)=E[U rho U*]; for the channel one needs the doubled (Keldysh) contour which couples forward and backward paths. Real-time version has oscillatory (sign) problem; mostly used in imaginary time (density of states, band tails).",
+   "refs": [
+    {
+     "authors": "S. F. Edwards, Y. B. Gulyaev",
+     "title": "Path integrals in polar co-ordinates",
+     "venue": "Proc. R. Soc. Lond. A 279, 229",
+     "year": 1964,
+     "arxiv": "",
+     "doi": "10.1098/rspa.1964.0100",
+     "url": "",
+     "verified": true,
+     "note": "original exact Gaussian average of the path integral in a random potential"
+    },
+    {
+     "authors": "V. Sa-yakanit",
+     "title": "Electron density of states in a Gaussian random potential: Path-integral approach",
+     "venue": "Phys. Rev. B 19, 2266",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.19.2266",
+     "url": "",
+     "verified": true,
+     "note": "Gaussian random potential density of states via path integral with Feynman variational method; (also V. Sa-yakanit refs)"
+    },
+    {
+     "authors": "V. Samathiyakanit",
+     "title": "Path-integral theory of a model disordered system",
+     "venue": "J. Phys. C 7, 2849",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "10.1088/0022-3719/7/16/015",
+     "url": "",
+     "verified": true,
+     "note": "path-integral theory of a model disordered system, variational"
+    },
+    {
+     "authors": "D. C. Khandekar, S. V. Lawande",
+     "title": "Feynman path integrals: some exact results and applications",
+     "venue": "Phys. Rep. 137, 115",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90029-3",
+     "url": "",
+     "verified": true,
+     "note": "review of exact path-integral results incl. random potentials"
+    },
+    {
+     "authors": "R. A. Abram, S. F. Edwards",
+     "title": "The energy levels of a particle in a random potential",
+     "venue": "J. Phys. C 5, 1183",
+     "year": 1972,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Applying the same Gaussian average to the doubled-contour real-time propagator gives an exact but analytically intractable two-path (forward/backward) nonlocal action for E[rho(t)]; no tractable estimate of the escape probability known from this.",
+   "related_ids": [
+    "s11-pi-feynman-vernon-static",
+    "s11-pi-variational-polaron-analogy",
+    "s11-inst-lifshitz-tails"
+   ],
+   "keywords": [
+    "path integral",
+    "Gaussian disorder",
+    "nonlocal action",
+    "Edwards",
+    "density of states"
+   ]
+  },
+  {
+   "id": "s11-pi-variational-polaron-analogy",
+   "name": "Feynman variational / polaron-analogy approximation for the random-potential path integral",
+   "aliases": [],
+   "family": "path-integral",
+   "summary": "The averaged action of a particle in Gaussian disorder is mapped onto a Feynman polaron-like model: choose a trial quadratic nonlocal action (harmonic with memory kernel), evaluate the Jensen-Feynman bound S_eff <= S_trial + <S-S_trial>. Gives analytic tails of the density of states interpolating between Lifshitz band tails and the high-energy perturbative region (Sa-yakanit and collaborators; further variants by Gross, Bezak and others (not verified here)).",
+   "computes": "averaged Green function / density of states (imaginary time or energy)",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "continuum Gaussian disorder, d=1,2,3",
+   "rigor": "controlled-expansion",
+   "error_control": "Jensen-Feynman inequality is a rigorous one-sided bound on the free energy (imaginary-time partition function) for the variational parameters, but the distance from the exact averaged quantity is not estimated; it has not been extended to a bound on E[rho(t)] in real time.",
+   "cost": "analytic",
+   "limitations": "One-sided bound only on imaginary-time quantities; real-time analytic continuation is uncontrolled.",
+   "refs": [
+    {
+     "authors": "V. Sa-yakanit",
+     "title": "Electron density of states in a Gaussian random potential: Path-integral approach",
+     "venue": "Phys. Rev. B 19, 2266",
+     "year": 1979,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.19.2266",
+     "url": "",
+     "verified": true,
+     "note": "variational path-integral DOS"
+    },
+    {
+     "authors": "V. Samathiyakanit",
+     "title": "Path-integral theory of a model disordered system",
+     "venue": "J. Phys. C 7, 2849",
+     "year": 1974,
+     "arxiv": "",
+     "doi": "10.1088/0022-3719/7/16/015",
+     "url": "",
+     "verified": true,
+     "note": "variational path integral for model disordered system"
+    },
+    {
+     "authors": "D. C. Khandekar, S. V. Lawande",
+     "title": "Feynman path integrals: some exact results and applications",
+     "venue": "Phys. Rep. 137, 115",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90029-3",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    }
+   ],
+   "relevance_to_escape_problem": "Not directly applicable; included as the most developed averaged-path-integral approximation and as an illustration that only imaginary-time quantities have variational bounds.",
+   "related_ids": [
+    "s11-pi-exact-gaussian-average",
+    "s11-inst-lifshitz-tails"
+   ],
+   "keywords": [
+    "Jensen-Feynman",
+    "polaron",
+    "variational",
+    "band tail"
+   ]
+  },
+  {
+   "id": "s11-pi-feynman-vernon-static",
+   "name": "Feynman-Vernon / influence-functional formulation for a static random environment (doubled-contour average)",
+   "aliases": [
+    "doubled contour"
+   ],
+   "family": "path-integral",
+   "summary": "The disorder average of E[U rho U^dagger] is written as a path integral on the Keldysh contour with forward path x+ and backward path x-. Averaging over Gaussian V gives an influence functional exp(-1/2 int int dt dt' [W(x+(t)-x+(t')) + W(x-(t)-x-(t')) - 2 W(x+(t)-x-(t'))]) that is the Feynman-Vernon functional for a bath with zero frequency (static, infinite-memory). It is the exact path-integral object whose structure encodes decoherence-free dephasing in position, and is the starting point for Cooperon/diffuson derivations and for semiclassical (diagonal approximation) evaluations.",
+   "computes": "full averaged channel E[rho(t)] (density matrix) for Gaussian disorder",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "single particle; also discussed for spin-boson with static bath",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact reformulation; evaluation by (a) second-order cumulant (Born-Markov-like, short-time), (b) stationary-phase (semiclassical). None carries a quantified error bound vs exact averaged dynamics.",
+   "cost": "exponentially hard (sign problem)",
+   "limitations": "General formalism, not a computational method by itself; non-Gaussian disorder needs the full cumulant series.",
+   "refs": [
+    {
+     "authors": "R. P. Feynman, F. L. Vernon Jr.",
+     "title": "The theory of a general quantum system interacting with a linear dissipative system",
+     "venue": "Ann. Phys. 24, 118",
+     "year": 1963,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "original influence functional; cited from memory"
+    },
+    {
+     "authors": "S. F. Edwards, Y. B. Gulyaev",
+     "title": "Path integrals in polar co-ordinates",
+     "venue": "Proc. R. Soc. Lond. A 279, 229",
+     "year": 1964,
+     "arxiv": "",
+     "doi": "10.1098/rspa.1964.0100",
+     "url": "",
+     "verified": true,
+     "note": "Gaussian averaging of path integrals in random potentials"
+    },
+    {
+     "authors": "S. Chakravarty, A. Schmid",
+     "title": "Weak localization: the quasiclassical theory of electrons in a random potential",
+     "venue": "Phys. Rep. 140, 193",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90027-X",
+     "url": "",
+     "verified": true,
+     "note": "quasiclassical Keldysh/path-integral treatment of a random potential"
+    }
+   ],
+   "relevance_to_escape_problem": "This is the exact formulation for the test problem's channel; but no one has evaluated it beyond semiclassical/diagrammatic level for the lattice escape probability.",
+   "related_ids": [
+    "s11-pi-exact-gaussian-average",
+    "s11-sc-weak-localisation-trajectories"
+   ],
+   "keywords": [
+    "influence functional",
+    "Keldysh",
+    "static bath",
+    "two-path"
+   ]
+  },
+  {
+   "id": "s11-pi-feynman-kac-parabolic-anderson",
+   "name": "Feynman-Kac representation and parabolic Anderson model (imaginary-time / heat-equation analogue)",
+   "aliases": [
+    "PAM"
+   ],
+   "family": "path-integral",
+   "summary": "Imaginary-time (or heat-kernel) evolution e^{-tH} with random potential has a Feynman-Kac representation as an expectation of exp(-int V(X_s) ds) over Brownian motion or random-walk paths. The averaged object is then a functional of the random walk's occupation measure (local times). Rigorous asymptotics (Kac, Donsker-Varadhan, Gartner-Molchanov, Konig) give moment Lyapunov exponents and intermittency, with explicit error bounds in some cases. These are the rigorous counterparts of the physics path-integral for Lifshitz tails.",
+   "computes": "E[exp(-tH)] kernel / moments of the PAM solution u(t,x); not unitary real-time dynamics",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "parabolic Anderson model on Z^d or R^d; heat equation with random potential",
+   "rigor": "theorem",
+   "error_control": "Theorems give precise leading asymptotics and second-order corrections for log E[u(t,x)] as t->infty (Gartner-Molchanov; Konig 2016); finite-time error bounds only for specific potential classes. No transfer to i t analytic continuation.",
+   "cost": "analytic",
+   "limitations": "Applies to imaginary time; real-time Schroedinger evolution lacks positivity and the Feynman-Kac integrand is oscillatory, so almost-sure/large-deviation tools do not carry over.",
+   "refs": [
+    {
+     "authors": "M. Kac",
+     "title": "On distributions of certain Wiener functionals",
+     "venue": "Trans. Amer. Math. Soc. 65, 1",
+     "year": 1949,
+     "arxiv": "",
+     "doi": "10.1090/S0002-9947-1949-0027960-X",
+     "url": "",
+     "verified": true,
+     "note": "Wiener functionals and the Feynman-Kac formula"
+    },
+    {
+     "authors": "M. D. Donsker, S. R. S. Varadhan",
+     "title": "Asymptotics for the Wiener sausage",
+     "venue": "Commun. Pure Appl. Math. 28, 525",
+     "year": 1975,
+     "arxiv": "",
+     "doi": "10.1002/cpa.3160280406",
+     "url": "",
+     "verified": true,
+     "note": "Wiener sausage asymptotics, the survival probability among Poisson traps"
+    },
+    {
+     "authors": "J. Gärtner, S. A. Molchanov",
+     "title": "Parabolic problems for the Anderson model. I. Intermittency and related topics",
+     "venue": "Commun. Math. Phys. 132, 613",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "10.1007/BF02156540",
+     "url": "",
+     "verified": true,
+     "note": "parabolic Anderson model, intermittency"
+    },
+    {
+     "authors": "W. König",
+     "title": "The Parabolic Anderson Model: Random Walk in Random Potential",
+     "venue": "Birkhäuser (Pathways in Mathematics)",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/978-3-319-33596-4",
+     "url": "",
+     "verified": true,
+     "note": "monograph"
+    }
+   ],
+   "relevance_to_escape_problem": "The Wiener-sausage/trap problem is the classical imaginary-time analogue of survival in a region; but unitary escape probability from a box is not covered.",
+   "related_ids": [
+    "s11-inst-lifshitz-tails",
+    "s11-pi-exact-gaussian-average"
+   ],
+   "keywords": [
+    "Feynman-Kac",
+    "parabolic Anderson",
+    "Donsker-Varadhan",
+    "Wiener sausage",
+    "intermittency"
+   ]
+  },
+  {
+   "id": "s11-pi-real-time-imaginary-time-continuation",
+   "name": "Imaginary-to-real time continuation of averaged heat-kernel results (analytic continuation caveat)",
+   "aliases": [],
+   "family": "path-integral",
+   "summary": "Because all tractable exact asymptotics (Lifshitz tails, PAM) are for e^{-tH}, there is the idea of obtaining real-time behaviour by continuing t -> it. The averaged resolvent E[(H-z)^{-1}] is analytic off the real axis, so averaged e^{-itH} is determined by the density of states and spectral function via Laplace/Fourier transform; however, the large-t asymptotics of the imaginary-time kernel (Lifshitz regime) concern the spectral edge only, while real-time probes the bulk energies. This is mostly a statement of non-availability.",
+   "computes": "averaged propagator via spectral measure",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "general",
+   "rigor": "heuristic",
+   "error_control": "none known",
+   "cost": "n/a",
+   "limitations": "Does not apply to the channel E[U rho U*] where products of two propagators with independent energies appear; edge asymptotics do not control bulk dynamics.",
+   "refs": [
+    {
+     "authors": "J. Gärtner, S. A. Molchanov",
+     "title": "Parabolic problems for the Anderson model. I. Intermittency and related topics",
+     "venue": "Commun. Math. Phys. 132, 613",
+     "year": 1990,
+     "arxiv": "",
+     "doi": "10.1007/BF02156540",
+     "url": "",
+     "verified": true,
+     "note": "imaginary-time-only rigorous asymptotics"
+    },
+    {
+     "authors": "W. König",
+     "title": "The Parabolic Anderson Model: Random Walk in Random Potential",
+     "venue": "Birkhäuser (Pathways in Mathematics)",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1007/978-3-319-33596-4",
+     "url": "",
+     "verified": true,
+     "note": "monograph, see discussion of heat vs Schroedinger"
+    }
+   ],
+   "relevance_to_escape_problem": "Warning entry: Lifshitz-tail/PAM results give no information on escape from a box at generic energies.",
+   "related_ids": [
+    "s11-pi-feynman-kac-parabolic-anderson"
+   ],
+   "keywords": [
+    "analytic continuation",
+    "Laplace transform"
+   ]
+  },
+  {
+   "id": "s11-inst-lifshitz-tails",
+   "name": "Optimal-fluctuation / instanton calculus for Lifshitz tails of the averaged density of states",
+   "aliases": [
+    "optimal fluctuation method"
+   ],
+   "family": "field-theory",
+   "summary": "Band-edge tail of E[rho(E)] ~ exp(-c |E|^{(4-d)/2}) in Gaussian white noise disorder is obtained by saddle-point evaluation: the optimal potential fluctuation is a localised bump (instanton) of size set by Halperin-Lax/Zittartz-Langer; fluctuations around it are handled in Cardy's Ginzburg-Landau/supersymmetric field-theory and Brezin-Parisi (exact prefactors) and Yaida 2016 (systematic instanton calculus). Lifshitz 1964 is the original optimal-fluctuation argument.",
+   "computes": "averaged density of states in the band tail (static); related to long-time decay of the averaged return amplitude in imaginary time",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "continuum Gaussian/white-noise disorder; extended to lattice",
+   "rigor": "controlled-expansion",
+   "error_control": "Systematic loop expansion around the instanton gives subleading corrections (Yaida 2016); mathematically, Lifshitz tails are proven asymptotically in log-sense (Donsker-Varadhan; Kirsch-Simon). No real-time error bound.",
+   "cost": "analytic",
+   "limitations": "Only band edge; real time needs bulk. Prefactors in d>=2 are delicate.",
+   "refs": [
+    {
+     "authors": "J. Zittartz, J. S. Langer",
+     "title": "Theory of bound states in a random potential",
+     "venue": "Phys. Rev. 148, 741",
+     "year": 1966,
+     "arxiv": "",
+     "doi": "10.1103/PhysRev.148.741",
+     "url": "",
+     "verified": true,
+     "note": "bound states in random potential, optimal fluctuation"
+    },
+    {
+     "authors": "B. I. Halperin, M. Lax",
+     "title": "Impurity-band tails in the high-density limit. II. Higher order corrections",
+     "venue": "Phys. Rev. 153, 802",
+     "year": 1967,
+     "arxiv": "",
+     "doi": "10.1103/PhysRev.153.802",
+     "url": "",
+     "verified": true,
+     "note": "Halperin-Lax part II (part I: Phys. Rev. 148, 722 (1966) not verified here)"
+    },
+    {
+     "authors": "J. L. Cardy",
+     "title": "Electron localisation in disordered systems and classical solutions in Ginzburg-Landau field theory",
+     "venue": "J. Phys. C 11, L321",
+     "year": 1978,
+     "arxiv": "",
+     "doi": "10.1088/0022-3719/11/8/006",
+     "url": "",
+     "verified": true,
+     "note": "field-theory instanton for localisation"
+    },
+    {
+     "authors": "S. Yaida",
+     "title": "Instanton calculus of Lifshitz tails",
+     "venue": "Phys. Rev. B 93, 075120",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.93.075120",
+     "url": "",
+     "verified": true,
+     "note": "instanton calculus of Lifshitz tails; systematic corrections"
+    },
+    {
+     "authors": "E. Brezin, G. Parisi",
+     "title": "Exponential tail of the electronic density of states in a random potential",
+     "venue": "J. Phys. C 13, L307",
+     "year": 1980,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory; not seen in a tool result"
+    },
+    {
+     "authors": "B. I. Halperin, M. Lax",
+     "title": "Impurity-band tails in the high-density limit. I. Minimum counting methods",
+     "venue": "Phys. Rev. 148, 722",
+     "year": 1966,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory; part II verified"
+    }
+   ],
+   "relevance_to_escape_problem": "Describes spectral edge only; escape at bulk energies not covered.",
+   "related_ids": [
+    "s11-pi-exact-gaussian-average",
+    "s11-pi-feynman-kac-parabolic-anderson"
+   ],
+   "keywords": [
+    "Lifshitz tails",
+    "instanton",
+    "optimal fluctuation",
+    "Halperin-Lax",
+    "Brezin-Parisi"
+   ]
+  },
+  {
+   "id": "s11-inst-real-time-longtime-tails",
+   "name": "Real-time optimal fluctuations / long-time tails of averaged dynamics (status: open)",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "There is no developed real-time instanton theory for the averaged return probability or escape probability; known long-time tails come from the diffusion-pole (diffuson/Cooperon) resummation: e.g. the weak-localisation correction to return probability P(t) ~ 1/(4 pi D t)(1 - ...) in 2D with log-time corrections. The term 'real-time instanton' is used mainly in the Keldysh sigma-model treatments of nonequilibrium (Kamenev); for static disorder, rare-region effects in real time are the subject of Griffiths-type arguments (not rigorous).",
+   "computes": "long-time tails of averaged density correlators",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "general",
+   "rigor": "heuristic",
+   "error_control": "none known",
+   "cost": "n/a",
+   "limitations": "Negative-knowledge entry",
+   "refs": [
+    {
+     "authors": "S. Chakravarty, A. Schmid",
+     "title": "Weak localization: the quasiclassical theory of electrons in a random potential",
+     "venue": "Phys. Rep. 140, 193",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90027-X",
+     "url": "",
+     "verified": true,
+     "note": "Cooperon long-time tails in the quasiclassical theory"
+    }
+   ],
+   "relevance_to_escape_problem": "No instanton-based estimate for E[prob outside box at time t] exists in the literature surveyed.",
+   "related_ids": [
+    "s11-inst-lifshitz-tails",
+    "s11-sc-weak-localisation-trajectories"
+   ],
+   "keywords": [
+    "long-time tail",
+    "real-time instanton",
+    "open"
+   ]
+  },
+  {
+   "id": "s11-sc-weak-localisation-trajectories",
+   "name": "Semiclassical (trajectory-pair) theory of weak localisation and coherent backscattering",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "Quantum return probability in a disordered or chaotic system is written as a coherent sum over classical paths; the weak-localisation correction comes from pairs of time-reversed paths with self-crossings (Cooperon contribution), giving Delta P/P ~ -lambda_dB/ ... integral over the return probability. Chakravarty-Schmid formulated it with trajectories in disordered metals; Larkin-Khmelnitskii earlier. Aleiner-Larkin add the Ehrenfest time dependence (log of divergence of classical trajectories) in chaotic cavities. The result is a controlled first quantum correction with explicit small parameter 1/g or hbar.",
+   "computes": "first quantum correction to averaged return/transport probabilities, conductance, time-dependent return probability",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "metallic disordered systems, quantum dots, chaotic billiards",
+   "rigor": "controlled-expansion",
+   "error_control": "Expansion in the dimensionless inverse conductance 1/g (or hbar/ Ehrenfest-time ratio): leading correction is of relative order 1/g; no rigorous remainder estimate. Agreement with RMT/sigma model established in overlapping regimes (Richter-Sieber 2002; Mueller et al. 2004).",
+   "cost": "classical trajectory enumeration; analytical for diffusive systems",
+   "limitations": "Weak disorder, large conductance; fails at strong localisation (where 2D one-loop log grows) and at times beyond the Heisenberg time without resummation.",
+   "refs": [
+    {
+     "authors": "S. Chakravarty, A. Schmid",
+     "title": "Weak localization: the quasiclassical theory of electrons in a random potential",
+     "venue": "Phys. Rep. 140, 193",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90027-X",
+     "url": "",
+     "verified": true,
+     "note": "Chakravarty-Schmid Phys. Rep."
+    },
+    {
+     "authors": "I. L. Aleiner, A. I. Larkin",
+     "title": "Divergence of classical trajectories and weak localization",
+     "venue": "Phys. Rev. B 54, 14423",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.54.14423",
+     "url": "",
+     "verified": true,
+     "note": "Ehrenfest-time dependence of weak localisation"
+    },
+    {
+     "authors": "K. Richter, M. Sieber",
+     "title": "Semiclassical theory of chaotic quantum transport",
+     "venue": "Phys. Rev. Lett. 89, 206801",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.89.206801",
+     "url": "",
+     "verified": true,
+     "note": "Richter-Sieber pair of correlated paths, semiclassical weak localisation in chaotic cavities"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides the leading quantum correction to the classical (diffusive) escape probability from a box in 2D; correction is parametrically ~ (1/g) ln t and not bounded rigorously.",
+   "related_ids": [
+    "s11-sc-periodic-orbit-universality",
+    "s11-dec-quantum-vs-classical-open-chaotic",
+    "s11-kin-cooperon-return-probability"
+   ],
+   "keywords": [
+    "weak localisation",
+    "Cooperon",
+    "Ehrenfest time",
+    "diagonal approximation"
+   ]
+  },
+  {
+   "id": "s11-sc-periodic-orbit-universality",
+   "name": "Periodic-orbit/encounter-based semiclassical derivation of random-matrix universality",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "Systematic expansion in orbit encounters (Sieber-Richter pairs, Mueller-Heusler-Braun-Haake-Altland) derives all orders of the RMT spectral form factor and transport statistics from classical trajectory pairs; extended to open systems (survival probabilities, conductance, shot noise). The expansion is in 1/t_H scaled time; applicable when classical dynamics is hyperbolic and mixing.",
+   "computes": "spectral correlations, survival probability corrections, transmission moments for chaotic cavities",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "hyperbolic chaotic billiards / quantum graphs",
+   "rigor": "controlled-expansion",
+   "error_control": "Perturbation series in t/t_H, reproduces RMT term by term; all-order proof for some quantities (Mueller et al. 2005-2009), no bound on remainder for individual systems.",
+   "cost": "combinatorial",
+   "limitations": "Requires hyperbolicity; does not directly cover disordered lattice dynamics with localisation (though relates for diffusive systems via Richter-Sieber).",
+   "refs": [
+    {
+     "authors": "S. Müller, S. Heusler, P. Braun, F. Haake, A. Altland",
+     "title": "Semiclassical foundation of universality in quantum chaos",
+     "venue": "Phys. Rev. Lett. 93, 014103",
+     "year": 2004,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.93.014103",
+     "url": "",
+     "verified": true,
+     "note": "encounter expansion"
+    },
+    {
+     "authors": "K. Richter, M. Sieber",
+     "title": "Semiclassical theory of chaotic quantum transport",
+     "venue": "Phys. Rev. Lett. 89, 206801",
+     "year": 2002,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.89.206801",
+     "url": "",
+     "verified": true,
+     "note": "Richter-Sieber pair"
+    },
+    {
+     "authors": "D. Waltner",
+     "title": "Semiclassical Approach to Mesoscopic Systems",
+     "venue": "Springer Tracts in Modern Physics 245",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "monograph; cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives quantum corrections to decay in open chaotic systems; the closest analogue in a clean-chaotic setting to escape from a region.",
+   "related_ids": [
+    "s11-sc-weak-localisation-trajectories",
+    "s11-dec-quantum-vs-classical-open-chaotic"
+   ],
+   "keywords": [
+    "periodic orbit",
+    "encounters",
+    "Sieber-Richter"
+   ]
+  },
+  {
+   "id": "s11-dec-quantum-vs-classical-open-chaotic",
+   "name": "Quantum vs classical decay of survival probability in open chaotic systems",
+   "aliases": [],
+   "family": "semiclassical-wave",
+   "summary": "For a chaotic cavity with leak, the classical survival probability decays exponentially; quantum survival probability deviates at times ~ Heisenberg time, giving power-law / non-exponential tails. Savin-Sokolov (RMT/ effective Hamiltonian), Frahm (nonlinear sigma model), Casati-Maspero-Shepelyansky (numerics, 'Quantum Poincare recurrences') and Waltner-Gutierrez-Goussev-Richter (semiclassical encounters, 2008) provide the first quantum corrections.",
+   "computes": "survival probability P(t) of a wave packet in open chaotic system",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "open chaotic billiards/maps",
+   "rigor": "controlled-expansion",
+   "error_control": "Semiclassical encounter series equals the RMT result order by order (Waltner et al.); numerical comparison with Casati et al.; no rigorous remainder.",
+   "cost": "analytic",
+   "limitations": "Chaotic clean systems; for static disorder with localisation the long-time decay saturates (Anderson), outside these theories.",
+   "refs": [
+    {
+     "authors": "D. V. Savin, V. V. Sokolov",
+     "title": "Quantum versus classical decay laws in open chaotic systems",
+     "venue": "Phys. Rev. E 56, R4911",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevE.56.R4911",
+     "url": "",
+     "verified": true,
+     "note": "RMT result quantum vs classical decay"
+    },
+    {
+     "authors": "G. Casati, G. Maspero, D. L. Shepelyansky",
+     "title": "Quantum Poincaré recurrences",
+     "venue": "Phys. Rev. Lett. 82, 524",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.82.524",
+     "url": "",
+     "verified": true,
+     "note": "numerical study of quantum Poincare recurrences"
+    },
+    {
+     "authors": "D. Waltner, M. Gutiérrez, A. Goussev, K. Richter",
+     "title": "Semiclassical mechanism for the quantum decay in open chaotic systems",
+     "venue": "Phys. Rev. Lett. 101, 174101",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.101.174101",
+     "url": "",
+     "verified": true,
+     "note": "semiclassical mechanism for quantum decay"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct conceptual analogue: P(t) of remaining in a box is the survival probability; here with disorder replacing chaos.",
+   "related_ids": [
+    "s11-sc-periodic-orbit-universality",
+    "s11-rmt-open-system-effective-hamiltonian"
+   ],
+   "keywords": [
+    "survival probability",
+    "Poincare recurrences",
+    "open billiards"
+   ]
+  },
+  {
+   "id": "s11-rmt-open-system-effective-hamiltonian",
+   "name": "Effective non-Hermitian Hamiltonian / random-matrix theory of decay from an open (disordered) region",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Decay is described by H_eff = H - i/2 W W^dagger with coupling W to M open channels; resonance poles and the survival probability are obtained for RMT H (Fyodorov-Sommers 1997 resonance statistics, Dittes Phys. Rep. 2000 review). The Hamiltonian is replaced by a random matrix ensemble with the correct symmetry; statistics of widths follow from Porter-Thomas and its generalisations.",
+   "computes": "distribution of resonance widths, survival probability, time delay",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "quantum dots / chaotic scattering; applies as zero-dimensional limit of disorder",
+   "rigor": "theorem",
+   "error_control": "Exact results for GOE/GUE-based ensembles (rigorous RMT); the applicability to a given disordered system is an assumption with validity tied to Thouless time.",
+   "cost": "analytic",
+   "limitations": "Zero-dimensional; ignores spatial structure; no connection to lattice geometry other than via effective parameters.",
+   "refs": [
+    {
+     "authors": "Y. V. Fyodorov, H.-J. Sommers",
+     "title": "Statistics of resonance poles, phase shifts and time delays in quantum chaotic scattering: random matrix approach for systems with broken time-reversal invariance",
+     "venue": "J. Math. Phys. 38, 1918",
+     "year": 1997,
+     "arxiv": "",
+     "doi": "10.1063/1.531919",
+     "url": "",
+     "verified": true,
+     "note": "resonance statistics, broken TRS"
+    },
+    {
+     "authors": "F.-M. Dittes",
+     "title": "The decay of quantum systems with a small number of open channels",
+     "venue": "Phys. Rep. 339, 215",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1016/S0370-1573(00)00065-X",
+     "url": "",
+     "verified": true,
+     "note": "Phys. Rep. on decay with few open channels"
+    }
+   ],
+   "relevance_to_escape_problem": "Not directly comparable; supplies the zero-dimensional limit of the escape problem.",
+   "related_ids": [
+    "s11-dec-quantum-vs-classical-open-chaotic",
+    "s11-rmt-resonance-widths-anderson"
+   ],
+   "keywords": [
+    "effective Hamiltonian",
+    "resonance widths"
+   ]
+  },
+  {
+   "id": "s11-rmt-resonance-widths-anderson",
+   "name": "Resonance widths and delay times in 1D/higher-d Anderson models (open, localised and critical)",
+   "aliases": [],
+   "family": "random-matrix",
+   "summary": "Open Anderson models are studied through the non-Hermitian effective Hamiltonian or scattering matrix: for 1D with one open channel the phase and delay-time distributions are derived exactly (Ossipov-Kottos-Geisel; Titov-Fyodorov), and for d>=2 the resonance width distribution displays power-law tails (Kottos 2005; Weiss-Mendez-Bermudez-Kottos 2006). Skipetrov-van Tiggelen compute dynamics of localisation in open 3D media (time-dependent decay of transmitted/leaked energy with localisation-induced slowing).",
+   "computes": "distribution of resonance widths P(Gamma), delay-time distribution, long-time decay of leaked intensity",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D, quasi-1D and d>=2 Anderson models with absorbing / open boundary",
+   "rigor": "numerical-statistical",
+   "error_control": "Analytic exact in 1D (supersymmetry/transfer matrix); numerical in d>=2; no rigorous bound.",
+   "cost": "diagonalisation of non-Hermitian matrices, cost N^3",
+   "limitations": "The relation to disorder-averaged decay is via a sum over resonances; for 2D/3D no analytic control.",
+   "refs": [
+    {
+     "authors": "V. Ossipov, T. Kottos, T. Geisel",
+     "title": "Statistical properties of phases and delay times of the one-dimensional Anderson model with one open channel",
+     "venue": "Phys. Rev. B 61, 11411",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.61.11411",
+     "url": "",
+     "verified": true,
+     "note": "1D open Anderson, exact"
+    },
+    {
+     "authors": "M. Titov, Y. V. Fyodorov",
+     "title": "Time-delay correlations and resonances in one-dimensional disordered systems",
+     "venue": "Phys. Rev. B 61, R2444",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.61.R2444",
+     "url": "",
+     "verified": true,
+     "note": "time-delay correlations in 1D disordered systems"
+    },
+    {
+     "authors": "T. Kottos",
+     "title": "Statistics of resonances and delay times in random media: beyond random matrix theory",
+     "venue": "J. Phys. A 38, 10761",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1088/0305-4470/38/49/018",
+     "url": "",
+     "verified": true,
+     "note": "review of resonance statistics beyond RMT"
+    },
+    {
+     "authors": "M. Weiss, J. A. Méndez-Bermúdez, T. Kottos",
+     "title": "Resonance width distribution for high-dimensional random media",
+     "venue": "Phys. Rev. B 73, 045103",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevB.73.045103",
+     "url": "",
+     "verified": true,
+     "note": "high-dimensional resonance width distribution"
+    },
+    {
+     "authors": "S. E. Skipetrov, B. A. van Tiggelen",
+     "title": "Dynamics of Anderson localization in open 3D media",
+     "venue": "Phys. Rev. Lett. 96, 043902",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.96.043902",
+     "url": "",
+     "verified": true,
+     "note": "dynamics of localisation in open 3D media"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest literature to escape from a localised/diffusive region with numerical statistics; no theorem for 2D lattice.",
+   "related_ids": [
+    "s11-rmt-open-system-effective-hamiltonian"
+   ],
+   "keywords": [
+    "resonance widths",
+    "delay times",
+    "open Anderson"
+   ]
+  },
+  {
+   "id": "s11-exp-time-resolved-transmission-ultrasound-microwaves",
+   "name": "Time-resolved transmission experiments for classical waves (microwaves, ultrasound, light) as benchmarks for diffusion vs localisation",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "Pulse transmission through a disordered slab measures the average (over realisations) energy escape rate; breakdown of diffusion (Chabanov-Zhang-Genack 2003, Zhang et al 1999 ballistic-to-diffusive transition, Hu et al 2008 for ultrasound 3D, Storzer et al 2006 for light). Later reinterpretations show absorption/fluorescence artefacts (Sperling et al 2013, 2016). Effective test-bed for the escape problem of the classical wave equation.",
+   "computes": "averaged transmitted/leaked intensity vs time (boundary-flux escape)",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "microwave slabs, ultrasound networks, optical samples",
+   "rigor": "experiment",
+   "error_control": "Experimental uncertainties; theory-experiment agreement via self-consistent theory and diffusion with extrapolated boundary conditions; no controlled error bound.",
+   "cost": "n/a",
+   "limitations": "Absorption must be separated from leakage; sample-to-sample averaging.",
+   "refs": [
+    {
+     "authors": "A. A. Chabanov, Z. Q. Zhang, A. Z. Genack",
+     "title": "Breakdown of diffusion in dynamics of extended waves in mesoscopic media",
+     "venue": "Phys. Rev. Lett. 90, 203903",
+     "year": 2003,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.90.203903",
+     "url": "",
+     "verified": true,
+     "note": "dynamics breakdown of diffusion"
+    },
+    {
+     "authors": "Z. Q. Zhang, I. P. Jones, H. P. Schriemer, J. H. Page, D. A. Weitz, P. Sheng",
+     "title": "Wave transport in random media: The ballistic to diffusive transition",
+     "venue": "Phys. Rev. E 60, 4843",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevE.60.4843",
+     "url": "",
+     "verified": true,
+     "note": "ballistic to diffusive transition"
+    },
+    {
+     "authors": "H. Hu, A. Strybulevych, J. H. Page, S. E. Skipetrov, B. A. van Tiggelen",
+     "title": "Localization of ultrasound in a three-dimensional elastic network",
+     "venue": "Nature Phys. 4, 945",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1038/nphys1101",
+     "url": "",
+     "verified": true,
+     "note": "ultrasound localisation 3D"
+    },
+    {
+     "authors": "M. Störzer, P. Gross, C. M. Aegerter, G. Maret",
+     "title": "Observation of the critical regime near Anderson localization of light",
+     "venue": "Phys. Rev. Lett. 96, 063904",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.96.063904",
+     "url": "",
+     "verified": true,
+     "note": "critical regime near Anderson localisation of light"
+    },
+    {
+     "authors": "T. Sperling, W. Bührer, C. M. Aegerter, G. Maret",
+     "title": "Direct determination of the transition to localization of light in three dimensions",
+     "venue": "Nature Photon. 7, 48",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1038/nphoton.2012.313",
+     "url": "",
+     "verified": true,
+     "note": "direct determination of localisation transition"
+    },
+    {
+     "authors": "T. Sperling, L. Schertel, M. Ackermann, G. J. Aubry, C. M. Aegerter, G. Maret",
+     "title": "Can 3D light localization be reached in 'white paint'?",
+     "venue": "New J. Phys. 18, 013039",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/18/1/013039",
+     "url": "",
+     "verified": true,
+     "note": "reinterpretation / critique for white paint"
+    }
+   ],
+   "relevance_to_escape_problem": "Benchmarks of time-dependent escape for classical waves.",
+   "related_ids": [
+    "s11-rad-transfer-diffusion-approx"
+   ],
+   "keywords": [
+    "time-resolved transmission",
+    "ultrasound",
+    "microwave"
+   ]
+  },
+  {
+   "id": "s11-rad-transfer-diffusion-approx",
+   "name": "Radiative transfer equation and diffusion approximation derived from wave equations",
+   "aliases": [
+    "linear Boltzmann"
+   ],
+   "family": "kinetic-limits",
+   "summary": "The averaged energy density of classical waves in random media satisfies a radiative transfer (linear Boltzmann) equation, derived by Wigner transform and multiple-scale methods (Ryzhik-Papanicolaou-Keller 1996); at long times / large scale a diffusion equation with extrapolated boundary conditions. van Rossum-Nieuwenhuizen RMP and Lagendijk-van Tiggelen Phys. Rep. review the diagrammatic route. Sheng's textbook gives the standard treatment.",
+   "computes": "averaged intensity/energy density; ladder (diffuson) sum",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "classical waves, Schroedinger, lattice with weak disorder",
+   "rigor": "controlled-expansion",
+   "error_control": "Formal derivation with rigorous versions (Erdos-Yau, Spohn) in the Schroedinger case; error bounds known to the order lambda^{-2-kappa} in rigorous works (see kinetic-limits sector), not in these physics refs.",
+   "cost": "analytic/numerical solution of transport equation",
+   "limitations": "Fails for strong localisation; boundary conditions (extrapolation length) uncontrolled approximations.",
+   "refs": [
+    {
+     "authors": "L. Ryzhik, G. Papanicolaou, J. B. Keller",
+     "title": "Transport equations for elastic and other waves in random media",
+     "venue": "Wave Motion 24, 327",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1016/S0165-2125(96)00021-2",
+     "url": "",
+     "verified": true,
+     "note": "derivation of transport equations from wave equations"
+    },
+    {
+     "authors": "M. C. W. van Rossum, Th. M. Nieuwenhuizen",
+     "title": "Multiple scattering of classical waves: microscopy, mesoscopy and diffusion",
+     "venue": "Rev. Mod. Phys. 71, 313",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/RevModPhys.71.313",
+     "url": "",
+     "verified": true,
+     "note": "review RMP"
+    },
+    {
+     "authors": "A. Lagendijk, B. A. van Tiggelen",
+     "title": "Resonant multiple scattering of light",
+     "venue": "Phys. Rep. 270, 143",
+     "year": 1996,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(95)00065-8",
+     "url": "",
+     "verified": true,
+     "note": "Phys. Rep. resonant multiple scattering"
+    }
+   ],
+   "relevance_to_escape_problem": "Classical escape from a box in weak disorder: diffusion with absorbing boundary, leading order.",
+   "related_ids": [
+    "s11-kin-cooperon-return-probability",
+    "s11-exp-time-resolved-transmission-ultrasound-microwaves"
+   ],
+   "keywords": [
+    "radiative transfer",
+    "diffusion",
+    "extrapolation length"
+   ]
+  },
+  {
+   "id": "s11-kin-cooperon-return-probability",
+   "name": "Coherent backscattering and Cooperon contributions to time-dependent return probability",
+   "aliases": [],
+   "family": "perturbative-diagrammatic",
+   "summary": "Coherent backscattering (enhancement factor 2 in the backscattering direction) arises from interference of time-reversed paths (Wolf-Maret, van Albada-Lagendijk, Akkermans-Wolf-Maynard). In the time domain, the maximally crossed diagram yields a correction to return probability that grows in time and in the 2D case diverges logarithmically; used to build self-consistent theory.",
+   "computes": "averaged return probability correction, momentum-space backscattering cone",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "classical waves and matter waves",
+   "rigor": "controlled-expansion",
+   "error_control": "One-loop correction; no bound on remainder.",
+   "cost": "analytic",
+   "limitations": "Weak disorder; divergence in 2D at long time requires self-consistent resummation.",
+   "refs": [
+    {
+     "authors": "P.-E. Wolf, G. Maret",
+     "title": "Weak localization and coherent backscattering of photons in disordered media",
+     "venue": "Phys. Rev. Lett. 55, 2696",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.55.2696",
+     "url": "",
+     "verified": true,
+     "note": "coherent backscattering photons"
+    },
+    {
+     "authors": "M. P. van Albada, A. Lagendijk",
+     "title": "Observation of weak localization of light in a random medium",
+     "venue": "Phys. Rev. Lett. 55, 2692",
+     "year": 1985,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.55.2692",
+     "url": "",
+     "verified": true,
+     "note": "observation of weak localisation of light"
+    },
+    {
+     "authors": "E. Akkermans, P. E. Wolf, R. Maynard",
+     "title": "Coherent backscattering of light by disordered media: analysis of the peak line shape",
+     "venue": "Phys. Rev. Lett. 56, 1471",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.56.1471",
+     "url": "",
+     "verified": true,
+     "note": "peak line shape analysis"
+    }
+   ],
+   "relevance_to_escape_problem": "Leading quantum correction to diffusive escape in 2D box problem.",
+   "related_ids": [
+    "s11-sc-weak-localisation-trajectories",
+    "s11-rad-transfer-diffusion-approx",
+    "s11-cfs-forward-scattering-peak"
+   ],
+   "keywords": [
+    "Cooperon",
+    "coherent backscattering"
+   ]
+  },
+  {
+   "id": "s11-cfs-forward-scattering-peak",
+   "name": "Coherent forward scattering (CFS) peak as a time-domain signature of localisation",
+   "aliases": [],
+   "family": "other",
+   "summary": "After a quench in disorder the momentum distribution of an initial plane-wave state develops a coherent backscattering peak at -k0 (weak localisation) and, once localisation sets in, a peak at +k0 (CFS) whose contrast builds up on time scales of the Heisenberg time (see refs); Karpiuk et al 2012, Micklitz-Mueller-Altland 2014 (sigma-model derivation), Ghosh et al. 2014 (2D CFS) and Ghosh et al. 2015 (CBS and the Anderson transition), kicked-rotor experiments of Hainaut et al. 2017/2018, Martinez et al. 2021, 2023 (critical, multifractal).",
+   "computes": "disorder-averaged momentum distribution n(k,t) after a quench",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "1D, 2D, 3D, kicked rotor, critical",
+   "rigor": "controlled-expansion",
+   "error_control": "Micklitz et al. use nonlinear sigma model for averaged distribution with controlled perturbation in 1/g; numerically validated; Martinez et al. relate CFS to multifractality. No bound vs exact.",
+   "cost": "numerics: exact diagonalisation / evolution averaged over realisations",
+   "limitations": "Requires energy-resolved initial states; weak coupling in sigma-model.",
+   "refs": [
+    {
+     "authors": "T. Karpiuk, N. Cherroret, K. L. Lee, B. Grémaud, C. A. Müller, C. Miniatura",
+     "title": "Coherent forward scattering peak induced by Anderson localization",
+     "venue": "Phys. Rev. Lett. 109, 190601",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.109.190601",
+     "url": "",
+     "verified": true,
+     "note": "original CFS prediction"
+    },
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Strong Anderson localization in cold atom quantum quenches",
+     "venue": "Phys. Rev. Lett. 112, 110602",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.112.110602",
+     "url": "",
+     "verified": true,
+     "note": "sigma-model derivation, cold atoms"
+    },
+    {
+     "authors": "S. Ghosh, N. Cherroret, B. Grémaud, C. Miniatura, D. Delande",
+     "title": "Coherent forward scattering in two-dimensional disordered systems",
+     "venue": "Phys. Rev. A 90, 063602",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevA.90.063602",
+     "url": "",
+     "verified": true,
+     "note": "CFS in 2D"
+    },
+    {
+     "authors": "S. Ghosh, D. Delande, C. Miniatura, N. Cherroret",
+     "title": "Coherent backscattering reveals the Anderson transition",
+     "venue": "Phys. Rev. Lett. 115, 200602",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.115.200602",
+     "url": "",
+     "verified": true,
+     "note": "CBS as a probe of the transition"
+    },
+    {
+     "authors": "C. Hainaut et al.",
+     "title": "Return to the origin as a probe of atomic phase coherence",
+     "venue": "Phys. Rev. Lett. 118, 184101",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.118.184101",
+     "url": "",
+     "verified": true,
+     "note": "kicked-rotor experiment on return to origin"
+    },
+    {
+     "authors": "C. Hainaut et al.",
+     "title": "Controlling symmetry and localization with an artificial gauge field in a disordered quantum system",
+     "venue": "Nat. Commun. 9, 1382",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "10.1038/s41467-018-03481-9",
+     "url": "",
+     "verified": true,
+     "note": "kicked-rotor with artificial gauge field; related experiment"
+    },
+    {
+     "authors": "M. Martinez, G. Lemarié, B. Georgeot, C. Miniatura, O. Giraud",
+     "title": "Coherent forward scattering peak and multifractality",
+     "venue": "Phys. Rev. Research 3, L032044",
+     "year": 2021,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevResearch.3.L032044",
+     "url": "",
+     "verified": true,
+     "note": "CFS and multifractality"
+    },
+    {
+     "authors": "M. Martinez, G. Lemarié, B. Georgeot, C. Miniatura, O. Giraud",
+     "title": "Coherent forward scattering as a robust probe of multifractality in critical disordered media",
+     "venue": "SciPost Phys. 14, 057",
+     "year": 2023,
+     "arxiv": "",
+     "doi": "10.21468/SciPostPhys.14.3.057",
+     "url": "",
+     "verified": true,
+     "note": "CFS probe of multifractality at criticality"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides time-domain averaged observables n(k,t) for 2D Anderson; escape problem requires real-space density, but methods overlap.",
+   "related_ids": [
+    "s11-cfs-coherent-backscattering-momentum-quench",
+    "s11-spectral-function-energy-resolved"
+   ],
+   "keywords": [
+    "CFS",
+    "momentum distribution",
+    "quench",
+    "sigma model"
+   ]
+  },
+  {
+   "id": "s11-cfs-coherent-backscattering-momentum-quench",
+   "name": "Momentum-space dynamics after a quench in disorder (coherent backscattering of matter waves)",
+   "aliases": [],
+   "family": "other",
+   "summary": "The time-dependent momentum distribution after switching on disorder is computed with diagrammatic (diffuson+Cooperon) techniques and compared with experiments on cold atoms (Cherroret et al. 2012; Jendrzejewski et al. 2012 for the experiment; Scoquart et al. 2020 for weakly interacting Bose gas in momentum space).",
+   "computes": "averaged momentum distribution at time t",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "cold atoms in speckle potentials",
+   "rigor": "controlled-expansion",
+   "error_control": "Ladder-Cooperon series valid for kl>>1; numerical simulation of GPE compare. No rigorous error.",
+   "cost": "analytic + numerical averaging",
+   "limitations": "Interaction and finite-time effects need numerics.",
+   "refs": [
+    {
+     "authors": "N. Cherroret, T. Karpiuk, C. A. Müller, B. Grémaud, C. Miniatura",
+     "title": "Coherent backscattering of ultracold matter waves: Momentum space signatures",
+     "venue": "Phys. Rev. A 85, 011604(R)",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevA.85.011604",
+     "url": "",
+     "verified": true,
+     "note": "momentum-space signatures of CBS"
+    },
+    {
+     "authors": "F. Jendrzejewski et al.",
+     "title": "Coherent backscattering of ultracold atoms",
+     "venue": "Phys. Rev. Lett. 109, 195302",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.109.195302",
+     "url": "",
+     "verified": true,
+     "note": "experiment: CBS of ultracold atoms"
+    },
+    {
+     "authors": "T. Scoquart, J. R. Seaward, S. Jalal, C. A. Müller, D. Delande, N. Cherroret",
+     "title": "Quench dynamics of a weakly interacting disordered Bose gas in momentum space",
+     "venue": "Phys. Rev. Research 2, 033349",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevResearch.2.033349",
+     "url": "",
+     "verified": true,
+     "note": "quench dynamics of weakly interacting Bose gas"
+    }
+   ],
+   "relevance_to_escape_problem": "Closest tested diagrammatic dynamics for time-dependent averaged density in disorder.",
+   "related_ids": [
+    "s11-cfs-forward-scattering-peak"
+   ],
+   "keywords": [
+    "momentum space",
+    "quench",
+    "CBS"
+   ]
+  },
+  {
+   "id": "s11-expansion-bec-theory",
+   "name": "Expansion of a BEC/wave packet in disorder: theoretical treatments (Shapiro, Skipetrov et al., Kuhn et al.)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Density profile n(r,t) during expansion in speckle potential is modelled by: (i) Shapiro 2007 and Skipetrov et al. 2008 using self-consistent theory of localisation with a time-dependent diffusion coefficient D(t); (ii) numerical solution of Schroedinger / GPE averaged over speckle realisations (Kuhn et al. 2005, 2007); (iii) Miniatura et al. 2009 for 2D quantum diffusion. These provide the benchmark for energy-resolved comparisons with Billy et al., Kondov et al., Jendrzejewski et al., Semeghini et al.",
+   "computes": "averaged density profile and localisation length",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "cold atoms in speckle, 1D-3D",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical agreement with exact simulations for typical parameters, quantified by direct comparison of profiles; no analytic error bounds.",
+   "cost": "time-dependent numerics, N^d x realisations",
+   "limitations": "Interaction effects (GPE) and energy distribution of initial state.",
+   "refs": [
+    {
+     "authors": "B. Shapiro",
+     "title": "Expansion of a Bose-Einstein condensate in the presence of disorder",
+     "venue": "Phys. Rev. Lett. 99, 060602",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.99.060602",
+     "url": "",
+     "verified": true,
+     "note": "expansion of BEC with disorder, self-consistent theory"
+    },
+    {
+     "authors": "S. E. Skipetrov, A. Minguzzi, B. A. van Tiggelen, B. Shapiro",
+     "title": "Anderson localization of a Bose-Einstein condensate in a 3D random potential",
+     "venue": "Phys. Rev. Lett. 100, 165301",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.100.165301",
+     "url": "",
+     "verified": true,
+     "note": "3D BEC localisation"
+    },
+    {
+     "authors": "R. C. Kuhn, C. Miniatura, D. Delande, O. Sigwarth, C. A. Müller",
+     "title": "Localization of matter waves in two-dimensional disordered optical potentials",
+     "venue": "Phys. Rev. Lett. 95, 250403",
+     "year": 2005,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.95.250403",
+     "url": "",
+     "verified": true,
+     "note": "2D speckle localisation numerics"
+    },
+    {
+     "authors": "R. C. Kuhn, O. Sigwarth, C. Miniatura, D. Delande, C. A. Müller",
+     "title": "Coherent matter wave transport in speckle potentials",
+     "venue": "New J. Phys. 9, 161",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/9/6/161",
+     "url": "",
+     "verified": true,
+     "note": "coherent matter wave transport in speckle"
+    },
+    {
+     "authors": "C. Miniatura, R. C. Kuhn, D. Delande, C. A. Müller",
+     "title": "Quantum diffusion of matter waves in 2D speckle potentials",
+     "venue": "Eur. Phys. J. B 68, 353",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1140/epjb/e2008-00463-7",
+     "url": "",
+     "verified": true,
+     "note": "quantum diffusion 2D speckle"
+    }
+   ],
+   "relevance_to_escape_problem": "Direct analogue: averaged density expansion; the escape from a box is the dual question.",
+   "related_ids": [
+    "s11-spectral-function-energy-resolved",
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "BEC expansion",
+    "speckle",
+    "self-consistent theory"
+   ]
+  },
+  {
+   "id": "s11-spectral-function-energy-resolved",
+   "name": "Energy-resolved (spectral function) approach: P(r,t) = integral dE A(E) P_E(r,t)",
+   "aliases": [],
+   "family": "spectral-numerics",
+   "summary": "The averaged density for a given initial state is decomposed into energy components using the disorder-averaged spectral function A(k,E) (computed semiclassically, Trappe-Delande-Mueller; Prat-Cherroret-Delande; measured by Volchkov et al.), each with its own localisation length or diffusion coefficient; mobility edge in speckle (Pasek-Orso-Delande 2017). Recently Banon et al. 2026 extended to self-consistent theory with experimental initial-state energy distributions.",
+   "computes": "averaged density profile as spectral integral of energy-resolved dynamics",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "speckle potentials in 3D (and 2D)",
+   "rigor": "controlled-expansion",
+   "error_control": "Semiclassical spectral function controlled in the parameter (k l)^{-1}; compared with exact numerics showing deviations at low energy; no rigorous bound. Banon et al. validate against ab initio numerics.",
+   "cost": "moderate",
+   "limitations": "Needs accurate energy-dependent mobility edge and D(E).",
+   "refs": [
+    {
+     "authors": "M. I. Trappe, D. Delande, C. A. Müller",
+     "title": "Semiclassical spectral function for matter waves in random potentials",
+     "venue": "J. Phys. A 48, 245102",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1088/1751-8113/48/24/245102",
+     "url": "",
+     "verified": true,
+     "note": "semiclassical spectral function"
+    },
+    {
+     "authors": "T. Prat, N. Cherroret, D. Delande",
+     "title": "Semiclassical spectral function and density of states in speckle potentials",
+     "venue": "Phys. Rev. A 94, 022114",
+     "year": 2016,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevA.94.022114",
+     "url": "",
+     "verified": true,
+     "note": "semiclassical DOS in speckle"
+    },
+    {
+     "authors": "M. Pasek, G. Orso, D. Delande",
+     "title": "Anderson localization of ultracold atoms: Where is the mobility edge?",
+     "venue": "Phys. Rev. Lett. 118, 170403",
+     "year": 2017,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.118.170403",
+     "url": "",
+     "verified": true,
+     "note": "mobility edge"
+    },
+    {
+     "authors": "V. V. Volchkov et al.",
+     "title": "Measurement of spectral functions of ultracold atoms in disordered potentials",
+     "venue": "Phys. Rev. Lett. 120, 060404",
+     "year": 2018,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.120.060404",
+     "url": "",
+     "verified": true,
+     "note": "measured spectral functions"
+    },
+    {
+     "authors": "J.-P. Banon et al.",
+     "title": "Energy-resolved transport of ultracold atoms across the Anderson transition: theory and experiment",
+     "venue": "New J. Phys. (2026); arXiv:2602.22063",
+     "year": 2026,
+     "arxiv": "2602.22063",
+     "doi": "",
+     "url": "https://arxiv.org/abs/2602.22063",
+     "verified": true,
+     "note": "seen on arXiv abs page via fetch (title, authors); not a DOI verification"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides a template to compute averaged density dynamics from spectral data; not a bound.",
+   "related_ids": [
+    "s11-expansion-bec-theory",
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "spectral function",
+    "mobility edge",
+    "energy resolved"
+   ]
+  },
+  {
+   "id": "s11-sc-self-consistent-theory-matter-waves",
+   "name": "Self-consistent theory of localisation microscopic derivation for dynamics",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "The Vollhardt-Woelfle self-consistent theory is derived microscopically by Cherroret-Skipetrov (2008) and applied to dynamics (D(omega) and D(t)) for matter waves in speckle, giving profile and localisation length in qualitative agreement with numerics and experiments.",
+   "computes": "averaged intensity propagator / D(omega)",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "d=2,3 speckle, kicked rotor",
+   "rigor": "uncontrolled-approx",
+   "error_control": "None known; benchmarked against numerical exact results (Lopez et al.; Lemarie et al.) and experiments.",
+   "cost": "analytic",
+   "limitations": "Quantitative accuracy for critical exponent (d=3: nu=1 vs numerics 1.57).",
+   "refs": [
+    {
+     "authors": "N. Cherroret, S. E. Skipetrov",
+     "title": "Microscopic derivation of self-consistent equations of Anderson localization in a disordered medium",
+     "venue": "Phys. Rev. E 77, 046608",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevE.77.046608",
+     "url": "",
+     "verified": true,
+     "note": "microscopic derivation"
+    },
+    {
+     "authors": "G. Lemarié, H. Lignier, D. Delande, P. Szriftgiser, J. C. Garreau",
+     "title": "Critical state of the Anderson transition: between a metal and an insulator",
+     "venue": "Phys. Rev. Lett. 105, 090601",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.105.090601",
+     "url": "",
+     "verified": true,
+     "note": "critical state of the Anderson transition (kicked rotor)"
+    },
+    {
+     "authors": "M. Lopez, J.-F. Clément, P. Szriftgiser, J. C. Garreau, D. Delande",
+     "title": "Experimental test of universality of the Anderson transition",
+     "venue": "Phys. Rev. Lett. 108, 095701",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.108.095701",
+     "url": "",
+     "verified": true,
+     "note": "universality of the Anderson transition"
+    }
+   ],
+   "relevance_to_escape_problem": "Self-consistent approach gives dynamics but its accuracy is only benchmarked.",
+   "related_ids": [
+    "s11-expansion-bec-theory"
+   ],
+   "keywords": [
+    "self-consistent",
+    "Vollhardt-Woelfle"
+   ]
+  },
+  {
+   "id": "s11-exp-cold-atom-localisation",
+   "name": "Cold-atom and photonic Anderson-localisation experiments as benchmarks for averaged dynamics",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "Direct measurements of density profiles in disorder: Billy 2008 and Roati 2008 (1D), Robert-de-Saint-Vincent 2010 (2D diffusive), White 2020 (2D localisation), Kondov 2011, Jendrzejewski 2012, Semeghini 2015 (3D), kicked rotor Chabe 2008, Manai 2015; photonic lattices Schwartz 2007, Lahini 2008. Reviews: Sanchez-Palencia-Lewenstein 2010, Aspect-Inguscio 2009, Modugno 2010, Shapiro 2012, Segev et al. 2013.",
+   "computes": "averaged (over realisations/shots) density profile, localisation length, mobility edge",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "cold atoms, photonic",
+   "rigor": "experiment",
+   "error_control": "Experimental error bars only; interpretation disputes (e.g. Mueller-Shapiro comment 2014 on 3D localisation).",
+   "cost": "n/a",
+   "limitations": "Interactions, finite temperature, energy distribution.",
+   "refs": [
+    {
+     "authors": "J. Billy et al.",
+     "title": "Direct observation of Anderson localization of matter waves in a controlled disorder",
+     "venue": "Nature 453, 891",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1038/nature07000",
+     "url": "",
+     "verified": true,
+     "note": "1D"
+    },
+    {
+     "authors": "G. Roati et al.",
+     "title": "Anderson localization of a non-interacting Bose-Einstein condensate",
+     "venue": "Nature 453, 895",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1142/9789814273008_0019 (Crossref hit is a reprint/proceedings version, 2009; Nature 453, 895 itself not DOI-checked)",
+     "url": "",
+     "verified": false,
+     "note": "1D (Nature citation from memory; only a reprint record seen)"
+    },
+    {
+     "authors": "M. Robert-de-Saint-Vincent et al.",
+     "title": "Anisotropic 2D diffusive expansion of ultracold atoms in a disordered potential",
+     "venue": "Phys. Rev. Lett. 104, 220602",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.104.220602",
+     "url": "",
+     "verified": true,
+     "note": "2D diffusive"
+    },
+    {
+     "authors": "D. H. White et al.",
+     "title": "Observation of two-dimensional Anderson localisation of ultracold atoms",
+     "venue": "Nat. Commun. 11, 4942",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1038/s41467-020-18652-w",
+     "url": "",
+     "verified": true,
+     "note": "2D localisation"
+    },
+    {
+     "authors": "S. S. Kondov, W. R. McGehee, J. J. Zirbel, B. DeMarco",
+     "title": "Three-dimensional Anderson localization of ultracold matter",
+     "venue": "Science 334, 66",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1126/science.1209019",
+     "url": "",
+     "verified": true,
+     "note": "3D localisation"
+    },
+    {
+     "authors": "F. Jendrzejewski et al.",
+     "title": "Three-dimensional localization of ultracold atoms in an optical disordered potential",
+     "venue": "Nature Phys. 8, 398",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1038/nphys2256",
+     "url": "",
+     "verified": true,
+     "note": "3D"
+    },
+    {
+     "authors": "G. Semeghini et al.",
+     "title": "Measurement of the mobility edge for 3D Anderson localization",
+     "venue": "Nature Phys. 11, 554",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1038/nphys3339",
+     "url": "",
+     "verified": true,
+     "note": "mobility edge"
+    },
+    {
+     "authors": "T. Schwartz, G. Bartal, S. Fishman, M. Segev",
+     "title": "Transport and Anderson localization in disordered two-dimensional photonic lattices",
+     "venue": "Nature 446, 52",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1038/nature05623",
+     "url": "",
+     "verified": true,
+     "note": "photonic 2D"
+    },
+    {
+     "authors": "Y. Lahini et al.",
+     "title": "Anderson localization and nonlinearity in one-dimensional disordered photonic lattices",
+     "venue": "Phys. Rev. Lett. 100, 013906",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.100.013906",
+     "url": "",
+     "verified": true,
+     "note": "photonic 1D"
+    },
+    {
+     "authors": "J. Chabé et al.",
+     "title": "Experimental observation of the Anderson metal-insulator transition with atomic matter waves",
+     "venue": "Phys. Rev. Lett. 101, 255702",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.101.255702",
+     "url": "",
+     "verified": true,
+     "note": "kicked rotor"
+    },
+    {
+     "authors": "I. Manai et al.",
+     "title": "Experimental observation of two-dimensional Anderson localization with the atomic kicked rotor",
+     "venue": "Phys. Rev. Lett. 115, 240603",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.115.240603",
+     "url": "",
+     "verified": true,
+     "note": "2D kicked rotor"
+    },
+    {
+     "authors": "L. Sanchez-Palencia, M. Lewenstein",
+     "title": "Disordered quantum gases under control",
+     "venue": "Nature Phys. 6, 87",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1038/nphys1507",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "A. Aspect, M. Inguscio",
+     "title": "Anderson localization of ultracold atoms",
+     "venue": "Physics Today 62(8), 30",
+     "year": 2009,
+     "arxiv": "",
+     "doi": "10.1063/1.3206092",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "G. Modugno",
+     "title": "Anderson localization in Bose-Einstein condensates",
+     "venue": "Rep. Prog. Phys. 73, 102401",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1088/0034-4885/73/10/102401",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "B. Shapiro",
+     "title": "Cold atoms in the presence of disorder",
+     "venue": "J. Phys. A 45, 143001",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1088/1751-8113/45/14/143001",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "M. Segev, Y. Silberberg, D. N. Christodoulides",
+     "title": "Anderson localization of light",
+     "venue": "Nature Photon. 7, 197",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1038/nphoton.2013.30",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "C. A. Müller, B. Shapiro",
+     "title": "Comment on 'Three-dimensional Anderson localization in variable scale disorder'",
+     "venue": "Phys. Rev. Lett. 113, 099601",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.113.099601",
+     "url": "",
+     "verified": true,
+     "note": "comment"
+    }
+   ],
+   "relevance_to_escape_problem": "Benchmarks, not methods.",
+   "related_ids": [
+    "s11-expansion-bec-theory"
+   ],
+   "keywords": [
+    "experiments",
+    "cold atoms",
+    "photonics"
+   ]
+  },
+  {
+   "id": "s11-exp-quantum-walks-disorder",
+   "name": "Quantum-walk experiments with static disorder",
+   "aliases": [],
+   "family": "experiment",
+   "summary": "Photonic and cold-atom quantum walks with static spatial or temporal disorder (Schreiber 2011; Crespi 2013) realise disorder-averaged dynamics and the crossover from ballistic spread to localisation.",
+   "computes": "average spreading, localisation",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "discrete-time quantum walks",
+   "rigor": "experiment",
+   "error_control": "Experimental error bars.",
+   "cost": "n/a",
+   "limitations": "Small system sizes.",
+   "refs": [
+    {
+     "authors": "A. Schreiber et al.",
+     "title": "Decoherence and disorder in quantum walks: from ballistic spread to localization",
+     "venue": "Phys. Rev. Lett. 106, 180403",
+     "year": 2011,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.106.180403",
+     "url": "",
+     "verified": true,
+     "note": "decoherence and disorder in quantum walks"
+    },
+    {
+     "authors": "A. Crespi et al.",
+     "title": "Anderson localization of entangled photons in an integrated quantum walk",
+     "venue": "Nature Photon. 7, 322",
+     "year": 2013,
+     "arxiv": "",
+     "doi": "10.1038/nphoton.2013.26",
+     "url": "",
+     "verified": true,
+     "note": "integrated photonic quantum walk"
+    }
+   ],
+   "relevance_to_escape_problem": "Lattice benchmarks, 1D.",
+   "related_ids": [
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "quantum walk"
+   ]
+  },
+  {
+   "id": "s11-para-schroedinger-analogy",
+   "name": "Paraxial-Schroedinger analogy for transverse localisation",
+   "aliases": [],
+   "family": "other",
+   "summary": "The paraxial wave equation in a transversely disordered medium maps to the time-dependent Schroedinger equation with propagation distance as time, so optical experiments give disorder-averaged 'dynamics'. De Raedt-Lagendijk-de Vries 1989 numerics; Schwartz et al. 2007 experiment.",
+   "computes": "averaged beam profile vs propagation length",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "photonic",
+   "rigor": "experiment",
+   "error_control": "none",
+   "cost": "n/a",
+   "limitations": "Nonlinearity, finite sample.",
+   "refs": [
+    {
+     "authors": "H. De Raedt, A. Lagendijk, P. de Vries",
+     "title": "Transverse localization of light",
+     "venue": "Phys. Rev. Lett. 62, 47",
+     "year": 1989,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.62.47",
+     "url": "",
+     "verified": true,
+     "note": "transverse localisation"
+    },
+    {
+     "authors": "T. Schwartz, G. Bartal, S. Fishman, M. Segev",
+     "title": "Transport and Anderson localization in disordered two-dimensional photonic lattices",
+     "venue": "Nature 446, 52",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1038/nature05623",
+     "url": "",
+     "verified": true,
+     "note": "experiment"
+    }
+   ],
+   "relevance_to_escape_problem": "Optical experiment for 2D lattice with static disorder.",
+   "related_ids": [
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "paraxial",
+    "transverse localisation"
+   ]
+  },
+  {
+   "id": "s11-contrast-time-dependent-disorder",
+   "name": "Time-dependent disorder: hyper-transport and stochastic acceleration (contrast case)",
+   "aliases": [],
+   "family": "other",
+   "summary": "For time-dependent random potentials the averaged dynamics accelerates (Golubovic-Feng-Zeng; Levi et al. hyper-transport; Arvedson et al.), which is a distinct regime from static disorder and is used as a contrast.",
+   "computes": "mean-square displacement scaling",
+   "time_domain": "direct",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "classical / quantum with time-dependent potential",
+   "rigor": "controlled-expansion",
+   "error_control": "Exact solution in Gaussian white-noise-in-time limit (no memory).",
+   "cost": "analytic",
+   "limitations": "Not static disorder.",
+   "refs": [
+    {
+     "authors": "L. Golubović, S. Feng, F.-A. Zeng",
+     "title": "Classical and quantum superdiffusion in a time-dependent random potential",
+     "venue": "Phys. Rev. Lett. 67, 2115",
+     "year": 1991,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.67.2115",
+     "url": "",
+     "verified": true,
+     "note": "superdiffusion"
+    },
+    {
+     "authors": "L. Levi, Y. Krivolapov, S. Fishman, M. Segev",
+     "title": "Hyper-transport of light and stochastic acceleration by evolving disorder",
+     "venue": "Nature Phys. 8, 912",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1038/nphys2463",
+     "url": "",
+     "verified": true,
+     "note": "hyper-transport"
+    },
+    {
+     "authors": "E. Arvedson, B. Mehlig, M. Nilsson, K. Whittaker",
+     "title": "Staggered ladder spectra",
+     "venue": "Phys. Rev. Lett. 96, 030601",
+     "year": 2006,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.96.030601",
+     "url": "",
+     "verified": true,
+     "note": "staggered ladder spectra"
+    }
+   ],
+   "relevance_to_escape_problem": "Contrast only: static-disorder problem differs qualitatively.",
+   "related_ids": [
+    "s11-pi-exact-gaussian-average"
+   ],
+   "keywords": [
+    "time-dependent disorder"
+   ]
+  },
+  {
+   "id": "s11-diffusion-extrapolated-bc-escape",
+   "name": "Diffusion approximation with extrapolated boundary conditions for time-resolved escape of classical waves",
+   "aliases": [],
+   "family": "kinetic-limits",
+   "summary": "Escape of wave energy from a scattering sample is modelled by the diffusion equation with Robin/extrapolated-length boundary conditions (Milne problem); gives time-resolved transmission/reflection T(t), with decay time L^2/(pi^2 D). Used as baseline for time-of-flight experiments and for identifying deviations due to localisation (Zhang et al 1999; van Rossum-Nieuwenhuizen). Chandrasekhar's book (radiative transfer) is the classical source.",
+   "computes": "averaged escape flux / leaked intensity vs time",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "classical waves; Schroedinger lattice in weak disorder (leading order)",
+   "rigor": "controlled-expansion",
+   "error_control": "Accuracy of extrapolated boundary conditions is controlled in the ratio mean free path / sample size (Milne problem exact solution gives the extrapolation length 0.7104 l*); no error bound against the exact wave dynamics.",
+   "cost": "analytic",
+   "limitations": "Fails near localisation and when mean free path is comparable to the sample or box size.",
+   "refs": [
+    {
+     "authors": "M. C. W. van Rossum, Th. M. Nieuwenhuizen",
+     "title": "Multiple scattering of classical waves: microscopy, mesoscopy and diffusion",
+     "venue": "Rev. Mod. Phys. 71, 313",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/RevModPhys.71.313",
+     "url": "",
+     "verified": true,
+     "note": "diffusion with extrapolated boundaries"
+    },
+    {
+     "authors": "Z. Q. Zhang, I. P. Jones, H. P. Schriemer, J. H. Page, D. A. Weitz, P. Sheng",
+     "title": "Wave transport in random media: The ballistic to diffusive transition",
+     "venue": "Phys. Rev. E 60, 4843",
+     "year": 1999,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevE.60.4843",
+     "url": "",
+     "verified": true,
+     "note": "time-resolved transmission and ballistic-diffusive crossover"
+    },
+    {
+     "authors": "S. Chandrasekhar",
+     "title": "Radiative Transfer",
+     "venue": "Oxford (Clarendon Press) / Dover",
+     "year": 1950,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "textbook; cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Leading classical estimate of E[probability outside box] in the weak-disorder regime.",
+   "related_ids": [
+    "s11-rad-transfer-diffusion-approx",
+    "s11-exp-time-resolved-transmission-ultrasound-microwaves"
+   ],
+   "keywords": [
+    "Milne problem",
+    "extrapolation length",
+    "escape"
+   ]
+  },
+  {
+   "id": "s11-num-monte-carlo-realisation-average",
+   "name": "Direct numerical time evolution averaged over disorder realisations (Monte Carlo)",
+   "aliases": [],
+   "family": "stochastic-numerics-uq",
+   "summary": "Solve the single-particle Schroedinger (or GPE) equation for N_real independent samples and average observables. Standard in all the cold-atom theory papers (Kuhn et al. 2007; Skipetrov et al. 2008; Scoquart et al. 2020; Ghosh et al. 2014). Error is statistical ~ std/sqrt(N_real) and finite-size.",
+   "computes": "any averaged observable, incl. channel elements",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "any lattice / continuum",
+   "rigor": "numerical-statistical",
+   "error_control": "Standard Monte Carlo confidence interval for expectation of bounded observable (Hoeffding: |error| <= 2 sqrt(ln(2/delta)/(2 N)) with probability 1-delta for observable in [0,1]); self-averaging reduces variance with system size. Finite-size error vs infinite lattice controlled by Lieb-Robinson light cone, not by these refs.",
+   "cost": "O(N_real x cost of one time evolution); for 2D box problem cost ~ N_real x L^2 x t",
+   "limitations": "Slow 1/sqrt(N) convergence; rare regions at weak disorder.",
+   "refs": [
+    {
+     "authors": "R. C. Kuhn, O. Sigwarth, C. Miniatura, D. Delande, C. A. Müller",
+     "title": "Coherent matter wave transport in speckle potentials",
+     "venue": "New J. Phys. 9, 161",
+     "year": 2007,
+     "arxiv": "",
+     "doi": "10.1088/1367-2630/9/6/161",
+     "url": "",
+     "verified": true,
+     "note": "numerical averaging in speckle"
+    },
+    {
+     "authors": "S. E. Skipetrov, A. Minguzzi, B. A. van Tiggelen, B. Shapiro",
+     "title": "Anderson localization of a Bose-Einstein condensate in a 3D random potential",
+     "venue": "Phys. Rev. Lett. 100, 165301",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.100.165301",
+     "url": "",
+     "verified": true,
+     "note": "3D BEC numerics"
+    },
+    {
+     "authors": "T. Scoquart, J. R. Seaward, S. Jalal, C. A. Müller, D. Delande, N. Cherroret",
+     "title": "Quench dynamics of a weakly interacting disordered Bose gas in momentum space",
+     "venue": "Phys. Rev. Research 2, 033349",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevResearch.2.033349",
+     "url": "",
+     "verified": true,
+     "note": "numerics with disorder average"
+    }
+   ],
+   "relevance_to_escape_problem": "The reference ground-truth method for the 2D test problem; error is statistical and can be bounded.",
+   "related_ids": [
+    "s11-expansion-bec-theory"
+   ],
+   "keywords": [
+    "Monte Carlo",
+    "realisation average",
+    "Hoeffding"
+   ]
+  },
+  {
+   "id": "s11-map-kicked-rotor-anderson",
+   "name": "Mapping of the quantum kicked rotor onto Anderson models (experimental simulator)",
+   "aliases": [],
+   "family": "exactly-solvable",
+   "summary": "The quasi-periodically kicked rotor maps exactly to an Anderson-type tight-binding model in momentum space (Fishman-Grempel-Prange mapping), enabling experimental simulation of 1D, 2D and 3D Anderson dynamics including the metal-insulator transition (Chabe 2008; Lopez 2012; Lemarie 2010; Manai 2015). Disorder is pseudo-random in the momentum lattice; averages are over initial conditions.",
+   "computes": "time-dependent momentum distribution; critical exponents",
+   "time_domain": "direct",
+   "time_regime": [
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "atomic kicked rotor",
+   "rigor": "experiment",
+   "error_control": "Measurement uncertainties; the mapping is exact for the idealised model.",
+   "cost": "n/a",
+   "limitations": "Pseudo-random rather than truly random disorder; correlations.",
+   "refs": [
+    {
+     "authors": "J. Chabé et al.",
+     "title": "Experimental observation of the Anderson metal-insulator transition with atomic matter waves",
+     "venue": "Phys. Rev. Lett. 101, 255702",
+     "year": 2008,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.101.255702",
+     "url": "",
+     "verified": true,
+     "note": "observation of Anderson transition"
+    },
+    {
+     "authors": "M. Lopez, J.-F. Clément, P. Szriftgiser, J. C. Garreau, D. Delande",
+     "title": "Experimental test of universality of the Anderson transition",
+     "venue": "Phys. Rev. Lett. 108, 095701",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.108.095701",
+     "url": "",
+     "verified": true,
+     "note": "universality"
+    },
+    {
+     "authors": "G. Lemarié, H. Lignier, D. Delande, P. Szriftgiser, J. C. Garreau",
+     "title": "Critical state of the Anderson transition: between a metal and an insulator",
+     "venue": "Phys. Rev. Lett. 105, 090601",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.105.090601",
+     "url": "",
+     "verified": true,
+     "note": "critical state"
+    },
+    {
+     "authors": "I. Manai et al.",
+     "title": "Experimental observation of two-dimensional Anderson localization with the atomic kicked rotor",
+     "venue": "Phys. Rev. Lett. 115, 240603",
+     "year": 2015,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.115.240603",
+     "url": "",
+     "verified": true,
+     "note": "2D kicked rotor"
+    },
+    {
+     "authors": "S. Fishman, D. R. Grempel, R. E. Prange",
+     "title": "Chaos, quantum recurrences, and Anderson localization",
+     "venue": "Phys. Rev. Lett. 49, 509",
+     "year": 1982,
+     "arxiv": "",
+     "doi": "",
+     "url": "",
+     "verified": false,
+     "note": "cited from memory"
+    }
+   ],
+   "relevance_to_escape_problem": "Provides experimental time-domain data for Anderson dynamics.",
+   "related_ids": [
+    "s11-exp-cold-atom-localisation"
+   ],
+   "keywords": [
+    "kicked rotor",
+    "Fishman-Grempel-Prange"
+   ]
+  },
+  {
+   "id": "s11-field-sigma-model-dynamics",
+   "name": "Nonlinear sigma model / supersymmetric field theory for time-dependent averaged dynamics",
+   "aliases": [],
+   "family": "field-theory",
+   "summary": "Disorder average of products of retarded and advanced propagators is encoded in the (supersymmetric or replica) nonlinear sigma model; the diffusion propagator and Cooperon appear as soft modes. Used for time-domain momentum distribution after a quench (Micklitz-Mueller-Altland 2014) and reviewed by Mirlin (Phys. Rep. 2000).",
+   "computes": "averaged products G^R G^A, return probability, wavefunction statistics",
+   "time_domain": "via-frequency",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "quasi-1D, 2D, zero-dimensional dots",
+   "rigor": "controlled-expansion",
+   "error_control": "Perturbative in 1/g; exact in zero-dimensional limit (RMT); no remainder bounds. Rigorous status of supersymmetry method partial (see other sector).",
+   "cost": "analytic",
+   "limitations": "Weak disorder, no rigorous control at strong disorder.",
+   "refs": [
+    {
+     "authors": "T. Micklitz, C. A. Müller, A. Altland",
+     "title": "Strong Anderson localization in cold atom quantum quenches",
+     "venue": "Phys. Rev. Lett. 112, 110602",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.112.110602",
+     "url": "",
+     "verified": true,
+     "note": "time-domain application"
+    },
+    {
+     "authors": "A. D. Mirlin",
+     "title": "Statistics of energy levels and eigenfunctions in disordered systems",
+     "venue": "Phys. Rep. 326, 259",
+     "year": 2000,
+     "arxiv": "",
+     "doi": "10.1016/S0370-1573(99)00091-5",
+     "url": "",
+     "verified": true,
+     "note": "review"
+    },
+    {
+     "authors": "S. Chakravarty, A. Schmid",
+     "title": "Weak localization: the quasiclassical theory of electrons in a random potential",
+     "venue": "Phys. Rep. 140, 193",
+     "year": 1986,
+     "arxiv": "",
+     "doi": "10.1016/0370-1573(86)90027-X",
+     "url": "",
+     "verified": true,
+     "note": "quasiclassical comparison"
+    }
+   ],
+   "relevance_to_escape_problem": "Gives long-time return probability corrections in 2D box problem in weak disorder.",
+   "related_ids": [
+    "s11-kin-cooperon-return-probability",
+    "s11-cfs-forward-scattering-peak"
+   ],
+   "keywords": [
+    "sigma model",
+    "supersymmetry",
+    "Cooperon"
+   ]
+  },
+  {
+   "id": "s11-crit-multifractal-wavepacket-spreading",
+   "name": "Critical wave-packet spreading and multifractal scaling at the Anderson transition",
+   "aliases": [],
+   "family": "other",
+   "summary": "At the critical point the averaged mean-square displacement grows as t^{2/d} (diffusion exponent set by dimension) and the return probability decays as t^{-d_2/d} with multifractal exponent; confirmed numerically and in kicked-rotor experiments (Lemarie et al. 2010; Lopez et al. 2012; Martinez et al. 2021, 2023 via CFS).",
+   "computes": "scaling of averaged moments of dynamics",
+   "time_domain": "asymptotic-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "critical",
+   "systems": "3D Anderson, kicked rotor",
+   "rigor": "numerical-statistical",
+   "error_control": "Numerical finite-size scaling confidence intervals; scaling laws not rigorously proven.",
+   "cost": "numerics",
+   "limitations": "Not relevant to 2D (no transition without symmetry breaking).",
+   "refs": [
+    {
+     "authors": "G. Lemarié, H. Lignier, D. Delande, P. Szriftgiser, J. C. Garreau",
+     "title": "Critical state of the Anderson transition: between a metal and an insulator",
+     "venue": "Phys. Rev. Lett. 105, 090601",
+     "year": 2010,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.105.090601",
+     "url": "",
+     "verified": true,
+     "note": "critical state"
+    },
+    {
+     "authors": "M. Lopez, J.-F. Clément, P. Szriftgiser, J. C. Garreau, D. Delande",
+     "title": "Experimental test of universality of the Anderson transition",
+     "venue": "Phys. Rev. Lett. 108, 095701",
+     "year": 2012,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.108.095701",
+     "url": "",
+     "verified": true,
+     "note": "universality"
+    },
+    {
+     "authors": "M. Martinez, G. Lemarié, B. Georgeot, C. Miniatura, O. Giraud",
+     "title": "Coherent forward scattering as a robust probe of multifractality in critical disordered media",
+     "venue": "SciPost Phys. 14, 057",
+     "year": 2023,
+     "arxiv": "",
+     "doi": "10.21468/SciPostPhys.14.3.057",
+     "url": "",
+     "verified": true,
+     "note": "CFS and multifractality"
+    }
+   ],
+   "relevance_to_escape_problem": "Not for 2D orthogonal class; relevant for symmetry-class variants.",
+   "related_ids": [
+    "s11-cfs-forward-scattering-peak"
+   ],
+   "keywords": [
+    "critical",
+    "multifractal",
+    "scaling"
+   ]
+  },
+  {
+   "id": "s11-neg-point-scatterers-vector",
+   "name": "Absence of localisation for vector waves in point-scatterer ensembles (negative result)",
+   "aliases": [],
+   "family": "other",
+   "summary": "Skipetrov-Sokolov show that for dipole-coupled point scatterers random ensembles have no Anderson localisation of light (due to near-field longitudinal coupling), clarifying why some optical media do not localise; relevant as caution on analogies between scalar-wave models and photonic systems.",
+   "computes": "localisation of vector waves",
+   "time_domain": "static-only",
+   "time_regime": [
+    "long"
+   ],
+   "disorder_regime": "any",
+   "systems": "3D point-scatterer ensembles",
+   "rigor": "numerical-statistical",
+   "error_control": "numerics only",
+   "cost": "",
+   "limitations": "",
+   "refs": [
+    {
+     "authors": "S. E. Skipetrov, I. M. Sokolov",
+     "title": "Absence of Anderson localization of light in a random ensemble of point scatterers",
+     "venue": "Phys. Rev. Lett. 112, 023905",
+     "year": 2014,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevLett.112.023905",
+     "url": "",
+     "verified": true,
+     "note": "absence of localisation of light in point scatterers"
+    }
+   ],
+   "relevance_to_escape_problem": "Caution for classical-wave analogies.",
+   "related_ids": [
+    "s11-exp-time-resolved-transmission-ultrasound-microwaves"
+   ],
+   "keywords": [
+    "vector waves",
+    "negative result"
+   ]
+  },
+  {
+   "id": "s11-wigner-classical-field",
+   "name": "Classical-field (truncated Wigner / GPE) numerics for interacting disordered Bose gases",
+   "aliases": [],
+   "family": "other",
+   "summary": "Weakly interacting disordered Bose gas dynamics are simulated by classical-field (GPE) averaged over disorder and, for quantum fluctuations, truncated-Wigner sampling; Scoquart et al. use this to analyse momentum-space relaxation after a quench in disorder.",
+   "computes": "averaged densities / momentum distributions with interactions",
+   "time_domain": "direct",
+   "time_regime": [
+    "short",
+    "intermediate",
+    "long"
+   ],
+   "disorder_regime": "weak",
+   "systems": "weakly interacting bosons in speckle",
+   "rigor": "uncontrolled-approx",
+   "error_control": "Truncated Wigner is valid for large occupation numbers; error estimates not available generally.",
+   "cost": "N_real x GPE evolution",
+   "limitations": "Requires macroscopic occupation; no bound on the neglected terms.",
+   "refs": [
+    {
+     "authors": "T. Scoquart, J. R. Seaward, S. Jalal, C. A. Müller, D. Delande, N. Cherroret",
+     "title": "Quench dynamics of a weakly interacting disordered Bose gas in momentum space",
+     "venue": "Phys. Rev. Research 2, 033349",
+     "year": 2020,
+     "arxiv": "",
+     "doi": "10.1103/PhysRevResearch.2.033349",
+     "url": "",
+     "verified": true,
+     "note": "GPE/classical-field averaging"
+    }
+   ],
+   "relevance_to_escape_problem": "Not for single-particle lattice test problem.",
+   "related_ids": [
+    "s11-num-monte-carlo-realisation-average"
+   ],
+   "keywords": [
+    "Wigner",
+    "classical field",
+    "GPE"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "s11-f1",
+   "statement": "No rigorous estimate of the error between any path-integral/semiclassical/instanton approximation and the exact disorder-averaged unitary channel E[rho(t)] is known; Jensen-Feynman bounds exist only for imaginary-time (free-energy-type) quantities.",
+   "status": "open",
+   "evidence": "s11-pi-variational-polaron-analogy, s11-pi-exact-gaussian-average",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f2",
+   "statement": "Lifshitz-tail and parabolic-Anderson-model asymptotics (Donsker-Varadhan, Gartner-Molchanov, Konig) are proven for imaginary time/spectral edge; there is no analogue for the real-time Schroedinger evolution at bulk energy.",
+   "status": "open",
+   "evidence": "s11-pi-feynman-kac-parabolic-anderson, s11-inst-lifshitz-tails",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f3",
+   "statement": "The semiclassical/trajectory-pair theory of weak localisation gives the first quantum correction to classical (diffusive) escape/return probabilities, with small parameter 1/g, but no rigorous remainder estimate is known.",
+   "status": "partially-solved",
+   "evidence": "s11-sc-weak-localisation-trajectories",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f4",
+   "statement": "Semiclassical encounter expansions for quantum survival probability in open systems reproduce RMT order by order for hyperbolic chaos; no analogue for localised/disordered lattices.",
+   "status": "partially-solved",
+   "evidence": "s11-dec-quantum-vs-classical-open-chaotic",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f5",
+   "statement": "Self-consistent theory of localisation is the standard tool for dynamics of expansion in disorder, but it is uncontrolled (benchmarked numerically/experimentally only).",
+   "status": "folklore",
+   "evidence": "s11-sc-self-consistent-theory-matter-waves",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f6",
+   "statement": "Open Anderson models: exact statistics for 1D with one channel, numerical only for d>=2; no theorem on long-time decay of averaged survival probability.",
+   "status": "open",
+   "evidence": "s11-rmt-resonance-widths-anderson",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f7",
+   "statement": "Experiments on classical-wave time-resolved transmission have been reinterpreted (absorption/fluorescence) so are not unambiguous benchmarks for localisation dynamics.",
+   "status": "disputed",
+   "evidence": "s11-exp-time-resolved-transmission-ultrasound-microwaves",
+   "year_checked": 2026
+  },
+  {
+   "id": "s11-f8",
+   "statement": "The Feynman-Vernon doubled-contour representation of E[rho(t)] for Gaussian static disorder is exact but has not been evaluated nonperturbatively for lattice systems; no published numerical method based on it was found in this sweep.",
+   "status": "open",
+   "evidence": "s11-pi-feynman-vernon-static",
+   "year_checked": 2026
+  }
+ ],
+ "search_log": [
+  "Crossref API title lookups (~110 queries) for reference verification",
+  "Scite verify_papers (failed: needs paid plan)",
+  "WebSearch: Anderson wave packet dynamics/weak localisation; Cherroret precondensation (found it is Picozzi/Santic et al. PRL 2018, not Cherroret 2021 - listed only as non-method)",
+  "arXiv abs fetch 2602.22063 (Banon et al. 2026)",
+  "Not searched in depth: Wigner/truncated Wigner random potentials, Rosenbluth 1992, Jayannavar-Kumar; Waltner book; Sheng and Chandrasekhar books (not verified)"
+ ]
+}

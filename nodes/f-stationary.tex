@@ -1,0 +1,237 @@
+\nodehead{f-stationary}{Stationary-point geometry of matched sphere pairs}{accepted}{\nref{f-measure}, \nref{f-density}, dictionary}
+\units{physical units}
+\provenance{REPORT3 \S4 items 1--6 (item 7 is in the remark), the common-angle integral (lines 190--199), and \S3 ``The tilted normal Gaussian at fixed disorder'' items 1--3, displays (10), (11)}{REVIEW3 \S6 (lines 105--117) and table lines 24--28: correct as written for (10), (11), the cut adjacency, normal Hessians, local stationary phase, the remaining geometry, the common-angle integral and the tilted Gaussian; the last sentence of \S4.2 is \emph{Wrong}; \S4.3 is \emph{Correct with a repairable gap}. Both repairs are applied}{none numerical; the clean-square example is exact}
+\begin{statement}
+Let $\Lambda$ be a finite connected patch with $N$ sites, adjacency $A$, $H_0=-JA$, $V\in\R^N$, $H=H_0+\diag V$, and let
+$\dd\nu$ denote the Haar probability measure on the projective space $\mathbb{CP}^{N-1}$. For vectors $u,w$ write
+$u_i=\sqrt{l_i}\,\ee^{\ii\theta_i}$, $w_i=\sqrt{l_i}\,\ee^{\ii\theta'_i}$ for matched vectors ($\abs u_i=\abs w_i$, that is
+$l=l'$), and $\mathfrak m_i(u)=\abs{u_i}^2$.
+
+(a) \emph{Orbital identity.} For a fixed Hermitian matrix $H$ with distinct eigenvalues $E_j$ and $z\ne0$,
+\begin{equation*}
+ \int_{\mathbb{CP}^{N-1}}\ee^{z\psi^*H\psi}\,\dd\nu={(N-1)!\over z^{N-1}}\sum_j{\ee^{z E_j}\over\prod_{k\ne j}(E_j-E_k)}.\tag{1}
+\end{equation*}
+At repeated eigenvalues one obtains the confluent divided differences, with projective eigenspaces as fixed manifolds
+(continuity at $z=0$). Applying the adjugate before the inverse transform replaces the scalar residues by spectral projectors;
+for a simple eigenvalue the projector is $\operatorname{adj}(E_jI-H)/\prod_{k\ne j}(E_j-E_k)$. The orbital integral alone computes
+a scalar, not a population.
+
+(b) \emph{Angular stationarity.} On the matched interior ($l=l'$ in the open simplex), modulo two global phases the space has
+real dimension $3(N-1)$. The phase before any integration of the common angles is $\Phi=w^*H_0w-u^*H_0u$. At fixed $l$ the two
+angular equations are separately current conservation,
+$\sum_{j\sim i}\sqrt{l_il_j}\sin(\theta_j-\theta_i)=0$, and likewise on the other copy. The angular Hessian of $u^*H_0u$ is $2J$
+times the weighted graph Laplacian with conductances $\sqrt{l_il_j}\cos(\theta_i-\theta_j)$. Aligned phases give a strict minimum
+modulo global angle and checkerboard phases a strict maximum on a connected bipartite graph; mixed real signs may have an
+indefinite or singular Hessian; cycles allow divergence-free nonzero currents. \emph{When the two copies coincide, their density
+derivatives cancel, so that satisfying the common angular equations is sufficient for stationarity; the angular equations are
+still required, as (c) states.}
+
+(c) \emph{Joint stationarity.} On the set of matched full-support pairs, the constraint $\mathfrak m(w)-\mathfrak m(u)=0$ has
+rank $N-1$ on projective space. A matched full-support pair is a stationary point of $\Phi$ on this set if and only if there is a
+real multiplier $V$ (unique up to a common scalar) and real $E_i,E_j$ with
+\begin{equation*}
+ (H_0+\diag V)u=E_iu,\qquad(H_0+\diag V)w=E_jw,\qquad\abs u^2=\abs w^2.\tag{2}
+\end{equation*}
+In particular a generic complex $u=w$ has zero relative phase everywhere yet fails the angular current equations. Identical rays
+that \emph{are} simple stationary eigenvectors may be taken real. Every full-support real ray $u$ gives a solution of (2) through
+$V_i=E+J(Au)_i/u_i$; \emph{this construction gives a stationary eigenray, and whether that ray is a simple eigenvector requires a
+separate check}.
+
+(d) \emph{Distinct simple levels.} Choose real eigenvectors. Matching implies $w=Su$ for site signs $S=\diag(\pm1)$ modulo a global
+sign. With $A_c=(A-SAS)/2$ (the adjacency of the cut edges): $A_cu=\mu u$ and $E_j-E_i=2J\mu\ne0$. Conversely a full-support unit
+eigenvector of $A_c$ at $\mu\ne0$ reconstructs $V$ by $V_i=E+J(Au)_i/u_i$ and gives the second eigenvector $Su$, and orthogonality
+follows from $SA_cS=-A_c$. If $q$ is the multiplicity of $\mu$, the regular simple stratum in disorder space has dimension $q$
+(including the scalar shift) and codimension $c_*=N-q\ge N/2$; the normal Hessian of the gap $g=E_j-E_i$ on it is invertible. At
+any full-support stationary pair, including repeated levels, the constrained quadratic form is
+$2\re[\delta w^*(H-E_j)\delta w-\delta u^*(H-E_i)\delta u]$ on the projective tangents satisfying
+$\re(\bar w_k\delta w_k)=\re(\bar u_k\delta u_k)$ at each site. For the identical simple branch the reduced phase is clean, its
+stationary manifold has dimension $N-1$, and its transverse signature is balanced by interchange of the copies.
+
+(e) \emph{Local stationary phase.} Let $\chi$ be a smooth cutoff compactly supported in a regular distinct-level stratum, let $\varrho(V)=\prod_i\rho_\sigma(V_i)$ be the
+joint density of $V$, and let $g''_\perp$ be the normal Hessian of the gap. The contribution of the stratum to the ensemble
+oscillation has the leading term
+\begin{equation*}
+ (2\pi/t)^{c_*/2}\,\ee^{2\ii J\mu t+\ii\pi\,\mathrm{sgn}(g''_\perp)/4}
+ \int_{\rm stratum}{\chi(V)\varrho(V)u_xu_ow_xw_o\over\sqrt{\abs{\det g''_\perp}}}\,\dd S,\tag{3}
+\end{equation*}
+with the signature evaluated locally (the cutoff is partitioned when necessary). In normal Morse coordinates with unit diagonal
+signature matrix $D$, the next coefficient applies $\ii\,\mathrm{tr}(D\partial_y^2)/(2t)$ to the smooth transformed amplitude and
+Jacobian at normal coordinate zero. A smooth compact nonstationary piece is $O(t^{-m})$ for each fixed $m$. These assertions are
+local in simple spectral charts; no physical probability is assigned to a matched hopping history. Identical simple levels give
+the full plateau \nref{f-density}~(1), when the cofactors are done exactly first.
+
+(f) \emph{Repeated levels, clean square.} On the clean open $10\times10$ square the separable sine modes $f_{12},f_{21}$ have the
+same eigenvalue; $u=(f_{12}+\ii f_{21})/\sqrt2$ and $w=\bar u$ (with $f_{12},f_{21}$ orthonormal real modes) have identical positive
+intensities and nonconstant relative phases, and neither mode has interior zeros since $11$ is prime. Multiplying $\bar u$ by
+the checkerboard sign moves it to the opposite hopping energy while preserving the densities. A genuinely non-real
+current-carrying ray requires a repeated eigenvalue, since its real and imaginary parts are independent real eigenvectors.
+
+(g) \emph{Common-angle integral.} On a matched open face orient the edges, put $\delta=\theta'-\theta$, $\eta=(\theta'+\theta)/2$,
+and $\Delta_ef=f_{\rm head}-f_{\rm tail}$. The matched phase is
+\begin{equation*}
+ t\Phi=\sum_ek_e\sin(\Delta_e\eta),\qquad k_e=4a\sqrt{l_{\rm head}l_{\rm tail}}\,\sin(\Delta_e\delta/2),\qquad a=Jt.\tag{4}
+\end{equation*}
+For a cofactor amplitude $\mathcal P(\eta)=\sum_m\mathcal P_m\ee^{\ii m\cdot\eta}$ the common-angle average is exactly
+\begin{equation*}
+ \sum_m\mathcal P_m\sum_{\partial n=-m}\prod_e\mathcal J_{n_e}(k_e),\tag{5}
+\end{equation*}
+where $n$ runs over integer edge currents, $\partial n$ is the incoming minus the outgoing integer current at each vertex, and
+$\mathcal J_n$ is the Bessel function. This is not a bound uniform in time or in face size.
+
+(h) \emph{Tilted normal Gaussian at fixed disorder.} Let $S=S'$ be a shared open face with $k=r+1$ sites, $q=(l+l')/2$,
+$u=l-l'$, let $\chi$ be a smooth cutoff compactly inside both open faces, and $\epsilon=1/(\sigma t)$, $\Gamma_k=(2\pi)^{r/2}/\sqrt k$.
+With $B=\ii tJA$ the cofactor minor is homogeneous of degree $r$ in $t$, so the combined amplitude, including the cutoff and the
+angular normalization, is $t^{2r}\mathcal A(q,u,\theta,\theta')$ with $\mathcal A$ smooth and independent of $t$. Let
+$\mathcal H(l,\theta)=\psi^*H_0\psi$ on this face and $\varphi=\mathcal H(q-u/2,\theta')-\mathcal H(q+u/2,\theta)$. The change of
+variables to midpoint and difference has determinant one in dropped coordinates. Put $g=\nabla_u\varphi|_0$, $K=\nabla_u^2\varphi|_0$
+in the Euclidean zero-sum subspace and $\mathcal A_0=\mathcal A(q,0,\theta,\theta')$. At each fixed $q,\theta,\theta'$ the normal
+integration gives the factor
+\begin{equation*}
+ t^{2r}\Gamma_k\epsilon^r\,\ee^{\ii t\varphi(q,0)}\,\ee^{-\abs g^2/(2\sigma^2)}
+ \Bigl\{\mathcal A_0+\ii\epsilon\Bigl[\nabla_u\mathcal A_0\cdot g/\sigma+{\mathcal A_0\over2\sigma}
+ \bigl(\mathrm{tr}K-g^tKg/\sigma^2\bigr)\Bigr]+O_{\chi,\sigma,J,S}(\epsilon^2)\Bigr\},\tag{6}
+\end{equation*}
+where $\nabla_u\mathcal A_0$ is the derivative evaluated at zero. At a constrained eigenpair (2) the tangent density gradients of both
+$\mathcal H$'s equal $-V_\perp$, with the constant part projected out; consequently $g=V_\perp$, and the retained normal Fourier
+factor is precisely the relative-site Gaussian density factor of that potential.
+\end{statement}
+\begin{proof}
+\step{1}{1} The orbital identity (a) holds.
+\pf In an eigenbasis of a fixed Hermitian $H$, normalized sphere intensities are uniform Dirichlet. Successive simplex
+integration gives (1). One direct proof takes the Laplace transform in total mass of the unnormalized radial integral, obtaining
+$\prod_j(\lambda-zE_j)^{-1}$. Invert by partial fractions and set the mass to one. Repeated eigenvalues give confluent divided
+differences, with projective eigenspaces as fixed manifolds. Thus exact Duistermaat--Heckman localization is a per-sample identity
+in the \emph{eigenbasis}. Applying the adjugate before the inverse transform replaces the scalar residues by spectral projectors.
+For instance, for a simple eigenvalue the projector is $\operatorname{adj}(E_jI-H)/\prod_{k\ne j}(E_j-E_k)$. The orbital integral
+alone computes a scalar, not a population.
+\step{1}{2} The angular statements (b) hold.
+\pf Match $l=l'$ in the interior, and write $u_i=\sqrt{l_i}\ee^{\ii\theta_i}$, $w_i=\sqrt{l_i}\ee^{\ii\theta'_i}$. Modulo two global
+phases this space has real dimension $3(N-1)$. A site-dependent phase rotation of \emph{both} vectors changes the hopping phase in
+general. One may integrate the common angles to a nontrivial amplitude, but dividing out that torus would change the integral. The
+phase before any such integration is $\Phi=w^*H_0w-u^*H_0u$, $H_0=-JA$. At fixed $l$ the two angular equations are separately
+current conservation $\sum_{j\sim i}\sqrt{l_il_j}\sin(\theta_j-\theta_i)=0$ and likewise on the other copy. The angular Hessian of
+$u^*H_0u$ is $2J$ times the weighted graph Laplacian with conductances $\sqrt{l_il_j}\cos(\theta_i-\theta_j)$. Aligned phases give a
+strict minimum modulo global angle and checkerboard phases a strict maximum on a connected bipartite graph. Mixed real signs may
+have indefinite or singular Hessian. Cycles allow divergence-free nonzero currents. When the two phase configurations coincide, the
+density derivatives of the two copies cancel, so that the common angular equations are sufficient for stationarity (referee's
+correction; the report's own sentence is recorded in the remark \emph{Withdrawn}).
+\step{1}{3} The multiplier equations (2) classify the joint stationary points.
+\pf For \emph{joint} density and angular stationarity, the constraint $\mathfrak m(w)-\mathfrak m(u)=0$ has rank $N-1$ in the
+full-support interior on projective space. Introducing its real multiplier $V$, unique up to a common scalar at a stationary
+point, gives the necessary and sufficient equations (2). The first two equations follow by variation in each projective tangent
+space. Conversely they make the constrained derivative vanish. Uniqueness modulo a constant follows from the rank condition. In
+particular a generic complex $u=w$ has zero relative phase everywhere yet fails the angular current equations. Identical rays that
+\emph{are} simple stationary eigenvectors may be taken real. Every full-support real ray gives one through
+$V_i=E+J(Au)_i/u_i$ (which gives a stationary eigenray; simplicity needs a separate check, referee's repair).
+\step{1}{4} The statements (d) on distinct simple levels hold.
+\step{2}{1} The cut-adjacency equation and its converse hold.
+\pf At simple distinct levels one may choose real eigenvectors. Matching implies $w=Su$ for site signs $S$ modulo global sign.
+Define $A_c=(A-SAS)/2$. Subtracting the eigenvector equations gives $A_cu=\mu u$, $E_j-E_i=2J\mu\ne0$. Conversely a full-support
+unit eigenvector of this cut-edge adjacency at $\mu\ne0$ reconstructs $V$ by the preceding formula and gives the second
+eigenvector $Su$. Their orthogonality also follows from $SA_cS=-A_c$.
+\step{2}{2} The stratum has dimension $q$ and codimension $c_*=N-q\ge N/2$, and its normal Hessian is invertible.
+\pf If $q$ is the multiplicity of $\mu$, the regular simple stratum in disorder space has dimension $q$, including the scalar
+shift, and codimension $c_*=N-q\ge N/2$. For stability, the Hessian of the gap $g$ maps $\delta V$ to $\delta(\abs w^2-\abs u^2)$.
+Nullity at full support forces $\delta w=S\delta u$. Differentiating the cut equation gives $(A_c-\mu)\delta u=0$. With the
+normalization and free scalar shift these are exactly the tangents of the reconstructed stratum. Thus its normal Hessian is
+invertible. This also tests constrained stability: augment the phase by the multiplier, eliminate the two projective variables by
+their invertible single-level Hessians, and the remaining Schur complement is precisely $g''(V)$. Eliminating the multiplier
+together with independent constraint-normal coordinates instead leaves the constrained Hessian. After fixing the scalar gauge the
+two reductions have identical nullities.
+\step{2}{3} The constrained quadratic form and the identical simple branch.
+\pf At any full-support stationary pair, including repeated levels, the actual constrained quadratic form is
+$2\re[\delta w^*(H-E_j)\delta w-\delta u^*(H-E_i)\delta u]$ on the projective tangents satisfying
+$\re(\bar w_k\delta w_k)=\re(\bar u_k\delta u_k)$ at each site. This gives a direct signature and degeneracy test for a specified
+pair. For the identical simple branch the reduced phase is clean, its stationary manifold has dimension $N-1$, and its transverse
+signature is balanced by interchange of the copies.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} The local stationary-phase statement (e) holds.
+\pf The safest way to attach a population weight to these points is to do (1) with its cofactors \emph{exactly first}. Identical
+simple levels give the full plateau \nref{f-density}~(1). A compactly cut-off regular distinct-level stratum contributes to the
+ensemble oscillation at leading order (3), with the signature evaluated locally (partition the cutoff when necessary). In normal
+Morse coordinates with unit diagonal signature matrix $D$, the next coefficient applies $\ii\,\mathrm{tr}(D\partial_y^2)/(2t)$ to
+the smooth transformed amplitude and Jacobian at normal coordinate zero. A smooth compact nonstationary piece is $O(t^{-m})$ for
+each fixed $m$ by integration by parts. These assertions are local in simple spectral charts. They do not assign a physical
+probability to each matched hopping history.
+\step{1}{6} The clean-square example (f) holds.
+\pf Equations (2) also classify the remaining full-support points implicitly. At a repeated eigenvalue one takes any two rays in
+the specified real-symmetric matrix's complexified eigenspaces having the same entry moduli. A genuinely non-real current-carrying
+ray requires a repeated eigenvalue, since its real and imaginary parts are independent real eigenvectors. These possibilities
+actually occur on square patches. For a clean open $10\times10$ square the separable sine modes $f_{12},f_{21}$ have the same
+eigenvalue; $u=(f_{12}+\ii f_{21})/\sqrt2$, $w=\bar u$ (orthonormal real modes) have identical positive intensities and
+nonconstant relative phases. Neither mode has interior zeros since $11$ is prime. Multiplying $\bar u$ by the checkerboard sign
+moves it to the opposite hopping energy while preserving the densities. The clean example verifies the geometry and makes no
+disorder-frequency claim. (This is a check of the geometry on one clean $10\times10$ system, not evidence about disorder.)
+\step{1}{7} The common-angle formula (5) holds.
+\pf Orient the edges, set $\delta=\theta'-\theta$, $\eta=(\theta'+\theta)/2$ by translating the common angle for each fixed $\delta$,
+and write $\Delta_ef=f_{\rm head}-f_{\rm tail}$. The matched phase is (4). For a cofactor amplitude
+$\mathcal P(\eta)=\sum_m\mathcal P_m\ee^{\ii m\cdot\eta}$ the common-angle average is exactly (5), where $\partial n$ is incoming
+minus outgoing integer current at each vertex. Indeed $\ee^{\ii k\sin v}=\sum_n\mathcal J_n(k)\ee^{\ii nv}$, so integration retains
+precisely the indicated divergences. The angles left to integrate are $\delta$ alone, in addition to the one density vector. Local
+choices of half-angles do not change the original periodic integral. On an open face the pure cofactor product is a finite Laurent
+polynomial. An additional smooth angular amplitude, such as the tilted Gaussian of (h), enters by its own Fourier coefficients.
+This identity exhibits the surviving cycle currents and explains why simply discarding the common angles gives a different
+answer. It is not a bound uniform in time or face size.
+\step{1}{8} The tilted-Gaussian factor (6) holds.
+\step{2}{1} The amplitude is $t^{2r}\mathcal A$ and the phase is $t\varphi$.
+\pf In the asymmetric constant-term formula of \nref{f-measure}~(3) change the contour radii by $z_i\mapsto z_i/\sqrt{l_i}$. This
+recovers the oscillatory polar exponent. The diagonal in the angle cofactor becomes $\sum_jB_{ij}\sqrt{l_j/l_i}\,z_i/z_j$. With
+$B=\ii tJA$ the minor is homogeneous of degree $r$ in $t$. The combined amplitude, including the cutoff and angular
+normalization, is thus $t^{2r}\mathcal A(q,u,\theta,\theta')$ with smooth $t$-independent $\mathcal A$. Let
+$\mathcal H(l,\theta)=\psi^*H_0\psi$ on this face and set $\varphi=\mathcal H(q-u/2,\theta')-\mathcal H(q+u/2,\theta)$. The
+determinant of the midpoint/difference change of variables is one in dropped coordinates.
+\step{2}{2} The normal integration gives (6).
+\pf Define $g=\nabla_u\varphi|_0$, $K=\nabla_u^2\varphi|_0$ in the Euclidean zero-sum subspace. At each fixed $q,\theta,\theta'$ the
+normal integration gives the factor (6), where $\nabla_u\mathcal A_0$ means the derivative evaluated at zero. Taylor-expand after
+$u=\epsilon Z$, keeping $\exp(\ii g\cdot Z/\sigma)$ intact. The zeroth, first, and second tilted Gaussian moments are its
+characteristic function times $1$, $\ii g/\sigma$, $I-gg^t/\sigma^2$, respectively. Bounded third phase and second amplitude
+derivatives on the cutoff, with Gaussian moment bounds and exponentially small tails, justify the additive error inside the braces.
+\step{2}{3} At a constrained eigenpair $g=V_\perp$.
+\pf At a constrained eigenpair (2), the tangent density gradients of both $\mathcal H$'s equal $-V_\perp$, with the constant part
+projected out. Consequently $g=V_\perp$, so the retained normal Fourier factor is precisely the relative-site Gaussian density
+factor of that potential.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle8$ are parts (a) to (h).
+\end{proof}
+\begin{remark}
+\emph{Relation to an unrefereed result.} The report notes, at the last sentence of part (d), that the prior gap and signature derivation is in its predecessor's section 7, which is \nref{e-gap} and has not been refereed. The referee judged that sentence on its own (REVIEW3 line 117: phase reversal under branch exchange balances the transverse signature); \nref{e-gap} is therefore not a dependency. (The citation was moved here from the proof by the owner on 4 December 2026.)
+\end{remark}
+\begin{remark}
+\emph{Repair.} Two repairs of REVIEW3 \S6 (line 115; table lines 26--27) are applied in the statement and proof. First, the
+last sentence of \S4.2 is replaced by the referee's correction: when the copies coincide their density derivatives cancel, so the
+common angular equations are sufficient for stationarity, and they are still required, as \S4.3 says (statement (b), step
+$\langle1\rangle2$). Second, for the inverse construction of \S4.3 the node states that a full-support real ray gives a
+\emph{stationary eigenray} through $V_i=E+J(Au)_i/u_i$, and that simplicity requires a separate check; the referee's example is
+that the clean-square modes $f_{12},f_{21}$ are already full-support real rays at a common energy (statements (c) and (f)).
+\end{remark}
+\begin{remark}
+\emph{Withdrawn.} The last sentence of REPORT3 \S4.2, ``Angular stationarity alone is insufficient even when the two phase
+configurations coincide'', is wrong. Referee (REVIEW3 table line 26 and \S6 line 115): ``On identical rays the density
+derivatives cancel. If the common configuration satisfies the angular equations, it is jointly stationary.''
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) Repeated eigenvalues form a null set for Gaussian disorder, but their neighbourhoods, and those of nodal saddles,
+can contribute to the first nonzero global oscillatory correction; their exact contribution is their weighted gap Fourier
+integral. At a node the missing angles are not coordinates, and in a spectral calculation simple nodal eigenpairs still satisfy
+$\abs{u_i}=\abs{w_i}$ but the nullity proof by division fails. No universal local Morse power for these neighbourhoods has been
+established, and neither (3) nor the implicit treatment of repeated or nodal pairs determines a global power (report \S4 item 6;
+REVIEW3 \S6). (ii) Report \S4 item 7: on the product of projective spaces with opposite symplectic forms the diagonal site torus
+has moment map $\mathfrak m(w)-\mathfrak m(u)$; the Gaussian alone is a function of its squared norm and Fourier-transforming it
+introduces the original Gaussian potential and restores (1) sample by sample; for an invariant symplectic volume without hopping
+the moment pushforward is the convolution of uniform simplex laws and is piecewise polynomial; with hopping even the simplest
+nonconstant resummed face traces involve Bessel functions; torus-averaging an observable does not make its product with the
+equivariant symplectic exponential equivariantly closed, and zero is a singular moment value at the proper faces. What survives is
+exact per-sample orbital integration (1), the analytic one-sided face expansions of \nref{f-expansion}, and exponentially small
+errors for removing the cutoff in the regimes proved there. The report concludes that neither the finite degree of a fixed word's
+cone polynomial nor the absolute summability of the refereed estimate of \nref{e-count} is a consequence of Witten localization;
+this is a judgment of the report, not a theorem. (iii) The error in braces in (6) cannot be summed over cutoffs tending to the
+boundary by this proof; on unequal supports the matched point lies on a proper face and square roots need not have bounded
+derivatives in the scaled normal coordinate; the whole physical-ray kernel after time averaging (\nref{f-gap}) avoids that
+attempted interchange. The large prefactor $t^{2r}\epsilon^r$ still needs oscillatory tangential integration.
+(iv) Formula (5): the report writes the common-angle average of $\mathcal P(\eta)$ without displaying the exponential
+$\ee^{\ii t\Phi}$. The transcriber reads (5) as the average over $\eta$ of $\mathcal P(\eta)\ee^{\ii t\Phi}$, with $\ee^{\ii t\Phi}=\prod_e\ee^{\ii k_e\sin(\Delta_e\eta)}$ expanded by the identity $\ee^{\ii k\sin v}=\sum_n\mathcal J_n(k)\ee^{\ii nv}$ that the report quotes; the report does not write this product. (v) Statement (e) is local and compactly cut off in a
+regular simple chart and does not give a global power.
+\end{remark}
