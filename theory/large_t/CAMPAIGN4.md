@@ -61,3 +61,13 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
 - 2026-12-05. NODEMAP rows and Sonnet transcriptions: js (8 rows), ts (7), qm (8), zb (8), ko (5), cx (9). Input
   node in-saw2 (Couronne 2025, published; Tomar 2026, preprint; Jensen 2004) written by the owner for zb.
   Still writing: REPORT38 (astra), REPORT43 (astra), EXP3 (sol), REPORT45 (astra).
+- 2026-12-05. REPORT43 landed (astra): the dilation as a local circuit and the two-energy average as a graded
+  2D tensor integral; an observable certificate for truncations; levels per site for a 0.001 discretisation
+  error (45, 357, 3755, 40515 at JT = 7, 70, 700, 7000); linear growth of the adapted local dimension;
+  A_10(J) <= 0.002323478 at the benchmark from the finite-time certificates; the dense fallback costs about
+  10^4214 operations (estimate); bounded row rank at positive height is a CONJECTURE (author's odds 1 in 2).
+  Referee: sol (f2b96ea3).
+- 2026-12-05. The owner (in conversation): the pair walk as an online learning problem; what data structure
+  holds exactly what must be remembered. BRIEF46 (minimal sufficient statistic in time and in space; Hankel
+  rank; what may be forgotten) launched (sol, 6641fad8). The owner model's sketch S1 to S5 in the brief is
+  unrefereed.
