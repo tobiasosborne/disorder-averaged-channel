@@ -27,21 +27,25 @@ q=I(sys.argv[6] if len(sys.argv)>6 else '2.693851')*cs*(1000/I(sig))**s*lam
 assert q<1 and 1-lam<s/(2-s)
 coef=[I(1)]
 for j in range(180):coef.append(coef[-1]*((1-s)/2+j)/((I(1)/2+j)*(j+1)))
-mesh=I(1)/16
-gauss=[M*mesh*iv.exp(-(max(I(0),j*mesh,-(j+1)*mesh))**2/2) for j in range(-128,128)]
+# Even binomial coefficients times the centered Gaussian even moments.
+central=[I(1)]
+for j in range(7):
+ central.append(central[-1]*(s+2*j)*(s+2*j+1)/(2*j+2))
 @lru_cache(1024)
 def dup(z):
  x=I(z)/zu
  if z>12*zu:
-  old=min(((1-r)*x)**(-s)/cs+2**((1-s)/2)*iv.exp(-(x*r)**2/4) for r in (I(1)/2,I(1)/4,I(1)/8))
-  if z>200*zu:return old
-  tight=sum(weight*(x-(j+1)*mesh)**(-s) for j,weight in zip(range(-128,128),gauss))/cs+2**((1-s)/2)*iv.exp(-16)
-  return min(old,tight)
+  # On |v| <= 4x/5 the even binomial remainder from order 16 is geometric;
+  # use 15!! for the sixteenth moment and the doubled variance on the tail.
+  inv=1/(x*x)
+  p=I(2027025)*25/9
+  for c in reversed(central):p=p*inv+c
+  return x**(-s)*p/cs+2**((1-s)/2)*iv.exp(-4*x*x/25)
  t=x*x/2;p=coef[-1]
  for a in reversed(coef[:-1]):p=p*t+a
  return iv.exp(-t)*(p+2*t**181/iv.factorial(181))
-zs=list(range(0,12*zu+1,200))
-while zs[-1]<10**17:zs.append(zs[-1]*105//100)
+zs=list(range(0,12*zu+1,100))
+while zs[-1]<10**17:zs.append(zs[-1]*101//100)
 g=[]
 for i,x in enumerate(zs):
  v=I(zs[min(i+1,len(zs)-1)])/zu
@@ -69,7 +73,7 @@ cap=10**15
 def H(K):return max(0,down(2*(1-max(I('.5'),(I(K)/par)**s))))
 @lru_cache(1024)
 def small(K):
- return down(2*(1-(I(K)/par)**s)*I(int(sum(weights)))/unit-mass0*iv.exp(-s))
+ return down((1-(I(K)/par)**s)*(2*I(int(sum(weights)))/unit-mass0*iv.exp(-s)))
 # x_i=zu*(k*h)^2/u_i. Use both rounded endpoints for differences.
 @lru_cache(1024)
 def xt(k):
@@ -101,10 +105,10 @@ def good(k,K,y,Y):
   return int(weights@val)//unit
  base=loss(h)
  if base>=need or K==par:return base
- bound=2*unit-2*powerK(K)
+ power=powerK(K)
  def byslope(y,Y):
   ms=slope(y,Y)
-  value=loss(np.maximum(h,bound-ms))
+  value=loss(np.maximum(h,2*unit-np.maximum(2*power,power+ms)))
   if value>=need or Y is not None and Y-y<=N//128:return value
   mid=max(N,2*y) if Y is None else (y+Y)//2
   if mid>8*N:return value

@@ -1,0 +1,52 @@
+\nodehead{sr-coupling}{No sample-uniform floor for the effective coupling of two adjacent seam sites at one energy}{accepted}{\nref{g-marked}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; the node concerns finite matrices only}
+\provenance{REPORT28 \S3, step $\langle1\rangle4$ (``REFUTED'' paragraph); summary item 2; \S8 item 2 (the exact deterministic checks)}{REVIEW28 \S1 (``\S3 $\langle1\rangle4$''), verdict table item 5: ``CORRECT. The sample-uniform floor is false at each prescribed energy, with exact cancellation and positive probability of arbitrarily small nonzero coupling''; accepted statement 5 (REVIEW28 \S7); \S6 (the exact reruns)}{exact rational (Fraction) eliminations on two-row rectangles of 4, 6, 8, 12 columns by the author's script, and an independent rational elimination by the referee, including a second example at nonzero energy (REVIEW28 \S6); these are algebra checks on finite patches, not sampling and not evidence about the lattice; the density bound is by the closed-form integral $\int(1+r^2)^{-1}\dd r=\pi$}
+\begin{statement}
+Let $h>0$, $E\in\R$ (in $\sigma$-units) and $n\ge2$ an integer. Let $\mathcal R$ be the open rectangle $\{1,\dots,2n\}\times\{1,2\}$ (two rows, $2n$ columns), $u_1=(n,1)$ and $u_2=(n+1,1)$ the lower sites of the two middle columns (the \emph{ports}), $c_1=(n,2)$ and $c_2=(n+1,2)$ the two sites just above them, and $D=\mathcal R\setminus\{u_1,u_2\}$. For potentials $x=(v_y)_{y\in D}\in\R^D$ with $\widetilde H_D-E$ invertible ($\widetilde H_D=\diag(x)-hA_D$) put $G_D=(\widetilde H_D-E)^{-1}$, $B_i=hA_{D,u_i}$, $w_i=G_DB_i$, $\varpi_i=E+B_i^Tw_i$, and let
+\[
+ g(x)=h+B_1^Tw_2
+\]
+be the effective real coupling of the ports (the Schur complement of $\widetilde H-E$ onto $\{u_1,u_2\}$ has off-diagonal entry $-g$). Let $\Prob_D$ be the product standard Gaussian law on $\R^D$. Then:
+
+\textbf{(a) (Vanishing coupling with invertible deleted operator.)} There is $x^0\in\R^D$ with $\widetilde H_D-E$ invertible and $g(x^0)=0$.
+
+\textbf{(b) (Arbitrarily small nonzero coupling has positive probability.)} For every $\epsilon>0$ the set $\{x:\ \widetilde H_D-E\text{ invertible},\ 0<\abs{g(x)}<\epsilon\}$ contains a nonempty open set, hence has positive $\Prob_D$-probability. The set $\{g=0\}$ has $\Prob_D$-probability zero.
+
+\textbf{(c) (The port-to-port density is small with the coupling.)} For every $x$ with $\widetilde H_D-E$ invertible, the conditional density, given the potentials of $D$, at the energy $E$ of the $(u_1,u_2)$ squared mark (the unnormalised measure of \nref{g-marked} (b) integrated over the ratio $r$) satisfies
+\begin{equation*}
+ \abs g\int_{\R}\frac{\rho(\varpi_1+gr)\,\rho(\varpi_2+g/r)}{1+r^2+\norm{w_1+rw_2}^2}\,\dd r\ \le\ \pi M^2\,\abs g\ =\ \tfrac12\abs g . \tag{1}
+\end{equation*}
+\emph{Consequently} there is no positive floor on $\abs g$, and none on the conditional density of the two ports' mark, that holds uniformly over the samples $x$: for every $\epsilon>0$ the event $\{0<\abs g<\epsilon\}$, on which the conditional density is at most $\epsilon/2$, has positive probability, and at $g=0$ the conditional density is zero.
+\end{statement}
+\begin{proof}
+\step{1}{1} Reduction to $E=0$.
+\pf $g$ depends on $x$ and $E$ only through $x-E\mathbf 1$ (the matrix $\widetilde H_D-E$): translating all prescribed passive potentials by $E$ turns the construction at $E=0$ into one at $E$. So it suffices to take $E=0$.
+\step{1}{2} The construction of $x^0$ at $E=0$.
+\step{2}{1} Put all diagonals of $D$ outside the two sites $c_1,c_2$ at $8h$, that is, on the $2n-2$ outside columns $1,\dots,n-1$ and $n+2,\dots,2n$.
+\pf These form two disconnected outside rectangles $\mathcal R_L$ (columns $<n$) and $\mathcal R_R$ (columns $>n+1$), each attached to only one middle column. Each has the matrix $8hI-hA$, which is positive definite with an inverse $G_L$, $G_R$ with nonnegative entries: the Neumann series in $A/8$ converges in norm ($\norm A\le4$).
+\step{2}{2} Eliminate the outside columns first.
+\pf The Schur matrix on the four middle sites has horizontal bonds $-h$ (between $u_1,u_2$ and between $c_1,c_2$; the outside rectangles attach to one middle column each), vertical bonds $-t_L$ (between $u_1,c_1$) and $-t_R$ (between $u_2,c_2$) with $t_L,t_R\ge h$ (the vertical bond is $-h$ minus $h^2$ times a nonnegative entry of $G_L$, resp. $G_R$), and top diagonal entries $v_{c_1}-s_L$, $v_{c_2}-s_R$. Here each $s$ is the corresponding diagonal entry of the outside Schur correction $B^TGB$ (so $s_L=h^2(G_L)_{(n-1,2),(n-1,2)}$, similarly $s_R$). These are explicit finite-matrix choices at every $n,h$.
+\step{2}{3} Choose the top potentials $v_{c_2}=s_R+h$ and $v_{c_1}=s_L+(h^2-t_Lt_R)/h$.
+\pf The $2\times2$ matrix $T$ on $\{c_1,c_2\}$ after the first elimination has diagonal $v_{c_1}-s_L$, $v_{c_2}-s_R$ and off-diagonal $-h$; its determinant is $\bigl((h^2-t_Lt_R)/h\bigr)h-h^2=-t_Lt_R\ne0$. Hence $\widetilde H_D$ is invertible ($\det\widetilde H_D=\det\widetilde H_{\mathcal R_L}\det\widetilde H_{\mathcal R_R}\det T$).
+\step{2}{4} Eliminating the top pair gives $g=0$.
+\pf $(T^{-1})_{12}=h/\det T$, and the effective off-diagonal entry between $u_1,u_2$ is $-h-t_Lt_R(T^{-1})_{12}$, so $g=h+t_Lt_Rh/(-t_Lt_R)=0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$; this is (a), with the deleted matrix invertible at these choices.
+\step{1}{3} Part (b).
+\pf Perturb the first top diagonal by $s$: $\det T$ becomes $-t_Lt_R+hs$ and $g(s)=h+t_Lt_Rh/(-t_Lt_R+hs)$, a rational function continuous near $s=0$ with $g(0)=0$ and $g'(0)=-h^2/(t_Lt_R)\ne0$ (referee). Also $\det\widetilde H_D\ne0$ for small $s$. Hence for every $\epsilon>0$ there are small $s$ with $0<\abs{g(s)}<\epsilon$; since $g$ is a continuous (rational) function of $x$ on the open set $\{\det(\widetilde H_D-E)\ne0\}$, the set $\{0<\abs g<\epsilon\}$ contains a nonempty open set of $\R^D$, which has positive Gaussian probability (full support). The zero set has probability zero: the numerator polynomial of $g$ is a nonzero polynomial (all diagonals of $D$ sent together to $+\infty$ give $g\to h>0$), and $\{\det(\widetilde H_D-E)=0\}$ is the zero set of a nonzero polynomial.
+\step{1}{4} Part (c), the bound (1).
+\pf By \nref{g-marked} (b) the unnormalised measure of the $(u_1,u_2)$ marked states is $\dd\Prob_D\,\dd E\,\dd r\,\abs g\rho(E+a_1+gr)\rho(E+a_2+g/r)/D(r)$ with $E+a_i=\varpi_i$ and $D(r)=1+r^2+\norm{w_1+rw_2}^2\ge1+r^2$. With $\rho\le M$ the conditional density is at most $\abs gM^2\int_{\R}(1+r^2)^{-1}\dd r=\pi M^2\abs g=\abs g/2$. At $g=0$ with $\widetilde H_D-E$ invertible the factor $\abs g$ makes the conditional density zero (the ports are decoupled).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$. The consequence in (c) follows from (a), (b) and (1).
+\end{proof}
+\begin{remark}
+\emph{Scope.} A two-row rectangle is used here as a counterexample to a claim of uniformity over samples and rectangles, not as evidence for an asymptotic law on the lattice (rule 5 of \texttt{CLAUDE.md}); its size carries no inference about the lattice rate (referee). The refutation concerns the \emph{mechanism} of \nref{sr-resampling} (1) (a sample-uniform lower bound on the effective coupling of two adjacent seam sites at one prescribed energy); it is not a refutation of the fully annealed estimate (J) of \nref{r-joining} (b), nor of either annealed equal-length comparison of \nref{sr-criterion} and \nref{sr-pointwise}, which remain open. It differs from the incompatible-band, arbitrary seam-column obstruction of \nref{r-seam}, which has different quantifiers; neither obstruction estimates the probability of low coupling under weights given by the two distant endpoint responses (referee).
+\end{remark}
+\begin{remark}
+\emph{Check (exact examples; algebra checks on a four-column patch, not sampling).} Both examples are two-row rectangles of $2n=4$ columns, $n=2$, in the order bottom to top.
+\emph{The author's example}, $h=2/5$, $E=0$, diagonals $8h$ outside the four middle sites: the two corrected vertical magnitudes are $t_L=t_R=128/315$; the prescribed top potentials are $754/19845$ and $142/315$; direct inversion of the entire deleted matrix gives $g=0$; adding $h/20$ to $v_{c_1}$ gives $g=-7938/389755$.
+\emph{The referee's second example, at nonzero energy}, $h=3/7$, $E=2/9$, detunings $4h,5h$ in the left outside column and $6h,7h$ in the right outside column (bottom to top): the corrected magnitudes are $60/133$ and $18/41$; using $2h$ for the corrected top-right detuning and $(h^2-t_Lt_R)/(2h)$ on the left gives physical scaled potentials $29021/98154$ and $2950/2583$ at the top ports; direct inversion again gives $g=0$, and adding $h/20$ gives $g=-2337/53347$. Both were reproduced by the referee's exact script (REVIEW28 \S6). The author's script also passed the examples with $6$, $8$ and $12$ columns, which are not recorded here. These identities check the arithmetic of the construction; the inequalities and the probability statements are proved above.
+\end{remark}
+\begin{remark}
+\emph{Reading.} Ports are written $u_1,u_2$ and the top sites $c_1,c_2$ (the report writes $u,v$ and $c,d'$), the Schur shifts $\varpi_i$ (the report's $t_i$); the report's $v_c,v_{d'}$ are the potentials $v_{c_1},v_{c_2}$. In the report's \S3 step $\langle1\rangle4$ the top-site choice reads $v_{d'}=s_R+h$, $v_c=s_L+(h^2-t_Lt_R)/h$; the node writes it for $c_2,c_1$ respectively.
+\end{remark}

@@ -1,0 +1,77 @@
+\nodehead{cf-coefficient}{Plateau constant of the chain from boundary pairings: floating-point estimates}{numerics}{\nref{ch-plateau}, \nref{cf-boundary}}
+\units{$\sigma$-units; $h=J/\sigma$; $d$ a number of sites; $N$ the number of killed steps of a boundary pairing}
+\provenance{REPORT32 summary item 5 and \S4 (``Plateau normalization'', ``Independent constant'', ``Plateau coefficient from the boundary pairings'', the plateau tables); raw logs \texttt{theory/large\_t/scratch32/boundary-coarse.txt}, \texttt{boundary-fine.txt}, \texttt{boundary-strong-coarse.txt}, \texttt{boundary-strong-fine.txt}, \texttt{constant-fits.txt}}{REVIEW32 summary table item 5: ``CORRECT as numerical estimates'' (``The central values characterize extrapolations. The two uncertainty allowances are judgments''); \S``Statements eligible for \texttt{numerics}'', item 5, with the depth rerun}{referee: rerun of the benchmark coarse boundary calculation with depth $260$ instead of $185$; regenerated tables and fits from the archived logs. All DETERMINISTIC FLOATING POINT WITHOUT CERTIFICATE}
+\begin{statement}
+\textbf{Every number in this node is DETERMINISTIC FLOATING POINT WITHOUT CERTIFICATE}: an extrapolation of finite boundary pairings, not a proof, not a certificate and not a sampled (Monte Carlo) result. The chain is a different graph from the square lattice of the dictionary.
+
+\smallskip\noindent\textbf{(a) What was computed.} The constant $\mathfrak c_h$ of the plateau, $Q_d(\infty)\sim\mathfrak c_h\,\mathsf b^{\,d-1}d^{-2}$ (\nref{ch-plateau}), at the benchmark $h=1000/2309$ and at $h=1/16$, as the extrapolation $N\to\infty$ of finite boundary pairings. The referee's description of \texttt{boundary.py}: it implements the static discretization of REVIEW27 (the formula (13) of REPORT27, \nref{ch-plateau} (6)) with reflection--transpose symmetrization, exact discrete log-height shifts, soft killing, a centred angular Poisson corrector, two independent lead tests evaluated through the column-norm Laplace transform, and its own bulk root and curvatures. In the discrete measure its squared boundary pairing comes with the inverse overlap of the two Perron vectors, which gives the normalization of \nref{ch-plateau} in these coordinates. It advances the initial positive part through $N$ killed steps. This is an independent \emph{static formulation} relative to the Riccati calculation of \nref{cf-boundary}; the two mesh spacings within the boundary calculation are refinements of the same method.
+
+\smallskip\noindent\textbf{(b) Grids and fits.} Benchmark: (spacing, slope radius, depth, lead length) $=(.25,12,185,96)$ and $(.125,12,185,104)$, $N\le4096$. Strong disorder $h=1/16$: $(.25,12,242,80)$ and $(.1875,12,242,96)$, $N\le1024$. (The boundary grids have radius $12$ and a common height cutoff within each disorder: $-185$ and $-242$.) The primary extrapolations are linear in $N^{-1/2}$ on $256\le N\le2048$ at the benchmark and $256\le N\le1024$ at strong disorder.
+
+\medskip\noindent\emph{Table 1. Finite boundary pairings and primary extrapolations; deterministic floating point without certificate.}
+\begin{center}\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrrrrr}
+\hline
+$h$ & boundary grid spacing & $N=512$ & $N=1024$ & $N=2048$ & $N=4096$ & primary extrapolation\\\hline
+$1000/2309$ & .25 & 12.59634 & 12.37259 & 12.21495 & 12.09100 & 11.83240\\
+$1000/2309$ & .125 & 12.57967 & 12.35576 & 12.19801 & 12.07408 & 11.81517\\
+$1/16$ & .25 & .313601 & .316413 &  &  & .323486\\
+$1/16$ & .1875 & .313514 & .316325 &  &  & .323398\\
+\hline\end{tabular}\end{center}
+(Blank cells: not computed for that $N$.)
+
+\smallskip\noindent\textbf{(c) The quoted estimates.} $\mathfrak c_{1000/2309}=11.81\pm0.10$ and $\mathfrak c_{1/16}=.323\pm.003$, as numerical estimates. On the two benchmark grids the principal extrapolations ($11.83240$ and $11.81517$) differ by $.0172$. Changing fit windows and allowing a term in $N^{-1}$ gives extrapolations in $[11.7759,11.8354]$ at the benchmark (the referee: $[11.77588,11.83537]$) and $[.322541,.323486]$ at $h=1/16$ (referee). The half-width $.10$ was taken ``to encompass that spread and allow for residual mesh and depth sensitivity''. The half-widths $.10$ and $.003$ are the author's numerical judgment and carry no coverage guarantee (REVIEW32; see (f)). At $h=1/16$ the value $.323$ sets the normalization of the strong-disorder plateau table.
+
+\smallskip\noindent\textbf{(d) The referee's depth rerun.} The referee reran the benchmark coarse boundary calculation changing only the depth from $185$ to $260$. At $N=2048$ the coefficient moved from $12.21495$ to $12.21495$ at printed five-place precision, whereas at $N=4096$ it moved from $12.09100$ to $12.10386$. The $256$--$2048$ linear extrapolation changed by $.0000014$, but the $512$--$4096$ quadratic extrapolation changed from $11.79272$ to $11.83666$. ``Thus part of the window sensitivity comes from propagation to the lower numerical cutoff.''
+
+\smallskip\noindent\textbf{(e) Finite-distance plateau amplitudes at $d=1000$, static and Riccati.} The normalization used: for each mesh $\mathsf b_{\rm grid}$ is the Perron root of the height-translation-invariant bulk matrix at $E=0$ with tilt $e^r$ (the Riccati code's normalizer is the $E=0$ eigenvalue of the uncompressed bulk matrix at the critical tilt). Dividing a discrete integral by the continuum $\mathsf b^{d-1}$ ``retains a spurious factor $(\mathsf b_{\rm grid}/\mathsf b)^{d-1}$''. Both the raw number and the number after dividing by $\mathsf b_{\rm grid}^{d-1}$ are in Tables 2 and 3. Changing the normalizer accounts for exactly the reported exponential factor but leaves drift, amplitude, discretization and finite-distance errors; the grids have small but nonzero drift under the critical tilt. The \emph{independent static cylinder} calculation at $d=1000$ (REPORT27 (13) with the reflected-transpose symmetrization and Laplace-transformed lead weights of REVIEW27 \S6; $\mathcal Q^NF_0$ with the angular Poisson corrector paired with the left test and squared; a separate propagation of the right endpoint test gives the finite-distance static density ``by (10)'' of the report (read as REPORT27 (10), \nref{ch-plateau} (4); see Reading (iv)); energy integration, with $10/12$ Gauss--Legendre nodes on $0\le E\sqrt{d-1}\le13$ with reflection; the sum of $48$ landings; no positive-width step) gives, in the mesh-rate-corrected units $d^2Q_d(\infty)/\mathsf b_{\rm grid}^{d-1}$, $11.61242$ and $11.59578$ on the $.25$ and $.125$ grids, which are the ratios $.9833$ and $.9819$ to the central coefficient estimate $11.81$. The direct Riccati values in the same units are $14.0579$ (coarse) and $12.3244$ (fine) at the benchmark, or $30.687$ and $15.06$ with the continuum root; at strong disorder the corrected coarse and fine values are $.340943$ and $.328169$, raw $1.8999$ and $.50579$. At $d=48$ the static discretization of REVIEW27 with spacing $.25$, radius $10$, depth $50$ and $80$ lead updates gives $8.44973$ on a ten-node Gauss--Legendre energy rule, used by the report as an early normalization check.
+
+\medskip\noindent\emph{Table 2 (benchmark $h=1000/2309$): Riccati plateau amplitudes $d^2Q_d(\infty)/\mathsf b_{\rm grid}^{d-1}$ and diagnostics, part (i); deterministic floating point without certificate.}
+\begin{center}\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrr}
+\hline
+$d$ & fine corrected plateau & coarse corrected plateau & fine$-$coarse\\\hline
+48 & 8.77712 & 9.57877 & $-$0.802\\
+192 & 11.3401 & 12.7839 & $-$1.44\\
+1000 & 12.3244 & 14.0579 & $-$1.73\\
+\hline\end{tabular}\end{center}
+\emph{Table 2, part (ii); deterministic floating point without certificate.} The column ``corrected plateau / $\mathfrak c$'' divides the mesh-root-corrected fine value by the central coefficient estimate $11.81$.
+\begin{center}\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrr}
+\hline
+$d$ & energy rel.\ difference fine / coarse & corrected plateau / $\mathfrak c$ & raw fine / coarse with continuum $\mathsf b$\\\hline
+48 & $-$0.0066 / $-$0.0065 & 0.74319 & 8.8603 / 9.9371\\
+192 & $-$0.0039 / $-$0.0038 & 0.96021 & 11.783 / 14.842\\
+1000 & $-$0.0033 / $-$0.0032 & 1.0436 & 15.06 / 30.687\\
+\hline\end{tabular}\end{center}
+\emph{Table 3 (strong disorder $h=1/16$), part (i); deterministic floating point without certificate.}
+\begin{center}\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrr}
+\hline
+$d$ & fine corrected plateau & coarse corrected plateau & fine$-$coarse\\\hline
+48 & 0.305862 & 0.31559 & $-$0.00973\\
+192 & 0.323168 & 0.335367 & $-$0.0122\\
+1000 & 0.328169 & 0.340943 & $-$0.0128\\
+\hline\end{tabular}\end{center}
+\emph{Table 3, part (ii); deterministic floating point without certificate.} Here the coefficient estimate is $.323$.
+\begin{center}\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrr}
+\hline
+$d$ & energy rel.\ difference fine / coarse & corrected plateau / $\mathfrak c$ & raw fine / coarse with continuum $\mathsf b$\\\hline
+48 & $-$0.00064 / $-$0.00064 & 0.94694 & 0.31215 / 0.34216\\
+192 & $-$0.00039 / $-$0.00039 & 1.0005 & 0.35103 / 0.46576\\
+1000 & $-$0.00034 / $-$0.00034 & 1.016 & 0.50579 / 1.8999\\
+\hline\end{tabular}\end{center}
+
+\smallskip\noindent\textbf{(f) What the numbers do not show (the referee's words).} (i) The half-widths $\pm.10$ and $\pm.003$ ``are the author's numerical judgment. Shared truncations, mesh bias and extrapolation law have no error budget that implies them.'' ``The variation fits within $.10$ but supplies no coverage guarantee.'' (ii) ``The continuum $O(N^{-1/2})$ upper bound only applies beyond the node's explicit enormous threshold and yields no fitted leading coefficient''; the report: the $O(N^{-1/2})$ bound for the boundary-series tail ``does not prove that the tail begins with a multiple of $N^{-1/2}$''. (iii) ``The static check supports the order of magnitude of the prefactor. Finite-$d$ amplitudes themselves are estimates of a different quantity from the extrapolated infinite-distance coefficient.'' The residual amplitude change between the Riccati grids is appreciable even after the leading exponential rate is removed, and the independent static values give the more stable estimate of the continuum prefactor at this distance (report); ``a well-resolved Perron root can substantially bias a raw exponentially small population'', and ``the shared bulk transfer largely cancels that error in the fraction'' (report \S5, concerning \nref{cf-boundary}'s transfer used in \texttt{cf-profile}). The ratio ``corrected plateau / $\mathfrak c$'' is not a measurement of the error of $\mathfrak c$. (iv) The depth rerun of (d) shows that part of the window sensitivity is a property of the lower numerical cutoff.
+\end{statement}
+\begin{remark}
+\emph{Check.} Verified by the referee: the structure of \texttt{boundary.py} against REVIEW27's static discretization, the regeneration of the tables and fit summaries from the archived raw logs, and the depth rerun of (d). Not verified: any error bound for the extrapolation, the shared truncations, the mesh bias, the extrapolation law. All numbers are DETERMINISTIC FLOATING POINT WITHOUT CERTIFICATE. The quoted $11.81\pm.10$ and $.323\pm.003$ are not certified digits of $\mathfrak c_h$; the digits of $\mathfrak c_h$ remain open (\texttt{ch-open}).
+\end{remark}
+\begin{remark}
+\emph{Scope.} Two disorders; finite $N\le4096$ ($1024$ at $h=1/16$), one depth per disorder besides the referee's rerun; extrapolations by linear fits in $N^{-1/2}$ with the window variations of (c). The estimates concern the constant of \nref{ch-plateau} (which is proved to exist and to be positive there, and is given by a closed formula in terms of eigenfunctions of the chain); they do not test any other statement.
+\end{remark}
+\begin{remark}
+\emph{Comparison, not dependency.} The finite-distance fractions that use the same Riccati code are in \texttt{cf-profile}; the report's corrected-plateau tables, which divide by the coefficient estimates, are placed here because they depend on them.
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5b item F4 (2026-12-05), verdict correct: the computation uses (10) of REPORT27, as read here.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes the Perron root as $\beta_{\rm grid}$ and the continuum base as $\beta$ (here $\mathsf b_{\rm grid}$ and $\mathsf b$). (ii) The report's phrases ``for the benchmark I also computed REPORT27 (13) ...'' are assigned to the independent static cylinder calculation of (e); REPORT27 (13) is \nref{ch-plateau} (6) by \texttt{consolidation/rename/ch.md}. (iii) ``The mesh-root-corrected fine value'' of the table headers is the entry of the column ``fine corrected plateau''. (iv) In the report's paragraph ``Independent constant'' the displays (8), (10), (13) are not labelled; (13) and (8) are named as REPORT27's, and the transcriber reads (10) as REPORT27's too, because REPORT32 (10) is an asymptote at the upper boundary and gives no finite-distance density. An earlier form of this node cited \nref{cf-boundary} (6); it was changed at audit.
+\end{remark}

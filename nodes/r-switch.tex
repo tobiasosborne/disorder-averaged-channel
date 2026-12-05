@@ -1,0 +1,64 @@
+\nodehead{r-switch}{Switching the fractional-moment exponent on an exceptional event}{accepted}{\nref{s-cesaro}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies divided by $\sigma$}
+\provenance{REPORT22 \S3, steps $\langle1\rangle1$ to $\langle1\rangle5$, display (2); \S8 item 1}{REVIEW22 \S1 (``Steps 1--2'', ``Steps 3--4'', ``Step 5'', lines 12--30), summary table item 1: ``CORRECT''; accepted statement 1 (REVIEW22 \S7, lines 153--157)}{threshold arithmetic by the referee: the four additive terms $40\ell^{10}\ee^{-4D_\ast}+4\ell^7\ee^{-\ell^2/2}+3\ell^5\ee^{-\ell^2/4}+4\ell^5\ee^{-3D_\ast}$ have exponents at most $-2D_\ast$ and coefficients summing below $\ell^{14}$ for $\ell\ge10^7$; closed form of the near-pole comparison (REPORT22 \S8 item 1); no sampling}
+\begin{statement}
+Let $\ell\ge10^7$, $h=\ee^{-\ell}$, $M=1/\sqrt{2\pi}$, and
+\[
+ s=1-\ell^{-2},\qquad\tilde s=1-\ell^{-1}.
+\]
+Let $j$ be an integer with $1\le j\le\ell/1024$ and put
+\[
+ K=\ee^{-4\ell(j+1)},\qquad u=K^4 .
+\]
+Let $\Lambda$ be a finite induced subgraph of $\Z^2$ with $N$ sites, $1\le N\le\ell^2$, and $\widetilde H=\diag(v)-hA_\Lambda$ with open boundary, the $v_x$, $x\in\Lambda$, independent standard Gaussians. Fix a real energy $E$ and two sites $a,b$ of $\Lambda$ (equal or not), and put $G=(\widetilde H-E)^{-1}$ (it exists almost surely). Let $\mathcal F$ and $\mathcal F^+$ be measurable sets of diagonal vectors $v\in\R^\Lambda$ such that
+\[
+ v\in\mathcal F,\ \abs z\le3u\ \Longrightarrow\ v+z\one\in\mathcal F^+
+\]
+(in particular $\mathcal F\subset\mathcal F^+$). Then, writing $\E[X;\mathcal A]=\E[X\one_{\mathcal A}]$,
+\begin{equation*}
+ \E\bigl[\abs{G_{ab}}^s;\ v\in\mathcal F\bigr]\ \le\ 100\,\ell^2\,\ee^{16(j+1)}\ \E\bigl[\abs{G_{ab}}^{\tilde s};\ v\in\mathcal F^+\bigr]+\ell^{14}\ee^{-2\ell(j+1)} . \tag{1}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} Separate the mean; the entry is a sum of simple fractions in it, and its conditional $s$-moment is at most $S_N=N(1+2M\sqrt N\,\ell^2)$.
+\pf Let $q=N^{-1}\sum_xv_x$ and $v^{\mathrm c}=v-q\one$ (the centred diagonals). Then $q$ is an independent $N(0,1/N)$ scalar, with density at most $M\sqrt N$. Write $\widetilde H=H^{\mathrm c}+q$, $H^{\mathrm c}=\diag(v^{\mathrm c})-hA_\Lambda$. Conditionally on $v^{\mathrm c}$ the entry is, up to sign, $f(q)=\sum_\alpha b_\alpha/(q-q_\alpha)$, the sum over the distinct eigenvalues of $H^{\mathrm c}$ (the levels with zero residue may be included); the $q_\alpha$ are the translates $E-\lambda_\alpha$ of the reflected spectrum of $H^{\mathrm c}$, so their gaps do not depend on $q$. The residues satisfy $\sum_\alpha\abs{b_\alpha}\le1$ by Cauchy--Schwarz for the endpoint spectral projections. By subadditivity of $z\mapsto z^s$, integrating each pole against the density of $q$ and splitting at distance one, $\E_q\abs f^s\le N(1+2M\sqrt N\,\ell^2)=S_N$, since $1/(1-s)=\ell^2$ (REVIEW22 \S1: eigenvalues can be coalesced in the fraction expansion). On $\abs q>\ell$ the same bound times $\sqrt2\,\ee^{-N\ell^2/4}$ holds, by widening the variance of $q$ by a factor two (the likelihood ratio of the two Gaussian laws is at most $\sqrt2\,\ee^{-N\ell^2/4}$ there).
+\step{1}{2} The probability that two eigenvalues lie within $K$ is at most $10(\ell+1)N^2K+2N\ee^{-\ell^2/2}$; this event depends only on $v^{\mathrm c}$.
+\step{2}{1} For every interval $I$, $\E[N_I(N_I-1)]\le(MN\abs I)^2$, where $N_I$ is the number of eigenvalues of $\widetilde H$ in $I$ counted with multiplicity.
+\pf (The estimate of the remark of \nref{s-cesaro}; it holds for every finite induced graph, independently of the range of the Ces\`aro theorem there. REVIEW22 \S1.) For a site $i$ let $N^{(i)}_I$ be the number of eigenvalues in $I$ of the matrix with row and column $i$ deleted. Deleting a site gives $N_I-1\le N^{(i)}_I$ (Cauchy interlacing: the counts at the two ends of the interval differ by zero or one in the same direction). Since $\sum_i\ip{\delta_i}{\one_I(\widetilde H)\delta_i}=N_I$,
+\[
+ N_I(N_I-1)\le\sum_i\ip{\delta_i}{\one_I(\widetilde H)\delta_i}\,N^{(i)}_I .
+\]
+The variable $N^{(i)}_I$ does not depend on $v_i$. Integrate $v_i$ first: scalar spectral averaging gives $\E_{v_i}\ip{\delta_i}{\one_I(\widetilde H)\delta_i}\le M\abs I$. The same one-site estimate summed over the $N-1$ sites of the deleted matrix gives $\E N^{(i)}_I\le(N-1)M\abs I$. Hence $\E[N_I(N_I-1)]\le N(N-1)(M\abs I)^2\le(MN\abs I)^2$.
+\step{2}{2} The gap event.
+\pf On $\max_x\abs{v_x}\le\ell$ the spectrum lies in $[-2\ell,2\ell]$ (the hopping has norm $4h$). A mesh of step $K$ gives at most $4\ell/K+3$ intervals of length $2K$ that cover every pair of eigenvalues at distance less than $K$; such a pair makes $N_I\ge2$ for one of them. By step $\langle2\rangle1$ with $\abs I=2K$ the factorial moment is at most $(2MNK)^2$, and the Gaussian tail $\Prob(\max_x\abs{v_x}>\ell)\le2N\ee^{-\ell^2/2}$ is added. Using $4M^2<1$ the displayed probability bound follows. The gaps of $\widetilde H$ and of $H^{\mathrm c}$ are the same (they differ by the shift $q$), so the event depends only on $v^{\mathrm c}$ and is independent of $q$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$. On the gap event we use the \emph{conditional} upper bound of step $\langle1\rangle1$ times its probability. This uses the invariance of the gaps under the shift $q$; it does not divide the matrix element by the gap.
+\step{1}{3} On the configurations outside every pole interval $\abs{q-q_\alpha}<u$ one has $\abs f\le u^{-1}$, hence $\abs f^s\le\ee^{16(j+1)}\abs f^{\tilde s}$; the poles with $\abs{b_\alpha}<K$ contribute at most $M\sqrt N\,N[2\ell^2K^s+2u(2/K)^s]$.
+\pf Off the pole intervals $\abs f\le u^{-1}$. Since $s-\tilde s=\ell^{-1}-\ell^{-2}>0$ and $\log(1/u)=16\ell(j+1)$, one has $\abs f^s=\abs f^{\tilde s}\abs f^{s-\tilde s}\le u^{-(s-\tilde s)}\abs f^{\tilde s}=\ee^{16(j+1)(1-1/\ell)}\abs f^{\tilde s}\le\ee^{16(j+1)}\abs f^{\tilde s}$ there (REVIEW22 \S1: ``$u^{-(s-t)}=\ee^{16(j+1)(1-1/\ell)}$''). Inside a pole interval of the pole $\alpha$ all the other terms together have modulus at most $2/K$: the other poles are at distance at least $K-u\ge K/2$ (REVIEW22). The contribution of the intervals with $\abs{b_\alpha}<K$ (this includes zero residues) is bounded, integrating the singularity by subadditivity (with $u^{1-s}\le1$), by
+\[
+ M\sqrt N\,N\bigl[2\ell^2K^s+2u(2/K)^s\bigr].
+\]
+\step{1}{4} For $\abs{b_\alpha}\ge K$ the integral over the near interval is at most $32\ell^2\ee^{16(j+1)}$ times the integral of $\abs f^{\tilde s}$ over the disjoint far interval $J_\alpha=[q_\alpha+u,q_\alpha+2u]$, which lies in $\mathcal F^+$ when the near interval meets $\mathcal F$ with $\abs q\le\ell$.
+\pf Inside the near interval $\abs f\le2\abs{b_\alpha}/\abs{q-q_\alpha}$. Throughout $J_\alpha$, $\abs f\ge\abs{b_\alpha}/(4u)$, since the principal term is at least $\abs{b_\alpha}/(2u)$ and the other terms at most $2/K\le K/(4u)$ (the report's inequality $2/K\le K/(4u)$; with $u=K^4$ it reads $8K^2\le1$). If the near interval meets $\mathcal F$ with $\abs q\le\ell$, every point of $J_\alpha$ is within $3u$ of an $\mathcal F$-point of the same scalar fibre $\{v^{\mathrm c}+q\one\}$, so the hypothesis on $\mathcal F^+$ puts $J_\alpha$ in $\mathcal F^+$. The ratio of the supremum of the density of $q$ on the retained near interval to its infimum on $J_\alpha$ is at most $2$, since $3Nu(\ell+3u)<\log2$. Integrating the two power bounds (the singular integral $\int\abs{b_\alpha}^s\abs{x}^{-s}\,\dd x$ over the near interval against the length-$u$ comparison interval $J_\alpha$ with $\abs f^{\tilde s}\ge(\abs{b_\alpha}/(4u))^{\tilde s}$) the former integral is at most
+\[
+ 2\cdot2\cdot2^s4^{\tilde s}\,\ell^2\abs{b_\alpha}^{s-\tilde s}u^{\tilde s-s}\ \le\ 32\,\ell^2\,\ee^{16(j+1)}
+\]
+times the latter. The two initial factors account for the density ratio and the two sides of the pole (REVIEW22 \S1). The $J_\alpha$ are disjoint, and $u^{\tilde s-s}=u^{-(s-\tilde s)}\le\ee^{16(j+1)}$. The term from outside the near intervals costs at most one more copy of the comparison expectation, after factoring out $\ee^{16(j+1)}$; thus $100\ell^2$ suffices. This argument compares \emph{integrals} across the same isolated pole of the box.
+\step{1}{5} Adding steps $\langle1\rangle1$ to $\langle1\rangle4$ gives (1).
+\pf Let $D_\ast=\ell(j+1)$; then $D_\ast\le\ell^2/16$, $S_N\le2\ell^5$, and $K=\ee^{-4D_\ast}$. The gap event costs at most $N(1+2M\sqrt N\ell^2)[10(\ell+1)N^2K+2N\ee^{-\ell^2/2}]$ (the report); together with the mean tail and the small-residue intervals the cost is at most (REVIEW22 \S1, ``Step 5'')
+\[
+ 40\ell^{10}\ee^{-4D_\ast}+4\ell^7\ee^{-\ell^2/2}+3\ell^5\ee^{-\ell^2/4}+4\ell^5\ee^{-3D_\ast}.
+\]
+For the last term $K^s\le\ee^{-3D_\ast}$ and $u(2/K)^s\le2K^3$ (REVIEW22 \S1; REPORT22 uses $s\ge3/4$, $N\le\ell^2$, $4\ell(j+1)\le\ell^2/4$, and $K^{3/4}=\ee^{-3\ell(j+1)}$). All four exponents are at most $-2D_\ast$ and the coefficients sum to less than $\ell^{14}$ for $\ell\ge10^7$. Hence the additive terms are below $\ell^{14}\ee^{-2\ell(j+1)}$, and the remaining configurations give the first term of (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$. The estimate is uniform in the entries $a,b$, the energy, and the admissible events.
+\end{proof}
+\begin{remark}
+\emph{Reading.} The report writes the entry as ``$f(q)=\sum_\alpha b_\alpha/(q-q_\alpha)$ up to sign'' with ``the $q_\alpha$ the translates of the reflected full spectrum''; the formula $q_\alpha=E-\lambda_\alpha$ and the identification of $b_\alpha$ with $\pm\ip{\delta_a}{\Sp_{\{\lambda_\alpha\}}\delta_b}$ are the transcriber's way of writing this. The graph is a finite induced subgraph of $\Z^2$ with hopping norm at most $4h$ (REVIEW22 statement 1); REPORT22 says ``a finite induced graph of $N$ independent standard Gaussian sites'', and the proof uses only the bound $4h$ on the hopping norm. The letter $u=K^4$ is the isolation scale of the report; it is not the dimensionless time $u=\sigma t$ of the dictionary's Abel average (no time occurs in this node).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The isolation scale $u$ decreases exponentially in $\ell j$. The estimate is used only in an unmarked, fixed-energy \emph{local moment} (in \nref{r-upper}, at $j=m$ and $N\le(2m+1)^2$). It places no fixed-width isolation condition on lattice plateau marks, and it does not prove the marked estimate (17) of REPORT19 in the marked square of radius $d^2$ (REPORT22 \S9). It uses the small volume of a single contracting block and a spacing threshold tied to its bare hopping power.
+\end{remark}
+\begin{remark}
+\emph{Check.} REPORT22 \S8 item 1 (closed form): in the near-pole comparison the singular-power integral is $2\abs b^su^{1-s}/(1-s)$, whereas the length-$u$ comparison interval gives at least $u(\abs b/(4u))^{\tilde s}$ before the near-interval factor $2^s$ and the density ratio; the resulting exponent is $u^{\tilde s-s}$, whose logarithm is $16(j+1)(1-1/\ell)$. Charging this cost on \emph{every} box configuration, instead of on the exception only, would lose a non-vanishing rate. The referee verified the additive constant (REVIEW22 \S1, ``Step 5''). Nothing is sampled.
+\end{remark}

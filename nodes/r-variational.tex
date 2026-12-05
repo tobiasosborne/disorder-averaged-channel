@@ -1,0 +1,90 @@
+\nodehead{r-variational}{Variational formulas for the plateau rate and the zero-width Abel rate}{accepted}{\nref{h-spatial}, \nref{h-certificate}, \nref{y-certified}, \nref{y-quadrature}, \nref{a-abel-rate}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT22 summary item 4, \S7 displays (8), (9), (10), steps $\langle1\rangle1$ to $\langle1\rangle3$}{REVIEW22 \S5 (``Step 1'', ``Step 2'', ``Step 3'', lines 105--127), summary table item 4: ``CORRECT. (9)--(10) are identities in the stated ordered limits''; accepted statement 5 (REVIEW22 \S7, lines 197--205)}{closed form: the Gibbs identity $\mathcal H(\pi\mid\lambda)+d\,\E_\pi\mathcal F=\mathcal H(\pi\mid\lambda_{\mathcal F})-\log Z$; the transfer threshold $d_1$ arithmetic by the referee; the constant $W_0$ as in \nref{y-quadrature} (b); no sampling}
+\begin{statement}
+Fix $0<h\le20/237$ and an integer $d\ge1$. Let $M=1/\sqrt{2\pi}$, $L=d^2$, $B_L=[-L,L]^2\cap\Z^2$ with open boundary, $N=(2d^2+1)^2$ the number of its sites, $\widetilde H$ the Hamiltonian $\diag(v)-hA$ of $B_L$, $\mu_d$ the product standard Gaussian law of $v\in\R^{B_L}$ (the \emph{original} law), $\Sp_{\{e\}}$ the spectral projections of $\widetilde H$, and $S=\one_{\{y_1\ge d\}}$ the projection onto the half-plane. For a disorder realisation $\omega=v$ and a width $\eta>0$ let
+\[
+ \mathfrak p_\omega=\sum_e\norm{S\,\Sp_{\{e\}}\delta_o}^2,\qquad
+ \mathfrak a_\omega(\eta)=\int_0^\infty2\eta\,\ee^{-2\eta u}\norm{S\,\ee^{-\ii u\widetilde H}\delta_o}^2\dd u
+\]
+(the sum over the distinct eigenvalues $e$ of $\widetilde H$), the through-masses from the origin to $y_1\ge d$ on the plateau and with Abel width $\eta$, so that $\E_{\mu_d}\mathfrak p_\omega=Q^L_d(\infty)$ and $\E_{\mu_d}\mathfrak a_\omega(\eta)=Q^{\mathrm A,L}_d(\eta)$. Put
+\begin{equation*}
+ \mathrm d\nu_d=\frac{\mathfrak p_\omega\,\mathrm d\mu_d}{\int\mathfrak p_\omega\,\mathrm d\mu_d},\qquad
+ \mathcal U_d=-d^{-1}\log\mathfrak p_\omega,\qquad
+ \mathcal V_{d,\eta}=-d^{-1}\log\bigl(\mathfrak a_\omega(\eta)/\mathfrak p_\omega\bigr). \tag{1}
+\end{equation*}
+For probability laws $\pi,\lambda$ on $\R^{B_L}$ let $\mathcal H(\pi\mid\lambda)=\int\log(\mathrm d\pi/\mathrm d\lambda)\,\mathrm d\pi$ (infinite if $\pi\not\ll\lambda$), and for a measurable $\mathcal F$ bounded below
+\[
+ \mathcal I_d(\lambda,\mathcal F)=\inf_{\pi\ll\lambda}\bigl\{\mathcal H(\pi\mid\lambda)/d+\E_\pi\mathcal F\bigr\}.
+\]
+\begin{enumerate}
+\item[(a)] (Positivity.) For every realisation $\mathfrak p_\omega>0$, $\mathfrak a_\omega(\eta)>0$, both are at most $1$, and $\mathfrak a_\omega(\eta)\le N\mathfrak p_\omega$; hence $\mathcal V_{d,\eta}\ge-(\log N)/d$.
+\item[(b)] (Finite-$d$ identities.) $\mathcal I_d(\lambda,\mathcal F)=-d^{-1}\log\E_\lambda\ee^{-d\mathcal F}$, the infimum being attained at $\mathrm d\lambda_{\mathcal F}=\ee^{-d\mathcal F}\mathrm d\lambda/\E_\lambda\ee^{-d\mathcal F}$. Consequently
+\begin{gather*}
+ \mathcal I_d(\mu_d,\mathcal U_d)=-\tfrac1d\log Q^L_d(\infty),\qquad
+ \mathcal I_d(\mu_d,\mathcal U_d+\mathcal V_{d,\eta})=-\tfrac1d\log Q^{\mathrm A,L}_d(\eta),\\
+ \mathcal I_d(\nu_d,\mathcal V_{d,\eta})=-\tfrac1d\log\frac{Q^{\mathrm A,L}_d(\eta)}{Q^L_d(\infty)} .
+\end{gather*}
+\item[(c)] (Transfer from the box to the lattice, at fixed $\eta$.) Let $s_0=6/7$, $c=2^{-s_0/2}\Gamma((1-s_0)/2)/\sqrt\pi$, $h_0=20/237$ and
+\begin{gather*}
+ \alpha=ch^{s_0}\bigl[1-.4536(h/h_0)^{2/7}\bigr],\quad\Gamma_h=ch^{s_0}/\alpha,\quad\theta_0=-\log(2.693851\,\alpha),\\
+ S_0=4\cdot3^{51}/(1-\ee^{-\theta_0}),\quad C_h=3M+2hM\ee^{-1/2},\\
+ W_0=4+2(4h+2)\,C_h\,h^{s_0/2}S_0\sqrt{2\Gamma_hc}\,\bigl(2+\sqrt{32/\theta_0}\bigr). \tag{2}
+\end{gather*}
+Let $\hat c=c_\upsilon$ and $K_\upsilon$ be the constants of \nref{y-certified} (a) at the heights $\upsilon=1$ and $\upsilon=2\eta$ (written $\hat c,K_1$ and $c_{2\eta},K_{2\eta}$), and
+\begin{gather*}
+ f=\min(\hat c/128,\ c_{2\eta}),\quad b_0=2+2\max(\log K_1,\log K_{2\eta}),\\
+ w=W_0+32h/\eta,\quad \beta=\min\bigl(\theta_0/4,\ \log(1+\eta/(8h))\bigr).
+\end{gather*}
+Then $\beta>0$, both lattice masses satisfy $Q_d(\infty)\ge f\ee^{-b_0d}$ and $Q^{\mathrm A}_d(\eta)\ge f\ee^{-b_0d}$ for all $d\ge1$, the errors satisfy $\abs{Q^L_d(\infty)-Q_d(\infty)}\le W_0\ee^{-\theta_0L/4}$ and $\abs{Q^{\mathrm A,L}_d(\eta)-Q^{\mathrm A}_d(\eta)}\le32(h/\eta)\ee^{-\log(1+\eta/(8h))L}$ for every $L\ge d$, and for
+\begin{equation*}
+ d\ \ge\ d_1=\Bigl\lceil\max\Bigl\{1,\ \frac{2b_0}\beta,\ \sqrt{\frac{2\log^{+}(2w/f)}\beta}\Bigr\}\Bigr\rceil
+\end{equation*}
+each of the two errors at $L=d^2$ is at most half of the corresponding lattice mass. In particular $\bigl\lvert d^{-1}\log Q^{d^2}_d(\infty)-d^{-1}\log Q_d(\infty)\bigr\rvert\le(\log2)/d$ and the same for the Abel mass, so the logarithmic rates transfer, also when the Abel and plateau masses differ exponentially.
+\item[(d)] (The variational expressions.) With $r_+(h)$ the upper limit of $-d^{-1}\log Q_d(\infty)$, $r^{\mathrm A}(h,\eta)$ and $r^{\mathrm A}_0(h)$ as in the dictionary,
+\begin{gather*}
+ r_+=\limsup_{d\to\infty}\mathcal I_d(\mu_d,\mathcal U_d),\qquad
+ r^{\mathrm A}_0=\inf_{\eta>0}\lim_{d\to\infty}\mathcal I_d(\mu_d,\mathcal U_d+\mathcal V_{d,\eta}), \tag{3}\\
+ r^{\mathrm A}_0-r_+=\inf_{\eta>0}\liminf_{d\to\infty}\mathcal I_d(\nu_d,\mathcal V_{d,\eta}). \tag{4}
+\end{gather*}
+More precisely, for every fixed $\eta>0$ the limit $\lim_d\mathcal I_d(\mu_d,\mathcal U_d+\mathcal V_{d,\eta})$ exists and equals $r^{\mathrm A}(h,\eta)$, and $\liminf_d\mathcal I_d(\nu_d,\mathcal V_{d,\eta})=r^{\mathrm A}(h,\eta)-r_+$. No large-deviation principle and no existence of a plateau limit is assumed; the identities hold also if $r_-<r_+$.
+\item[(e)] (The marked law.) $\nu_d$ is the disorder marginal of the plateau-marked law $\nu_{L}$ of \nref{y-quadrature} at $L=d^2$ (the positive measure on (disorder, landing, pole) with weight $b_j^2$, normalised by $Q^L_d(\infty)$).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): positivity and the finite-volume bound.
+\pf The transition from $o$ to the axial landing $(d,0)$ has non-zero $d$-th hopping moment: the unique straight path of $d$ hops gives $\ip{\delta_{(d,0)}}{\widetilde H^d\delta_o}=(-h)^d\ne0$ (a diagonal step would need more than $d$ steps). Since $\widetilde H^d=\sum_ee^d\Sp_{\{e\}}$, some spectral coefficient $\ip{\delta_{(d,0)}}{\Sp_{\{e\}}\delta_o}$ is non-zero, so $\mathfrak p_\omega>0$; the amplitude $\ip{\delta_{(d,0)}}{\ee^{-\ii u\widetilde H}\delta_o}$ is a non-zero analytic function of $u$ (its $d$-th derivative at $0$ is $(-\ii)^d(-h)^d\ne0$), hence non-zero on a set of positive measure, so $\mathfrak a_\omega(\eta)>0$. Both masses are at most one: $\mathfrak p_\omega=\sum_e\norm{S\Sp_{\{e\}}\delta_o}^2\le\sum_e\norm{\Sp_{\{e\}}\delta_o}^2=1$, and the integrand of $\mathfrak a_\omega$ is at most one against a probability density. With $B_e=S\,\Sp_{\{e\}}\delta_o$ one has $\mathfrak p_\omega=\sum_e\norm{B_e}^2$, and by Cauchy--Schwarz the squared norm of the time-dependent sum is $\norm{S\ee^{-\ii u\widetilde H}\delta_o}^2=\norm{\sum_e\ee^{-\ii ue}B_e}^2\le N\sum_e\norm{B_e}^2$ for every dimensionless time $u$ (at most $N$ distinct eigenvalues; this is the finite-volume bound of \nref{a-width} (b), whatever the multiplicities). Hence $\mathfrak a_\omega\le N\mathfrak p_\omega$ and $\mathcal V_{d,\eta}\ge-(\log N)/d$.
+\step{1}{2} (c): the transfer.
+\step{2}{1} The static error.
+\pf Use \nref{h-spatial} (b) with the certified last row of \nref{h-certificate} (the row $1/h_0=11.85$, $\Lambda=.5464$, $\mu=2.693851$, for which $\nu=\mu\alpha(h)<1$ at $h\le h_0$); the constants $s_0,c,\alpha,\Gamma_h,\theta_0,S_0,C_h$ are those of \nref{y-certified} (a). For the half-plane projection and every $L\ge d$, the error of replacing the lattice by $B_L$ is at most $4\ee^{-(K-4h)^2/2}+2KC_hh^{s_0/2}S_0\sqrt{2\Gamma_hc(8L+4)}\ee^{-\theta_0L/2}$ (\nref{h-spatial} (b) is for any site projection, the half-plane included; REVIEW22 \S5 step 2: ``This holds for the half-plane projection uniformly in $L\ge d$''). Choose $K=4h+\sqrt{\theta_0L}>4h$ and split the factor $\ee^{-\theta_0L/4}$ used in absorbing the two square roots into two equal exponential factors: the suprema of $\sqrt{\theta_0L}\,\ee^{-\theta_0L/8}$ and of $\sqrt{8L}\,\ee^{-\theta_0L/8}$ are at most $2$ and $\sqrt{32/\theta_0}$. This gives $\abs{Q^L_d(\infty)-Q_d(\infty)}\le W_0\ee^{-\theta_0L/4}$ with $W_0$ of (2), uniformly in $L\ge d$. This is the static part of \nref{y-quadrature} (b), which states the same constant.
+\step{2}{2} The Abel error and the floors.
+\pf For the Abel error \nref{a-width} (b) gives $\abs{Q^{\mathrm A}_d(\eta)-Q^{\mathrm A,L}_d(\eta)}\le32(h/\eta)\ee^{-\log(1+\eta/(8h))L}$ at every $\eta>0$, uniformly in $L\ge d$. By \nref{y-certified} (a), (c), (d), $Q^{\mathrm A}_d(\eta)\ge c_{2\eta}K_{2\eta}^{-2d}$ (width $\eta=\upsilon/2$ with $\upsilon=2\eta$) and $Q_d(\infty)\ge Q^{\mathrm A}_d(1/2)/D_d\ge\hat c\,K_1^{-2d}/(128d^2)$ (using $D_d\le128d^2$). Since $d^2\le\ee^{2d}$, both masses are at least $f\ee^{-b_0d}$. Each additive error at $L=d^2$ is at most $w\,\ee^{-\beta d^2}$, and $\beta>0$ at fixed $h,\eta$.
+\step{2}{3} The threshold.
+\pf For $d\ge d_1$ the two halves of $\beta d^2$ cover $b_0d$ (by $d\ge2b_0/\beta$) and $\log^{+}(2w/f)$ (by $d\ge\sqrt{2\log^{+}(2w/f)/\beta}$), so $w\ee^{-\beta d^2}\le\frac12f\ee^{-b_0d}$, at most half of the corresponding lattice mass. Then the box mass lies in $[\frac12,\frac32]$ times the lattice mass, and the logarithm differs by at most $\log2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} (b): the Gibbs variational identity.
+\pf For each of the three finite-volume functionals $\mathcal F$ ($\mathcal U_d\ge0$ since $\mathfrak p_\omega\le1$; $\mathcal U_d+\mathcal V_{d,\eta}=-d^{-1}\log\mathfrak a_\omega\ge0$; $\mathcal V_{d,\eta}\ge-(\log N)/d$ by (a)), $\mathcal F$ is bounded below and $Z=\E_\lambda\ee^{-d\mathcal F}$ satisfies $0<Z<\infty$ ($\mathcal F$ is finite since the masses are positive). With $\mathrm d\lambda_{\mathcal F}=\ee^{-d\mathcal F}\mathrm d\lambda/Z$,
+\[
+ \mathcal H(\pi\mid\lambda)+d\,\E_\pi\mathcal F=\mathcal H(\pi\mid\lambda_{\mathcal F})-\log Z ,
+\]
+valid with the extended non-negative entropy and a bounded-below $\mathcal F$. For $\pi=\lambda_{\mathcal F}$ both terms on the left are finite, since $\mathcal Fe^{-d\mathcal F}$ is bounded above and the negative part of $\mathcal F$ is controlled by the lower bound. Non-negativity of the entropy follows from $z\log z-z+1\ge0$, with equality for $\pi=\lambda_{\mathcal F}$. This proves the claimed infimum exactly. For $\lambda=\mu_d$: $\E e^{-d\mathcal U_d}=\E\mathfrak p_\omega=Q^L_d(\infty)$ and $\E e^{-d(\mathcal U_d+\mathcal V_{d,\eta})}=\E\mathfrak a_\omega=Q^{\mathrm A,L}_d(\eta)$. For $\lambda=\nu_d$: $\E_{\nu_d}\ee^{-d\mathcal V_{d,\eta}}=\E[\mathfrak p_\omega\,\mathfrak a_\omega/\mathfrak p_\omega]/\E\mathfrak p_\omega=Q^{\mathrm A,L}_d(\eta)/Q^L_d(\infty)$. The three partition functions are therefore $Q^L_d(\infty)$, $Q^{\mathrm A,L}_d(\eta)$ and their ratio.
+\step{1}{4} (d): the rates, in the stated ordered limits.
+\pf Fix $\eta>0$ (any, for $r_+$). By $\langle1\rangle2$ and $\langle1\rangle3$, $\bigl\lvert\mathcal I_d(\mu_d,\mathcal U_d)+d^{-1}\log Q_d(\infty)\bigr\rvert\le(\log2)/d$ for $d\ge d_1$, so $\limsup_d\mathcal I_d(\mu_d,\mathcal U_d)=r_+$ (finite, by the floor of $\langle1\rangle2$); similarly $\lvert\mathcal I_d(\mu_d,\mathcal U_d+\mathcal V_{d,\eta})+d^{-1}\log Q^{\mathrm A}_d(\eta)\rvert\le(\log2)/d$, and the Abel log rate converges to $r^{\mathrm A}(h,\eta)$ by \nref{a-abel-rate} (d); this is the limit of (3) at fixed $\eta$. Only after these spatial limits does \nref{a-width} (a) identify the infimum over $\eta>0$ of $r^{\mathrm A}(h,\eta)$ with $r^{\mathrm A}_0$. For the third identity, $\mathcal I_d(\nu_d,\mathcal V_{d,\eta})=\mathcal I_d(\mu_d,\mathcal U_d+\mathcal V_{d,\eta})-\mathcal I_d(\mu_d,\mathcal U_d)$ by (b); the first sequence converges, so subtracting the limsup of the second gives the liminf of the difference, $r^{\mathrm A}(h,\eta)-r_+$ (the volume comparison is at fixed positive width); taking the infimum over $\eta$ gives $r^{\mathrm A}_0-r_+$. This proves (3) and (4) without assuming a large-deviation principle or a plateau limit.
+\step{1}{5} (e): the disorder marginal.
+\pf By \nref{y-quadrature} (a), at $L=d^2$ the law $\nu_L$ gives weight $b_j^2$ to (disorder, landing, pole $j$) with $y_1\ge d$, normalised by $Q^L_d(\infty)$. Summing $b_j^2$ over the landings with $y_1\ge d$ and the poles (REVIEW22 \S5 step 1: ``by summing $b_j^2$ over landings and marks'') gives $\sum_{y_1\ge d}\sum_jb_j^2=\sum_e\norm{S\Sp_{\{e\}}\delta_o}^2=\mathfrak p_\omega$. Thus the disorder marginal of $\nu_L$ has density $\mathfrak p_\omega/Q^L_d(\infty)$ with respect to $\mu_d$, which is $\nu_d$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (1) The report defines $p_\omega,a_\omega$ ``from the origin to $y_1\ge d$, on the plateau and with Abel width $\eta$''; the formulas for $\mathfrak p_\omega$ and $\mathfrak a_\omega$ above, and $\E\mathfrak p_\omega=Q^L_d(\infty)$, $\E\mathfrak a_\omega=Q^{\mathrm A,L}_d(\eta)$, are the transcriber's explicit forms (the first with the sum over distinct eigenvalues, as the referee writes: ``For $B_j=S\Sp_{\{e_j\}}\delta_o$ indexed by distinct energies, the plateau is $\sum_j\norm{B_j}^2$''). (2) The report's $h_0$-row constants are those of \nref{y-certified} (a), with $.4536=1-.5464$ ($s_0=6/7$, $2(1-s_0)=2/7$). (3) The dependence of $d_1$ on $\eta$ is explicit; for the identities (3), (4) only the existence of such a threshold at each fixed $\eta$ is used.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The identities (3), (4) are in the ordered limits: the spatial limits at fixed width first, the infimum over widths last. They do not decide whether $r_-=r_+$ or whether $r^{\mathrm A}_0=r_+$. The relative-entropy terms include the cost of the atypical environments selected by the spatial decay. The optional evaluation of $\mathfrak a_\omega$ without a time integration, by the positive quadrature of \nref{y-quadrature} (a), summing $b_j^2D_j$ over all landings and marks, is the report's and referee's remark and is not used in the proof (\nref{y-quadrature} (a) as transcribed states its expected form).
+\end{remark}
+\begin{remark}
+\emph{Open (the referee's closing paragraph).} REVIEW22 \S7, closing paragraph: ``The annealed joining estimate, REPORT19 (17), and the hypothesis (11) of REPORT22 remain open. The arguments establish neither a single plateau rate at a fixed lattice disorder nor a strict gap there. The conjectures and subjective odds in REPORT22 \S10 are not accepted statements.'' The formula (4) is an expression of the gap, not a proof that it is positive or zero; \nref{r-gap} gives a conditional route.
+\end{remark}
+\begin{remark}
+\emph{Check.} The constant $W_0$ is that of \nref{y-quadrature} (b) (REVIEW22 \S5 step 2: ``This is the static part of \texttt{y-quadrature} (b)''); the transfer threshold was checked by the referee (``At the integer threshold $\lceil\max\{1,2b/\beta,\sqrt{2\log^{+}(2w/f)/\beta}\}\rceil$, the two halves of $\beta d^2$ cover $bd$ and $\log^{+}(2w/f)$''); the Gibbs identity is exact. Nothing is sampled.
+\end{remark}

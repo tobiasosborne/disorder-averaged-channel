@@ -73,6 +73,15 @@ leaves the sheet; a tick marks each decade of time. No music is added.
 ## Checks
 (completed in the section "Checks" of README.md in this directory)
 
+## Critique and changes
+A reader who had not seen the piece being made (a Sonnet subagent with the critic's brief) read the first
+cut. Changed after it: the caption of plate III said the particle "has stopped" at σ = 8 J while its curve
+was still rising, and now says it has moved less than four sites and still creeps; the labels of that chart
+no longer collide; the third shot has its own header; small type raised from 12.5 to 14.5 px; axis titles
+(sites from the start, J t) added; the string length r0 raised from 20 to 40 sites so that the lowest voices
+stay above 100 Hz; the decade tick has a different pitch in each dimension. Not changed: the slow opening
+seconds of each plate (the clock is the data's own), and the density of the three-dimensional sheets.
+
 ## Taste notes
 The owner asked for "a gorgeous video of the dynamics in 1d, 2d and 3d using the best methods that you
 can". Nothing else was said about taste for this piece.

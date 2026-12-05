@@ -1,0 +1,139 @@
+\nodehead{cu-confinement}{Uniform confinement and pure point type on the cubic lattice}{accepted}{\nref{h-criterion}, \nref{h-certificate}, \nref{h-spatial}, \nref{s-rate}, \nref{s-remainder}, \nref{in-saw3}, \nref{cu-gap}, \nref{cu-pointwise}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT25 \S4 steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (4.1), (4.2), and \S9 steps $\langle1\rangle1$, $\langle1\rangle2$ (the certified row); summary item 3}{REVIEW25 summary table target 3: ``CORRECT'' ($\sigma/J\ge26.644219$, using the published cubic connective-constant bound; the unsigned bounded-degree criterion also holds); \S2 (``\S4 steps 1--3'', ``\S9 arithmetic'', ``\S4 step 4, walk input'', ``\S4 step 5''); accepted statement 3 of \S7; supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item C2 ``CORRECT''}{computer-assisted: interval and exact integer arithmetic for the scalar certificate (922 rectangles), rerun by the referee, with an independent interval postprocessing of the threshold; the published bound $\mu_{\mathrm{SAW}}(\Z^3)<4.7114$ is an input read at the level of the abstract; see the remark \emph{Check} for what is exact and what is a floating-point search}
+\begin{statement}
+This node concerns the simple cubic lattice $\Z^3$ and its finite induced subgraphs (patches), and, in part (e), countable simple graphs of degree at most $b$: not the square lattice of the dictionary. Gaussian model, $h=J/\sigma$, $\widetilde H=\diag(v)-hA$ on the graph considered, energies in $\sigma$-units; $c_s=2^{-s/2}\Gamma((1-s)/2)/\sqrt\pi$ for $0<s<1$, $M=(2\pi)^{-1/2}$. The \emph{threshold} of this node rests on the published upper bound $\mu_{\mathrm{SAW}}(\Z^3)<4.7114$ for the connective constant of self-avoiding walks on $\Z^3$ (\nref{in-saw3}), a literature input read at the level of the abstract, and on a computer-assisted scalar certificate (step $\langle1\rangle4$).
+
+\textbf{(a)} Put $s=8/9$, $h_0=1/26.644219$, $\Lambda=.5420$, $\mu=4.7114$ and, for $0<h\le h_0$,
+\begin{align*}
+ \alpha&=c_sh^s\bigl[1-(1-\Lambda)(h/h_0)^{2(1-s)}\bigr],\qquad \Gamma=c_sh^s/\alpha,\\
+ z&=\sqrt{\alpha/\mu},\qquad \theta=\log(z/\alpha),\qquad S=z^{-1}\exp\bigl[2\mu z/(1-\mu z)\bigr],\\
+ U&=4M\Gamma S(6h+1)+4 .\tag{1}
+\end{align*}
+Then $\mu z<1$, $\theta>0$ and $U<\infty$. (The letters $\alpha,\Gamma,z,\theta,S,U$ are local to this node.)
+
+\textbf{(b)} For every $0<h\le h_0$, every finite induced subgraph of $\Z^3$ and $\Z^3$ itself, every launch site and every $d\ge1$, the averaged probability, at any time $t\ge0$, of finding the particle outside the launch-centred sup-norm cube of radius $d-1$ (and likewise outside the graph ball of radius $d-1$ about the launch) is at most
+\begin{equation}
+ \sup_t P_{d-1}(t)\le U\,\ee^{-\theta d/2}. \tag{2}
+\end{equation}
+
+\textbf{(c)} For $0<h\le h_0$ the infinite-volume operator $\widetilde H$ on $\Z^3$ has, almost surely, pure point spectral type.
+
+\textbf{(d)} (Any countable simple graph of bounded degree.) Let $\Gamma_b$ be a countable simple graph of maximal degree at most $b$, $b\ge2$, $s=3/4$, and $h<(bc_s)^{-1/s}$. Put $\alpha=c_sh^s$, $\Gamma=1$, $\theta=-\log(b\alpha)$, $S=(1-b\alpha)^{-1}$, $U=4MS(bh+1)+4$. Then $\theta>0$ and, for every launch, every $d\ge1$ and every finite induced subgraph, the averaged probability at any time of being outside the graph ball of radius $d-1$ about the launch is at most $U\ee^{-\theta d/2}$, and the operator on $\Gamma_b$ has almost surely pure point spectral type. For the hypercubic lattice $\Z^D$ ($b=2D$) the conclusion holds for the sup-norm cube of radius $d-1$ as well.
+\end{statement}
+\begin{proof}
+\step{1}{1} The Green bound on finite depleted graphs, for the unsigned count of simple paths.
+\pf
+On a finite depleted graph let $G=(\widetilde H-E)^{-1}$. The diagonal is a shifted one-site pole, and $G_{xy}=N_x/(v_x-\xi_x)$ with $N_x=h\sum_{j\sim x}G^{(x)}_{jy}$ for $x\ne y$, $N_y=1$. Fixed-energy poles are null by the diagonal determinant polynomial. Integrating gives $c_s\mathfrak d(\xi_x)|N_x|^s$, where $\mathfrak d(b')=\E|v-b'|^{-s}/c_s\le1$ by layer cake. This is \nref{h-criterion} step 1, just the Schur row. With subadditivity instead of signed allocation, iteration until hitting $y$ gives $c_s\sum_{\gamma:x\to y}(c_sh^s)^{|\gamma|}$ over simple paths (length zero for $x=y$); visited vertices have been deleted. This proves the general-dimensional unsigned version of the Green bound.
+\step{1}{2} The signed allocation and the scalar inequality (3) give the path bound for the cubic improvement.
+\pf
+For the cubic improvement use \nref{h-criterion} steps 2--5. To specify the scalar condition put $\omega(r)=\min(r^s,r^{s-1})$ for $r>0$, zero otherwise. Allocate $|N_x|^s$ among its same-sign summands $Y_j$ in proportion to $|Y_j|$; their total modulus exceeds or equals both $|N_x|$ and each participating $|Y_j|$, so the allocation to $j$ is at most $|Y_j|^s\omega(N_x/Y_j)$. Empty or zero cases contribute zero. For the doubly deleted resolvent $G_2$, coupling columns $b_i=h\one_{k\sim i}$, and $u'=v_j-b'$, $b'=E+b_j^tG_2 b_j$, ordinary block elimination gives $\xi_x=a'+(kh)^2/u'$ with $a'=E+b_x^tG_2 b_x,\ kh=h+b_x^tG_2 b_j$. The source row is $N_x=C'+kY_j,\ Y_j=hN_j/u'$: solving the doubly deleted rows gives their source response plus $G_2b_j\,G^{(x)}_{jy}$. If $j=y$, the exterior source vanishes and $N_j=1$. Hence $N_x/Y_j=k+\varsigma u'$ with $\varsigma=C'/(hN_j)$ independent of $v_j$ whenever this summand is nonzero. All formulas sum over the actual neighbours with no degree-dependent coefficient.
+
+For $\mathfrak d\le f\le1$, the scalar bound
+\[
+ \int \rho(b'+u')|u'|^{-s} f(a'+k^2h^2/u')\omega(k+\varsigma u')\,du'
+ \le c_s\Lambda_h f(b') \tag{3}
+\]
+therefore reduces the weighted numerator by one edge, leaving $f(b')|N_j|^s$ times $\alpha=c_s h^s\Lambda_h$. Iteration proves $\E|G_{xy}|^s\le c_s\sum_{\gamma:x\to y}\alpha^{|\gamma|}$. At positive imaginary part the Poisson majorant of the subharmonic modulus power gives the same bound after averaging; as in \nref{h-criterion} step 6 the finite rational spectral sum has integrable boundary singularities of order $s<1$, decays at infinity, and permits passage from a positive height down to zero under the Poisson integral. For the unsigned version complex poles can also be integrated directly.
+In this step $\Lambda_h=1-(1-\Lambda)(h/h_0)^{2(1-s)}$, so that $\alpha=c_sh^s\Lambda_h$ (the report's $\Lambda_h$ is defined through the $\alpha$ of the statement).
+\step{1}{3} Certification of (3) at $h_0$ and the extension in $h$.
+\pf
+Here is the scalar certification and the extension in $h$. Write $U_c$ for the numerical integration cutoff, $d_c=U_c(1-s)/(2-s)=U_c/(m_c+1)$, $e(b')=\exp(-b'^2/2-d_c|b'|)$, and $f=\min(1,(\mathfrak d-(1-\Lambda)e)/\Lambda)$. The Gaussian cosh shift gives $\mathfrak d(b')\ge e^{-b'^2/2}$, hence $f\ge\mathfrak d$. Let $g_0(v)$ be the verified nondecreasing lower envelope of $\inf_{|w|\ge v}(1-f(w))$. With $t'=k^2h_0^2/u'$, $a_0=|a'|$, integrate on $0<u'<U_c$ the function
+\[
+ W=\max\{2[1-\max(1/2,\min(1,|k|^s))],\ 
+      g_0(t'+a_0)+g_0((t'-a_0)_+)\}.
+\]
+It bounds from below the two combined deficits $1-f\omega$ at $\pm u'$: one opposite sign of the arguments of $\omega$ loses at least one, and when both are positive their $s$-powers sum to at most $2|k|^s$ by concavity. The pole arguments have the two displayed lower bounds on their absolute values. Both deficits are nonnegative. The lower sum $\int_0^{U_c}W\rho(u')u'^{-s}du'/c_s$ is at least the required $\max(1-\Lambda,\sup_{b'}(\mathfrak d(b')-\Lambda)/e(b'))$, by step $\langle1\rangle4$. The smaller of the two shifted Gaussian densities costs a factor $e^{-b'^2/2-|b'|u'}$; Jensen costs at most the factor $e^{-d_c|b'|}$ because $\rho W$ decreases in $u'$ and the mean under $u'^{-s}$ alone is $d_c$. This verifies both branches of (3) at $h_0$. For $h=r h_0$ keep $u'\le r^2U_c$ and rescale by $r^2$; the pole shift is restored, the cancellation bound is uniform in $\varsigma$, the density lower bound improves, and the loss is multiplied by $r^{2(1-s)}$. Taking the resulting convex combination of the $h_0$ bound and $\mathfrak d\le f$ proves (3) with the stated $\alpha$. Its monotonicity follows by differentiation and $1-\Lambda<s/(2-s)$. These are \nref{h-certificate} steps 1--4 with their exponent-dependent integrals recomputed. The new row is a sufficient certificate; no optimisation lower bound on $X_3$ is implied.
+\step{1}{4} The certified row (the computer-assisted scalar input).
+\step{2}{1} The row: $m_c=9$ ($s=8/9$), $\Lambda=.5420$, $U_c=0.54$, passes at the test point $1/h_{\mathrm{test}}=26.65$ and at the endpoint $1/h_0=26.644219$.
+\pf
+The deterministic calculation for (3) at $1/h_{\rm test}=26.65$ gave the following outward bounds. The row changes the exponent from the square-lattice $6/7$ to $8/9$.
+\begin{center}\begin{tabular}{@{}rrrrrrr@{}}
+$m_c$ & $\Lambda$ & $U_c$ & intervals & required loss & verified loss & rectangles\\
+ & & & & (upper) & (lower) & \\\hline
+9 & 0.5420 & 0.54 & 6144 & 0.458734769 & 0.458734815 & 922
+\end{tabular}\end{center}
+The contraction at that test point is below $0.999807156$. Increasing $h_{\rm test}$ at fixed $\Lambda,U_c,s$ increases $t'=k^2h^2/u'$ and hence both terms of the shift envelope used in step $\langle1\rangle3$. The cap verification and the cancellation bound stay valid. The whole row therefore works at any $h_0\ge h_{\rm test}$ for which $\mu c_s h_0^s\Lambda<1$. Its exact open threshold is
+\begin{multline*}
+ X_{\rm row}=(4.7114\,c_{8/9}\,0.5420)^{9/8}
+ \in\bigl(26.64421833921420313294665,\\
+ 26.64421833921420313294672\bigr).
+\end{multline*}
+\textbf{Use $X_3=26.644219$ and $h_0=1/X_3$ in step $\langle1\rangle3$.}
+The endpoint contraction is below $0.999999978$; scaling down in $h$ proves the full closed half-line. Any $X_3>X_{\rm row}$ sufficiently close to it also works. This is the best row obtained in this calculation. No lower bound on the best possible result of the signed method is established.
+\step{2}{2} The certificate algorithm.
+\pf
+The saved driver specialises the source of the checked integer rectangle calculation in \nref{h-certificate} step 5 and uses the independent interval hull and gamma routines of REVIEW4. The following details specify what its generalisation verifies.
+\begin{itemize}
+\item
+$s=1-1/m_c$; use $u'=U_c t^{m_c}$. The singular measure becomes $m_c U_c^{1-s}\,dt$. For $N_c=6144$ use right endpoints $t=i/N_c$ for the nonincreasing product of the Gaussian and the lower envelope $W$. Shifts $k^2h_{\rm test}^2/u'$ are floored as rational integers at scale $10^5$, with the power $m_c$ in numerator and denominator. On each rectangle use its low $k$ for the shifts and high $k$ for cancellation, its low $|a'|$ for the first envelope and high $|a'|$ for the second. $k\ge1$ is covered by the cells ending at 1, and the unbounded last $|a'|$ cell drops the second envelope. The script separately checks that the accepted rectangles cover the entire parameter strip including these tails.
+\item
+The upper convolution enclosure uses $\mathfrak d(z)=e^{-t}\sum_{j\ge0}[(1-s)/2]_j t^j/([(1/2)]_j j!)$, $t=z^2/2$, from the cosh expansion, with rising factorials. At $z\le12$ truncate at 180 and bound the omitted series before multiplication by $e^{-t}$ by $2t^{181}/181!$ since subsequent ratios are $<1/2$. Farther out use the min over $v=1/2,1/3,1/5,1/10$ of $[(1-v)z]^{-s}/c_s+2^{(1-s)/2}e^{-(vz)^2/4}$. This follows by splitting the Gaussian variable at $|V|=vz$ and widening the tail density to variance two before using its maximal shifted negative moment. On each interval the monotone upper convolution at its left endpoint and the lower $e$ at its right yield a lower deficit. A running minimum towards the origin makes it a half-line lower envelope. The final unbounded interval uses zero for its lower $e$. The independent cap grid uses intervals of width $0.0005$ until $\mathfrak d\le\Lambda$. Tail monotonicity finishes this supremum test.
+\item
+The interval gamma value uses $\Gamma(1/(2m_c))$, computed by the REVIEW4 integral routine at integer $2m_c=18$. Its polynomial integral uses the exponential Taylor series to even degree 260 on the transformed interval ending at exponent 48, the signed next-term bound, and the exterior tail bounded by $48^{1/(2m_c)-1}e^{-48}$. The scalar functions are evaluated by interval operations at 35 decimal places (65 for this gamma polynomial), with an extra unit outward on conversion at scale $10^9$. The final weighted sums and subdivisions use unbounded integers. The required loss bound is strictly below $s/(2-s)$. The numerical claims are the inequalities verified by these sums and intervals, with the published walk bound as the external input. The open threshold is an algebraic postprocessing of the row and uses no extrapolation of numerical data.
+\end{itemize}
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$: the inequality (3) at the endpoint $h_0$ with the values of step $\langle1\rangle3$ (the first branch with $1-\Lambda$ and the second with $\sup_{b'}(\mathfrak d(b')-\Lambda)/e(b')$) holds by the verified loss; the numbers are in the remark \emph{Check}.
+\step{1}{5} For $0<h\le h_0$: $\mu\alpha(h)<1$, hence $\mu z<1$, $\theta>0$ and $U<\infty$.
+\pf By step $\langle1\rangle3$ $\alpha$ is nondecreasing in $h$ on $(0,h_0]$, and at the endpoint $\mu\alpha(h_0)$ is below $0.999999978$ (step $\langle1\rangle4$, ``the endpoint contraction''). Hence $\mu\alpha(h)<1$, so $\mu z=\sqrt{\mu\alpha}<1$ and $z/\alpha=(\mu\alpha)^{-1/2}>1$, that is $\theta>0$, and $S<\infty$.
+\step{1}{6} The walk input and the bridge decomposition: for $0<z<1/\mu$, $\sum_{n\ge0}c_nz^n\le z^{-1}\exp[2\mu z/(1-\mu z)]$, and the sum over walks of length at least $d$ is at most $S\ee^{-\theta d}$ at $z=\sqrt{\alpha/\mu}$ with $\alpha$ in place of $z$.
+\step{2}{1} The literature input.
+\pf The rigorous literature input is $\lim c_n^{1/n}<4.7114$ for the counts $c_n$ of simple cubic lattice walks from $0$ (here walks are self-avoiding), \nref{in-saw3}: MacDonald, Joseph, Hunter, Moseley, Jan and Guttmann, J.\ Phys.\ A 33 (2000), 5973. The report and the referee read the published abstract, which states this upper bound separately from the series estimates; the derivation in the paper was not read (see \nref{in-saw3}).
+\step{2}{2} Bridges: $\mathsf b_n\le\mu^n$.
+\pf
+An explicit prefactor is needed: the input alone does not give $c_n\le\mu^n$. Call a nonempty walk a bridge if its first coordinate strictly exceeds its start thereafter and never exceeds its end. If $\mathsf b_n$ counts such bridges, concatenating any $k$ bridges of length $n$ gives distinct walks (the vertex ranges after each joint lie strictly beyond it). Thus $\mathsf b_n^k\le c_{kn}$, so $\mathsf b_n\le\mu^n$.
+\step{2}{3} Strict half-space walks: the generating function $H_+(z)$ of walks whose first coordinate is strictly positive after the start (including the empty walk) satisfies $H_+(z)\le\exp[\sum_{n\ge1}\mathsf b_nz^n]$.
+\pf
+For a strict positive half-space walk cut at the \textbf{last} maximum of its first coordinate, then the last minimum of its suffix, then the last maximum, continuing to its end. Each leg goes strictly beyond its starting plane in its chosen direction and stays between its endpoint planes. The positive integer spans strictly decrease: the next suffix stays strictly inside the preceding starting plane on that side and strictly away from its own starting plane after the cut. Reflection of alternate legs and translation to the origin give bridges indexed by distinct decreasing spans. This encoding is injective since the ordered legs can be reflected and concatenated back. Including the empty walk, its generating function $H_+(z)$ is bounded by the product over spans of $1+$ the bridge generating function of that span, hence by $\exp[\sum_{n\ge1} b_nz^n]$.
+\step{2}{4} Arbitrary walks: $\sum c_nz^n\le H_+(z)^2/z\le z^{-1}\exp[2\mu z/(1-\mu z)]$ for $0<z<1/\mu$.
+\pf
+Cut an arbitrary walk at the first minimum of its first coordinate. Its reversed prefix is strict, and its weak positive suffix becomes strict by prepending one positive step and translating. The encoding is injective (the start of the joined path fixes the translation), and total length increases by one.
+Consequently
+\[
+ \sum_{n\ge0} c_n z^n\le H_+(z)^2/z\le z^{-1}\exp[2\mu z/(1-\mu z)]\qquad(0<z<1/\mu),\tag{4}
+\]
+the second inequality because $\mathsf b_n\le\mu^n$ gives $\exp[\sum_{n\ge1}\mathsf b_nz^n]\le\exp[\mu z/(1-\mu z)]$ (REVIEW25 \S2, ``\S4 step 4'').
+\step{2}{5} Patches and distance $d$.
+\pf
+This replaces the planar suffix matrix of \nref{h-spatial} step 1. In a patch deletions only reduce the counts. Endpoints at graph distance at least $d$ need at least $d$ steps; replacing $z$ by $\alpha$ costs $e^{-\theta d}$. The alternative degree-only bound uses $c_n\le b^n$ and sums the resulting geometric tail directly.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ is the input, steps $\langle2\rangle2$ to $\langle2\rangle4$ give (4) (with $S=z^{-1}\exp[2\mu z/(1-\mu z)]$ of the statement), and step $\langle2\rangle5$ the tail sum.
+\step{1}{7} The response from the deleted root, the band, the energy tail, and the bound (2).
+\pf
+For the response from a deleted root $w=G^{(o)}h\one_{j\sim o}$, the initial bare edge and the $c_s$ from the Green estimate cost $\Gamma=c_sh^s/\alpha$. Thus $\sum_{\mathrm{dist}\ge d}\E|w_x|^s\le\Gamma S e^{-\theta d}$. In the band $[-K,K]$ put $Y_x=\sum |u_j(o)|^{2-s}|u_j(x)|^s$ over levels there. H\"older against $\sum |u_j(x)|^2\le1$ gives absolute transition probability in the band at most $Y_x^{2/(2-s)}\le Y_x$ at all times. Root substitution from \nref{cu-gap} step $\langle1\rangle4$ gives $\E Y_x\le M\int_{-K}^K\E|w_x|^s\,dE$. This is \nref{s-rate} step 1 with any site set beyond the given distance.
+The expected spectral mass outside this band is at most $2e^{-(K-bh)^2/2}$ for $K>bh$. Indeed the ordered expansion of $\langle o|e^{u'\widetilde H}|o\rangle$ with $n$ hops has at most $b^n$ walks and time-simplex volume $|u'|^n/n!$. Averaging the diagonal exponential gives at most $e^{u'^2/2}$, since the absolute residence times sum to $|u'|$. Summing absolute terms gives $e^{u'^2/2+bh|u'|}$; optimise the exponential Markov bound on each side. This replaces $4h$ in \nref{s-remainder} step 6. Minkowski on the two band vectors and $(v+w)^2\le2(v^2+w^2)$ now give $4KM\Gamma S e^{-\theta d}+4e^{-(K-bh)^2/2}$. Take $K=bh+\sqrt{2\theta d}$, using $\sqrt{2y}e^{-y/2}\le1$. This proves (2), since leaving the cube requires graph distance at least $d$. At each fixed time strong resolvent convergence implies strong convergence of the unitaries; for an ambient graph ball the finite patch graph-distance tail bounds the restriction outside that ambient ball. Thus (2) passes to the graph. Averaging over time, then increasing the finite ball, forces total expected atomic mass one by \nref{cu-pointwise} (b) and (c); on intersecting the full-probability events for countably many launches, the pure point subspace is the whole space.
+\step{1}{8} The bounded-degree version (d).
+\pf Take $s=3/4$. In step $\langle1\rangle1$ the unsigned count gives $\E\abs{G_{xy}}^s\le c_s\sum_{\gamma:x\to y}(c_sh^s)^{\abs\gamma}$ over simple paths, and the number of simple paths of length $n$ is at most $b^n$ (``the alternative degree-only bound uses $c_n\le b^n$ and sums the resulting geometric tail directly''). With $\alpha=c_sh^s$, the first bare edge and the $c_s$ of the Green estimate cost $\Gamma=c_sh^s/\alpha=1$, and $\sum_{n\ge d}b^n\alpha^n=(b\alpha)^d/(1-b\alpha)=S\ee^{-\theta d}$ for $b\alpha<1$, that is $h<(bc_s)^{-1/s}$. The argument of step $\langle1\rangle7$ then applies with this $\Gamma,S,\theta$, with the heat expansion count $b^n$, and gives the bound $4KM S\ee^{-\theta d}+4\ee^{-(K-bh)^2/2}$, hence, for $K=bh+\sqrt{2\theta d}$, the bound $U\ee^{-\theta d/2}$ with $U=4MS(bh+1)+4$ (for $b=6$ and $\Gamma$ general this is the form $4M\Gamma S(bh+1)+4$ of (1)). The pure point conclusion is that of step $\langle1\rangle7$. The sup-norm cube of $\Z^D$ of radius $d-1$ has exterior at graph distance at least $d$, and $b=2D$.
+\qedstep{1}
+\pf Part (a) is steps $\langle1\rangle3$ to $\langle1\rangle5$ (with step $\langle1\rangle6$ for $S$); (b) and (c) are steps $\langle1\rangle6$ and $\langle1\rangle7$ with $b=6$; (d) is step $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The proof uses the \emph{proofs} of \nref{h-criterion} (steps 1 to 6), \nref{h-certificate} (steps 1 to 4 and 5, the integer rectangle calculation), \nref{h-spatial} (steps 1 and 2.1 to 2.3), \nref{s-rate} (step 1) and \nref{s-remainder} (steps 1 to 7) at the new parameters, as REPORT25 does (``This is \nref{h-criterion} step 1'', ``These are \nref{h-certificate} steps 1--4 with their exponent-dependent integrals recomputed'', ``This is \nref{s-rate} step 1 with any site set beyond the given distance'', ``This replaces $4h$ in \nref{s-remainder} step 6''), not their statements: the transfer is listed in the next remark. (ii) The scalar $\Lambda_h$ of step $\langle1\rangle2$ is the transcriber's name for $\Lambda_h=1-(1-\Lambda)(h/h_0)^{2(1-s)}$, the factor of $\alpha$ in the statement of the report. (iii) Step $\langle1\rangle5$ is the transcriber's assembly of two statements of the report and the referee (monotonicity of $\alpha$, and the endpoint contraction below $0.999999978$); the report states $\theta>0$ without a separate step. (iv) In step $\langle1\rangle7$ the report's launch $a$ is written $o$. (v) The letters $b$ (maximal degree, $b=6$ for $\Z^3$ and $b=2D$ in part (d)), $z$, $S$, $U$, $K$, $\mathsf b_n$ and $c_n$ are local to this node; $\mathsf b_n$ (the number of bridges of length $n$) is the report's $b_n$. (vi) Part (d) of the statement combines the sentence of REPORT25 \S4 (``For all $D$ a simpler explicit choice is $s=3/4$\dots\ That version works on any bounded-degree graph of degree at most $b$'') with the unsigned count of step $\langle1\rangle1$; the report gives no separate proof of it, and step $\langle1\rangle8$ is what the report's sentences say.
+\end{remark}
+\begin{remark}
+\emph{Transfer.} REVIEW25 \S2 audits the earlier proofs as follows (``free'': dimension-free; ``change'': a replaced input, checked).
+\begin{center}\begin{tabular}{@{}p{34mm} p{74mm}@{}}
+earlier node, step & transfer\\\hline
+\nref{h-criterion} 1--6 & free: Schur row, signed allocation, weighted iteration, harmonic continuation\\
+\nref{h-certificate} 1--4, 6 & free scalar scheme; change for the new exponent, loss-envelope parameters and threshold; the report proves the monotone comparison also above its test hopping\\
+\nref{h-certificate} 5.1--5.3 & change: new interval inputs, mesh, row, and exact rectangle cover\\
+\nref{h-spatial} 1, 2.1--2.3 & change for its planar walk susceptibility, cut counts and hopping norm; free for first-hop accounting, squaring, and pure point type from tightness\\
+\nref{s-rate} 1 and \nref{s-remainder} 6 & free for H\"older, root averaging and the residence-time Gaussian bound; change for $bh$ and the walk and distance counts
+\end{tabular}\end{center}
+The planar comparator is REPORT14 \S3 and REVIEW14 \S1 (node \texttt{z-threshold}): $s=12/13$, $\Lambda=.333664$, a first-moment Jensen bound, a planar suffix transfer with $\mu=2.683139$ and prefactor $4\cdot3^{54}$, and closed endpoint $11.249903$; the older row of \nref{h-certificate} is $s=6/7$ with threshold $11.85$. These are comparisons only and are not used in the proof.
+\end{remark}
+\begin{remark}
+\emph{Check.} What is computed. The certificate is the inequality (3) for the scalar loss at $s=8/9$, $\Lambda=.5420$, $U_c=0.54$, quadrature $6144$ intervals. The referee read the driver (the specialisations of \texttt{scratch4/pivot.py} and \texttt{review4\_scratch/certificate\_audit.py}), reran it, and obtained a required loss of at most $0.458734769$, a verified loss of at least $0.458734815$, $922$ rectangles, and a contraction below $0.999807156$ at $1/h_{\mathrm{test}}=26.65$. An independent interval postprocessing by the referee (integrating a different Taylor truncation, with exact rational coefficients) enclosed $X_{\mathrm{row}}$ in $(26.64421833921420313294665,\ 26.64421833921420313294672)$ and gave $0.9999999779552497\dots<0.999999978$ for the contraction at the closed endpoint $1/h_0=26.644219$. Scripts and commands (from the project root, one process, BLAS and OpenMP threads limited to one):
+\begin{verbatim}
+python3 theory/large_t/scratch25/cubic_cert.py \
+    9 26650 5420 6144 54
+python3 theory/large_t/scratch25/check.py
+\end{verbatim}
+(the referee also ran \texttt{explore.py} in the same directory and \texttt{constants.py}, \texttt{identities.py} in \texttt{review25\_scratch}; outputs \texttt{certificate.out}, \texttt{author\_check.out}). What is exact: the inequalities verified by the interval routines (directed outward rounding, first in interval arithmetic and then at integer scale $10^9$; the shifts floored as rational integers at scale $10^5$) and by the unbounded-integer sums, and the leaf cover of the parameter strip, checked by exact coordinate intervals; the enclosure of $X_{\mathrm{row}}$ is an algebraic postprocessing of the row and uses no extrapolation of numerical data. What is not a proof: ``the optional search uses uncontrolled floating point and supplies candidate parameters'' (REVIEW25 \S2); the report calls it a floating-point parameter search used only to choose candidate certificate parameters. What is external: the number $\mu=4.7114$ is a published upper bound read at the level of the abstract (REVIEW25 \S2, ``walk input''); the referee checked Table I of Schram, Barkema and Bisseling and the length-doubling derivation, which give the count of the published enumeration, not the bound; see \nref{in-saw3}. No lower bound on the best possible threshold of the signed method is implied: ``the best row obtained in this calculation''.
+\end{remark}
+\begin{remark}
+\emph{Reading; owner's note of 2026-12-05.} Step $\langle1\rangle5$ identifies the number that the report calls
+the endpoint contraction with $\mu\alpha(h_0)$ and concludes $\theta>0$ from it. Neither the report nor the
+referee says this in words; REPORT25 \S4 has the inequality $\mu c_sh_0^s\Lambda<1$, and the audit recomputed the
+number (\texttt{consolidation/audit/cu.md}, unresolved item 3). The step is elementary and is the transcriber's. (The step examined is step $\langle1\rangle5$, the identification of the endpoint contraction with $\mu\alpha(h_0)$, the monotonicity of $\alpha$ and the conclusion $\theta>0$.) The supplemental referee report REVIEW\_T3, item C2, examined this step and found it correct; its argument is recorded there.
+\end{remark}

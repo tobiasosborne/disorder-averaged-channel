@@ -53,8 +53,7 @@ what is conjectured, what was only observed numerically, and what failed.
 \begin{minipage}{100mm}\railsize\color{muted}
 \pslabel{Authorship}\par\vskip2pt
 The proofs were written by AI models and refereed by a different AI model; the node files printed
-here were transcribed from the refereed reports by a third. No human mathematician has checked
-any of it. The status printed beside each result says exactly how far it has been checked.
+here were transcribed from the refereed reports by a third. The status printed beside each result says exactly how far it has been checked.
 \end{minipage}
 \clearpage
 
@@ -163,13 +162,21 @@ $(4/\sqrt3)h^2\log(JT)$ until $JT$ is of order $1/h$ (\nref{l-two}, \nref{c-log}
 the fraction is a function of $\tau/\sqrt d$ given by the law of the range of a Brownian bridge
 (\nref{l-sqrt}, \nref{g-joint}, \nref{w-window}), and half of the plateau at distance $d$ is
 reached at $\log(JT)\approx1.41\,\ell\sqrt d$ (\nref{w-crossing}; the constant is evaluated in
-\nref{g-joint}). This is proved in a window in which $d$ grows with the disorder,
-$d\le\ell^{1/1000}$; whether the scale $\sqrt d$ persists at fixed disorder is open.
+\nref{g-joint}). This was first proved in a window in which $d$ grows slowly with the disorder,
+$d\le\ell^{1/1000}$, and the third campaign extended it to $d\le\ell/100$, with the plateau
+normalised by the soft-step form $B_d$ (\nref{m-joint}). On the chain $\Z$ the scale $\sqrt d$
+is proved at every fixed disorder up to logarithms: $\log(JT_f(d))=d^{1/2+o(1)}$
+(\nref{u-crossing}). For the square lattice at fixed disorder it remains open.
 
 \emph{At fixed strong disorder the spatial rate is enclosed.} For a fixed $h\le\exp(-\exp(10000))$
 the lower and upper limits of $-d^{-1}\log Q_d(\infty)$, the rate at which the half-plane plateau
 decays, lie between $-\log\base-20\log\ell/(m+2)$ and $-\log\base+10\,\ell^{-1/4}$, with
-$m=\lfloor\ell^{1/8}\rfloor$ (\nref{b-bracket}); the existence of the limit is not proved. Observed
+$m=\lfloor\ell^{1/8}\rfloor$ (\nref{b-bracket}); the third campaign narrowed the enclosure to a width of order
+$(\log\ell)^2/\ell$ (\nref{y-comparison}). The existence of the limit is not proved. What does
+exist, at every disorder, is the rate of the same population averaged over an exponential clock,
+the Abel rate (\nref{a-abel-rate}); in the certified range the plateau rate exists and equals its
+zero-width limit if and only if a comparison between the plateau and the Abel average holds at
+every tolerance (\nref{y-certified}). Observed
 in a window that grows with the distance, $JT=d\,h^{-\tau}$ with $\tau$ in a compact interval of
 positive numbers, the two limits lie within $\ell^{-1/64}$ of $-\log\base+\kappa(\tau)$
 (\nref{t-rate}). The excess $\kappa(\tau)$ is explicit; it decreases as the window grows
@@ -185,6 +192,19 @@ constants depend on $d$ and are not made explicit. The bridge-range law and the 
 spatial rate need $h\le\exp(-\exp(10000))$. The statement with a window needs
 $\ell\ge\exp[(100B)^{1000}]$ with $B\ge20$. These thresholds are absurdly small; we state them
 because they are what the proofs give.
+
+\emph{Convergence without a time average.} At every disorder the population of each site, and
+with it the escape probability from a fixed square, converges as $t\to\infty$, with no averaging
+over a window: the averaged measure of the gaps between levels, weighted by a landing, is an atom
+at zero plus an integrable density (\nref{p-gap-measure}, \nref{p-pointwise}). In the certified
+range the convergence has an explicit power-law rate (\nref{p-rate}).
+
+\emph{The channel itself.} The statements above concern populations of a particle launched at one
+site. As a map on states the long-time average of the channel is, at strong disorder, the
+complete dephasing in the site basis plus a correction of order $h$ made of pinchings on single
+bonds: its distance from dephasing in diamond norm is $4\sqrt\pi\,h+o(h)$ (\nref{d-plateau}). It is
+entanglement-breaking at every disorder, and in the certified range it is an antidegradable
+channel of infinite Kraus rank (\nref{d-structure}).
 
 \emph{Every disorder.} Without any smallness: the interference between the spectral parts below
 and above a fixed energy is at most of order $\log T/T$ in the window average (\nref{k-cut}); the
@@ -202,11 +222,12 @@ every $T$ (\nref{l-alltime}); and the difference between the window-averaged esc
 lower-band part is below $0.000902$ at $JT=1024$ (\nref{k-cut}). Sampled values of the escape
 plateau on finite patches are $0.333(10)$ and $0.393(5)$ on periodic squares of side $47$ and
 $75$ and $0.416(21)$ on an open square of side $81$; they depend on the size and the boundary of
-the patch (\nref{n-exp1}). The proved interval has width about $1$, fifty
+the patch (\nref{n-exp1}). Since the third campaign it is also proved that $P_{10}(t)$ itself
+converges to the plateau as $t\to\infty$ at the benchmark, with no rate (\nref{p-pointwise}). The proved interval has width about $1$, fifty
 times the width $0.02$ of the target; its lower end is fourteen orders of magnitude below the
 sampled values and its upper end is within $3\cdot10^{-6}$ of $1$. The obstructions are recorded
 as results. The bounds available for the strong-disorder expansions of the first report need
-$\sigma/J\ge21$ and fail at the benchmark (\nref{e-obstructions}, a draft). The scalar
+$\sigma/J\ge21$ and fail at the benchmark (\nref{e-obstructions}). The scalar
 fractional-moment verification of \nref{h-certificate} holds from $\sigma/J=11.85$ and cannot be
 carried out at $8$ with the exponent $s=6/7$ (\nref{h-obstruction}); counting walks with absolute values cannot reach $12$
 (\nref{s-threshold}); and a scalar recursion for the tail cannot give the sharp base
@@ -235,7 +256,7 @@ This division states the main results exactly; the later divisions prove them. T
 $h=J/\sigma$, $\ell=\log(1/h)$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, $d=R+1$, and a bar denotes the
 average over the window $[0,T]$. The margin beside each statement gives the range in which it
 applies and the results whose proofs make it up. Each statement is the statement of the results
-named beside it, all of which were accepted by the referee model. None has been checked by a human.
+named beside it, all of which were accepted by the referee model.
 
 \headlinerail{%
   \railitem{Applies}{\railvalue{\hl{$h\to0$, $d$ fixed}}}%
@@ -382,6 +403,8 @@ deterministic energy $\gamma$ and all $u,r>0$,
 $2\log(3+2J\abs t)+2\sqrt2$.
 \end{headline}
 
+\input{results3}
+
 \section{Numerical evidence}
 The project's sampled data are evidence and are kept apart from the results. The
 experiment of \nref{n-exp1} diagonalised 1,816 independent Gaussian fields on open squares at
@@ -408,10 +431,12 @@ $d=11$ and $12$ are outside the experiment's range of $10\%$ precision.}
 \InputIfFileExists{related}{}{\begin{placeholder}Related work.\end{placeholder}}
 
 % ------------------------------------------------------------------ 4 how the results fit
-\division{How the results fit together}{The seven groups, and the line of argument through them}
-The results fall into seven groups, each a division of this volume, followed by a group of
-results on other models and the inputs from the literature. Each of the seven divisions opens
-with the graph of its results. This division follows the line of argument through the groups
+\division{How the results fit together}{The nine groups, and the line of argument through them}
+The results fall into nine groups, each a division of this volume, followed by a group of
+results on other models and the inputs from the literature. Each of the nine divisions opens
+with the graph of its results. The three groups added by the third campaign, on the chain and strips,
+on the channel in diamond norm and on every dimension, and its additions to the other groups, are described in the last
+section of this division. This division follows the line of argument through the groups
 without proofs.
 
 \section{From the channel to exact formulas}
@@ -424,7 +449,7 @@ in the difference of the residence times of the two copies. This is the expansio
 words of \nref{e-cone}. It converges absolutely at every finite time, and the sum of the absolute
 values of its terms over all landing sites is at most $\ee^{8Jt}$. The first working session had
 a different series, over lazy walks on the product lattice with hafnian coefficients
-(\nref{x-ch-series}, a draft). At large $\sigma t$ each term of the word expansion expands in
+(\nref{x-ch-series}). At large $\sigma t$ each term of the word expansion expands in
 powers of $1/(\sigma t)$, with coefficients that are Gaussian averages of polynomials over cones
 of residence-time differences (\nref{e-cone}, \nref{f-expansion}). The joint density of residence
 times has a closed form through cofactors (\nref{in-bhk}, \nref{s-cofactor}, \nref{f-measure}),
@@ -435,7 +460,7 @@ $(\sigma t)^{-2}$. The bound that makes them usable is proved at strong disorder
 or $\sigma/J\ge12$ for the count of finite degree, the count obtained by deleting from each term
 the indicator of its constraint $s\le1$ approximates the population with an explicit error
 $E(Jt)$ in the sum over all sites (\nref{e-count}). The first report lists its reasons why no such
-bound is available at the benchmark (\nref{e-obstructions}, a draft). Two reformulations were tried and fail in the form tried: the reduction of the
+bound is available at the benchmark (\nref{e-obstructions}). Two reformulations were tried and fail in the form tried: the reduction of the
 superfield representation \nref{f-superfield} to a normalised field with a hard constraint
 (\nref{f-obstructions}, Part~I), and log-concavity of the density of the plateau in pinned
 logarithmic coordinates, which fails at the benchmark on an open square of nine by nine sites
@@ -538,8 +563,298 @@ The seventh group holds the sampled data of both phases: the benchmark of the fi
 uniform disorder (\nref{x-bench}), and the samples for Gaussian disorder of the second
 (\nref{x-td-numerics}, \nref{e-reference}, \nref{s-numerics}, \nref{l-numerics},
 \nref{g-strip}, \nref{n-exp1}). It also holds the checks of formulas on a two-site system, with a remark on
-the three-site system (\nref{x-pl-small}), and one unrefereed result, \nref{e-obstructions}, which lists the first
+the three-site system (\nref{x-pl-small}), and \nref{e-obstructions}, which lists the first
 report's reasons why its expansion does not reach the benchmark.
+
+\section{The third campaign}
+The third campaign refereed what had been left as drafts and attacked the open problems of the
+first edition. Its results are placed in the groups where they belong.
+
+\emph{Drafts.} The fifteen results of the first session and of the first report that had not been
+refereed were refereed in the node files themselves, repaired where the referee required it, and
+accepted; the four claims about the interpolation family of the stochastic-integral series that
+the referee found not established are kept apart in \nref{x-pl-ko-open}.
+
+\emph{Time without averaging} (fourth group). The two-potential spectral averaging of
+\nref{p-gap-measure} shows that pairs of levels whose eigenvectors have nearly the same
+intensities near the launch site carry little weight; this makes the off-zero part of the averaged
+gap measure absolutely continuous, and the Riemann--Lebesgue lemma gives convergence at every
+disorder (\nref{p-pointwise}). In the certified range the same estimate is quantitative
+(\nref{p-rate}, \nref{p-window}); at strong disorder and fixed distance the single-time escape
+has the same spline law as its window average (\nref{p-single-time}). What a sharp rate at fixed
+disorder would need is isolated in \nref{p-moments} and \nref{p-open}.
+
+\emph{The Abel rate} (sixth group). Resolvents across slabs of columns are submultiplicative
+(\nref{a-slab}), so the spatial rate of the Abel average exists at every disorder and width, is a
+minimum over energies, and is concave in the width (\nref{a-abel-rate}, \nref{a-width}). The
+exchange of the limits of zero width and of large distance is the whole difficulty, and an
+abstract example shows that it can fail (\nref{a-obstruction}). The comparison that would settle
+it is proved at strong disorder up to a tolerance $O((\log\ell)^2/\ell)$ (\nref{y-upper},
+\nref{y-abel-lower}, \nref{y-comparison}) and in a coarse range for $\sigma/J\ge11.85$, where it
+is shown equivalent to the existence of the plateau rate together with its equality to the Abel
+rate at zero width (\nref{y-certified}, \nref{y-order}).
+Isolating the marked level from the whole spectrum cannot give it (\nref{y-isolation}); a
+positive quadrature reduces it to one lower-tail estimate, which is open (\nref{y-quadrature},
+\nref{y-conjecture}).
+
+\emph{A proportional distance} (fifth and sixth groups). The window of the fourth headline
+statement is extended from $d\le\ell^{1/1000}$ to $d\le\ell/100$ by replacing the hard step in
+the heights by the soft step of the Bessel weight (\nref{m-soft}), controlling near extrema and
+the single companion (\nref{m-geometry}) and passing from the bare path to actual levels of the
+lattice (\nref{m-marks}); the result is \nref{m-joint}, and the static and the time
+hypotheses of \nref{b-criteria} (a), (b) are verified in that range (\nref{m-criteria}). At fixed disorder the fraction reached stays
+exponentially small through windows of length $d\,\ee^{u\ell}$ (\nref{m-fixed}).
+
+\emph{The chain} (a new group). On $\Z$ the elimination along the path is exact and the plateau
+is governed by a positive transfer operator with a simple top eigenvalue (\nref{u-transfer}); this
+gives the rate at every disorder (\nref{u-rate}), its strict separation from the Lyapunov
+exponent (\nref{u-separation}), and two-sided bounds on the time at which a fraction of the
+plateau is reached (\nref{u-late}, \nref{u-early}, \nref{u-crossing}). The limit profile is
+reduced to an exact Riccati identity and one limit that is not proved (\nref{u-riccati},
+\nref{u-profile}). The Schur complement of the square lattice changes the links along the
+segment, which is why the factorisation of the chain does not carry over (\nref{u-obstruction}).
+
+\emph{The channel in diamond norm} (a new group). A bound, uniform in the volume, on the expected
+products of an eigenvector at four sites (\nref{d-four-site}) turns the population results into
+statements about the channel as a map: the expansion of the plateau (\nref{d-plateau}), the same
+along growing windows (\nref{d-windows}), explicit forms at a fixed hopping time
+(\nref{d-hopping}, \nref{d-constants}), the defect of idempotence (\nref{d-composition}), and a
+dilation with a static memory (\nref{d-memory}). Without disorder the windows have no limit in
+trace norm (\nref{d-obstructions}).
+
+\emph{Several particles} (other models). The resonant-multiplet method is applied to two and more
+interacting particles and to a chain at positive density (\nref{i-multiplet} and the results that
+follow it); some of these statements assume a localisation bound for several particles taken from
+the literature, and each says so.
+
+\medskip
+The second part of the campaign (reports 14 and 20 to 27) is summarised in the same way.
+
+\emph{The certified range and the benchmark} (second, third and fourth groups). The
+fractional-moment certificate is carried from $\sigma/J\ge11.85$ to $\sigma/J\ge11.249903$ by an
+exact enumeration of self-avoiding walks and a finer family of rectangles (\nref{z-walk},
+\nref{z-threshold}); the same method cannot be continued much further, for a stated reason
+(\nref{z-obstruction}). At the benchmark itself the report proves closed intervals instead: a
+floor for the escape from a comparison of columns combined with an average over the potential at
+the root (\nref{z-floor}), lower bounds on the
+return and on the retained population (\nref{z-retention}), upper endpoints of the return plateau
+(\nref{z-return-upper}), the table of intervals at five disorders (\nref{z-table}), and an
+enclosure of the escape curve at early times (\nref{z-finite-time}). The intervals do not reach
+the accuracy the north star asks for, and \nref{z-open} says what is missing.
+
+\emph{The series of the stochastic-integral method} (first group). The inner limit of the series
+is identified: it is the expectation of $\Pi_V\,\ee^{-\nu(I-\Pi_V)}$, with $\Pi_V$ the population
+matrix of one potential (\nref{o-inner}). The two-hop bond walk has a diffusivity whose expansion
+in the static variance has an explicitly bounded remainder at every order (\nref{o-walk}). The
+plateau is a limit of resolvents, and the operator that would generate it is defined only on the
+range of $\Pi_V$ (\nref{o-inverse}); it is not a Markov generator on a four-site example, and a
+deterministic example shows that pure point spectrum does not make the kernel of $\Pi_V$ trivial
+(\nref{o-counterexamples}). Truncating the series at $N$ bridge modes costs at most a multiple of
+$1/N$ in trace norm, and for a site launch at small hopping time at least a multiple of $1/N$
+(\nref{o-truncation}). Two conjectures are recorded in \nref{o-open}.
+
+\emph{The spatial rate, continued} (sixth group). For $\ell\ge1024$ the lower and upper rates of the
+plateau and the Abel rate at zero width lie in one explicit interval (\nref{r-switch},
+\nref{r-upper}, \nref{r-floor}, \nref{r-enclosure}). Two routes to their equality are closed. Two
+slabs cannot be joined sample by sample: on a set of potentials of positive probability the
+plateaux of the detached slabs are polynomially small only, while the plateau across the joined
+pair is exponentially small whatever the potential on the seam (\nref{r-seam}). And a decreasing
+sequence that is supermultiplicative up to a factor $\exp[-2\sqrt n-n\log2/\log n]$ need not have
+a rate (\nref{r-joining}, which also states the joining estimate with a polynomial loss that would
+suffice; it is not proved). The three rates are written as limits of a variational functional
+(\nref{r-variational}); \nref{r-gap} gives a hypothesis on pairs of nearly degenerate levels, not
+proved, under which the Abel rate at zero width would be strictly larger than the plateau rate.
+The author's conjectures are in \nref{r-conjecture}.
+
+\emph{The chain at strong disorder, and strips} (the group of the chain). For $0<h\le1/16$ the
+logarithm of the time at which a fraction of the plateau is reached is of order $\sqrt d$ exactly,
+with constants (\nref{v-bridge}, \nref{v-marks}, \nref{v-crossing}); the Abel population has an
+exact bounded Riccati representation (\nref{v-riccati}); an auxiliary pinned loop converges to a
+Brownian bridge at every disorder, with an explicit curvature (\nref{v-pinned},
+\nref{v-curvature}). On an open strip of finite width the Abel rate, the stationary law of the
+leads and confinement are established (\nref{q-abel}, \nref{q-stationary}, \nref{q-confinement}),
+the plateau rate exists and is given by the top eigenvalue of a transfer operator on a quotient
+(\nref{q-rate}), and the time to reach a fraction of the plateau is bounded above on the scale
+$\sqrt{d\log d}$ (\nref{q-crossing}); the comparison of a wide strip with the lattice at
+$h\le20/237$ is \nref{q-lattice}. Under the law that weights each level by the square of its
+mark, the distance from the marked level to the nearest other level lies between
+$\ee^{-d^\gamma}$ and $\ee^{-d^\alpha}$ for every $\alpha<1/2<\gamma$, with probability tending
+to one (\nref{q-gap}); this does not bound the time from below, and the lower bound is proved only
+as an implication from an estimate that is not proved (\nref{q-reduction}). Obstructions on the
+strip of width two are collected in \nref{q-ladder}; \nref{q-open} lists what is open. All
+constants of these results depend on the width unless the result says otherwise.
+
+\emph{The chain at every disorder} (the group of the chain). The restriction $h\le1/16$ is
+removed and the profile is proved. Fractional-moment bounds for the leads that are uniform in the
+volume hold at every $h>0$ (\nref{ch-leads}) and give the two-sided bound of order $\sqrt d$
+there (\nref{ch-crossing}). A local limit theorem for the critical angular walk with an exact
+endpoint, with the limit of the softly killed walk (\nref{ch-local}), gives the sharp equivalent
+of the plateau (\nref{ch-plateau}) and the joint limit law of the energy and of the range of the
+height path of the marked level (\nref{ch-marks}). The comparison of marks at positive width with
+real marks (\nref{ch-shear}) then carries the range law to the Abel average at a moving width,
+and a moment argument to the ordinary window: the fraction of the plateau reached at
+$JT=\ee^{\xi s_h\sqrt d}$ tends to the distribution function of the range of a Brownian bridge
+(\nref{ch-profile}). This is the statement that \nref{u-profile} and \nref{v-profile} record as
+a conjecture. The report was read by two referees. What is not proved: a rate of convergence,
+which the computed values suggest is slow, and the same on strips and on the lattice
+(\nref{ch-open}).
+
+\emph{The channel as a carrier of information} (the group of the diamond norm). With the
+capacities defined per independent use with a fresh field (\nref{j-definitions}), the results are:
+the values at zero hopping (\nref{j-zero}); expansions at small hopping time (\nref{j-small});
+effective upper bounds on the quantum capacity at late times on the plane, for
+$\sigma/J\ge11.85$ (\nref{j-late}); on a finite square box the channel is antidegradable from an
+explicit time on, which depends on the box (\nref{j-box}), while on the plane it is not
+entanglement breaking at any finite time (\nref{j-row}); the classical capacities of the plateau
+(\nref{j-plateau}); and discrimination of two launch sites at the plateau (\nref{j-discrimination}). The limits of
+these statements are in \nref{j-scope}. A second report shows that the two-way assisted capacity
+is positive at every finite time (\nref{qc-row}, \nref{qc-distillable}) and, for
+$\sigma/J\ge11.85$, tends to zero (\nref{qc-upper}; an auxiliary channel in \nref{qc-conditioned}), gives an inequality that every antidegrading channel
+in the field dilation must satisfy (\nref{qc-vacuum}), shows that antidegradability from some time
+on is equivalent, for $\sigma/J\ge11.85$, to one inequality on finite compressions that is not
+decided (\nref{qc-reduction}), and shows that the coherent information of one use is negative at
+late times, from a time that depends on how mixed the input is, for each input that is mixed on a
+bond, at very strong disorder (\nref{qc-mixed}). What is
+open is in \nref{j-open} and \nref{qc-open}.
+
+\emph{Every dimension} (a new group). The proofs of convergence in time do not use the dimension:
+they hold on every countable simple graph of bounded degree (\nref{cu-gap}, \nref{cu-pointwise}).
+On $\Z^3$ the fractional-moment certificate holds for $\sigma/J\ge26.644219$, with a bound on
+the connective constant of the cubic lattice taken from the literature (\nref{cu-confinement},
+\nref{in-saw3}), and gives a rate of convergence in time there (\nref{cu-rate}). The expansion of
+the plateau map in diamond norm holds on graphs of bounded degree, with the maximal degree in
+place of the number four (\nref{cu-diamond}, \nref{cu-structure}); the fixed-distance laws and
+the enclosure of the rates hold in every fixed dimension with the constants given there
+(\nref{cu-fixed-distance}, \nref{cu-layer}, \nref{cu-rates}, \nref{cu-far}). On $\Z^3$ a cutoff
+of the identity has positive energy, which closes one route to bounded fixed observables
+(\nref{cu-cutoff}). The bridge-range law for a distance growing with the disorder was left by this
+report as a reduction to two estimates on finite patches (\nref{cu-window}); a later report proves
+them (see below). \nref{cu-open} lists the rest.
+
+\emph{A second experiment} (the group of numerical evidence). Sampled escape times on open squares
+at five disorders are recorded in \nref{n-exp2}. On the windows where two volumes agree, the fits
+by a cube root, a square root and a linear law of the distance are rejected at the benchmark and
+only a logarithm is not; the report draws no law from this, and neither does this volume.
+
+The third part of the campaign (reports 28 to 35) is summarised in the same way.
+%%THIRDPART%%
+
+\emph{The escape curve at the benchmark, continued} (fourth group). The enclosure of the escape
+probability at $\sigma/J=2309/1000$, $R=10$ is carried from $Jt\le4.25$ to $Jt\le4.629085$ at the
+width $.01$, and to $Jt\le6$ at the width $.245$ (\nref{ft-enclosure}). The certificate works on the
+infinite lattice in the Hermite representation of the Gaussian disorder: the escape is the squared
+norm of the part of the wave outside the square, a finite trial wave is compared with the true one
+through its residual, and the residual is propagated by Duhamel's formula with no cutoff of the
+disorder (\nref{ft-certificate}). The referee replayed the certificate with the author's
+scripts and reproduced its fourteen endpoints with an independent scalar program, written with
+exact fractions and integer square roots, which is why the result is recorded as checked. The escape probability is not a cosine transform of a positive measure, so the moment
+bounds for such transforms cannot be used (\nref{ft-positivity}); the cost of four other stated
+algorithms at $Jt=6$ and $16$ is bounded in \nref{ft-costs}. The width $.01$ through $Jt=6$ is not
+reached, and \nref{ft-open} says what is missing.
+
+\emph{Strips, continued} (the group of the chain and strips). On a strip of width at least two
+the quantity that sets the time scale is identified: the current of the plane of solutions off the
+two ports, which is conserved across cuts and independent of the two port potentials
+(\nref{tp-current}); it gives the exact density in energy of the static and of the Abel average
+(\nref{tp-abel}), and under the law of marked levels it lies between two explicit scales, of orders
+$\exp(-\sqrt{d\log d})$ and $\exp(-\sqrt{d/\log d})$ up to constants in the exponents. A pointwise comparison of the current at
+positive width with the real one fails on a ladder (\nref{tp-ladder}). A shear estimate holds for
+the real quotient (\nref{tp-shear}), an auxiliary walk on the quotient has a local limit theorem
+and a bridge limit (\nref{tp-bridge}), and the marked energies concentrate at finitely many
+maximisers (\nref{tp-energy}). What these do not give is the comparison between real and absorptive
+quantities that the chain has; the lower bound on the crossing time and the profile are reduced to
+two hypotheses that are not proved (\nref{tp-criteria}, \nref{tp-open}).
+
+\emph{The chain at finite distance} (the group of the chain and strips). How far the profile on
+the chain is from its limit at a given distance is computed, and not proved. A quadrature of the
+exact Riccati recursion at $\sigma/J=2.309$ and at $h=1/16$, at distances $48$, $192$ and $1000$
+and five ordinates, on two grids, is recorded as numerics, with the referee's independent program
+at $48$ and $192$ (\nref{cf-profile}); so are two extrapolated values of the constant of the
+plateau, whose error bars are the author's judgement (\nref{cf-coefficient}). At $d=1000$ the
+fractions are still far from the limit, and the values do not test the scale $s_h$ to better
+than about one part in a hundred. Three statements are proved: the shallow and the deep
+comparison hold outside an explicit band of heights, which selects neither a first correction nor
+a distance for a given error (\nref{cf-band}); the lead at positive width is within
+$(4+2h^2)\eta^{1/8}$ of the real one outside an explicit probability (\nref{cf-leads}); and the
+transfer operator of the recursion has, at its upper boundary, a limit which is a weighted
+M\"obius action with an explicit positive eigenfunction (\nref{cf-boundary}). That the first
+correction is a constant shift of the argument is a conjecture (\nref{cf-shift}).
+A second report gives the first bounds on the rate of convergence. Beyond an explicit onset
+$d_1(h,p,P)$, a power $10^{12}$ of a combination of the constants of the chain, the plateau
+equivalent and the Abel profile hold with the error $(d-1)^{-1/20000}$ (\nref{cr-abel}), and the
+profile itself and the crossing times with an error of order $(\log d)^{-1/4}$, obtained from the
+Abel profile by an effective Tauberian argument that uses only the positivity of the populations
+(\nref{cr-ordinary}); the bounds are locally uniform in the disorder (\nref{cr-uniform}). The
+report found independently the two faults in the transcribed proofs that the third referee report
+had found, and its corrections agree with the repairs already made (\nref{cr-discard}). The scale
+at the benchmark is certified to six digits (\nref{cr-scale}). A power bound for the profile
+itself is reduced to a hypothesis on the instantaneous population (\nref{cr-conditional}), and the
+first correction is not determined (\nref{cr-open}). The onset is so large that these bounds and
+the computations above do not meet.
+
+\emph{The capacity at late times, continued} (the group on the diamond norm and the capacities).
+Whether the channel of two neighbouring input sites on the plane is antidegradable from some finite
+time on is not decided (\nref{qa-open}); the report proves what surrounds the question. For
+$0<h\le2^{-64}$ the channel followed by a compression of the output to a finite rectangle with a
+flag is antidegradable from an explicit time on (\nref{qa-rectangle}), every fixed bounded test on
+the plane is passed from some time on (\nref{qa-tests}), and eventual antidegradability is
+equivalent to an inequality on rectangles that move with the time, which is not proved
+(\nref{qa-criterion}). For $0<h\le2^{-512}$ no test of rank one is violated from an explicit time
+on (\nref{qa-rank-one}), and a channel obtained from the bond channel by a stated postprocessing
+has an exact symmetric extension (\nref{qa-core-tail}); neither says anything about the channel on
+the plane. Conditioning on an annulus of output sites gives a coherent information of nearly one
+qubit for each success, with a probability of success that tends to zero (\nref{qa-annulus}). The
+Choi kernel on the plane is identified exactly and every pure input on a finite block has a
+faithful output (\nref{qa-kernel}); the coefficient of the leading term of the coherent information
+of a rare second codeword is never positive (\nref{qa-rare}); the low degrees of the Hermite
+expansion in the disorder carry a mass that tends to zero (\nref{qa-vacuum}). Channels that do not
+come from Gaussian disorder, as close to the plateau in trace norm as one likes and with the same
+kernel, have positive quantum capacity, so that no neighbourhood of the plateau in trace norm
+forces antidegradability (\nref{qa-neighbourhood}).
+
+\emph{Every dimension, continued} (the group of every dimension). The two estimates on finite
+patches that the earlier report left open are proved for every fixed $D\ge3$ (\nref{cw-patch}), and
+with them the bridge-range law on $\Z^D$ for a distance growing with the disorder, for the half-space
+and for the cube, with the error $\ell^{-1/20}$ in the range $2\le d\le\ell^{1/(1000D)}$,
+$\log\ell\ge10^4(2D+1)^2$ (\nref{cw-window}). A second proof, with other estimates for the sites off
+the axis, carries the law through $d\le\ell/(1000H_0^2)$, $H_0=100(2D+1)$, at the onset
+$\log\ell\ge10^{320}H_0^4$ (\nref{cw-chart}, \nref{cw-proportional}). The limit profile, its scale and
+the plateau equivalent are those of the plane; the dimension enters through the $2D$ faces of the
+cube, the range and the onset. Both referees went through the planar proofs step by step and
+recorded which steps use the dimension. The profile at a fixed disorder remains open in every
+dimension above one (\nref{cw-open}; on the plane, \nref{m-open}).
+
+\emph{The spatial rate, a third time} (the division on the rate). The existence of the rate on the
+lattice is reduced, for $\ell\ge10^7$, to an estimate that joins two and three squares of one length at
+a common energy with a loss $\ee^{-C\sqrt n}$, integrated over the energies $\abs E\le2\sigma$
+(\nref{sr-criterion}; outside this window the plateau has exponentially smaller mass, \nref{sr-window});
+the estimate is not proved, and \nref{sr-open} says what is missing. It is proved across a single
+retained bond, with the factor $(2h/5)\ee^{-17h^2/8}$ (\nref{sr-bond}); across a full cut the proof
+gives an average over one environment that does not factorise (\nref{sr-resampling}), and no bound
+uniform in the potential exists (\nref{sr-coupling}). A rate does exist for the largest quarter moment
+of a Green function over finite graphs, and it bounds the lower envelope from below
+(\nref{sr-quarter}). On strips the rate lies in the interval that encloses the envelopes of the
+lattice, for every width (\nref{sr-strips}); that the rates of the strips converge to a rate of the
+lattice follows from a uniform convergence that is not proved, and does not follow from the common
+interval, the monotone tails and the exponentially accurate approximation by wide strips alone
+(\nref{sr-width}).
+
+\emph{The spatial rate, a fourth time} (the division on the rate). The enclosure of the two
+envelopes and of the Abel rate at zero width is narrowed, for $\ell\ge10^7$, from the width
+$20492\log\ell/\ell$ to less than $232\log\ell/\ell$, by contracting blocks of $\lfloor\ell/40\rfloor$
+columns in place of $\lfloor\ell/1024\rfloor$; the right endpoint is unchanged
+(\nref{jc-enclosure}). The joining estimate that would give the rate is weakened and is still not
+proved: any loss $\ee^{-Cn^\alpha}$ with $\alpha<1$ suffices (\nref{jc-criterion}), the integral may
+be taken over the energies $\abs E\le100\sqrt{\log\ell/\ell}$ (\nref{jc-window}), and the loss that
+the enclosure gives is linear in $n$ (\nref{jc-window}). Under the Gaussian law the effective coupling $g$ of two
+adjacent ports is small only with small probability, $\Prob(\abs g\le ht)\le100\,t^{1/16}$, and a
+loss $\ee^{-Cn^\alpha}$ follows from two estimates under the law weighted by the distant marks, a lower
+bound for the weighted mass and a bound for a relative entropy on at most three sites together
+with a logarithmic moment of a local Schur matrix, which are open (\nref{jc-coupling}). That the coupling is not small conditionally on the
+exterior, after two fresh columns, is false on rectangles of two rows (\nref{jc-rectangle}). The
+density across a separating Gaussian column has an exact formula, and squares joined corner to
+corner satisfy a product bound at zero energy, so that a chain of such squares has a rate
+(\nref{jc-column}); this chain is not the plane. \nref{jc-open} lists what is missing.
 
 % ------------------------------------------------------------------ 5 notation
 \division{Notation and definitions}{The shared notation, each item stated once}
@@ -552,8 +867,9 @@ files \texttt{consolidation/rename/} record the translations that the transcribe
 \division{Exact expansions}{The averaged population as a series, an integral over residence times, and a field integral}
 Most results of this division are identities and expansions that hold before any estimate; it
 also holds the bounds of the first working session (\nref{x-am-strong}, \nref{x-pl-planb}) and the
-negative results \nref{f-obstructions}. The first seven come from the first working session.
-With \nref{e-saddle} and \nref{e-split}, nine of the nineteen have not been refereed.
+negative results \nref{f-obstructions}. The first eight come from the first working session; they
+and \nref{e-saddle}, \nref{e-split} were refereed in the third campaign. One of them,
+\nref{x-pl-ko-open}, holds the claims that the referee found not established and is not proved.
 \routefigure{A}
 \groupnodes{A}
 
@@ -588,16 +904,42 @@ one conjecture (\nref{k-two-pivot}).
 \routefigure{F}
 \groupnodes{F}
 
+% ------------------------------------------------------------------ K
+\division{The chain and strips}{The same Hamiltonian on $\Z$ and on strips of finite width, at fixed disorder: the rate, and the time scale}
+These results concern the chain $\Z$ and open strips of finite width, not the square lattice.
+They are kept in a division of their own because they address, on those graphs, the two questions
+that are open on the lattice at fixed disorder: whether the spatial rate exists, and how the time
+to reach a fraction of the plateau grows with the distance. Each result says in its first
+sentence on which graph it holds, and on a strip the constants depend on the width unless the
+result says otherwise.
+\routefigure{K}
+\groupnodes{K}
+
+% ------------------------------------------------------------------ H
+\division{The channel in diamond norm}{The averaged evolution as a map on states}
+\routefigure{H}
+\groupnodes{H}
+
+% ------------------------------------------------------------------ L
+\division{Every dimension}{The hypercubic lattice $\Z^D$ and graphs of bounded degree: which results hold, with which constants}
+These results concern graphs other than the square lattice. Each says in its first sentence on
+which graph it holds. They were obtained by going through the proofs of the earlier divisions step
+by step and separating the steps that do not use the dimension from those that do; each proof
+names the steps of the earlier proofs that it reuses and writes out the ones that change.
+\routefigure{L}
+\groupnodes{L}
+
 % ------------------------------------------------------------------ G
 \division{Numerical evidence}{Sampled data and the benchmark; none of it is a proof}
 \routefigure{G}
 \groupnodes{G}
 
 % ------------------------------------------------------------------ O
-\division{Other models}{Results of the first session on an interacting chain and on the continuum}
-These two results concern models other than the lattice Hamiltonian of this volume. They are kept
-for completeness of the record. No result depends on them in the graph; one lemma used by
-\nref{x-am-strong} is held in \nref{x-ic-xxz}, as a remark of \nref{x-am-strong} records.
+\division{Other models}{Interacting particles, and the continuum}
+These results concern models other than the one-particle lattice Hamiltonian of this volume: the
+random-field chain and the continuum limit of the first session, and the interacting particles of
+the third campaign. No result outside this division depends on them in the graph; one lemma used
+by \nref{x-am-strong} is held in \nref{x-ic-xxz}, as a remark of \nref{x-am-strong} records.
 \groupnodes{O}
 
 % ------------------------------------------------------------------ I

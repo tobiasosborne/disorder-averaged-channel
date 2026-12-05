@@ -37,8 +37,7 @@ it was reproduced by exact or closed-form computation. `draft`: derived but not 
 in part. `conjecture`, `open`: not proved. `numerics`: sampled evidence; never a proof and never a
 certificate. `input`: from the literature.
 
-Nothing is proved unless its row in `dag.md` says `accepted` or `checked`. No status has been confirmed by
-a human. A status is never raised without a referee report that says so; it is lowered at once when a
+Nothing is proved unless its row in `dag.md` says `accepted` or `checked`. A status is never raised without a referee report that says so; it is lowered at once when a
 gap is found.
 
 ## Rules

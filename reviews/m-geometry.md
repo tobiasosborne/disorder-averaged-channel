@@ -2,7 +2,7 @@
 
 ## Verdict
 
-REVIEW13 summary table, rows 1 and 2 (lines 5-6): "CORRECT AFTER REPAIR" for items 1 and 2; the repairs concern \S5 step 6 and \S6 step 1 and the short-window sea separation, not \S4. Verification of \S4: REVIEW13 \S1 paragraph "\S4 steps 1-3" (lines 24-28) and \S2 paragraph "\S4 steps 4-5" (lines 40-46). Key sentences: "Splitting at the unique maximum of an unconditioned walk gives $\sum a_ja_{n-j}=1$, hence the central binomial expression for $a_n$" (line 24); "The report's allowance $6|v|$ for twice the range is sufficient" (line 26); "Exactly one nonzero physical eigenvalue has modulus in $[s_*/2,2s_*]$" (line 44); "the unique companion minimises the signed ratio and has defect at most $2\ell^{-879}<\ell^{-850}$" (line 46). The node is used by accepted statements 1, 2 and 3 of REVIEW13 \S6 (lines 115-119).
+REVIEW13 summary table, rows 1 and 2 (lines 5-6): "CORRECT AFTER REPAIR" for items 1 and 2; the repairs concern \S5 step 6 and \S6 step 1 and the short-window sea separation, not \S4. Verification of \S4: REVIEW13 \S1 paragraph "\S4 steps 1-3" (lines 24-28) and \S2 paragraph "\S4 steps 4-5" (lines 40-46). Key sentences: "Splitting at the unique maximum of an unconditioned walk gives $\sum a_ja_{n-j}=1$, hence the central binomial expression for $a_n$" (line 24); "The report's allowance $6|v|$ for twice the range is sufficient" (line 26); "Exactly one nonzero physical eigenvalue has modulus in $[s_*/2,2s_*]$" (line 42); "the unique companion minimises the signed ratio and has defect at most $2\ell^{-879}<\ell^{-850}$" (line 46). The node is used by accepted statements 1, 2 and 3 of REVIEW13 \S6 (lines 115-119).
 
 ## Repairs
 

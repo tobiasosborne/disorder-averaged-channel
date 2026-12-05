@@ -10,7 +10,7 @@ None required.
 
 ## Gaps
 
-- The report's summary item 5 (REFUTED) refers to "the suggested momentum-space pinching" without displaying it; the referee confirms only the two refutations stated in the verdict.
+- The report's summary item 5 (REFUTED) refers to "the suggested momentum-space pinching" without displaying it; the referee confirms only the two refutations stated in the verdict. The node does not identify the object: it states that the matrix-element limit is zero and that no trace-norm limit exists on any state, which excludes every map, a pinching included, as a limit.
 - (c) is a statement about expansions with an o(h) trace-norm remainder at each input; the application to Φ_∞ − Δ uses the diamond-norm remainder D(h) = o(h) of d-plateau.
 - The §10 items (translation invariance gives no normal invariant marginal; the atomic pinch can lose all trace in local limits outside the certified range) are context; the referee's accepted statement does not include them as statements.
 

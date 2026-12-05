@@ -1,0 +1,60 @@
+\nodehead{r-floor}{Abel floor at a fixed width from the threshold 128}{accepted}{\nref{b-shell}, \nref{b-walk}, \nref{y-abel-lower}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT22 \S5, steps $\langle1\rangle1$ and $\langle1\rangle2$, display (6)}{REVIEW22 \S3 (``Step 1'', ``Step 2'', lines 66--79), summary table item 1: ``CORRECT''; accepted statement 2, second paragraph (REVIEW22 \S7, lines 165--174)}{threshold arithmetic by the referee: $\log(\alpha_0/(4h))\ge.9\ell$, $R_0-3\ge90p$, $4t_\ast/\alpha_0\le4\ell^2\ee^{-10\ell}+64\ell^4\ee^{-2\ell}$, $2\pi\sqrt{g_\ast}\le36\ee^{-5\ell/2}$, $8/\ell+5/\ell^{15}\le.064$, $\ell^{10}\ee^{-2\ell}\le\ee^{-1.62\ell}$ at $\ell\ge128$; the loss below one on $128\le\ell<1024$; rational scripts of the author and the referee; no sampling}
+\begin{statement}
+Let $\ell\ge128$, $h=\ee^{-\ell}$, $\varsigma=\log\ell$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, and
+\begin{gather*}
+ p=\sqrt\ell,\quad W=p\ell,\quad \alpha_0=\varphi_\ast=\ell^{-2},\quad R_0=\lceil100p\rceil,\quad\Delta=\ell-8\varsigma,\\
+ \zeta=\ee^{-10W},\quad g_\ast=32\,\ee^{-6W+\ell}\ \ (=32\zeta\ee^{4W}/h).
+\end{gather*}
+Put $l_0=1-2M\alpha_0$, $\beta_\ast=\zeta+16h^2/\alpha_0$, $l_1=(1+\beta_\ast/\alpha_0)^{-1}$, $b_1=4Mh\Delta\,\ee^{-5\ell^{-16}}(1-1/\ell)$ and
+\begin{equation*}
+ c_-=\zeta^2h^{-2}\ee^{-3W}\,l_0^{8R_0^2+4R_0}\,l_1^{8R_0}\,b_1\,\ee^{-2(\varphi_\ast+\pi\sqrt{g_\ast})}. \tag{1}
+\end{equation*}
+Then for every integer $d\ge1$, on the full lattice and at the Abel width $\eta=\zeta/2=\tfrac12\exp(-10\ell^{3/2})$,
+\begin{equation*}
+ Q^{\mathrm A}_d(\eta)\ \ge\ c_-\bigl[l_0^{4R_0}\,l_1^{4}\,b_1\,(1-\varphi_\ast)^3\,\ee^{-2(\varphi_\ast+\pi\sqrt{g_\ast})}\bigr]^d
+ \ \ge\ c_-\,\base^{\,d}\begin{cases}\ee^{-12\varsigma d/\ell},&\ell\ge1024,\\ \ee^{-d},&128\le\ell<1024.\end{cases} \tag{2}
+\end{equation*}
+\end{statement}
+\begin{proof}
+Let $n=d+1$. The following steps verify the proof of \nref{y-abel-lower} (itself resting on the proofs of \nref{b-shell} and \nref{b-walk}) at $\ell\ge128$ with the parameters above; they are the hypotheses on sizes in that proof, as distinct from the range in its theorem.
+\step{1}{1} The strip and the shell deletions.
+\pf The strip of detuned sites $\abs{v_i}>\alpha_0$ at distances $1$ to $2R_0$ from the axial segment $[0,d]$ includes exactly $4R_0d+8R_0^2+4R_0$ sites (sum of the shell sizes $2d+4k$ over $1\le k\le2R_0$), so its probability is at least $l_0^{4R_0d+8R_0^2+4R_0}$; the conditional densities in the strip remain independent and even. The neighbourhood of radius $R_0-2$ about a shell site is within the strip; its inverse, with any earlier deletions, has norm at most $2/\alpha_0$. For $\ell\ge128$, $\varsigma/\ell\le\log(128)/128<.038$, so $\log(\alpha_0/(4h))=\ell-2\varsigma-\log4\ge.9\ell$, $R_0-3\ge90p$, and $\log(4h/\zeta)\le10W$; the reconnection error of the shell deletion of \nref{b-shell} (b), (c) is therefore at most $(8h/(\alpha_0\zeta))(4h/\alpha_0)^{R_0-3}\le(2/\alpha_0)\ee^{10W-81p\ell}\le2/\alpha_0$. With the hopping vector of norm at most $2h$, the shift of the denominator is bounded by $\beta_\ast=\zeta+16h^2/\alpha_0$. In the affine numerator after the single-site deletion the odd term vanishes against the even conditional law and the even reciprocal bound; the quadratic term gives $l_1^2$ on each of the $2d+4R_0$ deletions, so the iteration gives $l_1^{4d+8R_0}$. The comparison is uniform over the exterior and over the remaining allowed shell variables.
+\step{1}{2} The inner sea and the confined signed walk at $\ell\ge128$.
+\step{2}{1} The sea errors and the reconstructed potentials.
+\pf Inside the isolated sea the Schur entries of \nref{b-walk} at $0$ and $\ii\zeta$ are bounded by $\chi_k=(32h^2/\alpha_0)(4h/\alpha_0)^k$ at separation $k$; the sea inverse norms are at most $2/\alpha_0$, so the change of the segment operator from $0$ to $\ii\zeta$ has norm at most $(1+64h^2/\alpha_0^2)\zeta\le2\zeta$. At the reconstructed potentials the bare terms cost $2h\ee^\Delta=2\ell^{-8}$ and the sea terms at most $96h^2\ell^2\le\ell^{-8}$, using $h\ee^\Delta=\ell^{-8}$ and $4h\ee^\Delta/\alpha_0=4\ell^{-6}$. This gives the density lower bound $M\ee^{-5\ell^{-16}}$ per site.
+\step{2}{2} The endpoint minor.
+\pf With $q=\ee^\ell\ell^{-4}$ (so $hq=\ell^{-4}$, $q^{-2}=h^2\ell^8$, $4hq/\alpha_0=4\ell^{-2}$) the shifted endpoint minor of \nref{b-walk} (c) has normalised row and column errors at most $(3\ell^{-8}+\zeta+3\chi_0)/(hq)+q^{-2}\le3\ell^{-4}+98h^2\ell^8\le\varphi_\ast$; here $\zeta<h^2$ and the geometric sums are as in the node. Hence the physical cofactor has modulus at least $h^d(1-\varphi_\ast)^d$, at both heights.
+\step{2}{3} The gradient form and the norm change.
+\pf In gradient coordinates the real error is bounded by
+\[
+ \sum_{k\ge1}k^2\chi_k\ee^{(k-1)\Delta}/h\ =\ 128h^2\ell^4\,\frac{1+4\ell^{-6}}{(1-4\ell^{-6})^3}\ \le\ \varphi_\ast ,
+\]
+the two factors of $k$ counting the bonds crossed and the possible edges covering a bond; and $1+64h^2\ell^4\le2$ bounds the norm change divided by $\zeta$. These inequalities follow from $\varsigma/\ell\le\log(128)/128<.038$ and $\ell\ge128$ (in particular $\ell^{10}\ee^{-2\ell}\le\ee^{-1.62\ell}$, from $10\varsigma/\ell<.38$); the remaining inverse powers are largest at $128$. They are checked without the stronger disorder thresholds of \nref{b-shell} and \nref{b-walk}.
+\step{2}{4} The determinant and the metric.
+\pf For $n=d+1$ the anchored difference inverse gives the $j$-th metric singular value at most $2n\ee^{2W}/(j\sqrt h)$; the product inequality at the index $\lceil j/2\rceil$ then bounds the imaginary-perturbation singular value by $g_\ast(n/j)^2$. Integrating the decreasing function $\log(1+g_\ast/u^2)$ bounds its logarithmic sum by $\pi n\sqrt{g_\ast}$. The telescoping inverse metric determinant contributes at most $h^n\ee^W$.
+\step{2}{5} The chart and its probability.
+\pf The zero-energy cofactor gives injectivity, solving for the amplitudes in the first $d$ rows and the free terminal amplitude in the last row; the logarithmic-coordinate Jacobian is $h\abs{u_n}$ times the cofactor. The increment band has $0<\Delta/W\le1/p$; the cosine subeigenfunction for increments in $[-\Delta,\Delta]$ gives a survival factor at least $1-1/\ell$ per step, since $\sin z/z\ge1-z^2/6$. Counting the two sign choices and the increment length $2\Delta$ gives $b_1$ as printed. Thus the chart probability is at least $\ee^{-W}(1-\varphi_\ast)^d\,b_1^{\,d+1}$ and the island Green modulus is at least $h^{-1}\ee^{-W}(1-\varphi_\ast)^d\,\ee^{-(d+1)(\varphi_\ast+\pi\sqrt{g_\ast})}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$; the chart Jacobian, cofactor and determinant bounds of \nref{y-abel-lower} (2) (REPORT19 (6)) hold with these parameters, uniformly in the surrounding buffered sea.
+\step{1}{3} The first inequality of (2).
+\pf Multiplying the probability of the strip, the deletion comparison, the chart probability and the squared Green lower bound (including the shell probability and the deletion costs) gives the bracket form of (2), with the constant $c_-$ of (1) after the transform factor $\zeta^2$. The factor $\zeta^2$ comes from Cauchy--Schwarz against $\zeta\ee^{-\zeta\sigma t}\,\dd(\sigma t)$ for the single Green entry at $\ii\zeta$: $Q^{\mathrm A}_d(\zeta/2)\ge\zeta^2\E\abs{G_{(d,0),o}(\ii\zeta)}^2$. The finite-square lower bound is uniform for squares containing the full strip. The passage to the infinite lattice is by strong resolvent convergence on the finitely supported core at fixed $d,h,\zeta$ (the detached-square operators agree eventually on the core and the resolvents are bounded by $1/\zeta$), so strong and dominated convergence apply to the expected squared entry. These steps do not require a growing-volume isolation hypothesis. The Abel width is $\eta=\zeta/2$, with mean physical time $1/(\sigma\zeta)$.
+\step{1}{4} The loss of the base in the bracket relative to $\base$, and the second inequality of (2).
+\pf Using $4Mh\Delta=\base(1-8\varsigma/\ell)$, the loss $-\log\bigl([\ldots]/\base\bigr)$ of the bracket in (2) is bounded by
+\[
+ 647\ell^{-3/2}-\log(1-8\varsigma/\ell)-\log(1-1/\ell)+4\beta_\ast/\alpha_0+5\ell^{-16}+8\ell^{-2}+2\pi\sqrt{g_\ast}.
+\]
+Indeed $R_0\le101p$ and $16M\cdot101<647$ (shell loss $16MR_0\alpha_0$), the deletion loss is at most $4\beta_\ast/\alpha_0$ (since $-\log l_1\le\beta_\ast/\alpha_0$), the minor, the gradient form and the Gaussian densities contribute at most $8\ell^{-2}+5\ell^{-16}$, the height $2\pi\sqrt{g_\ast}$, and $-\log(1-z)\le2z$ for the shell and minor factors with $z\le1/2$. The last four positive terms together are at most $1/\ell$: $4\beta_\ast/\alpha_0\le4\ell^2\ee^{-10\ell}+64\ell^4\ee^{-2\ell}$, $2\pi\sqrt{g_\ast}\le36\ee^{-5\ell/2}$, and $8/\ell+5/\ell^{15}\le.064$ for $\ell\ge128$ (after multiplication by $\ell$, REVIEW22: $4\ell^3\ee^{-10\ell}+64\ell^5\ee^{-2\ell}+36\ell\ee^{-5\ell/2}$ and $8/\ell+5/\ell^{15}\le.064$; each majorant decreases on the range, and the sum is less than one). For $\ell\ge1024$: $8\varsigma/\ell<.055$, so the increment logarithm costs at most $8.5\varsigma/\ell$, the next logarithm at most $1.01/\ell$, and $647/\sqrt\ell+2.01<3.5\varsigma$; the total per-step loss is at most $12\varsigma/\ell$. Hence $Q^{\mathrm A}_d(\zeta/2)\ge c_-\base^{\,d}\ee^{-12\varsigma d/\ell}$. For $128\le\ell<1024$ the same total loss is below one, since $647/128^{3/2}<.45$, $8\varsigma/\ell<.304$, $-\log(1-.304)<.37$, and $-\log(1-1/128)+1/128<.016$; hence $Q^{\mathrm A}_d(\zeta/2)\ge c_-\base^{\,d}\ee^{-d}$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} \nref{b-shell}, \nref{b-walk} and \nref{y-abel-lower} are stated, as transcribed, at $\ell\ge\ee^{10000}$ (and \nref{b-shell}, \nref{b-walk} with $p=\ell^{1/8}$, $\alpha=\ee^{-\sqrt\ell}$, $\Delta_\ast=\ell-4\sqrt\ell$). This node uses their \emph{proofs} at the parameters above, with the inequalities checked at $\ell\ge128$ in the steps above and by the referee (REVIEW22 \S7 statement 2: ``This uses the proofs of \texttt{b-shell}, \texttt{b-walk} and \texttt{y-abel-lower}, with the inequalities checked at $\ell\ge128$''); the earlier statements are not claimed to cover these parameters, and there is no separate referee report on those nodes at these parameters. The report's letters $a=v_\ast$, $k_0$, $t_\ast$ are $\alpha_0=\varphi_\ast$, $R_0$, $\beta_\ast$ as in \nref{y-abel-lower}; the number $g_\ast$ is the report's, equal to the constant $g$ of \nref{y-abel-lower}. The width $\eta=\zeta/2$ depends on $h$ and is the same for all $\ell\ge128$. The formula $Q^{\mathrm A}_d(\zeta/2)\ge\zeta^2\E\abs{G_{(d,0),o}(\ii\zeta)}^2$ of step $\langle1\rangle3$ is the one of \nref{y-abel-lower} (3); the report states only the factor $\zeta^2$ and its Cauchy--Schwarz origin. The letter $u$ in the integral $\int\log(1+g_\ast/u^2)$ of step $\langle2\rangle4$ is the integration variable of the singular-value index, not the dimensionless time $u=\sigma t$ of the units line. The identity $-\log l_1\le\beta_\ast/\alpha_0$ and the exponent $l_1^{4d+8R_0}$ of the deletions are the transcriber's arithmetic.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The inequality (2) is a lower bound on the Abel mass at the single width $\zeta/2$. The comparison with the plateau and the enclosure of the rates are in \nref{r-enclosure}. The bound for $128\le\ell<1024$ has the cruder loss $\ee^{-d}$; the bound for $\ell\ge1024$ is the one of \nref{y-abel-lower} (4), with the threshold lowered from $\ell\ge\ee^{10000}$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The rational scripts of the author (REPORT22 \S8 item 3) and of the referee (REVIEW22 \S6) check the endpoint arithmetic of the shell and tolerance inequalities; the monotonicity arguments in the steps above cover the ranges. The identities of \nref{b-walk} (anchored gradient determinants, telescoping metric determinant) were checked in the earlier reviews; nothing is sampled.
+\end{remark}

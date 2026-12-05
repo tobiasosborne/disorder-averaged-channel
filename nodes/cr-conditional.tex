@@ -1,0 +1,50 @@
+\nodehead{cr-conditional}{Power bound for ordinary windows conditional on an oscillation estimate}{accepted}{\nref{cr-abel}, \nref{u-riccati}}
+\units{physical time $t'$, $T$ with $JT=h\sigma T$; $h=J/\sigma>0$}
+\provenance{REPORT34 \S3.9 steps $\langle1\rangle1$, $\langle1\rangle2$, display (O); summary item 6}{REVIEW34 verdict row 6 ``CORRECT as an implication'' (``Estimate (O) is an additional hypothesis.''), \S6 steps $\langle1\rangle1$, $\langle1\rangle2$; accepted statement 6 (REVIEW34 \S7, ``Accepted only as a conditional estimate'')}{none numerical; analytic. The hypothesis (O) is not proved and has no check}
+\begin{statement}
+\textbf{Hypothesis (O) is NOT PROVED.} Nothing in the project proves it; this node proves only the implication (O) $\Rightarrow$ (the bound below). It is a criterion.
+
+This node concerns the Gaussian nearest-neighbour chain on $\Z$ (the full line), which is a different graph from the square lattice of the dictionary. Fix $h>0$ and $0<p<P<\infty$; use the objects of \nref{cr-abel}: $s_h$, $F$, $L_d=(d-1)^{1/10000}$, $d_1(h,p/2,2P)$ of \nref{cr-abel} (A); $Q_d(t')$ the population of the sites $n\ge d$ at time $t'$ (\nref{u-riccati}), $Q_d(\infty)$ its plateau, $f_d(t')=\bar Q_d(t')/Q_d(\infty)$ the running ordinary fraction. For $\xi\in[p,P]$ put $T=T_\xi=\ee^{\xi s_h\sqrt d}/J$.
+
+\smallskip\noindent\emph{(O) the log-time oscillation hypothesis.} There are explicit constants $K_0>0$, $\beta>0$ and an onset $d_{\mathrm O}$ such that for all $d\ge d_{\mathrm O}$, uniformly for the $T=T_\xi$, $\xi\in[p,P]$,
+\begin{equation*}
+ \Bigl\lvert\frac{Q_d(t')}{Q_d(\infty)}-f_d(t')\Bigr\rvert\ \le\ K_0\,d^{-\beta}\qquad\text{for all }\ Td^{-2}\le t'\le Td^2 . \tag{O}
+\end{equation*}
+(The left side is the difference between the instantaneous normalised probability and its running mean.)
+
+\smallskip\noindent\emph{Conclusion.} If (O) holds, then for $d\ge\max\bigl(d_1(h,p/2,2P),d_{\mathrm O}\bigr)$ and every $\xi\in[p,P]$,
+\begin{equation*}
+ \Bigl\lvert f_d\bigl(\ee^{\xi s_h\sqrt d}/J\bigr)-F(\xi)\Bigr\rvert\ \le\ L_d^{-1/2}+3K_0\,d^{-\beta}+100\,d^{-4}.
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} The central difference. The Abel mean is $\int_0^\infty y\,\ee^{-y}f_d(yT)\dd y$ in plateau units (\nref{u-riccati}, by the change of variables of \nref{u-riccati} (c), as in step $\langle1\rangle1$ of \texttt{cr-ordinary} with multiplier $1$), and $\int_{d^{-2}}^{d^2}y\,\ee^{-y}\abs{f_d(yT)-f_d(T)}\dd y\le3K_0d^{-\beta}$.
+\pf The log-time derivative of the running mean equals the difference in (O) by the fundamental theorem of calculus: $t'\,\dd f_d/\dd t'=Q_d(t')/Q_d(\infty)-f_d(t')$. So on $d^{-2}\le y\le d^2$, (O) gives $\abs{f_d(yT)-f_d(T)}\le K_0d^{-\beta}\abs{\log y}$ (the points $yT$ lie in $[Td^{-2},Td^2]$). The central difference from $f_d(T)$ is therefore bounded by $K_0d^{-\beta}\int_0^\infty y\ee^{-y}\abs{\log y}\dd y\le3K_0d^{-\beta}$, splitting at $1$ and using $\log y\le y$ on the right (REVIEW34 \S6 $\langle1\rangle2$: $\int_0^1y\abs{\log y}\dd y=1/4$ and $\int_1^\infty y^2\ee^{-y}\dd y\le2$).
+\step{1}{2} The non-central part.
+\step{2}{1} Positivity bound.
+\pf Positivity of $Q_d$ gives $f_d(t')\le\ee$ times the Abel fraction of mean time $t'$. This bounds $f_d(T)$ and $f_d(Td^{-2})$ by $2\ee$, by \nref{cr-abel} (b) on the enlarged compact $[p/2,2P]$ (the coordinate shift costs $2\log d/(s_h\sqrt d)<p/2$ at (A)); at this onset the Abel fractions are at most $F+L_d^{-1/2}\le2$.
+\step{2}{2} Small $y$.
+\pf For $y<d^{-2}$, positivity of the accumulated time integral gives $yf_d(yT)\le d^{-2}f_d(Td^{-2})$, that is $f_d(yT)\le d^{-2}f_d(Td^{-2})/y$; hence the small tail costs at most $3\ee d^{-4}$, including the constant test.
+\step{2}{3} Large $y$.
+\pf On $y>d^2$, $\ee^{-y}\le\ee^{-d^2/2}\ee^{-y/2}$; scaling the integral at mean time $2T$ (the Abel fraction at mean $2T$ also on the enlarged compact, \nref{cr-abel} (d) with $u=1/2$) then bounds it by $8\ee^{-d^2/2}$. The constant test there costs at most $2\ee(d^2+1)\ee^{-d^2}$.
+\step{2}{4} The sum.
+\pf The non-central total is below $100d^{-4}$ on the onset (REVIEW34 \S6 $\langle1\rangle2$).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Conclusion.
+\pf The Abel fraction at mean time $T$, which is the Abel fraction at width $(h/2)\ee^{-\xi s_h\sqrt d}$, differs from $F(\xi)$ by at most $L_d^{-1/2}$ (\nref{cr-abel} (b)). The ordinary fraction $f_d(T)$ differs from the Abel mean by the central difference of step $\langle1\rangle1$ and the non-central part of step $\langle1\rangle2$. Adding the Abel error gives exactly $L_d^{-1/2}+3K_0d^{-\beta}+100d^{-4}$ (REVIEW34 \S6 $\langle1\rangle2$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Not proved: (O).} (REVIEW34 \S6 $\langle1\rangle1$: ``The report provides no proof of (O)''; verdict row 6: ``Estimate (O) is an additional hypothesis''; \S7 item 6: ``The condition (O) remains an open input to this implication.'') Estimate (O) concerns the instantaneous probability minus its running average; REPORT34 \S3.9: ``It is an additional physical estimate and the logarithmic theorem does not require it.'' The theorem of \nref{cr-ordinary} is unconditional and gives only a logarithmic rate $100N^{-1/4}$; a power rate for ordinary windows is proved here only under (O). No explicit values of $K_0$, $\beta$, $d_{\mathrm O}$ are known; ``explicit'' in the hypothesis means that the constants are to be given.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The node is an implication for the full-line chain at fixed $h>0$, with the onset $d_1(h,p/2,2P)$ of \nref{cr-abel}. The status accepted is that of the implication, which the referee found correct; no statement of the form ``the ordinary error is at most $L_d^{-1/2}+3K_0d^{-\beta}+100d^{-4}$'' is asserted without (O). Whether (O) holds, and whether the proposed route (resolving the oscillatory contributions to the time integral; REPORT34 \S6 item 2) works, is open (\nref{cr-open}).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes the time variable $t'$ and the physical time $t$ for the running mean; the node writes $t'$ for both the instantaneous and the running-mean argument. (ii) The report's phrase ``at the enlarged onset of \S3.6 and the onset of (O)'' is read as $d\ge\max(d_1(h,p/2,2P),d_{\mathrm O})$. (iii) In step $\langle2\rangle1$ the sentence that the Abel fractions are at most $F+L_d^{-1/2}\le2$ is the transcriber's expansion of ``by \S3.5 on the enlarged compact'' (the referee: ``$f_d(T),f_d(Td^{-2})\le2\ee$ from item 2 on $[p/2,2P]$''). (iv) In step $\langle2\rangle3$ the use of \nref{cr-abel} (d) at $u=1/2$ is the transcriber's identification of ``scaling the integral at mean $2T$''; the referee writes ``use the Abel fraction at mean $2T$, also on the enlarged compact''. (v) The status accepted concerns the implication only (REVIEW34 \S7 item 6: ``Accepted only as a conditional estimate'').
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5a item R3, verdict correct (statement not changed). The referee confirms that the Abel fraction at mean time $2T$ follows directly from \nref{cr-abel} (b) on the enlarged interval $[p/2,2P]$, and that the conditions of \nref{cr-abel} (d) at $u=1/2$ are also satisfied at the stated onset (the extra onset $1+(2\log2/(p\,s_h))^2$ is already implied, since it is below $d/4$); the bound $L_d^{-1/2}+3K_0d^{-\beta}+100d^{-4}$ holds at the stated onset. No change of wording is required.
+\end{remark}

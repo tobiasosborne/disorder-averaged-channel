@@ -1,0 +1,47 @@
+\nodehead{j-zero}{Capacities at zero hopping: instant and ordinary window}{accepted}{\nref{j-definitions}}
+\units{$\sigma$-units for the disorder time $s=\sigma\abs t$ or $s=\sigma T$, $b=s^2=\sigma^2t^2$; rates in nats per independent use}
+\provenance{REPORT23 \S1 item 1 and \S3 A, steps $\langle1\rangle1$ to $\langle1\rangle4$; \S4 item 1 (normalisation)}{REVIEW23 summary table item 1: ``CORRECT''; \S2 A $\langle1\rangle1$--2, $\langle1\rangle3$--4; accepted statement 1}{closed-form: environment spectrum $(1,0,\dots,0)$ at $q=1$ and the $q=0$ values (REPORT23 \S4 item 1); the referee's exact cyclic phase-Kraus check at $n=1,2,3,4$ and $q\in\{0,\tfrac12,\tfrac23,1\}$ with the coherent informations $\tfrac34\log3-\log2$, $\tfrac13\log2$, $\tfrac58\log5-\log2$ at $q=\tfrac12$ (REVIEW23 \S6)}
+\begin{statement}
+Let $J=0$ on any ambient graph (the lattice or a finite open graph), $\sigma>0$, $S$ a finite set of $n\ge1$ sites with code space $\ell^2(S)$, and let $\mathcal N$ be the restriction of $\Phi_t$ to $\ell^2(S)$ (an \emph{instant}, $t\ne0$) or of the ordinary window $\bar\Phi_T$ (a \emph{window}, $T>0$). Put, for an instant, $q=\ee^{-b}$, $b=\sigma^2t^2$, and, for a window, $q=\sqrt\pi\operatorname{erf}(s)/(2s)$, $s=\sigma T$ (with value $1$ at $s=0$). Let
+\[
+ \mathscr L_n(q)=D_{\mathrm{KL}}\Bigl(\bigl(1+(n-1)q,\,1-q,\dots,1-q\bigr)/n\,\Big\Vert\,\mathrm{unif}_n\Bigr),
+\]
+the relative entropy to the uniform law of the vector with entries $(1+(n-1)q)/n,(1-q)/n,\dots,(1-q)/n$, $q\in[0,1]$. Rates are in nats per independent use with a fresh field (and a fresh uniform time for the window); $Q,C,C_E,P_{\mathrm{priv}}$ are as in \nref{j-definitions}.
+\begin{enumerate}
+\item[(a)] The channel $\mathcal N$ is degradable and
+\[
+ (Q,P_{\mathrm{priv}},C,C_E)=\bigl(\mathscr L_n(q),\mathscr L_n(q),\log n,\log n+\mathscr L_n(q)\bigr).
+\]
+All four rates vanish for $n=1$ (here $\mathscr L_1=0$).
+\item[(b)] For $n>1$ and every finite disorder time (every $q>0$) one has $Q=P_{\mathrm{priv}}=\mathscr L_n(q)>0$.
+\item[(c)] If $(n-1)q\le\tfrac12$, then $\bigl\lvert\mathscr L_n(q)-(n-1)q^2/2\bigr\rvert\le\dfrac{2}{3n}\bigl[(n-1)^3+n-1\bigr]q^3$. Hence, as the disorder time tends to infinity, $Q=P_{\mathrm{priv}}\sim(n-1)\ee^{-2\sigma^2t^2}/2$ for an instant and $Q=P_{\mathrm{priv}}\sim(n-1)\pi/(8s^2)$ for a window, for $n>1$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The channel and its complement.
+\pf The characteristic function of $v_i-v_j\sim N(0,2)$ at $\sigma t$ is $\ee^{-\sigma^2t^2}$, so $\Phi_t$ multiplies $E_{ij}$, $i\ne j$, by $q=\ee^{-b}$ and leaves the diagonal fixed. Time integration over $[0,T]$ replaces $q$ by $T^{-1}\int_0^T\ee^{-\sigma^2t^2}\dd t=\sqrt\pi\operatorname{erf}(s)/(2s)$, with value $1$ at zero. Write the isometry as $V\lvert i\rangle=\lvert i\rangle e_i$ with unit vectors $e_i$ of the environment (field, and the time flag for the window), whose Gram matrix is $(1-q)I+q\mathbf 1\mathbf 1^\ast$; it is positive for $q\in[0,1]$ and has rank at most $n$. The complementary state is $\sum_i\omega_{ii}\lvert e_i\rangle\langle e_i\rvert$: measuring the output site and preparing $e_i$ gives the complementary channel (one may extend that map by a preparation on the rest of the ambient output). Hence $\mathcal N$ is degradable.
+\step{1}{2} Additivity and the value of the quantum and private rates.
+\step{2}{1} Concavity of $I_c$.
+\pf $I_c=H_{\mathrm{vN}}(\mathsf B)-H_{\mathrm{vN}}(\mathsf E)$ is concave: the difference between its value at a mixture and the mean of the values is the receiver's Holevo quantity minus the environmental Holevo quantity of the input mixture, which is nonnegative by degrading.
+\step{2}{2} Additivity of the maximum.
+\pf For two uses the excess of $I_c$ above the sum of the marginal values is $-I(\mathsf B_1:\mathsf B_2)+I(\mathsf E_1:\mathsf E_2)\le0$ by local degrading. Induction and product maximisers give additivity of the maximum. The same applies to tensor powers.
+\step{2}{3} Nonnegativity and the private rate.
+\pf Pure inputs have vanishing coherent information, so by concavity every input has $I_c\ge0$. The private objective is $I_c(\omega)-\sum_j\varsigma_jI_c(\omega_j)$ (the receiver's Holevo information minus the environment's), with $\omega=\sum_j\varsigma_j\omega_j$; because $I_c(\omega_j)\ge0$ it is at most $I_c(\omega)$, with equality for a pure-state decomposition. The receiver and environment are finite dimensional here, so the finite-dimensional private and quantum coding theorems apply (\nref{j-definitions}). Hence $Q=P_{\mathrm{priv}}=\max_\omega I_c$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The maximiser and the other two rates.
+\pf Twirling over the input phases and permutations preserves both objectives (conjugations of the sites commute with the channel) and gives $I/n$. Concavity proves optimality of $I/n$ for $I_c$ and for $I(\mathsf R:\mathsf B)=H_{\mathrm{vN}}(\omega)+I_c$ (\nref{j-definitions}~(h) for the latter). At $I/n$ the environment spectrum is that of the Gram matrix divided by $n$, namely $\bigl((1+(n-1)q)/n,(1-q)/n,\dots,(1-q)/n\bigr)$ (the two products of a column matrix with its adjoint), while the receiver entropy is $\log n$. Therefore $I_c(I/n)=\log n-H_{\mathrm{vN}}(\mathsf E)=\mathscr L_n(q)$ and $I(\mathsf R:\mathsf B)=\log n+\mathscr L_n(q)$. Orthogonal sites convey $\log n$ exactly and the input Holevo information bounds any block rate by $\log n$ per use, so $C=\log n$ (\nref{j-definitions}~(d)).
+\step{1}{4} Positivity and late-time equivalents.
+\pf Relative entropy vanishes exactly at uniformity; for $n>1$ and $q>0$ the vector is not uniform, so $\mathscr L_n(q)>0$. For $n=1$ all rates are zero. Put $x=(n-1)q$ and $x=-q$ in $(1+x)\log(1+x)$: $\mathscr L_n(q)=n^{-1}\bigl[(1+(n-1)q)\log(1+(n-1)q)+(n-1)(1-q)\log(1-q)\bigr]$; the linear terms cancel, the quadratic term is $(n-1)q^2/2$, and the third derivative of $(1+x)\log(1+x)$ has magnitude at most $4$ for $\abs x\le1/2$ (it is $-1/(1+x)^2$). This gives the stated remainder $\tfrac{2}{3n}[(n-1)^3+n-1]q^3$ for $(n-1)q\le1/2$. As the disorder time tends to infinity $q\to0$, so $\mathscr L_n(q)\sim(n-1)q^2/2$, which is $(n-1)\ee^{-2\sigma^2t^2}/2$ for an instant and, since $\sqrt\pi\operatorname{erf}(s)/(2s)\sim\sqrt\pi/(2s)$, $(n-1)\pi/(8s^2)$ for a window.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Normalisation (REPORT23 \S4 item 1): at $q=1$ the environment spectrum is $(1,0,\dots,0)$ and the rates are $(\log n,\log n,\log n,2\log n)$; at $q=0$ the quantum and private rates vanish and both classical rates equal $\log n$. The referee's exact check (REVIEW23 \S6) used an independent cyclic phase-Kraus representation and compared the Schur multipliers, the environment spectra and the purified-output spectra; it checks the closed forms of $I_c$ at finitely many $(n,q)$, not the optimality of $I/n$ or the asymptotics.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Zero hopping, $J=0$, on any ambient graph. The statement is about one use of the channel with a fresh field (and a fresh time for the window); a field correlated across uses is not treated. The late-time equivalents are the referee's ``as the disorder time tends to infinity''.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $L_n(q)$; the node writes $\mathscr L_n(q)$ (\texttt{consolidation/rename/j.md}). The explicit expression of $\mathscr L_n(q)$ in step $\langle1\rangle4$ and the identification of the third derivative are the transcriber's evaluation of the report's sentence ``Expanding $(1+x)\log(1+x)$''; the referee's sentence (REVIEW23 \S2 A $\langle1\rangle3$--4) says the same with $x=(n-1)q$ and $x=-q$. The assertion in (a) that $P_{\mathrm{priv}}$ is the maximum of $I_c$ uses the finite-dimensional private coding theorem for the finite receiver and environment of this node, as the referee states (REVIEW23 \S1 $\langle1\rangle2$).
+\end{remark}

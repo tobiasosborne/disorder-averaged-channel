@@ -1,0 +1,79 @@
+\nodehead{jc-window}{Joining ratio with linear loss and its restriction to a narrower energy window}{accepted}{\nref{jc-enclosure}, \nref{sr-window}, \nref{r-floor}, \nref{y-certified}, \nref{r-upper}, \nref{b-upper}, dictionary}
+\units{$\sigma$-units: energies, $I=[-2,2]$ and $J_h$ are divided by $\sigma$; $\widetilde H=\diag(v)-hA$}
+\provenance{REPORT35 \S3, display (3.4) (step $\langle1\rangle6$, second half) and \S3.1 (statement, steps $\langle1\rangle1$ to $\langle1\rangle3$); \S1 item 1, last two sentences}{REVIEW35 \S1.3 (last paragraph, lines 65 to 66) and \S2 (``Narrower energy window'', lines 79 to 102), verdict table item 1 (line 9); accepted statement 2 (REVIEW35 \S8, lines 254 to 263)}{closed-form arithmetic by the referee: $8\cdot128=1024$; $4^{2b-1}(7n^2)^{b-1}\cdot128\,n^2\cdot2\sqrt n=256\cdot4^5\cdot49\,n^{13/2}$ at $b=3$; $\delta_h=8\log\ell/\ell$; $1-\ee^{-u}\ge(3/4)u$ on $[0,1/2]$; the pair fraction $>.95$ at $10^7$; $10000/(41\cdot32)>15/2$; $25^{40}<(10^7)^{31}$; $\exp[1/5+40\varsigma/\ell]<2$; $\ell^{-27/8}$ against $\ee^{-\ell/300}$; no sampling}
+\begin{statement}
+Fix $\ell\ge10^7$ and use the notation of \nref{jc-enclosure} ($h=\ee^{-\ell}$, $\varsigma=\log\ell$, $M$, $\base$, $s$, $C_s$, $m$, $\theta$, $\theta_0$, $\Upsilon_\ast$, $C_\ast$, $\Delta_h=\theta_0-\theta$) and of \nref{sr-window}: $I=[-2,2]$; $q_n$ the continuous squared-mark energy density of the \emph{original} Gaussian open square of radius $n^2$ with launch $o$ and detector $x_1\ge n$; $v_n=1+2M(2n^2+1)$; $n_1$ the threshold of \nref{sr-window} (d); $c_-$ exactly the constant of \nref{r-floor} (1). For an interval $V$ and $b\in\{2,3\}$ write $R_V(n,b)=\int_Vq_{bn}/\int_Vq_n^b$ (all densities already averaged over their own Gaussian laws; the power is taken at one common energy and only then integrated).
+
+\textbf{(a) (Joining ratio, loss linear in $n$.)} For $n\ge n_1$ and $b=2,3$,
+\begin{equation*}
+ R_I(n,b)\ \ge\ \frac{c_-\,\ee^{-bn\Delta_h}}{1024\,(bn)^2\,v_n^{\,b-1}\,C_\ast^{\,b}\,(1+\sqrt n)^{b}} . \tag{1}
+\end{equation*}
+\emph{The loss in the exponent is linear in $n$, with the positive coefficient $b\Delta_h$ at each fixed disorder; this bound does not give the existence of the rate} (it does not meet the summability test of \texttt{jc-criterion}).
+
+\textbf{(b) (Restriction to the narrower window.)} Put
+\begin{gather*}
+ e_h=100\sqrt{\log\ell/\ell},\quad J_h=[-e_h,e_h],\\
+ \Theta=-\log\base+20\,\frac{\log\ell}\ell,\quad \delta_h=\Theta-\theta_0\ \ (=8\log\ell/\ell),
+\end{gather*}
+so that $J_h\subset[-0.13,0.13]\subset I$. Let $C^\dagger$ be $C_\ast$ with every $\theta$ in its formula and in $\Upsilon_\ast$ replaced by $\Theta$, and
+\[
+ D_{\rm tail}=\frac{256\cdot4^5\cdot49\,C^\dagger}{c_-},\qquad
+ n_J=\Bigl\lceil\max\Bigl\{n_1,\ (13/\delta_h)^2,\ (2/\delta_h)\log^+(2D_{\rm tail})\Bigr\}\Bigr\rceil .
+\]
+For $n\ge n_J$ and $b=2,3$, each of the two retained fractions
+\begin{equation*}
+ \frac{\int_{J_h}q_{bn}}{\int_Iq_{bn}}\quad\text{and}\quad\frac{\int_{J_h}q_n^b}{\int_Iq_n^b} \tag{2}
+\end{equation*}
+lies in $[1/2,1]$; consequently $R_I(n,b)/2\le R_{J_h}(n,b)\le2R_I(n,b)$. The statement concerns the original squares at one fixed $h$; the threshold $n_J$ depends on $h$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the lower ratio on the lattice side.
+\pf By \nref{sr-window} (d), (e), for $n\ge n_1$ the finite-square ratio satisfies $R_I(n,b)\ge Q_{bn}/(8v_n^{b-1}Q_n^b)$ (the denominator is positive by \nref{sr-window}).
+\step{1}{2} (a): the lower bound at length $bn$.
+\pf By \nref{r-floor} (2) and \nref{y-certified} (c), (d) (the comparison $Q_d\ge Q^{\mathrm A}_d(\eta)/D_d$ with $D_d\le128d^2$, valid in the certified range and at the fixed Abel width of \nref{r-floor} (2)), $Q_d\ge c_-\,\ee^{-\theta_0d}/(128d^2)$; that is $Q_{bn}\ge c_-\base^{\,bn}\ee^{-12bn\varsigma/\ell}/[128(bn)^2]$, with $c_-$ exactly as in \nref{r-floor} (1).
+\step{1}{3} (a): the upper bound at length $n$.
+\pf Insert $Q_n\le C_\ast(1+\sqrt n)\ee^{-\theta n}$, which is \nref{jc-enclosure} (1) at $d=n$.
+\step{1}{4} (a): the quotient.
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give $R_I(n,b)\ge c_-\ee^{-\theta_0bn}/[128(bn)^2]\big/\bigl[8v_n^{b-1}C_\ast^b(1+\sqrt n)^b\ee^{-\theta bn}\bigr]$, which is (1) with $8\cdot128=1024$ and the exponent $-bn(\theta_0-\theta)=-bn\Delta_h$. The powers are powers of the annealed density.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (a).
+\step{2}{1} (b): a loss for the chain moment when $e_h\le\abs E\le2$.
+\step{3}{1} The pair test.
+\pf Keep the good-event reduction of \nref{jc-enclosure} steps $\langle1\rangle2$, $\langle1\rangle3$. In the chain integral use the disjoint coordinate-pair tests of \nref{r-upper} step 6 with the following smaller energy threshold. Its free coordinate bound is $g_{\rm f}=2D\ee^{D/\ell^2}$, $D=\ell+\log(4\ell)$, and a free pair in $[-L,L]^2$, $L=\ell-\log\ell$, reconstructs a diagonal satisfying $\abs{w-E}\le2h\ee^L=2/\ell$. This follows from the chain pivot equation $w-E=h(r_i+1/r_{i-1})$ up to choices of signs, with both log moduli bounded by $L$. Since $\abs E\ge e_h\ge4/\ell$, the corresponding Gaussian density costs at most $M\ee^{-E^2/8}$. The fraction of the nominal pair bound $g_{\rm f}^2$ contained in the test square under the weight $\ee^{(y_1+y_2)/\ell^2}$ is at least $[L\ee^{-2D/\ell^2}/D]^2>.95$. Indeed $\log\ell/\ell\le2\cdot10^{-6}$, $D/\ell\le1+2\log\ell/\ell$ and $\ee^{-2D/\ell^2}\ge1-3/\ell$. Thus each free tested pair costs at most $(1-E^2/16)g_{\rm f}^2$, since $1-\ee^{-x}\ge(1-x/2)x$ at $0\le x=E^2/8\le1/2$.
+\step{3}{2} The excursions and the good-event moment.
+\pf Start with $\lfloor(m-1)/2\rfloor$ disjoint tests outside the final pole. The reciprocal excursions of \nref{b-upper} step 7 cost at most $16$ per excursion pair, destroy at most two tests each, and can be overcounted by choosing their starting positions among $m$ coordinates. Removing the constraints between the remaining free coordinates enlarges the positive integral. Since $1-E^2/16\ge3/4$, the resulting excursion factor is at most $(1+32/g_{\rm f}^2)^m$, including the at most $(4/3)^2$ charge per excursion. This is the counting in \nref{r-upper} (5), using the saving just proved. The terminal factor is still $1+\ell^2$; $\log(g_{\rm f}/(2\ell))\le5\log\ell/\ell$ and $32/g_{\rm f}^2\le8/\ell^2$. The nominal pair saving is at most $2\ee^{-mE^2/32}$, by the floor and $\abs E\le2$. As in \nref{jc-enclosure} step $\langle1\rangle4$, the good-event moment divided by $\base^m$ is consequently bounded by $36\ell^{4+1/8}\ee^{-mE^2/32}$. The exception (4) of \nref{jc-enclosure} is unchanged.
+\step{3}{3} The boundary landing.
+\pf For $m\ge\ell/41$, $me_h^2/32\ge(15/2)\log\ell$. Every boundary landing therefore costs at most $50\ell^{-27/8}\base^m$ in this energy band. With no straight path only (4) of \nref{jc-enclosure} is needed.
+\qedstep{2}
+\pf Steps $\langle3\rangle1$ to $\langle3\rangle3$.
+\step{2}{2} (b): weighted contraction outside $J_h$.
+\pf Repeat \nref{jc-enclosure} step $\langle1\rangle5$ at weight $\Theta$. On the preceding band the two cut sizes are at most $\ell/4$ each. Since $20(m+2)/\ell\le.6$, the multiplier is at most $4(\ell/4)^2\,50\ell^{-27/8}\ell^{.6}<1/2$. At $\abs E>2$ retain \nref{r-upper} (a) at $j_1$ and use $(\base\ee^\Theta)^{j_1+2}\le\exp(.2+40\log\ell/\ell)<2$. Its multiplier is then at most $1152\ell^{-23}<1/2$. The local terms and the weighted susceptibility follow from the same volume induction. Integrating only $J_h^c$ up to $4h+\sqrt{2\Theta n}$ and including the entire root tail beyond that cutoff bounds the finite-box mass on $J_h^c$ by
+\begin{equation*}
+ \int_{J_h^c}q_n(E)\,\dd E\ \le\ C^\dagger(1+\sqrt n)\,\ee^{-\Theta n}\qquad(n\ge1). \tag{3}
+\end{equation*}
+\step{2}{3} (b): restriction before taking powers.
+\pf For $n\ge n_1$, $\sup q_n\le v_nQ_n\le7n^2Q_n$ by \nref{sr-window} (d). For $p=1,2,3$, $\int_Iq_n^p\ge4^{1-2p}Q_n^p$ by Jensen and part (b) of that node. The lattice floor of step $\langle1\rangle2$ gives $Q_n\ge c_-\ee^{-\theta_0n}/(128n^2)$. Thus, estimating the numerator by $(\sup q_n)^{p-1}\int_{J_h^c}q_n$ and using (3),
+\begin{equation*}
+ \frac{\int_{I\setminus J_h}q_n^p}{\int_Iq_n^p}
+ \le4^{2p-1}(7n^2)^{p-1}
+ \frac{128\,C^\dagger n^2(1+\sqrt n)}{c_-}\,\ee^{-\delta_hn}
+ \le D_{\rm tail}\,n^{13/2}\ee^{-\delta_hn}. \tag{4}
+\end{equation*}
+(The power $13/2$ is $4+2+1/2$; the extra factor two pays $1+\sqrt n\le2\sqrt n$.)
+\step{2}{4} (b): the thresholds and the two-sided factor.
+\pf For $n\ge n_J$, $(13/2)\log n\le(13/2)\sqrt n\le\delta_hn/2$ (since $n\ge(13/\delta_h)^2$), and since also $n\ge(2/\delta_h)\log^+(2D_{\rm tail})$ the right side of (4) is at most $1/2$. Apply this at length $bn$ with $p=1$ for the numerator and at length $n$ with $p=b$ for the denominator. This proves that each fraction in (2) lies in $[1/2,1]$. Writing $R_V=\int_Vq_{bn}/\int_Vq_n^b$, one has $R_{J_h}=R_I\cdot(\text{first fraction})/(\text{second fraction})$, so $R_I/2\le R_{J_h}\le2R_I$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ prove (b); $J_h\subset[-0.13,0.13]$ since $\log\ell/\ell\le16.2/10^7$ gives $e_h<.13$.
+\end{proof}
+\begin{remark}
+\emph{Scope (the loss is linear).} The bound (1) has a positive coefficient of $n$ in the exponent at each fixed $h$. It therefore does not satisfy the summability condition of \texttt{jc-criterion}; it does not prove the existence of the lattice rate. Square-root loss on the plane, or any summable loss, is not proved here (\texttt{jc-open}). The result (b) is about the original squares at one fixed $h$; it is used by \texttt{jc-criterion} only to move the hypothesis from $I$ to $J_h$, at the cost of the factor two.
+\end{remark}
+\begin{remark}
+\emph{Referee's audit (REVIEW35 \S2, lines 79 to 102; supplies the transfer of the pair test).} Step $\langle2\rangle1$ is the transfer of \nref{r-upper} step 6 with changed density tests: if the two free logs belong to $[-L,L]$, $L=\ell-\varsigma$, the reconstructed potential differs from $E$ by at most $2he^L=2/\ell$ on every sign sheet; with $\abs E\ge e_h=100\sqrt{\varsigma/\ell}\ge4/\ell$ its density is at most $M\ee^{-E^2/8}$; the dimensionless fraction is $>.95$ at $10^7$ and above; $1-\ee^{-u}\ge(3/4)u$ for $0\le u\le1/2$ and $.95(3/4)/8>1/16$ give the factor $1-E^2/16$ (lines 81 to 83). Each tested pair retains one different density outside the last pole; each excursion removes at most two tests, with factor $(4/3)^2$; its charged integral is $16(4/3)^2<32$; the nominal saving is at most $\ee^{(2-m)E^2/32}\le2\ee^{-mE^2/32}$; the other factors, including the factor two from the density comparison, cost at most $8(1+\ell^{-2})\ee^{8/(40\ell)}\ell^{4+1/8}$ after extracting $\base^m$; $m\ge\ell/41$ for $\ell\ge1640$ and $10000/(41\cdot32)>15/2$; $\ee^{-\ell/300}<\ell^{-27/8}$ at and above $10^7$ (line 83). In step $\langle2\rangle2$: $(\base\ee^\Theta)^{m+2}=\ell^{20(m+2)/\ell}\le\ell^{3/5}$ since $20(m+2)/\ell\le1/2+40/\ell$; the band contraction is at most $(25/2)\ell^{-31/40}<1/2$ by $25^{40}<(10^7)^{31}$; for $\abs E>2$ the factor $1152\ell^{-23}<1/2$; both tests worsen at the lower endpoint; the same induction applies on $J_h^c$ with $\theta$ replaced by $\Theta>0$ (line 85). In step $\langle2\rangle3$: $\sup q_n\le v_nQ_n\le7n^2Q_n$ uses $M<1/2$ and $n\ge1$; the Jensen bound is on the interval of length four; $\delta_h=8\varsigma/\ell>0$ (lines 91 to 102). The report's multiplier $4(\ell/4)^2\,50\ell^{-27/8}\ell^{.6}$ and the referee's $(25/2)\ell^{-31/40}$ are the same number ($4\cdot50/16=25/2$ and $2-27/8+3/5=-31/40$, REPORT35 \S8).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes the restriction ``to $J_h$ costs at most a factor of two'' (summary item 1); the referee's statement 2 (lines 262 to 263) is that each of the two retained fractions is in $[1/2,1]$ and hence $R_I/2\le R_{J_h}\le2R_I$; the node states that. The report's $D_{\rm tail}n^{13/2}e^{-\delta_hn}$ is the referee's with the same constants. The letter $L=\ell-\log\ell$ of step $\langle3\rangle1$ is a range of logarithms, and $D=\ell+\log(4\ell)$ a bound on the image cutoff, not a radius or a graph.
+\end{remark}
+\begin{remark}
+\emph{Check.} Closed-form arithmetic only (see \emph{Checks}); the report's script reproduces ``exact rational inequalities used in \S3'' (REPORT35 \S8); no disorder sampling.
+\end{remark}

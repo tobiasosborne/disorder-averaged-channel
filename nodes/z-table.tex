@@ -1,0 +1,38 @@
+\nodehead{z-table}{Plateau intervals and all-time ceiling at five disorders for R equal 10}{accepted}{\nref{z-floor}, \nref{z-retention}, \nref{z-return-upper}, \nref{s-series}, dictionary}
+\units{the table is dimensionless; the disorder is given by $w=\sigma/J$ (so $h=1/w$); the nodes it cites use $J$-units (\nref{z-floor}, \nref{z-return-upper} (a), (b)) and $\sigma$-units (\nref{z-retention}, \nref{z-return-upper} (d)) as stated there}
+\provenance{REPORT14 \S1 item 3, the table; \S4, \S5, \S6}{REVIEW14 \S4, the table (``Escape plateau interval'', ``Return plateau interval'', ``Upper bound on $\sup_tP_{10}(t)$'') and the paragraph after it (``The escape floors are downward interval endpoints\dots''); verdict row 3 ``CORRECT AFTER REPAIR''; accepted statement 3 of \S7 (``Each lower endpoint is rounded down and each upper endpoint rounded up'')}{assembled from \nref{z-floor} (\texttt{floor14.py}: exact rationals and interval arithmetic, rounded down), \nref{z-retention} (\texttt{boole14.py}, \texttt{matrix14.py}, \texttt{bands14.py}: exact rationals and interval arithmetic, lower endpoints rounded down at scale $10^{-12}$, upper endpoints exact rational $1-{}$lower, rounded up) and \nref{z-return-upper} (\texttt{return14.py}: exact integers, rounded up at scale $10^{-8}$); no sampling; the table-check script \texttt{audit14.py} compares the recorded digits of the report as exact rationals with the logs, and the referee reran it. The referee's table of \S4 is the source of the digits below}
+\begin{statement}
+Let $H=\sigma\,\diag(v)-JA$ on $\ell^2(\Z^2)$ with independent standard normal $v_x$, started at $o$, and let $R=10$, $B_{10}=[-10,10]^2\cap\Z^2$. Write $P_{10}(t)=\E\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2$ and let $P_{10}(\infty)$ and $\Pi_{oo}$ be the \emph{plateaux} of the escape population and of the return probability, namely the limits of their Ces\`aro means on the infinite lattice. For the five exact disorder ratios $\sigma/J=2309/1000,4,6,8,10$ these limits exist and lie in the closed intervals of the table, and $\sup_{t\ge0}P_{10}(t)$ lies below the ceiling of the last column; the supremum over time is taken \emph{after} the average over the disorder, that is, the ceiling bounds $\sup_t\E\bigl[\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2\bigr]$, not $\E\sup_t(\cdots)$. Each lower endpoint is rounded down and each upper endpoint is rounded up.
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{rlll}
+$\sigma/J$ & escape plateau $P_{10}(\infty)$ & return plateau $\Pi_{oo}$ & ceiling for $\sup_tP_{10}(t)$\\\hline
+$2.309$ & $[7.376\cdot10^{-13},\ .999889596108]$ & $[.000011643517,\ .43920983]$ & $.999944565749$\\
+$4$ & $[5.550\cdot10^{-16},\ .997245626816]$ & $[.000219567755,\ .60942578]$ & $.998254314538$\\
+$6$ & $[3.568\cdot10^{-19},\ .989951937945]$ & $[.001511477289,\ .74339746]$ & $.991266896652$\\
+$8$ & $[1.094\cdot10^{-21},\ .981673661005]$ & $[.004142629273,\ .82440525]$ & $.983482182287$\\
+$10$ & $[9.886\cdot10^{-24},\ .969078824839]$ & $[.007910962112,\ .87449616]$ & $.972300802119$
+\end{tabular}}\end{center}
+\end{statement}
+\begin{proof}
+\step{1}{1} The plateaux exist and the retention plateau is the complement of the escape plateau.
+\pf By \nref{s-series}, the Ces\`aro averages of the populations converge to the atomic weights $\Pi_{xo}$ at every disorder, and $P_{10}(\infty)=1-\sum_{x\in B_{10}}\Pi_{xo}$; the return plateau is $\Pi_{oo}$.
+\step{1}{2} The escape interval.
+\pf The lower endpoints are the five escape floors of \nref{z-floor} (d) (valid with no assumption on the central spectral type, rounded down). The upper endpoints are, by \nref{z-retention} (f), $1$ minus the downward-rounded lower endpoints of the plateau retention in $B_{10}$ (the plateau escape being one minus the plateau retention, step 1), computed in exact rational arithmetic and rounded up.
+\step{1}{3} The return interval.
+\pf The lower endpoints are those of \nref{z-retention} (f): the matrix bound of \nref{z-retention} (e) at the benchmark ($.000011643517$) and the scalar bound of \nref{z-retention} (d) at the other four disorders, rounded down. The upper endpoints are those of \nref{z-return-upper} (b), rounded up.
+\step{1}{4} The ceiling.
+\pf By \nref{z-retention} (b), (d) and (f), the instantaneous retention in $B_{10}$ is bounded below at every time, and at every fixed time by the same time-independent constant after expectation; the ceiling is $1$ minus that downward-rounded constant, in exact rational arithmetic, rounded up. Hence it bounds $\sup_t\E[\,\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2]$ (supremum after the average). Note that $\sup_tP_{10}(t)\ge P_{10}(\infty)$ since a Ces\`aro mean is at most the supremum; each ceiling exceeds the upper endpoint of the escape plateau in its row, consistent with the table.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give the closed intervals and the ceilings of the table, row by row.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The referee's verdict on summary item 3 is ``CORRECT AFTER REPAIR'': ``All the printed endpoints. Specify the strictly contracting band test and the finite selection used in the proof.'' The repair is applied in \nref{z-retention} (the \emph{Repair} remark there), on which the retention-based columns of this table rest; no endpoint of the table was changed.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) $R=10$ only. (ii) The disorder ratios are exactly $2309/1000,4,6,8,10$. (iii) The intervals are those of the plateaux (limits of Ces\`aro means on the infinite lattice); the last column is a bound for all times, for the quantity averaged over the disorder first. (iv) The intervals are wide: the return and escape plateaux are not determined to the accuracy of $.01$; the report's own attempts and the tail-mass limit of \nref{z-return-upper} (d) are recorded in \nref{z-open}.
+\end{remark}
+\begin{remark}
+\emph{Check.} The digits above were compared by the referee with the saved logs (\texttt{floor14.out}, \texttt{boole14.out}, \texttt{matrix\_check.out}, \texttt{verify\_return.out}). The endpoints are rounded in the stated directions; no sampling is involved. The retention-based upper endpoints and the ceilings are exact rational subtractions from downward-rounded integers, so rounding up is exact. The referee's sentence on floating point (REVIEW14 \S6, last paragraph) is: ``Binary-floating objectives, fit convergence information and numerical rankings can be reported as numerical diagnostics only. A failed trial is a search outcome. No endpoint in the accepted tables relies on these diagnostics.'' Its scope is the endpoints of the accepted tables (the plateau table of this node and the finite-time tables of \nref{z-finite-time}); it does not say that every script is free of floating point: the optional searches of \texttt{matrix14.py}, \texttt{return14.py}, \texttt{corrector14.py} and \texttt{barrier\_fit.py}, the floating-point ranking of \texttt{boole14.py} and the exploratory failed pivot test at $11.235$ are floating-point or search procedures, and the checks that produce the printed endpoints do not use them.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes the last column ``Escape ceiling, every time''; the node reads it as the bound for $\sup_t\E[\,\cdot\,]$; the report says the same in summary item 3 (``the supremum \emph{outside} the expectation'') and the referee in \S4, last paragraph.
+\end{remark}

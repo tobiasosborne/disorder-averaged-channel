@@ -11,8 +11,8 @@ None required. The explicit error function r(a,h) of (12) is transcribed from th
 ## Gaps
 
 - The expansions are for bounded hopping times (the Dyson bound (8a)^k/k!); the referee and report both say this is not an all-time absolute bound on animals (§6 step 2).
-- The bound ‖L_a‖_◇ ≤ A_a, used in the shrinking-window step and by the composition node, is verified in the referee's paragraph on steps 6.1-6.3 (line 109, "diamond norm at most four ... factor at most eight") but is not part of the §8 wording; the node records it as part (d).
-- Part (f) as h↓0 together with a→0: the report does not say how the two limits are taken; the node states the reading (remark Reading).
+- The bound ‖L_a‖_◇ ≤ A_a, used in the shrinking-window step and by the composition node, is stated in REPORT17 step 6.7 ("from step 3") and in the referee's paragraph on steps 6.1-6.3 (line 109, "diamond norm at most four ... factor at most eight") and on step 6.7 (line 120, "‖L_z‖_◇≤A_z=8(|C(z)|+P(z)+|H_1(z)|)"); it is not part of the wording of §8 item 5, but it enters the accepted error bound (14) (§8 item 8). The node records it as part (d).
+- Part (f) is stated for a=JT→0 with no condition on h, as the report (§6 step 10, "For a=JT→0") and the referee (line 103, "For a→0") state it; for x=a/h≥1 one has h≤a, and for x≤1 the bound 4a suffices. No separate limit h↓0 is imposed (corrected in the audit of this prefix).
 - The norm of W_a is the object of d-constants.
 
 ## Checked

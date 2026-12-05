@@ -1,0 +1,36 @@
+\nodehead{tp-ladder}{No pointwise comparison of the current at positive width with the real one}{accepted}{\nref{tp-current}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$}
+\provenance{REPORT33 \S4 step $\langle1\rangle3$ (the refuted pointwise absorption comparison); summary item 2 (``REFUTED'')}{REVIEW33 verdict row 2 (``correct'': a ladder obstruction to a pointwise comparison), section (b) paragraph \S4 $\langle1\rangle3$ (lines 76--80), accepted statement 3 (line 256)}{exact Schur calculation by hand; the referee's script \texttt{theory/large\_t/review33\_scratch/check\_abel.py} verifies by symbolic computation, for symbolic positive $h,\eta$, the cancellation $g_0=0$, the positive-width numerator and the Gram determinant on the $2\times2$ ladder; a finite identity, not an asymptotic assertion}
+\begin{statement}
+Let $h>0$ and take the open $2\times2$ square (two columns, two rows, open edges), energies in $\sigma$-units, with the two ports $o,x$ at opposite corners, so that $\mathsf q_{ox}=0$, and with the two remaining sites (the \emph{deleted} sites) carrying the potentials $1$ and $-1$ and each coupled to each port by $-h$. After deleting the ports the two deleted sites are disconnected, $\mathbf D=\diag(1,-1)$, $\mathbf V=-h\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$. With $g_z,\mathcal N_z,c_z,c(E)$ as in \nref{tp-current} (1):
+\begin{enumerate}
+\item[(a)] For $E=0$ and $z=\ii\eta$,
+\begin{equation*}
+ g_z=\frac{2h^2z}{1-z^2},\qquad c(0)=0,\qquad g_{\ii\eta}=\frac{2\ii h^2\eta}{1+\eta^2},\quad\det\mathcal N_{\ii\eta}=1+\frac{4h^2}{1+\eta^2},\tag{1}
+\end{equation*}
+so $c_{\ii\eta}>0$ for every $h>0$ and every $\eta>0$.
+\item[(b)] Let now the two deleted potentials $(v_1,v_2)$ be free (Gaussian). For every $h>0$, every $\eta>0$ and every finite $C$ the set $\{(v_1,v_2):c_{\ii\eta}>C\,c(0)\}$ (with $c_{\ii\eta}$, $c(0)$ computed at the potentials $(v_1,v_2)$) contains a neighbourhood of $(1,-1)$ and so has positive Gaussian probability.
+\end{enumerate}
+Consequently there is no configuration-independent pointwise comparison $c_{\ii\eta}\le C\,c(0)$ of the current at positive width with the real current, even with $C$ allowed to depend on $h$ and $\eta$ for this geometry and energy.
+
+\emph{What the example leaves undecided} (REVIEW33 line 80, in the referee's words): ``This example leaves comparisons after disorder or energy averaging, comparisons under physical squared-mark normalization, and large-distance/time estimates undecided.''
+\end{statement}
+\begin{proof}
+\step{1}{1} The coupling and the exact value of $g_z$.
+\pf The two deleted sites are disconnected, with potentials $1,-1$ and coupling $-h$ to each port, so $\mathbf G_z=\diag\bigl((1-z)^{-1},(-1-z)^{-1}\bigr)$ and $(\mathbf V^t\mathbf G_z\mathbf V)_{12}=h^2[(1-z)^{-1}+(-1-z)^{-1}]=2h^2z/(1-z^2)$. Since $\mathsf q_{ox}=0$, $g_z=2h^2z/(1-z^2)$.
+\step{1}{2} Values at $E=0$ and at $z=\ii\eta$.
+\pf At $z=0$, $g_0=0$ and hence $c(0)=0$ ($\mathcal N_0$ is finite and positive definite). At $z=\ii\eta$, $g_{\ii\eta}=2\ii h^2\eta/(1+\eta^2)$. With $E=0$, $(\mathbf D-E)^2+\eta^2I=(1+\eta^2)I$ and $\mathbf V^t\mathbf V=h^2\begin{psmallmatrix}2&2\\2&2\end{psmallmatrix}$, so $\mathcal N_{\ii\eta}=I+\frac{2h^2}{1+\eta^2}\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ has eigenvalues $1$ and $1+4h^2/(1+\eta^2)$, whence $\det\mathcal N_{\ii\eta}=1+4h^2/(1+\eta^2)$. Hence $c_{\ii\eta}=\abs{g_{\ii\eta}}/\sqrt{\det\mathcal N_{\ii\eta}}>0$ for every $h,\eta>0$.
+\step{1}{3} Continuity gives (b).
+\pf Fix $h,\eta>0$ and a finite $C$. For $(v_1,v_2)$ in a neighbourhood of $(1,-1)$ the matrix $\mathbf D$ is invertible with no real pole near $E=0$, and $g_E$, $\mathcal N_E$, $c(E)$ and $c_{\ii\eta}$ are continuous functions of $(v_1,v_2)$ away from the real poles. At $(1,-1)$, $c(0)=0$ and $c_{\ii\eta}>0$, so for $(v_1,v_2)$ close enough to $(1,-1)$, $c_{\ii\eta}>C\,c(0)$. This is an open set of the remaining potentials; the Gaussian measure of a nonempty open set is positive.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$. The conclusion concerns a proposed deterministic inequality only.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The example is a finite counterexample to a proposed \emph{deterministic} pointwise inequality. It is a statement about the $2\times2$ geometry at $E=0$ (``the exact Schur calculation and continuity suffice, with no earlier estimate'', REVIEW33 line 256) and about the quantities of \nref{tp-current}; it is not evidence about the strip at large distance. The sentence quoted in the statement is the referee's, and it is the full list of what is left undecided.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} REPORT33 \S4 step $\langle1\rangle3$ adds ``At $W=1$ the unique-path numerator cannot have this cancellation''; the referee did not comment on this sentence and it is kept out of the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} The symbolic $2\times2$ check of the referee verifies $g_0=0$, the positive-width numerator and the Gram determinant for symbolic positive $h,\eta$ (REVIEW33 line 250). It is an identity check on a four-site system, a labelled check of a formula and not evidence about the lattice.
+\end{remark}

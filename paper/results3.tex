@@ -1,0 +1,488 @@
+\section{Results of the third campaign}
+The statements of this section were added after the first edition of this volume. They come from
+the reports of the third campaign, each refereed as before by a model different from its author,
+and they stand to the results named beside them exactly as the seven statements above do.
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{every $J,\sigma>0$}}\\ the rate: \hl{$\sigma/J\ge11.85$}}%
+  \railitem{Proved in}{\nref{p-gap-measure}, \nref{p-pointwise}, \nref{p-rate}; windows: \nref{p-window}}%
+  \railitem{Not covered}{a rate at the benchmark: \nref{p-open}}}
+\begin{headline}{hl:pointwise}{Convergence in time}{without a time average, at every disorder}
+For every $J,\sigma>0$ and every site $x$, the average over the disorder of the law of the
+difference of two energies, weighted by the signed spectral measures of the pair $x,o$, is an atom
+of mass $\Pi_{xo}$ at zero plus an absolutely continuous part with a density
+$\psi_{xo}\in L^1(\R)$. Hence, with $s=\sigma t$ and the gap $g$ in units of $\sigma$,
+\[
+ p_t(x)-\Pi_{xo}=\int_\R\cos(sg)\,\psi_{xo}(g)\,\dd g\;\longrightarrow\;0\qquad(t\to\infty),
+\]
+and for every fixed finite $R$ the escape probability itself converges,
+$P_R(t)\to P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}$. No assumption on the spectral type or on
+localisation is made; the statement includes the benchmark. For $0<h\le1/11.85$ the convergence
+has an explicit rate, uniform over open boxes and the lattice: at fixed $h$ and $R$,
+\[
+ \abs{P_R(t)-P_R(\infty)}=O_{h,R}\bigl((\sigma t)^{-1/[64(A_*+10)]}\bigr),\qquad A_*=100\cdot32^7,
+\]
+so that in this range a leading correction proportional to a negative power of $\log t$ is excluded.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{every $h,\eta>0$}}\\ the comparison: \hl{$0<h\le20/237$}\\ the enclosure: \hl{$h\le\ee^{-1024}$}}%
+  \railitem{Proved in}{\nref{a-slab}, \nref{a-abel-rate}, \nref{a-width}, \nref{a-bracket}; \nref{y-upper},
+    \nref{y-abel-lower}, \nref{y-comparison}; \nref{r-upper}, \nref{r-floor}, \nref{r-enclosure}, \nref{jc-enclosure};
+    towards the rate: \nref{sr-window}, \nref{sr-bond}, \nref{sr-resampling}, \nref{sr-quarter},
+    \nref{jc-window}, \nref{jc-coupling}, \nref{jc-column}}%
+  \railitem{Open}{$r_-=r_+=r^{\mathrm A}_0$ at a fixed $h$: \nref{r-conjecture}; what would prove it and what
+    does not: \nref{r-seam}, \nref{r-joining}, \nref{r-variational}, \nref{r-gap}, \nref{sr-criterion},
+    \nref{sr-pointwise}, \nref{sr-coupling}, \nref{sr-open}, \nref{jc-criterion}, \nref{jc-rectangle},
+    \nref{jc-open}}}
+\begin{headline}{hl:abel}{The Abel rate}{a spatial rate that exists at every disorder}
+Let $Q^{\mathrm A}_d(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}Q_d(u/\sigma)\,\dd u$ be the half-plane
+population averaged over an exponential clock. For every $h>0$ and every width $\eta>0$ the limit
+\[
+ r^{\mathrm A}(h,\eta)=\lim_{d\to\infty}-\frac1d\log Q^{\mathrm A}_d(\eta)=\sup_{n\ge1}\Bigl(-\frac2n\log(DZ_n)\Bigr)
+\]
+exists, where $Z_n$ is a norm of the resolvent across a slab of $n$ columns and $D$ an explicit
+constant with $Z_{i+j}\le DZ_iZ_j$. It is nondecreasing and concave in $\eta$, with limit
+$r^{\mathrm A}_0(h)$ as $\eta\downarrow0$. For $0<h\le20/237$,
+\[
+ r_-(h)\le r_+(h)\le r^{\mathrm A}_0(h)\le2\operatorname{arsinh}\bigl(\sqrt{1+4h^2}/(2h)\bigr).
+\]
+For $\ell\ge1024$, that is $0<h\le\ee^{-1024}$, with $\varsigma=\log\ell$ and $m=\lfloor\ell/1024\rfloor$,
+\[
+ -\log\base-\frac{20\varsigma}{m+2}\;\le\;r_-\;\le\;r_+\;\le\;r^{\mathrm A}_0\;\le\;-\log\base+\frac{12\varsigma}{\ell},
+\]
+an enclosure of width less than $20492\,\varsigma/\ell$; the enclosure of the fifth statement has
+width of order $\ell^{-1/8}\log\ell$. For $\ell\ge10^7$ the left endpoint improves to
+$-\log\base-\tfrac{11}{2}\varsigma/(\lfloor\ell/40\rfloor+2)$, with the same right endpoint, and the
+width is less than $232\,\varsigma/\ell$ (\nref{jc-enclosure}). For every $0<h\le20/237$ and every
+$\varepsilon>20492\log\ell/\ell$ the plateau is compared with the Abel population at the width
+$\eta=\tfrac12\exp(-10\ell^{3/2})$: $Q_d(\infty)\le\ee^{\varepsilon d}Q^{\mathrm A}_d(\eta)$ for all
+$d$ from an explicit $d_0$. That the three numbers agree at any fixed $h$ is not proved. Two routes
+to it are closed: on a set of potentials of positive probability, a seam between two slabs lowers the
+joined plateau below the product of the detached ones by a factor exponentially small in the
+width, whatever the potential on the seam; and a
+joining cost that is $o(i+j)$ uniformly does not force a rate, as an explicit sequence shows. An
+annealed joining estimate with a polynomial cost, $Q_{i+j}(\infty)\ge(2+i+j)^{-C(h)}Q_i(\infty)Q_j(\infty)$,
+would give $r_-=r_+$; it is a hypothesis. So is a weaker estimate, which suffices
+(\nref{sr-criterion}): let $\ell\ge10^7$, let $q_n(E)$ be the density in the energy of the plateau across
+the distance $n$ in a square of radius $n^2$, and let $I=[-2,2]$ in units of $\sigma$; if
+$\int_Iq_{bn}\ge\ee^{-C\sqrt n}\int_Iq_n^{\,b}$ for $b=2,3$ and all large $n$, then $r_-=r_+$, and
+$r_+\le-k^{-1}\log Q_k(\infty)+2(C+\log2048)/\sqrt k$ for all large $k$. This estimate compares the
+joined square with copies of one length at one common energy, after each has been averaged; it is not
+proved. Three results bear on it. Across one retained bond it holds with a constant: for every $h>0$
+and every real energy, the density of two rectangles joined by a single bond is at least
+$(2h/5)\ee^{-17h^2/8}$ times the product of the densities of the detached rectangles, measured from
+the ends of the bond (\nref{sr-bond}); with all the bonds of the cut retained the corresponding lower
+bound is an average of a product over one common environment and does not factorise
+(\nref{sr-resampling}). There is no floor that holds for every potential: on rectangles of two rows the
+effective coupling of the two sites of the cut vanishes at some potentials and is arbitrarily small
+with positive probability (\nref{sr-coupling}; an exact computation on a small system, which shows
+that a mechanism fails and says nothing about rates). And for $0<h<1/64$ the largest quarter moment
+of a Green function across the horizontal distance $n$, over all finite induced graphs, has a rate
+$\gamma(E)$ at every real energy, with $r_-\ge\min_{E\in I}\gamma(E)>0$ when $\ell\ge10^7$
+(\nref{sr-quarter}); this is a lower bound for the rate, not its value. A later report weakens the
+loss that suffices and closes one more route. For $\ell\ge10^7$ a loss $\ee^{-U(n)}$, $U\ge0$, suffices whenever
+$\tfrac12\sum_{j\ge0}\sup_{v\ge2^jk}(U(v)+\log2048)/v$ tends to zero as $k\to\infty$, for instance
+$U(n)=Cn^\alpha$ with $0\le\alpha<1$, and the integral may be restricted to the energies
+$\abs E\le100\sqrt{\log\ell/\ell}$ at the cost of a factor two (\nref{jc-criterion},
+\nref{jc-window}); what is proved is a loss linear in $n$, with the coefficient $b$ times the width
+of the enclosure, which gives no rate (\nref{jc-window}). For adjacent ports in any finite induced
+graph, $0<h\le1$ and $\abs E\le2$, the effective coupling $g$ satisfies
+$\Prob(\abs g\le ht)\le100\,t^{1/16}$ under the Gaussian law, and the joining estimate with a
+loss $\ee^{-Cn^\alpha}$ follows from two estimates under the law weighted by the distant marks, a
+lower bound for the weighted mass and a bound for a relative entropy on at most three sites
+together with a logarithmic moment of a local Schur matrix, which are not proved
+(\nref{jc-coupling}). A floor for the coupling that holds conditionally on the exterior,
+after two fresh columns at the seam, is false: on rectangles of two rows there is a set of
+exteriors of positive probability on which both couplings are small with conditional probability
+as near one as one likes (\nref{jc-rectangle}). Across a separating Gaussian column the density is
+given by an exact formula, and for squares joined corner to corner the product bound holds with
+the factor $M^{-1}$ at zero energy, so that this auxiliary chain of squares has a rate
+(\nref{jc-column}); it is not a statement about the plane.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\to0$, $d\to\infty$, $d\le\ell/100$}}\\ fixed $h$: \hl{$h\le\exp[-\exp(10^{5000})]$}}%
+  \railitem{Proved in}{\nref{m-soft}, \nref{m-geometry}, \nref{m-marks}, \nref{m-joint};
+    \nref{m-criteria}; fixed $h$: \nref{m-fixed}}%
+  \railitem{Open}{$d>\ell/100$; a limiting exponent at fixed $h$: \nref{m-open}}}
+\begin{headline}{hl:proportional}{The bridge-range law through a proportional distance}{$d$ up to $\ell/100$}
+Let $B_d=\sqrt{3\pi/8}\,\bigl(2MhK_0(h^2)\bigr)^d/(\ell d^2)$. Along every sequence with $h\to0$,
+$d\to\infty$ and $2\le d\le\ell/100$: the half-plane plateau satisfies $Q_d(\infty)\sim B_d$; if
+$\log(JT)/(\ell\sqrt d)\to\xi>0$ then the fraction of the plateau reached in the window $T$ tends
+to $F(\sqrt3\,\xi/2)$; and for each fixed $0<f<1$,
+$\log(JT_f(d))/(\ell\sqrt d)\to(2/\sqrt3)F^{-1}(f)$, which is $1.41276\ldots$ for $f=\frac12$. At
+$d=\lfloor\ell/100\rfloor$ the ratio of the plateau to the leading term $U_d$ of the fourth
+statement tends to $\exp[(\log2-\gamma)/200]=1.00058\ldots$, with $\gamma$ Euler's constant: the
+law of the fourth statement survives with the soft-step normalisation $B_d$ in place of $U_d$.
+At fixed $h\le\exp[-\exp(10^{5000})]$, with $u=(\log\ell)^{1/1000}/1000$,
+\[
+ \limsup_{d\to\infty}\frac1d\log\sup_{0<JT\le d\,\ee^{u\ell}}\frac{\bar Q_d(T)}{Q_d(\infty)}\le-\frac1{20(1+u)^2},
+\]
+so the fraction reached is exponentially small in $d$ for all windows up to $d\,\ee^{u\ell}$.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{the chain $\Z$, every $h>0$}}}%
+  \railitem{Proved in}{\nref{u-transfer}, \nref{u-rate}, \nref{u-separation}, \nref{u-late},
+    \nref{u-early}, \nref{u-crossing}; strong disorder: \nref{u-strong}; \hl{$0<h\le1/16$}:
+    \nref{v-bridge}, \nref{v-marks}, \nref{v-crossing}; the profile, every $h>0$: \nref{ch-leads},
+    \nref{ch-crossing}, \nref{ch-local}, \nref{ch-plateau}, \nref{ch-marks}, \nref{ch-shear},
+    \nref{ch-profile}; rates beyond an explicit onset: \nref{cr-abel}, \nref{cr-ordinary},
+    \nref{cr-uniform}, \nref{cr-scale}}%
+  \railitem{Not proved}{an onset of practical size, a power rate for the profile itself, the first
+    correction: \nref{cr-open}, \nref{cr-conditional}, \nref{cf-shift}; strips and the square
+    lattice: \nref{ch-open}, \nref{u-obstruction}}}
+\begin{headline}{hl:chain}{The chain at fixed disorder}{the rate exists, the time scale is $\sqrt d$, and the profile is the range law of a Brownian bridge}
+Consider the same Hamiltonian on the chain $\Z$. Let $\Gamma$ be the matrix on
+$\ell^2(\mathbb N_0)$ with entries $\Gamma_{ij}=\zeta^{i+j}K_{i-j}(\zeta)/\sqrt{(2i)!\,(2j)!}$,
+$\zeta=h^2$, and $\mathsf b=2Mh\,\lambda_{\max}(\Gamma)$. For every $h>0$ the spectrum is almost
+surely pure point and the site plateau, the half-line plateau and the expected absolute
+eigenfunction correlator all decay at the same rate,
+\[
+ \lim_{d\to\infty}-\frac1d\log Q_d(\infty)=r=-\log\mathsf b ,\qquad
+ \Bigl|r-\ell+\log\ell+\log(4M)+\frac{\log2-\gamma}{2\ell}\Bigr|\le\frac2{\ell^2}\quad(\ell\ge2),
+\]
+and $r$ is strictly separated from the Lyapunov exponent. For every fixed $0<f<1$ and all large
+$d$ the first window $T_f(d)$ at which the fraction $f$ of the half-line plateau is reached obeys
+\[
+ c'_h\sqrt{\frac d{\log(d+1)}}\;\le\;\log(JT_f(d))\;\le\;\log h+30K_h\sqrt{d\log(d+1)}
+\]
+with explicit positive $c'_h$, $K_h$. The logarithms can be removed, first for $0<h\le1/16$
+(\nref{v-crossing}) and then at every $h>0$ (\nref{ch-crossing}): there are explicit $c$, $C$ and
+$d_0$, depending on $h$ and $f$, with
+\[
+ c\sqrt d\;\le\;\log(JT_f(d))\;\le\;(C+1)\sqrt d\qquad(d\ge d_0).
+\]
+At every fixed $h>0$ the plateau has a sharp equivalent and the time law has a limit profile. Let
+$\Lambda(\vartheta)$ be the leading eigenvalue of the family $\Gamma(\vartheta)$ of the
+dictionary, so that $\Lambda(0)=\lambda_{\max}(\Gamma)$ and $\beta=2Mh\Lambda(0)=\mathsf b$, $v_h=(\log\Lambda)''(0)>0$ (\nref{v-curvature}), $s_h=2\sqrt{v_h}$, and let
+$F$ be the distribution function of the range of a standard Brownian bridge. Then
+\[
+ Q_d(\infty)\sim\mathfrak c_h\,\beta^{\,d-1}d^{-2},\qquad
+ f_d\bigl(\ee^{\xi s_h\sqrt d}/J\bigr)\to F(\xi)\ \ (\xi>0),\qquad
+ \frac{\log(JT_f(d))}{s_h\sqrt d}\to F^{-1}(f)\ \ (0<f<1),
+\]
+with an explicit positive constant $\mathfrak c_h$ (\nref{ch-plateau}), the second limit locally
+uniform in $\xi$ and the third uniform on compact sets of fractions (\nref{ch-profile}); here
+$f_d(T)$ is the fraction of the half-line plateau reached by the window $T$. Under the law that
+weights each level by the square of its mark, the energy of the marked level multiplied by
+$\sqrt{d-1}$ and the range of its height path divided by $\sqrt{v_h(d-1)}$ converge jointly to
+independent variables, a centred Gaussian and the range of the bridge (\nref{ch-marks}). The
+report that proves the profile was read by two referees, the second instructed to look for an
+error; both accept it. A third referee report, on the steps that the transcription had supplied or
+left unsettled, found two auxiliary statements false as written: that the range has no atoms, which
+fails at the first landing site, where the range is identically zero (\nref{ch-leads}), and a bound
+stated for the probability of two discarded events, which holds for their weighted integral and not
+for the probability (\nref{ch-shear}). Both were corrected as the referee wrote; the proof of the
+profile uses the corrected forms, and the report confirms the statements (a) to (e) of the profile (\nref{ch-profile}) after these corrections. A rate of convergence is proved, with an onset that is explicit and far beyond any distance
+that can be computed. For $0<p<P$ and $d\ge d_1(h,p,P)=2+\lceil H^{10^{12}}\rceil+d_0(h,1/2)$, where
+$H$ is an explicit combination of the constants of the chain, the relative error of the plateau
+equivalent and the error of the Abel fraction at the width $(h/2)\ee^{-\xi s_h\sqrt d}$, uniformly in
+$p\le\xi\le P$, are at most $(d-1)^{-1/20000}$ (\nref{cr-abel}); for $d\ge d_1(h,p/2,2P)$ the
+fraction $f_d$ at the window $\ee^{\xi s_h\sqrt d}/J$ is within $100\,N^{-1/4}$ of $F(\xi)$, with
+$N=\lfloor\log(d-1)/(80000\log3)\rfloor$, and the scaled crossing time of a fraction in a compact
+subinterval of $(0,1)$ has an error of the same order with an explicit constant
+(\nref{cr-ordinary}). The bounds are locally uniform in $h$, and the onset degenerates at both
+ends in a stated way (\nref{cr-uniform}). At $h=1000/2309$ the scale is enclosed by interval
+arithmetic, $1.308636<s_h<1.308644$, and the enclosure was reproduced by a second, independent
+computation of the referee (\nref{cr-scale}). A bound by a power of $d$ for the ordinary fraction
+follows from an estimate that is not proved (\nref{cr-conditional}).
+The convergence is slow at the distances that can be computed. Quadratures of the exact
+Riccati representation at $\sigma/J=2.309$ (deterministic floating point, no certificate;
+\nref{cf-profile}) give, at the two ordinates where the limits are $0.022$ and $0.5$, the Abel
+fractions at the width $(h/2)\ee^{-\xi s_h\sqrt d}$: $0.29$ and $0.79$ at $d=48$, $0.15$ and $0.71$ at $d=192$, and $0.065$ and $0.615$ at $d=1000$
+(on the finer of two grids; $0.069$ and $0.620$ on the coarser). The values at $d=48$ and $192$
+were reproduced to within $0.004$ by a program the referee wrote independently; the earlier
+quadrature of the second referee of the profile had given $0.27$ and $0.77$ at $d=48$. The
+values at $d=1000$ do not test the proved scale $s_h$ to better than about one part in a hundred.
+They contradict none of the proved bounds, whose onset lies far beyond $d=1000$.
+A constant shift of the argument as the first correction is a conjecture (\nref{cf-shift},
+\nref{cr-open}); what
+is proved towards it is a quantitative comparison of the leads and the limit of the transfer
+operator at its upper boundary (\nref{cf-leads}, \nref{cf-boundary}, \nref{cf-band}).
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$0<h\le2^{-64}$}}\\ structure: \hl{every $\sigma>0$}; \hl{$\sigma/J\ge11.85$}}%
+  \railitem{Proved in}{\nref{d-structure}, \nref{d-four-site}, \nref{d-plateau}; windows:
+    \nref{d-windows}, \nref{d-hopping}, \nref{d-constants}; \nref{d-composition}, \nref{d-memory}}%
+  \railitem{Limits}{no trace-norm limit without disorder: \nref{d-obstructions}}}
+\begin{headline}{hl:diamond}{The channel in diamond norm}{the plateau is dephasing plus bond pinchings}
+Let $\Phi_\infty(\varrho)=\E\sum_\lambda\Sp_{\{\lambda\}}\varrho\,\Sp_{\{\lambda\}}$, the sum over
+the eigenvalues of the sample; it is the limit, in matrix elements, of the window averages of
+$\Phi_t$. For every $\sigma>0$ it is a normal completely positive, trace-nonincreasing,
+entanglement-breaking map on the trace class. Let $\Delta$ be the complete dephasing in the site
+basis, $p=(\sqrt\pi/2)h$, and for a bond $e=\{i,j\}$ let $S_e$ be the map
+$\varrho\mapsto X_e\varrho X_e-Z_e\varrho Z_e$ with $X_e=\lvert i\rangle\langle j\rvert+\lvert j\rangle\langle i\rvert$,
+$Z_e=\lvert i\rangle\langle i\rvert-\lvert j\rangle\langle j\rvert$. For $0<h\le2^{-64}$, on the
+lattice,
+\[
+ \Bigl\lVert\Phi_\infty-\Delta-p\sum_eS_e\Bigr\rVert_\diamond\le D(h),\qquad
+ \Bigl|\,\norm{\Phi_\infty-\Delta}_\diamond-4\sqrt\pi\,h\Bigr|\le D(h),
+\]
+with an explicit $D(h)=o(h)$, and
+\[
+ \Delta+p\sum_eS_e=(1-8p)\,\Delta+2p\sum_{j=1}^4\mathcal B_j,
+\]
+where $\mathcal B_j$ is the complete pinching in the vectors $(\lvert i\rangle\pm\lvert k\rangle)/\sqrt2$
+on the bonds $\{i,k\}$ of one of four perfect matchings of the lattice. On a finite patch
+$4\sqrt\pi\,h$ is replaced by $\sqrt\pi\,h$ times the largest degree. A single site, without a
+reference system, attains the leading distance. For $\sigma/J\ge11.85$ the plateau $\Phi_\infty$
+is a channel; it is antidegradable, it is not degradable, and its Kraus rank is countably infinite.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$h\downarrow0$}, every volume}\\ dimensions one and two}%
+  \railitem{Proved in}{\nref{i-hop}, \nref{i-pair}, \nref{i-disjoint}, \nref{i-memory}; setting: \nref{i-multiplet}}%
+  \railitem{Not covered}{the two-sided plateau in unbounded volume without the hypothesis (L)}}
+\begin{headline}{hl:particles}{Several interacting particles}{the first hop sees the interaction only through the change of energy}
+Take $N$ hard-core particles on the chain or the square lattice (the XXZ chain, spinless fermions,
+or hard-core bosons) in the same Gaussian potential, with a nearest-neighbour interaction $U$ and
+$u=U/\sigma$. For configurations $X$, $Y$ let $\pbar_T(Y\mid X)$ be the averaged probability of
+finding $Y$, averaged over a window of length $T$, and $\Pi_{YX}$ its plateau. Let $I(X)$ be the
+number of occupied neighbouring pairs and $f(c)=\ee^{-c^2/4}/(2\sqrt\pi)$.
+\begin{enumerate}
+\item[(a)] If $Y$ differs from $X$ by one hop and $c=u[I(Y)-I(X)]\to c_0$ as $h\downarrow0$, then
+at $JT=a$, uniformly in the volume,
+\[
+ \lim_{h\to0}\frac{\pbar_T(Y\mid X)}{h}
+  =f(c_0)\int_{\R}\frac{2\,[1-\sinc(a\sqrt{z^2+4})]}{z^2+4}\,\dd z ,
+\]
+and at $JT=h^{-\tau}$ with $\tau>0$ the limit is $\pi f(c_0)=(\sqrt\pi/2)\,\ee^{-c_0^2/4}$.
+\item[(b)] For an adjacent pair moved by one site along its axis, $X=\{0,1\}$, $Y=\{1,2\}$,
+with $u=\gamma h^\alpha$, $0\le\alpha\le1$, $u_0=\lim u$ and $JT=h^{-\tau}$,
+\[
+ \lim_{h\to0}\frac{\pbar_T(Y\mid X)}{h^2\ell}=\frac{\ee^{-u_0^2/3}}{\sqrt3}\,\min(1,\max(0,\tau)),
+\]
+uniformly in the volume.
+\item[(c)] For two particles that hop towards each other, $X=\{0,3\}$, $Y=\{1,2\}$, $\gamma\neq0$,
+the limit of the same ratio is $\ee^{-u_0^2/4}\max(0,\min(\tau,1-\alpha))$: at fixed $U/J$ the
+logarithm at distance two cancels.
+\end{enumerate}
+The window statements use no input from the literature. At the plateau the coefficients are those
+of $\tau\ge1$, with no input on patches inside the box of radius $\max(3,\lceil\ell^2\rceil)$ about
+the sites involved, and as upper limits in every volume. The two-sided plateau in unbounded volume
+is proved under a hypothesis (L) of many-particle localisation taken from the literature
+(Aizenman and Warzel, 2009), in the sectors that theorem covers; its proof was not verified here,
+and the form used, uniform in $\lvert U\rvert/\sigma\le u_{\max}$, is the referee's reading of it.
+For the open XXZ chain of any length, any $U$ and any state, the occupation of a site obeys
+$\E\lVert\alpha_t(n_i)-n_i\rVert\le2\sqrt{12f(0)(4+20J\lvert t\rvert)h}$.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{inputs on \hl{$n\ge2$ sites}}\\ late times: \hl{$\sigma/J\ge11.85$}\\ the plateau: \hl{$0<h\le2^{-64}$}}%
+  \railitem{Proved in}{\nref{j-zero}, \nref{j-late}, \nref{j-box}, \nref{j-row}, \nref{j-plateau}, \nref{j-discrimination}; definitions: \nref{j-definitions}; with two-way assistance: \nref{qc-row}, \nref{qc-distillable}, \nref{qc-upper}, \nref{qc-mixed}; compressions and tests at late times: \nref{qa-rectangle}, \nref{qa-tests}, \nref{qa-rank-one}, \nref{qa-neighbourhood}}%
+  \railitem{Not covered}{whether the unassisted quantum capacity vanishes at a finite time on the lattice: \nref{j-open}, \nref{qc-reduction}, \nref{qc-open}, \nref{qa-criterion}, \nref{qa-open}}}
+\begin{headline}{hl:capacity}{The channel as a carrier of information}{the quantum capacity dies; the classical capacity loses order $h\log(1/h)$}
+Restrict the inputs of $\Phi_t$ to a set $S$ of $n\ge2$ sites, keep the whole lattice as output,
+and draw a fresh potential for every use; rates are in nats per use.
+\begin{enumerate}
+\item[(a)] At $J=0$, with $q=\ee^{-\sigma^2t^2}$ and $L_n(q)$ the relative entropy to the uniform
+law of the vector $\bigl((1+(n-1)q)/n,(1-q)/n,\dots,(1-q)/n\bigr)$, the quantum and private
+capacities are $L_n(q)$, the classical capacity is $\log n$ and the entanglement-assisted one is
+$\log n+L_n(q)$. The quantum capacity is positive at every finite time and is equivalent to
+$(n-1)\ee^{-2\sigma^2t^2}/2$ at late times.
+\item[(b)] On the lattice, for $0<h\le1/11.85$ and $S$ fixed, the quantum capacity of $\Phi_t$
+restricted to $S$ is $O_{h,S}\bigl((\sigma\abs t)^{-\delta/2}\bigr)$ with
+$\delta=1/[16(100\cdot32^7+10)]$, that of the average over $[0,T]$ is
+$O_{h,S}\bigl((1+\log(2\sigma T))^{11}/(\sigma T)\bigr)$, and that of the plateau is zero. So there
+is no positive floor and no leading term proportional to a negative power of $\log t$.
+\item[(c)] On a finite connected square box, for every $J,\sigma>0$, the channel is antidegradable
+after an explicit finite time, which depends on the box. On the lattice, for every $J,\sigma>0$ and
+every finite time, it is not entanglement-breaking.
+\item[(d)] For $0<h\le2^{-64}$, with $p=(\sqrt\pi/2)h$, $m=2\abs{E(S)}/n$ ($E(S)$ the bonds inside
+$S$) and $k_y$ the number of neighbours of $y$ in $S$, the classical and the entanglement-assisted
+capacities of the plateau are
+\[
+ C=\log n-pm(1-\log p)-\frac pn\sum_{y\notin S}k_y\log k_y+o(h),\qquad C_E=C+pm\log2+o(h),
+\]
+attained to $o(h)$ by the uniform ensemble of sites and by the maximally mixed input.
+\item[(e)] An observer of the whole lattice at the plateau, told that the particle started at one
+of two neighbouring sites with equal probabilities, errs with probability $(\sqrt\pi/2)h+o(h)$ at
+best; wherever the plateau preserves the trace, for two sites at sup-distance more than $2R$ the
+error is at most $P_R(\infty)$.
+\item[(f)] On the lattice, for every $J,\sigma>0$, at every nonzero finite time and for every
+ordinary window of positive finite length, the Choi state of the channel is distillable and the
+quantum capacity assisted by two-way classical communication is positive, with an explicit lower
+bound: a distant row of output sites carries coherence between two input sites of relative size
+at least $(1-k_L)/(1+k_L)$; the receiver projects the output onto that row and two clean modes,
+and after a filter on the reference the hashing protocol gives the rate. For $0<h\le1/11.85$ the unassisted quantum capacity, the private capacity and the two-way
+assisted quantum capacity are all at most $\log(1+n^2d_s/2)$ with an explicit $d_s$, which is
+$O_{h,S}\bigl(b(s)^{19}s^{-1/(4A_*+10)}\bigr)$ at the instant $s=\sigma\abs t$ and
+$O_{h,S}\bigl(b(s)^{11/2}/s\bigr)$ for the window $[0,s/\sigma]$, with $b(s)=1+\log(2s)$ and
+$A_*=100\cdot32^7$. So the assisted capacity is positive at every finite time and tends to zero.
+\item[(g)] Whether the channel is antidegradable from some finite time on, so that the unassisted
+quantum capacity vanishes from then on, is not decided. For $0<h\le1/11.85$ it is equivalent to one
+explicit inequality between the four-point moments of the evolution and the largest eigenvalue of
+a compression that does not depend on the disorder (\nref{qc-reduction}). For $0<h\le2^{-512}$ no
+fixed mixed state on a bond has positive coherent information in one use at late times
+(\nref{qc-mixed}); this does not decide the sign of the regularised capacity. A later report takes
+the question up for two neighbouring input sites (\nref{qa-open}). For $0<h\le2^{-64}$ the channel
+followed by the compression of the output to a finite rectangle with a flag is antidegradable from
+an explicit time on, for every rectangle (\nref{qa-rectangle}); this is a different channel from
+the one on the plane, and the time grows with the rectangle. Every fixed bounded test of
+antidegradability on the plane is passed from some time on (\nref{qa-tests}), and for
+$0<h\le2^{-512}$ so is every test of rank one, from one explicit time on (\nref{qa-rank-one}).
+Eventual antidegradability is equivalent to one inequality on rectangles that move with the time
+(\nref{qa-criterion}), which is not proved. A proof cannot come from closeness to the plateau in
+trace norm: there are channels, not arising from Gaussian disorder, within any trace distance of
+the plateau and with the same kernel, whose quantum capacity is positive (\nref{qa-neighbourhood}).
+\end{enumerate}
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{the range: \hl{$\sigma/J\ge11.249903$}}\\ the intervals: \hl{$\sigma/J=2.309$, $R=10$}, and $4,6,8,10$}%
+  \railitem{Proved in}{\nref{z-walk}, \nref{z-threshold}; \nref{z-floor}, \nref{z-retention},
+    \nref{z-return-upper}, \nref{z-table}, \nref{z-finite-time}; the enclosure through $Jt=4.629085$:
+    \nref{ft-certificate}, \nref{ft-enclosure}}%
+  \railitem{Limits}{the scalar criterion cannot reach the benchmark: \nref{z-obstruction}; no positive
+    cosine representation of the escape: \nref{ft-positivity}; open: \nref{z-open}, \nref{ft-open}}}
+\begin{headline}{hl:benchmark}{The certified range, and the benchmark in closed intervals}{what the fractional-moment method proves, and where it must stop}
+The range of the second statement is enlarged. For $\sigma/J\ge11.249903$, with $s=12/13$ and the
+count of self-avoiding walks bounded through the multiplier $2.683139$, the edge weight $\alpha(h)$
+of the signed criterion satisfies $\nu=2.683139\,\alpha(h)<.999999945852$, the spectrum is almost
+surely pure point, and for every $R\ge0$, $d=R+1$,
+\[
+ \sup_tP_R(t)\le\bigl[4M\Gamma_hS(4h+1)+4\bigr]\nu^{d/2},\qquad S=\frac{4\cdot3^{54}}{1-\nu},
+\]
+with $\Gamma_h$ explicit. The number $11.249903$ is a sufficient threshold for this certificate,
+rounded up; it is not a statement about where localisation begins. The method cannot be pushed to
+the benchmark: for every exponent $0<s<1$ and every weight admissible in the signed criterion, the
+constant edge weight $\alpha_*$ is at least $2MhK_0(h^2)$ and, by iterated centred pivots, at
+least a larger explicit bound (\nref{z-obstruction} (b)), and at each of
+$\sigma/J=2.309,4,6,8,10,10.1$ the latter gives $\mu_{\mathrm{SAW}}\,\alpha_*>1$ with the proved bound
+$\mu_{\mathrm{SAW}}\ge2.544$ on the connective constant of the square lattice, so that the criterion
+and a convergent walk sum cannot hold together. At $\sigma/J=11.02$ the same is proved for every
+prescribed walk multiplier at least $2.683138$. This is an obstruction to the method, not to
+localisation.
+
+At the benchmark $\sigma/J=2.309$, $R=10$, on the infinite lattice, the plateaux of the escape
+probability and of the return probability, and the escape probability at all times, satisfy
+\[
+ 7.376\cdot10^{-13}\le P_{10}(\infty)\le.999889596108,\qquad
+ .000011643517\le\Pi_{oo}\le.43920983,\qquad
+ \sup_tP_{10}(t)\le.999944565749 ,
+\]
+and the corresponding intervals at $\sigma/J=4,6,8,10$ are in \nref{z-table}. At finite times the
+escape probability is enclosed between explicit endpoints valid on the infinite lattice: at the
+benchmark the first report on the matter gave an enclosure of width less than $.01$ for $Jt\le4.25$
+and less than $.02$ for $Jt\le4.44$ (\nref{z-finite-time}). A later report, with a residual
+certificate in the Hermite representation of the Gaussian disorder that uses no cutoff of the
+disorder and no finite patch (\nref{ft-certificate}), gives at $\sigma/J=2309/1000$
+\[
+ \sup_{J\abs t\le T}P_{10}(t)\le U(T):\qquad
+ \begin{array}{c|ccccccc}
+ T&4.25&4.629085&4.85&5&6&7&9\\\hline
+ U(T)&.002902765&.009999983&.019650379&.030186561&.244507900&.538707043&.914480496
+ \end{array}
+\]
+(seven of fourteen endpoints; the rest, and two positive lower functions, are in
+\nref{ft-enclosure}). Since $P_{10}\ge0$, the curve is enclosed to within $.01$ for
+$J\abs t\le4.629085$, to within $.02$ through $4.85$ and to within $.245$ through $6$. The referee
+replayed the certificate byte for byte and reproduced the fourteen endpoints with an independent
+scalar implementation, written with exact fractions and integer square roots. The escape probability has no representation as a cosine
+transform of a positive measure, nor as a transform by $1-\cos$, even near time zero, since
+$P_{10}(t)\le4(Jt)^{22}/(11!)^2$ (\nref{ft-positivity}); so moment bounds for positive measures do
+not apply to it. Every endpoint is a lower bound rounded down or an upper bound rounded up, and no
+endpoint of these tables rests on a floating-point diagnostic. The intervals are wide: an enclosure
+of width $.01$ through $Jt=6$, through $16$ or at the plateau is not obtained (\nref{ft-open};
+\nref{ft-costs} bounds what the stated algorithms would need), they do not decide whether the
+plateau at the benchmark is nearer to zero or to one, and the sampled estimates of the next
+section are not replaced by them.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{strips of \hl{every width $W$}, \hl{every $h>0$}}\\ comparison with the lattice: \hl{$0<h\le20/237$}}%
+  \railitem{Proved in}{\nref{q-abel}, \nref{q-confinement}, \nref{q-rate}, \nref{q-crossing}, \nref{q-gap},
+    \nref{q-lattice}; the stationary transfer and its limits: \nref{q-stationary}, \nref{q-ladder}; the
+    enclosure uniform in the width: \nref{sr-strips}; the current of the two ports: \nref{tp-current},
+    \nref{tp-abel}, \nref{tp-shear}, \nref{tp-bridge}, \nref{tp-energy}}%
+  \railitem{Not proved}{the matching lower bound on the crossing time for $W\ge2$: \nref{q-reduction},
+    \nref{q-open}, \nref{tp-criteria}, \nref{tp-ladder}, \nref{tp-open}; the limit of the rates as the width grows: \nref{sr-width}}}
+\begin{headline}{hl:strips}{Strips of finite width}{between the chain and the lattice: the rate exists, and the time scale is at most $\sqrt d$ up to a logarithm}
+Consider the same Hamiltonian on the strip $\Z\times\{1,\dots,W\}$ with open edges, $W\ge1$ fixed,
+launched in any row, and let $Q_d$ be the population of the part of the strip at distance at least
+$d$ along its axis. For every $W$ and every $h>0$ the spectrum is almost surely pure point, and
+\[
+ r_W(h)=\lim_{d\to\infty}-\frac1d\log Q_d(\infty)=-\log\max_{\abs E\le K_0}\lambda(E),\qquad
+ K_0=6+12h+\bigl[8h^{3/4}(4+W/h)/.96\bigr]^{4/3},
+\]
+where $\lambda(E)$ is the leading eigenvalue, continuous in $E$ and algebraically simple, of a
+positive transfer operator on a compact space of flags; the Abel rate at every width $\eta>0$ is
+likewise minus the logarithm of a maximum over energies, and its limit as $\eta\downarrow0$, taken
+after $d\to\infty$, is $r_W(h)$. So on a strip the three rates that are not known to agree on the
+lattice do agree. The fraction of the plateau reached in the window $[0,T]$ tends to one
+uniformly on $\log(\sigma T)\ge34H_+(d)$ with an explicit $H_+(d)=O_{W,h}\bigl(\sqrt{d\log(d+1)}\bigr)$,
+so that $\log(JT_f(d))\le\log h+34H_+(d)$ for every $0<f<1$; and under the law that marks a level
+by its weight in the plateau, the gap to the nearest level lies between $\ee^{-d^\gamma}$ and
+$\ee^{-d^\alpha}$ with probability tending to one, for every $0<\alpha<\frac12<\gamma$. A matching
+lower bound on the crossing time is proved on the chain only; for $W\ge2$ it is reduced to the
+convergence of one explicit expression, which is not proved. A later report isolates the quantity
+that sets the time scale on a strip: the current $c(E)$ of the two-dimensional plane of solutions of
+the equations off the launch site and the landing site, which does not depend on the cut nor on the
+two potentials. Under the same law of marked levels it lies between $\ee^{-33H_+}$ and
+$h\,\ee^{-2H_-}$ with probability tending to one, where $H_-$ is of order $\sqrt{d/\log(d+1)}$
+(\nref{tp-current}), and, conditionally on all potentials other than those of the two ports, the
+density in energy of the Abel average at width $\eta$ of the population at the landing site is
+$\pi w_z\,c_z^2/\sqrt{c_z^2+\eta^2}$ with a weight $0\le w_z\le M^2$ (\nref{tp-abel}). The current at
+positive width is not bounded by a multiple of the real one (\nref{tp-ladder}). The lower bound
+$\log(JT_f(d))\ge H_-$, and the profile with a scale $s$, each follow from a hypothesis on a
+statistic of energy cells that is not proved (\nref{tp-criteria}); an auxiliary walk on the
+quotient, without the weights of the physical problem, does converge to the Brownian bridge
+(\nref{tp-bridge}). The constants are not uniform in the
+width, except for the elementary floor of the plateau, which does not depend on the width at any
+$h>0$ (\nref{q-confinement}), for the confinement bounds at $0<h\le20/237$, where the plateau, the window averages
+and the fraction on the lattice are approximated by those of a centred strip of explicit
+half-width with an explicit error, and for the rates at $\ell\ge1024$: for every width and every
+row of launch, $r_W(h)$ lies in the interval $[-\log\base-20\varsigma/(m+2),\,-\log\base+12\varsigma/\ell]$
+that contains $r_-$, $r_+$ and $r^{\mathrm A}_0$ of the lattice (\nref{sr-strips}; $\varsigma=\log\ell$,
+$m=\lfloor\ell/1024\rfloor$). That the rates $r_W$ converge as $W\to\infty$, and to a rate of the lattice,
+is not proved: it follows from a convergence uniform in the width that is a hypothesis, and it does not
+follow from the common interval, the monotonicity of the tails and the exponentially good approximation
+of the lattice by wide strips, as an explicit family of sequences with these three properties shows
+(\nref{sr-width}). The all-disorder statements use theorems on products of random
+symplectic matrices from the literature (\nref{in-strip}).
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\Z^D$, every fixed $D\ge3$}}\\ convergence in time: \hl{graphs of bounded degree, every $h$}\\
+    the window law: \hl{$\log\ell\ge10^4(2D+1)^2$}}%
+  \railitem{Proved in}{\nref{cu-gap}, \nref{cu-pointwise}, \nref{cu-confinement}, \nref{cu-rate},
+    \nref{cu-diamond}, \nref{cu-structure}, \nref{cu-fixed-distance}, \nref{cu-layer}, \nref{cu-rates},
+    \nref{cu-far}; the window law: \nref{cw-patch}, \nref{cw-window}, \nref{cw-chart}, \nref{cw-proportional}}%
+  \railitem{Open}{the profile at a fixed $h$; the atomic mass on $\Z^3$ at weak disorder: \nref{cu-open},
+    \nref{cw-open}}}
+\begin{headline}{hl:dimension}{Every dimension}{the bridge-range law is the same on $\Z^D$}
+Consider the same Hamiltonian on the hypercubic lattice $\Z^D$. The convergence in time does not use
+the dimension: on every countable simple graph of bounded degree and at every $J,\sigma>0$,
+$p_t(x)\to\Pi_{xo}$ without a time average, and $\sum_x\Pi_{xo}$ is the expected atomic mass of the
+spectral measure of the launch site, whose value is not determined (\nref{cu-pointwise}). On $\Z^3$ the
+fractional-moment certificate holds for $\sigma/J\ge26.644219$: there the spectrum is almost surely
+pure point and $\sup_tP_{d-1}(t)\le U\ee^{-\theta d/2}$ with explicit $U$ and $\theta>0$
+(\nref{cu-confinement}). The threshold uses the bound $4.7114$ on the connective constant of the cubic
+lattice, which is taken from the literature and was read only in its abstract (\nref{in-saw3}).
+
+Now fix $D\ge3$ and let $(S,a)$ be $(Q_d,1)$, the population of a half-space at distance $d$, or
+$(P_{d-1},2D)$, the population outside the cube of radius $d-1$. For $\log\ell\ge10^4(2D+1)^2$,
+$2\le d\le\ell^{1/(1000D)}$ and every $0<JT\le h^{-d}$, with $\tau=\log(JT)/\ell$,
+\[
+ \Bigl\lvert\frac{S(\infty)}{aU_d}-1\Bigr\rvert+\Bigl\lvert\frac{\bar S(T)}{aU_d}-\frac{V_d(\tau)}{V_d(\infty)}\Bigr\rvert\le\ell^{-1/20},
+\]
+where $U_d$ and $V_d$ are those of the square lattice and $V_d(\tau)=0$ for $\tau\le0$. Along
+$d\to\infty$ in this window: if $\log(JT)/(\ell\sqrt d)\to\xi>0$ the fraction of the plateau reached in
+the window $T$ tends to $F(\sqrt3\,\xi/2)$, and for each fixed $0<f<1$ the first time at which the
+fraction equals $f$ satisfies $\log(JT)/(\ell\sqrt d)\to(2/\sqrt3)F^{-1}(f)$. With $H_0=100(2D+1)$ and
+$\log\ell\ge10^{320}H_0^4$ the same two limits hold along every sequence $h\to0$, $d\to\infty$ with
+$d\le\ell/(1000H_0^2)$, and $S(\infty)\sim aB_d$ with
+$B_d=\sqrt{3\pi/8}\,(2MhK_0(h^2))^d/(\ell d^2)$. The dimension enters the window, the onset and the
+number $2D$ of faces of the cube, and it does not enter the limit: the profile and its scale are those
+of the plane. It enters the first correction at a fixed distance, where after the axial site is
+subtracted the half-space plateau is $h^{d+1}\ell^d\bigl([1+2(D-1)(d+1)]k_{d+1}V_{d+1}(\infty)+o(1)\bigr)$
+(\nref{cu-layer}).
+
+These are limits in which the disorder grows with the distance. Nothing is proved about the profile at
+a fixed disorder in dimension two or more. The report that proves the window law was read by two
+referees, the second instructed to look for an error. The first repaired the proof of the proportional
+range; the second found one false sentence in that repair and replaced it. Neither changed a statement.
+\end{headline}

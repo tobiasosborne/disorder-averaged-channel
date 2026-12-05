@@ -1,0 +1,38 @@
+\nodehead{cu-cutoff}{Cutoff obstruction: the cubic lattice versus the square lattice}{accepted}{\nref{d-structure}, dictionary}
+\units{not applicable (a statement on the lattice and on the plateau kernel $\Pi$; $\widetilde H$ in $\sigma$-units)}
+\provenance{REPORT25 \S8.4 steps $\langle1\rangle1$, $\langle1\rangle2$; summary item 6, first sentences}{REVIEW25 summary table target 10: ``CORRECT for the obstruction''; \S6, first paragraph (``\S8.4 steps 1--2'') and the transfer row ``\texttt{d-structure} 9.1--9.7''; accepted statement 10, first three sentences}{exact Fourier integral bound (the constant $\pi\sqrt3/8$) recomputed by the transcriber; no sampling}
+\begin{statement}
+This node concerns the lattices $\Z^2$ and $\Z^3$ with nearest-neighbour edges. For a finitely supported real function $f$ on $\Z^D$ (a \emph{cutoff} when $f(0)=1$) let $\mathsf E(f)=\sum_{\{x,y\}\ \mathrm{edge}}\abs{f(x)-f(y)}^2$ be its nearest-neighbour Dirichlet energy.
+
+\textbf{(a)} ($D=2$.) There are finitely supported cutoffs $f_m$ ($m\ge1$) on $\Z^2$ with $f_m(0)=1$ and $\mathsf E(f_m)\to0$: $f_m(x)=\bigl(1-\log(1+\abs x_\infty)/\log(m+1)\bigr)_+$ has $\mathsf E(f_m)\le8(1+\log m)/\log^2(m+1)$. The infimum of $\mathsf E$ over such cutoffs is $0$.
+
+\textbf{(b)} ($D=3$.) Every finitely supported $f$ on $\Z^3$ with $f(0)=1$ satisfies $\mathsf E(f)\ge8/(\pi\sqrt3)$.
+
+\textbf{(c)} (Pure point regime, $\Z^3$.) Let $J>0$ and suppose the spectrum of $\widetilde H$ on $\Z^3$ is almost surely pure point (for example for $\sigma/J\ge26.644219$, \texttt{cu-confinement}). Put $\Pi_{xy}=\E\sum_E\abs{\langle x,\Sp_{\{E\}}y\rangle}^2$ and, for a real finitely supported cutoff $f$, let $\langle f,(I-\Psi)f\rangle_2=\frac12\sum_{x,y}\Pi_{xy}\abs{f(x)-f(y)}^2$ be the \emph{plateau form} of $f$ (the Hilbert--Schmidt form of the atomic operation $\Psi$ of \nref{d-structure}, $f$ read as a diagonal operator). Then $\Pi_{e_1o}>0$, and every such cutoff with $f(0)=1$ has plateau form at least
+\[
+ \frac{8\,\Pi_{e_1o}}{\pi\sqrt3}>0 .
+\]
+So the diagonal-cutoff route to bounded scalar fixed observables, which uses cutoffs whose plateau form tends to zero (the square-lattice argument of \nref{d-structure}), is closed on $\Z^3$ in the pure point regime.
+\end{statement}
+\begin{proof}
+\step{1}{1} The square lattice: the logarithmic cutoffs (a).
+\pf
+In dimension two use $f_m=(1-\log(1+|x|_\infty)/\log(m+1))_+$. Between layers $n,n+1$ there are $4(2n+1)$ edges and the change is at most $1/[(n+1)\log(m+1)]$. Summing gives at most $8(1+\log m)/\log^2(m+1)$, the cutoff calculation in \nref{d-structure} step 9.3.
+\step{1}{2} The cubic lattice: the Fourier bound (b).
+\pf
+In dimension three the symbol of the edge form is $w(k)=4\sum_{j=1}^3\sin^2(k_j/2)$. With normalised Haar measure on $[-\pi,\pi]^3$, Fourier inversion at 0 and Cauchy--Schwarz give $1\le(\int w^{-1})(\int w|\hat f|^2)$. Since $w(k)\ge4|k|^2/\pi^2$, enlarge the cube to the ball of radius $\sqrt3\pi$ to bound $\int w^{-1}\le\pi\sqrt3/8$. Plancherel yields the claim.
+\step{1}{3} The plateau form in the pure point regime: (c).
+\pf
+In the pure point regime the plateau form at a real diagonal cutoff is $\frac12\sum_{xy}\Pi_{xy}|f(x)-f(y)|^2$, by the row/column sums. The neighbour coefficient is translation and axis invariant and strictly positive: $\langle i|\widetilde H|j\rangle=-h\ne0$ on an edge, and its pure point spectral expansion could not yield this entry if every $\langle i|P_E|j\rangle$ vanished. Thus the cubic plateau form itself is bounded below on these cutoffs by $8\Pi_{e_1o}/(\pi\sqrt3)$.
+\qedstep{1}
+\pf Step $\langle1\rangle1$ is (a), step $\langle1\rangle2$ is (b), and step $\langle1\rangle3$ is (c): each nearest-neighbour pair has the coefficient $\Pi_{e_1o}$ (translation and axis invariance), the other pairs have coefficient $\Pi_{xy}\ge0$, so the plateau form is at least $\Pi_{e_1o}\mathsf E(f)\ge8\Pi_{e_1o}/(\pi\sqrt3)$ by (b).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The proof uses the proof of \nref{d-structure} (step 9, the cutoff calculation of step 9.3 and the Dirichlet form of step 9.2) in dimension two, and replaces its step 9.3 by the Fourier computation in dimension three (REVIEW25 table row: ``Step 9.3 uses the verified two-dimensional crossing count. Change for the cubic Fourier bound''). (ii) In (c) the ``plateau form'' is read as in \nref{d-structure} (step 9.2): $\langle f,(I-\Psi)f\rangle_2=\frac12\sum_{x,y}\Pi_{xy}\abs{f(x)-f(y)}^2$ for a real finitely supported diagonal $f$, which the report states ``by the row/column sums'' (symmetry and unit row and column sums of $\Pi$ in the pure point regime); the proof of this identity is the one of \nref{d-structure}. The inequality ``at least $\Pi_{e_1o}\mathsf E(f)$'' uses $\Pi_{xy}\ge0$ for the pairs that are not edges. (iii) The report calls (b) a ``dimension-specific obstruction''; statement 10 of the review lists this node's statement in its first three sentences.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The obstruction closes only the diagonal-cutoff route: ``The diagonal test sequences used to infer recurrence in \nref{d-structure} step 9.4 are therefore unavailable'' on $\Z^3$, and the steps 9.5 to 9.7 of that node give no unconditional cubic fixed-observable result (REVIEW25). It ``is a geometric distinction at the same certified disorder, without any inference about weak-disorder transport''. ``It gives no nonscalar fixed observable'', and ``the space of cubic bounded fixed observables is undetermined by this argument''. Whether bounded fixed observables on $\Z^3$ are scalar is open (see \nref{cu-open}).
+\end{remark}
+\begin{remark}
+\emph{Check.} $w(k)=4\sum_j\sin^2(k_j/2)\ge4\abs k^2/\pi^2$ on $[-\pi,\pi]^3$ (from $\sin^2(t/2)\ge t^2/\pi^2$ for $\abs t\le\pi$); with normalised measure $\int_{[-\pi,\pi]^3}w^{-1}\,\dd k/(2\pi)^3\le(\pi^2/4)\int_{\abs k\le\sqrt3\pi}\abs k^{-2}\dd k/(2\pi)^3=(\pi^2/4)(4\pi\cdot\sqrt3\pi)/(8\pi^3)=\pi\sqrt3/8$, which is the constant of the referee (REVIEW25 \S6: ``give $\int w^{-1}\dd k/(2\pi)^3\le\pi\sqrt3/8$''). Exact arithmetic only.
+\end{remark}

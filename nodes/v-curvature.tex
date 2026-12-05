@@ -1,0 +1,70 @@
+\nodehead{v-curvature}{Curvature of the critical transfer and its strong-disorder expansion}{accepted}{\nref{g-path}, \nref{g-clt}}
+\units{$\sigma$-units ($h=J/\sigma$, $\ell=\log(\sigma/J)=\log(1/h)$); $v_h$ and $s_h$ are pure numbers}
+\provenance{REPORT20 \S6 step $\langle1\rangle3$ (second paragraph: the formula (19)) and step $\langle1\rangle4$ (display (20)), display (18), summary item 5; \S7 (the table of $s_h$, for the remark only)}{REVIEW20 \S4 $\langle1\rangle3$ (``Bessel identification and derivative'') and $\langle1\rangle4$ (``Effective strong-disorder expansion''): summary table item 5 ``CORRECT'' (formula (19) at all $h>0$ and both errors in (20) for $\ell\ge4$); item 6 ``CORRECT'' for the reproducible floating-point checks with uncertified errors; accepted statement 5}{the referee recomputed $v_h$ and $s_h$ at the three disorders of the remark by an independent floating-point differentiation of the Bessel recurrence (no interval certification); the inequalities (3) are analytic}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Let $h>0$, $\zeta=h^2$, $K_\nu$ the modified Bessel function of the second kind, $Z_h=K_0(\zeta)$, and for $\vartheta$ near $0$ (real or complex) the Hilbert--Schmidt matrices of \nref{g-clt}
+\begin{equation*}
+ \Gamma(\vartheta)_{ij}=\frac{\zeta^{i+j}K_{i-j+\vartheta/2}(\zeta)}{\sqrt{(2i)!\,(2j)!}},\qquad i,j\ge0,\qquad
+ \Gamma_\ast=\Gamma(0),\quad\Gamma_1=\Gamma'(0),\quad\Gamma_2=\Gamma''(0). \tag{1}
+\end{equation*}
+Let $\Lambda(\vartheta)$ be the simple leading eigenvalue of $\Gamma(\vartheta)$ near $\vartheta=0$ (\nref{g-clt} (b)), $\Lambda_0=\Lambda(0)$, $\phi$ the positive unit eigenvector of $\Gamma_\ast$ at $\Lambda_0$, and $G_\perp=(\Lambda_0I-\Gamma_\ast)^{-1}$ on $\phi^\perp$, $G_\perp\phi=0$.
+
+\smallskip\noindent(a) (\emph{The curvature formula, every $h>0$.}) $\Gamma_1$ is skew, $\Lambda'(0)=0$, and
+\begin{equation*}
+ v_h:=(\log\Lambda)''(0)=\frac{\langle\phi,\Gamma_2\phi\rangle-2\langle\Gamma_1\phi,G_\perp\Gamma_1\phi\rangle}{\Lambda_0}>0,\qquad s_h:=2\sqrt{v_h}. \tag{2}
+\end{equation*}
+The second term in the numerator is nonpositive as written with the minus sign.
+
+\smallskip\noindent(b) (\emph{Effective two-term expansion.}) With $\ell=\log(1/h)=\log(\sigma/J)$, Euler's constant $\gamma_{\mathrm E}$ and $L_e=\ell+(\log2-\gamma_{\mathrm E})/2$, for $\ell\ge4$,
+\begin{equation*}
+ \bigl\lvert v_h-L_e^2/3\bigr\rvert\le50000,\qquad
+ \bigl\lvert s_h-2L_e/\sqrt3\bigr\rvert\le100000\sqrt3/L_e . \tag{3}
+\end{equation*}
+In particular $s_h=2L_e/\sqrt3+O(1/\ell)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (Part (a)) The formula (2).
+\step{2}{1} Skew-symmetry and the first derivative.
+\pf $\Gamma(\vartheta)^{\mathsf T}=\Gamma(-\vartheta)$ (since $K_{-\nu}=K_\nu$, the entry $(j,i)$ at $\vartheta$ is the entry $(i,j)$ at $-\vartheta$), so $\Gamma_1$ is skew and $\Lambda'(0)=0$ (also by $\Lambda(\vartheta)=\Lambda(-\vartheta)$, \nref{g-clt} (b)). $\Gamma_\ast$ is real symmetric with top eigenvalue simple (\nref{g-clt} (b), \nref{g-path} (d)), so $G_\perp$ is positive on $\phi^\perp$. Differentiate the eigenvector with its pairing with $\phi$ held fixed. The first derivative is $G_\perp\Gamma_1\phi$.
+\step{2}{2} The second derivative.
+\pf Pairing the twice-differentiated eigenvalue equation with $\phi$ gives, since $\Lambda'(0)=0$, $\Lambda''(0)=\langle\phi,\Gamma_2\phi\rangle-2\langle\Gamma_1\phi,G_\perp\Gamma_1\phi\rangle$ (REVIEW20 \S4 $\langle1\rangle3$). Dividing by $\Lambda_0$ gives the log curvature $(\log\Lambda)''(0)=\Lambda''(0)/\Lambda_0$ of (2). The second term is nonpositive as written with the minus sign, because $G_\perp$ is positive on $\phi^\perp$; omitting it in a numerical curvature calculation would change the scale.
+\step{2}{3} Positivity.
+\pf Strict positivity of $v_h$ is that of the variance in \nref{g-clt} (c) (the conditional variance argument).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} (Part (b)) The two-term expansion (3), $\ell\ge4$.
+\step{2}{1} The reference variance.
+\pf Let $\mathsf w_h$ be the variance of the probability density proportional to $\ee^{-\zeta\cosh(2y)}$ (so $Z_h=\int_\R\ee^{-\zeta\cosh2y}\dd y$). On $y\ge0$, putting $z=y-\ell$, the absolute difference of this weight from $\one_{y\le\ell}$ is at most $\ee^{-2\abs z}$. Inside the cutoff use $1-\ee^{-x}\le x$ and $\zeta\cosh(2y)\le\ee^{2z}$ (since $z\ge-\ell$); outside use $\tfrac12\ee^{2z}\ge2z$. Let $\mathsf m_j$ be the integrals of this signed difference times $z^j$, $j=0,1,2$. Then $\abs{\mathsf m_0}\le1$, $\abs{\mathsf m_1},\abs{\mathsf m_2}\le1/2$, $Z_h=2(\ell+\mathsf m_0)$, and the half-axis second moment integral is $\ell^3/3+\ell^2\mathsf m_0+2\ell\mathsf m_1+\mathsf m_2$. Subtracting $(\ell+\mathsf m_0)^3/3$ and dividing by $\ell+\mathsf m_0$ gives $\mathsf w_h-(Z_h/2)^2/3=(2\ell\mathsf m_1+\mathsf m_2-\ell\mathsf m_0^2-\mathsf m_0^3/3)/(\ell+\mathsf m_0)$, of modulus below $4$ for $\ell\ge4$: $\abs{\mathsf w_h-(Z_h/2)^2/3}\le4$.
+\step{2}{2} The size of $Z_h$.
+\pf With $a=\zeta/2$, the substitution $u=ae^{2y}$ gives $Z_h=\int_a^\infty\ee^{-u-a^2/u}\dd u/u$, which differs from $E_1(a)=\int_a^\infty\ee^{-u}\dd u/u$ by between $-a$ and zero. The identity $E_1(a)+\log a+\gamma_{\mathrm E}=\int_0^a(1-\ee^{-u})\dd u/u$ bounds the latter correction by $a$. Hence $\abs{Z_h-2L_e}\le a$, in particular $Z_h\ge2\ell$ for $\ell\ge4$ (and $Z_h\le2(\ell+1)$).
+\step{2}{3} The matrix error.
+\pf Write $c_k=2^{k-1}(k-1)!/\sqrt{(2k)!}$ for $k\ge1$. By \nref{g-path} (d), proof step 5, $\sum c_k^2=\pi^2/8$ and $\Gamma_{m+k,m}\le c_k\zeta^{2m}/(2m)!$. The diagonal has the same last factor times $Z_h$. Squaring these bounds below the zeroth row and column gives lower-block norm at most $\zeta^2(Z_h+2)\le Z_h/2$, since $\sum_{m\ge1}[\zeta^{2m}/(2m)!]^2\le\zeta^4$. Its coupling to index $0$ has norm less than $1.12$. The eigenvector equation yields $\norm{\phi_{>0}}\le3/Z_h$ and $0\le\Lambda_0-Z_h\le3/Z_h$ (substitute the inverse of $\Lambda_0I-\Gamma_{>0,>0}$ into the zeroth equation).
+\step{2}{4} The differentiated bound.
+\pf The order in (1) varies with the column. The $\Gamma_2$ integral inserts $y^2$. For $k>0$ use $u=ae^{2y}$, dropping $\ee^{-a^2/u}$, and use reflection for negative order difference. Relative to the majorant $c_k\zeta^{2m}/(2m)!$, this costs at most $\E(\ell+\tfrac12\log(2U_k))^2$ with $U_k$ of gamma density $u^{k-1}\ee^{-u}/(k-1)!$. This is at most $2\ell^2+512(1+k^{1/8})$. On $(0,1)$ the integral of $\log^2u$ is $2$ (and the gamma density there is at most one), and on $[1,\infty)$, $\log^2u\le256u^{1/8}$, with $\E U_k^{1/8}\le k^{1/8}$ (Jensen). The central binomial bound $\binom{2k}k\ge4^k/(2\sqrt k)$ follows by induction using $(2k+1)^2\ge4k(k+1)$; it gives $c_k^2\le1/(2k^{3/2})$. Hence $\sum c_k^2(1+k^{1/8})^2\le2\sum k^{-5/4}\le10$. The norm of the $\Gamma_2$ coupling to zero is at most $4000(1+\ell)^2$. The lower block has norm at most $\zeta^2[Z_h\mathsf w_h+10000(1+\ell)^2]$ by summing squared columns as above. Its zeroth entry is $Z_h\mathsf w_h$.
+\step{2}{5} The upper bound for $v_h$.
+\pf By (2), $v_h\le\langle\phi,\Gamma_2\phi\rangle/\Lambda_0$.
+\step{2}{6} The lower bound for $v_h$.
+\pf $v_h\ge Z_h\phi_0^2\mathsf w_h/\Lambda_0$: condition on the cosh orders of all edges, so that the increments are independent and every $0\to0$ transfer contributes conditional variance $\mathsf w_h$. Its asymptotic frequency is $Z_h\phi_0^2/\Lambda_0$ by \nref{g-clt} (c) and its proof. Now $1-Z_h\phi_0^2/\Lambda_0\le12/Z_h^2$.
+\step{2}{7} Conclusion.
+\pf The off-diagonal contribution to the upper bound is at most $24000(1+\ell)^2/Z_h^2$ (at most $9375$ for $\ell\ge4$ by REVIEW20). Its lower-block contribution is at most $9\zeta^2[Z_h\mathsf w_h+10000(1+\ell)^2]/Z_h^3$ (below $1$ for $\ell\ge4$). Using $2\ell\le Z_h\le2(\ell+1)$ and $\mathsf w_h\le4+(Z_h/2)^2/3$ gives the first bound of (3) (together with the reference-variance error $\abs{Z_h-2L_e}\le a$, both directions fit $50000$ with slack). The square-root inequality follows by rationalization: $\abs{s_h-2L_e/\sqrt3}=2\abs{v_h-L_e^2/3}/(\sqrt{v_h}+L_e/\sqrt3)$, the denominator being at least $L_e/\sqrt3$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle7$.
+\qedstep{1}
+\pf Parts (a) and (b) are steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Deterministic numerical check, no interval certification (the referee's words). At $\sigma/J=2.309,\,6,\,12$ the Bessel calculation (REPORT20 \S7; the first $N$ rows and columns of $\Gamma$ dense, the rest by a gamma-integral tail extrapolation) gives $s_h=1.308638,\ 2.291799,\ 3.054915$ respectively. A second discretisation, of the angular kernel on even functions (3{,}072 angular subintervals, 192 Gauss--Legendre nodes per panel, centered five-point second derivative of the log eigenvalue with spacing $.005$), gives $1.308638,\ 2.291798,\ 3.055182$. The referee's independent floating-point differentiation of the Bessel recurrence gives $2Mh\Lambda_0=.804631247960,\ .532960662936,\ .353581815901$, $v_h=.428133269387,\ 1.313085236454,\ 2.333126374374$ and $s_h=1.308637871050,\ 2.291798626803,\ 3.054914973857$ (six displayed decimals of $s_h$ reproduced; no interval certificate). These numbers check (2) at three finite disorders. They lie outside the range $\ell\ge4$ of (3) ($\ell=\log(\sigma/J)=.837,\ 1.792,\ 2.485$), and they are checks of a formula by two representations, not tests of (3). The values of $s_h$ are \emph{not} evidence for the physical profile scale: the identification of $s_h$ with the scale of the physical profile is subject to \nref{v-profile} (1) and is not asserted.
+\begin{center}\begin{tabular}{rrrrr}
+$\sigma/J$ & $2Mh\Lambda_0$ (Bessel) & $v_h$ (Bessel) & $s_h$ (Bessel) & $s_h$ (angular)\\\hline
+2.309 & .80463125 & .42813327 & 1.308638 & 1.308638\\
+6 & .53296066 & 1.31308524 & 2.291799 & 2.291798\\
+12 & .35358182 & 2.33312637 & 3.054915 & 3.055182
+\end{tabular}\end{center}
+(The angular representation has lower precision at disorder 12.)
+\end{remark}
+\begin{remark}
+\emph{Scope.} Formula (2) holds for every $h>0$; (3) only for $\ell\ge4$ (that is $h\le\ee^{-4}$). The strong-disorder consequence $s_h/\ell\to2/\sqrt3$ is for fixed disorder followed by $h\downarrow0$ and is a comparison with the joint strong-disorder window of \nref{u-strong} and \nref{g-joint} (REVIEW20 \S5): the joint window has $d$ and $h$ moving together, and (3) concerns the curvature at fixed disorder. This node says nothing about whether $s_h$ is the scale of the physical profile.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $\lambda=\Lambda(0)$; here $\Lambda_0$. In step $\langle2\rangle6$ the report's ``$1-Z\phi_0^2/\lambda\le12/Z^2$'' and the numbers $24000(1+\ell)^2/Z^2$, $9\zeta^2[\dots]/Z^3$ are transcribed as printed; the numerical values ``$9375$'' and ``below $1$'' are the referee's.
+\end{remark}

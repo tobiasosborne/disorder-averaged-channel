@@ -1,0 +1,46 @@
+\nodehead{cu-pointwise}{Ordinary-time limit of the populations on graphs of every dimension}{accepted}{\nref{cu-gap}, \nref{p-pointwise}, dictionary}
+\units{$\sigma$-units; $s=\sigma t$}
+\provenance{REPORT25 \S3 step $\langle1\rangle7$ (from ``By \texttt{p-pointwise}'' to the end), summary item 1}{REVIEW25 summary table target 2: ``CORRECT'' (each site and each finite retention set or its complement, every $J,\sigma>0$); \S1, ``\S3 steps 7--8'' (last paragraph) and the transfer row ``p-pointwise 1--4''; accepted statement 2 of \S7; supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item C3 ``CORRECT''}{none beyond those of \nref{cu-gap}}
+\begin{statement}
+This node concerns the graphs of \nref{cu-gap}: a finite simple graph, or a countable locally finite simple graph $\Gamma=(V,\mathsf E)$ satisfying (CORE) or (EXT) of \nref{cu-gap} (every countable simple graph of bounded degree is included, in every dimension). Let $J,\sigma>0$, $h=J/\sigma$, $\widetilde H=\diag(v)-hA$ as there, $o\in V$ the launch, $p_t(x)=\E\abs{\langle\delta_x,\ee^{-\ii tH}\delta_o\rangle}^2$ the averaged population, $s=\sigma t$, and $\Pi_{xo}=\E\sum_E\abs{\langle x,\Sp_{\{E\}}o\rangle}^2$ the atom of the signed gap law of \nref{cu-gap} (c), so that $\mathcal D_{xo}=\Pi_{xo}\delta_0+\psi_{xo}\,\dd g$ with $\psi_{xo}\in L^1$.
+
+\textbf{(a)} For every $x\in V$ and $t>0$, $p_t(x)-\Pi_{xo}=\int_\R\cos(sg)\,\psi_{xo}(g)\,\dd g$, which has modulus at most $\frac12\norm{\psi_{xo}(\cdot+\pi/s)-\psi_{xo}}_1$, and $p_t(x)\to\Pi_{xo}$ as $t\to\infty$, without time averaging.
+
+\textbf{(b)} For every finite set $S\subset V$, as $t\to\infty$,
+\[
+ p_t(V\setminus S)\ \to\ 1-\sum_{x\in S}\Pi_{xo}.
+\]
+In particular, on $\Z^D$ with the sup-norm cube $B_R$ of radius $R$ ($(2R+1)^D$ sites), $P_R(t)\to1-\sum_{x\in B_R}\Pi_{xo}$.
+
+\textbf{(c)} The retained terms involve only eigenprojections, and
+\[
+ \sum_{x\in V}\Pi_{xo}=\E\langle o,\Sp_{\mathrm{pp}}\,o\rangle ,
+\]
+the expected mass of the spectral measure of $\delta_o$ carried by the pure point subspace.
+
+\emph{What is not claimed.} The value of $\sum_x\Pi_{xo}=\E\langle o,\Sp_{\mathrm{pp}}o\rangle$ is left undetermined at general disorder, including the case in which absolutely continuous spectrum is present. No spectral-type assertion is used or made, and the statement does not say that the limit $1-\sum_{x\in S}\Pi_{xo}$ is smaller or larger than any value. The limits in (a) and (b) are for single sites and finite sets $S$ and their complements.
+\end{statement}
+\begin{proof}
+\step{1}{1} The Fourier identity: $p_t(x)-\Pi_{xo}=\int\cos(sg)\psi_{xo}(g)\,\dd g$.
+\pf By the definition of $\mathcal D_{xo}$, $p_t(x)=\int\cos(sg)\,\dd\mathcal D_{xo}(g)$, and by \nref{cu-gap} (c) $\mathcal D_{xo}=\Pi_{xo}\delta_0+\psi_{xo}\,\dd g$ with $\psi_{xo}\in L^1$; the atom contributes $\Pi_{xo}\cos0=\Pi_{xo}$. This is the first step of \nref{p-pointwise} (step 1 there), used on the graph of \nref{cu-gap} instead of the square lattice.
+\step{1}{2} $p_t(x)\to\Pi_{xo}$, with the stated modulus.
+\pf
+By \nref{p-pointwise}, its Fourier-transform step (Riemann--Lebesgue for this scalar density), the site limit follows.
+In detail, as in steps 2 and 3 of \nref{p-pointwise}: for $\psi\in L^1(\R)$, $\int\cos(sg)\psi(g)\,\dd g\to0$ as $s\to\infty$, and translation by $\pi/s$ reverses the sign of the cosine transform at $s$, so that $\int\cos(sg)\psi\,\dd g=\frac12\int\cos(sg)[\psi(g)-\psi(g+\pi/s)]\,\dd g$, of modulus at most $\frac12\norm{\psi(\cdot+\pi/s)-\psi}_1\to0$.
+\step{1}{3} The escape formula for a finite set $S$ and its complement.
+\pf
+Finite summation and conservation prove the escape formula.
+Explicitly, $p_t(V)=1$ by unitarity, so $p_t(V\setminus S)=1-\sum_{x\in S}p_t(x)$, and the finite sum converges by step $\langle1\rangle2$. For the cube, $\abs{B_R}=(2R+1)^D$.
+\step{1}{4} The retained mass.
+\pf
+In particular $\sum_x\Pi_{xo}=\E\langle o|\Sp_{\mathrm{pp}}o\rangle$; this quantity need not be determined to compute the stated limit. No spectral-type assertion at weak disorder is used in any dimension.
+Here $\sum_x\abs{\langle x,\Sp_{\{E\}}o\rangle}^2=\norm{\Sp_{\{E\}}o}^2$ and $\sum_E\norm{\Sp_{\{E\}}o}^2=\langle o,\Sp_{\mathrm{pp}}o\rangle$ for the orthogonal eigenprojections of the sample.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (a), step $\langle1\rangle3$ gives (b), step $\langle1\rangle4$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Reading.} The proof uses the proof of \nref{p-pointwise} (its steps 1 to 4) at the graphs of \nref{cu-gap}, not its statement; the review table of REVIEW25 \S1 marks these steps \emph{free}: the Fourier identity, the $L^1$ translation and the finite summation, with $(2R+1)^D$ sites in the cube. The two sentences quoted from the report in steps $\langle1\rangle2$ to $\langle1\rangle4$ are the report's (with the launch $a$ written $o$); the explicit forms after them are the transcriber's expansion of what those sentences say, using only the definitions. (The steps examined are steps $\langle1\rangle1$ to $\langle1\rangle4$: the Fourier identity, the translation-modulus argument, the escape formula for finite sets and the retained atomic mass.) The supplemental referee report REVIEW\_T3, item C3, examined this step and found it correct; its argument is recorded there.
+\end{remark}
+\begin{remark}
+\emph{Scope.} REVIEW25 \S1 (end of ``\S3 steps 7--8'') and the closing paragraph of \S7 of the review: the total retained atomic mass summed over all $x$ is $\E\langle o,\Sp_{\mathrm{pp}}o\rangle$, ``whose value is undetermined at general disorder''; this includes the case in which absolutely continuous spectrum is present. Ordinary-time limits for arbitrary infinite co-infinite observations without tightness require further hypotheses or proof (REVIEW25 \S7, ``Outside acceptance''). The result at weak disorder is not a localisation statement: it says that the limit exists and equals $\Pi_{xo}$, not that $\Pi_{xo}$ is large.
+\end{remark}

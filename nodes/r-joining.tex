@@ -1,0 +1,80 @@
+\nodehead{r-joining}{Sublinear joining error does not give a rate; the annealed estimate would}{accepted}{\nref{y-certified}, \nref{b-criteria}, dictionary}
+\units{$\sigma$-units; part (a) is a statement about a sequence of numbers, part (b) about the half-plane plateau $Q_d(\infty)$ in $\sigma$-units}
+\provenance{REPORT22 summary item 3, \S6 steps $\langle1\rangle4$ and $\langle1\rangle5$; \S6 step $\langle1\rangle6$ (the observation of the remark)}{REVIEW22 \S4 (``Step 4'', ``Step 5'', ``Step 6'', lines 97--101), summary table item 3: ``CORRECT. The abstract $o(i+j)$ criterion is false. The annealed polynomial-cost estimate would imply rate existence. That estimate is open''; accepted statement 4 (REVIEW22 \S7, line 195)}{closed forms: derivative bounds for $z[2+\frac12\sin\log\log(z+\ee)]$, the entropy bound $\sum_{k=i,j}(k/n)\log(n/k)\le\log2$, the geometric sums of the doubling argument; the comparison of eliminations is an algebra check on a plaquette (small system, formula check only); no sampling}
+\begin{statement}
+\textbf{(a) (An abstract sequence: a uniform $o(i+j)$ joining cost does not force a rate.)} For integers $n\ge1$ put
+\begin{gather*}
+ g(n)=2+\tfrac12\sin\bigl(\log\log(n+\ee)\bigr),\qquad L_n=n\,g(n),\\
+ p_n=\ee^{-L_n}=\exp\Bigl\{-n\bigl[2+\tfrac12\sin\bigl(\log\log(n+\ee)\bigr)\bigr]\Bigr\}.
+\end{gather*}
+Then:
+\begin{enumerate}
+\item[(i)] $(p_n)$ is decreasing and $\ee^{-5n/2}\le p_n\le\ee^{-3n/2}$.
+\item[(ii)] For all integers $i,j\ge1$ with $n=i+j\ge4$,
+\begin{equation*}
+ p_{i+j}\ \ge\ p_i\,p_j\,\exp\Bigl[-2\sqrt n-\frac{n\log2}{\log n}\Bigr], \tag{1}
+\end{equation*}
+so the logarithmic joining cost is $2\sqrt n+n\log2/\log n=o(i+j)$, uniformly in $i,j$. For the three pairs with $i+j\le3$ the inequality holds with the cost replaced by a finite constant.
+\item[(iii)] $\liminf_n\bigl(-n^{-1}\log p_n\bigr)=3/2$ and $\limsup_n\bigl(-n^{-1}\log p_n\bigr)=5/2$: the two inverse envelopes are unequal.
+\end{enumerate}
+\textbf{(b) (The annealed polynomial-cost joining estimate, a hypothesis, would imply existence of the rate.)} Fix $0<h\le20/237$ and write $Q_d(\infty)$ for the half-plane plateau of the dictionary, $r_-(h)\le r_+(h)$ for the lower and upper limits of $-d^{-1}\log Q_d(\infty)$. \emph{Hypothesis (not proved here, not proved in the report, not proved by the referee):} \emph{if there exists a finite $C(h)\ge0$ such that}
+\begin{equation*}
+ Q_{i+j}(\infty)\ \ge\ (2+i+j)^{-C(h)}\,Q_i(\infty)\,Q_j(\infty)\qquad\text{for all integers }i,j\ge1, \tag{2}
+\end{equation*}
+\emph{then} $r_-(h)=r_+(h)$, and for every integer $k\ge1$
+\[
+ r_+(h)\ \le\ -\frac{\log Q_k(\infty)}k+\frac{6\,C(h)}{\sqrt k}.
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} (a)(i): the monotonicity and the envelope.
+\pf Interpolate $g$ continuously: $g(z)=2+\frac12\sin(\log\log(z+\ee))$, $L(z)=zg(z)$. Then $3/2\le g\le5/2$, and $L'(z)=g(z)+zg'(z)$ with $g'(z)=\frac12\cos(\log\log(z+\ee))/[(z+\ee)\log(z+\ee)]$, so $\abs{zg'(z)}\le z/[2(z+\ee)\log(z+\ee)]\le1/2$ (as $\log(z+\ee)\ge1$). The first factor of $L'$ contributes at least $3/2$, hence $L'\ge1$; so $L_n$ increases and $p_n$ decreases. Also $\ee^{-5n/2}\le p_n\le\ee^{-3n/2}$ since $g\in[3/2,5/2]$.
+\step{1}{2} (a)(ii): the joining cost.
+\step{2}{1} The decomposition.
+\pf For $n=i+j\ge4$, $L_n-L_i-L_j=\sum_{k\in\{i,j\}}k\,[g(n)-g(k)]\le\sum_{k\in\{i,j\}}k\,\abs{g(n)-g(k)}$ (the lengths counted with multiplicity).
+\step{2}{2} Short lengths.
+\pf For $k<\sqrt n$, $\abs{g(n)-g(k)}\le1$ (the range of $g$ has length $1$), so the summands with $k<\sqrt n$ contribute at most $\sqrt n$ each, at most $2\sqrt n$ in total.
+\step{2}{3} Long lengths.
+\pf For $k\ge\sqrt n$ integrate $\abs{g'(z)}\le1/[2z\log z]$ over $[k,n]$: $\abs{g(n)-g(k)}\le\frac12\log(\log n/\log k)\le\log(n/k)/\log n$, using $\log k\ge\frac12\log n$. Since $\sum_{k\in\{i,j\}}(k/n)\log(n/k)\le\log2$ by the concavity of the binary entropy, the summands with $k\ge\sqrt n$ contribute at most $n\log2/\log n$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give $L_n-L_i-L_j\le2\sqrt n+n\log2/\log n=o(n)$, which is (1). The three pairs with $i+j\le3$ are finitely many, and the numbers $p_n>0$ are finite, so the inequality holds for them with some finite constant in place of the cost (REVIEW22: ``with arbitrary finite adjustments for $n=2,3$'').
+\step{1}{3} (a)(iii): the two envelopes.
+\pf Since $g(n)=-n^{-1}\log p_n\in[3/2,5/2]$, it remains to approach both ends. Take for each integer $j\ge1$ the integer $n_j^{\pm}$ nearest to $\exp(\exp(2\pi j\pm\pi/2))-\ee$. The phase $\log\log(n+\ee)$ has derivative $1/[(n+\ee)\log(n+\ee)]\to0$, so rounding $n$ to an integer changes the phase by at most $1/[2(n+\ee)\log(n+\ee)]\to0$; hence the phase at $n_j^\pm$ is $2\pi j\pm\pi/2+o(1)$ and $g(n_j^{+})\to5/2$, $g(n_j^{-})\to3/2$ (REVIEW22: the phase visits subsequences tending to the two sine extrema, ``whose phase errors vanish''). Thus the inverse envelopes are $3/2$ and $5/2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ prove (a). It is an abstract tail sequence, not a plateau.
+\step{1}{4} (b): the setting.
+\pf Put $L_d=-\log Q_d(\infty)$. By \nref{y-certified} (a), (c), (d) every $Q_d(\infty)$ is positive, with the explicit floor $Q_d(\infty)\ge\hat c\,K_1^{-2d}/(128d^2)$ ($\hat c=c_\upsilon$, $K_1=K_\upsilon$ at $\upsilon=1$), so $L_d$ is finite for every $d$ and the inverse envelopes $r_\pm$ are finite (\nref{y-certified} (d3)). Taking logarithms in (2) and using $\log(2+n)\le2\sqrt n$ for $n\ge2$ gives, with $D=2C(h)$,
+\[
+ L_{i+j}\ \le\ L_i+L_j+D\sqrt{i+j}\qquad(i,j\ge1).
+\]
+Only the finite sequence $L_d$ and this inequality enter the argument below; it is the sequence argument of the proof of \nref{b-criteria} (c), carried through for this range of $h$.
+\step{1}{5} Doubling.
+\pf Fix an integer $k\ge1$. By induction on $a$, $L_{2^ak}\le2^aL_k+D\sum_{b=1}^a2^{a-b}\sqrt{2^bk}$, so
+\[
+ \frac{L_{2^ak}}{2^ak}\ \le\ \frac{L_k}k+\frac D{\sqrt k}\sum_{b\ge1}2^{-b/2}\ <\ \frac{L_k}k+\frac{3D}{\sqrt k}.
+\]
+\step{1}{6} Joining the dyadic blocks of a multiple of $k$.
+\pf Let $d'$ be a multiple of $k$ and write $d'=\sum_{a\in\mathcal A}2^ak$ (binary digits). Join the blocks from the smallest to the largest. An addition of a block $2^ak$ leaves the accumulated length less than $2^{a+1}k$, so the joining error $D\sqrt{\cdot}$ of that addition is at most $D\sqrt{2^{a+1}k}$; the sum over $a\in\mathcal A$ is a geometric sum bounded by $6D\sqrt{d'}$. Hence $L_{d'}\le d'(L_k/k+3D/\sqrt k)+6D\sqrt{d'}$.
+\step{1}{7} The remainder and the limsup.
+\pf For a general $d=qk+r$ with $0<r<k$ append the remainder: $L_d\le L_{qk}+L_r+D\sqrt d$, where $L_r\le\max_{1\le r'<k}L_{r'}<\infty$ at fixed $k$ (a bounded logarithm of a mass, plus $D\sqrt d$). Dividing by $d$ and letting $d\to\infty$ at fixed $k$,
+\[
+ \limsup_{d\to\infty}\frac{L_d}d\ \le\ \frac{L_k}k+\frac{3D}{\sqrt k}\ =\ \frac{L_k}k+\frac{6C(h)}{\sqrt k},
+\]
+that is $r_+\le-\log Q_k(\infty)/k+6C(h)/\sqrt k$ for every $k\ge1$.
+\step{1}{8} Existence.
+\pf Take a subsequence of $k$ realising $r_-=\liminf_kL_k/k$ and let $k\to\infty$ along it: $r_+\le r_-$. With $r_-\le r_+$ this gives $r_-=r_+$.
+\qedstep{1}
+\pf Steps $\langle1\rangle4$ to $\langle1\rangle8$ prove (b).
+\end{proof}
+\begin{remark}
+\emph{Not proved (the hypothesis (2); the referee's closing paragraph).} The estimate (2) is the exact missing estimate identified by REPORT22 \S6 step $\langle1\rangle5$; it is \emph{not} established. REVIEW22 \S7, closing paragraph: ``The annealed joining estimate, REPORT19 (17), and the hypothesis (11) of REPORT22 remain open. The arguments establish neither a single plateau rate at a fixed lattice disorder nor a strict gap there. The conjectures and subjective odds in REPORT22 \S10 are not accepted statements.'' No single plateau spatial rate at a fixed lattice disorder $h$ is established by this node. The node \nref{r-seam} refutes a different quantifier, the sample-uniform conditional implementation of (2) by resampling one seam potential.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Part (a) says that the proposed abstract implication (``a joining inequality with $-\log c(i,j)=o(i+j)$ uniformly implies convergence of $-\frac1d\log$ of the tail'') is false; the sequence $p_n$ is a decreasing positive tail with a linear exponential floor and unequal envelopes. It is not claimed that $Q_d(\infty)$ behaves like $p_d$. Part (b) uses only the sequence inequality and the finiteness of the logarithms, so it applies at each $0<h\le20/237$ (the range of \nref{y-certified}); the node \nref{b-criteria} (c) is stated at a different range and with the hypothesis $\mathcal L_{i+j}\le\mathcal L_i+\mathcal L_j+C(h)\sqrt{i+j}$, which is the hypothesis used in step $\langle1\rangle4$ with $C(h)$ replaced by $2C(h)$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (1) In (a)(ii) the report and the referee write ``for $n=i+j\ge4$, with finite adjustment below $4$''; the node states (1) for $n\ge4$ and, for the three pairs $i+j\le3$, only that the inequality holds with some finite constant in place of the cost (which is true because the three numbers $p_n$ involved are positive and finite). The words ``finite adjustment'' are not used to alter the sequence. (2) The node states the proof of the statement (b) in full (steps $\langle1\rangle4$ to $\langle1\rangle8$) rather than citing \nref{b-criteria} (c) for it: the statement of \nref{b-criteria} (c) is for $h$ in the range of \nref{b-bracket} and with the constant $3C(h)$; the referee says that its proof ``extends as a sequence argument to this entire range'', and the constant is $6C(h)$ after $D=2C(h)$.
+\end{remark}
+\begin{remark}
+\emph{Observation (the comparison of eliminations; not part of the statement).} The following is recorded as an observation (REVIEW22 \S7 statement 4, last sentence: ``The comparison of eliminations in \S4 of this review can be recorded as an observation using \texttt{u-transfer} and \texttt{u-rate} with the direct plaquette calculation''; REPORT22 \S6 step $\langle1\rangle6$, REVIEW22 \S4 ``Step 6''). The chain proof of \nref{u-transfer} and \nref{u-rate} (REPORT16 \S3 steps $\langle1\rangle1$--$\langle1\rangle3$ and \S4 steps $\langle1\rangle2$--$\langle1\rangle4$, with the rank-one change of variables justified in REVIEW16) removes the axial segment on the chain and leaves two separate leads, coupled only to the two endpoints. The only on-site adjustments from the leads are two endpoint shifts. The interior arguments of the densities are exactly $E+h/x_i+hx_{i+1}$, and the Jacobian in the ratios is triangular. At zero energy the sign sum gives positive nearest-neighbour hyperbolic cosines, so deleting the interblock cosines, each at least one, permits independent reversal-centred blocks; their bounded sums control the normalisation weight subexponentially; removing the truncations gives the same positive operator root as the absolute-correlator upper bound, $2Mh\lambda_{\max}(\Gamma)$. On the square lattice deleting a segment leaves bypasses between distinct segment sites. For example, on a plaquette the two off-segment vertices of the opposite edge, carrying potentials $v_1,v_2$ and coupled by one hop, give by inverting their $2\times2$ block a Schur cross term of modulus $h^3/\abs{(v_1-E)(v_2-E)-h^2}$ between the retained endpoints. On a longer row the adjacent row connects non-adjacent segment sites as well. The rank-one energy integration still exists, but the interior chart does not have the indicated scalar two-ratio densities: the chain's positive block deletion and matching root consequently have no justification by that calculation. The plaquette is an algebra check of the Schur term (a four-site formula check, not evidence about the lattice). This is a structural observation about the chain proof, not an obstruction theorem.
+\end{remark}

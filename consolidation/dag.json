@@ -289,6 +289,97 @@
    "checks": "none"
   },
   {
+   "id": "o-inner",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "x-pl-ko",
+    "p-gap-measure",
+    "x-pl-planb",
+    "h-spatial"
+   ],
+   "statement": "On Z² and finite patches (degree ≤ 4), at every J,σ>0 and finite ν≥0, the ordinary limit of ⟨m_x,F(μ,t)m_y⟩ at μ=1−ν/(σt)² is [E Π_V e^{−ν(I−Π_V)}]_{xy}; replacing √μV by V costs ≤ [(2D+√(2D))Jt+ν](1−r), volume-free, O(1/t); missing column mass = expected killing in 1+Pois(ν) steps of Π_V, zero under pure point type (finite patches; σ/J ≥ 11.85).",
+   "source": "REPORT24 §3 steps ⟨1⟩1–7, (1)–(4)",
+   "referee": "REVIEW24 §1, row 1: correct; accepted statement 1",
+   "checks": "normalisations and samplewise replacement bound on a plaquette in exact arithmetic (formula checks, no sampling)"
+  },
+  {
+   "id": "o-walk",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "x-pl-ko",
+    "in-ads"
+   ],
+   "statement": "Two-hop bond walk with rates w/(1+qg²), w=2J²/κ, q=μσ²/κ²: quenched Brownian limit (Andres–Deuschel–Slowik); annealed symbol S⁻¹=z+β*Dβ; for every q≥0, z>0, m≥0 the remainder after order m is ≤ 2·8^m√((2m+1)!)·q^{m+1}\\|e\\|²; diffusivity 1−2q+(6+8/π)q²+…, no static logarithm at any finite order; finite-patch form with ‖∇φ‖².",
+   "source": "REPORT24 §4 steps ⟨1⟩1–7, ⟨2⟩1–2, (5)–(7)",
+   "referee": "REVIEW24 §2, row 2: correct; accepted statement 2",
+   "checks": "I(0)=6−8/π=3.45352091052967…, moments 2 and 12, order-zero coefficient; inverse-form coefficients −20 and 6120/91 on an open square (quadrature; formula checks)"
+  },
+  {
+   "id": "o-inverse",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "x-pl-ko",
+    "x-am-strong"
+   ],
+   "statement": "For every real potential on Z² or a patch: T_{a0}↓Π_V; the limiting form of T⁻¹−I is finite exactly on Ran Π_V^{1/2}; K=(Π_V\\|_S)⁻¹−I on S=(kerΠ_V)^⊥, domain Ran Π_V; resolvents converge strongly to Π_V[I+(λ−1)Π_V]⁻¹, equal to Π_V at λ=1; whole-space operator iff kerΠ_V=0, bounded iff Π_V≥cI; for iid Gaussian V on Z², every σ>0, inf spec Π_V=0 a.s.",
+   "source": "REPORT24 §5 steps ⟨1⟩1–3, ⟨2⟩1, (8), (9)",
+   "referee": "REVIEW24 §3, row 3: correct; accepted statement 3",
+   "checks": "clean even 4×4 torus: T=a0²/(a0²+4), T⁻¹−1=4/a0² (identity); exact margins of step ⟨1⟩3"
+  },
+  {
+   "id": "o-counterexamples",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "x-pl-ko",
+    "o-inner",
+    "o-inverse"
+   ],
+   "statement": "Obstruction: pure point type does not give kerΠ_V=0 (Z², V=n₁²+cn₂, δ₍₁,₀₎−δ₍₋₁,₀₎∈kerΠ_V); on the open 2×2 square with V=2Jx₁+4Jx₂ the entry K_{(0,0),(1,1)}=1/16>0 on an open set, so −K is not a Markov generator (four-site exact counterexample); the Poissonised chain has generator Π_V−I; a close reverse-hop pair (separation 1/N²) refutes a uniform per-hop rescaling for N≥10.",
+   "source": "REPORT24 §5 steps ⟨1⟩4–5, §6 step ⟨1⟩7, §8",
+   "referee": "REVIEW24 §3, §4, rows 4 and 5: correct, both refutations hold; accepted statement 4",
+   "checks": "1/16 by rational plateau matrices and by projection onto the commutator kernel of the four-site Liouvillian (exact); ratio π²/(2N) ≤ 1/2 for N≥10"
+  },
+  {
+   "id": "o-truncation",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "x-pl-ko",
+    "x-am-strong",
+    "in-ko"
+   ],
+   "statement": "For D≤4, a=Jt, b=σ²t², L=Da: ‖F_N−Φ_t‖_{1→1} ≤ min{2, 4b(L+2L²)/(π²N)}; N=max(1,⌈4b(L+2L²)/(π²ε)⌉) modes give error ≤ ε; for a site launch with an incident edge, 0<a≤10⁻⁵, 0<b≤1, every N≥1, ‖(F_N−Φ_t)m_y‖₁ ≥ ab/(10π²N); single compensated real bridge paths (finite patch with an edge) are not trace-norm contractive; the close-hop word refutes a uniform per-hop rescaling.",
+   "source": "REPORT24 §6 steps ⟨1⟩1–7",
+   "referee": "REVIEW24 §4, row 5: correct; accepted statement 5",
+   "checks": "margin 1/8−384/10⁵=3029/25000>1/10 and e^{1+2/π²}<4 in exact arithmetic; one-hop tails at N=1,7,100 (formula checks)"
+  },
+  {
+   "id": "o-open",
+   "group": "A",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "o-inverse",
+    "o-counterexamples",
+    "o-walk",
+    "x-pl-ko",
+    "h-spatial"
+   ],
+   "statement": "Conjectures: (a) kerΠ_V=0 almost surely for Gaussian disorder at σ/J ≥ 11.85 (author's subjective estimate 55%); (b) an all-order inverse-rate expansion for the full microscopic static diffusivity at large dephasing and fixed positive static variance (no threshold and no form of remainder specified) (author's subjective estimate 40%).",
+   "source": "REPORT24 §9 items 1–2, §8",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
    "id": "e-count",
    "group": "B",
    "kind": "bound",
@@ -485,6 +576,48 @@
    "source": "REPORT8 one page (conjectural next theorem and odds)",
    "referee": "REVIEW8: unproved (a conjecture)",
    "checks": "none"
+  },
+  {
+   "id": "z-walk",
+   "group": "B",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [],
+   "statement": "The number of n-step self-avoiding walks on Z² is at most 4·3^54·μ^n with μ = 2.683139 (so μ_SAW ≤ 2.683139), from an exact suffix certificate: 83,779,155 suffixes (length 19, first heading fixed), nonnegative vector v in [1, 2^57] with D_walk v ≤ μ v; best ceilings 2,683,147 (36 updates) and 2,683,139 (132 updates).",
+   "source": "REPORT14 §3 step 7, sub-step 1",
+   "referee": "REVIEW14 §1 (3.7 and the suffix count), §6: CORRECT",
+   "checks": "exact integer arithmetic (walk14.cpp, ceilings rounded up), rerun by the referee; independent DFS: 335,116,620 walks of length 19, 83,779,155 with first heading fixed"
+  },
+  {
+   "id": "z-threshold",
+   "group": "B",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "h-criterion",
+    "h-certificate",
+    "s-rate",
+    "h-spatial",
+    "s-series",
+    "z-walk"
+   ],
+   "statement": "For σ/J ≥ 11.249903 (h0 = 1/11.25, s = 12/13, Λ = .333664, U = .11, μ = 2.683139): ν = μα(h) < .999999945852, and sup_t P_R(t) ≤ [4MΓ_h S(4h+1)+4] ν^(d/2) with S = 4·3^54/(1−ν), d = R+1; the Hamiltonian is almost surely pure point.",
+   "source": "REPORT14 §1 item 1, §3 steps 1 to 7",
+   "referee": "REVIEW14 §1, §6, accepted statement 1: CORRECT",
+   "checks": "interval arithmetic with directed rounding and exact integers (pivot14.py, threshold14.py), rerun by the referee; 8,241 rectangles, loss .666432781 required vs .666432851 verified; Gamma values enclosed independently (MPFR)"
+  },
+  {
+   "id": "z-obstruction",
+   "group": "B",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "h-criterion"
+   ],
+   "statement": "For every 0 < s < 1 the constant edge weight of the signed criterion is at least 2MhK_0(h²) and at least the centred-pivot bound; with μ_SAW ≥ 2.544 (proved) the criterion cannot hold with a convergent constant-weight walk susceptibility at σ/J = 2.309, 4, 6, 8, 10 and 10.1 (factor ≥ 1.001636 at 10.1); an obstruction to this method, not a statement about the model; at 11.02 only for a prescribed multiplier ≥ 2.683138 (factor ≥ 1.000588).",
+   "source": "REPORT14 §1 item 2, §3 steps 8 and 9",
+   "referee": "REVIEW14 §2, accepted statement 2: CORRECT AFTER REPAIR (11.02 scoped to the prescribed multiplier)",
+   "checks": "interval arithmetic and exact rationals, lower bounds rounded down (obstruction14.py, rank14.py), rerun by the referee; factors 1.988883, 1.649855, 1.353222, 1.152162, 1.007798 at the five points; bridge weight > 1.000114"
   },
   {
    "id": "s-series",
@@ -725,6 +858,88 @@
    "source": "REPORT8 §6 F4.1–3, (13), (14)",
    "referee": "REVIEW8: correct as written",
    "checks": "integrated identities checked algebraically; no numerics"
+  },
+  {
+   "id": "z-floor",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "s-series",
+    "s-remainder",
+    "in-averaging"
+   ],
+   "statement": "Escape plateau P_10(∞) ≥ 7.376e−13, 5.550e−16, 3.568e−19, 1.094e−21, 9.886e−24 at σ/J = 2.309, 4, 6, 8, 10 from the exact second-moment recursion for signed propagation across independent columns, with no assumption on the central spectral type; the method cannot exceed 3.232e−10 at the benchmark.",
+   "source": "REPORT14 §4, (3), (4)",
+   "referee": "REVIEW14 §3 (4.1 to 4.5), accepted statements 3 and 4: CORRECT AFTER REPAIR (repair concerns the band inputs of z-retention)",
+   "checks": "exact rationals and interval sums rounded down (floor14.py), ceiling exact rational rounded up (checks14.py), rerun by the referee; F_n(0) = n+1"
+  },
+  {
+   "id": "z-retention",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-bands",
+    "s-energy",
+    "s-series",
+    "z-floor",
+    "in-averaging"
+   ],
+   "statement": "Lower bounds on return and retention in B_10 from energies above the certified edge: root weight ρ(ζ)p_E, instantaneous inequality, slice measure G, moment-row populations (strictly contracting row 𝒬 < 1 selected per slice), matrix excursion bound; return plateau ≥ .000011643517 (benchmark) to .007910962112 (σ/J = 10), escape plateau ≤ .999889596108 to .969078824839, all-time ≤ .999944565749 to .972300802119.",
+   "source": "REPORT14 §5, (5), (6), (7)",
+   "referee": "REVIEW14 §4, accepted statement 3: CORRECT AFTER REPAIR (finite selection and band inputs specified)",
+   "checks": "exact rationals and interval arithmetic rounded down at 1e−12 (bands14.py, boole14.py, matrix14.py), rerun by the referee: 84 rows, 15 integers, frozen matrix selections; float rankings are diagnostics only"
+  },
+  {
+   "id": "z-return-upper",
+   "group": "C",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "h-return-upper",
+    "s-series",
+    "z-retention"
+   ],
+   "statement": "Return plateau Π_oo ≤ .43920983, .60942578, .74339746, .82440525, .87449616 at σ/J = 2.309, 4, 6, 8, 10 from a 3,059-term Hilbert–Schmidt commutator witness (exact residual 4392098263514198101432558336243264/10^34 at the benchmark); the expected spectral mass of abs(E) ≥ 3.46σ at the benchmark is at most .00979720, so that sector alone cannot give .01.",
+   "source": "REPORT14 §6",
+   "referee": "REVIEW14 §3 (6.1 to 6.4), accepted statements 3 and 4: CORRECT AFTER REPAIR (scope of the mass statement)",
+   "checks": "exact integer arithmetic (return14.py frozen check) and exact rational Hermite moments (dos14.py), rerun by the referee with an independent expanded computation; 44,112 nonzero coefficients"
+  },
+  {
+   "id": "z-table",
+   "group": "C",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "z-floor",
+    "z-retention",
+    "z-return-upper",
+    "s-series"
+   ],
+   "statement": "At R = 10 and σ/J = 2.309, 4, 6, 8, 10: closed intervals for the escape plateau (e.g. [7.376e−13, .999889596108] at 2.309) and the return plateau (e.g. [.000011643517, .43920983]), plateaux being Cesàro limits on the infinite lattice, and the ceiling for sup_t P_10(t), supremum after the average; lower endpoints rounded down, upper up.",
+   "source": "REPORT14 §1 item 3",
+   "referee": "REVIEW14 §4 table, accepted statement 3: CORRECT AFTER REPAIR",
+   "checks": "assembled from z-floor, z-retention, z-return-upper; digits compared exactly (audit14.py), rerun by the referee"
+  },
+  {
+   "id": "z-open",
+   "group": "C",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "z-threshold",
+    "z-obstruction",
+    "z-floor",
+    "z-retention",
+    "z-return-upper",
+    "z-table",
+    "z-finite-time"
+   ],
+   "statement": "Open: accuracy .01 on the whole curve at the benchmark; a macroscopic lower bound on the escape plateau; .01 floors for return and retention; sharpness of the threshold 11.249903. The report's attempts and the author's suggestions with subjective odds (60%, 35%, 25%, below 5%) are recorded as the author's.",
+   "source": "REPORT14 §1 item 5, §9, §10",
+   "referee": "not refereed",
+   "checks": "none"
   },
   {
    "id": "e-square",
@@ -999,6 +1214,94 @@
    "statement": "Conjectures and open estimates of the REPORT15 author: leading r·log(1/r) of the small-gap return mass with positive coefficient (55%), the regularity condition (13) for fixed-radius escape (20%), the absolute-weight bound of f-target at σ=2.309J (40%); pointwise density bound, benchmark rate and uniform punctured-interval bound open.",
    "source": "REPORT15 §§1, 7, 9, 10",
    "referee": "REVIEW15 row 5: not proved",
+   "checks": "none"
+  },
+  {
+   "id": "z-finite-time",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "h-floor",
+    "k-moment",
+    "z-retention"
+   ],
+   "statement": "On the infinite lattice, lower endpoint 2(z^11/11!)²[2 − w²z²/13 − exp(z²/12)]_+² (z = J·abs(t)), farther-column and positive-at-every-time versions; benchmark upper endpoints through z = 9 (.009992392 at 4.25, .019453561 at 4.44, .104198642 at 5, .972088 at 9); widths < .01 through 4.25, < .02 through 4.44; clean-field obstruction for field-independent intervals.",
+   "source": "REPORT14 §7, (8), (9), (10)",
+   "referee": "REVIEW14 §5, accepted statement 5: CORRECT",
+   "checks": "exact integer, rational and outward interval arithmetic (front14.py, barrier14.py, corrector14.py, checks14.py, window14.py, far14.py), rerun by the referee; float fit (barrier_fit.py) not rerun and not used"
+  },
+  {
+   "id": "ft-certificate",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "z-finite-time",
+    "k-moment"
+   ],
+   "statement": "Method at σ/J = 2309/1000: escape as the squared exterior norm of the unitary wave on product-Gaussian L² (closed skew generator, Hermite basis, reflection orbits); residual of a finite trial from its complete one-step exterior, full-space Duhamel, tridiagonal shell inequality, backward test for the cross term, charged continuation with a Gaussian current budget.",
+   "source": "REPORT30 §3.1 steps 1–9, §3.2 steps 1–5, §3.3 steps 1–3",
+   "referee": "REVIEW30 (a)–(c), (d), row 3: CORRECT AFTER REPAIR (closed generator and domain; integer range bound of the dual terminal norm), accepted statement 2",
+   "checks": "exact integers, rationals, upward square roots; replay and independent implementation recorded in ft-enclosure"
+  },
+  {
+   "id": "ft-enclosure",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "ft-certificate",
+    "z-finite-time",
+    "k-moment"
+   ],
+   "statement": "At σ/J = 2309/1000, infinite square lattice: fourteen upper endpoints U(T) for sup over J abs t ≤ T of P_10, from 0.002902765 (T = 4.25) to 0.914480496 (T = 9); positive lower functions L_{143,4.7}, L_{233,6}; width ≤ 0.009999983 through 4.629085, 0.019650379 through 4.85, 0.244507900 through 6.",
+   "source": "REPORT30 §1 items 1–2, §3.3 step 4, §4, §5",
+   "referee": "REVIEW30 (c)–(f), rows 1 and 2: CORRECT, accepted statement 1",
+   "checks": "referee replay byte for byte (2,115,612 active and 8,341,067 orbits); independent scalar implementation (`independent_row.py`, written with Python fractions), all fourteen endpoints; no floating point in any inequality"
+  },
+  {
+   "id": "ft-positivity",
+   "group": "D",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "z-finite-time"
+   ],
+   "statement": "For all J, σ > 0 the escape P_10(t) is not a cosine transform of a finite positive measure, nor a 1 − cos transform of a positive measure, even for small z = J abs t; P_10(t) ≤ 4 z^22/(11!)². The signed representation of p-gap-measure is unaffected.",
+   "source": "REPORT30 §3.4 step 4 (REFUTED)",
+   "referee": "REVIEW30 (g), row 4: CORRECT AFTER REPAIR (two precise obstructions), accepted statement 3",
+   "checks": "none (an estimate and Fatou's lemma)"
+  },
+  {
+   "id": "ft-costs",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "o-truncation",
+    "z-finite-time",
+    "p-moments",
+    "ft-positivity",
+    "ft-certificate"
+   ],
+   "statement": "Sufficient bounds for specified algorithms at the benchmark: bridge cutoffs 9,147,827 (z = 6), 456,686,067 (z = 16); Dyson orders 132, 349; midpoint cubature radius 0.002 + 2N/2^40 with 249372^1849 and 664992^9409 terms, not evaluated; one-site bound; Taylor remainder. Not lower bounds on effort.",
+   "source": "REPORT30 §3.4 steps 1–3, 5, §5",
+   "referee": "REVIEW30 (g), row 4: CORRECT AFTER REPAIR (arithmetic of the cubature completed; scope of the bounds), accepted statement 4",
+   "checks": "exact integer and rational comparisons (costs.py, taylorcost.py), replayed by the referee; cubature sums not evaluated"
+  },
+  {
+   "id": "ft-open",
+   "group": "D",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "ft-enclosure",
+    "ft-costs"
+   ],
+   "statement": "Open: an enclosure of P_10 of width 0.01 through J abs t = 6, through 16, and at the plateau (and the whole curve); the certified width 0.01 stops at 4.629085. The author's subjective odds (2 in 3; below 1 in 5) for extending the interval are recorded as the author's.",
+   "source": "REPORT30 §5, §6",
+   "referee": "not refereed as a separate item: REVIEW30 (h) states the scope; §6 not addressed",
    "checks": "none"
   },
   {
@@ -1449,8 +1752,7 @@
     "b-criteria",
     "w-congruence",
     "s-distance",
-    "s-rate",
-    "g-path"
+    "s-rate"
    ],
    "statement": "On the radius-100(d+1) patch, ℓ^{.001} ≤ d ≤ ℓ/100: high-energy and bounded-energy exclusions of mass ≤ DIℓ^{-100}; congruence with error coefficients ≤ h^{1.35} and ‖L_E − I‖ ≤ h^{1/2}; abs(Q_d(∞)/(DI) − 1) ≤ 10^300 L²/ℓ (L ≥ 10^10); small-product mass ≤ 10^220 DI/(ℓL^10); repaired row bound X ≤ 3 + A_0 + B_0√X ≤ 5 and mean defect ≤ 10^240/L^4 (L ≥ 10^310).",
    "source": "REPORT13 §5 steps ⟨1⟩1–6, (6)",
@@ -2092,6 +2394,142 @@
    "checks": "none"
   },
   {
+   "id": "r-switch",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "s-cesaro"
+   ],
+   "statement": "On a finite induced square-lattice graph, N ≤ ℓ² sites, ℓ ≥ 10⁷, 1 ≤ j ≤ ℓ/1024, K = e^{−4ℓ(j+1)}, u = K⁴, s = 1−ℓ^{−2}, s̃ = 1−ℓ^{−1}, any real energy and entry: E[\\|G_ab\\|^s; F] ≤ 100ℓ²e^{16(j+1)}E[\\|G_ab\\|^{s̃}; F⁺] + ℓ¹⁴e^{−2ℓ(j+1)} when F + z1 ⊂ F⁺ for \\|z\\| ≤ 3u.",
+   "source": "REPORT22 §3 steps ⟨1⟩1–5, (2); §8 item 1",
+   "referee": "REVIEW22 §1, item 1: correct; accepted statement 1",
+   "checks": "additive terms and near-pole constants by the referee; closed form of the exponent 16(j+1)(1−1/ℓ); no sampling"
+  },
+  {
+   "id": "r-upper",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "r-switch",
+    "b-inputs",
+    "b-upper",
+    "y-upper"
+   ],
+   "statement": "ℓ ≥ 1024, m = ⌊ℓ/1024⌋, θ = −log b* − 20ς/(m+2) > 0: Q_d(∞) ≤ C₊(1+√d)e^{−θd} for every d ≥ 1 (finite squares and lattice), C₊ = 2 + 8Mh^sΥ*e^θ(4h+√(2θ)), Υ* = 4C(2m+3)²e^{θ(m+1)}, C = 4ℓ². Box inputs: E\\|G\\|^s ≤ ℓ⁶b*^m (\\|E\\| ≤ 2, ℓ ≥ 10⁷; all E for 1024 ≤ ℓ < 10⁷), ≤ ℓ^{−25}b*^{k₁} (\\|E\\| > 2, k₁ = ⌊ℓ/(100ς)⌋).",
+   "source": "REPORT22 §4 steps ⟨1⟩1–8, (3), (4), (5)",
+   "referee": "REVIEW22 §2, item 1: correct; accepted statement 2, first paragraph",
+   "checks": "rational scripts of author and referee (box lengths, shear budget, density saving, extension at ℓ=1024); proofs of b-upper, y-upper used at the checked sizes; no sampling"
+  },
+  {
+   "id": "r-floor",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "b-shell",
+    "b-walk",
+    "y-abel-lower"
+   ],
+   "statement": "For ℓ ≥ 128 at the width η = ½e^{−10ℓ^{3/2}}: Q^A_d(η) ≥ c₋[l₀^{4R₀}l₁⁴b₁(1−φ*)³e^{−2(φ*+π√g*)}]^d ≥ c₋ b*^d × (e^{−12ςd/ℓ} for ℓ ≥ 1024; e^{−d} for 128 ≤ ℓ < 1024), with c₋ = ζ²h^{−2}e^{−3W}l₀^{8R₀²+4R₀}l₁^{8R₀}b₁e^{−2(φ*+π√g*)}, p = √ℓ, W = pℓ, α₀ = φ* = ℓ^{−2}, R₀ = ⌈100p⌉, Δ = ℓ−8ς, ζ = e^{−10W}.",
+   "source": "REPORT22 §5 steps ⟨1⟩1–2, (6)",
+   "referee": "REVIEW22 §3 steps 1–2, item 1: correct; accepted statement 2, second paragraph (floor)",
+   "checks": "threshold arithmetic by the referee (log(α₀/(4h)) ≥ .9ℓ, R₀−3 ≥ 90p, loss < 1 on [128,1024)); proofs of b-shell, b-walk, y-abel-lower used at ℓ ≥ 128; rational scripts; no sampling"
+  },
+  {
+   "id": "r-enclosure",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "r-upper",
+    "r-floor",
+    "b-inputs",
+    "y-certified",
+    "a-abel-rate",
+    "a-width"
+   ],
+   "statement": "Comparison Q_d(∞) ≤ e^{εd}Q^A_d(ζ/2) for ε > E′ and d ≥ d₀ = ⌈max{1, 2log⁺(2B)/(ε−E′), 4/(ε−E′)²}⌉ on three ranges: ℓ ≥ 1024 (E′ = 20ς/(m+2)+12ς/ℓ, B = C₊/c₋), 128 ≤ ℓ < 1024 (E′ = 1+log(q*/b*), q* = 8eℓh), log(237/20) ≤ ℓ < 128 (E′ = 2log K_ζ, B = 1/c_ζ); E′ < 20492ς/ℓ on all; for ℓ ≥ 1024: −log b* − 20ς/(m+2) ≤ r₋ ≤ r₊ ≤ r^A₀ ≤ −log b* + 12ς/ℓ.",
+   "source": "REPORT22 summary item 1, §5 steps ⟨1⟩3–4, (1), (7)",
+   "referee": "REVIEW22 §3 steps 3–4, item 1: correct; accepted statement 2, paragraphs 2–3",
+   "checks": "threshold arithmetic by the referee (E′ < 20492ς/ℓ; minimum of ς/ℓ at 128; K_ζ ≤ 4/h); rational scripts; no sampling. Open: single plateau rate and strict gap"
+  },
+  {
+   "id": "r-seam",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Obstruction: for every h > 0 and n ≥ 2, on an open set of positive Gaussian probability (slab diagonals within h/[100(n+1)⁶] of 0 and 32h), the detached corner plateaux of the two n×n slabs are ≥ (n+1)^{−12}, while for every seam vector the joined plateau to the far column is ≤ (2n²+n)²(4/15)^{2n−2}.",
+   "source": "REPORT22 summary item 2, §6 steps ⟨1⟩1–3, §9",
+   "referee": "REVIEW22 §4 steps 1–3, item 2: correct; accepted statement 3",
+   "checks": "closed forms (Dirichlet ground state, gap ≥ 12h/(n+1)², geometric sum); referee's rational script for the slab constants; no earlier-node dependency; no sampling"
+  },
+  {
+   "id": "r-joining",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "y-certified",
+    "b-criteria"
+   ],
+   "statement": "(a) p_n = exp{−n[2+½sin(loglog(n+e))]} decreases, e^{−5n/2} ≤ p_n ≤ e^{−3n/2}, p_{i+j} ≥ p_ip_j exp[−2√n − n log2/log n] (n ≥ 4), inverse envelopes 3/2 and 5/2. (b) Hypothesis (not proved): Q_{i+j}(∞) ≥ (2+i+j)^{−C(h)}Q_iQ_j for 0 < h ≤ 20/237; then r₋ = r₊ and r₊ ≤ −log Q_k/k + 6C(h)/√k.",
+   "source": "REPORT22 summary item 3, §6 steps ⟨1⟩4–6",
+   "referee": "REVIEW22 §4 steps 4–6, item 3: correct; accepted statement 4",
+   "checks": "closed forms (derivative bounds, binary entropy, doubling sums); plaquette Schur term as algebra check (observation); no sampling. Open: the annealed estimate"
+  },
+  {
+   "id": "r-variational",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "h-spatial",
+    "h-certificate",
+    "y-certified",
+    "y-quadrature",
+    "a-abel-rate",
+    "a-width"
+   ],
+   "statement": "For 0 < h ≤ 20/237, in the box of radius d²: r₊ = limsup I_d(μ_d, 𝒰_d), r^A₀ = inf_η lim I_d(μ_d, 𝒰_d+𝒱_{d,η}), r^A₀ − r₊ = inf_η liminf I_d(ν_d, 𝒱_{d,η}), with 𝒰_d = −d^{−1}log p_ω, 𝒱 = −d^{−1}log(a_ω/p_ω), ν_d ∝ p_ω μ_d; box-to-lattice transfer with constants W₀, f, b₀, w, β and threshold d₁; Gibbs identity.",
+   "source": "REPORT22 summary item 4, §7 (8)–(10), steps ⟨1⟩1–3",
+   "referee": "REVIEW22 §5 steps 1–3, item 4: correct; accepted statement 5",
+   "checks": "Gibbs identity (exact); transfer threshold by the referee; W₀ as in y-quadrature (b); no sampling"
+  },
+  {
+   "id": "r-gap",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "r-variational",
+    "a-width"
+   ],
+   "statement": "Hypothesis (not proved): with ν_d-probability ≥ 1−e^{−kd}, the distinct eigenvalues split into pairs (gaps ≤ e^{−ad}) and singletons with Σ‖B_i+B_j‖² + Σ‖B_i‖² ≤ e^{−2ad}p_ω; then r^A₀ − r₊ ≥ min(2a,k). Also: g = r^A₀ − r₊ > 0 ⇒ limsup d^{−1}log ν_d{𝒱 ≤ b} ≤ −(g−b); conversely limsup ≤ −k along widths → 0 ⇒ g ≥ min(b,k).",
+   "source": "REPORT22 §7 (11), steps ⟨1⟩4–5, §8 item 2",
+   "referee": "REVIEW22 §5 steps 4–5, item 4: correct; accepted statement 6",
+   "checks": "two-opposite-residue kernel a/p = δ²/(δ²+4η²) (closed form, kernel check only); rational script for the constants; no sampling. Open: hypothesis (11), strict gap"
+  },
+  {
+   "id": "r-conjecture",
+   "group": "F",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "r-enclosure",
+    "r-joining",
+    "r-variational",
+    "r-gap",
+    "a-width"
+   ],
+   "statement": "Conjectures of the report's author (not proved), for each fixed 0 < h ≤ e^{−6}: the plateau spatial rate exists, r₋ = r₊ (65% subjective); r₋ = r₊ = r^A₀ (55% subjective); the paired-residue hypothesis forcing a gap has under 10% subjective odds. Open: the annealed joining estimate, REPORT19 (17), hypothesis (11) of REPORT22.",
+   "source": "REPORT22 §10 items 1–2, §9",
+   "referee": "REVIEW22 §7 closing paragraph: not accepted statements",
+   "checks": "none"
+  },
+  {
    "id": "m-fixed",
    "group": "F",
    "kind": "bound",
@@ -2099,7 +2537,6 @@
    "deps": [
     "t-rate",
     "t-kernel",
-    "t-chain",
     "t-summation",
     "t-windows",
     "b-bracket",
@@ -2130,6 +2567,292 @@
    "source": "REPORT13 §7 steps ⟨1⟩3, ⟨1⟩4, (8)",
    "referee": "REVIEW13 §4: correct; accepted statement 5 of §6 (positive-width reduction)",
    "checks": "identities at three cuts of an open 7×3 patch in exact rational arithmetic (identities only)"
+  },
+  {
+   "id": "sr-bond",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "g-marked",
+    "b-inputs",
+    "sr-window"
+   ],
+   "statement": "Every h > 0, real E, two finite rectangles joined by a single retained bond u₁u₂: q^{bond}_{a→S}(E) ≥ (2h/5)e^{−17h²/8} q^{R_L}_{u₁→a}(E) q^{R_R}_{u₂→S}(E), conditionally on the passive potentials after averaging the two endpoint Gaussians; uniform in E and the rectangles. Not a statement about a whole column of bonds.",
+   "source": "REPORT28 §3 steps ⟨1⟩1–2, (1)–(3); summary item 1",
+   "referee": "REVIEW28 §1, item 3: correct; accepted statement 3; REVIEW_T3 B2: correct",
+   "checks": "closed forms U+4V ≤ 5UV, r²+r⁻² ≤ 17/4 on [1,2], pairing of ±r; no sampling"
+  },
+  {
+   "id": "sr-resampling",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "g-marked",
+    "sr-bond",
+    "sr-window"
+   ],
+   "statement": "Uncut finite rectangle, all h > 0, real E, ports u₁u₂: q_{a→S}(E) ≥ (1/(40·16⁴)) E_D[ \\|g\\| e^{−17g²/8} ρ(ϖ₁)ρ(ϖ₂) \\|p_a\\|² ‖1_S z‖² /(‖p‖²+‖z‖²) ], a joint expectation on the twice-deleted graph.",
+   "source": "REPORT28 §3 step ⟨1⟩3, (4); summary item 1",
+   "referee": "REVIEW28 §1, item 4: correct; accepted statement 4; REVIEW_T3 B2: correct",
+   "checks": "closed forms 1−4/15−1/8 = 73/120 > ½, r²‖p±rz‖² ≤ 20(‖p‖²+‖z‖²); no sampling"
+  },
+  {
+   "id": "sr-coupling",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "g-marked"
+   ],
+   "statement": "Obstruction: on open 2×2n rectangles, n ≥ 2, every h > 0, every prescribed real E, the effective coupling g of the two lower middle ports can vanish with the deleted operator invertible; every event 0 < \\|g\\| < ε has positive Gaussian probability; the conditional port-to-port density is at most πM²\\|g\\|. No sample-uniform floor.",
+   "source": "REPORT28 §3 step ⟨1⟩4; summary item 2",
+   "referee": "REVIEW28 §1, item 5: correct; accepted statement 5",
+   "checks": "exact rational eliminations by author (4, 6, 8, 12 columns) and referee (second example at E = 2/9, h = 3/7); algebra checks on finite patches, not evidence about the lattice; no sampling"
+  },
+  {
+   "id": "sr-window",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "r-upper",
+    "b-upper",
+    "b-inputs",
+    "r-floor",
+    "y-certified",
+    "r-variational",
+    "s-remainder",
+    "h-spatial"
+   ],
+   "statement": "ℓ ≥ 10⁷, I = [−2,2] in σ-units: squared-mark mass outside I ≤ B(1+√n)e^{−ϑn}, ϑ = −log b* + 20ς/ℓ, in finite graphs and on the lattice; relative to the plateau ≤ (256B/c₋)e^{−δn/2}, δ = 8ς/ℓ, n ≥ n₀; continuous densities, (7a), (7b); for b = 2, 3 independent plateau-weighted draws share one of 4n² bins of length n⁻² with probability ≥ 8^{−b}(4n²)^{1−b} (repaired).",
+   "source": "REPORT28 §4 steps ⟨1⟩1–7, (5)–(7b); summary item 3",
+   "referee": "REVIEW28 §2, item 2: correct after repair (4n² bins); accepted statement 2; REVIEW_T3 B4: correct",
+   "checks": "closed-form arithmetic of 1152ℓ^{−21}e < ½ and of the ratio (256B/c₋)exp(3√n−δn); no sampling"
+  },
+  {
+   "id": "sr-criterion",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "sr-window",
+    "r-joining"
+   ],
+   "statement": "Criterion. Hypothesis (8), not proved: ∫_I q_{bn} ≥ e^{−C√n}∫_I q_n^b for b = 2, 3, n ≥ n_*, ℓ ≥ 10⁷. Then r₋ = r₊ and r₊ ≤ −k⁻¹log Q_k + 2(C+log 2048)/√k, k ≥ n_*; same for the lattice density with C + log(16·4⁵·49) + 4; (J) of r-joining implies (8) with C = log 288 + 4 + 2C_J(1+log 5); reverse fails abstractly.",
+   "source": "REPORT28 §5 (8), steps ⟨1⟩1–4 (and ⟨1⟩6 first paragraph); summary item 4",
+   "referee": "REVIEW28 §3, item 1: correct; accepted statement 1; REVIEW_T3 B3: correct",
+   "checks": "closed forms (2·4^{2b−1} ≤ 2048, geometric sums, pigeonhole, derivative bound); the hypothesis (8) is not proved; no sampling"
+  },
+  {
+   "id": "sr-pointwise",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "sr-window",
+    "sr-criterion"
+   ],
+   "statement": "Criterion. Hypothesis, not proved: q^∞_{bn}(E) ≥ e^{−C√n} q^∞_n(E)^b, E ∈ I, b = 2, 3, n ≥ n_*, ℓ ≥ 10⁷. Then r(E) = lim −n⁻¹log q^∞_n(E) exists in [0,∞] and r₋ = r₊ = inf_{E∈I} r(E), infimum not assumed attained.",
+   "source": "REPORT28 §5 steps ⟨1⟩6 (second paragraph), ⟨1⟩7",
+   "referee": "REVIEW28 §3, item 7: correct; accepted statement 7",
+   "checks": "closed forms only; the hypothesis is not proved; no sampling"
+  },
+  {
+   "id": "sr-quarter",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "b-inputs",
+    "s-remainder",
+    "sr-window"
+   ],
+   "statement": "0 < h < 1/64: F_n(E) = sup over finite induced graphs of E\\|G_ab\\|^{1/4} at horizontal separation n has a rate γ(E) = sup_k[−c_k(E)] ∈ [−log z₁, log B₀] on bands (log-subadditive up to D₀√·), lower semicontinuous, lim −n⁻¹log max_J F_n = min_J γ; ℓ ≥ 10⁷: r₋ ≥ min_I γ and the moving-energy envelope formulas (14). Not claimed equal to a lattice rate.",
+   "source": "REPORT28 §6 steps ⟨1⟩1–7, (9)–(14); summary item 5",
+   "referee": "REVIEW28 §4, item 6: correct; accepted statement 6; REVIEW_T3 B1: correct after repair, repair applied",
+   "checks": "closed forms (Neumann series row sums ≤ 4/5, binary assembly); no sampling"
+  },
+  {
+   "id": "sr-strips",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "r-upper",
+    "r-floor",
+    "r-enclosure",
+    "b-inputs",
+    "b-shell",
+    "b-walk",
+    "q-confinement",
+    "q-lattice",
+    "q-abel",
+    "q-rate",
+    "h-spatial"
+   ],
+   "statement": "ℓ ≥ 1024, every strip width W ≥ 1 and every launch row (open edge included): −log b* − 20ς/(m+2) ≤ r_W(h) ≤ −log b* + 12ς/ℓ, m = ⌊ℓ/1024⌋, with explicit W- and row-independent constants; the interval of r-enclosure containing r₋, r₊, r^A₀.",
+   "source": "REPORT28 §7 steps ⟨1⟩1–3, (15); summary item 6",
+   "referee": "REVIEW28 §5, item 8: correct; accepted statement 8; REVIEW_T3 B4: correct",
+   "checks": "closed-form shell counts and contraction multipliers; referee's exact script on small clipped geometries; no sampling"
+  },
+  {
+   "id": "sr-width",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "q-lattice",
+    "q-confinement",
+    "q-rate",
+    "sr-strips"
+   ],
+   "statement": "(a) Abstract refutation: slopes alternating between a and a+Δ on blocks (2^{2^{j−1}}, 2^{2^j}] give a lattice tail with inverse envelopes a, a+Δ and strip tails with constant monotone rates, exponentially small absolute exhaustion error e^{−aW}, same enclosure. (b) Hypothesis (16), not proved: uniform convergence of strip normalised logs over widths W ≥ 2L(n)+1; then lim_W r_W exists and equals the lattice rate.",
+   "source": "REPORT28 §7 steps ⟨1⟩4–5, (16); summary item 6 (from \"REFUTED\")",
+   "referee": "REVIEW28 §5, item 9: correct; accepted statement 9",
+   "checks": "closed forms only; (16) is not proved; no sampling"
+  },
+  {
+   "id": "sr-open",
+   "group": "F",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "sr-criterion",
+    "sr-pointwise",
+    "sr-width",
+    "sr-bond",
+    "sr-resampling",
+    "sr-window",
+    "sr-strips",
+    "y-certified",
+    "a-abel-rate",
+    "a-width"
+   ],
+   "statement": "Open: the integrated joining estimate (8), the pointwise joining estimate, existence of the lattice rate and its equality with r^A₀, the width-uniform estimate (16) and the ordered width limit. Author's subjective estimates: 60%, 75%, 50%, 60%, not assessed by the referee.",
+   "source": "REPORT28 §9, §10",
+   "referee": "not refereed (REVIEW28 §7, last paragraph: equality with r^A₀ open even assuming (8))",
+   "checks": "none"
+  },
+  {
+   "id": "jc-enclosure",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "r-switch",
+    "s-cesaro",
+    "r-upper",
+    "b-upper",
+    "y-upper",
+    "b-inputs",
+    "r-floor",
+    "r-enclosure",
+    "a-abel-rate",
+    "a-width"
+   ],
+   "statement": "ℓ ≥ 10⁷, m = ⌊ℓ/40⌋, θ = −log b* − (11/2)ς/(m+2): Q_d ≤ C*(1+√d)e^{−θd} for all d ≥ 1, finite squares and plane; θ ≤ r₋ ≤ r₊ ≤ r^A₀ ≤ θ₀ = −log b* + 12ς/ℓ, width Δ_h < 232 ς/ℓ (ς = log ℓ). Spatial rate existence not claimed.",
+   "source": "REPORT35 §3 steps ⟨1⟩1–⟨1⟩6, (3.1)–(3.3); summary item 1",
+   "referee": "REVIEW35 §1 (1.1–1.4), item 1: correct; accepted statement 1",
+   "checks": "exact arithmetic of the length budget at 10⁷, 220+12 = 232; scripts check identities only; no sampling"
+  },
+  {
+   "id": "jc-window",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "jc-enclosure",
+    "sr-window",
+    "r-floor",
+    "y-certified",
+    "r-upper",
+    "b-upper"
+   ],
+   "statement": "n ≥ n₁, b = 2,3: R_I(n,b) = ∫_I q_{bn}/∫_I q_n^b ≥ c₋e^{−bnΔ_h}/(1024(bn)²v_n^{b−1}C*^b(1+√n)^b), a loss linear in n (does not give the rate). For n ≥ n_J, on J_h = [−100√(ς/ℓ), 100√(ς/ℓ)], each retained fraction ∈ [1/2,1], R_I/2 ≤ R_{J_h} ≤ 2R_I.",
+   "source": "REPORT35 §3 (3.4), §3.1 steps ⟨1⟩1–⟨1⟩3",
+   "referee": "REVIEW35 §1.3, §2, item 1: correct; accepted statement 2",
+   "checks": "exact arithmetic (8·128 = 1024, 4⁵·49·256, 25⁴⁰ < (10⁷)³, band multiplier (25/2)ℓ^{−31/40}); no sampling"
+  },
+  {
+   "id": "jc-coupling",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "sr-resampling",
+    "jc-criterion",
+    "sr-window",
+    "b-upper"
+   ],
+   "statement": "(a) two-port deletion coupling g, adjacent ports, 0<h≤1, \\|E\\|≤2: P(\\|g\\| ≤ ht) ≤ 100 t^{1/16} (original law). (b) E_μ log⁺(h/\\|g\\|) ≤ 16D_loc + 16 log 7 + 3E_μ log(1+‖K‖). (c) CONDITIONAL on both inequalities (4.3), NOT PROVED: R_I ≥ h e^{−(A+B+17/8)n^α}/(80·16⁴·7¹⁶) and the lattice rate exists.",
+   "source": "REPORT35 §4 steps ⟨1⟩1–⟨1⟩4, (4.1)–(4.3); summary item 2",
+   "referee": "REVIEW35 §3, item 2: correct; accepted statement 3",
+   "checks": "constants 8, 6, 900, 100, 7 by closed forms; determinant identity checked by script on 2×4, 2×6 patches; no sampling"
+  },
+  {
+   "id": "jc-rectangle",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "sr-resampling",
+    "b-inputs"
+   ],
+   "statement": "Obstruction. Open 2×2n rectangle, two fresh seam columns, any h > 0, real E, n ≥ 2: on an explicit exterior box of positive Gaussian probability, P(max over rows \\|g\\| > ε \\| exterior) < p under the original law and under either row's detached endpoint-mark tilt; at the centre g = 0 for both rows and all seam values. Refutes a uniform conditional floor.",
+   "source": "REPORT35 §5 steps ⟨1⟩1–⟨1⟩5; summary item 3",
+   "referee": "REVIEW35 §4, item 3: correct (the floor is false); accepted statement 4",
+   "checks": "exact symbolic and rational checks of identities (two scripts, n = 2,3, both rows); arithmetic of d_det, A_b, u*; no sampling"
+  },
+  {
+   "id": "jc-column",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "sr-window",
+    "b-inputs"
+   ],
+   "statement": "Exact mark density across a separating Gaussian column of height k in a finite open rectangle, every h > 0 and deterministic E (formula (6.1)); two bipartite pieces sharing one vertex: q^join(0) ≥ M⁻¹q^L q^R; diagonal chain of squares of side l: a_j/M supermultiplicative, rate per square exists in [0, log(M/Ξ_l)], ≥ 2l log(1/(8√h)) for h < 1/64. A statement about the auxiliary chain, not the plane.",
+   "source": "REPORT35 §6 steps ⟨1⟩1–⟨1⟩4, (6.1), (6.2); summary item 4",
+   "referee": "REVIEW35 §5, item 4: correct; accepted statement 5",
+   "checks": "moving-column determinant on a three-row patch and Schur slopes by script (identities); closed-form arithmetic; no sampling"
+  },
+  {
+   "id": "jc-criterion",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "sr-window",
+    "sr-criterion",
+    "jc-window",
+    "q-rate",
+    "sr-width"
+   ],
+   "statement": "Criterion; hypothesis (7.1) NOT PROVED. At ℓ ≥ 10⁷, if ∫_I q_{bn} ≥ e^{−U(n)}∫_I q_n^b (b = 2,3, n ≥ n_*) with 𝒟(k) → 0, then r₋ = r₊ and r₊ ≤ L_k/k + 𝒟(k); for U = Cn^α the error is Ck^{α−1}/[2(1−2^{α−1})] + log 2048/k. Strip proof of q-rate needs words of ≥ 2W+1 columns, log cost ≥ 4W log 2 + log(4W).",
+   "source": "REPORT35 §7 steps ⟨1⟩1–⟨1⟩2, (7.1), (7.2); §9 items 3–4",
+   "referee": "REVIEW35 §6, item 5: correct as a conditional implication; accepted statement 6",
+   "checks": "2·4^{2b−1} ≤ 2048, the geometric sums, pigeonhole argument, kW ≥ W(2W+1); no sampling"
+  },
+  {
+   "id": "jc-open",
+   "group": "F",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "jc-criterion",
+    "jc-coupling",
+    "jc-window",
+    "sr-criterion",
+    "r-enclosure",
+    "a-obstruction"
+   ],
+   "statement": "Open: joining on the plane with square-root (or any summable) loss; the two estimates (4.3) of jc-coupling; equality of the lattice plateau rate with r^A₀. Includes what failed (no uniform conditional floor) and what is there instead. The author's odds (60%, 75%, 35%, 50%) are subjective and the author's.",
+   "source": "REPORT35 §1 item 6, §9, §10",
+   "referee": "REVIEW35 item 6: not proved (conjecture); §7 last paragraph",
+   "checks": "none"
   },
   {
    "id": "u-transfer",
@@ -2228,6 +2951,7 @@
    "kind": "formula",
    "status": "accepted",
    "deps": [
+    "u-late",
     "u-rate",
     "g-marked",
     "g-clt"
@@ -2243,6 +2967,7 @@
    "kind": "theorem",
    "status": "accepted",
    "deps": [
+    "u-late",
     "u-rate",
     "u-transfer",
     "g-marked",
@@ -2280,12 +3005,754 @@
    "kind": "conjecture",
    "status": "conjecture",
    "deps": [
+    "u-late",
     "u-riccati",
     "g-clt"
    ],
    "statement": "Conjecture (author's estimate 50% at fixed small h): at fixed disorder the plateau fraction on ℤ has limit F(ξ) on the scale s_h√d, F the Brownian-bridge range CDF, i.e. (22) holds with D = F; referee: moving-width limit unproved (normalization, imaginary absorption).",
    "source": "REPORT16 summary result 3, §7 step 3, §11",
    "referee": "REVIEW16 summary item 3 second row: NOT PROVED; §3 ⟨1⟩3",
+   "checks": "none"
+  },
+  {
+   "id": "v-bridge",
+   "group": "K",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Angular transfer operator K_E of the chain, h>0, \\|E\\|≤K, K≥1: six-step density between 2a_* and U, positive eigenfunction, μ_E^6∈[2a_*,U], flags with δ=1/B; stochastic paths: E max\\|S_j\\|²≤B^10 l, local density ≤B^5 l^{-1/2}, ≥D^{-1/4}l^{-1/2} (l≥D=exp(B^100)); cut weights W^{(i)}, Σ_i W^{(i)}≤q/sinh q; loop integrals J_l(W_l)≍l^{-3/2} (D^{-1/3}, B^15) with range tails B^20, B^25; open integrals ≍ D^{±1} m^{-3/2} (m≥2D).",
+   "source": "REPORT20 §3, (1)–(5)",
+   "referee": "REVIEW20 §1 (⟨1⟩1–⟨1⟩5): no defect; supports items 1 and 2",
+   "checks": "cut weights and range comparisons in exact rational arithmetic (identities only)"
+  },
+  {
+   "id": "v-marks",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "v-bridge",
+    "g-marked",
+    "s-remainder",
+    "g-path",
+    "g-clt",
+    "u-transfer"
+   ],
+   "statement": "Chain, 0<h≤1/16: ‖B‖≤b_♭=2√(2h/√(2π))<1, ‖K_E^m‖≤(γ_♭/2)^{m-2} for \\|E\\|>K=1+2hR_*; exact endpoint integrals (7), (8); squared-mark density p*_n(E)≥V^{-1}μ_E^m n^{-3/2}, with radial events ≤Vμ_E^m n^{-3/2}{1,(H+1)/√n,n/H²+e^{-H/8}}, also on the full line; early-width bound (V_1), late-width recovery 1−8ε; μ_E∈[𝖻e^{-E²/2},𝖻e^{-c_E E²}]; Q_d(∞)=Θ_h(𝖻^{d-1}d^{-2}), marked energies tight at scale 1/√d.",
+   "source": "REPORT20 §4 ⟨1⟩1–⟨1⟩6, (6)–(12); §6.6 (22), (23); summary item 2",
+   "referee": "REVIEW20 §2 (⟨1⟩1–⟨1⟩8): correct after repair (joint lead-and-mark limit for full-line radial events, ⟨1⟩7); accepted statement 2",
+   "checks": "exact rational identities (cofactor, two-lead denominator, suffix minors); estimates analytic"
+  },
+  {
+   "id": "v-crossing",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "v-marks",
+    "v-bridge",
+    "g-marked"
+   ],
+   "statement": "Chain, 0<h≤1/16, fixed 0<f<1: c√d ≤ log(JT_f(d)) ≤ (C+1)√d for d≥d_0, with ε=min(f,1−f)/(100e), A_0, J_0, c=ε/A_0, L_0=√(A_0/ε), C=100(1+L_0), X_0 and d_0 explicit (13)–(15); no logarithm of d; the upper bound concerns the first crossing.",
+   "source": "REPORT20 §5, (13)–(16), summary item 1",
+   "referee": "REVIEW20 §3 (⟨1⟩1–⟨1⟩3): correct; accepted statement 1",
+   "checks": "none (analytic; constants explicit)"
+  },
+  {
+   "id": "v-riccati",
+   "group": "K",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "g-marked",
+    "g-clt",
+    "u-riccati"
+   ],
+   "statement": "Chain, every h,η>0, d≥1: exact bounded positive transfer, K^surv row mass ≤1, 0≤T_z≤M, Q^A_d(η)=I_d(η)=∫dE∫ν(da,dw)(K^surv)^{d-1}T_z(a,w); Q_d(∞)=lim I_d(η)>0; the moving-width limit (17) at all u>0 implies f_d(e^{ξ s_h√d}/J)→F(ξ). Limit (17) itself is not proved.",
+   "source": "REPORT20 §6 ⟨1⟩1, ⟨1⟩2 (17) as hypothesis",
+   "referee": "REVIEW20 §4 (⟨1⟩1–⟨1⟩2): correct (item 3 first sentence); accepted statement 3",
+   "checks": "half-line Ward identity, cofactor, two-lead denominator in exact rational arithmetic (identities only)"
+  },
+  {
+   "id": "v-pinned",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "v-bridge",
+    "g-path",
+    "g-clt",
+    "l-sqrt"
+   ],
+   "statement": "Auxiliary law, not the physical profile: at E=0, every fixed h>0, the critical angular loop weighted by (1−\\|S_l\\|)_+ alone, path S_{⌊lx⌋}/√(v_h l), v_h=(log Λ)''(0), converges in law on C[0,1] to the standard Brownian bridge; its range has limit CDF F; √l J_l → (2πv_h)^{-1/2}.",
+   "source": "REPORT20 §6 ⟨1⟩3 (first paragraph), ⟨1⟩5, (21), summary item 4",
+   "referee": "REVIEW20 §4 (⟨1⟩3, ⟨1⟩5): correct (item 4); accepted statement 4",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "v-curvature",
+   "group": "K",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "g-path",
+    "g-clt"
+   ],
+   "statement": "Chain, every h>0: v_h=(log Λ)''(0)=[⟨φ,Γ_2φ⟩−2⟨Γ_1φ,G_⊥Γ_1φ⟩]/Λ(0)>0, s_h=2√v_h; for ℓ=log(1/h)≥4 and L_e=ℓ+(log2−γ_E)/2: \\|v_h−L_e²/3\\|≤50000, \\|s_h−2L_e/√3\\|≤100000√3/L_e. Values s_h=1.308638, 2.291799, 3.054915 at σ/J=2.309, 6, 12 are deterministic numerical checks, no interval certification; the identification of s_h with the profile scale is not asserted.",
+   "source": "REPORT20 §6 ⟨1⟩3 (second paragraph), ⟨1⟩4, (18)–(20); §7 table",
+   "referee": "REVIEW20 §4 (⟨1⟩3, ⟨1⟩4): correct (items 5 and 6); accepted statement 5",
+   "checks": "referee: independent floating-point differentiation of the Bessel recurrence (no interval certificate); inequalities analytic"
+  },
+  {
+   "id": "v-profile",
+   "group": "K",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "v-riccati",
+    "v-curvature",
+    "l-sqrt"
+   ],
+   "statement": "Conjecture (the report's author): at fixed h>0, I_d(u h e^{-ξ s_h√d}/2)/lim_{η↓0}I_d(η) → F(ξ), the Brownian-bridge range CDF, for every ξ,u>0; implies f_d(e^{ξ s_h√d}/J)→F(ξ). Referee: NOT PROVED. Two-sided comparison with a bridge cannot determine the range law (reweighting example); author's subjective odds 55% / 80% / 70%.",
+   "source": "REPORT20 summary item 3, §6 ⟨1⟩2 (17), §8 item 3, §9",
+   "referee": "REVIEW20 item 3: NOT PROVED; §4 ⟨1⟩2, ⟨1⟩6",
+   "checks": "none (no proof); d=9 finite-distance quadrature does not identify a limit"
+  },
+  {
+   "id": "ch-leads",
+   "group": "K",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "u-transfer",
+    "v-bridge",
+    "v-marks",
+    "s-remainder",
+    "u-riccati"
+   ],
+   "statement": "Chain ℤ, every h > 0, ∣E∣ ≤ K, η ≥ 0: base 𝖻 ≤ 𝖻_♯ < 1; E∣G_ij∣^{1/2} ≤ L q^{∣i−j∣}; column bound L_c and exterior w^{1/4} moment bound υ_h; coupled column estimate h^{1/2}√(L L_c) q^{(N−1)/2}; joint coupled limit of the leads; identification with the physical marks.",
+   "source": "REPORT27 §3, (1)–(3), steps ⟨1⟩1–⟨1⟩5",
+   "referee": "REVIEW27 §1; accepted statement 1, first three sentences; part (f) goes beyond them; REVIEW_T3 A1: false as written (range atomlessness only for n ≥ 2), repairs applied; A2: correct; A3: correct",
+   "checks": "analytic"
+  },
+  {
+   "id": "ch-crossing",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "ch-leads",
+    "u-transfer",
+    "u-rate",
+    "v-bridge",
+    "v-marks",
+    "v-crossing",
+    "s-remainder",
+    "g-marked",
+    "v-riccati"
+   ],
+   "statement": "Chain ℤ, every h > 0 and 0 < f < 1: c√d ≤ log(JT_f(d)) ≤ (C+1)√d for d ≥ d_0 with the explicit constants (1), (2); Gaussian energy sandwich with c_E; two-sided plateau bound (3) from d_0(h,1/2); replacements for the small-h constants of v-marks and v-crossing.",
+   "source": "REPORT27 §4, (4)–(6), steps ⟨1⟩1–⟨1⟩3",
+   "referee": "REVIEW27 §1; accepted statement 1; REVIEW_T3 A4: correct after repair, repairs applied",
+   "checks": "analytic; strict contraction at h = 1000/2309 by rational inequalities (REPORT27 §8 item 3)"
+  },
+  {
+   "id": "ch-local",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "v-bridge",
+    "v-marks",
+    "v-pinned",
+    "v-curvature",
+    "g-path",
+    "g-clt",
+    "l-sqrt"
+   ],
+   "statement": "Chain ℤ, every h > 0: analytic family K_E with eigenfunction g_E; boundary function 𝔥 with truncation bound; free bridges with density 𝔏_9; boundary mass and moments; soft-killing local limit with c_∞ and c_a, c_a/c_∞ = F(a/√v_h); static range law.",
+   "source": "REPORT27 §5 step ⟨1⟩3, §6 steps ⟨1⟩1–⟨1⟩6, (11), (12a), (12b), (12)",
+   "referee": "REVIEW27 §2, §3 through §6 ⟨1⟩6; second referee REVIEW27b §(a), (b), (c): CORRECT; accepted statements 2 and 3; REVIEW_T3 A5: correct after repair, repairs applied",
+   "checks": "identities only: three-coefficient chart, Jacobian and Schur cofactors (author's exact script, rerun by the referee)"
+  },
+  {
+   "id": "ch-plateau",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "ch-local",
+    "ch-leads",
+    "ch-crossing",
+    "u-transfer",
+    "v-marks",
+    "v-curvature",
+    "g-marked"
+   ],
+   "statement": "Chain ℤ, every h > 0: Q_d(∞) ~ 𝔠_h 𝖻^{d−1} d^{−2}, 𝔠_h = 8πh 𝔷_0 𝔓_h² / [(1−𝖻) v_h^{3/2} √κ_h] > 0; energy curvature κ_h, 2c_E ≤ κ_h ≤ 1; exact factorisation p_n^*(E) = 4πh 𝔷_E μ_E^m ⟨𝒞_s𝔞_E, 𝒬_E^m 𝔞_E⟩; boundary series truncation C_tr 𝔊_r² 𝖣/√N.",
+   "source": "REPORT27 §5, (7)–(11), (13)",
+   "referee": "REVIEW27 §2, §6; second referee REVIEW27b §(a), (b), (c): CORRECT; accepted statement 2",
+   "checks": "identities (two-lead denominator on a rational 13-site interval); 𝔠_h by independent floating-point quadrature, digits uncertified"
+  },
+  {
+   "id": "ch-marks",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "ch-plateau",
+    "ch-local",
+    "ch-leads",
+    "ch-crossing",
+    "v-marks",
+    "v-curvature",
+    "g-marked",
+    "l-sqrt"
+   ],
+   "statement": "Chain ℤ, every h > 0: under the annealed squared-mark law over n ≥ d divided by Q_d(∞), (E√(d−1), rg/√(v_h(d−1))) → N(0, 1/κ_h) ⊗ Brownian-bridge range (CDF F); fixed end observations have the product extension with end law ν_h. Independence of the cyclic cut sum is not established.",
+   "source": "REPORT27 §5 step ⟨1⟩5, §6",
+   "referee": "REVIEW27 §3 (four obstacles; test-function form); second referee REVIEW27b §(c) and Comparison item 4: CORRECT; accepted statement 3; REVIEW_T3 A9: correct",
+   "checks": "analytic"
+  },
+  {
+   "id": "ch-shear",
+   "group": "K",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "ch-plateau",
+    "ch-local",
+    "ch-leads",
+    "v-bridge",
+    "v-marks"
+   ],
+   "statement": "Chain ℤ, every h > 0, ∣E∣ ≤ 1: common real continuants at both widths; exceptional-angle cost C_5 n^{−11}; relative shear bound ‖T_ji‖R_i/R_j ≤ 3P_*² e^{2D_m}; shallow bound ∣B_z−B_0∣ ≤ 100M²W_m(ε′+√Δ); deep integrated bound 48πh𝔊_r(hM)³(2γ)^{−3} n^{45}(2+n^{12})^6 log(2+n^{12}) η^{−1}e^{−2H_*}.",
+   "source": "REPORT27 §7 steps ⟨1⟩1–⟨1⟩3, (14), (15); §8 item 1",
+   "referee": "REVIEW27 §4 through §7 ⟨1⟩3; second referee REVIEW27b §(d): CORRECT; accepted statement 4; REVIEW_T3 A8: correct after repair, repairs applied (discard cost in (d) is a weighted integral)",
+   "checks": "identities only: rank-one shear derivative, two-lead denominator (author's exact script, rerun by the referee)"
+  },
+  {
+   "id": "ch-profile",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "ch-shear",
+    "ch-plateau",
+    "ch-local",
+    "ch-crossing",
+    "u-riccati",
+    "v-riccati",
+    "g-marked",
+    "l-sqrt",
+    "v-curvature",
+    "v-marks"
+   ],
+   "statement": "Chain ℤ, every fixed h > 0: Abel fraction at η = u h e^{−ξ s_h√d}/2 → F(ξ) for all u, ξ > 0; ordinary fraction → F(ξ), locally uniform in ξ > 0; log(JT_f(d))/(s_h√d) → F^{−1}(f) uniformly on compact subsets of (0,1); s_h = 2√v_h. No error bound; no uniformity in h.",
+   "source": "REPORT27 §7 steps ⟨1⟩4–⟨1⟩5, (16); §8 items 3–4",
+   "referee": "REVIEW27 §4 from §7 ⟨1⟩4, §5; second referee REVIEW27b §(d), (e): CORRECT; accepted statement 4; REVIEW_T3 A6: correct; A7: correct after repair, repairs applied; A10: correct after repair (scope of (a) to (e) after A7, A8), no replacement",
+   "checks": "analytic; finite-distance quadrature (REVIEW27b §(f)) is floating point without certificate and not used"
+  },
+  {
+   "id": "ch-open",
+   "group": "K",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "ch-local",
+    "ch-plateau",
+    "ch-marks",
+    "ch-profile",
+    "ch-crossing",
+    "ch-leads",
+    "ch-shear",
+    "u-obstruction",
+    "q-open"
+   ],
+   "statement": "Open: error bound as a function of distance for the plateau equivalent, the local limit and the profile; certified digits of 𝔠_h; profile on strips of width W ≥ 2 and on the square; independence of the cyclic cut statistic under the pinned auxiliary loop.",
+   "source": "REPORT27 §9, §10",
+   "referee": "REVIEW27 §5, §7; REVIEW27b, statements requiring a lower status",
+   "checks": "none"
+  },
+  {
+   "id": "q-abel",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "a-slab",
+    "a-width"
+   ],
+   "statement": "Open strip of width W ≥ 1, any h, η > 0, any launch row: the Abel rate exists and equals −log max_E λ_W(E,η), λ_W the spectral radius of the Riccati transfer on its compact dissipative state space; 2a_η ≤ r ≤ 2log k₀ (bounds (2)); nondecreasing and concave in η; finite-slab comparison (3). No random symplectic-product theorem is used.",
+   "source": "REPORT21 §3, (1)–(3); summary item 1",
+   "referee": "REVIEW21 §3 steps 1–5: correct (item 1, repair concerns q-rate); part of accepted statement 1",
+   "checks": "exact rational identities on a six-column two-row rectangle (Riccati surface, Gramian, ℑA = (η/h)F), rerun by referee; identities only"
+  },
+  {
+   "id": "q-stationary",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "in-strip",
+    "s-remainder"
+   ],
+   "statement": "Open strip, a.e. real E: the stationary lead law, the recursion and the positive transfer 𝒦_E represent the plateau, and 𝒦_E has norm and spectral radius exactly 1 in every power on essentially bounded Hermitian fields (obstruction to using it for the rate).",
+   "source": "REPORT21 §4, (4)–(6)",
+   "referee": "REVIEW21 §4 steps 1–6: correct; accepted statement 7, first sentence",
+   "checks": "exact identities on a rational rectangle (identities only)"
+  },
+  {
+   "id": "q-confinement",
+   "group": "K",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "in-strip",
+    "q-abel",
+    "s-energy",
+    "s-remainder",
+    "s-rate",
+    "f-cut",
+    "h-certificate",
+    "h-spatial"
+   ],
+   "statement": "Open strip, any h: c_h B_h^{−2d} ≤ Q_{W,d}(∞) ≤ U e^{−βd} after certified block selection (all-disorder; constants for fixed W); at h ≤ 20/237 width-independent β, U; width-independent elementary floor at every h; static and ordinary comparisons (5), (6); crossing bracket (7) and Abel–ordinary comparison (8); r_{W,+} ≤ r^A_{W,0}.",
+   "source": "REPORT21 §5–§6, (7)–(15)",
+   "referee": "REVIEW21 §5 steps 1–6, §6 steps 1–4: correct; accepted statement 2",
+   "checks": "scalar constants recomputed by referee (q = 0.646253374376…, contraction 0.999886167850399…, 17⁴ < e^{16}, y = 7); closed forms"
+  },
+  {
+   "id": "q-lattice",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "q-confinement",
+    "q-abel",
+    "a-bracket",
+    "b-upper",
+    "b-inputs",
+    "b-shell",
+    "b-walk"
+   ],
+   "statement": "At h ≤ 20/237, L ≤ min(a−1, W−a): plateau, window and fraction of the strip against the lattice within 2Ce^{−βL/8}, Ae^{−βL/16}, (A+2C)c_h^{−2}B_h^{4d}e^{−βL/16}, uniformly in T; linear width for tolerance ε; strong-disorder strip bracket (2) within [2000(log ℓ)²+16]/√ℓ of the lattice quantities.",
+   "source": "REPORT21 §7, (16), (17)",
+   "referee": "REVIEW21 §7 steps 1–5: correct; accepted statement 6",
+   "checks": "threshold arithmetic at v ≥ 100 and (1+y)⁴e^{−y/2} ≤ 8⁴ (closed forms)"
+  },
+  {
+   "id": "q-ladder",
+   "group": "K",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "q-rate"
+   ],
+   "statement": "Width two obstructions: a bounded marked trajectory with transfer norm ≥ [(3+√5)/2]^n; two marked modes with gap 2ε²/(√(h²+ε²)+h) and nonvanishing mark on 3m−1 columns; row elimination leaves long links; the two-port identities restated.",
+   "source": "REPORT21 §8, (18)–(20)",
+   "referee": "REVIEW21 §8 steps 1–3: correct; accepted statement 7",
+   "checks": "exact rational check of both ladder eigenvectors and the gap identity at ε = 1/20 (identities only)"
+  },
+  {
+   "id": "q-rate",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "in-strip",
+    "q-abel",
+    "q-confinement",
+    "s-distance",
+    "s-remainder",
+    "s-energy"
+   ],
+   "statement": "Every W ≥ 1, h > 0, launch row: r_W(h) = −log Λ, Λ = max_{abs E ≤ K₀} λ(E), λ(E) the continuous, algebraically simple, only peripheral top eigenvalue of the real quotient transfer; β ≤ r_W ≤ 2log B_h; smoothing/tilting (6)–(8); zero-height Abel limit r^A_{W,0} = r_W, distance limit first.",
+   "source": "REPORT21 §8, §9, §10 steps 2–3, §12, (18)–(26), (29)–(31), (39)–(41)",
+   "referee": "REVIEW21 §8–§9, §12: correct after repair (continuity and simplicity; order of limits); accepted statement 3",
+   "checks": "exact rational joining identity, symplectic area, rank 10 = dim Sp(4,ℝ) of one word; normalizations (identities only)"
+  },
+  {
+   "id": "q-crossing",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "q-rate",
+    "q-confinement",
+    "in-strip"
+   ],
+   "statement": "Fixed W, h: polynomial floor at the exact base Λ, P_box ≥ F_poly (1) with polynomial loss; ordinary fraction → 1 uniformly on log(σT) ≥ d^γ (γ > 1/2) and on log(σT) ≥ 34H_+, H_+ = O(√(d log(d+1))), so log(JT_f) ≤ log h + 34H_+; diagonal width schedule without a rate.",
+   "source": "REPORT21 §10 steps 4–6, §11, §13 steps 4–5, (32)–(38), (44)",
+   "referee": "REVIEW21 §10–§11, §13 step 4: correct; accepted statement 4",
+   "checks": "exponent comparisons recomputed by referee (32768/128 = 256 etc.); closed forms"
+  },
+  {
+   "id": "q-gap",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "q-crossing",
+    "q-rate"
+   ],
+   "statement": "Annealed squared-mark law in the box of radius d²: P(e^{−d^γ} < Δ < e^{−d^α}) → 1 for 0 < α < 1/2 < γ, exceptions smaller than any inverse power of d; scales e^{−32H_+} < Δ < e^{−H_−}, H_− = √(d/(1000 k B_ν log A_d)).",
+   "source": "REPORT21 §13 steps 1–2, 5, (42), (44)",
+   "referee": "REVIEW21 §13 steps 1–2 and 5: correct; accepted statement 5",
+   "checks": "closed forms; two-mode splitting identity by exact algebra (identity only)"
+  },
+  {
+   "id": "q-reduction",
+   "group": "K",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "q-gap",
+    "q-crossing",
+    "q-confinement"
+   ],
+   "statement": "Conditional: if the signed complementary-projection estimate (43) holds for every 0 < α < 1/2 (hypothesis, not proved), then liminf log log(JT_f)/log d ≥ 1/2 for W ≥ 2; example (4×4) showing the linear algebra alone does not give (43).",
+   "source": "REPORT21 §13 step 3 and §15, (43)",
+   "referee": "REVIEW21 §13 step 3: implication correct; (43) NOT PROVED; accepted statement 8",
+   "checks": "4×4 signed complement identity, limit −1/4, exact algebra"
+  },
+  {
+   "id": "q-open",
+   "group": "K",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "q-reduction",
+    "q-crossing",
+    "q-rate",
+    "q-lattice",
+    "q-confinement"
+   ],
+   "statement": "Open: the matching lower crossing exponent for W ≥ 2 (equivalent to convergence of (43) as sufficient); a quantified growing-width time law; monotonicity and the limit of r_W as W → ∞ and its equality with the zero-width lattice Abel rate; the lattice crossing exponents. Author's odds (60%, 35%, 50%, 25%) are subjective.",
+   "source": "REPORT21 §§15–16",
+   "referee": "REVIEW21 verdict row 7: NOT PROVED; accepted statement 8, last sentence",
+   "checks": "none"
+  },
+  {
+   "id": "tp-current",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "q-rate",
+    "q-gap",
+    "q-crossing"
+   ],
+   "statement": "Open strip, W ≥ 2, ports in distinct columns: the current c(E) of the two-dimensional off-port solution plane is independent of basis, cut and port potentials, c(E) = abs(g_E)/√det N_E; abs(u_j(o)u_j(x))Δ_j ≤ c(E_j) ≤ h‖(u_j(i),u_j(i+1))‖ at every cut; under the annealed squared-mark law e^{−33H_+} ≤ c(E_j) ≤ h e^{−2H_−} except e_d^+ + e_d^− → 0; width schedule has no rate.",
+   "source": "REPORT33 §3 (2), §9 D, summary item 1, (1)",
+   "referee": "REVIEW33 verdict row 1 and §(a), §(f): correct; accepted statement 1",
+   "checks": "finite identities (check33.py, check_abel.py); do not test an asymptotic assertion"
+  },
+  {
+   "id": "tp-abel",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "tp-current",
+    "q-rate",
+    "q-abel",
+    "a-slab"
+   ],
+   "statement": "Conditional on the off-port environment: Abel site density π w_z c_z²/√(c_z² + η²), static density π w_E c(E), weights in [0, M²]; formula (16); density ≤ π M² h² e^{−2H}/η if the smaller singular value of the complex plane at a cut is ≤ e^{−H}; frozen comparison between (1−e_d^+)/√(1+η² e^{66H_+}) and e_d^− + h e^{−2H_−}/η.",
+   "source": "REPORT33 §4 steps 1, 2, 4, §8 step 1, (2)–(4), (16)",
+   "referee": "REVIEW33 verdict row 2 and §(b): correct; accepted statement 2",
+   "checks": "finite identities (check33.py, check_abel.py: 2×5, 3×4, 2×3 patches); do not test an asymptotic assertion"
+  },
+  {
+   "id": "tp-ladder",
+   "group": "K",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "tp-current"
+   ],
+   "statement": "Two-column open ladder, ports at opposite corners, deleted potentials 1 and −1, E = 0: g_z = 2h²z/(1−z²), c(0) = 0, c_{iη} > 0; for each h, η > 0 and finite C, c_{iη} > C c(0) on a set of positive Gaussian probability; no configuration-independent pointwise comparison; the example leaves averaged, squared-mark-normalised and large-distance comparisons undecided.",
+   "source": "REPORT33 §4 step 3",
+   "referee": "REVIEW33 verdict row 2 and §(b) step 3: correct; accepted statement 3",
+   "checks": "exact Schur calculation; symbolic 2×2 check by the referee (finite identity)"
+  },
+  {
+   "id": "tp-shear",
+   "group": "K",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "q-rate"
+   ],
+   "statement": "Real quotient path law of q-rate, m ≥ k_s, any block position, starting flag, abs(E) ≤ K_0: balanced shear derivative norm e^{Σ_m−Σ_i−Σ_j}; P{‖Y‖ ≤ L, Σ_m−Σ_i−Σ_j ≥ 2H−B} ≤ 2^{b_g} B_{s,2} R_s D_c^{k_s} L e^{B−2H}; cap on the real quotient matrix, not on samples at complex width.",
+   "source": "REPORT33 §5, (5)",
+   "referee": "REVIEW33 verdict row 3 and §(c): correct; accepted statement 4",
+   "checks": "exact rational check of shear derivatives 21/5 and 21 (finite identity)"
+  },
+  {
+   "id": "tp-bridge",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "q-rate",
+    "tp-shear"
+   ],
+   "statement": "Auxiliary real quotient walk, fixed W, h, E in the band: k-block split of mass δ, ‖P_{it}^m‖ ≤ D(t)^m, δ𝔞²/(3k) ≤ v(E) ≤ 2/(k r_c²); local limit with explicit error for the triangular window and in essential supremum for the density; triangular pin gives the Brownian bridge, range law F; no physical mark, join or port weight.",
+   "source": "REPORT33 §6 steps 1–6, (6)–(10)",
+   "referee": "REVIEW33 verdict row 4 and §(d): correct; accepted statement 5",
+   "checks": "none relevant (no check of this node's constants)"
+  },
+  {
+   "id": "tp-energy",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "q-rate",
+    "q-crossing",
+    "q-gap",
+    "tp-bridge"
+   ],
+   "statement": "Fixed W ≥ 2, h: λ(E) is real analytic, even, nonconstant (λ(K_0+2) ≤ q_0 < Λ/2); finitely many maximisers in the band, in sign pairs (possibly 0), equal tilt variance within a pair; boxed annealed squared-mark law: P(E_j in closed I) ≤ [2K_0Whπ a_*² C_3/((1−Λ)F_poly)](max_I λ)^{d−1}, high-energy allowance; concentration near the maximisers; no comparison between distinct absolute maximisers.",
+   "source": "REPORT33 §6 step 7",
+   "referee": "REVIEW33 verdict row 4 and §(d) last part: correct; accepted statement 6",
+   "checks": "none"
+  },
+  {
+   "id": "tp-criteria",
+   "group": "K",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "tp-current",
+    "tp-abel",
+    "q-crossing",
+    "q-confinement",
+    "ch-profile",
+    "l-sqrt"
+   ],
+   "statement": "Cell statistic M_d(b): identity (12); hypothesis (13) (NOT PROVED) or the Abel-excess hypothesis (NOT PROVED) implies log(JT_f(d)) ≥ H_− eventually with a finite test (Abel: [e(e_d+2e^{−H_−}+Ex_d)+f_1(S_*)]/(1−f_2) < f at distances passing the finite tests of tp-current (c), f_2<1); hypothesis (14) at a proposed scale s > 0 (NOT PROVED, s part of the hypothesis) implies profile F(ξ) and log(JT_f(d))/(s√d) → F^{−1}(f); two-energy integral (15a), (15b) tests either with error ≤ 1/d.",
+   "source": "REPORT33 §7, (11)–(15b)",
+   "referee": "REVIEW33 verdict row 5 and §(e): correct as conditional implications; accepted statement 7; REVIEW_T4 T1: correct, Abel finite test restored to the statement; T4: correct; repair applied",
+   "checks": "exact rational identities for the triangular representation of 1/(1+t²) and the absolute-weight majorant; do not test (13) or (14)"
+  },
+  {
+   "id": "tp-open",
+   "group": "K",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "tp-current",
+    "tp-abel",
+    "tp-ladder",
+    "tp-shear",
+    "tp-bridge",
+    "tp-energy",
+    "tp-criteria",
+    "q-crossing",
+    "q-ladder",
+    "q-reduction",
+    "ch-shear",
+    "ch-profile",
+    "v-curvature"
+   ],
+   "statement": "Open: hypotheses (13), (14) and the Abel excess; the comparison of real and absorptive quantities of ch-shear on the strip; lower crossing bound and logarithm for W ≥ 2; which maximising energy carries the scale; a quantified width schedule; factor 2 in s_h = 2√v_h versus the auxiliary bridge; the author's labelled proposals (odds 65%, 50%, 35%).",
+   "source": "REPORT33 §9, §10",
+   "referee": "REVIEW33 verdict table, §(f), §(g)",
+   "checks": "none"
+  },
+  {
+   "id": "cf-band",
+   "group": "K",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "ch-shear",
+    "ch-local",
+    "v-bridge",
+    "v-marks",
+    "ch-leads",
+    "ch-profile",
+    "ch-marks",
+    "ch-crossing",
+    "ch-plateau"
+   ],
+   "statement": "Chain ℤ, fixed h > 0, deterministic ∣E∣ ≤ 1, n ≥ 19, 0 < ε < 1/10: the shallow and deep comparisons of ch-shear hold below 2ℋ_− = log(1/η) − 200 log(n+2) − log(A_−/ε²) and above 2ℋ_+ = log(1/η) + (237/2) log n + log log n + log(A_+/ε), with A_−, A_+ explicit; the discard 3M²𝔊_r n^{−5} is a weighted Abel integral; the intervening band carries the bare open integral; no leading correction and no distance for absolute error 0.05.",
+   "source": "REPORT32 §3.1, (1), (2), steps ⟨1⟩1–⟨1⟩4",
+   "referee": "REVIEW32 item 1: CORRECT; accepted statement 1; audit steps ⟨1⟩1–⟨1⟩4",
+   "checks": "analytic; powers 45+6·12+3/2 = 237/2 checked by the referee"
+  },
+  {
+   "id": "cf-leads",
+   "group": "K",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "ch-leads"
+   ],
+   "statement": "Chain ℤ, h > 0, deterministic ∣E∣ ≤ 1, 0 < η < 1, N = 1 + ⌈2 log(1/η)/∣log q∣⌉: P(∣β(E+iη) − β(E)∣ > (4+2h²)η^{1/8}) ≤ 4υ_h η^{1/16} + 2𝒞_col η^{15/16} + 2MN η^{1/4} for one coupled half-line lead.",
+   "source": "REPORT32 §3.2, (4), steps ⟨1⟩1–⟨1⟩2",
+   "referee": "REVIEW32 item 2: CORRECT; accepted statement 2",
+   "checks": "analytic"
+  },
+  {
+   "id": "cf-boundary",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "v-riccati",
+    "ch-leads",
+    "v-bridge",
+    "v-curvature",
+    "ch-local"
+   ],
+   "statement": "Chain ℤ, h > 0, deterministic E, d ≥ 1: the logarithmic Riccati transfer (update, survival 1 − e^{−2y}, terminal with Voigt factor) represents the Abel population at η > 0 and the plateau at zero width; at the upper boundary the one-step limit is the weighted real Möbius action on the upper half-plane, with positive eigenfunction 𝒫g_ℝ at eigenvalue μ_E and the finite part (10) of its linear asymptote.",
+   "source": "REPORT32 §3.3 steps ⟨1⟩1–⟨1⟩4, (5)–(10)",
+   "referee": "REVIEW32 item 3, first row: CORRECT; accepted statement 3",
+   "checks": "analytic; the referee's symbolic checks are not described"
+  },
+  {
+   "id": "cf-shift",
+   "group": "K",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "ch-profile",
+    "v-curvature"
+   ],
+   "statement": "Conjecture (the author's, subjective odds 70%; the referee assigns none): the first correction to the Abel fraction profile at width ½h e^{−ξ s_h√d} is a constant shift b_h/(s_h√d), b_h = log 2 + 2δ_h, in the argument of F; three estimates are missing (lower killed boundary function, upper matching, first-order two-boundary coefficient).",
+   "source": "REPORT32 §3.3 step ⟨1⟩5, (11), summary item 3, §6",
+   "referee": "REVIEW32 item 3, second row: NOT PROVED",
+   "checks": "none"
+  },
+  {
+   "id": "cr-discard",
+   "group": "K",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "ch-local",
+    "ch-shear",
+    "ch-plateau",
+    "ch-profile"
+   ],
+   "statement": "Full-line chain, h > 0, ∣E∣ ≤ 1, n ≥ 19, any initial angle: P(W_{n−1} ≤ n^{−5}) ≥ 1 − 10 C_b log n/√(n−1), so the first discarded event of ch-shear (d) has probability near one; the two discards weigh at most 3M²𝔊_r n^{−5} before πhμ_E^{n−1}; the intervening band of ch-profile (a) has the open upper coefficient 4πhM²𝔷_0 c_∞ B_op².",
+   "source": "REPORT34 §3.1 step ⟨1⟩1, §3.4 step ⟨1⟩1, summary item 1",
+   "referee": "REVIEW34 §1, verdict row 1 CORRECT; agrees with REVIEW_T3 A8 and A7; REVIEW_T5a R5: correct after repair, step ⟨1⟩5 replaced (factor 𝔊_r), no change of statement",
+   "checks": "analytic"
+  },
+  {
+   "id": "cr-abel",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cr-discard",
+    "ch-leads",
+    "ch-crossing",
+    "ch-local",
+    "ch-plateau",
+    "ch-shear",
+    "v-bridge",
+    "v-pinned",
+    "v-curvature",
+    "u-transfer",
+    "v-marks",
+    "s-remainder",
+    "g-marked",
+    "l-sqrt"
+   ],
+   "statement": "Full-line chain, h > 0, 0<p<P<∞, L_d=(d−1)^{1/10000}, d ≥ d_1 = 2+⌈ℍ^{10^12}⌉+d_0(h,1/2) (ℍ of (A)): ∣d²Q_d(∞)/(𝔠_h𝖻^{d−1}) − 1∣ ≤ L_d^{−1/2}; sup over ξ∈[p,P] of ∣Q^A_d((h/2)e^{−ξs_h√d})/Q_d(∞) − F(ξ)∣ ≤ L_d^{−1/2}; shear bracket (7) with Δ_d; fixed width multiplier u.",
+   "source": "REPORT34 §3.1–§3.5, (A), (1)–(7), summary item 2",
+   "referee": "REVIEW34 §2.1–§2.5, verdict row 2 CORRECT",
+   "checks": "analytic; floating-point fractions at d = 1000 contradict nothing (onset far beyond)"
+  },
+  {
+   "id": "cr-ordinary",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cr-abel",
+    "ch-crossing",
+    "ch-local",
+    "u-riccati",
+    "l-sqrt"
+   ],
+   "statement": "Same chain, d ≥ d_1(h,p/2,2P), N=⌊log L_d/(8 log 3)⌋: ∣f_d(e^{ξs_h√d}/J) − F(ξ)∣ ≤ 100 N^{−1/4} uniformly on [p,P]; for fractions in [f_0,f_1]⊂(0,1): ∣log(JT_f(d))/(s_h√d) − F^{−1}(f)∣ ≤ 100 N^{−1/4}/q_{p,P}, q_{p,P} explicit (Q); rate of order (log d)^{−1/4}; positivity only.",
+   "source": "REPORT34 §3.6, (Q), summary item 3",
+   "referee": "REVIEW34 §3, verdict row 3 CORRECT",
+   "checks": "analytic"
+  },
+  {
+   "id": "cr-uniform",
+   "group": "K",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cr-abel",
+    "cr-ordinary",
+    "v-bridge",
+    "ch-crossing",
+    "ch-leads",
+    "ch-local",
+    "ch-shear",
+    "ch-plateau",
+    "u-transfer",
+    "v-curvature"
+   ],
+   "statement": "cr-abel and cr-ordinary hold locally uniformly in h on positive compacts (common onset D_comp; (d) at fixed u beyond max{D_comp, 1+(2∣log u∣/(p s_−))²}); degeneration: at 𝖪=1, h^{70000} log 𝖣 → 10^{600}(6400∫_0^∞x^{34}e^{−((x−1)_+)²/2}dx)^{2000} as h↓0, a_*^{−1}=10^{20}(hM)^{−6}exp[3(1+200h)²] for large h; at the cutoff of ch-crossing log log 𝖣 ~ 6000𝖪², 𝖪 ~ 2^{17}h(1+h)γ_♭^{−4}.",
+   "source": "REPORT34 §3.7, (8), summary item 4",
+   "referee": "REVIEW34 §4, verdict row 4 CORRECT; REVIEW_T5a R2: correct after repair, statement (a) replaced; R4: correct (parts (b), (c))",
+   "checks": "analytic"
+  },
+  {
+   "id": "cr-scale",
+   "group": "K",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "v-curvature",
+    "g-clt",
+    "g-path"
+   ],
+   "statement": "At h = 1000/2309: 0.4281320 < v_h < 0.4281340 and 1.308636 < s_h < 1.308644 (v_h=(log Λ)″(0), s_h=2√v_h); rounding of s_h to six digits is 1.30864.",
+   "source": "REPORT34 §3.8, (9)–(11), §4",
+   "referee": "REVIEW34 §5, verdict row 5 CORRECT, eligible for checked",
+   "checks": "author's Arb interval certificate (certify.py, exact rational bisection and stencil) and referee's independent six-index complex-Cauchy computation (independent.py), both reproduce the intervals"
+  },
+  {
+   "id": "cr-conditional",
+   "group": "K",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "cr-abel",
+    "u-riccati"
+   ],
+   "statement": "Criterion: IF (O) ∣Q_d(t′)/Q_d(∞) − f_d(t′)∣ ≤ K_0 d^{−β} on Td^{−2} ≤ t′ ≤ Td², ξ∈[p,P], THEN for d ≥ d_1(h,p/2,2P) and the onset of (O) the ordinary error is at most L_d^{−1/2} + 3K_0 d^{−β} + 100 d^{−4}. (O) IS NOT PROVED.",
+   "source": "REPORT34 §3.9, (O), summary item 6",
+   "referee": "REVIEW34 §6, verdict row 6 CORRECT as an implication",
+   "checks": "analytic"
+  },
+  {
+   "id": "cr-open",
+   "group": "K",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "cr-abel",
+    "cr-ordinary",
+    "cr-conditional",
+    "cr-uniform"
+   ],
+   "statement": "Open: the leading finite-distance correction (the two thresholds bound a band, no signed log or order-one term; conjecture, author's subjective odds 60%); the hypothesis (O); unconditional power rate for ordinary windows (65%); uniformity as h↓0 (45%); an onset of practical size (computed fractions at d = 1000 contradict nothing).",
+   "source": "REPORT34 summary item 7, §5, §6",
+   "referee": "REVIEW34 verdict row 7 NOT PROVED; §6",
    "checks": "none"
   },
   {
@@ -2297,7 +3764,7 @@
     "h-spatial",
     "h-certificate"
    ],
-   "statement": "For σ>0 the ordinary-window limit is the atomic plateau Ψ(ϱ)=E Σ_λ P_λ ϱ P_λ (rank-one atoms): CP, trace-nonincreasing, entanglement breaking; a channel limit in trace norm iff the spectrum is a.s. pure point (true for σ/J ≥ 11.85). Choi operator 0≤C≤I; expected absolute four-products ≤ min(1, √U e^{−θn/4}) (expected sum, repaired). Then antidegradable, not degradable, countable Kraus rank, no HS fixed point; bounded fixed observables are scalars at σ/J ≥ 11.85.",
+   "statement": "For σ>0 the ordinary-window limit is the atomic plateau Ψ(ϱ)=E Σ_λ P_λ ϱ P_λ (rank-one atoms): CP, trace-nonincreasing, entanglement breaking; a channel limit in trace norm iff the spectrum is a.s. pure point (true for σ/J ≥ 11.85). Choi operator 0≤C≤I; expected absolute four-products ≤ min(1, √U e^{−θn/4}) (expected sum, repaired). For J,σ>0 and a.s. pure point spectrum: antidegradable, not degradable, countable Kraus rank, no HS fixed point; bounded fixed observables are scalars at σ/J ≥ 11.85.",
    "source": "REPORT17 §2, §3 steps ⟨1⟩1–9, (1), (2)",
    "referee": "REVIEW17 summary item 4: correct after repair (expected sum); accepted statements 1 and 2",
    "checks": "exact enclosures of the h-certificate contraction constants .999663395954, .999748439283, .999886167850 (constants only)"
@@ -2371,7 +3838,7 @@
     "d-hopping",
     "d-structure"
    ],
-   "statement": "For a local map D=q·id+local part (W_a with q=√π/(2a), or V_{b,c} with q=0): ‖D‖_◇ = \\|q\\|+max_μ ∫‖G(μ)^{1/2}C(k)G(μ)^{1/2}‖_1 d²k/(2π)², ≤26 atoms, 5×5 Gram matrices; finite n×n torus value d_n (n≥8) within 10B_C/n²+20πB_C/n+2√5B_C√(20π/n) of it; extremising lattice tests; unassisted optimum within 4B_C/√n of \\|q\\|+s_n; finite test for strict reference advantage.",
+   "statement": "For a local map D=q·id+local part (W_a with q=√π/(2a), or V_{b,c} with q=0): ‖D‖_◇ = \\|q\\|+max_μ ∫‖G(μ)^{1/2}C(k)G(μ)^{1/2}‖_1 d²k/(2π)², ≤26 atoms, 5×5 Gram matrices; finite n×n torus value δ_n (n≥8) within 10β_C/n²+20πβ_C/n+2√5β_C√(20π/n) of it; extremising lattice tests; unassisted optimum within 4β_C/√n of \\|q\\|+s_n; finite test for strict reference advantage.",
    "source": "REPORT17 §7 steps ⟨1⟩1–5, (15)–(18); §9 item 3",
    "referee": "REVIEW17 summary item 3: correct; §5 steps 7.1–7.5; accepted statement 6",
    "checks": "exact Gaussian-rational checks of the norm reduction (value 2 at id−Δ) and of 16 Fourier blocks on a 4×4 torus (formulas, not inequalities)"
@@ -2411,12 +3878,816 @@
    "kind": "obstruction",
    "status": "accepted",
    "deps": [
-    "d-structure"
+    "d-structure",
+    "d-plateau"
    ],
    "statement": "On the clean lattice (σ=0<J) the window averages have matrix-element limit 0 on every trace-class input while traces of states stay one, so there is no trace-norm limit on any state; at J=0<σ the plateau is Δ, at J=σ=0 the identity; the first-order coefficient of a trace-preserving expansion about a trace-preserving map (o(h) remainder) is trace-annihilating, hence not a channel (e.g. (√π/2)Σ_e S_e).",
    "source": "REPORT17 §3 step ⟨1⟩3, §10; summary items 5, 7",
    "referee": "REVIEW17 summary item 5: correct; §6 item 5; accepted statement 7",
    "checks": "none (analytic)"
+  },
+  {
+   "id": "j-definitions",
+   "group": "H",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "in-coding"
+   ],
+   "statement": "Capacities of a channel from ℓ²(S) to a separable output, nats per use: I(R:B) as relative entropy, I_c = −H(R\\|B); Q, C, C_E are sup over blocks of finite-output quantities (truncation with a flag); EB ⇒ Q=0, C=χ*; antidegradable ⇒ Q=0; continuity f_m(z)=2z log m+g(z) (Winter), u_n(β)=2β log 2n+2g(β) (Shirokov).",
+   "source": "REPORT23 §2; REVIEW23 §1 ⟨1⟩1–⟨1⟩3",
+   "referee": "REVIEW23 §1: the repair for item 2 (correct after repair); literature cited as inspected",
+   "checks": "none (convention and reduction)"
+  },
+  {
+   "id": "j-zero",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "j-definitions"
+   ],
+   "statement": "At J=0: Q=P_priv=L_n(q), C=log n, C_E=log n+L_n(q), q=e^{−σ²t²} (instant) or √π erf(s)/(2s) (window); degradable; positive for n>1 at finite time; L_n(q)=(n−1)q²/2 up to 2[(n−1)³+n−1]q³/(3n); zero for n=1.",
+   "source": "REPORT23 §1 item 1, §3 A ⟨1⟩1–⟨1⟩4, §4 item 1",
+   "referee": "REVIEW23 summary item 1: correct; §2 A; accepted statement 1",
+   "checks": "exact cyclic phase-Kraus check at n=1..4, q∈{0,½,⅔,1}; normalisation at q=1, 0"
+  },
+  {
+   "id": "j-small",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "j-zero",
+    "d-hopping",
+    "d-memory"
+   ],
+   "statement": "Fixed b=σ²t², a=J\\|t\\|: polar one-hop isometry within 16a²; information errors f_n(min(1,16a²)); first variations (B4), zero for the uniform code and site ensemble; degrading channel within 1000a²e^{2b} for \\|a\\|≤e^{−b}/8; Q enclosed by (B5) and (B6) with error O(a²(1+\\|log\\|a\\|\\|)).",
+   "source": "REPORT23 §1 item 2, §3 B ⟨1⟩1–⟨1⟩5, (B1)–(B6)",
+   "referee": "REVIEW23 summary item 2: correct after repair; §2 B; accepted statement 2",
+   "checks": "exact formal degrading derivative on a 3×3 patch (algebra, no quadrature); 64+16K₁+3K₁² ≤ 384/q²"
+  },
+  {
+   "id": "j-late",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "h-certificate",
+    "h-spatial",
+    "p-window",
+    "p-gap-measure",
+    "p-rate",
+    "d-windows",
+    "d-structure"
+   ],
+   "statement": "Plane, 0<h≤1/11.85, fixed finite S: Q ≤ min{log n, u_n(b_S)+2f_N(min(1,n²N²Z/2))}, Z=Y_N (instant) or G_N (window); rates O(s^{−δ/2}), O((1+log 2s)^{11}/s), δ=1/[16(100·32⁷+10)]; no positive floor, no inverse-log equivalent; finite-box off-level bound at all h>0; plateau Q=0.",
+   "source": "REPORT23 §1 item 3, §3 C ⟨1⟩1–⟨1⟩5, (C1)–(C4)",
+   "referee": "REVIEW23 summary item 3: correct; §3 capacity convergence; accepted statement 3",
+   "checks": "none (analytic); no numerical evaluation of (C1)–(C4)"
+  },
+  {
+   "id": "j-box",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "j-late",
+    "d-structure",
+    "in-coding"
+   ],
+   "statement": "Fixed finite connected open square box of N≥2 sites, any J,σ>0: instant and window antidegradable on every subcode (Q=0) once σ\\|t\\| or σT ≥ [N²B_N/((1−η)μc_N)]^{1/η}, η=δ/2, B_N from (C5); unnormalised Choi convention; box-dependent time.",
+   "source": "REPORT23 §1 item 4 (first part), §3 C continued ⟨1⟩1–⟨1⟩5, (C5), (C6)",
+   "referee": "REVIEW23 summary item 4: correct; §3 finite square; accepted statement 4, first part",
+   "checks": "exact rational checks on a 2×2 square: partial-trace range rank 100, cubic Gram matrix rank 20"
+  },
+  {
+   "id": "j-row",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-hopping"
+   ],
+   "statement": "On Z², any J,σ>0, S ⊇ two sites: a distant output row projection (distance L from the launches) leaves a conditional state within 2e_L ≤ 1/5 of a maximally entangled state, overlap >1/2; so no finite instant or ordinary window is entanglement breaking. Column error (C7) E_L=e^{2a}[a²e^{a²}+s√(2a+2)]/√(L+1).",
+   "source": "REPORT23 §1 item 4 (second part), §3 C continued ⟨1⟩1–⟨1⟩3, (C7)",
+   "referee": "REVIEW23 summary item 4: correct; §3 distant output row; accepted statement 4, second part",
+   "checks": "interleaving counts through length 9 against a walk recursion; simplex moments (exact rational)"
+  },
+  {
+   "id": "j-plateau",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "d-structure",
+    "d-plateau"
+   ],
+   "statement": "Plateau, 0<h≤2^{−64}, p=√πh/2: C = log n − pk̄(1−log p) − (p/n)Σ_{y∉S}k_y log k_y + o(h), C_E = C + pk̄ log 2 + o(h), k̄=2\\|E(S)\\|/n; uniform site ensemble and maximally mixed input attain them to o(h); explicit errors (D2)–(D4) with D(h).",
+   "source": "REPORT23 §1 item 5, §3 D ⟨1⟩1–⟨1⟩5, (D1)–(D4), §4 item 2",
+   "referee": "REVIEW23 summary item 5: correct; §4; accepted statement 5",
+   "checks": "independent pinching Kraus lists on five square-patch codes; closed-form bond check; block ranks on a 5×5 box"
+  },
+  {
+   "id": "j-discrimination",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-structure",
+    "d-plateau",
+    "h-spatial",
+    "h-certificate"
+   ],
+   "statement": "Plateau launches i≠j, equal priors: p_err=½−¼‖Ω_i−Ω_j‖₁; \\|p_err−½Σ_y min(W_{yi},W_{yj})\\|≤D(h)/2; ½Π_ij ≤ p_err ≤ p_pos ≤ p_err+D(h); p_err ≤ P_R(∞) if ‖i−j‖_∞>2R; coefficient of p: 1 (bond), ½ (axial distance 2), 1 (diagonal distance 2), 0 beyond.",
+   "source": "REPORT23 §1 item 6, §3 E ⟨1⟩1–⟨1⟩2, (E1), (E2)",
+   "referee": "REVIEW23 summary item 6: correct; §5; accepted statement 6",
+   "checks": "independent Kraus lists on five square-patch codes; deterministic exact populations on a 5×5 box"
+  },
+  {
+   "id": "j-scope",
+   "group": "H",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "j-zero",
+    "j-small",
+    "j-late",
+    "j-box",
+    "j-row",
+    "d-structure"
+   ],
+   "statement": "What does not follow: zero-hopping plateau returns with probability one yet Q=0; late-time bounds exclude a positive floor and an inverse-log equivalent; proximity (≤2q) to the entanglement-breaking Δ gives no terminal zero interval (Q>0 at every finite time); fixed-b perturbation (factor e^{2b}); no capacity without trace preservation; entanglement without capacity.",
+   "source": "REPORT23 §5 (only the parts the referee confirms)",
+   "referee": "REVIEW23 §2 B, §3 (⟨1⟩5 items), accepted statements 1–4",
+   "checks": "none beyond the nodes cited"
+  },
+  {
+   "id": "j-open",
+   "group": "H",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "j-late",
+    "j-box",
+    "j-row",
+    "j-plateau",
+    "j-discrimination"
+   ],
+   "statement": "Unresolved: sharp time law, sign of Q and finite-time antidegradability at large finite times on the plane; first nonzero discrimination error beyond graph distance two; eventual EB on a finite box (report only). Conjecture 1 (author's subjective 45%): eventual antidegradability of an interior nearest-neighbour pair; Conjecture 2 (author's subjective 70%): site ensemble optimal to o(h²).",
+   "source": "REPORT23 §5 last item, §6",
+   "referee": "not refereed (the open items of statement 4 and §5 ⟨1⟩2 are confirmed as open; the conjectures are not examined)",
+   "checks": "none"
+  },
+  {
+   "id": "qc-row",
+   "group": "H",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "d-hopping"
+   ],
+   "statement": "Distant row, L steps from the launches: the Choi off-diagonal block is rank one up to trace-norm error k_L=2m_L+e_L² ≤ C_row/L; normalised block in [(1−k_L)/(1+k_L),1]; relative deficit ≤ 2C_row/L; column bounds e_L, m_L.",
+   "source": "REPORT26 §3, (1)–(3), summary item 1",
+   "referee": "REVIEW26 summary item 1: correct; lines 23–42; accepted statement 1",
+   "checks": "exact beta moments and branching counts (rational arithmetic)"
+  },
+  {
+   "id": "qc-distillable",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qc-row",
+    "in-assisted"
+   ],
+   "statement": "With L=⌈65536(1+a²+s²+l_0+2a)⌉, ⟨w,ω^{T_R}w⟩ ≤ −15/32; Choi state distillable; Q_↔ ≥ 𝗉_*(1−e_L)² y_*, y_*=log2−H_2(1/32)−(log3)/32. Two-way assisted only; nothing for unassisted Q.",
+   "source": "REPORT26 §4, (4)–(6), summary item 2",
+   "referee": "REVIEW26 item 2: correct after repair; lines 44–53; statement 2",
+   "checks": "partial-transpose identity and Bell-diagonal entropy, exact"
+  },
+  {
+   "id": "qc-conditioned",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qc-row",
+    "qc-distillable",
+    "qc-reduction",
+    "qc-upper",
+    "j-definitions"
+   ],
+   "statement": "Normalised success channels of a nearest-neighbour bond (row, half-plane) have I_c(I/2) ≥ y_*, y_16, success effect < 1/2; erasure completions antidegradable by explicit broadcast (Q=P_priv=0 for the completion only). Auxiliary channels; sign of Q of the original open.",
+   "source": "REPORT26 §4 steps 4–6, summary item 2",
+   "referee": "REVIEW26 item 2: correct after repair; lines 54–67; statement 3",
+   "checks": "erasure broadcast marginals, exact algebra"
+  },
+  {
+   "id": "qc-vacuum",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qc-row",
+    "d-memory"
+   ],
+   "statement": "Instant, J,σ>0, 2 ≤ \\|S\\| < ∞: every antidegrader in the full field dilation sends the vacuum projector outside S and K_t*K_t ≤ N_s*(I−1_S). False for one input site.",
+   "source": "REPORT26 §5, (7),(8), summary item 3",
+   "referee": "REVIEW26 item 3: correct after repair; lines 69–79; statement 4",
+   "checks": "one-site counterexample; slice constraint"
+  },
+  {
+   "id": "qc-reduction",
+   "group": "H",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "qc-vacuum",
+    "d-hopping",
+    "d-structure",
+    "h-spatial",
+    "j-box"
+   ],
+   "statement": "At 0<h≤1/11.85 eventual antidegradability ⇔ finite-compression inequality (9) for some integer s_0≥1 (plateau margin ≥ 0); tail-Schur gluing (13) is sufficient. A criterion: neither is proved to hold.",
+   "source": "REPORT26 §6 and §8, (9),(13), summary item 4",
+   "referee": "REVIEW26 item 4 and §8: correct; lines 81–101, 125–133; statement 5",
+   "checks": "support-function reduction, Choi reconstruction"
+  },
+  {
+   "id": "qc-upper",
+   "group": "H",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "j-definitions",
+    "j-late",
+    "h-certificate",
+    "h-spatial",
+    "p-window",
+    "p-gap-measure",
+    "p-rate",
+    "d-windows",
+    "d-structure",
+    "in-assisted"
+   ],
+   "statement": "For 0<h≤1/11.85, max(Q,P_priv,Q_↔) ≤ log(1+n²d_s/2); α=1/(4A_*+10), A_*=100·32⁷; O(𝔟(s)^19 s^{−α}) instants, O(𝔟(s)^{11/2}/s) windows, 𝔟(s)=1+log 2s. Improves j-late.",
+   "source": "REPORT26 §7, (10)–(12), summary item 5",
+   "referee": "REVIEW26 item 5: correct; lines 103–123; statement 6",
+   "checks": "constant inequalities, rational arithmetic"
+  },
+  {
+   "id": "qc-mixed",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qc-upper",
+    "qc-reduction",
+    "j-definitions",
+    "d-plateau",
+    "j-plateau",
+    "d-structure",
+    "j-late"
+   ],
+   "statement": "For 0<h≤2^{−512}, s≥2, bond input ω ≥ (r/2)(E_ii+E_jj), r>0: one-use I_c(N_s,ω) ≤ −rhℓ/8 < 0 for s ≥ s_mix(r) (explicit, diverges as r→0). Input-dependent; nothing for regularised capacity.",
+   "source": "REPORT26 §8, (14), summary item 6",
+   "referee": "REVIEW26 item 6: correct; lines 135–160; statement 7",
+   "checks": "plateau model blocks, exact algebra"
+  },
+  {
+   "id": "qc-open",
+   "group": "H",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "qc-row",
+    "qc-distillable",
+    "qc-conditioned",
+    "qc-vacuum",
+    "qc-reduction",
+    "qc-upper",
+    "qc-mixed"
+   ],
+   "statement": "Open: sign of unassisted Q and P_priv at large finite times on the plane (also for a bond), and eventual antidegradability; four items and two conjectures with the author's subjective odds, not refereed.",
+   "source": "REPORT26 summary first paragraph, §§10–11",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
+   "id": "qa-rectangle",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-remainder",
+    "j-box",
+    "j-late",
+    "h-spatial",
+    "d-structure",
+    "d-windows",
+    "qc-reduction",
+    "qc-vacuum",
+    "j-definitions"
+   ],
+   "statement": "Plane bond channel after rectangle-plus-flag compression Z_m is antidegradable with Q=0 for s ≥ s_m of (2) (0<h≤2^-64, instants and ordinary windows); the plateau lies in the relative Hilbert–Schmidt interior of the free-reference two-extendible face, radius r_m=μc_N/16, dimensions (2N−1)²−1 and (2N−1)²−4; auxiliary channel, not the plane.",
+   "source": "REPORT29 §3 A, summary item 1",
+   "referee": "REVIEW29 item 2: correct; §2 (lines 26–73); accepted statement 1",
+   "checks": "term-by-term check of the constants A_*, δ_J, e_J, B_1, C_h, s_m; register constants by exact script"
+  },
+  {
+   "id": "qa-tests",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qa-rectangle",
+    "d-structure",
+    "d-windows",
+    "qc-reduction",
+    "d-four-site"
+   ],
+   "statement": "Every fixed bounded self-adjoint whole-plane test passes for s large enough (0<h≤2^-64, both time laws); a violation at times tending to infinity needs rectangle indices tending to infinity; weak-* limits of lifted contractions have scalar compressions to the allowed support. Not operator-norm uniform; does not decide antidegradability.",
+   "source": "REPORT29 §3 G, summary item 2",
+   "referee": "REVIEW29 item 3: correct; §3 (lines 75–107); accepted statement 2",
+   "checks": "re-derivation of G.1–G.5; no computation"
+  },
+  {
+   "id": "qa-rank-one",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qa-rectangle",
+    "qa-tests",
+    "qa-neighbourhood",
+    "d-plateau",
+    "d-four-site",
+    "qc-row",
+    "qc-reduction"
+   ],
+   "statement": "For 0<h≤2^-512 and s ≥ s_rk of (1), no positive rank-one witness (including time-dependent vectors) violates the antidegradability test; exact support functions on a named receiver (rectangle: 𝖡_m, Γ_{s,m}, s_m; plane: 𝖡, Γ_s, s_∞; exterior Schmidt (1+λ)/2, core–row formula (2)), signed-sector and row restrictions, z_c+2y ≤ 1. Rank-one tests alone do not decide the finite tests of qc-reduction (the report's (9) is REPORT26 (9)). Proof does not use qc-mixed.",
+   "source": "REPORT29 §3 B.1–5, E.1–2, summary item 3",
+   "referee": "REVIEW29 item 4: correct; §4 (lines 109–124); accepted statement 3; REVIEW_T4 Q2: correct after repair; repair applied",
+   "checks": "exact script: exterior Bell eigenvalues, core–row test in both swap sectors"
+  },
+  {
+   "id": "qa-core-tail",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qa-rank-one",
+    "qc-conditioned",
+    "qc-reduction",
+    "j-definitions"
+   ],
+   "statement": "For 0<h≤2^-512 and s ≥ s_rk, the core/tail/blank postprocessing of the bond channel has an exact symmetric broadcast extension (display (2)), so that auxiliary channel is antidegradable. Direction: nothing follows for the original plane channel.",
+   "source": "REPORT29 §3 B.6, summary item 3",
+   "referee": "REVIEW29 item 5: correct; §4 B.6 (lines 126–136); accepted statement 4",
+   "checks": "exact algebra: occupation partial trace, right-inverse norm √(3/2), Gram eigenvalues 4/3, 10/9, 2/3"
+  },
+  {
+   "id": "qa-annulus",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "qc-row",
+    "qc-conditioned",
+    "qc-reduction",
+    "qc-mixed",
+    "j-definitions"
+   ],
+   "statement": "Annulus conditioning on the bond channel: normalised success channel has conditional coherent information tending to one qubit per success, with bounds (1),(2) and explicit L ≥ ⌈65536(1+a²+s²+2a)⌉; the erasure completion at the certified radius is antidegradable with Q=0. Per success; success probability tends to zero.",
+   "source": "REPORT29 §3 C, summary item 4",
+   "referee": "REVIEW29 item 6: correct; §5 (lines 144–174); accepted statement 5",
+   "checks": "term-by-term check of d_L<1/32, v_L'<1/961, p_L<1/2; erasure broadcast by identity"
+  },
+  {
+   "id": "qa-kernel",
+   "group": "H",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-hopping"
+   ],
+   "statement": "The exact Choi kernel of the bond channel on the plane is the antisymmetric bond line, and every pure finite-block input has a faithful receiver state (the projection expectation of the proof is ≥ 2^-k; no uniform lower eigenvalue), all s>0. Repaired: the two limiting scalar equations are added (not subtracted) to isolate the path.",
+   "source": "REPORT29 §3 F.1–4, summary item 5",
+   "referee": "REVIEW29 item 7: correct after repair; §6 (lines 176–205); accepted statement 6",
+   "checks": "re-derivation of F.1–F.4 incl. the repair; no computation"
+  },
+  {
+   "id": "qa-rare",
+   "group": "H",
+   "kind": "formula",
+   "status": "accepted",
+   "deps": [
+    "qa-kernel",
+    "j-definitions",
+    "in-coding"
+   ],
+   "statement": "For a fixed orthonormal pair of pure codewords at fixed time and block size, the coefficient of u log(1/u) in the coherent information is −Tr[(I−supp 𝔢_0)𝔢_1] ≤ 0; strictly negative only if the second codeword has positive mass outside the first one's support. No sign for neighbourhoods or uniform cutoffs.",
+   "source": "REPORT29 §3 F.5–6, summary item 5",
+   "referee": "REVIEW29 item 8: correct; §6 (lines 207–217); accepted statement 7",
+   "checks": "independent derivation of the coefficient by the referee; no computation"
+  },
+  {
+   "id": "qa-neighbourhood",
+   "group": "H",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "d-four-site",
+    "d-structure",
+    "qa-kernel",
+    "qc-reduction",
+    "j-definitions",
+    "in-coding"
+   ],
+   "statement": "Comparison channels (1), not from Gaussian disorder, within trace distance ε of the plateau with exactly the same null line, have I_c ≥ u log(k/β)/2 > 0 and positive unassisted Q; no trace-norm neighbourhood of the plateau forces antidegradability.",
+   "source": "REPORT29 §3 D, summary item 6",
+   "referee": "REVIEW29 item 9: correct refutation; §7 (lines 219–236); accepted statement 8",
+   "checks": "exact register script check_exact.py of the tag and environment matrix entries"
+  },
+  {
+   "id": "qa-vacuum",
+   "group": "H",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "d-hopping",
+    "d-memory",
+    "qc-vacuum",
+    "qa-rank-one",
+    "qa-core-tail"
+   ],
+   "statement": "Low Hermite chaos degrees carry little mass: instants (0<h≤2^-64, s≥1, k=⌊s/16⌋) mass ≤ 9e^{−s/6}; windows ≤ min(1,[max(1,16k)+54]/s); for 0<h≤2^-512 and instants the necessary vacuum inequality K*K ≤ N_s*(I−1_S) holds in every bond direction. Absolute masses only.",
+   "source": "REPORT29 §3 E.1–2, summary item 3",
+   "referee": "REVIEW29 item 4: correct; §4 E.1–2 (lines 138–142); accepted statement 9",
+   "checks": "re-derivation of Hermite coefficients, Poisson bound, integral 54"
+  },
+  {
+   "id": "qa-criterion",
+   "group": "H",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "qa-rectangle",
+    "qc-reduction",
+    "j-definitions"
+   ],
+   "statement": "Eventual antidegradability of the bond channel is equivalent to the moving-rectangle inequality (1) for some integer s_0≥1 (0<h≤2^-64, each time law), and then Q=0 for s ≥ s_0. The inequality (1) is not proved; neither side is decided.",
+   "source": "REPORT29 §3 E step 3, display (11), summary item 7",
+   "referee": "REVIEW29 item 10: correct as a criterion, not proved as an estimate; §8 (lines 238–250); accepted statement 10",
+   "checks": "none; no threshold satisfying (1) is certified"
+  },
+  {
+   "id": "qa-open",
+   "group": "H",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "qa-rectangle",
+    "qa-tests",
+    "qa-rank-one",
+    "qa-core-tail",
+    "qa-annulus",
+    "qa-kernel",
+    "qa-rare",
+    "qa-neighbourhood",
+    "qa-vacuum",
+    "qa-criterion",
+    "qc-reduction",
+    "qc-distillable",
+    "qc-upper",
+    "qc-open"
+   ],
+   "statement": "Open: whether the bond channel of the plane is antidegradable from some finite time on (instants and ordinary windows), and the sign of the regularised unassisted Q at late finite times. Two author conjectures (50%, 35%), not refereed.",
+   "source": "REPORT29 §1, §5, §6",
+   "referee": "REVIEW29 item 1: correct, open status; §8 last paragraph; conjectures not refereed",
+   "checks": "none; no computation"
+  },
+  {
+   "id": "cu-gap",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "p-gap-measure"
+   ],
+   "statement": "On a finite simple graph, or a countable locally finite simple graph under (CORE) or (EXT), with q=max(2,max_{dist(o,i)≤2}deg i), m=2q, B=1+q², 𝖥=qm4^m (the report's F), n_0=max(4q,qh,1/h,4), z_j=n^{-10m(4m)^j}, k=[hz_m/(2(2n+qh))]², C=4+2qh²+4B+𝖥[2m⁴qh²+8^{m+1}(q+1)]: critical pair weight ≤ C/n, R_o(I) ≤ 2C/n+4BM²n\\|I\\|/k for I⊂{\\|g\\|≥1/n}, volume-free; R_o absolutely continuous off 0, D_xo=Π_xo δ_0+ψ_xo dg, ψ_xo∈L¹, \\|D_xo\\|≤(R_x+R_o)/2.",
+   "source": "REPORT25 §3 steps ⟨1⟩1–8, (3.1)",
+   "referee": "REVIEW25 §1, target 1: correct; accepted statement 1",
+   "checks": "exact identities (marked chart on a graph with a triangle, crossed-bond monic coefficient), rerun by the referee; no sampling"
+  },
+  {
+   "id": "cu-pointwise",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-gap",
+    "p-pointwise"
+   ],
+   "statement": "On the graphs of cu-gap, at every J,σ>0 and no spectral-type assumption: p_t(x)→Π_xo (no time averaging), \\|p_t(x)−Π_xo\\| ≤ ½‖ψ_xo(·+π/s)−ψ_xo‖_1; p_t(V∖S)→1−Σ_{x∈S}Π_xo for every finite S; Σ_xΠ_xo=E⟨o,P_pp o⟩, whose value is not determined.",
+   "source": "REPORT25 §3 summary item 1",
+   "referee": "REVIEW25 §1, target 2: correct; accepted statement 2; REVIEW_T3 C3: correct",
+   "checks": "none"
+  },
+  {
+   "id": "cu-confinement",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-gap",
+    "cu-pointwise",
+    "h-criterion",
+    "h-certificate",
+    "h-spatial",
+    "s-rate",
+    "s-remainder",
+    "in-saw3"
+   ],
+   "statement": "On Z³, for 0<h≤h_0=1/26.644219 (σ/J≥26.644219), s=8/9, Λ=.5420, μ=4.7114 (published bound on the connective constant, in-saw3, read at abstract level): μz<1, θ>0, U=4MΓS(6h+1)+4<∞ and sup_t P_{d−1}(t) ≤ U e^{−θd/2}; pure point type a.s.; for any countable graph of degree ≤ b, s=3/4, h<(bc_s)^{−1/s}: same with θ=−log(bα), U=4MS(bh+1)+4. Bridge decomposition Σc_nz^n ≤ z^{-1}exp[2μz/(1−μz)].",
+   "source": "REPORT25 §4 steps ⟨1⟩1–5, (4.1), (4.2); §9 steps ⟨1⟩1–2",
+   "referee": "REVIEW25 §2, target 3: correct; accepted statement 3; REVIEW_T3 C2: correct",
+   "checks": "computer-assisted interval and integer certificate (922 rectangles, required loss ≤ 0.458734769, verified ≥ 0.458734815, contraction < 0.999807156 at 26.65); X_row ∈ (26.64421833921420313294665, 26.64421833921420313294672); endpoint contraction 0.9999999779552497… < 0.999999978; referee reran cubic_cert.py, check.py"
+  },
+  {
+   "id": "cu-rate",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-gap",
+    "cu-pointwise",
+    "cu-confinement",
+    "p-rate",
+    "p-window"
+   ],
+   "statement": "Under confinement (H) on Z^D (Z³ for h≤1/26.644219; Z^D for h<(2Dc_{3/4})^{-4/3}), with q=max(2,2D), A_0=10m(4m)^m, n=u^{1/[16(A_0+10)]}, Z(u)=Σ_j[2Y(2^ju)+4(2D)h√U/(2^ju)]: \\|p_t(x)−Π_xo\\| ≤ min(1,Z(u)); P_R and Q_d errors likewise; O(u^{−γ}), γ=1/[64(A_0+10)]; on Z³ A_0=17950481171770528235520, γ=1/1148830794993313807073920; explicit single-power prefactors A_Y, A_Z, C_time.",
+   "source": "REPORT25 §5 steps ⟨1⟩1–4; REVIEW25 §2 prefactors",
+   "referee": "REVIEW25 §2, target 4: correct; accepted statement 4; REVIEW_T3 C1: correct",
+   "checks": "exact arithmetic of the constants A_0, 64(A_0+10) (recomputed); no sampling"
+  },
+  {
+   "id": "cu-diamond",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-confinement",
+    "cu-structure",
+    "d-structure",
+    "d-four-site",
+    "d-plateau",
+    "s-remainder",
+    "s-distance"
+   ],
+   "statement": "On countable simple graphs of max degree Δ_max, b=max(2,Δ_max), 0<h≤(16b)^{−128}: ‖Ψ−Δ−pΣ_eS_e‖_◇ ≤ 𝓔_b(h), p=√π h/2, 𝓔_b(h)=2L_c(40)⁴β+8Σ_{n≥40}L_c(n)⁴h^{n/8}=O_b((1+√ℓ)h^{6/5}+h⁵); \\|‖Ψ−Δ‖_◇−√πΔ_max h\\| ≤ 𝓔_b(h); a maximal-degree site attains it in trace norm; on Z^D the 2D perfect matchings give Δ+pΣS_e=(1−4Dp)Δ+2pΣ𝓑_j, convex for h≤1/(2D√π); volume comparison (6.3).",
+   "source": "REPORT25 §6 steps ⟨1⟩2–6, (6.1)–(6.3)",
+   "referee": "REVIEW25 §3, target 5: correct; accepted statement 5",
+   "checks": "closed form of 𝓔_b(h) recomputed; analytic, no sampling"
+  },
+  {
+   "id": "cu-structure",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-structure"
+   ],
+   "statement": "On a countable bounded-degree simple graph, any J,σ>0: eigenprojections of rank ≤ 1, averaged atomic operation Ψ=E Σ_λ P_λ·P_λ is normal CP, trace-nonincreasing, entanglement breaking, Tr Ψ(ϱ)=Tr(ϱ E P_pp); trace preserving iff a.s. pure point, then ordinary windows → Ψ in trace norm; on Z^D under (PP) (stated as hypothesis, proved in cu-confinement): antidegradable, not degradable, countably infinite Kraus rank, infinite-rank output on \\|o⟩⟨o\\|, zero HS fixed-point space.",
+   "source": "REPORT25 §6 steps ⟨1⟩1, ⟨1⟩7; summary item 2",
+   "referee": "REVIEW25 §3, target 6: correct; accepted statement 6",
+   "checks": "none"
+  },
+  {
+   "id": "cu-fixed-distance",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-diamond",
+    "cu-pointwise",
+    "cu-rate",
+    "g-additivity",
+    "l-axial",
+    "l-volume",
+    "s-coefficient",
+    "s-distance"
+   ],
+   "statement": "On Z^D at fixed D,d as h↓0, Θ_m=h^mℓ^{m−1}: Π_xo=Θ_a[n_xC_a(∞)+o(1)] (n_x shortest paths, a=\\|x\\|_1); Q_d(∞)/Θ_d→C_d(∞)=k_dV_d(∞), P_{d−1}(∞)/Θ_d→2D C_d(∞), k_d=2^{d−1}π(2π)^{−d/2}/√(d+1); time cut V_d(τ) at JT=h^{−τ}, d≥2; d=1: √π/2, cube ×2D; fixed JT=a: (∫ρ²)∫[1−𝖸_a(r+1/r)]dr/(1+r²) (𝖸_a=cos(aw) or sinc(aw), the report's F_a).",
+   "source": "REPORT25 §7 steps ⟨1⟩1–7, (7.1); §8.2 steps ⟨1⟩1–4",
+   "referee": "REVIEW25 §4, target 7: correct; accepted statement 7; REVIEW_T3 C3: correct",
+   "checks": "path counts by depth-first search (D≤3, d≤4); V_d(∞)=1,1,1,4/3,23/12; C_1=√π/2, C_2=1/√3, cube coefficients 3√π and 2√3"
+  },
+  {
+   "id": "cu-layer",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-fixed-distance"
+   ],
+   "statement": "On Z^D at fixed D,d, after subtracting the axial plateau: Q_d(∞)−Π_{de_1,o}=h^{d+1}ℓ^d([1+2(D−1)(d+1)]k_{d+1}V_{d+1}(∞)+o(1)); cube minus the 2D axial plateaus has multiplier 2D[1+2(D−1)(d+1)] (d≥2), 2D+8·binom(D,2) (d=1); exactly 2(D−1)·binom(d+1,2) simple paths of length d+2 to de_1.",
+   "source": "REPORT25 §7 (7.2), step ⟨1⟩7; §9 step ⟨1⟩3",
+   "referee": "REVIEW25 §4, target 8: correct; accepted statement 8",
+   "checks": "exact path counts D=2,3, d≤4 (e.g. D=2 additional half-space layer 5,7,9,11; cube 12,28,36,44)"
+  },
+  {
+   "id": "cu-rates",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cu-confinement",
+    "cu-diamond",
+    "a-slab",
+    "a-abel-rate",
+    "a-width",
+    "b-bracket",
+    "b-upper",
+    "b-shell",
+    "b-walk",
+    "b-lower"
+   ],
+   "statement": "On Z^D, b=2D, H_1=log ℓ ≥ 10000(b+1)², p_0=ℓ^{1/8}, m=⌊ℓ^{1/(8D)}⌋, base=4Mhℓ: −log base−20logℓ/(m+2) ≤ r_− ≤ r_+ ≤ −log base+12/p_0²; Abel rate r^A(h,η) exists, 2log(1+η/(2bh)) ≤ r^A ≤ 2log K_0, nondecreasing and concave in η, finite r^A_0; on Z³, h≤1/26.644219: r_+ ≤ r^A_0 ≤ −log base+12/p_0²; equality r_−=r_+ at fixed h in D≥2 not asserted.",
+   "source": "REPORT25 §8.1 steps ⟨1⟩1–6, (8.1); §8.3 steps ⟨1⟩1–5",
+   "referee": "REVIEW25 §5, target 9: correct after repair (restrict the open fixed-disorder equality to D≥2); accepted statement 9",
+   "checks": "exact identities of the segment chart (identities.py); no sampling"
+  },
+  {
+   "id": "cu-cutoff",
+   "group": "L",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "d-structure"
+   ],
+   "statement": "Cutoffs f(0)=1, finite support, Dirichlet energy E(f): inf E=0 on Z² (f_m=(1−log(1+\\|x\\|_∞)/log(m+1))_+, E ≤ 8(1+log m)/log²(m+1)); E(f) ≥ 8/(π√3) on Z³ (∫w^{-1}dk/(2π)³ ≤ π√3/8, w(k)≥4\\|k\\|²/π²); on Z³ in the pure point regime the plateau form ≥ 8Π_{e_1o}/(π√3)>0, closing the diagonal-cutoff route to bounded scalar fixed observables.",
+   "source": "REPORT25 §8.4 steps ⟨1⟩1–2",
+   "referee": "REVIEW25 §6, target 10 (obstruction): correct; accepted statement 10, first three sentences",
+   "checks": "exact Fourier bound π√3/8 recomputed"
+  },
+  {
+   "id": "cu-far",
+   "group": "L",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "cu-fixed-distance",
+    "s-distance",
+    "h-criterion"
+   ],
+   "statement": "On Z^D, H_1=log ℓ ≥ 10000(2D+1)², 2≤d≤ℓ^{1/(1000D)}, cube of radius 40d, N=(80d+1)^D: the sum of the plateaus of the non-axial exterior sites ≤ 12·2^{N/2}(be)^{d+1}2^d h^{d+1}ℓ^d (b=2D), and its ratio to U_d is ≤ ℓ^{−2}. Explicit version is the referee's.",
+   "source": "REVIEW25 §6, proof of the far-landing premise; accepted statement 10, last sentence",
+   "referee": "REVIEW25 §6, target 10: the reduction and far-landing estimate are proved",
+   "checks": "exact inequalities among logarithms; no sampling"
+  },
+  {
+   "id": "cu-window",
+   "group": "L",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "cu-far",
+    "cu-fixed-distance",
+    "w-window",
+    "w-congruence",
+    "w-upper",
+    "w-retained",
+    "w-volume"
+   ],
+   "statement": "Conjecture: on Z^D, H_1≥10000(b+1)², 2≤d≤ℓ^{1/(1000D)}, 0≤τ≤d, relative error of Q_d(∞)/U_d→1 and Q̄_d(T)/U_d→V_d(τ)/V_d(∞) tends to 0 uniformly, and f_d(T)→F(√3ξ/2) when log(JT)/(ℓ√d)→ξ>0. Premise (i) is cu-far; (ii) upper axial plateau ≤ (1+2ℓ^{−1/2})U_d and (iii) retained axial marks of mass ≥ U_d(1−ℓ^{−1/6}), window rows within U_dℓ^{−1/6}, are not proved.",
+   "source": "REPORT25 §10 (PROVED MODULO), §11 item 1",
+   "referee": "REVIEW25 §6, §7 ``Conditional only'': conditional deduction checked, (ii) and (iii) not proved",
+   "checks": "none"
+  },
+  {
+   "id": "cu-open",
+   "group": "L",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "cu-gap",
+    "cu-confinement",
+    "cu-cutoff",
+    "cu-far",
+    "cu-layer",
+    "cu-rates",
+    "cu-window"
+   ],
+   "statement": "Open: graph extensions with only a self-adjoint adjacency; atomic mass at general disorder (in particular Z³ at weak disorder); optimal cubic threshold; subleading term of the axial site; r_−=r_+ at fixed h in D≥2; sharper a-bracket and a-abel-rate (f) bounds in higher dimension; bounded fixed observables on Z³; window premises (ii), (iii). The author's odds 85%, 70%, 40% (subjective) for the finite-patch inequalities, a better cubic row, a useful subleading term.",
+   "source": "REVIEW25 §7 ``Outside acceptance''; REPORT25 §§10–11",
+   "referee": "not refereed",
+   "checks": "none"
+  },
+  {
+   "id": "cw-patch",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-distance",
+    "cu-fixed-distance",
+    "g-path",
+    "g-marked",
+    "w-congruence",
+    "w-upper",
+    "w-retained",
+    "w-volume",
+    "l-volume",
+    "l-axial"
+   ],
+   "statement": "On Z^D, D≥3, b=2D, L=log ℓ ≥ 10^4(2D+1)², 2 ≤ d ≤ ℓ^{1/(1000D)}, cube of radius 40d: axial plateau ≤ (1+2ℓ^{−1/2})U_d; one time-independent retained set has mass within U_dℓ^{−1/6}/4 of U_d and integrated ordinary rows within U_dℓ^{−1/6} of U_dV_d(τ)/V_d(∞), 0≤τ≤d; chart with ‖𝓛−I‖≤h^{1/2}, density in 1±h^{1/3}.",
+   "source": "REPORT31 §3, §4 steps ⟨1⟩1–⟨1⟩5, summary item 1",
+   "referee": "REVIEW31 §1 row 1: correct; accepted statement 1; REVIEW31b §1 row 1: correct",
+   "checks": "54-site exact rational identity check (author, rerun by both referees); integer sea coefficients D=1..5; interval onset check D=3..10^12; deterministic"
+  },
+  {
+   "id": "cw-window",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cw-patch",
+    "cu-far",
+    "cu-diamond",
+    "cu-confinement",
+    "g-marked",
+    "w-window",
+    "w-volume",
+    "w-crossing",
+    "l-bridge",
+    "l-sqrt",
+    "s-coefficient",
+    "in-range"
+   ],
+   "statement": "Same hypotheses, (S,a)=(Q_d,1) or (P_{d−1},2D), 0<JT≤h^{−d}: \\|S(∞)/(aU_d)−1\\|+\\|S̄(T)/(aU_d)−V_d(τ)/V_d(∞)\\| ≤ ℓ^{−1/20}; along d→∞, S(∞)~a√(3π/8)(4Mhℓ)^d/(ℓd²); fraction → F(√3ξ/2) when log(JT)/(ℓ√d)→ξ; first crossing coefficient 2F^{−1}(f)/√3. Joint limit, not a fixed-h profile.",
+   "source": "REPORT31 §4 steps ⟨1⟩6–⟨1⟩8, display (1), summary item 2",
+   "referee": "REVIEW31 §1 row 2: correct; accepted statement 2; REVIEW31b §1 row 2: correct; REVIEW_T4 C2: correct after repair; repair applied",
+   "checks": "closed forms (variance 1/3, √(3π/8), V_2=min(1,τ), 13 paths at D=3,d=2); onset ratios; deterministic"
+  },
+  {
+   "id": "cw-chart",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cw-patch",
+    "cw-window",
+    "b-inputs",
+    "b-soft",
+    "m-marks",
+    "w-volume"
+   ],
+   "statement": "On Z^D, D≥3, H_0=100(2D+1), c(D)=1/(1000H_0²), L ≥ 10^{320}H_0⁴, ℓ^{1/(1000D)} ≤ d ≤ c(D)ℓ: chart with ‖𝓛−I‖≤h^{1/2}, sea gap ≥ h^{1/4}/2, factors in 1±h^{1/3}, image ∋ {\\|E\\|≤5, Σw_i²≤100(d+1)} conditional on a sea good at the energy, ≤2(d+1) chart levels per sample (all energies of the sample; the bad-sea probability is per fixed energy); nonchart plus nonaxial loss ≤ h^dℓ^{d−1}ℓ^{−200(D+2)}; the ℓ^{−1/20} bound holds up to d ≤ ℓ^{.001}.",
+   "source": "REPORT31 §5, §6, summary item 3 (chart and overlap)",
+   "referee": "REVIEW31 §1 row 3, §5.1, §5.2; accepted statement 3 (first part); REVIEW31b §1 row 3; REVIEW_T4 C1: correct after repair; repair applied",
+   "checks": "onset arithmetic at x_*; exact rational sea check; interval onset check D=3..10^12; REVIEW_T4: exact deleted-root Schur check (pole -652/1827, numerator 2/3); deterministic"
+  },
+  {
+   "id": "cw-proportional",
+   "group": "L",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cw-chart",
+    "cw-window",
+    "m-soft",
+    "m-geometry",
+    "m-marks",
+    "m-joint",
+    "b-soft"
+   ],
+   "statement": "Under cw-chart, ℓ^{.001} ≤ d ≤ c(D)ℓ, 0<JT≤h^{−d}: \\|S(∞)/(aJ_d)−1\\| ≤ 10^{303}L²/ℓ, \\|S̄(T)/S(∞)−𝖧_d(log JT)\\| ≤ 10^{303}/L². Every joint sequence d→∞, h↓0, d≤c(D)ℓ: S(∞)~aB_d, fraction → F(√3ξ/2), crossing 2F^{−1}(f)/√3; at d=⌊c(D)ℓ⌋, S(∞)/(aU_d) → exp[c(D)(log2−γ)/2]. Joint limits at fixed D, not a fixed-h profile; the limits F(√3ξ/2) and 2F^{−1}(f)/√3 do not depend on D, in these joint limits only.",
+   "source": "REPORT31 §7, display (2); repairs REVIEW31 §5.4 and REVIEW31b §2",
+   "referee": "REVIEW31 §1 row 3: correct after repair; accepted statement 3 (second part); REVIEW31b §1 row 3: correct after repair",
+   "checks": "closed forms (√(3π/8), Bessel limit); interval onset check D=3..10^12; deterministic"
+  },
+  {
+   "id": "cw-open",
+   "group": "L",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "cw-patch",
+    "cw-window",
+    "cw-chart",
+    "cw-proportional"
+   ],
+   "statement": "Open: the range profile at fixed h as d→∞ (D≥2); the subleading term of the axial plateau after subtracting U_d; a larger c(D) and a window beyond proportional distance (author's subjective odds 0.8 and 0.25).",
+   "source": "REPORT31 §10, §11; REVIEW31 §1, §8 \"Novelty and boundaries\"",
+   "referee": "not refereed",
+   "checks": "none"
   },
   {
    "id": "x-td-numerics",
@@ -2560,6 +4831,47 @@
    "checks": "sampled; bootstrap errors conditional on fields and patch; numerical resolution audits reported"
   },
   {
+   "id": "n-exp2",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled escape times at fixed Gaussian disorder on open squares (σ/J = 2.309, 4, 6, 12, 24; 16,720 primary fields; sides 81, 43, 33, 23, 21; importance-sampled estimator at 12 and 24): half-time table; on the side-81 benchmark patch (16 fields) the median fails log, cube root, root, linear fits on d = 4–26 (beyond the d ≤ 10 Q, ≤ 13 P of volume agreement with side 65), and only log is not rejected on the volume-agreement windows; strict and median-scaled bridge profile fail on the tested windows (3–11 distances); benchmark relative width 1.121 (d = 6) against the multiplicative bridge value 0.5657. Sampled evidence on two-dimensional patches, not a law.",
+   "source": "EXP2.md and exp2/",
+   "referee": "not refereed",
+   "checks": "sampled; bootstrap intervals conditional on fields, patch, allocation and window; estimator validated against ordinary sampling only where both are precise; d = 10 at σ/J = 24 has 4 effective contributions"
+  },
+  {
+   "id": "cf-profile",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "cf-boundary",
+    "cf-shift",
+    "ch-profile",
+    "v-curvature"
+   ],
+   "statement": "Numerics (DETERMINISTIC FLOATING POINT WITHOUT CERTIFICATE): Abel fractions at h = 1000/2309 and 1/16, d = 48, 192, 1000, five ordinates; at d = 1000 fine grid ξ = .8 and median give (.06549951, .6152822) and (.05294036, .5934609) against F = .02164893, .5; fitted shifts 3.404 and 7.041 are in-sample; the numbers show neither a rate nor the limiting scale.",
+   "source": "REPORT32 §4, §5",
+   "referee": "REVIEW32 item 4: CORRECT as numerics; independent grids at d = 48, 192; coarse d = 1000 rerun",
+   "checks": "floating point without certificate"
+  },
+  {
+   "id": "cf-coefficient",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "ch-plateau",
+    "cf-boundary"
+   ],
+   "statement": "Numerics (DETERMINISTIC FLOATING POINT WITHOUT CERTIFICATE): plateau constant estimates 𝔠_h = 11.81 ± 0.10 at h = 1000/2309 and 0.323 ± 0.003 at h = 1/16 from extrapolated boundary pairings; the half-widths are the author's judgement, with no coverage guarantee; finite-distance amplitudes at d = 1000 differ between Riccati and static grids.",
+   "source": "REPORT32 summary item 5, §4",
+   "referee": "REVIEW32 item 5: CORRECT as numerical estimates; depth rerun 185 to 260",
+   "checks": "floating point without certificate"
+  },
+  {
    "id": "x-ic-xxz",
    "group": "O",
    "kind": "theorem",
@@ -2589,7 +4901,9 @@
    "group": "O",
    "kind": "lemma",
    "status": "accepted",
-   "deps": [],
+   "deps": [
+    "in-aw"
+   ],
    "statement": "Setting for several interacting particles (hard-core or bosonic, nearest-neighbour U, κ=U/J, u=U/σ=κh, b=2DNh) and hypothesis (L) (Aizenman–Warzel 2009, literature, proof not verified; \\|U\\|/σ ≤ u_max). Lemmas: comparison (1), tail (2) under (L), finite-time (3) without (L); amplitude bounds (4),(5); rank bounds; quasimode (6),(7); one-sided plateau bound (8); plateau as atomic sum.",
    "source": "REPORT18 §2, §3, §4, §11 step 1; displays (1)–(7)",
    "referee": "REVIEW18 §1, §2; summary items 1–3, 7: correct after repair; §6 last paragraph",
@@ -2670,7 +4984,7 @@
    "deps": [
     "i-memory"
    ],
-   "statement": "One-site reduced channel of the XXZ chain with product bath of density ν: dephasing d_i(t)=e^{−(σt)²/2}(1−ν+νe^{−iUt})^{z_i} then generalised amplitude damping of strength S(a) (sum of shifted bond kernels); bit-flip error E_p (17), diamond error 4E_p+2E_o (18), o(h) uniformly in length and U for a ≤ h^{−τ}, τ<1/6; autocorrelation 1−C_i = S(a)+O(E_p), coefficient π ΣE f(u0(n_{l−1}−n_{r+1})), bulk √π.",
+   "statement": "One-site channel of the XXZ chain, product bath of density ν (h ≤ 1/4): dephasing d_i(t)=e^{−(σt)²/2}(1−ν+νe^{−iUt})^{z_i}, then amplitude damping S(a) (shifted bond kernels); flip error E_p, diamond error 4E_p+2E_o = o(h) uniformly in length and U for a ≤ h^{−τ}, τ<1/6. Autocorrelation 1−C_i = S(a)+O(E_p); for 0<τ<1/6 (1−C_i)/h → π ΣE f(u0(n_{l−1}−n_{r+1})); bulk, fixed U/J: 1−√π h+o(h).",
    "source": "REPORT18 §9, (14)–(19), (19a)",
    "referee": "REVIEW18 §4 ⟨1⟩2–5; items 5, 6: correct; accepted statements 5 (second half), 6",
    "checks": "exact script: spin commutators, identity at t=0, state preservation, U=0 reduction (deterministic identities)"
@@ -2799,48 +5113,127 @@
    "source": "sabot2017",
    "referee": "input; not refereed",
    "checks": "full text read"
+  },
+  {
+   "id": "in-ads",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Andres–Deuschel–Slowik: quenched invariance principle for the variable-speed walk among stationary ergodic conductances with E c^p, E c^{−q} finite, 1/p + 1/q < 2/D (used with p = q = 4, D = 2), nondegenerate Brownian limit. Used only to identify the coefficients of o-walk with a diffusivity.",
+   "source": "andres2015",
+   "referee": "input; not refereed",
+   "checks": "Assumption 1.1, Theorem 1.3, Remark 1.4 read in full text by the referee of REPORT24; proof not verified"
+  },
+  {
+   "id": "in-aw",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Aizenman–Warzel 2009, Theorem 1.1: exponential decay in the Hausdorff distance of the expected eigenfunction correlator of N interacting particles at strong disorder (hypothesis (L) of i-multiplet). The uniformity over \\|U\\|/σ ≤ u_max is the reading of the referee of REPORT18, not verified.",
+   "source": "aizenman2009",
+   "referee": "input; not refereed",
+   "checks": "theorem and hypotheses consulted in full text by the author and referee of REPORT18; proof verified by nobody; bibliographic data from memory"
+  },
+  {
+   "id": "in-coding",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Quantum information inputs of the capacity nodes: Winter's continuity of conditional entropy (Lemma 2); Shirokov's continuity of the quantum capacity (Prop. 5, (4)); the finite-dimensional coding theorems for C, C_E, Q, P; Shor's additivity for entanglement-breaking channels; symmetric extension and antidegradability (Myhr–Lütkenhaus Lemma 5); approximate degradability (Sutter et al.).",
+   "source": "winter2015; shirokov2016a; shirokov2016b; winteryang2015; shor2002; myhr2008; sutter2014",
+   "referee": "input; not refereed",
+   "checks": "statements and relevant proof passages inspected in full text by the referee of REPORT23; proofs not verified; titles and journal data not verified"
+  },
+  {
+   "id": "in-strip",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Macera–Sodin (2022) for the Gaussian strip of width W: Zariski density and simple positive Lyapunov exponents at every real energy (Cor. 3.2, via Goldsheid and Goldsheid–Margulis), their continuity, a large-deviation bound for the least stretch (Prop. 3.3), almost-sure pure point spectrum (Thm 1); Oseledets' theorem.",
+   "source": "macera2022; goldsheid1995; goldsheid1989; furstenberg1983; klein1990; filipnotes",
+   "referee": "input; not refereed",
+   "checks": "Macera–Sodin: named passages read in full text by the referee of REPORT21, hypotheses (A)–(C) verified for the model; older sources only as restated there; Oseledets at statement level; no proof verified"
+  },
+  {
+   "id": "in-saw3",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "MacDonald et al. (2000): the connective constant of self-avoiding walks on the simple cubic lattice satisfies μ < 4.7114, as stated in the abstract. Used by cu-confinement for the threshold σ/J ≥ 26.644219 on ℤ³.",
+   "source": "macdonald2000; schram2011",
+   "referee": "input; not refereed",
+   "checks": "abstract read by the referee of REPORT25 and by the owner; the derivation of the bound was not read; counts through 14 steps reproduced by the referee (this does not give the bound)"
+  },
+  {
+   "id": "in-assisted",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Bennett–DiVincenzo–Smolin–Wootters (1996), §3.2.3: the hashing protocol distils Bell-diagonal qubit pairs at any rate below log 2 minus the entropy; Hou–Qi, Theorems 2.4 and 3.1: Uhlmann's characterisation of the root fidelity and its characterisation by measurements, on separable Hilbert spaces. Used by qc-distillable and qc-upper.",
+   "source": "bennett1996; houqi2011",
+   "referee": "input; not refereed",
+   "checks": "statements and relevant protocol and proof passages read in full text by the referee of REPORT26; proofs not verified"
   }
  ],
  "cross_group": {
   "A->B": 2,
-  "A->D": 1,
+  "A->D": 2,
   "A->E": 6,
   "A->G": 4,
   "A->O": 1,
-  "B->A": 3,
-  "B->C": 13,
+  "B->A": 5,
+  "B->C": 18,
   "B->D": 12,
   "B->E": 10,
-  "B->F": 16,
+  "B->F": 22,
   "B->G": 3,
-  "B->H": 7,
-  "B->K": 1,
+  "B->H": 16,
+  "B->K": 14,
+  "B->L": 7,
   "C->A": 7,
-  "C->B": 6,
-  "C->D": 2,
+  "C->B": 7,
+  "C->D": 4,
   "C->E": 29,
   "C->F": 3,
   "C->G": 3,
   "C->H": 1,
-  "C->K": 2,
-  "D->A": 3,
-  "D->C": 4,
+  "C->K": 3,
+  "C->L": 6,
+  "D->A": 4,
+  "D->C": 5,
   "D->E": 2,
-  "D->F": 7,
+  "D->F": 9,
   "D->G": 3,
+  "D->H": 6,
+  "D->K": 1,
+  "D->L": 4,
   "E->A": 1,
   "E->D": 1,
-  "E->F": 19,
+  "E->F": 22,
   "E->G": 3,
-  "E->K": 18,
+  "E->K": 45,
+  "E->L": 28,
   "F->E": 14,
-  "F->K": 1,
-  "I->A": 9,
+  "F->K": 9,
+  "F->L": 11,
+  "H->L": 5,
+  "I->A": 11,
   "I->B": 2,
-  "I->C": 5,
+  "I->C": 7,
   "I->D": 6,
   "I->E": 7,
   "I->F": 5,
-  "I->O": 1
+  "I->H": 6,
+  "I->K": 4,
+  "I->L": 2,
+  "I->O": 2,
+  "K->F": 8,
+  "K->G": 6
  }
 }

@@ -2,7 +2,7 @@
 
 ## Verdict
 
-REVIEW19 summary table (line 7), item 1: "**CORRECT**". Detailed verification: \S2 (lines 55-67), paragraphs "§4 ⟨1⟩1" (line 57), "⟨1⟩2" (lines 59-63, items ⟨2⟩1 to ⟨2⟩3), "⟨1⟩3–4" (line 65), "⟨1⟩5–6" (line 67). Accepted statement 1 (REVIEW19 \S7, line 145): "the Abel floor (8) holds on the lattice, for all integers $d\ge1$" at $0<h\le\exp[-\exp(10000)]$, with $p=\sqrt\ell$, $a=\ell^{-2}$, $k_0=\lceil100p\rceil$, $\Delta=\ell-8x$, $\zeta=e^{-10\ell^{3/2}}$ and the explicit $c_-$ of (5); dependencies "the proofs of b-shell and b-walk at the verified parameters".
+REVIEW19 summary table (line 7), item 1: "**CORRECT**". Detailed verification: \S2 (lines 55-67), paragraphs "§4 ⟨1⟩1" (line 57), "⟨1⟩2" (lines 59-63, items ⟨2⟩1 to ⟨2⟩3), "⟨1⟩3–4" (line 65), "⟨1⟩5–6" (line 67). Accepted statement 1 (REVIEW19 \S7, line 145): "the Abel floor (8) holds on the lattice, for all integers $d\ge1$" at $0<h\le\exp[-\exp(10000)]$, with $p=\sqrt\ell$, $a=\ell^{-2}$, $k_0=\lceil100p\rceil$, $\Delta=\ell-8x$, $\zeta=e^{-10\ell^{3/2}}$ and the explicit $c_-$ of (5); dependencies (the relevant part of the list "b-inputs (a)–(c), the proofs of b-upper, b-shell and b-walk at the verified parameters"): the proofs of b-shell and b-walk.
 
 ## Repairs
 

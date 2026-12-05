@@ -11,7 +11,7 @@ None required.
 ## Gaps
 
 - Both composition statements concern the specified scales only: "These claims concern the specified scales, with no assertion of a sharp reference classification in the intermediate regime" (line 120).
-- The report's sentence "replace ... the second against Δ+hL_b" (REPORT17 §6 step 7) is read in the node as the second factor, of hopping time c; the referee's own statement (line 120): "Replacing the two factors first against an exact channel and then against Δ+hL_b gives (14), including h²A_bA_c". The bound is unchanged.
+- The report's sentence "replace ... the second against Δ+hL_b" (REPORT17 §6 step 7) is read in the node as the second factor, of hopping time c; the referee's own statement (line 120): "Replacing the two factors first against an exact channel and then against Δ+hL_b gives (14), including h²A_bA_c". The bound is unchanged. The phrase can also be read as "the second factor, with Δ+hL_b multiplied on its left"; either reading gives the expansion of the node.
 - The node depends on d-constants for N(V_{b,c}) = ‖V_{b,c}‖_◇ and on d-plateau for D(h); it does not claim approximate idempotence of finite-window channels.
 
 ## Checked

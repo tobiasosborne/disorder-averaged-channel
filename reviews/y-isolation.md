@@ -10,7 +10,7 @@ None required.
 
 ## Gaps
 
-- The result concerns separation from all levels, including levels with negligible endpoint weight; it "leaves open a comparison that discounts levels with negligible endpoint amplitudes" (REPORT19 \S6 end; REVIEW19 lines 113, and \S10).
+- The result concerns separation from all levels, including levels with negligible endpoint weight; it "leaves open a comparison that discounts levels with negligible endpoint amplitudes" (REPORT19 \S6 end, line 231); REVIEW19 line 113: "The event only concerns full-spectrum gaps."
 - The rank statement is for compact-band crowding with the rank threshold $p_0n/2\ge3r+2$ only.
 - The relative statement (d) of the node uses the box floor of `y-quadrature` (REVIEW19 statement 4, last sentence), which is a statement in the confinement range $0<h\le20/237$.
 - REPORT19 \S10 (third and fourth paragraphs) on what is there instead is recorded in remarks of the node.

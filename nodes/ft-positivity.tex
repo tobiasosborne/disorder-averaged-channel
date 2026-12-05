@@ -1,0 +1,46 @@
+\nodehead{ft-positivity}{No positive-measure cosine or one-minus-cosine representation of the escape}{accepted}{\nref{z-finite-time}, dictionary}
+\units{$J$-units: $z=J\abs t$; the gap variable $\omega$ is a frequency in units of $J$ (a change of the unit of $\omega$ changes nothing in the statement)}
+\provenance{REPORT30 \S3.4 step $\langle1\rangle4$ (summary item 4, ``REFUTED''), with the proof of REVIEW30 (g), first paragraph}{REVIEW30 (g), first and second paragraphs; verdict row 4 ``CORRECT AFTER REPAIR'': ``Record the two precise measure obstructions and the sufficient bounds for specified algorithms''; accepted statement 3}{none computed: the proof is an estimate and Fatou's lemma; no script supports it. The strict positivity used is that of the accepted \nref{z-finite-time} (a)}
+\begin{statement}
+Let $J,\sigma>0$ be arbitrary, $H=\sigma\,\diag(v)-JA$ on $\ell^2(\Z^2)$ with independent standard Gaussians $v_x$, launch $\delta_o$, $z=J\abs t$ and $P_{10}(t)=\E\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2$.
+
+\textbf{(a) A bound.} For every $t$, $P_{10}(t)\le4z^{22}/(11!)^2$.
+
+\textbf{(b) No cosine transform of a finite positive measure.} There is no finite nonnegative Borel measure $\mu$ on $\R$ and no $\delta>0$ such that
+\[
+ P_{10}(t)=\int\cos(z\omega)\,\dd\mu(\omega)\qquad\text{for all }t\text{ with }0\le z<\delta .\tag{1}
+\]
+
+\textbf{(c) No $1-\cos$ transform of a positive measure.} There is no nonnegative Borel measure $\mu$ on $\R$ (no finiteness of any moment is assumed) and no $\delta>0$ such that
+\[
+ P_{10}(t)=\int\bigl(1-\cos(z\omega)\bigr)\,\dd\mu(\omega)\qquad\text{for all }t\text{ with }0<z<\delta .\tag{2}
+\]
+Both obstructions therefore already apply on a neighbourhood of time zero, and in particular at every $J,\sigma>0$ and not only at the benchmark.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every disorder sample, every $j\ge0$ and every sign and coordinate, the norm of the wave on a half-plane at distance $j$ is at most $z^j/j!$. [REVIEW30 (g), first paragraph.]
+\pf Fix the sample $v$ and the half-plane $\{x_1\ge j\}$ (the other three, $x_1\le-j$, $x_2\ge j$, $x_2\le-j$, are the images of it under reflections or the exchange of the coordinates, which preserve the launch and the Hamiltonian up to relabelling of the potential). Write (in $J$-units, $H$ standing for $H/J$) $\psi(u)=\ee^{-\ii uH}\delta_o$, $\one_{\ge j}$ for the projection onto $\{x_1\ge j\}$, $n_j(u)=\norm{\one_{\ge j}\psi(u)}$ and $H_j=\one_{\ge j}H\one_{\ge j}$, the compression of the Hamiltonian to the half-plane: the self-adjoint half-plane diagonal plus bounded hopping, on its multiplication domain. The diagonal part of $H$ does not connect $\{x_1\ge j\}$ to its complement, so $\one_{\ge j}H\one_{<j}=-\one_{\ge j}A\one_{<j}$, the \emph{entrance block}, which is the shift from the column $x_1=j-1$ to the column $x_1=j$ and has norm at most $1$. Duhamel for the compression, with the source in the preceding half-plane, gives for $j\ge1$ (the launch lies in $\{x_1<j\}$, so the initial value of $\one_{\ge j}\psi$ is zero)
+\[
+ \one_{\ge j}\psi(z)=\ii\int_0^z\ee^{-\ii(z-s)H_j}\,\one_{\ge j}A\,\one_{<j}\psi(s)\,\dd s ,
+\]
+and since only the column $j-1$ of $\one_{<j}\psi(s)$ is seen by the entrance block, $n_j(z)\le\int_0^zn_{j-1}(s)\,\dd s$. Start from $n_0\le1$ (the total norm bound, the evolution being unitary) and integrate inductively: $n_j(z)\le z^j/j!$.
+\step{1}{2} Part (a). [REVIEW30 (g).]
+\pf The set $B_{10}^c=\{\abs x_\infty\ge11\}$ is the union of the four half-planes at distance $11$. By step $\langle1\rangle1$ with $j=11$ and the union bound, the squared norm of the wave on $B_{10}^c$ is at most $4(z^{11}/11!)^2$ for every sample, hence also in expectation: $P_{10}(t)\le4z^{22}/(11!)^2$.
+\step{1}{3} Escape is strictly positive at every nonzero time. [REVIEW30 (g), last sentences of the first paragraph.]
+\pf By \nref{z-finite-time} (a), at every fixed $z>0$ there is a strictly positive lower endpoint ((2) with $d$ large, or (3)), so $P_{10}(t)>0$ for $z>0$. This holds for every $J,\sigma>0$ (the endpoints of \nref{z-finite-time} (a) are stated for general $w=\sigma/J$; the benchmark values of that node are only its examples).
+\step{1}{4} Part (b).
+\pf Suppose (1) holds. At $z=0$, $P_{10}(0)=0$ (the launch is in $B_{10}$), so $\mu(\R)=\int\cos(0)\,\dd\mu=P_{10}(0)=0$. A nonnegative measure of total mass zero vanishes, so the right side of (1) is zero for every $z\in[0,\delta)$, that is, $P_{10}(t)=0$ for $0<z<\delta$. This contradicts step $\langle1\rangle3$.
+\step{1}{5} Part (c).
+\pf Suppose (2) holds. The mass of $\mu$ at $\omega=0$ does not contribute to the right side, and no finite second moment is assumed. For $0<z<\delta$, steps $\langle1\rangle2$ and (2) give $\int(1-\cos(z\omega))\,\dd\mu(\omega)\le4z^{22}/(11!)^2$. Divide by $z^2$: $\int z^{-2}(1-\cos(z\omega))\,\dd\mu(\omega)\le4z^{20}/(11!)^2\to0$ as $z\downarrow0$. The integrand is nonnegative and tends to $\omega^2/2$ pointwise, so Fatou's lemma along a sequence $z\downarrow0$ gives $\int(\omega^2/2)\,\dd\mu\le0$. Hence $\mu$ vanishes on $\R\setminus\{0\}$, and the mass at zero does not contribute, so the right side of (2) is zero and $P_{10}(t)=0$ for $0<z<\delta$. This contradicts step $\langle1\rangle3$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle2$, part (b) step $\langle1\rangle4$, part (c) step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The signed gap representation of \nref{p-gap-measure} (c) is consistent with this. In $\sigma$-units it is the cosine transform of $\delta_0-\sum_{x\in B_{10}}\mathcal D_{xo}$, where \nref{p-gap-measure} (c) gives the finite signed landing measures $\mathcal D_{xo}$; the total signed mass is zero, and the measure is signed, in accordance with (b) and (c). The return measure is positive by the spectral-autocorrelation construction of that node, and the current measure is positive by \nref{k-moment} (a); these are different spectral measures from the escape measure. The obstructions concern two direct forms for the instantaneous escape probability of the square: a cosine transform of a finite positive measure, and a $1-\cos$ transform of a positive measure. Neither obstruction makes any claim about all conceivable moment or Pad\'e bounds (REVIEW30 (g)); REPORT30 adds that it does not extrapolate a finite escape Taylor polynomial in real time. The comparison of the absolute-moment Taylor remainder with a width target is in \nref{ft-costs}.
+\end{remark}
+\begin{remark}
+\emph{Repair.} The report's summary calls item 4 ``REFUTED -- direct positive gap-measure bracketing for escape'' and writes that either proposal ``gives identically zero escape''. The referee's verdict row 4 is ``CORRECT AFTER REPAIR'': the record is to contain exactly the two measure obstructions of (b) and (c) (the first with $\mu(\R)=P_{10}(0)=0$, the second with the half-plane estimate and Fatou, ``no finite second moment is assumed'', valid ``for sufficiently small $z>0$''), and the proof of the half-plane estimate (compression of the Hamiltonian to the half-plane, entrance block of norm $1$, induction from the total norm bound) is the referee's. The node states these two and nothing broader.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The range ``$0\le z<\delta$'' in (b) and ``$0<z<\delta$'' in (c) is the transcriber's formulation of the referee's ``even on a neighbourhood of time zero'' and ``the equality holds for sufficiently small $z>0$''; the form (b) includes $z=0$ because the referee's argument uses $P_{10}(0)=0$ for the finite positive measure. (ii) The half-planes $\{x_1\le-j\}$, $\{x_2\ge j\}$ and $\{x_2\le-j\}$ are handled by the symmetries of the lattice: the review says the bound holds ``for either sign of either coordinate'', and the node says no more. (iii) Step $\langle1\rangle3$ uses \nref{z-finite-time} (a), which the referee cites as ``strict positivity from z-finite-time (a)'' (statement 3); the generality in $w$ is that of that node's statement. These readings do not strengthen the statement.
+\end{remark}

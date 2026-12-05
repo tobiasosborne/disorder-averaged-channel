@@ -1,0 +1,91 @@
+\nodehead{jc-coupling}{Small-ball bound for the two-port coupling, an entropy inequality, and a conditional marked-law implication}{accepted}{\nref{sr-resampling}, \nref{jc-criterion}, \nref{sr-window}, \nref{b-upper}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; parts (a) and (b) hold for every finite induced square-lattice graph, $0<h\le1$, $\abs E\le2$; part (c) is at fixed $\ell\ge10^7$ and $I=[-2,2]$}
+\provenance{REPORT35 \S4 (statement, steps $\langle1\rangle1$ to $\langle1\rangle4$), displays (4.1), (4.2), (4.3); \S1 item 2}{REVIEW35 \S3 (``Local coupling and the change of law'', lines 104 to 136), verdict table item 2 (line 10): ``\textbf{CORRECT}. The unweighted small-ball estimate and the entropy inequality hold. The marked-law conclusion is conditional on (4.3), which is open''; accepted statement 3 (REVIEW35 \S8, line 264)}{closed-form arithmetic: $(1+2M/(1-t))^3<8$ at $t=1/8$ since $2M<4/5$; $2[1+2\sqrt2M/(5/8)]<6$; $1+3+6^{3/8}+144\cdot6<900$; $\sqrt{900\cdot8}<100$; $1+\sqrt{8\cdot4}<7$; the constant $80=2\cdot40$ (the $40$ is that of \nref{sr-resampling}, the $2$ is $UV/(U+V)\ge1/2$; arithmetic of the node); the Jensen inequality $\int f\log Y\,\dd\nu\le\int f\log f\,\dd\nu+\log\int Y\,\dd\nu$; no sampling}
+\begin{statement}
+\textbf{Setting.} $\widetilde H=\diag(v)-hA$ with independent standard Gaussian potentials, $0<h\le1$, $E$ a deterministic real energy with $\abs E\le2$. Let $\Gamma$ be a finite induced subgraph of $\Z^2$ and $u_1,u_2$ two \emph{adjacent} sites of $\Gamma$ (the ports). With $D=\Gamma\setminus\{u_1,u_2\}$, $G_D=(\widetilde H_D-E)^{-1}$ (it exists almost surely), $B_i=hA_{D,u_i}$ ($i=1,2$), the \emph{two-port deletion coupling} of \nref{sr-resampling} is $g=h+B_1^TG_DB_2$. Let $N_1=\{x\in D:x\sim u_1\}$, $k=\abs{N_1}\le3$, $\mathsf F_0=D\setminus N_1$, $\mathsf C=-hA_{\mathsf F_0,N_1}$ and $K=EI+hA_{N_1}+\mathsf C^TG_{\mathsf F_0}\mathsf C$ (a real symmetric matrix on $N_1$ depending on the potentials of $\mathsf F_0$ only; missing blocks are zero).
+
+\textbf{(a) (Small ball, original law; unconditional.)} For every $t>0$, uniformly in $\Gamma$, in the positions of the ports, in $0<h\le1$ and in $\abs E\le2$,
+\begin{equation*}
+ \Prob\bigl(\abs g\le ht\bigr)\ \le\ 100\,t^{1/16}. \tag{1}
+\end{equation*}
+
+\textbf{(b) (Entropy inequality; unconditional.)} Conditionally on $\mathsf F_0$,
+\begin{equation*}
+ \E_{N_1}\max\bigl(1,\abs{h/g}^{1/16}\bigr)\ \le\ 7\,(1+\norm K)^{3/16}. \tag{2}
+\end{equation*}
+Let $\mu$ be any absolutely continuous changed law of the potentials (also on mixtures over $E$ and over the choice of ports, if these are included among the conditioned variables), and let $D_{\rm loc}$ be the $\mu$-average of the relative entropy of the conditional $\mu$-law of the $k$ potentials on $N_1$, given all the others (and the energy and the ports), with respect to $k$ independent standard Gaussians. Then (the expectation being allowed to be $+\infty$ if the right side is)
+\begin{equation*}
+ \E_\mu\log^+\bigl(h/\abs g\bigr)\ \le\ 16\,D_{\rm loc}+16\log7+3\,\E_\mu\log(1+\norm K). \tag{3}
+\end{equation*}
+
+\textbf{(c) (Conditional implication; the two inequalities (4) are \emph{hypotheses, NOT PROVED}.)} Fix $\ell\ge10^7$, $h=\ee^{-\ell}$, $I=[-2,2]$, $n_0$ as in \nref{sr-window} (1), $0\le\alpha<1$, and for $b\in\{2,3\}$ and $n\ge1$ let $\square_{bn}$ be the original Gaussian open square of radius $(bn)^2$ with $S=\{x_1\ge bn\}\cap\square_{bn}$ and $a=o$. Use the pair of adjacent columns with the left one at $x_1=\lfloor bn/2\rfloor$, and all horizontal port pairs $u_1=(\lfloor bn/2\rfloor,y)$, $u_2=u_1+(1,0)$, with $y$ uniform over the rows of $\square_{bn}$. With $p,z,\varpi_1,\varpi_2$ the data of \nref{sr-resampling} for this row, put
+\[
+ W_{\rm mark}=\rho(\varpi_1)\rho(\varpi_2)\,
+ \frac{\abs{p_a}^2}{\norm p^2}\,\frac{\norm{\one_Sz}^2}{\norm z^2}\;
+ \one_{\{\abs g\le n^{\alpha/2}\}} ,
+\]
+let $Z$ be the integral of $W_{\rm mark}$ against the base measure $\dd E$ on $I$ times the uniform row law times the original Gaussian law of the potentials of $D$, and, when $Z>0$, $\mu$ the corresponding normalised measure (density $W_{\rm mark}/Z$ with respect to the base measure). \emph{Hypotheses (NOT PROVED; open):} there are fixed finite $\mathsf A,\mathsf B\ge0$ and an integer $n_\ast\ge n_0$ such that for all $n\ge n_\ast$ and $b=2,3$
+\begin{equation*}
+ Z\ \ge\ \ee^{-\mathsf An^\alpha}\int_Iq_n^b,\qquad
+ 16\,D_{\rm loc}+3\,\E_\mu\log(1+\norm K)\ \le\ \mathsf Bn^\alpha . \tag{4}
+\end{equation*}
+\emph{Implication.} If both inequalities of (4) hold, then for all $n\ge n_\ast$ and $b=2,3$
+\begin{equation*}
+ R_I(n,b)=\frac{\int_Iq_{bn}}{\int_Iq_n^b}\ \ge\ \frac{h}{80\cdot16^4\cdot7^{16}}\,\ee^{-(\mathsf A+\mathsf B+17/8)n^\alpha}, \tag{5}
+\end{equation*}
+and the lattice spatial rate exists ($r_-=r_+$). \emph{Nothing in (c) is asserted unconditionally: the estimates (4) are not proved.}
+\end{statement}
+\begin{proof}
+\step{1}{1} Monic numerator: $g/h=\mathcal P/\mathfrak d_0$.
+\pf Delete the ports and put $N_1$, $k$, $\mathsf F_0$ as above. Given $\mathsf F_0$, eliminate it at energy $E$. In the $N_1$ equations the remaining matrix and right-hand side for the solution $G_DB_2$ are
+\[
+ X=\diag(v_{N_1})-K,\quad K=EI+hA_{N_1}+\mathsf C^TG_{\mathsf F_0}\mathsf C,\quad
+ \beta_0=(B_2)_{N_1}-\mathsf C^TG_{\mathsf F_0}(B_2)_{\mathsf F_0},
+\]
+where $\mathsf C=-hA_{\mathsf F_0,N_1}$. Missing blocks are zero. Since $B_1=h\mathbf 1$ on these neighbours and zero elsewhere, the rank-one determinant identity gives
+\[
+ g/h=1+\mathbf 1^TX^{-1}\beta_0=\mathcal P/\mathfrak d_0,\qquad
+ \mathcal P=\det(X+\beta_0\mathbf 1^T),\quad \mathfrak d_0=\det X.
+\]
+The coefficient of the product of all $k$ fresh variables in $\mathcal P$ is one and $\mathcal P$ has degree at most one in each variable. The statement includes $k=0$ by empty determinants ($\mathcal P=\mathfrak d_0=1$). At fixed energy the required inverses exist almost surely by the monic determinant of each deleted graph.
+\step{1}{2} Negative moment of the numerator.
+\pf For any real $a$, $\E\abs{v-a}^{-t}\le1+2M/(1-t)$ for $0<t<1$, by splitting at distance one. Integrating a monic multiaffine polynomial $\mathcal P$ in its last variable therefore bounds $\E\abs{\mathcal P}^{-t}$ by this constant times the negative moment of its leading coefficient in that variable. That coefficient is monic multiaffine in the other variables, nonzero almost surely by induction. Iteration at $t=1/8$ gives $\E_{N_1}\abs{\mathcal P}^{-1/8}<8$, independently of $K$ and $\beta_0$ (since $2M<4/5$).
+\step{1}{3} Moments of the denominator.
+\pf For any sites $i,j$ of $\mathsf F_0$, $\E\abs{G_{\mathsf F_0,ij}}^{3/8}<6$ (the scalar-mean argument of \nref{b-upper} step 1.9 at exponent $3/8$, REVIEW35 lines 110 and 264): condition on all the other sites and on the difference of the two potentials for distinct sites. Their independent mean of variance $1/2$ shifts both eigenvalues of the two-site real symmetric Schur matrix, with spectral projection entries bounded by one. Summing the two scalar estimates with density supremum $\sqrt2M$ gives $2[1+2\sqrt2M/(1-3/8)]<6$. A coincident site uses a single scalar pole. Since $\mathsf C$ has at most $4k\le12$ nonzero entries, $\norm{\mathsf C^TG_{\mathsf F_0}\mathsf C}$ is bounded by the sum of at most $144$ terms $h^2\abs{G_{\mathsf F_0,ij}}$ (expand in matrix units). Now $\abs{\mathfrak d_0}^{1/8}\le1+\norm X^{3/8}$. By subadditivity at exponent $3/8$, $\abs E\le2$, $h\le1$, $\E\abs{v_i}^{3/8}\le1$ and $\norm{hA_{N_1}}\le4h$, its expectation is less than $1+3+6^{3/8}+144\cdot6<900$, grouping the deterministic norm contribution $2+4$.
+\step{1}{4} Proof of (a).
+\pf Cauchy--Schwarz gives $\E\abs{h/g}^{1/16}=\E\bigl[\abs{\mathfrak d_0}^{1/16}\abs{\mathcal P}^{-1/16}\bigr]<\sqrt{900\cdot8}<100$. Markov's inequality, $\Prob(\abs g\le ht)=\Prob(\abs{h/g}^{1/16}\ge t^{-1/16})\le100\,t^{1/16}$, proves (1).
+\step{1}{5} Conditioning under a tilt: (2).
+\pf With $\mathsf F_0$ fixed, $\abs{\mathfrak d_0}\le(1+\norm K)^3(1+\sum_{N_1}\abs{v_i})^3$. Jensen (concavity) bounds the $3/8$ moment of the last parenthesis by $4$. The same Cauchy--Schwarz estimate now gives $\E_{N_1}\abs{h/g}^{1/16}\le\sqrt{8\cdot4}\,(1+\norm K)^{3/16}$, and $\max(1,\cdot)\le1+\cdot$ with $1+\sqrt{8\cdot4}<7$ and $(1+\norm K)^{3/16}\ge1$ gives (2).
+\step{1}{6} The entropy inequality (3).
+\pf Allow any absolutely continuous changed law $\mu$. For a probability density $f$ relative to a probability $\nu$ and $Y\ge1$, Jensen for $\int f\log(Y/f)\,\dd\nu$ gives $\int f\log Y\,\dd\nu\le\int f\log f\,\dd\nu+\log\int Y\,\dd\nu$, first truncating $\log Y$ if necessary. Apply this conditionally with $\nu$ the original law of the $k$ fresh variables, $f$ the density of the conditional $\mu$-law and $Y=\max(1,\abs{h/g}^{1/16})$ (so $\log Y=\tfrac1{16}\log^+(h/\abs g)$), using (2). Multiplying by $16$ and averaging over the $\mu$-distribution of the conditioned variables gives exactly (3). This separates the change in law of three fresh sites from that of the entire exterior.
+\step{1}{7} (c): the lower bound (5).
+\pf At every fixed row the hypotheses of \nref{sr-resampling} (1) hold on the original rectangle $\square_{bn}$ (the cut lies between $x_1=\lfloor bn/2\rfloor$ and $\lfloor bn/2\rfloor+1$, with $o$ on its left), so for the density $q_{bn}=q^{\square_{bn}}_{o\to S}$ and every $E\in I$
+\[
+ q_{bn}(E)\ \ge\ \frac1{40\cdot16^4}\,\E_D\Bigl[\abs g\,\ee^{-17g^2/8}\rho(\varpi_1)\rho(\varpi_2)\frac{\abs{p_a}^2\norm{\one_Sz}^2}{\norm p^2+\norm z^2}\Bigr].
+\]
+Average these valid deterministic-row inequalities over the row law. Since $\norm p^2,\norm z^2\ge1$, the product divided by the sum, $UV/(U+V)$ with $U=\norm p^2$, $V=\norm z^2$, is at least $1/2$, so $\abs{p_a}^2\norm{\one_Sz}^2/(\norm p^2+\norm z^2)\ge\tfrac12(\abs{p_a}^2/\norm p^2)(\norm{\one_Sz}^2/\norm z^2)$. On $\{\abs g\le n^{\alpha/2}\}$ the cap costs $\ee^{-17g^2/8}\ge\ee^{-17n^\alpha/8}$. Integrating over $E\in I$,
+\[
+ \int_Iq_{bn}\ \ge\ \frac1{80\cdot16^4}\,\ee^{-17n^\alpha/8}\;Z\,\E_\mu\abs g .
+\]
+\step{1}{8} (c): the mean of $\abs g$ under $\mu$.
+\pf Since $\abs g\ge h\exp[-\log^+(h/\abs g)]$, Jensen and (3) with the second inequality of (4) give $\E_\mu\abs g\ge h\,\E_\mu\ee^{-Y}\ge h\,\ee^{-\E_\mu Y}\ge h\,7^{-16}\ee^{-\mathsf Bn^\alpha}$, with $Y=\log^+(h/\abs g)$. With the first inequality of (4) ($Z\ge\ee^{-\mathsf An^\alpha}\int_Iq_n^b>0$, by positivity of the compact energy mass) this gives (5).
+\step{1}{9} (c): existence of the rate.
+\pf By (5), $R_I(n,b)\ge\ee^{-U(n)}$ for $n\ge n_\ast\ge n_0$ and $b=2,3$ with $U(n)=(\mathsf A+\mathsf B+17/8)n^\alpha+\log\bigl(80\cdot16^4\cdot7^{16}/h\bigr)\ge0$, which is the form of the hypothesis (2) of \nref{jc-criterion} with $\mathcal D(k)\to0$ (REVIEW35 line 136: ``which meets (7.1)''; the cost is $Cn^\alpha$ plus a constant, $0\le\alpha<1$, so that the two terms of the supremum in \nref{jc-criterion} (1) are decreasing in $v$ and $\mathcal D(k)$ is finite and tends to $0$). Here $U\ge0$ since $h\le1$, and $n\ge n_\ast\ge n_0$ and $b=2,3$ as the criterion requires. By \nref{jc-criterion} (a), $r_-=r_+$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (a); steps $\langle1\rangle5$, $\langle1\rangle6$ prove (b); steps $\langle1\rangle7$ to $\langle1\rangle9$ prove the implication in (c).
+\end{proof}
+\begin{remark}
+\emph{Not proved (the open estimates).} The two inequalities (4) are \emph{not proved}: not in the report, not by the referee (REVIEW35 line 128: ``Both estimates are open''; line 10: ``(4.3), which is open''). The first (a lower bound for the integral $Z$ of the capped, normalised marked weight on the uncut graph) and the second (a bound for the three-variable conditional entropy and the logarithmic moment of $K$ under the tilted law $\mu$) are the two missing estimates. The conclusion of (c), that (5) holds and that the lattice rate exists, must not be used elsewhere as a result.
+\end{remark}
+\begin{remark}
+\emph{Scope (what (a) and (b) do not give).} ``The small-ball inequality by itself supplies neither (4.3) hypothesis. In particular a bound on the distribution of $K$ under the original law gives no bound on its logarithmic moment under $\mu$ without another comparison'' (REVIEW35 line 136). The estimate (1) uses the original law; the marked law is different. The test uses the joint response of the \emph{uncut} graph, including both Schur shifts $\varpi_1$, $\varpi_2$; row selection based on an unintegrated endpoint potential would require a separate argument (REPORT35 \S4 step $\langle1\rangle4$, last paragraph). The report proves its own monic multiaffine estimate by iterated negative moments and quotes no Remez or Carbery--Wright inequality (REVIEW35 line 108); the single-pole one-site bound at exponent $3/8$ is that of \nref{b-upper} step 1.9 (REVIEW35 line 110, of the same form as \nref{b-inputs} (a)). The inequality (3) holds also for an arbitrary change of law of the entire exterior, because the cost of the exterior enters only through $\E_\mu\log(1+\norm K)$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes the cap as $\mathbf 1_{\{\abs g\le n^{\alpha/2}\}}$ inside $W_{\rm mark}$ and the base measure as ``$\dd E$ on $I$ times this row law times the original deleted Gaussian law''; the node states this explicitly, as the referee's statement (REVIEW35 lines 116 to 128). (ii) The referee's statement 3 (line 264) says ``the exact capped uncut weight and row law of \S3''. The referee numbers his own sections: his \S3 (lines 104 to 136, headed ``Local coupling and the change of law, \S4'') treats the report's \S4, and its step 4 (lines 116 to 128) defines the weight and the row law. So the weight and the row law are those of the report's \S4 step $\langle1\rangle4$ and of REVIEW35 \S3 step 4; this node states them in part (c). (iii) The grouping ``the deterministic norm contribution $2+4$'' in step $\langle1\rangle3$ is the report's. It is read here (the auditor's reading, not stated by the report) as $\abs E\le2$ together with $\norm{hA_{N_1}}\le4h\le4$, whose sum enters as $(2+4)^{3/8}=6^{3/8}$ in $1+3+6^{3/8}+144\cdot6$; this sum is $869.96\ldots<900$. (iv) The report's constants $A$, $B$ of (4.3) are written $\mathsf A$, $\mathsf B$ here, since $A$ is the adjacency matrix and $B_i=hA_{D,u_i}$ in the same node, and the set $F_0$ is written $\mathsf F_0$ ($F$ is reserved); $\mathfrak d_0$ is the report's $D_0$ and $\mathcal P$ its $P$ (rename table). The unsubscripted $t$ of (1) and of step $\langle1\rangle2$ is the threshold of the small ball and a moment exponent, not the time (reserved); the report and the referee use the letter. (v) The statement that the lattice rate exists is the referee's (``and the lattice rate exists''); the referee also gives $U(n)=(\mathsf A+\mathsf B+17/8)n^\alpha+\log(80\cdot16^4\cdot7^{16}/h)$ and says it meets (7.1) (REVIEW35 line 136). Step $\langle1\rangle9$ is the application of \nref{jc-criterion} (a) with this $U$; the verification that $\mathcal D(k)\to0$ for this $U$ is the one of \nref{jc-criterion} step $\langle1\rangle5$ with the constant added to the numerator.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script uses the rank-one update $D+B_2B_1^T/h$, whose determinant is $\det D\cdot g/h$, on the $2\times4$ and $2\times6$ rectangles of \texttt{jc-rectangle} (REVIEW35 line 142): a check of the identity of step $\langle1\rangle1$ on small patches, not of the estimates of this node. The constants are closed-form arithmetic (see \emph{Checks}). Nothing is sampled.
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5a item J2, verdict correct (statement not changed). The referee confirms the determinant-moment bound of step 3 as worded (the grouping places $\abs E+4h\le6$ in one term; subadditivity at $3/8$ gives $1+3+6^{3/8}+144\cdot6<870<900$, using $6^3<2^8$), the constant $1/(80\cdot16^4)$ and $\log(80\cdot16^4\cdot7^{16}/h)$, and the hypotheses of \nref{jc-criterion} (a) with $C=\mathsf A+\mathsf B+17/8$ and $c_0=\log(80\cdot16^4\cdot7^{16}/h)>0$ in step 9.
+\end{remark}

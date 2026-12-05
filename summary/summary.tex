@@ -9,7 +9,7 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\id}[1]{\texttt{#1}}
 \title{The disorder-averaged channel on the square lattice:\\ summary of the current state}
-\author{}\date{Version 1, 4 December 2026}
+\author{}\date{Version 2, 5 December 2026}
 \begin{document}\maketitle
 
 \noindent This is a short account for a reader new to the project. The full record, with every
@@ -37,7 +37,8 @@ alternating sum), which grows like $\sqrt{3\pi/8}\,(8/\pi)^{d/2}d^{-2}$. (\id{s-
 \item[R2 (confinement with explicit constants).] For $\sigma/J\ge11.85$,
 $\sup_tP_R(t)\le\mathcal U\,\nu^{d/2}$ with explicit numbers $\mathcal U$ and $\nu<1$, on the
 lattice and on every finite patch. The certificate is a finite computation in exact arithmetic.
-(\id{h-criterion}, \id{h-certificate}, \id{h-spatial})
+(\id{h-criterion}, \id{h-certificate}, \id{h-spatial}) The third campaign lowered the threshold to
+$\sigma/J\ge11.249903$ (R9).
 \item[R3 (logarithmic time law).] Let $\tau=\log(JT)/\ell$. For fixed $d\ge2$ and fixed $\tau$, as
 $h\to0$, the fraction of the plateau reached in the window $T$ tends to an explicit piecewise
 polynomial in $\tau$, the ratio of two volumes. At distance two, whenever $h\to0$ and $JT\to\infty$, the window-averaged escape is asymptotic
@@ -52,7 +53,8 @@ expression for the plateau is wrong by a factor exceeding $1.0004$ at $d=\lfloor
 \item[R5 (spatial rate at fixed disorder).] For each fixed $h\le\exp(-e^{10000})$ the lower and
 upper limits of $-d^{-1}\log Q_d(\infty)$ as $d\to\infty$ lie between
 $-\log(4Mh\ell)-20\log\ell/(m+2)$ and $-\log(4Mh\ell)+10\,\ell^{-1/4}$, where
-$m=\lfloor\ell^{1/8}\rfloor$. That the two limits agree is not proved. (\id{b-bracket})
+$m=\lfloor\ell^{1/8}\rfloor$. That the two limits agree is not proved. (\id{b-bracket}) The third
+campaign narrowed this enclosure and enlarged its range (R10).
 \item[R6 (the rate depends on the window).] Fix $0<u<v$. Under a still smaller threshold on $h$,
 which depends on $u$ and $v$, for every $u\le\tau\le v$ the same two limits for the window average
 at $JT=d\,h^{-\tau}$ lie within $\ell^{-1/64}$ of $-\log(4Mh\ell)+\kappa(\tau)$. (This $\tau$ is
@@ -67,25 +69,135 @@ is at most $2\log(3+2J\abs t)+2\sqrt2$. (\id{k-cut}, \id{k-plateau}, \id{k-fermi
 \id{k-entropy})
 \end{description}
 
+\noindent\emph{Results of the third campaign.} They were obtained after the first edition of the
+record, by the same procedure.
+\begin{description}[leftmargin=1.5em]
+\item[R8 (convergence in time).] For every $J,\sigma>0$ and every $R$ the escape probability
+itself converges, $P_R(t)\to P_R(\infty)$ as $t\to\infty$, with no time average and no assumption
+on the spectrum; for $\sigma/J\ge11.85$ the error is at most a constant times a negative power of
+$\sigma t$, with an explicit and very small exponent. The same holds on $\Z^D$ for every $D$ and
+on graphs of bounded degree, where the limit is the weight of the eigenvectors and nothing is
+claimed about its size. (\id{p-gap-measure}, \id{p-pointwise}, \id{p-rate}; \id{cu-gap},
+\id{cu-pointwise})
+\item[R9 (the certified range, and the benchmark in intervals).] On the lattice the
+bound of R2 holds for $\sigma/J\ge11.249903$. The method, a scalar criterion with one weight for
+every edge, cannot reach the benchmark (a test on blocks is not excluded): at $\sigma/J=2.309$, $4$, $6$, $8$,
+$10$ and $10.1$ its criterion and a convergent sum over self-avoiding walks cannot hold together,
+whatever weight is chosen. At the benchmark $\sigma/J=2.309$, $R=10$ the plateau of the escape
+probability lies in $[7.376\cdot10^{-13},\,0.999889596108]$ and that of the return probability in
+$[0.000011643517,\,0.43920983]$; at finite times the escape probability is enclosed to within
+$0.01$ for $Jt\le4.629085$, is at most $0.030186561$ for $Jt\le5$ and at most $0.244507900$ for
+$Jt\le6$, by a certificate that the referee replayed and reproduced with an independent program, written
+with exact fractions and integer square roots. No endpoint of these tables rests on a
+floating-point diagnostic. (\id{z-threshold}, \id{z-obstruction}, \id{z-table},
+\id{z-finite-time}, \id{ft-certificate}, \id{ft-enclosure})
+\item[R10 (a rate that exists at every disorder).] The half-plane population averaged over an
+exponential clock of any fixed mean has a spatial rate at every disorder, a minimum over energies
+that is concave in the inverse mean time; its limit $r^{\mathrm A}_0$ as the clock becomes long
+bounds the upper limit of R5 from above for $h\le20/237$. For $h\le e^{-1024}$ the two limits of R5
+and $r^{\mathrm A}_0$ lie in one interval of width less than $20492\log\ell/\ell$ around
+$-\log(4Mh\ell)$, and for $h\le e^{-10^7}$ of width less than $232\log\ell/\ell$. That they agree at a fixed $h$ is not proved, and two natural routes to it are
+closed by counterexamples. For $\ell\ge10^7$ their agreement is reduced to one estimate, which
+joins two and three squares of one length at a common energy with a loss $e^{-Cn^\alpha}$,
+$\alpha<1$; it is proved across a single bond, and across a full cut only with a loss linear in
+$n$, which is not enough. (\id{a-abel-rate}, \id{a-width},
+\id{r-enclosure}, \id{jc-enclosure}, \id{r-seam}, \id{r-joining}, \id{sr-criterion},
+\id{sr-bond}, \id{jc-criterion}, \id{jc-window})
+\item[R11 (the bridge-range law through a proportional distance).] The range of R4 is extended
+from $d\le\ell^{1/1000}$ to $d\le\ell/100$: there the plateau is asymptotic to
+$\sqrt{3\pi/8}\,(2MhK_0(h^2))^d/(\ell d^2)$ and the time law of R4 holds as stated.
+(\id{m-joint})
+\item[R12 (the chain and strips, at fixed disorder).] On the chain $\Z$, at every disorder, the
+plateau has a spatial rate, minus the logarithm of the top eigenvalue of an explicit positive
+matrix, and the window at which a fixed fraction of the plateau is reached satisfies
+$\log(JT)$ lies between two explicit multiples of $\sqrt d$, for $d$ beyond an onset that is
+astronomically large. More is true: the plateau is
+asymptotic to a positive constant, given by a formula that is not evaluated in closed form, times
+$\beta^{d-1}d^{-2}$, and $\log(JT)$ divided by
+$s_h\sqrt d$, with an explicit $s_h$, tends to the quantile of the range of a Brownian bridge,
+which is the law of R4 at fixed disorder. The report that proves this was read by two referees,
+and a third referee report went through the steps that the transcription had left open; it found
+two auxiliary statements false as written (a clause at the first landing site, and a bound stated
+for a probability that holds for a weighted integral), which were corrected, and it confirms the
+results stated here.
+A rate of convergence is proved, of order $d^{-1/20000}$ for the plateau and the
+clock-averaged profile and $(\log d)^{-1/4}$ for the profile itself, beyond an explicit distance
+that is far larger than any that can be computed; at the benchmark the scale is certified,
+$1.308636<s_h<1.308644$. Floating-point computations at
+$\sigma/J=2.309$ (no certificate) find the clock-averaged fractions still far from their limits
+$0.022$ and $0.5$: $0.29$ and $0.79$ at $d=48$, $0.15$ and $0.71$ at $d=192$, $0.065$ and $0.615$ at
+$d=1000$. On strips of any finite width the rate exists at
+every disorder, equals the long-clock limit of the strip's own rate on the Abel clock (the
+quantity of R10, for the strip), and $\log(JT)$ is at most of
+order $\sqrt{d\log d}$; a matching lower bound on strips of width two or more would follow
+from any one of several estimates, none of which is proved. So the two questions that are open on the lattice at fixed disorder are
+answered on the chain, and in part on strips; the constants are not uniform in the width.
+(\id{u-rate}, \id{ch-crossing}, \id{ch-plateau}, \id{ch-profile}, \id{cr-abel}, \id{cr-ordinary}, \id{cr-scale}, \id{cf-profile}, \id{q-rate}, \id{q-crossing},
+\id{tp-criteria})
+\item[R13 (the channel in diamond norm).] At the plateau the averaged evolution is, for
+$h\le2^{-64}$, within $o(h)$ in diamond norm of a mixture of two kinds of measurement: with
+probability $1-4\sqrt\pi\,h$ the position is measured, and with probability $\sqrt\pi\,h$ for each
+of the four perfect matchings of the lattice the particle is measured in the symmetric and
+antisymmetric combinations of the two sites of each bond of that matching. Its distance from the
+measurement of position alone is $4\sqrt\pi\,h+o(h)$. On a graph of largest degree $\Delta_{\max}$ the
+distance is $\sqrt\pi\,\Delta_{\max}h+o(h)$, for $h$ below a threshold that depends on the
+degree; the mixture is proved on $\Z^D$, with $2D$ matchings. (\id{d-plateau}, \id{d-structure},
+\id{cu-diamond})
+\item[R14 (capacities).] Restricted to inputs on finitely many sites, with a fresh potential at
+every use: at late times, for $\sigma/J\ge11.85$, the quantum capacity is at most an explicit
+negative power of $\sigma t$ and at the plateau it is zero; for $\sigma/J\ge2^{64}$ the classical capacity of the plateau
+is $\log n$ minus an explicit term of order $h\log(1/h)$, up to $o(h)$. With two-way classical
+communication the quantum capacity is positive at every finite time, for every disorder, and for
+$\sigma/J\ge11.85$ it tends to zero. Whether
+the unassisted quantum capacity vanishes from a finite time on is not decided: for two
+neighbouring input sites and $\sigma/J\ge2^{64}$, the output compressed to a finite rectangle and
+one flag gives a channel with zero capacity from an explicit time on, which grows with the
+rectangle; and whether the channel of the two sites is antidegradable from a finite time on,
+which would give zero capacity, is equivalent to one inequality that is not proved. (\id{j-late},
+\id{j-plateau}, \id{qc-distillable}, \id{qc-upper}, \id{qc-reduction}, \id{qa-rectangle},
+\id{qa-criterion})
+\item[R15 (several particles, and three dimensions).] For interacting particles at strong
+disorder the first hop sees the interaction only through the change of energy; these statements
+assume a localisation bound from the literature where they say so (\id{i-hop}, \id{i-pair}). On
+$\Z^3$ the confinement R2 holds for $\sigma/J\ge26.644219$; this number rests on a published bound
+for self-avoiding walks on the cubic lattice that nobody in the project has read beyond its
+abstract (\id{cu-confinement}, \id{in-saw3}).
+\item[R16 (the bridge-range law in every dimension).] On $\Z^D$, for every fixed $D\ge3$, the law
+R4 holds for the half-space and for the cube: with an error at most $\ell^{-1/20}$ for
+$2\le d\le\ell^{1/(1000D)}$ and $\log\ell\ge10^4(2D+1)^2$, and, with the plateau normalised as in
+R11, through $d\le\ell/(1000H_0^2)$, $H_0=100(2D+1)$, from $\log\ell\ge10^{320}H_0^4$ on. The limit
+profile and its scale are those of the plane. The report was read by two referees. As in R4 and
+R11 the disorder and the distance grow together; at a fixed disorder the profile is not known in
+any dimension above one. (\id{cw-window}, \id{cw-proportional})
+\end{description}
+
 \emph{What is not achieved.} The project's target (its ``north star'') is the whole curve
 $t\mapsto P_R(t)$ at $\sigma=2.309\,J$, $R=10$ to within $0.01$, with a proof. At that point the
-proved interval for the plateau is $[1.10\cdot10^{-15},\,0.99999750]$ (\id{h-floor},
-\id{h-return-upper}); sampled values on finite patches are $0.33$ to $0.42$. R1 and R3 are
+proved interval for the plateau is $[7.376\cdot10^{-13},\,0.999889596108]$, and the curve is
+enclosed to within $0.01$ only for $Jt\le4.629085$ (\id{z-table}, \id{ft-enclosure}); sampled values of
+the plateau on finite patches are $0.33$ to $0.42$. R1 and R3 are
 limits as $h\to0$ with no explicit range of $h$; R4 to R6 hold for $h\le\exp(-e^{10000})$ or
-smaller, far beyond any disorder that can be simulated. The sampled data at $\sigma/J\le6$ do
-not show the time law R4 (\id{n-exp1}).
+smaller, far beyond any disorder that can be simulated; R10 and R11 need $h\le e^{-1024}$ or
+smaller. The sampled data at $\sigma/J\le6$ do not show the time law R4 (\id{n-exp1}), and a second
+sampled experiment up to $\sigma/J=24$ does not show it either on the windows tested
+(\id{n-exp2}). On the lattice, at fixed disorder, neither the existence of the spatial rate nor the
+time law is proved.
 
-\emph{How sure we are.} Each of R1 to R7 was written by one AI model (\texttt{gpt-6.2-astra})
-and accepted by a different one acting as referee (\texttt{gpt-6.2-sol}); where the referee
-required repairs, they are applied. Of the 132 results in the record, 91 have
-this status; for 6 of them an identity or a constant was also reproduced by exact or closed-form
-computation. The record was then transcribed into a common notation by a third model, and each
-transcription was compared with its source by a further agent, which corrected nine errors that
-changed the mathematics (none in a formula, threshold or number quoted above). The
-referee read the source reports, not the transcriptions. \textbf{No human mathematician has
-checked any proof.} The thresholds are absurdly small and the constants are far from optimal;
-they are what the proofs give. Several of the inputs taken from the literature were not checked
-against their sources; each says how far it was checked.
+\emph{How sure we are.} Each theorem or bound above was written by one AI model and accepted by a different
+one acting as referee (\texttt{gpt-6.2-astra} and \texttt{gpt-6.2-sol}, in one direction or the
+other); where the referee required repairs, they are applied. The computed values without
+certificate (R12) and the input from the literature (R15) are marked where they appear. Of the 337 results in the
+record, 276 have this status; for 10 of them an identity, a constant or a certificate was
+also reproduced by an exact or closed-form computation (for some of them by the referee
+running the author's program again). The record was then transcribed into a common
+notation by a third model, and each transcription was compared with its source by a further
+agent. The audits corrected 32 passages that differed from their sources in the
+mathematics, most of them statements that said more than the source; steps that the transcribers
+had supplied were sent to a referee, and that reading found two auxiliary statements false as
+written, which were corrected (R12). The referees of the reports read the source reports, not the
+transcriptions. The thresholds are absurdly
+small and the constants are far from optimal; they are what the proofs give. Several of the inputs
+taken from the literature were not checked against their sources; each says how far it was checked.
 
 \section{The question}
 For a single potential the evolution $e^{-itH}$ is unitary. The disorder average
@@ -114,7 +226,7 @@ power of $1/h$. This is why the natural clock is $\tau=\log(JT)/\ell$, and why t
 approached extremely slowly. At distance $d$ the relevant exponent is the range of a random path
 with $d$ steps, which for large $d$ is the range of a Brownian bridge, of order $\sqrt d$: half of
 the plateau is reached when $\log(JT)\approx1.41\,\ell\sqrt d$. This is proved only when the
-distance is small compared with a power of $\ell$.
+distance is at most a small constant multiple of $\ell$ ($\ell/100$ on the square lattice).
 
 \emph{Fixed disorder.} If $h$ is fixed and $d\to\infty$ the previous arguments do not apply: the
 losses of the method grow with $d$ against a fixed gain, and the detours from the straight path
@@ -127,21 +239,28 @@ same leading term plus an explicit excess $\kappa(\tau)>0$, which decreases as $
 interval for the plateau at the benchmark.
 
 \section{What is open, and what failed}
-The record lists nine open problems. The main ones: a localisation criterion that works at
-intermediate disorder (the certified one stops at $\sigma/J=11.85$ and provably cannot be
-verified at $8$ in its present form); an estimate, uniform in the volume, for pairs of levels
-with a small gap; the existence of the spatial rate at fixed disorder; and whether the time law
-with the scale $\sqrt d$ holds at fixed disorder. Seven routes are recorded as closed, each with its
-ground (a refereed result for some; an unrefereed list of obstructions for the first; a rule of
-the project for the last two): the strong-disorder expansions at the benchmark, a supersymmetric model
-with a hard constraint and a convexity argument, scalar fractional-moment criteria at
-intermediate disorder, a bound on the plateau for each single potential, the window method at fixed
-disorder, evidence from systems of two or three sites, and certificates obtained by sampling.
+The record lists eleven open problems. The main ones: the north star itself; a localisation
+criterion that works at intermediate disorder (the certified one stops at $\sigma/J=11.249903$,
+and with a constant weight on the edges its criterion cannot hold at $\sigma/J=10.1$); an estimate,
+uniform in the volume, for pairs of levels with a small gap; the existence of the spatial rate on
+the lattice at fixed disorder (it is enclosed in a narrow interval for $\ell\ge1024$, exists on
+the chain and on strips, and is reduced on the lattice to joining estimates that are not proved);
+the time law at fixed disorder on the lattice (proved on the chain, bounded from above on
+strips); whether the quantum capacity of the averaged channel vanishes from some finite time on;
+and, in dimension three and more, the profile at a fixed disorder and the mass that stays
+localised at weak disorder. Ten routes are recorded as closed, each
+with its ground (a refereed result for most; a rule of the project for the last two): the
+strong-disorder expansions at the benchmark, a supersymmetric model with a hard constraint and a
+convexity argument, scalar fractional-moment criteria at intermediate disorder, a bound on the
+plateau for each single potential, the window method at fixed disorder, joining slabs sample by
+sample and isolating the marked level, a generator for the plateau from the stochastic-integral
+series, the factorisation of the chain on the lattice, evidence from systems of two or three
+sites, and certificates obtained by sampling.
 
 \section{How the record is organised}
 \begin{itemize}[leftmargin=1.5em]
 \item \texttt{paper/paper.pdf}: the canonical report. It states the headline results, explains
-how the results fit together, fixes the notation, and then prints all 132 results with their
+how the results fit together, fixes the notation, and then prints all 337 results with their
 proofs, each with a mark that says how far it has been checked.
 \item \texttt{dag.md}: one row per result, with its dependencies and status;
 \texttt{tools/dag.py check} verifies it against the files.

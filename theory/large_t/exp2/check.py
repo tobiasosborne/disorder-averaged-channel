@@ -5,8 +5,9 @@ from scipy.integrate import quad
 from scipy.linalg import eigh
 from scipy.optimize import brentq
 from analyze import multiplicities
-from run import (NT, TIMES, cauchy_pdf, diagonalize, geodesic_weight, library, normal_pdf, patch, regions,
-                 resonance, site_windows)
+from run import (CELLS, NT, TIMES, cauchy_pdf, crop, diagonalize, geodesic_weight,
+                 library, normal_pdf, patch, regions, resonance, rng_for, site_windows,
+                 targeted_fields)
 
 
 def main():
@@ -116,5 +117,32 @@ def main():
                                         for f in (.1, .25, .5, .75, .9)])
 
 
+def check_resonant_field():
+    label, stratum, sample = 's24', 6, 950
+    sigma, side, paired_side, split, *_ = CELLS[label]
+    r, k, _, field, draw, _ = targeted_fields(
+        rng_for(label, 'tilt', stratum, sample), sigma, split, stratum,
+        max(side, paired_side)//2, 'tilt')
+    field = crop(field, side).copy()
+    n = side * side
+    landing = n//2 + r + k*side
+    field.flat[landing], _ = resonance(field, r, k, draw)
+    hamiltonian = patch(side).copy(order='F')
+    hamiltonian.flat[::n+1] = field.ravel()
+    windows = []
+    for driver in ('evd', 'evr'):
+        e, u = eigh(hamiltonian, driver=driver, check_finite=False)
+        marks = u[n//2] * u[landing]
+        window, _, _ = site_windows(e, marks, roundoff_prune=False)
+        pair = np.argsort(abs(marks))[-2:]
+        print(driver, 'sample 950 site plateau', window[NT+1],
+              'leading pair gap', abs(e[pair[0]] - e[pair[1]]))
+        windows.append(window)
+    relative = np.max(abs(windows[0][:NT] - windows[1][:NT])) / windows[0][NT+1]
+    print(f'Maximum relative window difference on sample 950: {relative:.3g}')
+    assert relative < 1e-8
+
+
 if __name__ == '__main__':
     main()
+    check_resonant_field()

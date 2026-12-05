@@ -1,0 +1,77 @@
+\nodehead{cu-rate}{Effective rate of ordinary-time convergence in the confinement regime}{accepted}{\nref{cu-gap}, \nref{cu-pointwise}, \nref{cu-confinement}, \nref{p-rate}, \nref{p-window}, dictionary}
+\units{$\sigma$-units; $u=\sigma t$}
+\provenance{REPORT25 \S5 (statement and steps $\langle1\rangle1$ to $\langle1\rangle4$) and the single-power prefactors of REVIEW25 \S2 (the paragraph after ``\S5 steps 1--4'')}{REVIEW25 summary table target 4: ``CORRECT'' (dyadic majorant and explicit power at fixed disorder and radius in the confinement regime); \S2 ``\S5 steps 1--4'' with the table rows ``p-rate 1--3'' and ``p-rate 4--5 and p-window 1''; accepted statement 4 of \S7; supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item C1 ``CORRECT''}{exact arithmetic of the constants only: $A_0=10m(4m)^m$ at $m=12$ and $64(A_0+10)$, recomputed by the transcriber and in agreement with the report and the referee; no sampling}
+\begin{statement}
+This node concerns the hypercubic lattice $\Z^D$, $D\ge1$ (for $D=3$ the cubic lattice), not the square lattice of the dictionary. Gaussian model, $h=J/\sigma$, $\widetilde H=\diag(v)-hA$ on $\Z^D$ and on its finite induced subgraphs, in $\sigma$-units, $u=\sigma t$; $o$ is the launch (the report writes $a$), $P_R$ the escape probability from the sup-norm cube $B_R$ of radius $R$ about $o$, $Q_d$ the population of $\{x_1\ge d\}$, and $\Pi_{xo}$ the plateau of \nref{cu-pointwise}.
+
+\emph{Hypothesis (H) (confinement).} There are $\theta>0$ and $U<\infty$ such that on every finite induced subgraph of $\Z^D$ and on $\Z^D$, for every launch, every $d\ge1$ and every time, the averaged probability of being outside the cube of radius $d-1$ about the launch is at most $U\ee^{-\theta d/2}$. This holds on $\Z^3$ for $0<h\le1/26.644219$ with the $\theta$ and $U$ of \nref{cu-confinement} (1) (by \nref{cu-confinement} (b)), and on $\Z^D$ for every $D$ and $h<(2Dc_{3/4})^{-4/3}$ with the $\theta,U$ of \nref{cu-confinement} (d) at $b=2D$.
+
+Take $q=\max(2,2D)$ in \nref{cu-gap}, and let $m=2q$, $B$, $\mathsf F$, $n_0$, $z_j$, $k=k(n)$, $C$ be the constants of \nref{cu-gap} (1). Put $A_0=10m(4m)^m$ and, for $u\ge1$,
+\begin{gather*}
+ L=\lceil(8/\theta)\log(2u)\rceil,\quad N=(2L+1)^D,\quad K=2Dh+\sqrt{6\log(2u)},\\
+ n=u^{1/[16(A_0+10)]},\quad \epsilon=k/[8(nN)^2].
+\end{gather*}
+For $u\ge u_0=n_0^{16(A_0+10)}$ (so that $n\ge n_0$; $k=k(n)$ is evaluated at this $n$) put
+\begin{align*}
+ Y(u)&=\sqrt{(C+2)/n}+2N(2u)^{-3}+32M^2(K+2)N^2/n+1000N^4n/(u\epsilon^2),\\
+ Z(u)&=\sum_{j\ge0}\Bigl[2Y(2^ju)+4(2D)h\sqrt U/(2^ju)\Bigr].\tag{1}
+\end{align*}
+\textbf{(a)} (Majorant.) For $u=\sigma t\ge u_0$ and every site $x$, every $R\ge0$ and every $d\ge1$,
+\begin{align*}
+ \abs{p_t(x)-\Pi_{xo}}&\le\min(1,Z(u)),\\
+ \abs{P_R(t)-P_R(\infty)}&\le\min\bigl(1,(2R+1)^DZ(u)\bigr),\\
+ \abs{Q_d(t)-Q_d(\infty)}&\le\min\bigl(1,NZ(u)+2U\ee^{-\theta L/2}\bigr).
+\end{align*}
+Before the onset ($u<u_0$) the bound one is used. \textbf{(b)} (Power.) With $\gamma=1/[64(A_0+10)]$ these errors are $O_{h,D,R}(u^{-\gamma})$ at fixed parameters. In the cubic case $q=6$, $m=12$, $B=37$, $A_0=120\cdot48^{12}=17950481171770528235520$ and $64(A_0+10)=1148830794993313807073920$, so $\gamma=1/1148830794993313807073920$. \textbf{(c)} (Explicit single-power prefactors, REVIEW25 \S2.) Put $\mathsf w_\theta=(3+16/\theta)^D$ (the referee's $D_\theta$), $W(u)=1+\log(2u)$, $u_0$ as above and
+\begin{align*}
+ A_Y&=\sqrt{C+2}+\mathsf w_\theta/4+32M^2(2Dh+2+\sqrt6)\,\mathsf w_\theta^2+64000\cdot6^4h^{-4}\mathsf w_\theta^8,\\
+ A_Z&=2A_Y+4(2D)h\sqrt U,\qquad
+ C_{\mathrm{time}}=\max\Bigl\{u_0^\gamma,\ \frac{A_Z\,(1+\log2+8D/\gamma)^{8D}}{1-2^{-\gamma}}\Bigr\},
+\end{align*}
+Then $\abs{p_t(x)-\Pi_{xo}}\le C_{\mathrm{time}}\,u^{-\gamma}$ for all $u\ge1$ and all sites $x$; the fixed cube escape error is at most $(2R+1)^DC_{\mathrm{time}}u^{-\gamma}$; and the half-space error is at most $C^{\mathrm{half}}_{\mathrm{time}}u^{-\gamma}$ with
+\[
+ C^{\mathrm{half}}_{\mathrm{time}}=\max\Bigl\{u_0^\gamma,\ \frac{\mathsf w_\theta A_Z\,(1+\log2+9D/\gamma)^{9D}}{1-2^{-\gamma}}+2U\Bigr\}.
+\]
+(The rate $\gamma$ is not claimed to be sharp: ``the proof supplies no sharp exponent''. The letters $L,N,K,n,\epsilon,Y,Z,A_0$ are local to this node.)
+\end{statement}
+\begin{proof}
+\step{1}{1} The patch correction: spacing exceptions and the potential tail.
+\pf
+The proof of \nref{p-rate} steps 1--3 acts on an arbitrary $N'\le N$ dimensional real symmetric matrix with Gaussian diagonal. Here are the inputs and costs. Interlacing after a site deletion bounds $N_I-1$ by the deleted interval count. Weight by that site's spectral projection in $I$, use conditional root averaging $M|I|$, then sum sites and apply the same bound to each deleted level count. This gives $\E N_I(N_I-1)\le M^2N^2|I|^2$. Except on an event of probability $2N(2u)^{-3}$ all potentials have modulus at most $K-2Dh$, so all energies lie in $[-K,K]$. Cover pairs of spacing $<2/n$ by at most $Kn+3$ intervals of length $4/n$ on a $2/n$ mesh. Their exception cost is bounded by the two middle terms of $Y$. The total absolute pair mark for any landing is at most one by Cauchy--Schwarz.
+\step{1}{2} The low-gradient exceptions and the first term of $Y$.
+\pf
+Outside this spacing exception discard for each partner root mass below $1/(nN)$, costing at most $2/n$ under return weights. A gap with $\|\nabla g\|<2\epsilon$ has all intensity differences bounded by $2\epsilon$ by Hellmann--Feynman. Division by the two root masses bounds each squared ratio difference by $2\epsilon[nN+(nN)^2]\le k$. \nref{cu-gap} (a) now gives critical pair cost $(C+2)/n$ for the return. Cauchy--Schwarz with total return mass one at the other site gives the first term in $Y$.
+\step{1}{3} Integration by parts on the retained pairs: the last term of $Y$.
+\pf
+For completeness use the two scalar ramps $\chi(z)=(z-1)_+\wedge1$ at $n$ times the minimum spacing and at $\|\nabla g\|/\epsilon$. On their support eigenvector derivatives in a diagonal variable have norm at most $n$ by inversion on the orthogonal complement. Thus the four-factor mark derivative and each gap Hessian entry are at most $4n$, and $|\partial_i\|\nabla g\||\le4n\sqrt N$. The vector $\nabla g/\|\nabla g\|^2$ has components at most $1/\epsilon$ and diagonal derivatives at most $(4+8\sqrt N)n/\epsilon^2$. Differentiating the cutoffs costs $2n+4n\sqrt N/\epsilon$ before multiplication by the vector component. Gaussian integration by parts on $e^{ivg}$ therefore costs at most $(11+12\sqrt N)n/(v\epsilon^2)$ per coordinate and pair, including $\E|v_i|\le1$. Ramps extended by zero at degeneracy make the field times the mark locally Lipschitz on coordinate lines and Gaussian decay kills endpoint terms. Summing $N^3$ terms proves the last term of $Y$ for every $v\ge u$ on this same patch with these same cutoffs. One-site patches have zero correction. These differentiations and counts are independent of lattice dimension.
+\step{1}{4} Comparison of the instantaneous values at $u$ and $2u$ on one patch, telescoping, and summability.
+\pf
+Use the same patch for the two instantaneous times $u,2u$, namely the intersection with the radius-$L$ cube about the launch. Duhamel with the cut propagator on the launch side costs in mean vector norm at most $bhv\sqrt U e^{-\theta L/4}$ for $v\le2u$. Indeed the cut operator has norm at most $bh$ on the inner boundary and its incident layer is outside the cube of radius $L-1$. This is \nref{p-window} step 1 with $b=2D$. Projection probabilities differ by at most twice the vector error. Thus the two ambient values differ by at most $2Y(u)+4bh\sqrt U/u$, using the one patch plateau and $e^{-\theta L/4}\le(2u)^{-2}$. Telescoping and \nref{cu-pointwise} (a) and (b) identify the limit. The half-space tail uses (H) both at the specified time and for the plateau by tightness. For summability, $k^{-2}\le6^4 h^{-4}n^{4A_0+4}$. Hence $n/\epsilon^2\le64\cdot6^4h^{-4}N^4n^{4A_0+9}$, and the oscillatory contribution decays like $N^8u^{-3/4}$. The other terms consist of powers of $\log(2u)$ times $u^{-1/[16(A_0+10)]}$ or faster, and the first term has exponent $1/[32(A_0+10)]$. Absorbing fixed log powers into the difference of these exponents gives the announced rate; the dyadic series of each resulting power is geometric. This avoids transferring a window estimate to the infinite volume.
+\step{1}{5} The single-power form (the referee's derivation, REVIEW25 \S2).
+\pf
+Here $b=2D$.
+For a single power prefactor, write $\gamma=1/[64(A_0+10)]$, $u_0=n_0^{16(A_0+10)}$, $\mathsf w_\theta=(3+16/\theta)^D$, and $W(u)=1+\log(2u)$. Set
+\[
+ A_Y=\sqrt{C+2}+\mathsf w_\theta/4+32M^2(2Dh+2+\sqrt6)\mathsf w_\theta^2
+      +64000\cdot6^4h^{-4}\mathsf w_\theta^8,\qquad A_Z=2A_Y+4bh\sqrt U .
+\]
+For $u\ge u_0$, $N\le \mathsf w_\theta W(u)^D$, $n=u^{4\gamma}$, and $K+2\le(2Dh+2+\sqrt6)W(u)$. Each term of $Y$ is covered by its term in $A_YW(u)^{8D}u^{-2\gamma}$, using $n^{4A_0+9}\le u^{1/4}$. Thus the $j$-th summand of $Z(u)$ is at most $A_ZW(2^ju)^{8D}(2^ju)^{-2\gamma}$. For $x\ge1$, $W(x)^p x^{-\gamma}\le(1+\log2+p/\gamma)^p$ by maximising $t e^{-\gamma t/p}$ for $t=\log x$. A site error is at most $C_{\rm time}u^{-\gamma}$ for all $u\ge1$, where
+\[
+ C_{\rm time}=\max\{u_0^\gamma,\ A_Z(1+\log2+8D/\gamma)^{8D}/(1-2^{-\gamma})\}.
+\]
+Multiply by $(2R+1)^D$ for fixed cube escape. For the half-space use the same summation with $p=9D$ and coefficient $\mathsf w_\theta A_Z$ for $N Z(u)$. Add $2U$ to its large-time prefactor to cover the displayed tails, and take the maximum with $u_0^\gamma$. The report's $\min(1,\cdot)$ series remains an all-time majorant.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ bound the correction on one patch by $Y(u)$; step $\langle1\rangle4$ gives the difference of the ambient values at $u$ and $2u$ by $2Y(u)+4(2D)h\sqrt U/u$, whence, summing over the dyadic times $2^ju$ and using the limit of \nref{cu-pointwise}, (a) for the site, the cube and the half-space (the tail term $2U\ee^{-\theta L/2}$ is (H)); step $\langle1\rangle4$ also gives the exponent in (b); step $\langle1\rangle5$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The proof uses the \emph{proofs} of \nref{p-rate} (steps 1 to 3, and the growth calculation of step 5) and \nref{p-window} (step 1) at the new parameters, as REPORT25 does (``The proof of \nref{p-rate} steps 1--3 acts on an arbitrary $N'\le N$ dimensional real symmetric matrix'', ``This is \nref{p-window} step 1 with $b=2D$''), not their statements. REVIEW25 \S2: p-rate 1--3: free for finite real symmetric matrices with independent Gaussian diagonals, change for $K,n_0,C,k$ and the site count; p-rate 4--5 and p-window 1: change for cut hopping and volume; the dyadic comparison of instantaneous probabilities with the same patch plateau replaces the window-rate estimate and its $L^p$ refinements, which are unused. (ii) The hypothesis (H) is the transcriber's way of writing ``assume (4.1) on hypercubic patches, with the constants in \S4 or the accepted planar certificate in dimension two'' (REPORT25 \S5) and ``use any parameters of statement 3 on the lattice and its patches, or the accepted planar confinement parameters'' (REVIEW25 statement 4). In dimension two (H) holds for $\sigma/J\ge11.85$ by \texttt{h-spatial} (c) (planar), which is not cited as a dependency because (H) is the hypothesis. (iii) The explicit half-space prefactor $C^{\mathrm{half}}_{\mathrm{time}}$ in (c) is the transcriber's literal rendering of the referee's sentences ``For the half-space use the same summation with $p=9D$ and coefficient $D_\theta A_Z$ for $NZ(u)$. Add $2U$ to its large-time prefactor to cover the displayed tails, and take the maximum with $u_0^\gamma$''; the referee does not print the formula. (iv) In step $\langle1\rangle5$ the referee writes $D_\theta$ for $(3+16/\theta)^D$ and $A_Y$ with $b$ for the maximal degree; here $D_\theta$ is renamed $\mathsf w_\theta$ (the letter $D$ is the dimension) and $b=2D$. (v) The statement uses the $\min(1,\cdot)$ series as an all-time majorant: ``the majorant specifies constants without an unspecified onset for the inequality'' (REPORT25).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The exponent $\gamma$ is a power, not a rate in the sense of the chain results; no lower bound on the error and no sharp exponent is claimed. The statement is in the confinement regime (H) only: where (H) is not known (for example $D=3$ above the certified disorder) it says nothing.
+\end{remark}
+\begin{remark}
+\emph{Reading; owner's note of 2026-12-05.} The formula for $C^{\mathrm{half}}_{\mathrm{time}}$ in part (c) is the
+transcriber's rendering of the referee's sentences (REVIEW25 \S2): the referee gives the constant in words and
+prints no formula. The audit (\texttt{consolidation/audit/cu.md}, unresolved item 2) compared the formula with
+those sentences term by term. It has not been read by a referee in this printed form. (The step examined is the formula for $C^{\mathrm{half}}_{\mathrm{time}}$ in part (c); this supersedes the preceding sentence.) The supplemental referee report REVIEW\_T3, item C1, examined this step and found it correct; its argument is recorded there.
+\end{remark}

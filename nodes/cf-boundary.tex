@@ -1,0 +1,92 @@
+\nodehead{cf-boundary}{Logarithmic Riccati transfer on the chain and its upper-boundary Möbius action}{accepted}{\nref{v-riccati}, \nref{ch-leads}, \nref{v-bridge}, \nref{v-curvature}, \nref{ch-local}}
+\units{$\sigma$-units: $E$, $\eta$, $z=E+\mathrm i\eta$ and potentials divided by $\sigma$, $h=J/\sigma>0$; $d\ge1$ a number of sites}
+\provenance{REPORT32 \S3.3, steps $\langle1\rangle1$ to $\langle1\rangle4$, displays (5) to (10); summary item 3, first two sentences}{REVIEW32 summary table item 3, ``Riccati identities (5)--(10)'': CORRECT (``Includes the physical zero-width integral at fixed distance and the pointwise upper-boundary eigenfunction asymptote''); \S``Statements eligible for \texttt{accepted}, with proof audit'', item 3, steps $\langle1\rangle1$ to $\langle1\rangle4$ (step $\langle1\rangle5$ is the conjecture \texttt{cf-shift}, not part of this node)}{symbolic checks of the referee (\texttt{review32\_scratch/exact.py}) are mentioned but not described by the referee; the identities are derived in the proof}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$, a deterministic $E\in\R$ and $d\ge1$; $M=(2\pi)^{-1/2}$, $\rho(v)=M\ee^{-v^2/2}$, $\operatorname{Pois}_\gamma(t)=\gamma/(\pi(t^2+\gamma^2))$ and $\operatorname{Voigt}(\mu,\gamma)=(\operatorname{Pois}_\gamma*\rho)(\mu)$ (unit Gaussian standard deviation, Cauchy half-width $\gamma$); $\operatorname{Voigt}(\mu,0)=\rho(\mu)$, and $\operatorname{Voigt}\le M$ including width zero. For $\eta>0$ let $z=E+\mathrm i\eta$, $m_z$ the boundary diagonal resolvent of the right half-line, $a=h^2\re m_z$, $w=h^2\im m_z/\eta$ and $\nu$ the law of $(a,w)$ (\nref{v-riccati}); $(a_l,\beta_l)$ is an independent draw from $\nu$ (the left lead). Riccati coordinates: $x=a/h$, $y=\tfrac12\log(1+w)$, so $\ee^{2y}=1+w$; $L=\log(h/\eta)$. For a fresh standard Gaussian $v$ put $z_v=(v-E)/h-x$ and $c=\ee^{2y-L}$ (at $\eta=0$ take $c=0$). The state update and the survival factor are
+\begin{equation*}
+ x'=\frac{z_v}{z_v^2+c^2},\qquad
+ y'=\frac12\log\!\Bigl(1+\frac{\ee^{2y}}{z_v^2+c^2}\Bigr),\qquad S(y)=1-\ee^{-2y}, \tag{1}
+\end{equation*}
+and the terminal is
+\begin{equation*}
+ \mathsf T_\eta(x,y)=\E_\nu\Bigl[\frac{\ee^{2y}-1}{\ee^{2y}+\beta_l}\operatorname{Voigt}\bigl(E+hx+a_l,\ \eta(\ee^{2y}+\beta_l)\bigr)\Bigr]. \tag{2}
+\end{equation*}
+
+\smallskip\noindent(a) (\emph{The transfer.}) For $\eta>0$, the energy integral over $E$ of the following equals the Abel population $Q^{\mathrm A}_d(\eta)$: start with the right lead law $\nu$ (in the coordinates $(x,y)$), take $d-1$ steps (1) each weighted by the source survival $S(y)$, and contract with the terminal (2). The same construction at $\eta=0$ ($c=0$, with the limit law $\nu_0$ of the real leads of \nref{ch-leads} (e) and $\operatorname{Voigt}(\mu,0)=\rho(\mu)$) has energy integral equal to the plateau $Q_d(\infty)$.
+
+\smallskip\noindent(b) (\emph{The interior kernel.}) Let $\alpha=(v-E)/h$. At $c=0$ and large $y$, after the reweighting by $\ee^{y'-y}$, the one-step operator on functions of the slope $x$ is
+\begin{equation*}
+ K_{\mathbb R}f(x)=\int_{\mathbb R}h\rho(E+h\alpha)\,\abs{\alpha-x}^{-1}f\bigl((\alpha-x)^{-1}\bigr)\,\dd\alpha. \tag{3}
+\end{equation*}
+Its right eigenfunction is $g_{\mathbb R}(x)=g_E(\theta(x))/\sqrt{1+x^2}$ ($\theta(x)$ the angle of the direction $(1,x)$, $g_E$ the angular eigenfunction of \nref{ch-local}), which is positive with $g_{\mathbb R}(x)\asymp(1+\abs x)^{-1}$, and $K_{\mathbb R}g_{\mathbb R}=\mu_Eg_{\mathbb R}$. The two twisted angular kernels describe opposite increments up to an endpoint term, and the bulk variance per step is $v_h$ at $E=0$.
+
+\smallskip\noindent(c) (\emph{The upper boundary.}) Put $y=L/2+c_0$ and $z_\ast=x+\mathrm i\,\ee^{2c_0}$ with $x,c_0$ fixed and $L\to\infty$. Then, for fixed fresh $v$, $x'+\mathrm i\ee^{2(y'-L/2)}\to(\alpha-z_\ast)^{-1}$, $S(y)\to1$ and $\ee^{y'-y}\to\abs{\alpha-z_\ast}^{-1}$, and convergence holds on bounded continuous tests of $z_\ast$ after the weighting by $\ee^{y'-y}$. The limit operator acts on functions of $z$ in the upper half-plane by the weighted real Möbius action
+\begin{equation*}
+ K_+f(z)=\int_{\mathbb R}h\rho(E+h\alpha)\,\abs{\alpha-z}^{-1}f\bigl((\alpha-z)^{-1}\bigr)\,\dd\alpha=\E\bigl[\abs{\alpha-z}^{-1}f(\mathsf M_\alpha z)\bigr], \tag{4}
+\end{equation*}
+$\mathsf M_\alpha z=(\alpha-z)^{-1}$. The lower boundary limit of (1) at fixed $x,y$ is the same update at $c=0$ with $S(y)$ retained.
+
+\smallskip\noindent(d) (\emph{The positive eigenfunction and its linear asymptote.}) The function
+\begin{equation*}
+ (\mathcal Pg_{\mathbb R})(z)=\int_{\mathbb R}\frac{g_{\mathbb R}(t)}{\abs{z-t}}\,\dd t \tag{5}
+\end{equation*}
+is finite and positive for $\im z>0$ and satisfies $K_+\mathcal Pg_{\mathbb R}=\mu_E\,\mathcal Pg_{\mathbb R}$. For fixed $x$, as $c_0\to-\infty$,
+\begin{equation*}
+ \frac{\mathcal Pg_{\mathbb R}(x+\mathrm i\ee^{2c_0})}{4g_{\mathbb R}(x)}
+ =-c_0+\frac{\log2}{2}+\frac1{4g_{\mathbb R}(x)}\int_{\mathbb R}\frac{g_{\mathbb R}(x+t)-\one_{\abs t\le1}g_{\mathbb R}(x)}{\abs t}\,\dd t+o(1). \tag{6}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the exact transfer (1), (2) and the zero-width substitution.
+\step{2}{1} The update.
+\pf By \nref{v-riccati} (a) the Schur recursion gives $(a',w')=\bigl(h^2x_v/(x_v^2+\mathsf C_1^2),\,h^2(1+w)/(x_v^2+\mathsf C_1^2)\bigr)$ with $x_v=v-E-a$ and $\mathsf C_1=\eta(1+w)$, in particular $w'=h^2(1+w)/[(v-E-a)^2+\eta^2(1+w)^2]$. Put $x=a/h$, $\ee^{2y}=1+w$, $t=\alpha-x=z_v$ and $c=(\eta/h)\ee^{2y}=\ee^{2y-L}$. Then $x'=t/(t^2+c^2)$, $\ee^{2y'}=1+\ee^{2y}/(t^2+c^2)$, and the source survival is $w/(1+w)=1-\ee^{-2y}$. This is (1).
+\step{2}{2} The terminal.
+\pf In \nref{v-riccati} (a) the terminal is $\int\nu(\dd A,\dd W)\frac{w}{1+w+W}\bigl(\operatorname{Pois}_{\eta(1+w+W)}*\rho\bigr)(E+a+A)$. With $w=\ee^{2y}-1$ and $a=hx$ the factor is $w/(1+w+\beta_l)=(\ee^{2y}-1)/(\ee^{2y}+\beta_l)$ times the unit-Gaussian Voigt density at $E+hx+a_l$ of Cauchy half-width $\eta(\ee^{2y}+\beta_l)$. This is (2). No extra step, time factor or $\pi$ enters. The Voigt density is bounded by $M$, including width zero.
+\step{2}{3} The identity at $\eta>0$.
+\pf The transfer starts with $\nu$, takes $d-1$ steps with source survival $S$ and contracts with (2): this is the integrand $(K^{\mathrm{surv}})^{d-1}\mathsf T_z$ of $I_d(\eta)$ in \nref{v-riccati} (a), written in the coordinates $(x,y)$; its energy integral is $Q^{\mathrm A}_d(\eta)$ by \nref{v-riccati} (a), (2).
+\step{2}{4} Zero width at fixed energy.
+\pf At each deterministic energy the joint lead convergence of \nref{ch-leads} (e) (in probability, as $(E,\eta)\to(E_0,0)$ along deterministic sequences) and the fresh continuous Gaussian at each step justify applying (1) at zero width by bounded convergence at any fixed distance: coupled convergence in probability at a deterministic energy extends through finitely many innovations, whose conditional pole probability is zero, and boundedness by $M$ gives convergence of expectations.
+\step{2}{5} Tightness for the energy integral.
+\pf To pass to the energy-integrated zero-width formula, use $\eta\sum_{n\ge d}\abs{G_{n0}}^2/\pi\le\im G_{00}/\pi$ (the Ward bound): the integrand of the energy integral is at most the root spectral measure convolved with the normalized Poisson kernel. For $0<\eta\le1$ and an energy cutoff $E_{\mathrm c}$: the part of the root spectral measure (the spectral measure of $\delta_0$, the launch site) beyond $\abs\lambda>E_{\mathrm c}/2$ costs at most $4(1+2h^2)/E_{\mathrm c}^2$ by its expected second moment $1+2h^2$; for $\abs\lambda\le E_{\mathrm c}/2$ the Cauchy tail of the kernel costs at most $4\eta/(\pi E_{\mathrm c})$. Hence the expected integral over $\abs E>E_{\mathrm c}$ is at most $4(1+2h^2)/E_{\mathrm c}^2+4\eta/(\pi E_{\mathrm c})$, uniformly for $0<\eta\le1$. Compact energy integrands are bounded by $M$ after averaging over the root. These give uniform tightness and compact domination.
+\step{2}{6} The plateau.
+\pf Taking $\eta\downarrow0$ at fixed $d$ gives the equality of the zero-width integral to $Q_d(\infty)$ by \nref{v-riccati} (b).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{2} Part (b): the interior kernel.
+\step{2}{1} The kernel (3).
+\pf In the interior, $y'\simeq y+\log\abs{x'}$ for $y$ large and $2y-L$ far negative. At $c=0$ and large $y$ the interior weight is $\abs t^{-1}$ away from $t=0$. The reweighting by $\ee^y$ leaves the slope kernel (3). The real matrix $\mathsf A(\alpha)$ of \nref{ch-local} sends $(1,x)^t$ to $(\alpha-x,1)^t$; the unit-vector stretch is $\abs t\sqrt{1+x'^2}/\sqrt{1+x^2}$, so its logarithm is $-\log\abs{x'}+\tfrac12\log(1+x'^2)-\tfrac12\log(1+x^2)$.
+\step{2}{2} Eigenfunction.
+\pf The last two terms telescope, so the two twisted angular kernels describe opposite increments up to an endpoint term; the pressure convention and the invariance under this tilt conjugation are those of \nref{v-curvature} and REVIEW27 \S3. The right eigenfunction $g_{\mathbb R}(x)=g_E(\theta(x))/\sqrt{1+x^2}$ of (3) is positive and of order $(1+\abs x)^{-1}$ by the two-sided bounds of \nref{v-bridge}. The formula (3) for the real kernel can be used on the eigenfunction; the integral of the constant test $1$ at a real pole would diverge.
+\step{2}{3} The variance.
+\pf At criticality the two additive displacements have opposite signs up to the difference of the endpoint values of $\tfrac12\log(1+x^2)$. Under the stationary angular law this function has finite second moment (bounded angular density and an integrable squared logarithmic singularity). Its difference changes the variance per step by $o(1)$, by Cauchy--Schwarz and the $O(m)$ second moment of \nref{v-bridge}. This gives the variance convention: the bulk variance is $v_h$ at zero energy.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Part (c): the one-step upper limit.
+\pf At $y=L/2+c_0$ and fixed $v$ the next imaginary coordinate is exactly $\ee^{2(y'-L/2)}=\ee^{-L}+\ee^{2c_0}/\abs{\alpha-z_\ast}^2$ (because $z_v^2+c^2=\abs{\alpha-z_\ast}^2$ with $c=\ee^{2c_0}$), and the real coordinate is $\re\mathsf M_\alpha z_\ast$. Hence $x'+\mathrm i\ee^{2(y'-L/2)}\to(\alpha-z_\ast)^{-1}$ as $L\to\infty$. The source survival tends to one and $\ee^{y'-y}=\sqrt{\ee^{-2y}+\abs{\alpha-z_\ast}^{-2}}\le\ee^{-y}+\ee^{-2c_0}$, with $\ee^{y'-y}\to\abs{\alpha-z_\ast}^{-1}$. This proves the limiting step and convergence on bounded continuous tests of $z_\ast$ after weighting, and the limit operator is (4) (with $\alpha=(v-E)/h$ and the density $h\rho(E+h\alpha)$ of $\alpha$). The lower limit of (1) for fixed $x,y$ is the same update at $c=0$ and $S(y)$ is retained.
+\step{1}{4} Part (d): the eigenpair and the asymptote.
+\step{2}{1} The intertwining.
+\pf For $\mathsf M_\alpha z=(\alpha-z)^{-1}$ the modulus of $\mathsf M_\alpha z-\mathsf M_\alpha t$ is $\abs{z-t}/(\abs{\alpha-z}\abs{\alpha-t})$, and the real substitution $t\mapsto\mathsf M_\alpha t$ has Jacobian $\abs{\alpha-t}^{-2}$ on both sides of the pole. Changing variables on both intervals separated by the pole gives $\abs{\alpha-z}^{-1}\mathcal Pf(\mathsf M_\alpha z)=\mathcal P(\abs{\alpha-\cdot}^{-1}f\circ\mathsf M_\alpha)(z)$, which intertwines $\mathcal P$ with the real weighted action.
+\step{2}{2} The eigenvalue.
+\pf Integrate in $\alpha$ against $h\rho(E+h\alpha)$; by positivity (Tonelli) and (3), $K_+\mathcal Pg_{\mathbb R}=\mathcal P(K_{\mathbb R}g_{\mathbb R})=\mu_E\mathcal Pg_{\mathbb R}$. The decay $g_{\mathbb R}(t)\asymp(1+\abs t)^{-1}$ makes (5) finite for $\im z>0$, so this gives the eigenpair; harmonicity here means the eigenfunction equation after division by $\mu_E$.
+\step{2}{3} The asymptote (6).
+\pf For fixed $x$ and $z=x+\mathrm i\ee^{2c_0}$ split the integral (5) at $\abs{t-x}=1$ and subtract $g_{\mathbb R}(x)$ inside. The removed constant integrates to $2g_{\mathbb R}(x)\operatorname{arsinh}(\ee^{-2c_0})$, which gives both the slope $-c_0$ and the term $\tfrac12\log2$ after division by $4g_{\mathbb R}(x)$ ($2\operatorname{arsinh}(\ee^{-2c_0})=2\log2-4c_0+o(1)$). The remaining integral is the subtracted integral of (6). Local differentiability follows by writing (3) at the eigenfunction with $\alpha=x+s$ and differentiating the Gaussian under the integral: the factor $g_{\mathbb R}(1/s)/\abs s$ is bounded near zero and $O(1/\abs s)$ at infinity, which gives a local Lipschitz bound and the far-tail decay that justify the differentiation and the dominated convergence in the subtracted integral.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle1$, (b) is step $\langle1\rangle2$, (c) is step $\langle1\rangle3$, (d) is step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} Where REVIEW32 differs from the report the node follows the referee. (i) Energy tail: the report states that the expected root Poisson spectral density outside $[-E_{\mathrm c},E_{\mathrm c}]$ integrates to at most $4(1+2h^2)/E_{\mathrm c}^2+4/(\pi E_{\mathrm c})$; the referee's splitting gives the second term as $4\eta/(\pi E_{\mathrm c})$, which is no larger for $\eta\le1$, and the node writes the referee's. (ii) Step $\langle2\rangle3$ of $\langle1\rangle2$ (the variance, by the finite second moment of the endpoint term, Cauchy--Schwarz and $O(m)$ of \nref{v-bridge}) is the referee's audit step; the report says only that the bulk variance is $v_h$ at zero energy by the pressure convention. (iii) The sentence on the constant test $1$ at a real pole, and the statement that $K_{\mathbb R}g_{\mathbb R}=\mu_Eg_{\mathbb R}$ gives the eigenvalue by Tonelli, are the referee's. (iv) Referee: the Möbius boundary action and its finite part are ``the analytic additions to the older Riccati identity''.
+\end{remark}
+\begin{remark}
+\emph{Not refereed as part of this node.} Step $\langle1\rangle5$ of REPORT32 \S3.3 (``Heuristic matching'') and display (11) are not part of this statement; the referee's verdict on them is NOT PROVED (node \texttt{cf-shift}). The report's remark that (10) supplies the angular finite part of one boundary function is a motivation for \texttt{cf-shift}, not a result here.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Fixed $h>0$, deterministic $E$, fixed $d\ge1$. At $\eta=0$ the identity is for the energy-integrated zero-width formula and uses the limit leads of \nref{ch-leads} (e); no rate is claimed in $d$ or in $\eta$. The limit (c) is for $L\to\infty$ at fixed $x,c_0$, a pointwise limit on bounded continuous tests; no uniformity is claimed. The pointwise asymptote (6) is at fixed $x$ as $c_0\to-\infty$; it does not give a scalar extrapolation length, the uniqueness of a matched solution or a first-order error of the physical coefficient (REVIEW32 step $\langle1\rangle5$).
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5b item F2 (2026-12-05), verdict correct: the eigenvalue equation, the second moment at the root and the finite part $(\log2)/2$ agree with the referee's derivation.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) That $K_{\mathbb R}g_{\mathbb R}=\mu_Eg_{\mathbb R}$ with $g_{\mathbb R}(x)=g_E(\theta(x))/\sqrt{1+x^2}$ is the transcriber's explicit statement of what the report calls ``the right eigenfunction $g_{\mathbb R}$ in (7)'' and the referee ``(7) and its eigenfunction by conjugation''; neither source writes the equation $K_{\mathbb R}g_{\mathbb R}=\mu_Eg_{\mathbb R}$ itself, which is however what the Tonelli step uses (the referee: ``Tonelli and (7) give the eigenvalue''). (ii) ``Root'' in step $\langle2\rangle5$ means the launch site $0$ (REVIEW32: ``the root spectral measure convolved with the normalized Poisson kernel''); the expected second moment of the spectral measure of $\delta_0$ is $\E\,v_0^2+2h^2=1+2h^2$, the transcriber's check of the report's ``root second moment $1+2h^2$''. (iii) In (a) the lead law at $\eta=0$ is written $\nu_0$ for the joint law of the shift and squared norm of the real limit column of \nref{ch-leads} (e); the report says only ``the joint lead convergence of ch-leads''. (iv) $E_{\mathrm c}$ is the report's $K$ of step $\langle1\rangle1$, renamed because $\mathsf K$ is the energy band of \texttt{ch}. (v) The factor $\ee^{y'-y}\le\ee^{-y}+\ee^{-2c_0}$ and the exact imaginary coordinate are from the referee's step $\langle1\rangle3$.
+\end{remark}

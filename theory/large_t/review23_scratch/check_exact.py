@@ -48,6 +48,39 @@ def check_zero_hopping():
     print("A: exact cyclic Kraus check for n = 1..4 and q = 0, 1/2, 2/3, 1")
 
 
+def check_degrading_derivative():
+    sites = list(product(range(3), repeat=2))
+    edges = [(i, j) for i, j in product(range(len(sites)), repeat=2)
+             if i < j and sum(abs(x-y) for x, y in zip(sites[i], sites[j])) == 1]
+    dim = 1 + len(sites) + len(edges)
+    basis = sp.SparseMatrix.eye(dim)
+    q, c = sp.Rational(1, 2), 1/sp.sqrt(2)
+    e = [(basis[:, 0]+basis[:, i+1])/sp.sqrt(2) for i in range(len(sites))]
+    model = [{} for _ in sites]
+    degrader = [{} for _ in sites]
+    for k, (i, j) in enumerate(edges):
+        w = (basis[:, 0]+basis[:, i+1]+basis[:, j+1]+basis[:, 1+len(sites)+k])/2
+        assert e[i].dot(w) == e[j].dot(w) == c
+        model[i][j], model[j][i] = sp.I*w, sp.I*w
+        degrader[i][j] = sp.I*(w-c*e[j])/q
+        degrader[j][i] = sp.I*(w-c*e[i])/q
+    for i, j in product(range(len(sites)), repeat=2):
+        actual = sp.SparseMatrix.zeros(dim)
+        composed = sp.SparseMatrix.zeros(dim)
+        for flag, arm in model[i].items():
+            if flag == j:
+                actual += arm * e[j].adjoint()
+                composed += e[j].dot(arm) * e[j] * e[j].adjoint()
+                composed += q * degrader[i][flag] * e[j].adjoint()
+        for flag, arm in model[j].items():
+            if flag == i:
+                actual += e[i] * arm.adjoint()
+                composed += sp.conjugate(e[i].dot(arm)) * e[i] * e[i].adjoint()
+                composed += q * e[i] * degrader[j][flag].adjoint()
+        assert actual == composed
+    print("B: first-order degrading identity on an open 3 by 3 patch, exact field-vector model")
+
+
 def check_trace_map():
     n = 4  # Number of sites of a 2 by 2 square.
     # Work in the nonsymmetric tensor basis and sum the partial trace by hand.
@@ -205,6 +238,7 @@ def check_plateau():
 
 if __name__ == "__main__":
     check_zero_hopping()
+    check_degrading_derivative()
     check_trace_map()
     check_row()
     check_plateau()

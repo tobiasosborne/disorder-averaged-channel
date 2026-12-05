@@ -1,0 +1,72 @@
+\nodehead{r-seam}{Obstruction: no polynomial seam planting conditional on the slabs}{accepted}{dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$; the node concerns finite matrices only, and the symbol $h$ is the hopping in these units}
+\provenance{REPORT22 summary item 2, \S6 steps $\langle1\rangle1$ to $\langle1\rangle3$ (display of the inverse bound); \S9 (first paragraph)}{REVIEW22 \S4 (``Steps 1--3'', lines 85--95), summary table item 2: ``CORRECT. The uniform conditional claim is false''; accepted statement 3 (REVIEW22 \S7, line 193): ``The proof is direct and has no earlier-node dependency''}{closed forms: the Dirichlet-sine ground state of an $n\times n$ square, its gap $4h\sin(3\pi/[2(n+1)])\sin(\pi/[2(n+1)])\ge12h/(n+1)^2$, the geometric sum $\sum_{k\ge n-1}(4/15)^k$; the slab constants checked by the referee's rational script (REVIEW22 \S6); no sampling}
+\begin{statement}
+Let $h>0$ and let $n\ge2$ be an integer. Put $\delta_n=h/[100(n+1)^6]$ and $N=2n^2+n$. Let $\mathcal R_n$ be the rectangle $\{(x_1,x_2):1\le x_1\le2n+1,\ 1\le x_2\le n\}\subset\Z^2$ ($N$ sites), with open boundary and $\widetilde H=\diag(v)-hA_{\mathcal R_n}$, $v\in\R^{\mathcal R_n}$. Call the columns $1,\dots,n$ the \emph{left slab}, the column $n+1$ the \emph{seam}, and the columns $n+2,\dots,2n+1$ the \emph{right slab}. For a Hermitian matrix $H$ on a finite set of sites, a source site $a$ and a set $S$ of sites, let
+\[
+ \Pi(a\to S;H)=\sum_{e}\norm{\one_S\,\Sp_{\{e\}}(H)\,\delta_a}^2
+\]
+(the sum over the distinct eigenvalues $e$ of $H$; this is the plateau, the limit of the Ces\`aro average of the population on $S$). Let $\mathcal O\subset\R^{\mathcal R_n}$ be the set of diagonals with
+\begin{gather*}
+ \abs{v_x-0}<\delta_n\ \text{ for every site $x$ of the left slab},\\
+ \abs{v_x-32h}<\delta_n\ \text{ for every site $x$ of the right slab},
+\end{gather*}
+the seam diagonals being unrestricted.
+\begin{enumerate}
+\item[(a)] $\mathcal O$ has positive probability under the product of standard Gaussian laws.
+\item[(b)] (Detached plateaux.) For $v\in\mathcal O$ let $H_L$ and $H_R$ be the restrictions of $\widetilde H$ to the left and to the right slab (open boundary). Then
+\begin{gather*}
+ \Pi\bigl((1,1)\to\{(n,1)\};H_L\bigr)\ \ge\ (n+1)^{-12},\\
+ \Pi\bigl((n+2,1)\to\{(2n+1,1)\};H_R\bigr)\ \ge\ (n+1)^{-12}.
+\end{gather*}
+\item[(c)] (Joined plateau, uniformly in the seam.) For every $v\in\mathcal O$, whatever the seam diagonals, with $S_{\mathrm{far}}$ the whole column $2n+1$,
+\begin{equation*}
+ \Pi\bigl((1,1)\to S_{\mathrm{far}};\widetilde H\bigr)\ \le\ (2n^2+n)^2\,(4/15)^{2n-2}. \tag{1}
+\end{equation*}
+\item[(d)] Consequently, for every $v\in\mathcal O$ the ratio of the joined plateau (1) to the product of the two detached plateaux of (b) is at most $N^2(n+1)^{24}(4/15)^{2n-2}$, which is smaller than any prescribed inverse polynomial in $n$ once $n$ is large.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): positive probability.
+\pf $\mathcal O$ is a product of nonempty open intervals (for the slab sites) and of $\R$ (for the seam sites). The independent Gaussian densities are strictly positive on each interval, so the finite product has positive probability.
+\step{1}{2} (b): each detached plateau is at least $(n+1)^{-12}$ (the proof gives the larger $7^4(n+1)^{-12}$).
+\step{2}{1} The constant slab.
+\pf For a slab with constant diagonal $c$ the matrix is $c-hA$ on the $n\times n$ square with open boundary; its eigenvectors are the products of Dirichlet sines. The normalised lowest mode is $\psi_0(i,j)=2\sin(\pi i/(n+1))\sin(\pi j/(n+1))/(n+1)$, with energy $c-2h[\cos(\pi/(n+1))+\cos(\pi/(n+1))]$; these follow by applying the adjacency to products of Dirichlet sines. At the corners $(1,1)$ and $(n,1)$ both amplitudes equal $2\sin^2(\pi/(n+1))/(n+1)\ge8/(n+1)^3$, by the chord bound $\sin z\ge2z/\pi$ on $[0,\pi/2]$. The first excitation changes one sine mode from $1$ to $2$; the gap to the second energy is
+\[
+ g=4h\sin\frac{3\pi}{2(n+1)}\sin\frac{\pi}{2(n+1)}\ \ge\ \frac{12h}{(n+1)^2},
+\]
+by the same chord bound (it includes the endpoint $n=2$, where $\sin(3\pi/6)=1$).
+\step{2}{2} The perturbed slab.
+\pf On $\mathcal O$ the slab matrix is the constant one plus a diagonal $V$ of norm $\delta<\delta_n=h/[100(n+1)^6]$. The lowest eigenvalue moves by at most $\delta$ (Rayleigh quotient) and the second eigenvalue by at most $\delta$ (min--max), so the lowest eigenvalue remains simple since $g>2\delta$. Let $\psi'$ be the normalised lowest eigenvector of the perturbed slab, and write $\psi'=\alpha\psi_0+\phi$ with $\phi\perp\psi_0$. Projecting the eigenvalue equation onto the old orthogonal complement gives $\norm\phi\le\delta/(g-\delta)$. Choose the sign of $\psi'$ with $\ip{\psi'}{\psi_0}\ge0$; then $\norm{\psi'-\psi_0}\le2\delta/(g-\delta)<1/(n+1)^3$ (since $g-\delta>11h/(n+1)^2$, so $2\delta/(g-\delta)<(2/1100)(n+1)^{-4}$). The two corner amplitudes of $\psi'$ therefore each have magnitude at least $8/(n+1)^3-1/(n+1)^3=7/(n+1)^3$.
+\step{2}{3} The plateau.
+\pf The ground-state term alone gives $\Pi\ge\abs{\psi'(1,1)}^2\abs{\psi'(n,1)}^2\ge(7/(n+1)^3)^4=7^4(n+1)^{-12}\ge(n+1)^{-12}$. The right slab is the same with centre $32h$ in place of $0$ (a shift of the diagonal by a constant changes neither eigenvectors nor gaps), with the source and the landing at its two bottom corners $(n+2,1)$ and $(2n+1,1)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} (c): the joined plateau.
+\step{2}{1} At every eigenvalue one slab is detuned.
+\pf Let $E$ be an eigenvalue of $\widetilde H$ (for the given $v\in\mathcal O$ and arbitrary seam). The two centres $0$ and $32h$ are at distance $32h$ from each other, so at least one centre is at distance $\ge16h$ from $E$. On that slab $\abs{v_x-E}\ge16h-\delta_n>15h$ for every site $x$.
+\step{2}{2} The restricted inverse of the detuned slab.
+\pf Write the slab operator minus $E$ as $D-hA'$ with $D$ diagonal, $\abs{D^{-1}}\le1/(15h)$, $\norm{hA'}\le4h$; the Neumann series is $\sum_k(D^{-1}hA')^kD^{-1}$ and its $k$-th term has norm at most $(15h)^{-1}(4/15)^k$. The compression from the seam-adjacent column to the opposite column of the slab vanishes for fewer than $n-1$ hops, regardless of the diagonals. Hence this compression of the inverse has norm at most
+\begin{equation*}
+ (15h)^{-1}\sum_{k\ge n-1}(4/15)^k\ =\ (11h)^{-1}(4/15)^{n-1}. \tag{2}
+\end{equation*}
+\step{2}{3} The eigenvector is small on the outer column of the detuned slab.
+\pf For every normalised eigenvector $\psi$ of $\widetilde H$ at $E$, the restriction of $\psi$ to the detuned slab satisfies $(H_{\mathrm{slab}}-E)\psi_{\mathrm{slab}}=-C\psi_{\mathrm{seam}}$, where the coupling $C$ to the seam has operator norm $h$ and is supported on the seam-adjacent column. By (2) the norm of $\psi$ on the outer (opposite) column of the detuned slab is at most $z=(4/15)^{n-1}/11$, since the coupling to the seam has norm $h$. If the detuned slab is the left one this bounds the source amplitude $\abs{\ip{\delta_{(1,1)}}{\psi}}$; if it is the right one it bounds the norm of $\one_{S_{\mathrm{far}}}\psi$, the landing column being the outer column of the right slab.
+\step{2}{4} The eigenspaces and the sum.
+\pf Let the eigenspace of $E$ have dimension $k_E$ and let $\psi_1,\dots,\psi_{k_E}$ be an orthonormal basis. Then $\Sp_{\{E\}}\delta_{(1,1)}=\sum_i\psi_i\ip{\psi_i}{\delta_{(1,1)}}$, so $\norm{\one_{S_{\mathrm{far}}}\Sp_{\{E\}}\delta_{(1,1)}}\le\sum_i\norm{\one_{S_{\mathrm{far}}}\psi_i}\abs{\ip{\psi_i}{\delta_{(1,1)}}}\le k_Ez$, using in either case that one of the two factors is at most $z$ and the other at most $1$. Summing the squared norms over the distinct eigenvalues, $\sum_Ek_E^2z^2\le(\sum_Ek_E)^2z^2=N^2z^2$ with $N=2n^2+n$. Thus $\Pi\le N^2z^2=N^2(4/15)^{2n-2}/121$, which is at most (1); the factor $1/121$ is dropped.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$. This holds uniformly over even a whole column of chosen diagonals, and over arbitrary degeneracies.
+\step{1}{4} (d).
+\pf By (b) the product of the detached plateaux is at least $(n+1)^{-24}$; divide (1) by it.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement refutes the following \emph{conditional} version of a planting lemma: for two slabs of width $n$ and length $n$ separated by one column, conditionally on their diagonals, averaging one adaptively selected seam potential can always give at least a polynomial-in-$n$ fraction of the product of the two detached left-to-right endpoint plateaux as the through-plateau. Even allowing every seam value to be chosen arbitrarily the through-plateau is smaller than any inverse polynomial of that product (d). The refutation is for every $h>0$ and uses a positive-probability open set of slab environments. It does \emph{not} refute the \emph{annealed} lattice inequality (the annealed joining estimate of \nref{r-joining}): the probability of the two prepared slabs is small, which prevents any inference about the annealed masses (REPORT22 \S6 step $\langle1\rangle3$, last sentence; \S9: independent slabs can place their endpoint weight in incompatible energy bands, and a seam site cannot transmit through the length of the detuned slab at that energy; an annealed estimate could still exploit the probabilities of \emph{compatible} bands). The quantifier refuted is a sample-uniform conditional lower bound, even with access to the whole seam (REVIEW22 \S4).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The plateau of a finite matrix $\Pi(a\to S;H)=\sum_e\norm{\one_S\Sp_{\{e\}}\delta_a}^2$ is the transcriber's explicit form of the report's ``detached endpoint plateau'' and ``through-plateau''; the Ces\`aro limit of the population on $S$ equals it on any finite matrix. The sources and landings in (b), (c) are the report's: ``source and terminal tests in each slab can be the two bottom corners, and the through-landing is the entire far column'' (REPORT22 \S6 step $\langle1\rangle1$). The statement asserts one lower bound for the detached plateaux, $(n+1)^{-12}$: it is the report's and the one of the accepted statement 3 (REVIEW22 \S7). REVIEW22 \S4 obtains, in the course of the proof, the ground-state term $7^4(n+1)^{-12}$ (corner amplitudes at least $7/(n+1)^3$ after the perturbation), which exceeds it and is kept only in the proof (step $\langle2\rangle3$); it is not part of the statement. The proof of (c) gives $N^2z^2=N^2(4/15)^{2n-2}/121$; the bound (1) of the statement, that of the report and of the accepted statement 3, omits the factor $1/121\le1$, as REVIEW22 \S4 says (``This includes the stated upper bound with the factor $1/121$ dropped''). The check $2\delta/(g-\delta)<(2/1100)(n+1)^{-4}$ in step $\langle2\rangle2$ is the transcriber's arithmetic.
+\end{remark}
+\begin{remark}
+\emph{Check.} The constants are in closed form: the ground state and the gap of the Dirichlet square, the geometric sum in (2), the perturbation inequalities; the referee's independent rational script covers the slab constants (REVIEW22 \S6: ``the slab and opposite-residue constants''). The matrices are finite and the statement is for every $h>0$ and $n\ge2$; it is not about the asymptotics of a small system.
+\end{remark}

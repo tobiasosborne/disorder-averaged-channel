@@ -46,17 +46,17 @@ def header(fig, plate, title, right):
 
 def footer(fig, left, right='SAMPLED · NOT A THEOREM'):
     fig.add_artist(Line2D([70 / W, 1 - 70 / W], [1 - 1022 / H] * 2, color=INK, lw=.3))
-    text(fig, 70, 1046, left, size=12.5, color=MUTED, style=T_TEXT)
-    text(fig, W - 70, 1046, right, size=11.5, color=MUTED, ha='right', style=T_LABEL, spacing=2)
+    text(fig, 70, 1046, left, size=14.5, color=MUTED, style=T_TEXT)
+    text(fig, W - 70, 1046, right, size=13.5, color=MUTED, ha='right', style=T_LABEL, spacing=2)
 
 
 def clock(fig, x, y, t, label='TIME · UNITS OF 1/J'):
-    text(fig, x, y, label, size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, x, y, label, size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     text(fig, x, y + 46, clock_str(t), size=40, style=T_NUM)
 
 
 def legend_decades(fig, x, y, lo=-7, wash=ROSE, title='PROBABILITY AT A SITE', free=True, w=44, hgt=20, side=False):
-    text(fig, x, y, title, size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, x, y, title, size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     ax = px_axes(fig, x, y + 12, w * (-lo), hgt)
     ax.set_xlim(0, -lo); ax.set_ylim(0, 1); ax.axis('off')
     cols = wash[-(-lo):]
@@ -69,26 +69,26 @@ def legend_decades(fig, x, y, lo=-7, wash=ROSE, title='PROBABILITY AT A SITE', f
         if i == 0: lab = '1'
         else: lab = '10' + '⁻'.translate({}) + str(i).translate(sup)
         if i > 0: lab = '10ˉ' + str(i).translate(sup)
-        text(fig, x + i * w, y + 12 + hgt + 19, lab, size=11.5, color=MUTED, ha='center', style=T_TEXT)
+        text(fig, x + i * w, y + 12 + hgt + 19, lab, size=13.5, color=MUTED, ha='center', style=T_TEXT)
     if side:
         x0 = x; x = x + w * (-lo) + 46; yy = y + 14
         for j, (c, lw_, al, lab) in enumerate(((INK, .9, 1, 'a factor of ten'), (INK, .35, .7, 'half of one'),
                                                 (CYAN, 1.3, 1, 'with no disorder'))):
             fig.add_artist(Line2D([x / W, (x + 34) / W], [1 - (yy + 25 * j) / H] * 2, color=c, lw=lw_, alpha=al))
-            text(fig, x + 44, yy + 25 * j + 4, lab, size=12.5, color=MUTED)
+            text(fig, x + 44, yy + 25 * j + 4, lab, size=14.5, color=MUTED)
         return
     yy = y + 12 + hgt + 46
     fig.add_artist(Line2D([x / W, (x + 34) / W], [1 - yy / H] * 2, color=INK, lw=.9))
-    text(fig, x + 44, yy + 4, 'a factor of ten', size=12.5, color=MUTED)
+    text(fig, x + 44, yy + 4, 'a factor of ten', size=14.5, color=MUTED)
     fig.add_artist(Line2D([(x + 190) / W, (x + 224) / W], [1 - yy / H] * 2, color=INK, lw=.35, alpha=.7))
-    text(fig, x + 234, yy + 4, 'half of one', size=12.5, color=MUTED)
+    text(fig, x + 234, yy + 4, 'half of one', size=14.5, color=MUTED)
     if free:
         yy += 26
         fig.add_artist(Line2D([x / W, (x + 34) / W], [1 - yy / H] * 2, color=CYAN, lw=1.3))
-        text(fig, x + 44, yy + 4, 'where the particle would be with no disorder', size=12.5, color=MUTED)
+        text(fig, x + 44, yy + 4, 'where the particle would be with no disorder', size=14.5, color=MUTED)
 
 
-def ride_labels(ax, L, R, half, lo=-7, size=10.5):
+def ride_labels(ax, L, R, half, lo=-7, size=12.5):
     """A label on every decade line, where it crosses the upper half of the vertical axis."""
     sup = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
     col = L[R, R:]                       # along +y from the origin
@@ -108,7 +108,7 @@ def free_front(ax, t, half, **kw):
         ax.plot([-r, r, r, -r, -r], [-r, -r, r, r, -r], color=CYAN, lw=1.3, zorder=5, clip_on=True, **kw)
 
 
-def small_axes(ax, size=11):
+def small_axes(ax, size=13):
     ax.set_facecolor(PAPER)
     for k, s in ax.spines.items():
         s.set_linewidth(.8); s.set_color(INK)
@@ -170,12 +170,12 @@ def plate2(k, hold=False):
     free_front(ax, t, half)
     ride_labels(ax, L, R, half)
     text(fig, 134, 1008, 'Isolines of the averaged probability of finding the particle at each site. '
-         'Axes: lattice sites.', size=12.5, color=MUTED)
+         'Axes: sites from the start.', size=14.5, color=MUTED)
     X = 1066
     clock(fig, X, 150, t)
     legend_decades(fig, X + 330, 150)
     # section through the origin
-    text(fig, X, 318, 'SECTION THROUGH THE ORIGIN', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, X, 318, 'SECTION THROUGH THE ORIGIN', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     a2 = px_axes(fig, X + 46, 334, 736, 190); small_axes(a2)
     x = np.arange(-R, R + 1)
     for kk in range(-7, 0):
@@ -187,7 +187,7 @@ def plate2(k, hold=False):
     a2.set_yticks([-1, -3, -5, -7]); a2.set_yticklabels(['10ˉ¹', '10ˉ³', '10ˉ⁵', '10ˉ⁷'], family='Film Comm')
     a2.set_xticks(np.arange(-96, 97, 32)); a2.set_xticklabels([str(abs(v)) for v in np.arange(-96, 97, 32)])
     # escape from the square of radius ten
-    text(fig, X, 578, 'PROBABILITY OUTSIDE THE SQUARE OF RADIUS 10', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, X, 578, 'PROBABILITY OUTSIDE THE SQUARE OF RADIUS 10', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     a3 = px_axes(fig, X + 46, 594, 736, 150); small_axes(a3)
     s_of = time_axis(a3, meta)
     s = np.linspace(0, 1, len(times))
@@ -196,9 +196,11 @@ def plate2(k, hold=False):
     a3.plot([s[f]], [pre['esc'][f]], 'o', ms=4.5, color=INK)
     a3.axvline(s[f], color=INK, lw=.4, alpha=.6)
     a3.set_ylim(0, 1.04); a3.set_yticks([0, .5, 1]); a3.set_yticklabels(['0', '0.5', '1'])
-    a3.text(min(s[f] + .012, .93), pre['esc'][f] + .06, f'{pre["esc"][f]:.3f}', fontsize=13 * 72 / DPI, color=INK,
+    if s[f] > .45: a3.text(.012, .86, 'with no disorder', fontsize=14 * 72 / DPI, color=CYAN, family='Film Comm')
+    text(fig, X + 46 + 736, 782, 'J t', size=14.5, color=MUTED, ha='right')
+    a3.text(min(s[f] + .012, .90), pre['esc'][f] + .06, f'{pre["esc"][f]:.3f}', fontsize=15 * 72 / DPI, color=INK,
             family='Cutive Mono')
-    text(fig, X, 232, 'The clock runs evenly at first,\nthen by factors.', size=12.5, color=MUTED, va='top',
+    text(fig, X, 232, 'The clock runs evenly at first,\nthen by factors.', size=14.5, color=MUTED, va='top',
          linespacing=1.5)
     # two subsidiary sheets
     for i, (nm, lab, hh) in enumerate((('d2_s1000', 'σ = 1 J', 96), ('d2_s6000', 'σ = 6 J', 96))):
@@ -209,8 +211,8 @@ def plate2(k, hold=False):
         L2 = lg(sym2(np.array(mean2[f2], dtype=np.float64)))
         isolines(ax4, L2, R2, lw=.7, half_decades=False)
         free_front(ax4, t2[f2], hh)
-        text(fig, X + 46 + i * 250, 784, lab, size=12.5, color=MUTED, style=T_TEXT)
-    text(fig, X + 560, 830, 'The same instant\nat weaker and at\nstronger disorder,\non the same scale.', size=12.5,
+        text(fig, X + 46 + i * 250, 784, lab, size=14.5, color=MUTED, style=T_TEXT)
+    text(fig, X + 560, 830, 'The same instant\nat weaker and at\nstronger disorder,\non the same scale.', size=14.5,
          color=MUTED, va='top', linespacing=1.5)
     footer(fig, f'{meta["samples_done"]} potentials on a patch of {2 * R + 1} × {2 * R + 1} sites, and the eight '
            'symmetries of the square. Each sample propagated by a Chebyshev expansion.')
@@ -296,8 +298,8 @@ def plate1(k):
         a2.set_xlim(-half, half); a2.set_ylim(lo - .6, .2)
         a2.set_xticks(np.arange(-300, 301, 100)); a2.set_xticklabels([])
         a2.set_yticks([-1, -4, -7]); a2.set_yticklabels(['10ˉ¹', '10ˉ⁴', '10ˉ⁷'] if i == 0 else [], family='Film Comm')
-    text(fig, 70, 138, 'TIME', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
-    text(fig, 70, 782, 'NOW', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, 70, 112, 'TIME, J t', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, 70, 782, 'NOW', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     clock(fig, 150, 922, t_now)
     legend_decades(fig, 400, 922, lo=lo, w=38, side=True)
     text(fig, 1010, 916, 'The averaged probability of finding the particle at each site of a chain,\ndrawn as isolines in space and time. With no disorder it would run out\nalong the blue lines. Weak disorder lets it spread before it stops;\nstrong disorder stops it close to where it began.',
@@ -378,19 +380,19 @@ def plate3(kf):
             r = 2 * t
             if r < half and z <= r:
                 ax.plot([-r, r, r, -r, -r], [-r, -r, r, r, -r], color=CYAN, lw=1.1, transform=tr, zorder=1.5 + z)
-            ax.text(2 * half * c_ + 4, z * g, f'{z}', fontsize=12 * 72 / DPI, color=MUTED, family='Cutive Mono',
+            ax.text(2 * half * c_ + 4, z * g, f'{z}', fontsize=14 * 72 / DPI, color=MUTED, family='Cutive Mono',
                     va='center', ha='left')
         text(fig, 96 + i * 600 + 250, 1006, lab, size=15, ha='center', style=T_SEMI)
-    text(fig, 96 + 520, 150, 'HEIGHT', size=11.5, color=MUTED, style=T_LABEL, spacing=2, ha='center')
+    text(fig, 96 + 520, 150, 'HEIGHT', size=13.5, color=MUTED, style=T_LABEL, spacing=2, ha='center')
     X = 1330
     meta, times, lab, rms, fl = pre[0]
     F = len(times) - 1; f0 = int(min(np.floor(kf), F)); f1 = min(f0 + 1, F); w = min(kf, F) - f0
     t = times[f0] * (1 - w) + times[f1] * w
     clock(fig, X, 150, t)
     text(fig, X + 200, 150, 'Each sheet is the lattice plane at one\nheight above the starting site; forty sites\n'
-         'to each side. The sheets below it mirror\nthese.', size=12.5, color=MUTED, va='top', linespacing=1.5)
+         'to each side. The sheets below it mirror\nthese.', size=14.5, color=MUTED, va='top', linespacing=1.5)
     legend_decades(fig, X, 300, lo=lo, w=44)
-    text(fig, X, 470, 'DISTANCE FROM THE START, ROOT MEAN SQUARE', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, X, 470, 'ROOT MEAN SQUARE DISTANCE FROM THE START, IN SITES', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
     a3 = px_axes(fig, X + 40, 488, 470, 300); small_axes(a3)
     s_of = time_axis(a3, meta)
     s = np.linspace(0, 1, F + 1); sn = s[f0] * (1 - w) + s[f1] * w
@@ -402,13 +404,19 @@ def plate3(kf):
         a3.plot(si[sel], rms_[sel], color=INK, lw=1.3)
         yv = np.interp(sn, si, rms_)
         a3.plot([sn], [yv], 'o', ms=4.5, color=INK)
-        a3.text(min(sn + .02, .80), yv + ymax * .03, f'{lab_}:  {yv:.1f}', fontsize=12.5 * 72 / DPI, color=INK,
-                family='Film Comm')
+        yv_all = [np.interp(sn, np.linspace(0, 1, len(q[1])), q[3]) for q in pre]
+        apart = abs(yv_all[0] - yv_all[1]) > 0.11 * ymax
+        top = yv >= max(yv_all) - 1e-12
+        if not apart and not top: continue
+        hi = yv > .86 * ymax
+        va_ = 'top' if hi else 'bottom'
+        a3.text(min(sn + .02, .62), yv + ymax * (-.03 if hi else .03), f'{lab_}:  {yv:.1f}', fontsize=14.5 * 72 / DPI, color=INK,
+                family='Film Comm', va=va_)
     a3.plot(s[s <= sn + 1e-9], np.sqrt(6.0) * times[s <= sn + 1e-9], color=CYAN, lw=1.1)
     a3.set_ylim(0, ymax); a3.axvline(sn, color=INK, lw=.4, alpha=.6)
-    text(fig, X + 40, 822, 'sites', size=11.5, color=MUTED)
+    text(fig, X + 40 + 470, 826, 'J t', size=14.5, color=MUTED, ha='right')
     text(fig, X, 870, 'At the disorder of the other plates the particle is still\nspreading when the run ends. '
-         'At a disorder three and a half\ntimes stronger it has stopped.', size=13, color=MUTED, va='top',
+         'At a disorder three and a half\ntimes stronger it has moved less than four sites, and still creeps.', size=14.5, color=MUTED, va='top',
          linespacing=1.55)
     ma, mb = pre[0][0], pre[1][0]
     footer(fig, f'Cubes of {2 * ma["R"] + 1}³ and {2 * mb["R"] + 1}³ sites; {ma["samples_done"]} and '
@@ -481,7 +489,8 @@ def one_potential(k):
     X = 1066
     clock(fig, X, 150, t)
     legend_decades(fig, X + 330, 150, wash=GREEN)
-    para(fig, X, 330, 'In one potential the particle spreads\nalong the valleys it happens to find,\nand stops.', size=17)
+    text(fig, 958, 1008, 'SITES FROM THE START', size=13.5, color=MUTED, style=T_LABEL, spacing=2, ha='right')
+    para(fig, X, 330, 'In one potential the particle spreads\nalong the valleys it happens to find,\nmore and more slowly.', size=17)
     para(fig, X, 470, 'The lines join sites where the probability\nof finding it is the same: one line for each\n'
          'factor of ten.', size=17, color=MUTED)
     footer(fig, f'One potential on a patch of {2 * R + 1} × {2 * R + 1} sites; the inner {2 * HALF_O + 1} × {2 * HALF_O + 1} shown.', '')
@@ -497,7 +506,7 @@ def averaging(k):
     fs = meta.get('snap_frame') or int(np.argmin(abs(times - 64)))
     t = times[fs]
     fig = new_frame()
-    header(fig, 'ONE POTENTIAL', 'AND THE AVERAGE OVER MANY', 'σ = 2.309 J')
+    header(fig, 'THE AVERAGE', 'ONE POTENTIAL, AND THE AVERAGE OVER MANY', 'σ = 2.309 J')
     if STUDY:
         snaps = np.array(mean[fs])[None]
     else:
@@ -565,17 +574,17 @@ def finale(k):
     for v in (1, 10, 100): ax.axvline(v, color=RULE, lw=.4, alpha=.6, zorder=0)
     ax.set_xticks([1, 10, 100, 1000]); ax.set_xticklabels(['1', '10', '100', '1000'])
     ax.set_yticks([1, 10, 100]); ax.set_yticklabels(['1', '10', '100'])
-    text(fig, 190, 150, 'DISTANCE FROM THE START, ROOT MEAN SQUARE, IN SITES', size=12.5, color=MUTED, style=T_LABEL, spacing=2)
-    text(fig, 1250, 905, 'TIME · UNITS OF 1/J', size=12.5, color=MUTED, style=T_LABEL, spacing=2, ha='right')
+    text(fig, 190, 150, 'DISTANCE FROM THE START, ROOT MEAN SQUARE, IN SITES', size=14.5, color=MUTED, style=T_LABEL, spacing=2)
+    text(fig, 1250, 922, 'TIME · UNITS OF 1/J', size=14.5, color=MUTED, style=T_LABEL, spacing=2, ha='right')
     if k > 150:
-        para(fig, 1490, 250, 'One dimension:\nstopped within\na few sites.', size=17)
+        para(fig, 1490, 250, 'One dimension: the\ndistance stops\nat 2.5 sites.', size=17)
         para(fig, 1490, 370, 'Two dimensions:\nstill creeping\nat J t = 1000.', size=17)
         para(fig, 1490, 490, 'Three dimensions:\nnot stopped when the\nrun ends, at J t = 150.', size=17)
         para(fig, 1490, 640, 'Blue: with no disorder.', size=14, color=MUTED)
-    if k > 230:
-        para(fig, 190, 938, 'Every mark in this film is computed from sampled potentials on finite patches. '
+    if k > 176:
+        para(fig, 190, 956, 'Every mark in this film is computed from sampled potentials on finite patches. '
              'It shows what the samples did; it proves nothing.\nThe plates follow the isoline charts of '
-             "Berghaus' Physikalischer Atlas (Gotha, Justus Perthes).", size=13.5, color=MUTED)
+             "Berghaus' Physikalischer Atlas (Gotha, Justus Perthes).", size=15, color=MUTED)
     footer(fig, 'The disorder-averaged channel on the square lattice · film/ in the project repository', 'SAMPLED · NOT A THEOREM')
     return fig
 

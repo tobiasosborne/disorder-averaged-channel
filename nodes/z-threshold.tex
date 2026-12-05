@@ -1,0 +1,118 @@
+\nodehead{z-threshold}{Uniform confinement and pure point spectrum for sigma over J at least 11.249903}{accepted}{\nref{h-criterion}, \nref{h-certificate}, \nref{s-rate}, \nref{h-spatial}, \nref{s-series}, \nref{z-walk}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT14 \S1 item 1; \S3 statement and steps $\langle1\rangle1$ to $\langle1\rangle7$ with sub-steps (displays (1) and (2)); \S8}{REVIEW14 \S1 (``3.1--3.3'', ``3.4--3.5'', ``3.6'', ``3.7 and the suffix count''), \S6 (rows \texttt{pivot14.py} and \texttt{threshold14.py}), verdict row 1 ``CORRECT'', accepted statement 1 of \S7}{interval arithmetic with directed rounding and exact integers, no sampling and no floating-point certificate: \texttt{theory/large\_t/scratch14/pivot14.py} (35-decimal interval endpoints for $\Gamma$-function values, Gaussian and Kummer terms and powers; exact grid indices and rational quantile comparisons; directed roundings at integer scale $10^9$; exact signed 64-bit lower dot products with an explicit overflow bound; command \texttt{pivot14.py 11250 333664 11 13 16384 2.683147 mean}, output \texttt{pivot14.out}); \texttt{theory/large\_t/scratch14/threshold14.py} (40-decimal interval evaluation of $ch^s\Lambda$, integer grid and upper ceiling at $10^{12}$; reads the logs of \texttt{walk14.cpp} and \texttt{pivot14.py}, output \texttt{threshold14.out}); \texttt{walk14.cpp} through \nref{z-walk}. All printed bounds are rounded in the direction that makes them valid: losses down, contractions up. The referee reran both scripts (fresh loss bounds, preliminary contraction and all 8{,}241 accepted rectangles match; \texttt{threshold14.py} reproduced from the saved inputs and from the fresh walk and pivot outputs, both giving $\sigma/J=11.249903$ and contraction upper bound $.999999945852$) and checked the $\Gamma$-function enclosures independently in 256-bit MPFR}
+\begin{statement}
+Let $H=\sigma\,\diag(v)-JA$ on $\ell^2(\Z^2)$ with independent standard normal $v_x$, $h=J/\sigma$, $\widetilde H=H/\sigma$, $M=1/\sqrt{2\pi}$. Put
+\[
+ \begin{gathered}
+ h_0=1/11.25,\quad s=12/13,\quad\Lambda=.333664,\\ U=.11,\quad\mu=2.683139,\quad c=\E\abs v^{-s}.
+ \end{gathered}
+\]
+For $0<h\le1/11.249903$ (that is $\sigma/J\ge11.249903$) put
+\[
+ \alpha(h)=ch^s\bigl[1-(1-\Lambda)\min(1,(h/h_0)^{2(1-s)})\bigr],\quad\nu=\mu\,\alpha(h),\quad
+ S=\frac{4\cdot3^{54}}{1-\nu},\quad\Gamma_h=\frac{ch^s}{\alpha(h)}. \tag{1}
+\]
+Then:
+
+\textbf{(a)} For each such $h$ there is a function $f$ with $\mathfrak d\le f\le1$ (the weight of step $\langle1\rangle2$) that satisfies the signed condition (1) of \nref{h-criterion} at the hopping $h$ with constant $\Lambda_h=\alpha(h)/(ch^s)$; the edge weight of \nref{h-criterion} is therefore $\alpha(h)$.
+
+\textbf{(b)} $\nu<.999999945852$ for all $h\le1/11.249903$; the largest $\nu$ is attained at $h=1/11.249903$.
+
+\textbf{(c)} For every integer $R\ge0$ and $d=R+1$,
+\[
+ \sup_{t}P_R(t)\le\bigl[4M\Gamma_hS(4h+1)+4\bigr]\nu^{d/2}, \tag{2}
+\]
+and the operator $H$ has almost surely pure point spectrum.
+\end{statement}
+\begin{proof}
+\step{1}{1} The conditional transfer to be bounded. By \nref{h-criterion}, (1) and (2), it suffices to find $\mathfrak d\le f\le1$ for which
+\[
+ \int\rho(b+u)\abs u^{-s}f\bigl(a_0+k^2h_0^2/u\bigr)\,\omega(k+\varsigma u)\,\dd u/c\le\Lambda f(b) \tag{3}
+\]
+for arbitrary real $a_0,b,k,\varsigma$ (this is (1) of \nref{h-criterion} at $h_0$).
+\pf This cited step uses the exact two-site Schur complement on every depleted graph and gives a gain on every step of a self-avoiding walk; it includes the continuation to positive imaginary height after the signed real-energy calculation (referee: the upper-half-plane extension uses the Poisson majorant after the real-energy signed argument). The terminal state is at most one and root integration gives the factor $c$ in the path bound (2) of \nref{h-criterion}.
+\step{1}{2} Weight and paired loss.
+\pf Write $m=1/(1-s)=13$, $\mathfrak p=MmU^{1-s}/c$, $\mathfrak D=2\mathfrak pU/[(m+1)(1-\Lambda)]$, $\mathsf e_b=\ee^{-b^2/2-\mathfrak D\abs b}$, and set $f=\min\bigl(1,[\mathfrak d-(1-\Lambda)\mathsf e_b]/\Lambda\bigr)$. The shifted Gaussian cosh integral gives $\mathfrak d(b)\ge\ee^{-b^2/2}$ (pairing the Gaussian at opposite arguments, $\cosh(bu)\ge1$), and Gaussian unimodality by layer cake gives $\mathfrak d\le1$. With $\mathfrak D\ge0$ both branches of $f$ dominate $\mathfrak d$, hence the required sandwich. Use a monotone lower bound $g(x)\le\inf_{\abs v\ge x}(1-f(v))$. For paired arguments $\pm u$, $u>0$, let $\delta_k=k^2h_0^2/u$, $\bar a_0=\abs{a_0}$, $g_1=g(\delta_k+\bar a_0)$, $g_2=g(\abs{\delta_k-\bar a_0})$. If the two multipliers $\omega_\pm=\omega(k\pm\varsigma u)$ lose at least $\Xi$ in total, the two full integrands (relative to their respective free weights) lose at least
+\[
+ W=g_1+g_2+\Xi(1-g_1)+(\Xi-1)_+(g_1-g_2). \tag{4}
+\]
+Indeed in maximizing their retained weight, place the multiplier deficit on the smaller remaining weight $1-g_1$ first, up to one, then on $1-g_2$ (referee: with $g_1\ge g_2$, minimize $g_1+g_2+(1-g_1)d_1+(1-g_2)d_2$ over $0\le d_i\le1$ with $d_1+d_2\ge\Xi$ by $d_1=\min(1,\Xi)$, $d_2=(\Xi-1)_+$). This expression increases with both lower bounds $g_1,g_2$ and with $\Xi$ when $0\le\Xi\le2$.
+\step{1}{3} Two cancellation bounds on $\Xi$.
+\pf One can take the maximum of
+\[
+ \Theta(k)=2\bigl[1-\max(1/2,\min(1,\abs k)^s)\bigr],\qquad 2-2\abs k^s-\omega(\abs\varsigma u).
+\]
+\step{2}{1} The first bound.
+\pf It follows from concavity if both arguments are positive, and from the cap one if one is nonpositive (\nref{h-certificate}, paired allocation).
+\step{2}{2} The second bound, with $y=\abs\varsigma u$.
+\pf For $k\ge0$: $\omega(k-y)\le k^s$, and $\omega(k+y)\le k^s+\omega(y)$ by subadditivity when $y\le1$, and by decrease on $[1,\infty)$ otherwise. For $k<0$ only the argument $y-\abs k$ can contribute. If $y>1$ and $\abs k<1$, crossing toward the maximum at $1$ raises $\omega$ by at most $(1-s)\abs k$ by the derivative on $[1,\infty)$; if the interval crosses $1$ use only its part above $1$. For $y\le1$ the smaller argument gives no increase, and $\abs k\ge1$ already covers the cap.
+\step{2}{3} A sharper form. With $y=\abs\varsigma u$ and $0\le\abs k\le1$ the sum of the two multipliers is at most $\max(2\abs k^s,\abs k^s+\omega(y))$.
+\pf For $y\le\abs k$ both vanish at negative $k$, and at positive $k$ concavity gives the first term. For $y>\abs k$ at most one contributes; the positive argument is $y\pm\abs k$. If $y\le1$ its multiplier is at most $y^s+\abs k^s$. Above $1$, increasing the argument decreases its multiplier, and decreasing it costs at most $(1-s)\abs k\le\abs k^s$ as just proved.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Slope integral for small coupling.
+\pf With $u=Ux^m$ the power weight becomes constant in $x\in[0,1]$. If $y=(\abs\varsigma U)^{-1/m}$, the multiplier is $(x/y)^{m-1}$ below $y$ and $y/x$ above it. For $y\le1$ its integral is $y/m+y\log(1/y)$, maximized at $y=\ee^{-s}$. For $y>1$ it is at most $1/m\le\ee^{-s}$. At $\varsigma=0$ the integral is zero. Thus, writing $\mathfrak p=MmU^{1-s}/c$, the normalized, Gaussian-weighted paired loss is bounded below by
+\[
+ 2(1-\abs k^s)\int_0^U\rho(u)u^{-s}\,\dd u/c-\mathfrak p\,\ee^{-s}\qquad(\abs k\le1). \tag{5}
+\]
+Since $\max(2a,a+x)\le2a+(1-a)x$ for $0\le a,x\le1$, one can sharpen the last term to $-(1-\abs k^s)\mathfrak p\,\ee^{-s}$ (the Gaussian is bounded above by $M$ in the subtracted term only, referee). Either small-coupling bound suffices wherever its interval test passes.
+\step{1}{5} Removing the shift $b$.
+\pf The script uses its integer upper bound on the required loss, divided by its scale, as $\mathcal L$ and proves that this is a lower bound for the integral of the actual paired loss against $\rho(u)u^{-s}\dd u/c$ on $(0,U)$. Its unnormalized first moment is at most $2MU^{2-s}/[(2-s)c]=(1-\Lambda)\mathfrak D$, since the paired loss is at most two (referee: the first moment is at most $2\mathfrak pU/(m+1)$ since each individual deficit is at most one, so that the normalized mean is at most $\mathfrak D$). The certificate checks $1-\Lambda\le\mathcal L$. Jensen against the actual positive loss measure therefore gives a factor at least $\ee^{-\mathfrak D\abs b}$ when both shifted Gaussian densities are lowered to their smaller value, $\rho(u)\ee^{-b^2/2-\abs bu}$. The total deficit in (3) is at least $\mathcal L\,\mathsf e_b$. The two tests $\mathcal L\ge1-\Lambda$ and $\mathcal L\ge\sup_b(\mathfrak d(b)-\Lambda)/\mathsf e_b$ now prove (3), including its capped branch. This first-moment argument permits the nonmonotone second pole in (4) (and replaces the monotone-density argument of \nref{h-certificate}, which does not apply directly to the second pole; referee).
+\step{1}{6} Finite certificate for (3) at $h_0$.
+\pf \texttt{pivot14.py} uses the positive Kummer expansion and running-infimum construction of \nref{h-certificate}, steps $\langle2\rangle1$ and $\langle2\rangle2$ of its step $\langle1\rangle5$. Explicitly, at $y=b^2/2$, for $\abs b\le12$ it upper-bounds $\mathfrak d$ by
+\[
+ \ee^{-y}\Bigl[\sum_{j=0}^{180}\frac{((1-s)/2)_jy^j}{(1/2)_jj!}+\frac{2y^{181}}{181!}\Bigr],
+\]
+where the tail ratio is below one half (referee: the Kummer coefficients are at most $1/j!$ and on $y\le72$ the ratios after degree 181 are at most $72/182<1/2$). For $x=\abs b>12$ integrate first over $\abs v\le4x/5$. Symmetry removes the odd powers of $v/x$ in the binomial expansion of $(x-v)^{-s}$. Each binomial coefficient $(s)_j/j!$ is at most one. Bound every nonnegative even Gaussian moment by its full-line value, giving the normalized inside bound
+\[
+ \frac{x^{-s}}{c}\Bigl[\sum_{j=0}^{7}\frac{(s)_{2j}(2j-1)!!}{(2j)!\,x^{2j}}+\frac{25\cdot15!!}{9x^{16}}\Bigr],\qquad(-1)!!=1. \tag{6}
+\]
+The last term sums a geometric tail on $\abs v/x\le4/5$. Outside this region the standard density is bounded by the doubled-variance density times $\sqrt2\,\ee^{-4x^2/25}$. Unimodality bounds its convolution with $\abs{v-x}^{-s}$ by the centered value $2^{-s/2}c$, giving an additional $2^{(1-s)/2}\ee^{-4x^2/25}$ after normalization. Monotonicity encloses each interval in $\abs b$, in the radial lookup grid (width $.001$ through $12$, followed by factors of $1.01$ rounded down on the integer scale), and the last bin extends to infinity (the lower $\mathsf e_b$ is zero in the unbounded final cell). The cap test uses a step $.0005$ until $\mathfrak d\le\Lambda$. The $x$-quadrature has $16384$ equal cells with the lower Gaussian weight at the right endpoint.
+\step{2}{1} Cover $\abs k\in[0,1]$ by adaptive closed cells.
+\pf Parameterize $\bar a_0=(\abs kh_0)^2/(Ux_0^m)$, allowing $x_0=\infty$ for zero shift. On a cell lower $\abs k$ before bounding both pole distances, since both contain the same factor $k^2$. For the difference use the distance between the two intervals for the remaining factors. Monotone clipping to $10^{15}$ on the integer shift scale contracts that distance; for the sum it only lowers the value. The cell ending at $\abs k=1$ covers every larger $\abs k$ by this scaling with zero cancellation gain. At exactly zero coupling the small-coupling bound applies independently of the unparameterized $\bar a_0$. The program covers the infinite last resonance cell by setting the lower reciprocal to zero.
+\step{2}{2} Cover the slope breakpoint where necessary.
+\pf When necessary cover the slope breakpoint $y$ by additional intervals. Upper-bound its multiplier by the minimum of $1$, the upper endpoint of the increasing-power branch and the upper endpoint of the reciprocal branch, with a missing denominator giving bound $1$ (this includes cells straddling the breakpoint and the infinite end cell). All subdivisions test both children before accepting their union. If an auxiliary slope child fails its test, the verifier can fall back to the slope-independent bound for the whole rectangle. Integer products use scale $10^9$. The loss interpolation products sum to at most $3(10^9)^2<2^{63}$. The positive weighted dot products are separately checked against this range. Endpoints of the one-variable functions are evaluated with 35-decimal-place interval arithmetic and rounded farther out.
+\step{2}{3} The numerical outcome.
+\pf The $8{,}241$ accepted rectangles give required loss at most $.666432781$ and verified loss at least $.666432851$. With the preliminary walk bound $2.683147$ (the 36-update multiplier of \nref{z-walk}), the pivot run gives $2.683147\,ch_0^s\Lambda<.999994969$. The loss comparison certifies the finite computation; the number of rectangles is an audit aid.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove the conditions $\mathcal L\ge1-\Lambda$ and $\mathcal L\ge\sup_b(\mathfrak d(b)-\Lambda)/\mathsf e_b$ of step $\langle1\rangle5$, hence (3) at $h_0$.
+\step{1}{7} All higher disorders: (a) and (b).
+\step{2}{1} The range $h=rh_0$, $0<r\le1$.
+\pf Restrict to $u=r^2v$ up to $r^2U$. Both pole arguments are as before and the free slope can absorb the factor $r^2$. The smaller density is bounded below by $\rho(v)\ee^{-b^2/2-\abs bv}$, and the power Jacobian contributes $r^{2(1-s)}$ to the certified loss. Interpolating the resulting deficit with $\mathfrak d\le f$ gives the stated $\alpha(h)$, that is the constant $\Lambda_h=1-(1-\Lambda)r^{2(1-s)}$ in (3) at $h$. Its derivative in $h$ is positive by $1-\Lambda<s/(2-s)$ (referee: the sign of the derivative is that of $s-(2-s)(1-\Lambda)r^{2(1-s)}$, positive for $r\le1$, since $1-\Lambda=.666336<6/7=s/(2-s)$).
+\step{2}{2} The range $h_0\le h\le1/11.249903$.
+\pf Keep the original $u$-interval and compare the given shift $\bar a_0$ to $\bar a_0(h_0/h)^2$ at the reference hopping. Both absolute pole distances at the larger hopping are those at the reference multiplied by $(h/h_0)^2$. Thus the monotone lower bounds $g_1,g_2$ only increase. All multiplier and small-coupling bounds remain valid. The universal first-moment majorant of step $\langle1\rangle5$ still applies, giving edge weight $ch^s\Lambda$ there, increasing in $h$.
+\step{2}{3} Part (a), part (b).
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ give (a). Since $\alpha(h)$ is increasing on both ranges, $\nu=\mu\alpha(h)$ is largest at the endpoint $h=1/11.249903$, where direct interval evaluation (\texttt{threshold14.py}) gives $\mu\,ch^s\Lambda<.999999945852$ (here $h\ge h_0$, so $\min(1,\cdot)=1$ and $\alpha(h)=ch^s\Lambda$). This is (b).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{8} The walk bound and the susceptibilities.
+\pf By \nref{z-walk} the length-$n$ walk count is at most $4\cdot3^{54}\mu^n$ with $\mu=2.683139$. With the edge weight $\alpha(h)$ of (a) the full susceptibility (sum of $\alpha(h)^{\abs\gamma}$ over self-avoiding paths from a site) is at most $S=4\cdot3^{54}/(1-\nu)$, and for $d=R+1$ every exterior path has length at least $d$, so the exterior (endpoint) sum is at most $S\nu^d$. The bare first hop costs $\Gamma_h=ch^s/\alpha(h)$ on the exterior response.
+\step{1}{9} The bound (2).
+\pf Substitute in the arbitrary-$s$ estimate (1) of \nref{s-rate} with cutoff $K=4h+\sqrt{2\theta d}$, $\theta=-\log\nu$: this gives the displayed confinement bound by the squaring in \nref{h-spatial} (c), using $(x+y)^2\le2x^2+2y^2$ and $\sqrt{2y}\,\ee^{-y/2}\le1$ (referee, as in \nref{h-spatial} (c)). The resulting prefactor is $4M\Gamma_hS(4h+1)+4$, and the decay is $\ee^{-\theta d/2}=\nu^{d/2}$.
+\step{1}{10} Pure point spectrum.
+\pf The dynamics converges strongly at each fixed time on the finitely supported core. Uniform tightness from (2) and \nref{s-series} then give expected atomic root mass one: the time-averaged column has pure point mass one by its finite-site Ces\`aro identity. This holds for each origin; take the countable intersection over origins (the countable site basis), which gives almost-sure pure point spectrum.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle10$: (a) and (b) by steps $\langle1\rangle6$, $\langle1\rangle7$, and (c) by steps $\langle1\rangle8$ to $\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The threshold $\sigma/J\ge11.249903$ is a sufficient, upward-rounded threshold for this fixed certificate (parameters $h_0$, $s$, $\Lambda$, $U$, $\mu$ and the finite verification of step $\langle1\rangle6$); it is not claimed to be sharp and no necessity for localization follows (see \nref{z-obstruction} and \nref{z-open}). The earlier sufficient threshold was $11.85$ (\nref{h-certificate}). The referee notes that the preceding grid point $\sigma/J=11.249902$ fails the contraction test for the fixed constants; this concerns the certificate, not the model. The improvement over $11.85$ consists of the two-distance allocation, the slope control, the first-moment shift argument and the extended suffix count (referee \S6); the Schur criterion, the first-hop spatial argument, the low-hopping rescaling and the Kummer lookup come from the earlier nodes.
+\end{remark}
+\begin{remark}
+\emph{Not refereed as a statement of record.} The referee observes in \S1 (not in the list of \S7) that a common weaker exponential rate per unit $d$ is $2.7074\cdot10^{-8}$ (rounded down) and a common prefactor $2.9\cdot10^{34}$ (rounded up, with $h=h_{\max}$, $\Gamma_h=1/\Lambda$ and $\nu$ replaced by its upper bound). These are the referee's derived remarks and are not part of the statement above.
+\end{remark}
+\begin{remark}
+\emph{Search outcome (not a result).} The report records that the pivot test accepted the reference disorder $11.25$, and that at $11.235$ with the same window and quadrature size the adaptive loss verification failed its lower-bound comparison. The referee did not rerun this exploratory test, since it is absent from the certificate commands, and states that it ``gives no proof of a necessary threshold''. Nothing in the statement rests on it.
+\end{remark}
+\begin{remark}
+\emph{Check.} Arithmetic of each number: $.666432781$ and $.666432851$ (required and verified loss), $8{,}241$, $2.683147\,ch_0^s\Lambda<.999994969$ and $\nu<.999999945852$ come from \texttt{pivot14.py} and \texttt{threshold14.py} (interval arithmetic with outward rounding; header). The walk multiplier $\mu=2.683139$ is the exact-integer output of \texttt{walk14.cpp} (\nref{z-walk}). The statement (2) for the prefactor is an algebraic consequence of these numbers and of the cited estimates; no sampling enters. The report's step $\langle1\rangle7$ uses $\Gamma$ for $\Gamma_h$ and $C$ for $S$ (rename table).
+\end{remark}
+\begin{remark}
+\emph{Scope of the citation of \nref{h-spatial}.} \nref{h-spatial} is stated for $s=6/7$, $\mu=2.693851$ and $S=4\cdot3^{51}/(1-\nu)$ in the range $\sigma/J\ge11.85$; here $s=12/13$, $\mu=2.683139$ and $S=4\cdot3^{54}/(1-\nu)$. Step $\langle1\rangle9$ uses from \nref{h-spatial} (c) only the squaring arithmetic (with $\Gamma_h$, $S$, $\nu$ as defined in (1) of this node), exactly as the report does; the object $S$ is the same in both nodes (the bound on the sum of $\alpha(h)^{\abs\gamma}$ over self-avoiding walks from a site, and $S\nu^d$ for the endpoint sum at distance at least $d$), only the prefactor $4\cdot3^{54}$ differs. The earlier threshold $11.85$ is that of \nref{h-certificate}; this is a comparison only.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) Part (a) states in the node's words what the report says as ``gives the stated $a$'': the weight $f$ satisfies (3) of the node with the constant $\Lambda_h=\alpha(h)/(ch^s)$, so that \nref{h-criterion} applies at the hopping $h$ with $\alpha_*=\alpha(h)$. (ii) The report's ``Statement'' fixes the parameters for $0<h\le1/11.249903$ and then writes $\sup_tP_R(t)\le[4M\Gamma C(4h+1)+4]\nu^{d/2}$ without saying for which $R$; REVIEW14 \S7 item 1 says ``for all integers $R\ge0$ and $d=R+1$''. The node uses the referee's wording. The report's Statement also lists $U=.11$ among the parameters; $U$ is the window of the certificate and enters only the proof.
+\end{remark}
+\begin{remark}
+\emph{Status; owner's note of 2026-12-05.} The status was first recorded as \texttt{checked} and was lowered to \texttt{accepted} after the transcription audit (\texttt{consolidation/audit/z.md}, Unresolved 1): the referee reran the report's own programs \texttt{pivot14.py} and \texttt{threshold14.py} and enclosed the Gamma values independently, but no second program recomputed the comparison of losses over the 8,241 rectangles, on which the threshold rests. The count of walk suffixes used here was reproduced independently (\nref{z-walk}).
+\end{remark}

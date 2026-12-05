@@ -1,0 +1,80 @@
+\nodehead{cr-ordinary}{Logarithmic-rate bound for the ordinary fraction and first-crossing quantiles on the chain}{accepted}{\nref{cr-abel}, \nref{ch-crossing}, \nref{ch-local}, \nref{u-riccati}, \nref{l-sqrt}}
+\units{physical time $T$ with $JT=h\sigma T$; $h=J/\sigma>0$; $\sigma$-units for the widths of the Abel fraction}
+\provenance{REPORT34 \S3.6 steps $\langle1\rangle1$ to $\langle1\rangle3$, display (Q); summary item 3}{REVIEW34 verdict row 3 ``CORRECT'' (``Positive Laplace moments give the logarithmic rate. Compact confinement and (Q) give the first-crossing error.''), \S3 steps $\langle1\rangle1$ to $\langle1\rangle3$; accepted statement 3 (REVIEW34 \S7)}{none numerical; analytic}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$ (the full line), which is a different graph from the square lattice of the dictionary. Fix $h>0$ and use the objects of \nref{cr-abel}: $\mathsf b$, $v_h$, $s_h=2\sqrt{v_h}$, $F$, $L_d=(d-1)^{1/10000}$, the onset $d_1(h,p,P)$ of \nref{cr-abel} (A); $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ the ordinary fraction and $T_f(d)$ the first $T$ with $f_d(T)=f$ (\nref{ch-crossing}). Put
+\[
+ N=N_d=\Bigl\lfloor\frac{\log L_d}{8\log3}\Bigr\rfloor .
+\]
+
+\smallskip\noindent(a) (\emph{The ordinary fraction.}) Let $0<p<P<\infty$. For every $d\ge d_1(h,p/2,2P)$, uniformly in $p\le\xi\le P$,
+\begin{equation*}
+ \Bigl\lvert f_d\bigl(\ee^{\xi s_h\sqrt d}/J\bigr)-F(\xi)\Bigr\rvert\ \le\ 100\,N^{-1/4}.
+\end{equation*}
+
+\smallskip\noindent(b) (\emph{First crossings.}) Let $0<f_0\le f_1<1$ and $f_\star=\min(f_0,1-f_1)$. Let $d_{\mathrm{cross}}$, $c_{\mathrm{cross}}$, $C_{\mathrm{cross}}$ be the onset $d_0$ and the constants $c$, $C$ of \nref{ch-crossing} (1), (2) evaluated with $\epsilon=f_\star/(100\ee)$ (the common error budget of the whole interval of fractions). Put
+\[
+ p=\tfrac12\min\bigl(c_{\mathrm{cross}}/s_h,\ F^{-1}(f_0)\bigr),\qquad P=2\max\bigl((C_{\mathrm{cross}}+1)/s_h,\ F^{-1}(f_1)\bigr),
+\]
+\[
+ q_{p,P}=\min\Bigl\{8\ee^{-2P^2},\ \sqrt{2\pi}\,\pi^2(\pi^2-3)P^{-4}\ee^{-\pi^2/(2p^2)}\Bigr\}. \tag{Q}
+\]
+Then $q_{p,P}\le\inf_{p\le z\le P}F'(z)$, and for every $d\ge\max\bigl(d_{\mathrm{cross}},d_1(h,p/2,2P)\bigr)$ and every $f\in[f_0,f_1]$,
+\begin{equation*}
+ \Bigl\lvert\frac{\log\bigl(JT_f(d)\bigr)}{s_h\sqrt d}-F^{-1}(f)\Bigr\rvert\ \le\ \frac{100\,N^{-1/4}}{q_{p,P}} .
+\end{equation*}
+The rate is of order $(\log d)^{-1/4}$: the proof uses positivity of the time populations and allows later recrossings of the level $f$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (REPORT34 \S3.6 step $\langle1\rangle1$.) Moment control. Let $0<p<P<\infty$, $d\ge d_1(h,p/2,2P)$, $\xi\in[p,P]$, $T=\ee^{\xi s_h\sqrt d}/J$. The measure $\nu$, the push-forward by $y=\ee^{-x}$ of $\ee^{-x}Q_d(Tx)\dd x/Q_d(\infty)$ on $[0,1]$, has mass at most $2$ and, for $0\le k\le N$, moment of degree $k$ differing from $F(\xi)/(k+1)$ by at most $2L_d^{-1/2}$.
+\step{2}{1} The moments of $\nu$.
+\pf The width for the Laplace multiplier $u$ is $u/(2\sigma T)$ (REVIEW34 \S3). By the change of variables of \nref{u-riccati} (c), the $k$-th moment of $\nu$ is the Abel fraction $Q^{\mathrm A}_d(\eta)/Q_d(\infty)$ at the multiplier $u=k+1$ (width $\eta=(k+1)(h/2)\ee^{-\xi s_h\sqrt d}$), divided by $k+1$. The target measure $F(\xi)\dd y$ has moment $F(\xi)/(k+1)$.
+\step{2}{2} The effective argument.
+\pf For $0\le k\le N$ the effective argument $\xi'=\xi-\log(k+1)/(s_h\sqrt d)$ stays in the enlarged compact $[p/2,2P]$; the shift is at most $\log(N+1)/(s_h\sqrt d)$, which times the derivative estimate of \nref{cr-abel} step $\langle1\rangle4$, $\langle2\rangle3$ (including the factor $\sqrt{v_h}$ for differentiation in $\xi$) on that compact is at most $L_d^{-1/2}$, so $\abs{F(\xi')-F(\xi)}\le L_d^{-1/2}$ (REVIEW34 \S3 $\langle1\rangle1$).
+\step{2}{3} The discrepancy.
+\pf By \nref{cr-abel} (b) at $(h,p/2,2P)$, valid since $d\ge d_1(h,p/2,2P)$, the Abel fraction at multiplier $k+1$ differs from $F(\xi')$ by at most $L_d^{-1/2}$. With step $\langle2\rangle2$, each moment discrepancy is at most $2L_d^{-1/2}$, and the mass of $\nu$ (the case $k=0$) is at most $2$. This takes a growing, explicitly bounded set of positive Laplace arguments.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} (Step $\langle1\rangle2$.) Part (a): the ordinary window.
+\step{2}{1} The test.
+\pf The ordinary fraction is the integral of $\one_{[a,1]}(y)/y$ against $\nu$, $a=\ee^{-1}$. Put $w=N^{-1/4}$; (A) of \nref{cr-abel} gives $w<a/2$ (REVIEW34 \S3 $\langle1\rangle2$: ``At the onset, $w=N^{-1/4}<a/2$'').
+\step{2}{2} The ramps.
+\pf Bound this test above by the linear ramp increasing from $0$ to $1$ on $[a-w,a]$ and constant outside, times $1/\max(y,a/2)$. Bound it below using the ramp on $[a,a+w]$ times that same factor. Each integral differs from the target test integral against $F(\xi)\dd y$ by at most $2\ee w$. Both ramps times the factor are bounded by $2\ee$ and Lipschitz with constant $2\ee/w+4\ee^2$.
+\step{2}{3} Bernstein approximation.
+\pf Their degree-$N$ Bernstein polynomials approximate them in sup norm to within this Lipschitz constant divided by $2\sqrt N$, by writing the polynomial as an expectation at a binomial sample fraction and using its variance $\le1/(4N)$ (the referee: by the binomial mean absolute deviation; the two measures, $\nu$ of mass at most $2$ and $F(\xi)\dd y$ of mass at most $1$, have total mass at most $3$). Expanding the Bernstein basis in monomials costs at most $2\ee\sum_j\binom Nj2^{N-j}=2\ee\,3^N$ in coefficient norm.
+\step{2}{4} The sum.
+\pf By steps $\langle1\rangle1$ and $\langle2\rangle2$, $\langle2\rangle3$, for either bounding integral the total error is at most
+\[
+ 2\ee w+\frac{3(2\ee/w+4\ee^2)}{2\sqrt N}+4\ee\,3^NL_d^{-1/2}\ \le\ 100N^{-1/4}.
+\]
+Since $3^N\le L_d^{1/8}$, the last term is at most $4\ee L_d^{-3/8}$ (REVIEW34 \S3 $\langle1\rangle2$). The reference integral is $F(\xi)\int_a^1\dd y/y=F(\xi)\log(1/a)=F(\xi)$. No monotonicity of the ordinary fraction has entered, and none of the populations or their running means (positivity only).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ give (a).
+\step{1}{3} (Step $\langle1\rangle3$.) Part (b): quantiles.
+\step{2}{1} Confinement.
+\pf For $f\in[f_0,f_1]\subset(0,1)$ evaluate (1), (2) of \nref{ch-crossing} with $f_\star=\min(f_0,1-f_1)$, which gives the prescribed common $\epsilon=f_\star/(100\ee)$ and the common onset and constants $d_{\mathrm{cross}},c_{\mathrm{cross}},C_{\mathrm{cross}}$. Apply the proof bounds of \nref{ch-crossing} with this fixed budget. The early inequality bounds every earlier time by $5\ee\epsilon<f_0$. The late Abel bound and its tail estimate force an ordinary time at level at least $f_1$ by the common upper cutoff, since $15\epsilon<1-f_1$. Continuity from time zero gives a first equality $f_d(T_f)=f$ for every $f$ in the interval, with the scaled first times $\log(JT_f(d))/(s_h\sqrt d)$ confined to $[c_{\mathrm{cross}}/s_h,(C_{\mathrm{cross}}+1)/s_h]$ (REVIEW34 \S3 $\langle1\rangle3$). Later recrossings have no bearing on confinement. With $p,P$ as in the statement, both the first time and $F^{-1}(f)$ belong to $[p,P]$, for $d\ge\max(d_{\mathrm{cross}},d_1(h,p/2,2P))$.
+\step{2}{2} The lower bound (Q) on the density.
+\pf For $z\ge1$ differentiate the original Gaussian series of \nref{l-sqrt}: the $j\ge1$ paired terms have derivative $8j^2z(4j^2z^2-3)\ee^{-2j^2z^2}$. All such terms are non-negative for $z\ge1$, and $j=1$ gives $8\ee^{-2P^2}$ as a lower bound on $F'$ on $[1,P]$. For $z\le1$ differentiate the reciprocal series of \nref{ch-local} (7),
+\[
+ F'(z)=\sqrt{2\pi}\,\pi^2z^{-4}\sum_{r\ge1}r^2(r^2\pi^2/z^2-3)\ee^{-r^2\pi^2/(2z^2)}.
+\]
+Every summand is positive there. Use $r=1$, $z^{-4}\ge P^{-4}$, $\pi^2/z^2-3\ge\pi^2-3$ and $\ee^{-\pi^2/(2z^2)}\ge\ee^{-\pi^2/(2p^2)}$ to obtain the second entry of (Q). The Gaussian series for the derivatives are compactly absolutely summable (a Gaussian times polynomial majorant); absolute uniform convergence of the derivative series on compact positive intervals follows.
+\step{2}{3} The mean-value estimate.
+\pf At the exact first equality $f_d(T_f)=f$, part (a) at $\xi=\log(JT_f(d))/(s_h\sqrt d)\in[p,P]$ gives $\abs{F(\xi)-f}\le100N^{-1/4}$. Both $\xi$ and $F^{-1}(f)$ lie in $[p,P]$, where $F'\ge q_{p,P}$ by step $\langle2\rangle2$; the mean-value theorem gives $\abs{\xi-F^{-1}(f)}\le100N^{-1/4}/q_{p,P}$, uniformly in $f$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give (b).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$. For (a) the onset is $d_1(h,p/2,2P)$ evaluated on the enlarged interval $[p/2,2P]$ (REPORT34 \S3.6 statement: ``Use (A) with interval $[p/2,2P]$ to bound the ordinary error on $[p,P]$'').
+\end{proof}
+\begin{remark}
+\emph{Comparison with the computed fractions.} (REVIEW34 \S6, ``Comparison with REPORT32''; floating point, no certificate.) In the referee's words: ``The floating-point fractions $0.0655,0.6153$ at $d=1000$, against the limits $0.0217,0.5$, contradict none of the proved results, since the finite-distance bound takes effect far beyond $d=1000$.'' The numbers are the computed Abel fractions at $d=1000$ ($0.0655$ at $\xi=0.8$ against $F=0.0217$; $0.6153$ at the limiting median against $0.5$) of the archived benchmark log of REPORT32 (REPORT34 \S4); the proved onset $d_1$ is far beyond $d=1000$ (at $d=1000$ one has $N=0$, so the bound of (a) says nothing there; this last remark is the transcriber's). The finite-distance computation is recorded in the node \texttt{cf-profile}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Positivity of the populations is the only structure used; the rate is only logarithmic in $d$ because the coefficient norm $2\ee\,3^N$ of the positive-polynomial approximation costs a power of $d$ (REPORT34 \S5: ``The ordinary estimate loses a power through the $3^N$ coefficient norm of the positive-polynomial approximation. We have no lower bound showing that this loss is necessary for the physical chain.''). For the ordinary fraction the bracket (7) of \nref{cr-abel} holds with the residual replaced by $100N^{-1/4}$ under this onset, by monotonicity of $F$ and its unshifted error bar (REPORT34 \S5; not an accepted statement of the referee and not asserted here). A power rate for ordinary windows is conditional on the hypothesis (O) of \nref{cr-conditional}. The node is for the full-line chain at one fixed $h>0$, with explicit onsets; no signed correction follows (\nref{cr-open}).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The referee's statement writes ``evaluate \nref{ch-crossing} (1),(2) at the common $\epsilon=\min(f_0,1-f_1)/(100\ee)$''; the node reads this as the substitution $f\mapsto f_\star=\min(f_0,1-f_1)$ in the definition $\epsilon=\min(f,1-f)/(100\ee)$ of \nref{ch-crossing} (1), as REVIEW34 \S3 $\langle1\rangle3$ does. (ii) In (a), the inequality $3^N\le L_d^{1/8}$ used in step $\langle2\rangle4$ is the transcriber's, from $N\le\log L_d/(8\log3)$. (iii) Where REPORT34 writes ``$d\ge d_1(h,p/2,2P)$'' for (a) at $[p,P]$, the node follows the referee's statement 3. (iv) The use of \nref{cr-abel} (b) at $(h,p/2,2P)$ in step $\langle2\rangle3$ is the transcriber's identification of the referee's ``the effective argument stays in $[p/2,2P]$'' with the supremum over the enlarged compact in \nref{cr-abel} (b); the extension to a multiplier in \nref{cr-abel} (d) is the same estimate.
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5a item R1, verdict correct (statement not changed): the proof as it now stands, with the weaker audited moment bound $2L_d^{-1/2}$ and the transcriber's $3^N\le L_d^{1/8}$, proves $100N^{-1/4}$ with $N=\floor{\log L_d/(8\log3)}$ and the first-crossing bound with $q_{p,P}$; no qualification.
+\end{remark}

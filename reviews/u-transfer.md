@@ -8,7 +8,7 @@ REVIEW16 summary table (line 9), item 1, "Fixed-h spatial rate, expansion and Ly
 
 - Rank-one and Gaussian inputs at arbitrary h (line 27: "In particular it does not require the small-h volume estimate of `b-inputs`"; line 46: the Gaussian spectral-tail subestimate of `s-remainder` (f) "is used outside that node's general localization regime. Its proof here is independent of the localization hypothesis"). Applied: steps ⟨1⟩1 and ⟨2⟩1–⟨2⟩3 of step ⟨1⟩7 of the node derive them in the chain setting; `b-inputs`, `s-remainder` are not cited.
 - Sense of positivity of Γ (line 42): entrywise positive, quadratic form indefinite, principal 0,1 determinant x²(K_0(x)²−K_1(x)²)/2 < 0. Applied: statement (b) and step ⟨1⟩4, ⟨2⟩3.
-- Identification of the row identity and of the two-endpoint chart of g-marked (line 29). Applied: step ⟨2⟩3 of step ⟨1⟩1 and the `Repair.` remark.
+- Identification of the full-line eigenfunction correlator (summary row, line 9): done in `u-rate` (step ⟨2⟩4 of step ⟨1⟩3), recorded in the `Repair.` remark. The referee's remark that the row identity of g-marked (a) is valid with these states and that its two-endpoint formula has a different chart (line 29) is a comparison, recorded in the `Scope.` remark; the node does not use it.
 
 ## Gaps
 

@@ -1,0 +1,41 @@
+"""Optional conic selection for the integer witness checked by barrier14.py."""
+import sys,json,time
+from pathlib import Path
+from fractions import Fraction as F
+import numpy as np
+from scipy.sparse import coo_matrix,csc_matrix
+import clarabel
+start=time.monotonic();T=F(sys.argv[1]);N=int(sys.argv[2]);degree=int(sys.argv[3]);d=11;n=12;scale=10**11
+file=Path(__file__).with_name(f'barrier_{T.numerator}_{T.denominator}_{N}_{degree}.json')
+gsize=(N*degree+1)*n;dim=gsize+N*(degree+1)*(d-1)
+def G(k,j):return [(k*n+j,1.)]
+def times(e,t):return [(i,a*t) for i,a in e]
+def slope(k,l,j):
+ idx=degree*k+l
+ a=times(G(idx+1,j)+times(G(idx,j),-1),degree-l) if l<degree else []
+ b=times(G(idx,j)+times(G(idx-1,j),-1),l) if l else []
+ return times(a+b,N/float(T))
+def Y(k,l,j):
+ if j==0:return slope(k,l,0)
+ if j==d:return []
+ return [(gsize+((degree+1)*k+l)*(d-1)+j-1,1.)]
+rr=[];cc=[];aa=[];rhs=[];cones=[]
+def append(e,b):
+ i=len(rhs);rhs.append(b)
+ for j,a in e:rr.append(i);cc.append(j);aa.append(-a)
+for j in range(n):append(G(0,j),-(j==d))
+cones.append(clarabel.ZeroConeT(n))
+for k in range(N):
+ for l in range(degree+1):
+  for j in range(d):
+   a=Y(k,l,j);b=slope(k,l,j+1)+times(Y(k,l,j+1),-1)
+   f=times(G(degree*k+l,j+1)+times(G(degree*k+l,j),-1),2*(2**.5 if j==0 else 1))
+   append(a+b,0);append(f,0);append(a+times(b,-1),0)
+   cones.append(clarabel.SecondOrderConeT(3))
+A=coo_matrix((aa,(rr,cc)),shape=(len(rhs),dim)).tocsc()
+q=np.zeros(dim);q[N*degree*n: gsize]=1.e-9;q[N*degree*n]=1
+opts=clarabel.DefaultSettings();opts.verbose=False;opts.max_iter=250;opts.max_threads=1
+sol=clarabel.DefaultSolver(csc_matrix((dim,dim)),q,A,np.array(rhs,dtype=float),cones,opts).solve()
+g=np.array(sol.x[:gsize]).reshape((-1,n));raw=np.rint(scale*g).astype('int64').tolist();raw[0]=[0]*d+[scale]
+file.write_text(json.dumps(raw,separators=(',',':'))+'\n')
+print(T,N,sol.status,sol.obj_val,round(time.monotonic()-start,2))

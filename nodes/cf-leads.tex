@@ -1,0 +1,43 @@
+\nodehead{cf-leads}{Quantitative width comparison for one coupled lead on the chain}{accepted}{\nref{ch-leads}}
+\units{$\sigma$-units: $E$, $\eta$ and potentials divided by $\sigma$, $h=J/\sigma>0$; lengths are numbers of sites}
+\provenance{REPORT32 \S3.2, display (4), steps $\langle1\rangle1$ and $\langle1\rangle2$; summary item 2}{REVIEW32 summary table item 2 ``CORRECT'' (``Uniform constants for deterministic energies in the stated band. The two-volume inequality is \texttt{ch-leads} (d), extended to the limiting columns in (e)''); \S``Statements eligible for \texttt{accepted}, with proof audit'', item 2 and its steps $\langle1\rangle1$, $\langle1\rangle2$}{none by computation; the estimates are analytic}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$, a deterministic $E$ with $\abs E\le1$ and $0<\eta<1$. Let $M=(2\pi)^{-1/2}$ and let $q$, $\mathfrak L$, $\mathfrak L_{\mathrm c}$, $\upsilon_h$ be those of \nref{ch-leads} (1) to (3) with $\mathsf K\ge1$. Put
+\begin{equation*}
+ \mathcal C_{\rm col}=h^{1/2}\sqrt{\mathfrak L\,\mathfrak L_{\mathrm c}},\qquad N=1+\Bigl\lceil\frac{2\log(1/\eta)}{\abs{\log q}}\Bigr\rceil .
+\end{equation*}
+Consider a single half-line lead, with the same disorder at both widths $\eta$ and $0$. Let $\beta_\bullet(z)=h^2\norm{G(z)\delta}^2$ be the squared norm of its column ($\delta$ the boundary site of the lead, $G$ the resolvent of the lead; $\beta_\bullet(E)$ the squared norm of the real limit column of \nref{ch-leads} (e)). Then
+\begin{equation*}
+ \Prob\Bigl(\abs{\beta_\bullet(E+\mathrm i\eta)-\beta_\bullet(E)}>(4+2h^2)\,\eta^{1/8}\Bigr)
+ \le4\upsilon_h\,\eta^{1/16}+2\,\mathcal C_{\rm col}\,\eta^{15/16}+2MN\,\eta^{1/4}. \tag{1}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} The finite and the infinite lead agree at both widths up to $2\eta^{1/8}$ in squared column norm, off an event of probability at most $4\upsilon_h\eta^{1/16}+2\mathcal C_{\rm col}\eta^{15/16}$.
+\step{2}{1} Coupled columns.
+\pf Apply \nref{ch-leads} (d), (e) to each width: the $1/4$-moment of the norm difference of the length-$N$ column and the infinite column $hG\delta$ is at most $\mathcal C_{\rm col}q^{(N-1)/2}\le\mathcal C_{\rm col}\eta$, because $q^{(N-1)/2}\le\ee^{-\log(1/\eta)}=\eta$ for this $N$. Markov's inequality at the level $\eta^{1/4}$ costs $\mathcal C_{\rm col}\eta^{15/16}$ at each width. With probability loss at most $2\mathcal C_{\rm col}\eta^{15/16}$ the two differences are each at most $\eta^{1/4}$.
+\step{2}{2} The column norms.
+\pf Discard the event that any of the four column norms (finite and infinite, at the two widths) exceeds $\eta^{-1/8}$. The $\tfrac14$-moment of $\beta_\bullet$, that is the $\tfrac12$-moment of the column norm, is at most $\upsilon_h$ per column by \nref{ch-leads} (c); by Markov's inequality this costs at most $4\upsilon_h\eta^{1/16}$.
+\step{2}{3} Squared norms.
+\pf On the complement, the squared norms at each width differ between the finite and the infinite column by at most $2\eta^{1/8}$ (the norm difference is at most $\eta^{1/4}$ and the sum of the two norms at most $2\eta^{-1/8}$).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} The finite lead at the two widths differs by at most $2h^2\eta^{1/8}$ in squared column norm, off an event of probability at most $2MN\eta^{1/4}$.
+\step{2}{1} Probability of a nearby eigenvalue.
+\pf The finite lead has $\Prob(\dist(E,\operatorname{spec}H_N)<a)\le2MNa$. For each site $j$ of the lead, condition on all potentials except $v_j$ in $\im G_{jj}$. By the Schur formula its conditional expectation is the integral of a Poisson kernel of total mass $\pi$ against a density bounded by $M$. Integrate in energy over the interval $(E-a,E+a)$, divide by $\pi$, and take the nonnegative limit inferior as the Poisson width tends to zero (Fatou for the positive spectral measure): this bounds the expected open-interval spectral measure, that is the expected eigenvalue count in $(E-a,E+a)$, by $2Ma$ for each $j$. Summing over the $N$ sites bounds the probability by $2MNa$.
+\step{2}{2} Off that event.
+\pf Take $a=\eta^{1/4}$. Off the event, the spectral theorem gives that the finite column difference between the two widths is at most $h\eta/a^2$ and each finite column norm at most $h/a$. Hence the squared norms differ by at most $2h^2\eta/a^3=2h^2\eta^{1/4}\le2h^2\eta^{1/8}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\qedstep{1}
+\pf Off the union of the two exceptional events, $\abs{\beta_\bullet(E+\mathrm i\eta)-\beta_\bullet(E)}\le2\eta^{1/8}+2h^2\eta^{1/8}+2\eta^{1/8}=(4+2h^2)\eta^{1/8}$ by the triangle inequality (step $\langle1\rangle1$ at the two widths, step $\langle1\rangle2$ in between). Adding the costs of steps $\langle1\rangle1$ and $\langle1\rangle2$ proves (1).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW32 item 2 differs from the report in presentation only: the referee's statement fixes ``the same disorder for both widths of a single half-line lead'' and names the constants ``exactly as in \texttt{ch-leads} (1)--(3) with $K\ge1$''; the referee's step $\langle1\rangle1$ adds that the geometric factor is at most $\eta$ with this $N$ and that Markov at $\eta^{1/4}$ costs $\mathcal C_{\rm col}\eta^{15/16}$ at each width, and its step $\langle1\rangle2$ names ``conditional Schur averaging'' and ``Fatou on the positive spectral measure''. The statement is the same inequality as the report's (4). The referee's step $\langle1\rangle2$ finds $2h^2\eta^{1/4}\le2h^2\eta^{1/8}$ where the report writes $2h^2\eta/a^3\le2h^2\eta^{1/8}$; both are recorded above.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Deterministic $\abs E\le1$ and $0<\eta<1$ at one fixed $h>0$. The constants are those of \nref{ch-leads} and are not claimed to be sharp. The statement is a new explicit estimate extracted from the older coupled convergence of \nref{ch-leads} (REVIEW32: ``This is a new explicit estimate extracted from the older coupled convergence'').
+\end{remark}
+\begin{remark}
+\emph{Use for the profile.} (i) At the test widths $\eta=u\,h\,\ee^{-\xi s_h\sqrt d}/2$ the right side of (1) decays exponentially in $\sqrt d$ up to a polynomial (the factor $N\sim\sqrt d$); the report says this at the test widths and the referee says that the width-dependent error in (1) decays exponentially in $\sqrt d$ up to a polynomial at fixed $h,u,\xi>0$. (ii) For the polynomial cutoff of \nref{ch-shear} the cost is separate: the report charges $\upsilon_hn^{-4}$ per lead by the $\beta_\bullet^{1/4}$-moment of \nref{ch-leads} (c) (the event $\beta_\bullet>n^{16}$). (iii) For \texttt{cf-band}: provided $(4+2h^2)\eta^{1/8}\le\varepsilon$, the probability $p$ of the bad lead pair there can be taken as $p\le\min(1,2p_\eta+2\upsilon_hn^{-4})$ with $p_\eta$ the right side of (1) (REVIEW32 item 2, step $\langle1\rangle2$, last sentences, ``by (c) at $w(E)>n^{16}$''). This remark is a comparison, not a dependency.
+\end{remark}

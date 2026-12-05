@@ -1,0 +1,49 @@
+\nodehead{sr-bond}{Single retained bond: through-mark density is at least a fixed factor times the detached densities}{accepted}{\nref{g-marked}, \nref{b-inputs}, \nref{sr-window}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; the factor is uniform in $E$, in the two rectangles and in all $h>0$}
+\provenance{REPORT28 \S3, display (1), steps $\langle1\rangle1$ and $\langle1\rangle2$ (and the last paragraph of step $\langle1\rangle3$ for the everywhere statement), displays (2), (3); summary item 1, first three sentences; \S8 item 1}{REVIEW28 \S1 (``\S3 $\langle1\rangle1$'', ``\S3 $\langle1\rangle2$''), verdict table item 3: ``CORRECT. The uniform factor is $(2h/5)\ee^{-17h^2/8}$ for the finite joined graph's squared-mark density''; accepted statement 3 (REVIEW28 \S7); supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item B2 ``CORRECT''}{closed forms: $U+4V\le5UV$ for $U,V\ge1$, the maximum $4+\frac14$ of $r^2+r^{-2}$ on $[1,2]$, the pairing of $r$ and $-r$ (REPORT28 \S8 item 1); exact rational checks on two-row patches are of the other nodes; no sampling}
+\begin{statement}
+Let $h>0$ and let $E$ be a deterministic real energy (in $\sigma$-units). Let $R_L$ and $R_R$ be two disjoint finite open rectangles of $\Z^2$ and $u_1\in R_L$, $u_2\in R_R$ two sites adjacent in $\Z^2$ (``across a cut''). Let $\Gamma^{\rm bond}$ be the graph on $R_L\cup R_R$ whose edges are all the edges of $\Z^2$ inside $R_L$, all those inside $R_R$, and the \emph{single} cross-bond $u_1u_2$; $\widetilde H=\diag(v)-hA$ on it, with independent standard Gaussian potentials. Let $a\in R_L$ and $S\subset R_R$. For a finite graph $\Lambda$, a site $a'$ and a set $S'$ write $q^\Lambda_{a'\to S'}$ for the continuous version (see \nref{sr-window} (3)) of the energy density of the expected squared-mark measure $\E\sum_j\norm{\one_{\{a'\}}\psi_j}^2\norm{\one_{S'}\psi_j}^2\delta_{E_j}$ ($\psi_j$ the normalised eigenvectors; almost surely simple spectrum); its total integral is the plateau $\E\sum_\lambda\norm{\one_{S'}\Sp_{\{\lambda\}}\delta_{a'}}^2$ of $\Lambda$. Put $c(h)=\dfrac{2h}5\,\ee^{-17h^2/8}$.
+
+\textbf{(a) (Annealed.)} For every real $E$,
+\begin{equation*}
+ q^{\Gamma^{\rm bond}}_{a\to S}(E)\ \ge\ c(h)\;q^{R_L}_{u_1\to a}(E)\;q^{R_R}_{u_2\to S}(E), \tag{1}
+\end{equation*}
+the detached densities being those of the rectangles $R_L$ and $R_R$ alone, measured from the bond endpoints $u_1$, $u_2$ to the marks $a$ and $S$. Consequently $\int q^{\Gamma^{\rm bond}}_{a\to S}\ge c(h)\int q^{R_L}_{u_1\to a}q^{R_R}_{u_2\to S}$ for the plateau of the graph with one retained cross-bond.
+
+\textbf{(b) (Conditional.)} Let $D=\Gamma^{\rm bond}\setminus\{u_1,u_2\}=D_L\sqcup D_R$ and fix the potentials of $D$ at a configuration for which $\widetilde H_D-E$ is invertible (this holds for almost every configuration). Put $G_D=(\widetilde H_D-E)^{-1}$, $B_i=hA_{D,u_i}$, $w_i=G_DB_i$, $\varpi_i=E+B_i^Tw_i$ ($i=1,2$), $p=(1,0,w_1)$, $z=(0,1,w_2)$ in the coordinate order $u_1,u_2,D$, $U=\norm p^2$, $V=\norm z^2$, $X=\abs{p_a}^2$, $Y=\norm{\one_Sz}^2$. Averaging only the two endpoint potentials, the conditional squared-mark contribution to the pair $(a,S)$ is at least
+\[
+ c(h)\,\frac{\rho(\varpi_1)\,X}{U}\cdot\frac{\rho(\varpi_2)\,Y}{V},
+\]
+where the two factors are the conditional detached marks (the integrands of the one-root formula of \nref{b-inputs} (b) for $R_L$ with source $u_1$ and for $R_R$ with source $u_2$). Averaging over $D=D_L\sqcup D_R$ uses the independence of the rectangles and gives (1).
+\end{statement}
+\begin{proof}
+\step{1}{1} The two-port integrand. On a finite graph $\Gamma$ with adjacent sites $u_1,u_2$, delete $u_1,u_2$, put $D=\Gamma\setminus\{u_1,u_2\}$ and $G_D,B_i,w_i,\varpi_i,p,z$ as in the statement and $g=h+B_1^Tw_2$. For real $r\ne0$ the reconstructed port potentials are $\varpi_1+gr$ and $\varpi_2+g/r$, and the marked state is $(p+rz)/\norm{p+rz}$. The conditional density contribution with these two nonzero port amplitudes to the $(a,x)$ mark is
+\begin{equation*}
+ \abs g\int_{\R}\rho(\varpi_1+gr)\,\rho(\varpi_2+g/r)\,
+ \frac{\abs{p_a+rz_a}^2\abs{p_x+rz_x}^2}{r^2\,\norm{p+rz}^2}\,\dd r. \tag{2}
+\end{equation*}
+\pf Divide the $(a,x)$ squared mark by the $(u_1,u_2)$ squared mark of the same state and multiply by the exact unnormalised measure of \nref{g-marked} (b), $\abs g\rho(E+a_1+gr)\rho(E+a_2+g/r)/D(r)$ with $a_i=B_i^Tw_i$ (so $E+a_i=\varpi_i$) and $D(r)=1+r^2+\norm{w_1+rw_2}^2=\norm{p+rz}^2$. The $(u_1,u_2)$ mark of the state is $r^2/\norm{p+rz}^4$ and the $(a,x)$ mark is $\abs{p_a+rz_a}^2\abs{p_x+rz_x}^2/\norm{p+rz}^4$, so the ratio is $\abs{p_a+rz_a}^2\abs{p_x+rz_x}^2/r^2$. Root averaging counts each such state once. States omitted by a zero port weight can only add to the $(a,x)$ mark (the referee notes that at a regular $E$ with $g\ne0$ the port equations and the invertibility on $D$ preclude a state with a zero port in this parametrisation). For fixed $E$ the deleted poles form a null set, because the determinant of $\widetilde H_D-E$ is a nonzero polynomial in the potentials. The one-root formula for the detached marks is \nref{b-inputs} (b); the residence-measure identity of \texttt{f-measure} is time-domain and is not the root-averaging step.
+\step{1}{2} On $\Gamma^{\rm bond}$: $g=h$, and $p,z$ have disjoint supports; (2) summed over $x\in S$ is $hXY/(U+r^2V)$ times the two densities.
+\pf The only neighbour of $u_1$ in $D$ lies in $D_L$ and the only neighbour of $u_2$ in $D$ lies in $D_R$, and $G_D$ is block diagonal, so $B_1^Tw_2=0$, $g=h$, $p$ is supported on $\{u_1\}\cup D_L$ and $z$ on $\{u_2\}\cup D_R$. Since $a\in R_L$ and $S\subset R_R$, $z_a=0$ and $p_x=0$ for $x\in S$, hence $\norm{p+rz}^2=U+r^2V$ and the sum over $x\in S$ of the numerator is $\abs{p_a}^2r^2\norm{\one_Sz}^2=r^2XY$. Both $U,V\ge1$ (as $p_{u_1}=1$, $z_{u_2}=1$).
+\step{1}{3} The sum over $r$ and $-r$.
+\pf Pair $r$ and $-r$ for $1\le r\le2$: the factor $hXY/(U+r^2V)$ is the same and the sum of the density products is
+\begin{equation*}
+ 2\rho(\varpi_1)\rho(\varpi_2)\,\ee^{-h^2(r^2+r^{-2})/2}\cosh\bigl(h(\varpi_1r+\varpi_2/r)\bigr). \tag{3}
+\end{equation*}
+Since $r^2+r^{-2}\le17/4$ on $[1,2]$, $\cosh\ge1$, and $U+r^2V\le U+4V\le5UV$ (because $U,V\ge1$), integrating over $r\in[1,2]$ (length one) gives the contribution
+\[
+ \ge h\cdot\frac{XY}{5UV}\cdot2\rho(\varpi_1)\rho(\varpi_2)\ee^{-17h^2/8}
+ =\frac{2h}5\ee^{-17h^2/8}\cdot\frac{\rho(\varpi_1)X}U\cdot\frac{\rho(\varpi_2)Y}V .
+\]
+The factors are the two detached conditional marks: by \nref{b-inputs} (b) the one-root integrand of $R_L$ with source $u_1$ and projection onto $\{a\}$ is $\rho(E+h\sum_{j\sim u_1}(w_1)_j)\norm{\one_{\{a\}}p}^2/\norm p^2=\rho(\varpi_1)X/U$, and that of $R_R$ with source $u_2$ and projection onto $S$ is $\rho(\varpi_2)Y/V$. This proves (b).
+\step{1}{4} Averaging, and the everywhere statement.
+\pf The passive variables of $R_L$ and $R_R$ are independent, and $\varpi_1,U,X$ depend only on $D_L$, $\varpi_2,V,Y$ only on $D_R$; so $\E_D$ of the product of the two detached marks is the product of the two detached expectations. This gives (1) at almost every energy, with the densities defined by the root formula. The continuous versions of all three densities (the Gaussian sample-mean convolution \nref{sr-window} (3), whose proof works on either rectangle and on the joined graph) are continuous in $E$; an inequality between continuous functions that holds almost everywhere holds everywhere. The statement on the plateau is the integral of (1), since $\int q^{\Gamma^{\rm bond}}_{a\to S}$ is the plateau of $\Gamma^{\rm bond}$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (a) and (b). Only the two endpoint Gaussians are averaged to obtain the factor $c(h)$.
+\end{proof}
+\begin{remark}
+\emph{Scope (what this does not give).} The referee's words (REVIEW28 \S1, ``\S3 $\langle1\rangle2$''): ``A full lattice interface typically has a bond on every row of the column cut. Deleting these bonds changes the operator and the marks. There is no comparison here transferring the single retained bond estimate to the full interface, and even for one bond $\int q_Lq_R$ need not be $(\int q_L)(\int q_R)$.'' In particular two rectangles of the lattice are joined along a whole column of bonds, not a single bond; (1) is a statement about the graph with one cross-bond. The constant uses no upper bound on the Schur shifts, no rectangle-size constraint and no energy cutoff (referee). For the uncut rectangle the corresponding bound is \nref{sr-resampling}, whose right side is a joint expectation and not a product.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes the ports as $u,v$; they are written $u_1,u_2$ here (the dictionary reserves $v_x$ for the potentials) and the Schur shifts $t_i$ of the report are written $\varpi_i$ (the dictionary reserves $t_i$). The continuous versions of the densities on the rectangles and on the joined graph rest on the referee's statement (REVIEW28 \S2, \S4 $\langle1\rangle4$, last sentences) that the sample-mean smoothing applies also to the finite graphs of his \S1; \nref{sr-window} (c) itself is written for $\square_n$ and $\ell\ge10^7$, whereas this node is at every $h>0$ (the proof of the smoothing uses no property of $h$ or of the graph). The case $a=u_1$ is not excluded by the report: then $p_a=1$ and the detached mark is $\rho(\varpi_1)/U$; the statement is not strengthened by this reading. (The step examined is the finite-graph smoothing that gives the continuous versions of the densities on the rectangles and on the joined graph, with the everywhere inequalities, step $\langle1\rangle4$.) The supplemental referee report REVIEW\_T3, item B2, examined this step and found it correct; its argument is recorded there.
+\end{remark}

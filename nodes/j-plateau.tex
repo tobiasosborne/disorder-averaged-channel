@@ -1,0 +1,86 @@
+\nodehead{j-plateau}{Classical and assisted capacities of the plateau through order $h$}{accepted}{\nref{j-definitions}, \nref{d-structure}, \nref{d-plateau}}
+\units{physical units, $h=J/\sigma$, $p=(\sqrt\pi/2)h$; rates in nats per independent use}
+\provenance{REPORT23 \S1 item 5 and \S3 D, steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (D1) to (D4); \S4 item 2 (bond check on two adjacent sites)}{REVIEW23 summary table item 5: ``CORRECT''; \S4 ``D. Surviving plateau capacities'' $\langle1\rangle1$ to $\langle1\rangle5$; accepted statement 5}{the referee's independent site and bond pinching Kraus lists gave the entropy and overlap coefficients on five square-patch codes; the rank of the incorrect-output blocks on an open $5\times5$ box was checked in exact rational arithmetic (REVIEW23 \S6); the closed-form bond check (REPORT23 \S4 item 2)}
+\begin{statement}
+Let $0<h\le2^{-64}$, $p=(\sqrt\pi/2)h$, and let $\Lambda$ be the plane $\Z^2$ or a finite induced patch (the ambient graph). Let $S\subset\Lambda$ be a fixed finite set of $n\ge1$ sites, $E(S)$ the set of edges with both endpoints in $S$, $\bar k=2\abs{E(S)}/n$ (the mean degree inside $S$), $k_y=\abs{\{i\in S:i\sim y\}}$ for a site $y$ (so $k_i$ is the degree of $i\in S$ inside $S$), $\deg_i$ the number of neighbours of $i$ in $\Lambda$, and $S^+$ the closed one-step neighbourhood of $S$. Let $\Phi_\infty=\Psi$ be the atomic plateau of \nref{d-structure}, a trace-preserving entanglement-breaking channel here (as $h\le1/11.85$), and let $C$ and $C_E$ be the unassisted classical and the entanglement-assisted classical capacities of $\Phi_\infty\rvert_S$ (\nref{j-definitions}). Define the stochastic matrix $W$ on $S^+\times S$, and for a probability vector $r$ on $S$ (with $u_i=1/n$)
+\begin{equation*}
+ W_{yi}=(1-\deg_ip)\one_{y=i}+p\one_{y\sim i},\quad
+ I(r)=H_{\mathrm{cl}}(Wr)-\sum_ir_iH_{\mathrm{cl}}(W_{\cdot i}),\quad
+ \varphi_i=D_{\mathrm{KL}}(W_{\cdot i}\Vert Wu). \tag{1}
+\end{equation*}
+Let $D(h)$ be the full-diamond-norm bound of \nref{d-plateau}~(1), $\ell=\log(1/h)$, $K_\ast=4h+\sqrt{8\ell}$, $B_\ast=200\cdot3^{51}$ and $z=\min(1,D(h)/2)$; recall $D(h)=4\cdot81^6[10^8(1+K_\ast)h^{5/4}+4B_\ast h^4]+4\sqrt{B_\ast}\sum_{j\ge40}(2j+1)^6h^{j/8}=O\bigl(h^{5/4}(1+\sqrt\ell)\bigr)$. Put $\varphi=\max_i\lvert\varphi_i-\log n\rvert$ and $\varphi'=\max_i\lvert\varphi_i+pk_i\log2-\log n\rvert$ (local constants of this node). Moduli $\mathsf f_m$ as in \nref{j-definitions}~(a).
+\begin{enumerate}
+\item[(a)] (Finite-$h$ enclosures.)
+\begin{equation*}
+ \begin{split}
+ I(u)-\mathsf f_n(z)\ \le\ C&\le I(u)+\frac{\varphi^2}{2(1-8p)^2}+\frac{16p^2}{1-4p}+\mathsf f_{n^2+1}(z),\\
+ I(u)+p\bar k\log2-\mathsf f_n(z)\ \le\ C_E&\le I(u)+p\bar k\log2+\frac{(\varphi')^2}{2(1-8p)^2}+\frac{4p^2}{1-4p}+\mathsf f_n(z).
+ \end{split} \tag{2}
+\end{equation*}
+\item[(b)] (Closed form of $I(u)$.)
+\begin{equation*}
+ \Bigl\lvert\log n-I(u)-p\bar k(1-\log p)-\frac pn\sum_{y\notin S}k_y\log k_y\Bigr\rvert\le\frac{16p^2}{1-4p}. \tag{3}
+\end{equation*}
+\item[(c)] (Expansion through order $h$.) As $h\downarrow0$ with $S$ fixed,
+\[
+ C=\log n-p\bar k(1-\log p)-\frac pn\sum_{y\notin S}k_y\log k_y+o(h),\qquad C_E=C+p\bar k\log2+o(h).
+\]
+The uniform site ensemble (the $n$ site states with probability $1/n$) attains $C$ up to an additive $o(h)$, and the maximally mixed input attains $C_E$ up to an additive $o(h)$. This holds also when $S$ has no internal edge ($\bar k=0$).
+\end{enumerate}
+In (2), $\varphi,\varphi'=O_n\bigl(p(1+\abs{\log p})\bigr)$: for every $i\in S$, $\varphi_i=\log n+\sum_yW_{yi}\log\bigl(\text{ratio}_y/n\bigr)$, with $\text{ratio}_y=W_{yi}/(Wu)_y$ the likelihood ratio at the output $y$, where the correct-site ratio divided by $n$ is $(1-\deg_ip)/(1-\deg_ip+k_ip)$, each wrong internal-site ratio divided by $n$ is $p/(1-\deg_yp+k_yp)$ and each wrong external-site ratio divided by $n$ is $1/k_y$. All moduli in (2) are $o(h)$ at fixed $n$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The model channel and the Holevo quantity (REPORT23 D $\langle1\rangle1$).
+\step{2}{1} The model.
+\pf Let $\Psi_0=\Delta+p\sum_{e}\bigl([X_e,X_e]_{\mathrm{lr}}-[Z_e,Z_e]_{\mathrm{lr}}\bigr)$ be the five-pinch plateau approximant of \nref{d-plateau} (a mixture of pinchings, entanglement breaking, a channel, \nref{d-plateau}~(e)), so that $\norm{\Phi_\infty-\Psi_0}_\diamond\le D(h)$ on the plane and on every finite induced patch (\nref{d-plateau}~(a)). On matrix units it sends $\mathcal P_i$ to the column $W_{\cdot i}$ of (1), sends an internal $E_{ij}$ to $p(E_{ij}+E_{ji})$ and kills the other off-diagonal units (the $p(X_e\cdot X_e-Z_e\cdot Z_e)$ correction). Thus an input with diagonal $r$ has output diagonal $Wr$, and its output has off-diagonal elements $2p\operatorname{Re}\omega_{ij}$ only on internal edges.
+\step{2}{2} The entropy loss under dephasing.
+\pf For a state $\Gamma$ with diagonal part $\Gamma_{\mathrm{dg}}$, working on the diagonal support (positivity removes all rows of zero diagonal),
+\begin{equation*}
+ 0\le H_{\mathrm{vN}}(\Gamma_{\mathrm{dg}})-H_{\mathrm{vN}}(\Gamma)=D_{\mathrm{KL}}(\Gamma\Vert\Gamma_{\mathrm{dg}})\le\log\operatorname{Tr}(\Gamma^2\Gamma_{\mathrm{dg}}^{-1})\le\sum_{y\ne j}\lvert\Gamma_{yj}\rvert^2/(\Gamma_{\mathrm{dg}})_{yy}, \tag{4}
+\end{equation*}
+where $D_{\mathrm{KL}}$ on matrices is the quantum relative entropy. For the upper bound diagonalise both matrices separately and apply the scalar Jensen inequality to the logarithm of the eigenvalue ratio with probabilities $\lambda_k(\Gamma)\lvert\langle k_\Gamma,l_{\mathrm{dg}}\rangle\rvert^2$; the trace on the right is one plus the off-diagonal sum, by expanding in the diagonal basis; the last step is $\log(1+x)\le x$. The lower bound is the nonnegativity of relative entropy.
+\step{2}{3} The cost for the model.
+\pf For the model output, with $\lvert\omega_{ij}\rvert^2\le r_ir_j$, $(Wr)_y\ge(1-4p)r_y$ and at most four neighbours per site, the cost (4) is at most $16p^2/(1-4p)$.
+\step{2}{4} The Holevo quantity of the model.
+\pf Write $c(\omega)\in[0,16p^2/(1-4p)]$ for the cost (4) of the output of an input $\omega$. For an ensemble $\{\varsigma_j,\omega_j\}$ with mean $\omega_{\mathrm{av}}$, the Holevo quantity of the outputs equals that of their dephased versions minus $c(\omega_{\mathrm{av}})$ plus $\sum_j\varsigma_jc(\omega_j)$, because the average state's cost is subtracted; it therefore exceeds its dephased version by at most $16p^2/(1-4p)$. The dephased version is classical, with labels feeding a random site and then $W$; data processing bounds it by $I(r)$ at the average site distribution $r$. Sending the sites realises $I(r)$ for $\Psi_0$, with no coherence cost.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} The assisted rate of the model (REPORT23 D $\langle1\rangle2$).
+\step{2}{1} A diagonal optimiser.
+\pf The assisted optimiser for $\Psi_0$ may be taken diagonal: independent real site signs conjugate both the input and the output covariantly (on an edge the sign of $X_e$ cancels between the two factors and $Z_e$ stays fixed), and the channel mutual information is concave (\nref{j-definitions}~(h)).
+\step{2}{2} The joint output.
+\pf Purify the diagonal $r$ as $\sum_i\sqrt{r_i}\lvert i,i\rangle$. By step $\langle1\rangle1$ applied to $E_{ij}$, the joint output has the following blocks and no others: a block on $\{\lvert i,i\rangle\}$ with diagonal $(1-\deg_ip)r_i$ and off-diagonal $p\sqrt{r_ir_j}$ on internal edges; for each internal edge a rank-one block on $\lvert i,j\rangle,\lvert j,i\rangle$ with diagonal $(pr_i,pr_j)$ and off-diagonal $p\sqrt{r_ir_j}$; and single diagonal entries for a wrong external output.
+\step{2}{3} The mutual information.
+\pf Dephasing this joint state gives mutual information $I(r)$; the receiver marginal was already diagonal. The loss of joint entropy from the rank-one blocks is exactly $p\sum_{\{i,j\}\in E(S)}(r_i+r_j)H_{\mathrm{cl}}\bigl(\tfrac{r_i}{r_i+r_j},\tfrac{r_j}{r_i+r_j}\bigr)$ (ignoring zero blocks), at most $p\log2\sum_ik_ir_i$, with equality at the uniform prior ($\sum_{\{i,j\}\in E(S)}(r_i+r_j)=\sum_ik_ir_i$, and at $r=u$ this is $p\bar k\log2$). The remaining (first) block contributes between $0$ and $4p^2/(1-4p)$ by (4), applied after normalising the block and multiplying back by its trace (counting directed bonds, degree at most four). Hence $I(r)+(\text{rank-one loss})\le I_{\Psi_0}(r)\le I(r)+p\log2\sum_ik_ir_i+4p^2/(1-4p)$ and $I_{\Psi_0}(u)\ge I(u)+p\bar k\log2$, where $I_{\Psi_0}$ is the mutual information of the model; the receiver marginal needs no other correction.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove both uniform-input bounds for the model and the assisted term of (2).
+\step{1}{3} The prior (REPORT23 D $\langle1\rangle3$).
+\pf Optimising the prior changes the evaluations only at quadratic order in $p\abs{\log p}$. Expanding the classical divergences, $I(r)=I(u)+\sum_i(r_i-u_i)\varphi_i-D_{\mathrm{KL}}(Wr\Vert Wu)$. The inequality $\norm{Wr-Wu}_1\ge(1-8p)\norm{r-u}_1$ follows by subtracting the embedded identity matrix column by column: each column difference has total absolute mass $2\deg_ip\le8p$. Classical Pinsker in nats gives $D_{\mathrm{KL}}(Wr\Vert Wu)\ge\norm{Wr-Wu}_1^2/2$ (coarse-grain to the set of positive differences by the log-sum inequality; the binary divergence as a function of its first probability has second derivative $1/x+1/(1-x)\ge4$ and zero slope at equality). Subtract the constant $\log n$ in the linear term (as $\sum_i(r_i-u_i)=0$): with $x=\norm{r-u}_1$ one has $I(r)\le I(u)+\varphi x-(1-8p)^2x^2/2$, whose maximum $\varphi^2/(2(1-8p)^2)$ is the first quadratic term of (2). Adding $p\log2\sum_ik_ir_i=p\bar k\log2+p\sum_i(r_i-u_i)k_i\log2$ gives the second with $\varphi'$. The values of $\varphi_i$ follow from (1): the correct-site likelihood ratio divided by $n$ is $(1-\deg_ip)/(1-\deg_ip+k_ip)$, each wrong internal-site ratio divided by $n$ is $p/(1-\deg_yp+k_yp)$ and each wrong external-site ratio divided by $n$ is $1/k_y$; hence $\varphi_i=\log n+O_n(p(1+\abs{\log p}))$ and these give explicit values for both maxima without an ensemble optimisation.
+\step{1}{4} Transfer to the true plateau (REPORT23 D $\langle1\rangle4$).
+\step{2}{1} Assisted inputs and the site ensemble.
+\pf By \nref{d-structure} and \nref{d-plateau} the true plateau is entanglement breaking and trace preserving in this range. Its half diamond distance to $\Psi_0$ is at most $z=\min(1,D(h)/2)$. By \nref{j-definitions}~(g)(i), conditioning on the finite reference, or on the classical label ($n$ labels for the site ensemble), costs at most $\mathsf f_n(z)$ for each assisted input and for the uniform site ensemble. This gives the two lower bounds and the assisted upper bound in (2).
+\step{2}{2} The unassisted upper bound.
+\pf Truncate the receiver to a finite space containing $S^+$ (\nref{j-definitions}~(d), (e)). The resulting channel is entanglement breaking and has additive Holevo capacity. At any finite output one can refine the signals to pure ones by entropy concavity and use at most $n^2+1$ signals, preserving their mean input ($n^2-1$ real affine coordinates) and their average output entropy (one coordinate) by Carath\'eodory; this gives the same Holevo information. Winter on that classical label compares with the model at cost $\mathsf f_{n^2+1}(z)$, uniformly in the truncation. Increasing the output space and taking the supremum over truncations (\nref{j-definitions}~(e)) gives the unassisted upper bound in (2). No uniform bound on the entropy of an infinite-output state is used.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$, with steps $\langle1\rangle1$ to $\langle1\rangle3$, prove (a).
+\step{1}{5} The closed form (3) and the $o(h)$ statements (REPORT23 D $\langle1\rangle5$).
+\step{2}{1} The posterior.
+\pf Compute $H_{\mathrm{cl}}(\mathrm{input}\mid\mathrm{output})=\log n-I(u)$ for the uniform input. At a reachable exterior output $y$ the posterior is uniform on the $k_y$ sources, of total unconditional weight $pk_y/n$, giving the contribution $(pk_y/n)\log k_y$. At an internal output $y$ multiply its contribution by $n$ to get $\alpha_y\log\alpha_y-(1-\deg_yp)\log(1-\deg_yp)-k_yp\log p$, with $\alpha_y=1-\deg_yp+k_yp$.
+\step{2}{2} The Taylor expansion.
+\pf The Taylor expansion of $x\log x$ about $1$ has linear coefficient one and, on $1-4p\le x\le1$, quadratic error at most $(x-1)^2/[2(1-4p)]$. Each of its two applications costs at most $8p^2/(1-4p)$ before dividing by $n$; the linear difference gives $k_yp(1-\log p)$, and its internal sum divided by $n$ is $p\bar k(1-\log p)$ (as $\sum_{y\in S}k_y=2\abs{E(S)}$). Summing proves (3).
+\step{2}{3} The orders.
+\pf In $D(h)$ the tail starts at $h^5$ with successive ratios at most $(83/81)^6h^{1/8}<1/2$; thus $D(h)=O(h^{5/4}(1+\sqrt\ell))$ with the constants of its display. With $\varphi,\varphi'=O_n(p(1+\abs{\log p}))$ and $p=O(h)$, all moduli in (2) are $o(h)$ at fixed $n$: $\varphi^2=O(h^2\log^2h)$, $p^2=O(h^2)$, and $\mathsf f_m(z)=O(z\log(1/z))=o(h)$. Hence uniform sites and the uniform assisted input achieve the expansions with additive accuracy $o(h)$, including geometries where the expansion has zero loss through order $h$ (no internal edge); (c) follows from (2) and (3).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Parts (a), (b), (c) are steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} No exact uniform optimality at positive $h$ is asserted for an irregular alphabet: only the additive $o(h)$ optimality of the site ensemble and of the maximally mixed input, through order $h$. Optimising the prior changes the evaluations only at quadratic order, and the continuity cost controls terms only through $o(h)$; the optimality of the site ensemble at order $h^2$ is the second conjecture of \nref{j-open}. If there are external sites shared by different sources, the term $k_y\log k_y$ can survive even when there are no internal edges. The expansion is for the plateau, which is a channel only where it preserves trace (here $h\le2^{-64}$, within $h\le1/11.85$); for uncertified disorder the plateau is an operation, not a channel, and has no capacity.
+\end{remark}
+\begin{remark}
+\emph{Check.} The report's closed-form check on two adjacent sites (REPORT23 \S4 item 2, a check on two \emph{inputs} with all lattice outputs retained, not an asymptotic statement about a two-site system): each reachable exterior location has $k_y=1$; at uniform prior the two ambiguous internal outcomes together have probability $1-3p$ and conditional error $p/(1-3p)$, conditional entropy $(1-3p)H_{\mathrm{cl}}(p/(1-3p),1-p/(1-3p))$ with leading term $p(1-\log p)$, total decision error $p$; the wrong internal block of the assisted joint state has eigenvalues $(p,0)$ instead of the diagonal $(p/2,p/2)$ and saves $p\log2$. The referee's independent Kraus lists reproduced the entropy and overlap coefficients on five square-patch codes (REVIEW23 \S6).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report's $m$ (mean degree), $m_i$, $d_i$, $b_i,b,b'$, $B$ and $D$ in (D3) are written $\bar k$, $k_i$, $\deg_i$, $\varphi_i,\varphi,\varphi'$, $\Gamma$ and $\Gamma_{\mathrm{dg}}$ (\texttt{consolidation/rename/j.md}). The model $\Psi_0$ is defined here as $\Delta+p\sum_e([X_e,X_e]_{\mathrm{lr}}-[Z_e,Z_e]_{\mathrm{lr}})$, the leading map of \nref{d-plateau}; the report refers to it as ``the five-pinch plateau approximant of REPORT17 \S4.9''. The inequality ``$I_{\Psi_0}(r)\ge I(r)+(\text{rank-one loss})$'' and the chain of inequalities in step $\langle2\rangle3$ of $\langle1\rangle2$ are the transcriber's arrangement of the report's sentences (``The loss of joint entropy from the rank-one blocks is exactly\ldots'', ``The remaining block contributes between zero and $4p^2/(1-4p)$''); the cited bounds are those. The exceptional sets of zero-probability outputs are removed as in REVIEW23 \S4 $\langle1\rangle3$ (``Zero-probability outputs can be removed'').
+\end{remark}

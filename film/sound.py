@@ -6,14 +6,14 @@ One rule for the whole film. For a probability distribution p on the lattice let
 10^-j:  P(|x| > L_j - 1) = 10^-j,  j = 1, ..., 6.  This is the project's escape probability read
 backwards. Each j is one voice, and its pitch is that of a string of length r0 + L_j:
 
-    f_j = F0 / (1 + L_j / r0),        F0 = 880 Hz, r0 = 20 sites.
+    f_j = F0 / (1 + L_j / r0),        F0 = 880 Hz, r0 = 40 sites.
 
 At time zero every L_j is zero and the six voices are in unison. As the distribution spreads the
 voices sink and part; where the distribution stops, they hold. An exponentially localised profile
 has L_j in arithmetic progression, so its chord is a piece of an undertone series. A voice falls
 silent when its radius reaches the edge of the computed patch. A thinner tone follows the front of
 the same particle with no disorder, L = 2 J t, until it leaves the sheet. A short high tick marks
-J t = 1, 10, 100, 1000.
+J t = 1, 10, 100, 1000; its pitch is 2640 Hz in one dimension, 3300 Hz in two and 3960 Hz in three.
 
   sound.py            writes film/sound.wav (48 kHz stereo), in the order and lengths of render.SHOTS
 """
@@ -22,7 +22,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000; FPS = 24; SPF = SR // FPS
-F0 = 880.0; R0 = 20.0
+F0 = 880.0; R0 = 40.0
 STUDY = bool(os.environ.get('STUDY'))
 ALIAS = {'d2_s2309': 'd2_study', 'd2_s1000': 'd2_study', 'd2_s6000': 'd2_study', 'd1_s2309': 'd1_study',
          'd1_s1000': 'd1_study', 'd1_s0500': 'd1_study', 'd3_s2309': 'd3_study', 'd3_s8000': 'd3_study'}
@@ -101,11 +101,11 @@ def voice(L, amp, pan, thin=False, phase=0.0):
     return np.stack([np.cos(th) * y, np.sin(th) * y], axis=1)
 
 
-def tick(n_samples, at_frame, gain=0.05):
+def tick(n_samples, at_frame, gain=0.05, hz=2640.0):
     out = np.zeros((n_samples, 2)); i0 = int(at_frame * SPF)
     if i0 >= n_samples: return out
     n = min(int(0.5 * SR), n_samples - i0); t = np.arange(n) / SR
-    y = gain * np.sin(2 * np.pi * 2640 * t) * np.exp(-t / 0.07) * np.minimum(1.0, t / 0.002)
+    y = gain * np.sin(2 * np.pi * hz * t) * np.exp(-t / 0.07) * np.minimum(1.0, t / 0.002)
     out[i0:i0 + n] += y[:, None]
     return out
 
@@ -145,12 +145,12 @@ def chord(Ltrack, Rmax, pans, gain, e, js_sel=None, unison_start=False, ring=Tru
     return out
 
 
-def ticks_for(times_of_frame, n):
+def ticks_for(times_of_frame, n, hz=2640.0):
     out = np.zeros((n * SPF, 2))
     for T in (1, 10, 100, 1000):
         k = np.argmax(times_of_frame >= T) if (times_of_frame >= T).any() else None
         if k is not None and 0 < k < n - 1 and times_of_frame[k - 1] < T:
-            out += tick(n * SPF, k)
+            out += tick(n * SPF, k, hz=hz)
     return out
 
 
@@ -173,7 +173,7 @@ def s_one(n):
     out = chord(L, R, PAN6, 0.035, env(n, 0, 8), unison_start=True)
     Lf = 2 * times[fr]
     out += voice(Lf, 0.02 * np.clip(Lf / 0.6, 0, 1) * np.clip((64 - Lf) / 10.0, 0, 1), 0.0, thin=True)
-    return out + ticks_for(times[fr], n), tr[-1]
+    return out + ticks_for(times[fr], n, hz=3300.0), tr[-1]
 
 
 def n_schedule(k, nmax, n_frames=168):
@@ -216,7 +216,7 @@ def s_plate2(n):
     out = chord(tr[fr], meta['R'], PAN6, 0.035, e, unison_start=True)
     Lf = 2 * times[fr]
     out += voice(Lf, 0.02 * np.clip(Lf / 0.6, 0, 1) * np.clip((96 - Lf) / 14.0, 0, 1) * e, 0.0, thin=True)
-    return out + ticks_for(times[fr], n)
+    return out + ticks_for(times[fr], n, hz=3300.0)
 
 
 def s_plate3(n):
@@ -228,7 +228,7 @@ def s_plate3(n):
         L = np.stack([np.interp(q, np.arange(F + 1), tr[:, c]) for c in range(6)], axis=1)
         out += chord(L, meta['R'], PAN6 * 0.4 + pan, 0.03, e, unison_start=True)
         tt = np.interp(q, np.arange(F + 1), times)
-    return out + ticks_for(tt, n)
+    return out + ticks_for(tt, n, hz=3960.0)
 
 
 def s_finale(n):

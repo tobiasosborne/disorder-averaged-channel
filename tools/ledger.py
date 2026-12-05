@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble paper/LEDGER.md from the parts paper/ledger/{A,B,C1,C,D}.md and the owner's
+"""Assemble paper/LEDGER.md from the parts paper/ledger/{A,B,C1,C,D,E,F,G,H,I}.md and the owner's
 corrections paper/ledger/corrections.md.
 
   tools/ledger.py          write paper/LEDGER.md and print the counts
@@ -16,7 +16,13 @@ PARTS = [  # (file, title, first heading taken, heading at which to stop)
     ("B", "Part B: the Results division (paper.tex)", None, "## Not supported"),
     ("C1", "Part C1: how the results fit together, division introductions, dictionary passages", None, "## Not supported"),
     ("C", "Part C: sources, audit note, related work (sources.tex, audit-note.tex, related.tex)", "## Sources", "## Not supported"),
-    ("D", "Part D: the summary (summary/summary.tex)", None, "## Not supported"),
+    ("D", "Part D: the summary as it stood on 4 December 2026 (summary/summary.tex)", None, "## Not supported"),
+    # third campaign, written on 5 December 2026 against the prose as it stands
+    ("E", "Part E: results of the third campaign, first four headlines (results3.tex)", None, "## Not supported"),
+    ("F", "Part F: results of the third campaign, the other six headlines (results3.tex)", None, "## Not supported"),
+    ("G", "Part G: sentences of paper.tex added or changed since the first edition", None, "## Not supported"),
+    ("H", "Part H: open.tex, sources.tex, audit-note.tex, related.tex: sentences added or changed since the first edition", None, "## Not supported"),
+    ("I", "Part I: the summary as it stands (summary/summary.tex); supersedes part D", None, "## Not supported"),
 ]
 NCOL = 7
 
@@ -31,6 +37,9 @@ def repair(line):
     line2 = re.sub(r"`[^`]*`", fix, line)
     if len(cells(line2)) != NCOL:
         line2 = re.sub(r"\$[^$]*\$", fix, line2)
+    if len(cells(line2)) != NCOL:
+        # a quoted row of another table
+        line2 = re.sub(r'"[^"]*"', fix, line2)
     if len(cells(line2)) != NCOL:
         # a separator has a space on both sides; a bare pipe touching a symbol is mathematics
         inner = line2.strip()[1:-1]
@@ -77,7 +86,14 @@ def main():
             if c[0] == "where" or set(c[0]) <= set("-: "):
                 continue
             v = c[5].split("(")[0].strip().rstrip(",")
-            hit = [k for k in corr if k["part"] == name and k["key"] in c[0]]
+            # a key "A :: B" needs A in the first cell and B in the second (for parts whose first
+            # cell is shared by several rows)
+            def match(k):
+                if " :: " in k["key"]:
+                    a, b = k["key"].split(" :: ", 1)
+                    return a in c[0] and b in c[1]
+                return k["key"] in c[0]
+            hit = [k for k in corr if k["part"] == name and match(k)]
             if hit:
                 k = hit[0]
                 k["used"] = True

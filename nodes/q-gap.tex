@@ -1,0 +1,79 @@
+\nodehead{q-gap}{Nearest gap of a squared mark on an open strip: the two-sided law with power and square-root scales}{accepted}{\nref{q-crossing}, \nref{q-rate}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and gaps divided by $\sigma$}
+\provenance{REPORT21 \S13 steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle5$ (displays (42) and (44), second half); the displays (32) to (35), (38) used are \nref{q-crossing} (1), (6) to (9); summary item 3}{REVIEW21 verdict row 3 (``correct'': both tails in (42) and the scales in (44), under the annealed squared-mark law in the box of longitudinal radius $d^2$), paragraphs ``\S13 steps 1--2 and 5'' (lines 141--157), accepted statement 5 (line 182)}{none numerical: closed forms; the referee reran the exact-arithmetic check of the two-mode splitting identity (residual bound $\sqrt2he^{-19H/10}$ on the span) only as an identity; no sampled quantity enters}
+\begin{statement}
+Let $W\ge1$, $h>0$, $o=(0,a)$ with arbitrary launch row, energies in $\sigma$-units. Let $d\ge2$, $L=d^2$, and let $\mathcal B_d=[-d^2,d^2]\times[1,W]$ be the finite box with open ends and open transverse edges; $\widetilde H_{\mathcal B_d}$ its Hamiltonian, with simple spectrum almost surely and normalized eigenvectors $u_j$, $E_j$ the eigenvalues. For a landing $x\in\mathcal B_d$ with $x_1\ge d$ put $b_j(x)=u_j(o)u_j(x)$, and let $\Delta_j=\min_{i\ne j}\abs{E_i-E_j}$ be the distance to the nearest other level. With $P_{\mathrm{box}}$ of \nref{q-crossing}, the \emph{annealed squared-mark law} is the probability on triples (disorder, landing $x$, level $j$)
+\[
+ \Prob_{\mathrm{mark}}(\mathcal A)=\frac{\E\sum_{x_1\ge d}\sum_jb_j(x)^2\,\one_{\mathcal A}(v,x,j)}{P_{\mathrm{box}}},
+\]
+the normalization $P_{\mathrm{box}}$ standing outside the expectation. Let $\Lambda$, $\mathsf F_{\mathrm{poly}}$, $\mathsf A_d$, $H_0$, $H_+$ be those of \nref{q-crossing} (a), (c), $k$, $c_{\min}$, $l_\nu$, $R_s$, $\nu_0$, $k_s$, $C_3$, $\mathsf a_\ast$ those of \nref{q-rate} (5), (6) and \nref{q-crossing}, and put
+\begin{equation*}
+\begin{gathered}
+ v_\nu=l_\nu^{-1}\!\int\!\!\int\norm{g^{[\mathsf F]}e}^{-1}\bigl(\log\norm{g^{[\mathsf F]}e}\bigr)^2\dd\omega\,\dd\nu_0,\qquad a_0=\frac{c_{\min}l_\nu}{R_s},\\
+ j_H=\Bigl\lceil\frac{2^{16}\pi(1+H)^2}{a_0v_\nu}\Bigr\rceil\ (H\ge1),\qquad B_\nu=1+\frac{2^{18}\pi}{a_0v_\nu},\qquad H_-=\sqrt{\frac{d}{1000\,k\,B_\nu\log\mathsf A_d}} .
+\end{gathered}\tag{1}
+\end{equation*}
+Then $v_\nu>0$, $a_0>0$, and for every fixed $W\ge1$ and $h>0$:
+\begin{enumerate}
+\item[(a)] (Two-sided law.) For every $0<\alpha<1/2<\gamma$,
+\begin{equation*}
+ \Prob_{\mathrm{mark}}\bigl\{\ee^{-d^\gamma}<\Delta_j<\ee^{-d^\alpha}\bigr\}\ \longrightarrow\ 1\qquad(d\to\infty), \tag{2}
+\end{equation*}
+and the squared mass of the exceptions, divided by $P_{\mathrm{box}}$, is smaller than every fixed inverse power of $d$ for all large $d$.
+\item[(b)] (Explicit scales.) With $H_+=O_{W,h}(\sqrt{d\log(d+1)})$ and $H_-^{-1}=O_{W,h}(\sqrt{\log(d+1)/d})$,
+\begin{equation*}
+ \Prob_{\mathrm{mark}}\bigl\{\ee^{-32H_+}<\Delta_j<\ee^{-H_-}\bigr\}\ \longrightarrow\ 1 . \tag{3}
+\end{equation*}
+\end{enumerate}
+This is a statement on level resolution under a prescribed weight; it does not bound the signed contribution of nearby levels to the ordinary first crossing. The constants depend on $W$; no growing-width statement is made. The inputs are those of \nref{q-rate} and \nref{q-crossing}; no random-product or chain theorem is used beyond them.
+\end{statement}
+\begin{proof}
+\step{1}{1} Positivity of $v_\nu$ and the tilted block bound: for $\abs E\le K_0$, the $k$-column transfer with imaginary tilt $\ii t$, $\abs t\le1$, has norm at most $\lambda(E)^k(1-a_0v_\nu t^2/4)$ in the ground-state norm $\norm{\mathsf H/e_E}_\infty$.
+\step{2}{1} $v_\nu>0$.
+\pf On the open set of $g\in\mathcal G_W$ near the following one the integrand is positive. At a coordinate passive plane take the diagonal symplectic matrix stretching its last quotient coordinate by $3/2$ and the unit line in that coordinate: then $\log\norm{g^{[\mathsf F]}e}=\log(3/2)\ne0$, and the same holds for $(g,\mathsf F,\theta)$ in a neighbourhood. Since $\nu_0$ is normalized induced volume (\nref{q-rate} step $\langle1\rangle5$) and $\omega$ has full support on flags, the integral is positive.
+\step{2}{2} The tilted seam displacement.
+\pf By the bi-invariance of $\nu_0$ and the centering identity of \nref{q-rate} step $\langle1\rangle4$ the seam displacement (the left-quotient log stretch across the $\nu_0$-block) is symmetric, with modulus $\le\log2$ (since $\norm g\le2$ on $\mathcal D$). Its characteristic function is therefore real; for $\abs t\le1$ the cosine bound $\cos s\le1-s^2/2+s^4/24\le1-s^2/4$ (for $\abs s\le\log2<1$) gives that it lies in $[0,1-v_\nu t^2/4]$ after normalizing by $l_\nu$.
+\step{2}{3} The norm bound.
+\pf Split the $k$-column law as $R+S$ with $S=c\nu_0$ as in \nref{q-rate} step $\langle1\rangle5$ (here $S,R$ are measures). Dominate the tilted remainder by its untilted positive kernel; the seam kernel multiplied by its characteristic function is exact in every fibre by bi-invariance, and its ground-state transition has mass $\ge a_0$ (\nref{q-rate} (7), $R_s=B_s/L_s$). Hence the tilted $k$-column operator has ground-state norm at most $\lambda(E)^k(1-a_0v_\nu t^2/4)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} Restricting the range of the left quotient log stretch to $[-4H,4H]$ over a block of $kj_H$ columns costs at least a factor $1/2$, for $H\ge1$.
+\pf The multiplier $4\sinc^2(s/(8H))$ dominates the indicator of $\abs s\le4H$: there $s/(8H)\in[-1/2,1/2]$ and $\sinc(1/2)^2>0.9$. It is the Fourier transform of four times a triangular probability density supported on $[-1/(4H),1/(4H)]$ with maximum $4H$ before multiplication, so only tilts $\abs t\le1/(4H)\le1$ enter and step $\langle1\rangle1$ applies. Dominating the positive restricted kernel by this positive multiplier and integrating the complex tilted powers, the norm of the restricted block is at most
+\[
+ \lambda(E)^{kj_H}\cdot16H\int_{\R}\ee^{-j_Ha_0v_\nu t^2/4}\,\dd t=\lambda(E)^{kj_H}\cdot32H\sqrt{\pi/(j_Ha_0v_\nu)}\le\tfrac12\lambda(E)^{kj_H},
+\]
+since $j_H\ge2^{16}\pi(1+H)^2/(a_0v_\nu)$ gives $32H\sqrt{\pi/(j_Ha_0v_\nu)}\le2^{-3}H/(1+H)<1/2$ (the integral over $\R$ bounds the integral over the support).
+\step{1}{3} Absolute-mark density of trajectories of small range: at $n\ge1+k_s$,
+\begin{equation*}
+ \text{absolute-mark density}\ \le\ h\pi\,\mathsf a_\ast^2C_3\,\Lambda^{n-1}\,2^{-\lfloor(n-1-k_s)/(kj_H)\rfloor}. \tag{4}
+\end{equation*}
+\pf (\emph{Reading}: the range of a trajectory is the maximum minus the minimum of the left quotient log stretch over all column steps, with the initial value zero included.) If a whole trajectory has range $\le4H$, every disjoint complete block of $kj_H$ columns satisfies the restriction of step $\langle1\rangle2$. Reserve the last $k_s$ columns for the terminal smoothing of \nref{q-rate} (7) as in \nref{q-crossing} step $\langle1\rangle6$ (this gives the factor $h\pi\mathsf a_\ast^2C_3$ and the eigenfunction comparison, paid once in $C_3$). Composing the positive killed block kernels of step $\langle1\rangle2$ over the $\lfloor(n-1-k_s)/(kj_H)\rfloor$ complete blocks gives (4).
+\step{1}{4} The lower side of (2) and (3): $\Prob_{\mathrm{mark}}\{\Delta_j\le\ee^{-32\mathcal H}\}\to0$ faster than every inverse power, for $\mathcal H=d^{s_1}$, $1/2<s_1<\min(1,\gamma)$, and for $\mathcal H=H_+$.
+\pf Put $\delta=\ee^{-32\mathcal H}$. The squared mass of marks with a different level within $\delta$ is bounded, after the discards of \nref{q-crossing} steps $\langle1\rangle6$ to $\langle1\rangle8$, by $D_{\mathrm{bad}}$ of \nref{q-crossing} (8) (the three terms $J_1,J_2,J_3$ with (6), (7)). Divide by $P_{\mathrm{box}}\ge\mathsf F_{\mathrm{poly}}$ of \nref{q-crossing} (1). For $\mathcal H=d^{s_1}$ the exponent comparisons of \nref{q-crossing} step $\langle1\rangle9$ show that $D_{\mathrm{bad}}/\mathsf F_{\mathrm{poly}}$ is smaller than every inverse power of $d$ (this is the second part of (a)); and $\ee^{-d^\gamma}<\ee^{-32d^{s_1}}$ eventually since $s_1<\gamma$, so $\{\Delta_j\le\ee^{-d^\gamma}\}\subset\{\Delta_j\le\delta\}$ has that exceptional mass. For $\mathcal H=H_+$ the same ratio tends to zero by the explicit estimates of \nref{q-crossing} step $\langle1\rangle10$, which gives the lower side of (3).
+\step{1}{5} The upper side: for $0<\alpha<1/2$ and $H=d^\alpha$, and for $H=H_-$, $\Prob_{\mathrm{mark}}\{\Delta_j\ge\ee^{-H}\}\to0$, and the squared mass of this event over $P_{\mathrm{box}}$ is smaller than every inverse power of $d$ when $H=d^\alpha$.
+\step{2}{1} The discards.
+\pf Work on the compact band and $d\le n\le2d$; the allowances for their complements and for large potentials are the first terms of \nref{q-crossing} (8). Discard absolute marks below $\ee^{-H/10}$ at squared cost at most $\ee^{-H/10}$ times the absolute-mark density; discard either exterior norm above $\ee^{H/10}$ at density cost at most $2MN\ee^{-H/10}\,h\pi\mathsf a_\ast^2C_3\Lambda^{n-1}$; discard any cut with passive transversality $\varsigma(\mathsf F,\mathsf G)<\ee^{-H/10}$ at cost at most $(n+1)h\pi\mathsf a_\ast^2C_3^2\Lambda^{n-1}D_W\ee^{-\epsilon_WH/10}$ by the unrestricted estimate of \nref{q-crossing} step $\langle1\rangle5$; and discard the event of range $\le4H$, whose density is bounded by (4) of step $\langle1\rangle3$. Each of these densities is integrated over at most $2K_0W(d+1)$ (energy length times the number of landings). The squared masses are bounded by the absolute masses since $\abs{b_j}\le1$.
+\pf (Divide by $\mathsf F_{\mathrm{poly}}$.) For $H=d^\alpha$ the first four costs are of the form $\ee^{-cH}$ times a polynomial in $d$ and $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}$, hence smaller than every inverse power; the range cost carries $2^{-\lfloor(n-1-k_s)/(kj_H)\rfloor}$ with $j_H\le B_\nu H^2=B_\nu d^{2\alpha}$ and $n-1-k_s\ge d/2$ for large $d$, so the exponent is of order $d^{1-2\alpha}\to\infty$ since $1-2\alpha>0$ (the number of complete blocks is $\ge d^{1-2\alpha}/(2kB_\nu)-1$, and $2^{-cd^{1-2\alpha}}$ is smaller than every inverse power of $d$); thus this cost is also smaller than every inverse power of $d$. This is the place where $\alpha<1/2$ is used.
+\step{2}{2} A retained marked eigenvector with a deep minimum has two quasimodes.
+\pf Let $u$ be a normalized retained eigenvector. Both endpoint moduli are at least $\ee^{-H/10}$. Its initial left quotient norm is at least $\ee^{-H/10}/(V_d+h\ee^{H/10})\ge\ee^{-H/2}$ as soon as the chart test $V_d+h\ee^{H/10}\le\ee^{2H/5}$ holds. Every subsequent quotient norm is $\le1$, by orthogonal projection of a two-column pair of a normalized state. Hence the upper excursion of the left log stretch is $\le H/2$, and since the range exceeds $4H$ (the range event was discarded) some relative log height is $<-3H$. At the corresponding cut the full pair norm is at most $(1+\ee^{H/10})\ee^{-3H}\le\ee^{-2H}$ for $H\ge2$ (the transversality $\ge\ee^{-H/10}$ lifts the quotient bound to the full pair, with the lift factor $1+\ee^{H/10}$). The cut lies between the two marked sites, since a pair containing either marked site has norm at least $\ee^{-H/10}$. Split $u$ at this bond into left and right pieces: they have disjoint support, norm $\ge\ee^{-H/10}$ each, and residual under $\widetilde H-E_j$ of norm at most $h\ee^{-2H}$ each (the two boundary components). On their orthogonal span the residual of any unit vector is at most $\sqrt2h\ee^{-19H/10}$ (the factor $\ee^{H/10}$ from renormalizing each piece). When $\sqrt2h\ee^{-19H/10}<\ee^{-H}$ the spectral projection of $\widetilde H_{\mathcal B_d}$ on $(E_j-\ee^{-H},E_j+\ee^{-H})$ has rank at least two: otherwise a unit vector of the span orthogonal to its range would contradict the residual bound by the spectral theorem. Hence another level lies within $\ee^{-H}$ of $E_j$, i.e.\ $\Delta_j<\ee^{-H}$ (the strict inequality from the strict residual test).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ give the claim for $H=d^\alpha$; for $H=H_-$ see step $\langle1\rangle6$.
+\step{1}{6} The explicit scale $H_-$: (3).
+\pf Use $H=H_-$ in steps $\langle1\rangle2$ and $\langle1\rangle5$. Once $H_-\ge1$ and $d-1-k_s\ge d/2$, the prescribed $j_H$ satisfies $j_H\le B_\nu H^2$ (since $(1+H)^2\le4H^2$ and $2^{16}\cdot4\pi/(a_0v_\nu)H^2+1\le B_\nu H^2$ with $B_\nu=1+2^{18}\pi/(a_0v_\nu)$), and the number of complete killed blocks is at least
+\[
+ \Bigl\lfloor\frac{d/2}{kB_\nu H_-^2}\Bigr\rfloor=\Bigl\lfloor500\log\mathsf A_d\Bigr\rfloor\ge500\log\mathsf A_d-1,
+\]
+using $H_-^2=d/(1000kB_\nu\log\mathsf A_d)$. The normalized range exception is therefore at most
+\[
+ 2K_0W(d+1)\,h\pi\mathsf a_\ast^2C_3\,\bigl(\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}\bigr)\,2^{1-500\log\mathsf A_d},
+\]
+and each of $d+1$, $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}$ is at most $\mathsf A_d$, so with $2^{-500\log\mathsf A_d}=\mathsf A_d^{-500\log2}$ this is at most a fixed width-dependent multiple of $\mathsf A_d^{2-500\log2}\to0$. All other exceptions of step $\langle2\rangle1$ have a positive fixed multiple of $H_-$ in the decaying exponent, which beats every power of $\mathsf A_d$ at fixed width since $\mathsf A_d$ is polynomial in $d$ by \nref{q-crossing} (a). The tests $V_d+h\ee^{H_-/10}\le\ee^{2H_-/5}$ and $\sqrt2h\ee^{-19H_-/10}<\ee^{-H_-}$ of step $\langle2\rangle2$ hold for large $d$ since $H_-\to\infty$ ($\log\mathsf A_d=O(\log(d+1))$ and $V_d$ is linear in $d$). Together with step $\langle1\rangle4$ for $H_+$, this proves (3); the scale statements $H_-^{-1}=O(\sqrt{\log(d+1)/d})$ and $H_+=O(\sqrt{d\log(d+1)})$ follow from $d+2\le\mathsf A_d\le\mathrm{poly}(d)$ (\nref{q-crossing} (c)).
+\qedstep{1}
+\pf (a) is steps $\langle1\rangle4$ and $\langle1\rangle5$ with $H=d^\alpha$; (b) is steps $\langle1\rangle4$ and $\langle1\rangle6$. The estimate is for the spacing to the nearest other level, so it holds also if more than two levels are nearby.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The ``range'' of step $\langle1\rangle3$ is the transcriber's wording of the report's ``left quotient log stretch over all column steps, including the initial zero'': the maximum minus the minimum of the left-quotient log norm along the trajectory. (ii) The report's $H$ is written $H$ here (no clash) and its $a_0$ is $a_0$ (not the launch row); the letter $S$ for the seam measure is written $S$ in steps $\langle2\rangle1$ and $\langle2\rangle3$ only inside the proof. (iii) The claim ``the exceptions even cost less than any inverse power of $d$ times the plateau'' is read as the second sentence of part (a): the squared mass of the exceptional set divided by $P_{\mathrm{box}}$ is eventually smaller than $d^{-p}$ for each fixed $p$; for the lower tail this is proved for the powers $d^{s_1}$ and the upper tail for $H=d^\alpha$; for the explicit scales (3) the two bounds are only that the exceptional mass divided by $P_{\mathrm{box}}$ tends to zero.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The law is the annealed one in the finite box of longitudinal radius $d^2$ with weight proportional to the squared marks; nothing is claimed for the infinite strip, for a quenched statement, or for the signed contribution of the nearby spectral subspace to the ordinary window. A small gap does not by itself give small signed contribution (the four-dimensional example of \nref{q-reduction}). For all fixed $W\ge1$ including $W=2$, where \nref{q-ladder} shows that small gaps with nonvanishing marks occur with positive probability; the statement is that they carry a vanishing fraction of the annealed squared mass.
+\end{remark}

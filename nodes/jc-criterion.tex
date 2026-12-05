@@ -1,0 +1,70 @@
+\nodehead{jc-criterion}{Summable-cost joining criterion: if the loss were summable, the plateau rate would exist}{accepted}{\nref{sr-window}, \nref{sr-criterion}, \nref{jc-window}, \nref{q-rate}, \nref{sr-width}, dictionary}
+\units{$\sigma$-units: energies in $I=[-2,2]$ are divided by $\sigma$; $Q_n=Q_n(\infty)$ is the lattice plateau and $q_n$ the squared-mark density of the original square of radius $n^2$ (\nref{sr-window})}
+\provenance{REPORT35 \S7 (statement, display (7.1), steps $\langle1\rangle1$, $\langle1\rangle2$, display (7.2)); \S1 item 5; \S9 items 3 and 4 (the strip remark, as audited by the referee)}{REVIEW35 \S6 (``Summable-cost implication and the strip remark'', lines 205 to 224), verdict table item 5 (line 13): ``\textbf{CORRECT} as a conditional implication. The integrated joining estimate in (7.1) is open. The count and cost for the printed strip proof are correct''; accepted statement 6 (REVIEW35 \S8, line 273)}{closed forms: $2\cdot4^{2b-1}\le2048$ for $b=2,3$; the two geometric sums of (3) ($\sum_j2^{j(\alpha-1)}=1/(1-2^{\alpha-1})$, $\sum_j2^{-j}=2$); pigeonhole and circular-gap argument; $kW\ge D_{\rm g}=W(2W+1)$, $l=6+4kD_{\rm g}$, $-\log c_J\ge4W\log2+\log(4W)$; the strictness example computed exactly; no sampling}
+\begin{statement}
+\textbf{This is a criterion. Its hypothesis (2), with $\mathcal D(k)\to0$, is NOT PROVED: it is an open estimate. Nothing here asserts that the lattice spatial rate exists.} Only the implications (a) to (c) and the arithmetic (d) of the printed strip proof are statements of this node.
+
+\textbf{Setting.} Fix $\ell\ge10^7$, $h=\ee^{-\ell}$, $I=[-2,2]$ in $\sigma$-units; $q_n$, $Q_n=Q_n(\infty)$, $L_n=-\log Q_n$, $r_-\le r_+$ the lower and upper limits of $L_n/n$ as in \nref{sr-criterion}, and $n_0$ the threshold of \nref{sr-window} (1). Let $n_\ast\ge n_0$ be an integer, $U(n)\ge0$ a function of the integers $n\ge n_\ast$, $R_I(n,b)=\int_Iq_{bn}/\int_Iq_n^b$, and for integers $k\ge n_\ast$
+\begin{equation*}
+ \mathcal D(k)=\frac12\sum_{j=0}^\infty\ \sup_{v\in\mathbb N,\ v\ge2^jk}\ \frac{U(v)+\log2048}{v}\ \in[0,\infty] . \tag{1}
+\end{equation*}
+
+\emph{Hypothesis (NOT PROVED; an open estimate).} For both $b=2,3$ and every integer $n\ge n_\ast$,
+\begin{equation*}
+ \int_Iq_{bn}\ \ge\ \ee^{-U(n)}\int_Iq_n^b, \tag{2}
+\end{equation*}
+and $\mathcal D(k)\to0$ as $k\to\infty$ (along the integers with $\mathcal D(k)$ finite). Here $q_{bn}$ is the density of the original Gaussian square of radius $(bn)^2$ with escape at $bn$ and each of the $b$ copies on the right is the density of the square of radius $n^2$; the power is taken at one common energy and only then integrated.
+
+\textbf{(a) (Implication.)} If (2) and $\mathcal D(k)\to0$ hold, then $r_-=r_+$, and $r_+\le L_k/k+\mathcal D(k)$ for every integer $k\ge n_\ast$ with $\mathcal D(k)$ finite.
+
+\textbf{(b) (Power cost.)} If $U(n)=Cn^\alpha$ with $C\ge0$ and $0\le\alpha<1$, then $\mathcal D(k)$ is finite, tends to $0$, and
+\begin{equation*}
+ r_+\ \le\ \frac{L_k}k+\frac{C\,k^{\alpha-1}}{2\bigl(1-2^{\alpha-1}\bigr)}+\frac{\log2048}k\qquad(k\ge n_\ast). \tag{3}
+\end{equation*}
+
+\textbf{(c) (The narrower window.)} Let $J_h$ and $n_J$ be those of \nref{jc-window} (b). If (2) holds with $\int_{J_h}$ in place of $\int_I$ on both sides, for $n\ge n_\ast$, then (a) and (b) hold with $n_\ast\vee n_J$ in place of $n_\ast$ and $U+\log2$ in place of $U$; in the power-cost formula (3) this adds $\log2/k$ to the error.
+
+\textbf{(d) (The printed strip proof; a statement about the printed construction of \nref{q-rate} (5) to (10), not about strips.)} In the notation of \nref{q-rate}, with $\mathcal G_W=\mathrm{Sp}(2W,\R)$ and $D_{\rm g}=W(2W+1)=\dim\mathcal G_W$: the chart map of a word of $k$ columns uses $kW$ independent real controls, so a full differential rank requires $kW\ge D_{\rm g}$, hence $k\ge2W+1$; the printed constants are then $l=6+4kD_{\rm g}$ and $k_s=kl\ge4(2W+1)^2D_{\rm g}$; and the printed joining constant $c_J=c\,p_\epsilon/(4W\,2^{4W})$ (with $c,p_\epsilon\le1$) of \nref{q-rate} (10), which also inserts $k$ columns, satisfies $-\log c_J\ge4W\log2+\log(4W)$. The application to widths of linear order in $n$ uses the sufficient widths $W\ge2L(n)+1$ of \nref{sr-width} (b1).
+\end{statement}
+\begin{proof}
+\step{1}{1} Doubling and tripling: $L_{bn}\le bL_n+U(n)+\log2048$ for $n\ge n_\ast$, $b=2,3$.
+\pf Part (b) and Jensen in part (e) of \nref{sr-window} give, with (2) and $bn\ge n_0$,
+\[
+ Q_{bn}\ \ge\ \tfrac12Q^\square_{bn}\ \ge\ \tfrac12\int_Iq_{bn}\ \ge\ \tfrac12\,\ee^{-U(n)}\int_Iq_n^b\ \ge\ \tfrac12\,\ee^{-U(n)}\,4^{1-b}(Q_n/4)^b .
+\]
+Thus $L_{bn}\le bL_n+U(n)+\log(2\cdot4^{2b-1})\le bL_n+U(n)+\log2048$, since $2\cdot4^{2b-1}\le2048$. This is the argument of \nref{sr-criterion} step $\langle1\rangle1$ with $C\sqrt n$ replaced by $U(n)$. Hence a multiplication by $b$ increases the normalised logarithm by at most $[U(n)+\log2048]/(bn)\le\tfrac12[U(n)+\log2048]/n$.
+\step{1}{2} Lengths $v=k2^a3^c$.
+\pf Let $k\ge n_\ast$. On any sequence of multiplications by $2$ or $3$ starting at $k$, the starting lengths of the successive steps are at least $2^jk$, $j\ge0$ (after $j$ steps the length is at least $2^jk$). By step $\langle1\rangle1$ the increment of the normalised logarithm at the step $j$ is at most $\tfrac12\sup_{v\ge2^jk}[U(v)+\log2048]/v$. Summing, $L_v/v\le L_k/k+\mathcal D(k)$ for all lengths $v=k2^a3^c$ with integers $a,c\ge0$.
+\step{1}{3} Interpolation.
+\pf The covering argument of \nref{sr-criterion} step $\langle1\rangle3$ applies unchanged, being free of the loss parameters. Let $H_1\ge2$ be an integer and $\alpha_3=\log_23$ (the exponent $\alpha$ of (3) is not used here). Pigeonholing $H_1+1$ fractional parts of multiples of $\alpha_3$ in $H_1$ bins gives $1\le j_1\le H_1$ with $0<\epsilon=\norm{j_1\alpha_3}_{\R/\Z}\le1/H_1$ ($\epsilon>0$ by irrationality, that is by unique prime factorisation). The residues $ij_1\alpha_3$, $0\le i\le\lfloor1/\epsilon\rfloor$, have circular gaps at most $\epsilon$. For lengths $n\ge k\,3^{j_1\lfloor1/\epsilon\rfloor}$ choose the next such residue above $\log_2(n/k)$ modulo one and fill in the nonnegative power of two by rounding upwards. The resulting length $v=k2^a3^c$ lies in $[n,2^{1/H_1}n]$. Nesting of the half-plane marks makes $L_n$ nondecreasing ($Q_{n+1}\le Q_n$), so $L_n\le L_v$ and $L_n/n\le2^{1/H_1}(L_k/k+\mathcal D(k))$. Taking the upper limit in $n$ at fixed $k$ and $H_1$ and then $H_1\to\infty$ gives $r_+\le L_k/k+\mathcal D(k)$.
+\step{1}{4} $r_-=r_+$.
+\pf Send $k\to\infty$ along a subsequence realising $r_-=\liminf L_k/k$ (with $\mathcal D(k)\to0$): $r_+\le r_-$. With $r_-\le r_+$ this gives equality. This proves (a).
+\step{1}{5} (b): the power cost.
+\pf For $U(n)=Cn^\alpha$, $0\le\alpha<1$, the two terms $Cv^{\alpha-1}$ and $(\log2048)/v$ of $[U(v)+\log2048]/v$ are decreasing in $v$, so the supremum over $v\ge2^jk$ is attained at $v=2^jk$, and the two geometric sums give
+\[
+ \mathcal D(k)=\frac12\Bigl[\frac{Ck^{\alpha-1}}{1-2^{\alpha-1}}+\frac{2\log2048}k\Bigr]
+ =\frac{Ck^{\alpha-1}}{2(1-2^{\alpha-1})}+\frac{\log2048}k\ \longrightarrow\ 0 .
+\]
+With (a) this is (3).
+\step{1}{6} (c): the window $J_h$.
+\pf If the hypothesis holds on $J_h$ for $n\ge n_\ast$, then for $n\ge n_\ast\vee n_J$ and $b=2,3$ \nref{jc-window} (b) gives $R_I(n,b)\ge R_{J_h}(n,b)/2\ge\tfrac12\ee^{-U(n)}=\ee^{-(U(n)+\log2)}$, that is, (2) holds with $U+\log2$. This substitution preserves summability and adds at most $\tfrac12\sum_j\log2/(2^jk)=\log2/k$ to the error at the new starting lengths $k\ge n_\ast\vee n_J$.
+\step{1}{7} (d): the printed strip proof.
+\pf In \nref{q-rate} (5) the chart map of a $k$-column word uses $kW$ independent real controls. A full differential rank of the map onto the tangent space of $\mathcal G_W$ requires $kW\ge\dim\mathrm{Sp}(2W,\R)=W(2W+1)=D_{\rm g}$ (the derivative rank cannot exceed the number of real controls), hence $k\ge2W+1$. Part (c) of \nref{q-rate} uses $l=6+4kD_{\rm g}$ and $k_s=kl\ge4(2W+1)^2D_{\rm g}$. Parts (d) and (10) insert $k$ columns for the contact transmission at the stated positive heights, with $c_J=c\,p_\epsilon/(4W\,2^{4W})$ and both $c,p_\epsilon\le1$. Thus $-\log c_J\ge4W\log2+\log(4W)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (a); $\langle1\rangle5$ proves (b); $\langle1\rangle6$ proves (c); $\langle1\rangle7$ proves (d).
+\end{proof}
+\begin{remark}
+\emph{Not proved (the hypothesis).} The estimate (2) with $\mathcal D(k)\to0$ is the missing estimate; it is not proved in the report, not by the referee, and not here (REVIEW35 line 13: ``The integrated joining estimate in (7.1) is open''). The conclusion of (a) must not be used elsewhere as a result, and the existence of the lattice spatial rate is not claimed. The bound (1) of \nref{jc-window} supplies a lower bound for $R_I$ with a positive linear-in-$n$ coefficient in the exponent, which does not meet the summability test (REPORT35 \S7 step $\langle1\rangle2$, last sentence; REVIEW35 line 220).
+\end{remark}
+\begin{remark}
+\emph{Comparison with \nref{sr-criterion} (REVIEW35 line 220; not used in the proof).} On $I$ the box sizes, the annealed densities, the common energy, $b=2,3$ and the disorder threshold are identical to the finite-square hypothesis (8) of \nref{sr-criterion}; the cost $C\sqrt n$ is a special case ($\alpha=1/2$), and the sufficient cost class is strictly larger for abstract positive densities. Example (the referee's): take a fixed probability density $\varphi\le1$ on $I$ and $f_n=\ee^{-2n+n^{3/4}}\varphi$. Then $R_I(f)\ge\ee^{-(b-b^{3/4})n^{3/4}}$ for $b=2,3$, but for $b=2$ the ratio is exactly $\ee^{-(2-2^{3/4})n^{3/4}}/\int_I\varphi^2$, below every $\ee^{-C\sqrt n}$ eventually. This is a strictness example for the hypotheses as abstract estimates; the lattice laws are fixed by the model. The report says that its step $\langle1\rangle2$ extends the \emph{implication} of \nref{sr-criterion} (REPORT35 \S7 step $\langle1\rangle2$, last sentences).
+\end{remark}
+\begin{remark}
+\emph{Scope (what (d) is and is not; REVIEW35 lines 222 to 224, REPORT35 \S9 items 3 and 4).} (d) is an audit of the \emph{printed} proof of \nref{q-rate}: the stated word length and the printed log cost. At widths $W$ of order $n^2$ the insertion bound alone exceeds the target length (order $n$); at the sufficient widths $W\ge2L(n)+1$ of \nref{sr-width} (b1) the log cost is at least of order $n$, since $L(n)$ has a positive linear coefficient at fixed $h$ (REVIEW35 line 222). The referee adds (line 224): at fixed $h$ the printed $D_0$ is linear in $W$, $K_0$ is $O_h(W^{4/3})$ and $D_{\rm c}$ likewise; $\E V^3$ is polynomially bounded using $\E\max_i\abs{v_i}^3\le W\,\E\abs{v_1}^3$ and $(a+b)^3\le4(a^3+b^3)$; and since $R_s\ge1$, $D_{\rm c}\ge4$, $V\ge1$, the printed $\mathsf A_1$ and $C_2$ satisfy $\mathsf A_1\ge4^{k_s}$ and $C_2\ge\ee^{2\mathsf A_1}$. These are lower bounds on constants of this proof; the chart search, the cap, the chart Jacobians and volumes and the weighted group density norm of \nref{q-rate} (5), (6) have no upper growth class in $W$ given there. ``This audit applies to the specific group minorant and transmission contact. It does not imply a lower bound on the true strip mixing time or exclude other growing-width arguments.'' These growth statements are not among the accepted statements of REVIEW35 \S8 and are not part of (d); neither \nref{sr-width} (16) nor the joining hypothesis of \nref{sr-criterion} is used as a proved estimate.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes the exponent of $3$ in $v=k2^a3^b$ with the letter $b$; it is $c$ here, as in \nref{sr-criterion}. The hypothesis ``$\mathcal D(k)\to0$'' is read as in the referee's statement 6 (``$\mathcal D(k)\to0$ as in \S6'') for the integers $k$ with $\mathcal D(k)$ finite. The statement (c) follows the referee's wording ``with a hypothesis on $R_{J_h}$ use $n_\ast\vee n_J$ and $U+\log2$''; the report's phrase ``allow an additive $\log2$ in the cost'' is the same.
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5a item J3, verdict correct (statement not changed): the interpolation of steps 3 and 5 and the two geometric sums giving $Ck^{\alpha-1}/[2(1-2^{\alpha-1})]+\log2048/k$, including $C=0$ or $\alpha=0$, are confirmed; no qualification.
+\end{remark}

@@ -122,8 +122,9 @@ def check_variance():
         sz = -1j * (np.kron(h, np.eye(4)) - np.kron(np.eye(4), h))
         return expm(time * sz - nu * coherence) @ launch
 
-    for time in (np.sqrt(nu), 5.0, 20.0, 100.0):
-        r = np.sqrt(max(0, 1 - nu / time**2))
+    for time, r in [(np.sqrt(nu), 0.0)] + [
+        (time, np.sqrt(1 - nu / time**2)) for time in (5.0, 20.0, 100.0)
+    ]:
         error = np.linalg.norm(propagate(time, r) - propagate(time, 1))
         bound = ((4 + 2) * j * time + nu) * nu / ((1 + r) * time**2)
         assert error <= bound

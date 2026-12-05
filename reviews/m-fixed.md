@@ -11,7 +11,7 @@ None required. The referee fixes the onset: "Its threshold is $x\ge100B=2200+x/5
 ## Gaps
 
 - The referee proves the finite tests (7) and (7a) as consequences of t-summation, t-windows and b-lower; (7) and (7a) are conditional on $D_->0$ and on (7a) being below $(1-f)D_-$ respectively. No value of $d$ is shown to satisfy them (they are tests, not limits).
-- The report's statement that the interior discontinuity and the sums of the proof use "no spatial rate limit" is accepted (line 93: "requires no spatial rate limit").
+- The report's remark (REPORT13 line 213) that the use of spatial rate bounds "requires no spatial rate limit" is not commented on in those words by the referee, who derives the upper half-time bound from the plateau rate bound of b-bracket and the uniform absolute error of s-cesaro (REVIEW13 line 93; \S5 line 107: "a crossing consequence of existing plateau and absolute Cesàro bounds").
 - No fixed-$h$ limiting exponent is identified (m-open).
 
 ## Checked

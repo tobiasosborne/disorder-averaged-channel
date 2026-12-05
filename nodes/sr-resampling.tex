@@ -1,0 +1,45 @@
+\nodehead{sr-resampling}{Uncut rectangle: lower bound after resampling the two seam potentials}{accepted}{\nref{g-marked}, \nref{sr-bond}, \nref{sr-window}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; valid for every $h>0$}
+\provenance{REPORT28 \S3, display (4), step $\langle1\rangle3$; summary item 1, last two sentences; \S8 item 1 (the fraction $73/120$)}{REVIEW28 \S1 (``\S3 $\langle1\rangle3$''), verdict table item 4: ``CORRECT. Equation (4) holds with $1/(40\cdot16^4)$. Its expectation is joint''; accepted statement 4 (REVIEW28 \S7); supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item B2 ``CORRECT''}{closed form: $1-4/15-1/8=73/120>1/2$; the bound $r^2\norm{p\pm rz}^2\le20(\norm p^2+\norm z^2)$ on $1\le r\le2$ (Cauchy--Schwarz); the author's rational check of the Jacobian of the two resampled potentials on an uncut $3\times4$ patch is an algebra check on a patch (REPORT28 \S8 item 2), not part of the proof; no sampling}
+\begin{statement}
+Let $h>0$ and let $E$ be a deterministic real energy (in $\sigma$-units). Let $\Gamma$ be a finite open rectangle of $\Z^2$ with \emph{all} its edges retained, $u_1,u_2$ two adjacent sites of $\Gamma$ (across a cut), $a$ a site to the left of the cut and $S$ a set of sites to its right, $\widetilde H=\diag(v)-hA$ with independent standard Gaussian potentials. Let $D=\Gamma\setminus\{u_1,u_2\}$ and, for a configuration of the potentials of $D$ with $\widetilde H_D-E$ invertible (almost every one), put $G_D=(\widetilde H_D-E)^{-1}$, $B_i=hA_{D,u_i}$, $w_i=G_DB_i$, $\varpi_i=E+B_i^Tw_i$ ($i=1,2$), $g=h+B_1^Tw_2$, and, in the coordinate order $u_1,u_2,D$, $p=(1,0,w_1)$, $z=(0,1,w_2)$. Let $q^\Gamma_{a\to S}$ be the continuous version (\nref{sr-window} (3)) of the energy density of $\E\sum_j\norm{\one_{\{a\}}\psi_j}^2\norm{\one_S\psi_j}^2\delta_{E_j}$ on $\Gamma$. Then
+\begin{equation*}
+ q^\Gamma_{a\to S}(E)\ \ge\ \frac1{40\cdot16^4}\;
+ \E_D\!\left[\abs g\,\ee^{-17g^2/8}\,\rho(\varpi_1)\rho(\varpi_2)\,
+ \frac{\abs{p_a}^2\,\norm{\one_Sz}^2}{\norm p^2+\norm z^2}\right]. \tag{1}
+\end{equation*}
+The expectation on the right is over the potentials of $D$, \emph{jointly}: $g$, $\varpi_i$, $p$, $z$ all depend on the same environment $D$, and the right side is not a product of two expectations.
+\end{statement}
+\begin{proof}
+\step{1}{1} The two-port integrand with the coupling $g$ (not $h$).
+\pf By \nref{sr-bond}, step $\langle1\rangle1$, display (2) (derived there for an arbitrary finite graph with adjacent ports from \nref{g-marked} (b)), the contribution to the $(a,x)$ mark of the states with both port amplitudes nonzero is $\abs g\int_{\R}\rho(\varpi_1+gr)\rho(\varpi_2+g/r)\abs{p_a+rz_a}^2\abs{p_x+rz_x}^2/(r^2\norm{p+rz}^2)\,\dd r$; states omitted by a zero port weight can only add to the $(a,x)$ mark. For fixed $E$ the deleted poles form a null set. When all deleted potentials tend together to $+\infty$, $g\to h>0$; the numerator polynomial of $g$ is therefore nonzero, and $g=0$ has probability zero at that energy (where $g=0$ the integrand carries the factor $\abs g=0$ in any case). These facts suffice for the annealed inequalities.
+\step{1}{2} Per landing, the pairing of the two signs.
+\pf Pairing $r$ and $-r$ as in \nref{sr-bond}, display (3), with $g$ replacing $h$: the sum of the two density products $\rho(\varpi_1+sgr)\rho(\varpi_2+sg/r)$, $s=\pm1$, is $2\rho(\varpi_1)\rho(\varpi_2)\ee^{-g^2(r^2+r^{-2})/2}\cosh\bigl(g(\varpi_1r+\varpi_2/r)\bigr)\ge2\rho(\varpi_1)\rho(\varpi_2)\ee^{-17g^2/8}$ for $1\le r\le2$. Hence at each such $r$ one of the two density products is at least $\rho(\varpi_1)\rho(\varpi_2)\ee^{-17g^2/8}$.
+\step{1}{3} Fix a landing $x\in S$ with $p_az_x\ne0$ and choose the radii.
+\step{2}{1} Remove from $[1,2]$ the radii at which \emph{either} choice of sign gives $\abs{p_a\pm rz_a}<\abs{p_a}/16$.
+\pf Cancellation is possible for at most one sign; it requires $\abs{z_a}\ge15\abs{p_a}/32$ and puts $r$ in an interval of length at most $2(\abs{p_a}/16)/\abs{z_a}\le4/15$.
+\step{2}{2} Remove also the radii at which either sign gives $\abs{p_x\pm rz_x}<\abs{z_x}/16$.
+\pf These lie within $1/16$ of $\abs{p_x/z_x}$, of total length at most $1/8$.
+\step{2}{3} At least half of the unit interval remains.
+\pf The retained length is at least $1-4/15-1/8=73/120>1/2$. At each surviving radius both signs are safe.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The bound per landing.
+\pf At each surviving radius choose the sign for which (step $\langle1\rangle2$) the density product is at least $\rho(\varpi_1)\rho(\varpi_2)\ee^{-17g^2/8}$. For that sign the numerator in the integrand of step $\langle1\rangle1$ is at least $\abs{p_a}^2\abs{z_x}^2/16^4$ (as $\abs{p_a\pm rz_a}\ge\abs{p_a}/16$ and $\abs{p_x\pm rz_x}\ge\abs{z_x}/16$), while $r^2\norm{p\pm rz}^2\le r^2(1+r^2)(\norm p^2+\norm z^2)\le20(\norm p^2+\norm z^2)$ by Cauchy--Schwarz and $1\le r\le2$. Multiplying by $\abs g$ and integrating over a set of length more than $1/2$ gives for the landing $x$ the contribution at least
+\[
+ \frac1{40\cdot16^4}\ \abs g\,\ee^{-17g^2/8}\rho(\varpi_1)\rho(\varpi_2)\frac{\abs{p_a}^2\abs{z_x}^2}{\norm p^2+\norm z^2}.
+\]
+For a landing with $p_az_x=0$ the claimed right side is zero and there is nothing to prove.
+\step{1}{5} Summation and averaging.
+\pf Sum the nonnegative estimates over $x\in S$ ($\sum_{x\in S}\abs{z_x}^2=\norm{\one_Sz}^2$) and take $\E_D$. This gives (1) at almost every energy, with $q^\Gamma_{a\to S}$ the root-formula density. The common remaining disorder in (1) is essential: the factors are not independent.
+\step{1}{6} (1) at every deterministic $E$.
+\pf Let $F(E)$ denote the right side of (1) as a function of $E$, and $E_j\to E$ a sequence in the full-measure set where $q^\Gamma_{a\to S}\ge F$ (such sequences exist). Almost surely the deleted inverse exists at $E$ (nonzero determinant polynomial) and inversion is continuous there, so $G_D(E_j)\to G_D(E)$ for all large $j$ and the nonnegative deleted integrand converges almost surely. Fatou's lemma makes its expectation lower semicontinuous, including at a possible zero of $g$: $F(E)\le\liminf F(E_j)\le\lim q^\Gamma_{a\to S}(E_j)=q^\Gamma_{a\to S}(E)$, the last by continuity of the version of \nref{sr-window} (3). So a continuous majorant holding almost everywhere holds everywhere.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The right side of (1) is a joint expectation on the twice-deleted graph; nothing in this node bounds it from below by the detached equal-length masses. The independence that gives the product in \nref{sr-bond} (1) is precisely what is lost on restoring the interface (REPORT28 \S5 step $\langle1\rangle5$); the effective coupling and both columns of the deleted inverse depend on the same environment, and \nref{sr-coupling} shows that $g$ has no sample-uniform positive floor at one energy. This node is a lower bound on a density at a fixed energy, not on a rate.
+\end{remark}
+\begin{remark}
+\emph{Reading.} Ports renamed $u_1,u_2$ and Schur shifts $\varpi_i$ as in \nref{sr-bond}. The continuous version used in step $\langle1\rangle6$ is that of \nref{sr-bond}, remark \emph{Reading}: \nref{sr-window} (c) is written for $\square_n$ and $\ell\ge10^7$, the node is at every $h>0$, and the extension is the referee's statement that the smoothing applies to the finite graphs of his \S1. The placement of $a$ to the left and $S$ to the right of the cut is that of the report (summary item 1 and the opening of \S3); the argument of steps $\langle1\rangle3$ to $\langle1\rangle5$ uses only the coordinates $p_a$ and $z_x$, but the statement is not extended beyond the placement of the report. (The step examined is the extension of the smoothing to the twice-deleted graph and the passage from the almost-everywhere to the everywhere lower bound, step $\langle1\rangle6$.) The supplemental referee report REVIEW\_T3, item B2, examined this step and found it correct; its argument is recorded there.
+\end{remark}

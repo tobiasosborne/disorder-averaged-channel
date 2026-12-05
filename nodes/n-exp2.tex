@@ -1,0 +1,152 @@
+\nodehead{n-exp2}{Escape times on open Gaussian squares at fixed disorder: sampled experiment}{numerics}{none}
+\units{physical units, with $J$ the hopping; energies in units of $J$, times as $JT$, disorder as $\sigma/J$}
+\provenance{EXP2.md and exp2/ (scripts, raw arrays, \texttt{distances.csv}, \texttt{fits.json}, \texttt{validation.csv} under \texttt{theory/large\_t/exp2/})}{not refereed}{sampled; the tables are copied from EXP2.md, nothing is recomputed here; the figures of the report are not reproduced}
+\begin{statement}
+Everything below is a sampled numerical result: it holds for the fields drawn and for the finite open patches used, and it is evidence, not a theorem and not a certificate.
+
+\medskip\noindent\textbf{(a) What was computed.} The Hamiltonian is $H=-JA+\sigma\,\diag(v)$ with $v_x$ independent standard normal variables (Gaussian disorder only), on an open (Dirichlet) square patch of odd side $L$ with the launch site $o$ at the centre; the patch is the central crop of a common larger square generated from one seed, so that two patch sizes of one pair share every unmodified central site. Every field was fully diagonalized and the ordinary time window of the population was computed from the signed spectrum,
+\begin{equation*}
+\bar p_T(x;v)=\sum_i b_i(x)^2+2\sum_{i<j}b_i(x)\,b_j(x)\,\sinc\bigl((E_j-E_i)JT\bigr),\qquad b_i(x)=u_i(o)u_i(x), \tag{1}
+\end{equation*}
+with $u_i$ the real eigenvectors (energies in units of $J$); the first term is the finite-patch plateau. Two observables were computed. $Q_d$ is the population of the half-plane $x_1\ge d$, with the four orientations averaged within each field. $P$ at distance $d$ is the population outside the centred square of sup-norm radius $d-1$ (in the dictionary, $P_{d-1}$: reach $\lVert x\rVert_\infty\ge d$). The plateau $Q_d(\infty)$, $P_{d-1}(\infty)$ below is the finite-patch plateau averaged over the fields, $\bar Q_d(T)$, $\bar P(T)$ the averaged ordinary windows, $f=\bar Q_d(T)/Q_d(\infty)$ is the ratio of the two means, $y_f=\log(JT_f)$ is the first upward crossing of the level $f\in\{.1,.25,.5,.75,.9\}$ on the time grid, linearly interpolated in $\log(JT)$. The time grid is uniform in $\log(JT)$ with spacing $0.10$ from $-6$ to $15$ and then $0.25$ up to $29$ for the importance-sampled runs; the ordinary runs use spacing $0.10$ from $-2$ to $10$ with thinner sampling in the early and late tails, ending at the node $29$; one further time per field, $JT=\min(1/g_{\min},T_{\rm phase})$, controls the late tail (EXP2, Design $\langle1\rangle6$). The evidence of this node is about two-dimensional open patches of sides $21$ to $81$ (table below), at distances $d\le26$ and at times $JT\le e^{29}$ on the grid; nothing is computed on the lattice, on a chain or on a patch of any other size. The five disorders, with $h=J/\sigma$ and $\ell=\log(\sigma/J)$ between $0.837$ and $3.178$ (columns: primary / paired side; primary fields; stored $d_{\max}$; last distance of the initial precision sequence, Q / P; last distance of volume agreement, Q / P):
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccc}
+$\sigma/J$ & sides & fields & $d_{\max}$ & precision & volume\\\hline
+2.309 & 81 / 65 & 16 & 26 & 26 / 26 & 10 / 13\\
+4 & 43 / 53 & 128 & 17 & 14 / 13 & 3 / 4\\
+6 & 33 / 41 & 384 & 12 & 9 / 9 & 6 / 7\\
+12 & 23 / 29 & 7,232 & 11 & 7 / 7 & 8 / 8\\
+24 & 21 / 27 & 8,960 & 10 & 5 / 5 & 8 / 8
+\end{tabular}\end{center}
+The report states $16{,}720$ primary fields in all, $4{,}736$ additional fields for independent sampling comparisons, and $2{,}196$ second-patch evaluations for the paired controls (recounted from the archive: see the last remark). The benchmark cell $\sigma/J=2.309$ rests on $16$ fields, of which $12$ carry the second patch. At $\sigma/J=24$ the distance $d=7$ individually also meets the precision criterion for both observables; the initial precision sequence ends at $5$ because $d=6$ fails the concentration tests.
+
+\smallskip\noindent\textbf{(b) The estimators and their error bars.} At $\sigma/J=2.309,4,6$ the fields are drawn from the target law (ordinary sampling) and the arithmetic mean over fields is taken. At $\sigma/J=12$ and $24$ the report uses an importance-sampled path-and-endpoint estimator: the landing site $(r,k)$ (an orbit of the eight square symmetries) is drawn stratum by stratum ($r=1,\dots,D_{\rm split}$ and one stratum $r>D_{\rm split}$, with $D_{\rm split}=9$ at $12$ and $8$ at $24$); the interior potentials on a random axial geodesic are drawn from a mixture of the target Gaussian with Cauchy-tilted densities; the landing potential is drawn from a proposal tuned to the cavity spectrum with the landing site deleted; every selected site observable is multiplied by the Gaussian-to-proposal density ratios and by the orbit multiplicity over the orbit probability, and $f$ is formed from the weighted means. The weights restore the target law; the spectral weights entering (1) are not restricted by the proposals. A third estimator, the endpoint-only tilt (Gaussian interiors), is used in the comparison of (g). Error bars are $95\%$ pointwise bootstrap percentile intervals (2,400 draws, so the probability floor is $1/2401\simeq0.00042$), resampling within each orbit stratum, or across fields for ordinary sampling, with the same multinomial counts for all distances, times and both observables and for both sides of a paired control. \emph{They are conditional on the sampled fields, the patch, the allocation and the fit window; they do not account for rare fields or resonances absent from the sample.}
+
+The precision window of a cell is the initial sequence of distances with relative plateau standard error at most $15\%$, effective contribution count $(\sum c_i)^2/\sum c_i^2$ at least $50$, largest single contribution at most $10\%$, at least $99\%$ finite bootstrap crossings at every threshold and relative late-time envelope at most $1\%$ (short ordinary ensembles, $N$ fields: $N\ge12$, count at least $\min(50,0.75N)$, share at most $\max(0.10,2/N)$). Volume agreement at a distance means that the paired $95\%$ intervals of the plateau change lie in $\pm10\%$ and of the half-time log change in $\pm0.35$.
+
+\smallskip\noindent\textbf{(c) Plateaux and crossing times.} Last distance of the initial precision sequence for each cell (Q and P); brackets are the $95\%$ bootstrap intervals; $y_f=\log(JT_f)$. The report also stores all distances (152 distance-observable rows in \texttt{distances.csv}); the lowest stored plateau is $Q_{10}(\infty)=3.77\cdot10^{-9}$ at $\sigma/J=24$, with $50\%$ relative standard error.
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{ccccc}
+$\sigma/J$ & obs. & $d$ & plateau & $y_{.5}$\\\hline
+$2.309$ & Q & $26$ & $0.0389 [0.0312, 0.0461]$ & $6.94 [6.86, 7.04]$\\
+$2.309$ & P & $26$ & $0.138 [0.112, 0.163]$ & $6.87 [6.78, 6.98]$\\
+$4$ & Q & $14$ & $0.00444 [0.00352, 0.00542]$ & $6.21 [6.04, 6.36]$\\
+$4$ & P & $13$ & $0.0213 [0.017, 0.0257]$ & $6.12 [5.94, 6.26]$\\
+$6$ & Q & $9$ & $0.00163 [0.00129, 0.00203]$ & $5.64 [5.33, 6.05]$\\
+$6$ & P & $9$ & $0.00634 [0.00498, 0.00792]$ & $5.64 [5.33, 6.06]$\\
+$12$ & Q & $7$ & $9.09\cdot10^{-5} [7.25\cdot10^{-5}, 0.000111]$ & $5.79 [5.51, 6.07]$\\
+$12$ & P & $7$ & $0.000364 [0.00029, 0.000446]$ & $5.79 [5.51, 6.07]$\\
+$24$ & Q & $5$ & $2.97\cdot10^{-5} [2.55\cdot10^{-5}, 3.46\cdot10^{-5}]$ & $5.00 [4.51, 5.51]$\\
+$24$ & P & $5$ & $0.000118 [0.000101, 0.000138]$ & $4.98 [4.50, 5.49]$\\
+\end{tabular}\end{center}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{ccccc}
+$\sigma/J$ & obs. & $d$ & $y_{.1}$ & $y_{.25}$\\\hline
+$2.309$ & Q & $26$ & $5.38 [5.31, 5.45]$ & $6.09 [6.02, 6.16]$\\
+$2.309$ & P & $26$ & $5.32 [5.25, 5.39]$ & $6.03 [5.96, 6.11]$\\
+$4$ & Q & $14$ & $4.47 [4.27, 4.69]$ & $5.31 [5.09, 5.50]$\\
+$4$ & P & $13$ & $4.32 [4.16, 4.51]$ & $5.16 [4.93, 5.34]$\\
+$6$ & Q & $9$ & $3.59 [3.37, 3.80]$ & $4.57 [4.32, 4.81]$\\
+$6$ & P & $9$ & $3.57 [3.35, 3.79]$ & $4.55 [4.29, 4.81]$\\
+$12$ & Q & $7$ & $3.49 [3.18, 3.96]$ & $4.52 [4.08, 5.03]$\\
+$12$ & P & $7$ & $3.49 [3.18, 3.96]$ & $4.52 [4.08, 5.03]$\\
+$24$ & Q & $5$ & $2.59 [2.38, 2.82]$ & $3.42 [3.11, 3.97]$\\
+$24$ & P & $5$ & $2.58 [2.38, 2.82]$ & $3.41 [3.11, 3.96]$\\
+\end{tabular}\end{center}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{ccccc}
+$\sigma/J$ & obs. & $d$ & $y_{.75}$ & $y_{.9}$\\\hline
+$2.309$ & Q & $26$ & $7.89 [7.73, 8.08]$ & $8.82 [8.62, 9.01]$\\
+$2.309$ & P & $26$ & $7.83 [7.68, 8.02]$ & $8.77 [8.56, 8.96]$\\
+$4$ & Q & $14$ & $7.00 [6.74, 7.35]$ & $8.12 [7.65, 8.71]$\\
+$4$ & P & $13$ & $6.89 [6.67, 7.22]$ & $7.98 [7.57, 8.31]$\\
+$6$ & Q & $9$ & $6.93 [6.41, 7.51]$ & $8.23 [7.33, 8.89]$\\
+$6$ & P & $9$ & $6.98 [6.41, 7.56]$ & $8.24 [7.34, 8.92]$\\
+$12$ & Q & $7$ & $6.83 [6.39, 7.62]$ & $8.92 [8.07, 9.39]$\\
+$12$ & P & $7$ & $6.83 [6.39, 7.62]$ & $8.92 [8.07, 9.39]$\\
+$24$ & Q & $5$ & $6.94 [6.57, 7.32]$ & $8.88 [8.08, 9.32]$\\
+$24$ & P & $5$ & $6.92 [6.54, 7.32]$ & $8.88 [8.09, 9.31]$\\
+\end{tabular}\end{center}
+
+\smallskip\noindent\textbf{(d) Volume and time checks (paired).} Columns: margin, plateau change and median log change with $95\%$ intervals, effective count, late fraction bound. Second patch relative to the primary patch of (a), for selected half-plane points; margin is $\lfloor L/2\rfloor-d$ for the primary side; the late column is the upper envelope of the finite-window remainder after the last phase-resolved grid time divided by the plateau.
+\begin{center}\scriptsize\setlength{\tabcolsep}{1.5pt}\begin{tabular}{ccccccc}
+$\sigma/J$ & $d$ & margin & plateau change & median log change & count & late\\\hline
+$2.309$ & $6$ & $34$ & $-2.8\% [-4.9\%, +0.0\%]$ & $-0.0674 [-0.118, +5.75\cdot10^{-5}]$ & $15.2$ & $2.84\cdot10^{-9}$\\
+$2.309$ & $26$ & $14$ & $-38.4\% [-45.2\%, -28.6\%]$ & $-0.397 [-0.514, -0.265]$ & $14$ & $6.67\cdot10^{-9}$\\
+$4$ & $14$ & $7$ & $+124.4\% [+25.7\%, +251.7\%]$ & $+1.35 [+0.236, +2.31]$ & $50.1$ & $8.25\cdot10^{-9}$\\
+$6$ & $9$ & $7$ & $+15.4\% [+1.5\%, +47.3\%]$ & $+0.193 [+0.022, +0.518]$ & $61.7$ & $4.22\cdot10^{-9}$\\
+$12$ & $8$ & $3$ & $+0.9\% [+0.2\%, +2.5\%]$ & $+0.046 [-0.059, +0.0858]$ & $39.9$ & $0.000177$\\
+$12$ & $11$ & $0$ & $+58.1\% [+42.4\%, +1230.8\%]$ & $-0.0592 [-1.22, +6.58]$ & $3.36$ & $0.000546$\\
+$24$ & $7$ & $3$ & $+0.3\% [-0.0\%, +0.9\%]$ & $+0.0101 [-0.00368, +0.0552]$ & $72.2$ & $0.0039$\\
+$24$ & $10$ & $0$ & $+59.2\% [-1.8\%, +299.5\%]$ & $-4.32 [-5.54, +2.76]$ & $4.24$ & $0.215$\\
+\end{tabular}\end{center}
+All five crossings are present in every bootstrap replicate; some mean curves cross a threshold more than once (at most three upward grid crossings). Doubling the grid spacing moves a precision-eligible crossing by at most $0.085$ log units; the largest pointwise late bound over the eligible rows is $0.00390$, with a bootstrap $97.5$th percentile of $0.00665$. The outermost row at $\sigma/J=24$ has late bound $0.215$ and grid sensitivity $0.697$ log units, so its early crossing estimates ``require caution'' (EXP2). The observed minimum global gap ranges from $2.56\cdot10^{-7}J$ in the benchmark ensemble to $7.82\cdot10^{-14}J$ at $24$; the report adds that a global minimum gap can be much smaller than the gap of any pair that carries appreciable escape weight. The largest relative zero-time sum-rule residual over the five ensembles is $6.0\cdot10^{-12}$.
+
+\smallskip\noindent\textbf{(e) Distance laws for the median.} For each cell, $y_{.5}=a+b\,s(d)$ with $s(d)\in\{\log d,d^{1/3},\sqrt d,d\}$ was fitted by generalized least squares with the joint bootstrap covariance (median shrinkage $10\%$) over the precision window starting at $d=4$. Entries are goodness-of-fit probabilities $p$ from a recentred bootstrap; the reference threshold within a fit of four candidates is $0.0125$; the last column is the candidate that wins the bootstrap ranking most often and its share (a ranking stability conditional on the patch and the window, not a test).
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccccl}
+$\sigma/J$ & obs. & fit $d$ & $\log d$ & $d^{1/3}$ & $\sqrt d$ & $d$ & rank (share)\\\hline
+$2.309$ & Q & 4--26 & $0.000416$ & $0.000416$ & $0.000416$ & $0.000416$ & $\log d$ (100\%)\\
+$2.309$ & Q & 4--10 (paired width) & $0.183$ & $0.00208$ & $0.000416$ & $0.000416$ & $\log d$ (100\%)\\
+$2.309$ & P & 4--26 & $0.000416$ & $0.000416$ & $0.000416$ & $0.000416$ & $\log d$ (100\%)\\
+$2.309$ & P & 4--13 (paired width) & $0.297$ & $0.00125$ & $0.000416$ & $0.000416$ & $\log d$ (100\%)\\
+$4$ & Q & 4--14 & $0.0675$ & $0.0025$ & $0.000416$ & $0.000416$ & $\log d$ (100\%)\\
+$4$ & P & 4--13 & $0.374$ & $0.0121$ & $0.00167$ & $0.000416$ & $\log d$ (99\%)\\
+$6$ & Q & 4--9 & $0.884$ & $0.872$ & $0.77$ & $0.232$ & $\log d$ (48\%)\\
+$6$ & P & 4--9 & $0.948$ & $0.895$ & $0.752$ & $0.149$ & $\log d$ (53\%)\\
+$12$ & Q & 4--7 & $0.534$ & $0.416$ & $0.357$ & $0.17$ & $\log d$ (79\%)\\
+$12$ & P & 4--7 & $0.59$ & $0.479$ & $0.432$ & $0.233$ & $\log d$ (74\%)\\
+$24$ & Q & $4, 5, 7$ & $0.117$ & $0.177$ & $0.208$ & $0.362$ & $d$ (84\%)\\
+$24$ & Q & 4--7 (exploratory) & $0.235$ & $0.316$ & $0.364$ & $0.559$ & $d$ (81\%)\\
+$24$ & P & $4, 5, 7$ & $0.105$ & $0.161$ & $0.19$ & $0.334$ & $d$ (84\%)\\
+$24$ & P & 4--7 (exploratory) & $0.22$ & $0.287$ & $0.334$ & $0.512$ & $d$ (82\%)\\
+\end{tabular}\end{center}
+Here ``fails'' means a goodness-of-fit probability below $0.0125$ and ``survives'' one at or above it, for a two-parameter fit with intercept to the sampled medians of these patches on these few distances; neither word is a statement about the true law, the lattice or the chain. Observed: at $2.309$ all four laws fail on $d=4$--$26$ (the free exponent profile gives $-0.38$, $95\%$ interval $[-0.47,-0.30]$); this window reaches far beyond the distances at which the side-$65$ and side-$81$ patches agree ($d\le10$ for Q, $d\le13$ for P; at $d=26$ the plateau changes by $-38.4\%$ between the two, table (d)), so the failure describes the side-$81$ patch. Restricted to the volume-agreement windows $d=4$--$10$ (Q, $7$ distances) and $4$--$13$ (P, $10$ distances) only the logarithm survives, that is, it is not rejected (free exponent $-0.26$, $[-0.59,0.00]$ for Q); this does not single out the logarithm as the law. At $4$ the logarithm is the sole surviving law on the sampling-precision window of side $43$ ($p=0.0675$ for Q); removing $d=14$ raises it to $0.482$ and leaves the cube root compatible ($p=0.030$); extending to $d=17$ strains the logarithm ($p=0.0075$); the volume control at $d=14$ shows a large plateau and median increase (table (d)), and the report calls this a finite-side curvature result. At $6$ and $12$ all four laws survive (free exponent at $6$: $[-0.79,1.05]$); at $12$ the logarithm wins $79\%$ of the rankings, $36\%$ when $d=7$ is removed; of the width scalings (Q) cube root and square root have $p=0.277$ and $0.210$ and constant log widths $p=0.032$ (the report: the fit geometry and sample size give little power to separate these trends). At $24$, on the set $d=4,5,7$ (the precision sequence with the gap at $d=6$ left out; three distances for two fitted parameters), the linear law wins $84\%$ of the rankings and all four survive; the width fits on $d=4,5,7$ give $p=0.664$ (cube root), $0.493$ (square root), $0.0033$ (linear); including the lower-precision $d=6$--$8$ values still leaves all four laws compatible and reduces the linear winning share to $63\%$ (Q). In the cells at $6$, $12$ and $24$ all four candidates are compatible with the sampled medians on the windows used.
+
+\smallskip\noindent\textbf{(f) Profile shape against the bridge reference.} The strict bridge test compares $y_f/(\ell\sqrt d)$ at the five levels with the constants $1.07094201,1.21812767,1.41276228,1.64021446,1.87015702$ that the report takes from the series in its node \texttt{w-window} (quoted from EXP2 and not checked here, except that the third agrees with the value $1.41276\ldots$ of \texttt{g-joint}; see the Scope remark); the median-scaled test compares $y_f/y_{.5}$ with $(0.7580,0.8622,1,1.1610,1.3238)$; the affine test maps the $10\%$ and $90\%$ crossings to $0$ and $1$ and tests the three interior crossings; ``free ratios'' tests distance-independent median-normalized ratios without prescribing the bridge values; ``const.\ widths'' tests constant signed widths $(y_f-y_{.5})$ across distances. Entries are $p$-values.
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{cclccccc}
+$\sigma/J$ & obs. & $d$ & strict & median-sc. & affine & free ratios & const.\ widths\\\hline
+$2.309$ & Q & 4--10 & $0.000416$ & $0.000416$ & $0.000416$ & $0.000416$ & $0.000416$\\
+$2.309$ & P & 4--13 & $0.000416$ & $0.000416$ & $0.000416$ & $0.000416$ & $0.000833$\\
+$4$ & Q & 4--14 & $0.000416$ & $0.000416$ & $0.0537$ & $0.000416$ & $0.04$\\
+$4$ & P & 4--13 & $0.000416$ & $0.000416$ & $0.0371$ & $0.000416$ & $0.0237$\\
+$6$ & Q & 4--9 & $0.000416$ & $0.000416$ & $0.347$ & $0.000416$ & $0.347$\\
+$6$ & P & 4--9 & $0.000416$ & $0.000416$ & $0.21$ & $0.000416$ & $0.193$\\
+$12$ & Q & 4--7 & $0.000416$ & $0.000416$ & $0.587$ & $0.00458$ & $0.0317$\\
+$12$ & P & 4--7 & $0.000416$ & $0.000416$ & $0.64$ & $0.00333$ & $0.0262$\\
+$24$ & Q & $4, 5, 7$ & $0.000416$ & $0.000416$ & $0.517$ & $0.0129$ & $0.192$\\
+$24$ & P & $4, 5, 7$ & $0.000416$ & $0.000416$ & $0.458$ & $0.0117$ & $0.157$\\
+\end{tabular}\end{center}
+Observed: the strict bridge normalization and the median-scaled bridge ratios fail (here also $p<0.0125$; $0.000416$ is the floor of the bootstrap) in all five cells on the windows shown, which have $3$ to $11$ distances; this is a statement about these sampled patches and windows, not about the profile on the lattice or on the chain. The affine test is compatible with the bridge's relative interior crossings at $4$, $6$, $12$, $24$ at the $1\%$ level but has much less power; it fails at the benchmark even on the paired-volume windows. The report adds that these data allow a range of finite-distance shapes. At $24$ the free-ratio test (Q) is sensitive to the distance selection ($p=0.0129$ on $d=4,5,7$; $0.0171$ on $d=4$--$7$; $0.0275$ on $d=4$--$8$; for P $0.0117$, $0.0158$, $0.0258$ from \texttt{fits.json}).
+
+\smallskip\noindent\textbf{(g) The sharpest finite-patch test, and the estimator validation.} At $\sigma/J=2.309$ the sampled half-plane relative width $(y_{.9}-y_{.1})/y_{.5}$ on side $81$ is $1.121$ $[1.083,1.163]$ at $d=6$ and $0.824$ $[0.785,0.862]$ at $d=10$; the bridge value is $0.5657$ under any multiplicative scale. Both distances pass the paired side-$65$/$81$ plateau and median equivalence test. On the $12$ matched fields at $d=6$ the width is $1.115$ (side $81$) and $1.069$ (side $65$), paired change $-0.046$ $[-0.094,0.003]$; at $d=10$, $0.840$ and $0.771$, change $-0.069$ $[-0.125,-0.010]$. Both patch sizes give a wider log-time profile than the multiplicative bridge value at these two distances; this is sampled, on $12$ to $16$ fields and two patch sizes, and is not a statement about the profile on the lattice (the report leaves the asymptotic fixed-disorder time law open). The paired widths and their intervals are quoted from EXP2; the stored files give the paired crossing differences, from which the side-$65$ widths $1.070$ and $0.772$ and the changes $-0.045$ and $-0.068$ follow to within the rounding of the quoted values, but not the intervals.
+
+Comparison of the three estimators at $\sigma/J=12$ and $24$ (quantities: $Q_d(\infty)$ of the half-plane; effective counts are path-and-endpoint / ordinary / endpoint-only; the difference columns are path-and-endpoint minus ordinary):
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccc}
+$\sigma/J$ & $d$ & path+end $Q_\infty$ & ordinary $Q_\infty$ & endpoint-only $Q_\infty$ & eff.\ counts\\\hline
+$12$ & $3$ & $0.00674$ & $0.00592$ & $0.00843$ & $140 / 112 / 24.6$\\
+$12$ & $7$ & $9.09\cdot10^{-5}$ & $7.16\cdot10^{-5}$ & $8.18\cdot10^{-5}$ & $81 / 12.7 / 11.3$\\
+$24$ & $2$ & $0.00619$ & $0.00587$ & $0.0066$ & $286 / 82.8 / 23.3$\\
+$24$ & $5$ & $2.97\cdot10^{-5}$ & $6.72\cdot10^{-6}$ & $1.63\cdot10^{-5}$ & $161 / 7.53 / 24$\\
+$24$ & $7$ & $1.08\cdot10^{-6}$ & $7.28\cdot10^{-7}$ & $3.26\cdot10^{-7}$ & $72.2 / 2.29 / 20.6$\\
+\end{tabular}\end{center}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}
+$\sigma/J$ & $d$ & plateau diff.\ [95\%] & median log diff.\ [95\%]\\\hline
+$12$ & $3$ & $0.000823 [-0.000513, 0.00224]$ & $-0.105 [-0.544, 0.346]$\\
+$12$ & $7$ & $1.93\cdot10^{-5} [-2.44\cdot10^{-5}, 6.01\cdot10^{-5}]$ & $0.651 [-1.16, 2.54]$\\
+$24$ & $2$ & $0.000317 [-0.000999, 0.00155]$ & $-0.105 [-0.502, 0.319]$\\
+$24$ & $5$ & $2.3\cdot10^{-5} [1.65\cdot10^{-5}, 2.94\cdot10^{-5}]$ & $1.91 [-0.239, 2.75]$\\
+$24$ & $7$ & $3.51\cdot10^{-7} [-7.41\cdot10^{-7}, 1.09\cdot10^{-6}]$ & $4.24 [0.321, 6.36]$\\
+\end{tabular}\end{center}
+Where both estimators meet the precision rule (the overlap of the precision windows: $d\le3$ at $12$, $d\le2$ at $24$) the independent intervals for the differences of the plateau and of all five crossings contain zero in both geometries. In the other rows at least one estimator fails the precision rule, and the table does not support agreement there: at $24$, $d=5$ the plateau difference excludes zero and ordinary and endpoint-only sampling have effective counts $7.5$ and $24.0$ against $161$; at $d=7$ the median difference excludes zero with ordinary count $2.29$. (In \texttt{validation.csv} the path-and-endpoint minus ordinary intervals of all six quantities contain zero for $d=4$--$7$ at $12$ and for $d=3,4$ at $24$ in both observables, and not for $d=8,9$ at $12$ and $d=5$--$8$ at $24$; the report does not state this.) At $24$, $d=7$ the path-and-endpoint estimator resolves the half-plane plateau $1.08\cdot10^{-6}$ with effective count $72$ and relative standard error $12\%$. At $d=6$ (precision gap) a single axial configuration carried $30.1\%$ of the estimate before the stratum was extended; dropping it moved the median from $5.20$ to $6.29$ in log time; with $2{,}496$ draws in that stratum the final median is $5.66$ $[3.35,6.58]$, effective count $30.5$, largest share $16.3\%$, still outside the precision criterion. At $d=10$, $\sigma/J=24$ there are $4.24$ effective contributions (relative standard error $50\%$) and the paired size and grid sensitivities of (d) are large.
+\end{statement}
+\begin{remark}
+\textbf{Correction before analysis.} The report states that its geometry audit (counting all $65$ landing orbits through radius $10$ by enumerating the square symmetries) found an early ordinary-run half-plane factor of two, and that the archive loader divides those fields' half-plane windows, diagonals and spectral diagnostics by two before analysis; the factor cancels in each crossing fraction $f$. The tables above are the analysis after this correction.
+\end{remark}
+\begin{remark}
+\textbf{Scope.} All numbers are sampled and conditional on the fields drawn, the finite open patches, the allocations, the fit windows and the grid; the bootstrap intervals do not cover rare fields absent from the sample. The data say nothing about the asymptotic law at fixed disorder: the report says that this ``remains open''. The patches are finite and the volume agreement (an equivalence test between two patch sizes only, within $\pm10\%$ in the plateau and $\pm0.35$ in the median log time) stops, at the benchmark (sides $65$ and $81$), at $d=10$ (Q) and $d=13$ (P), at $d=3,4$ at $\sigma/J=4$, $d=6,7$ at $6$ and $d=8$ at $12$ and $24$; beyond these distances the paired changes in (d) are large (for example $-38.4\%$ in the plateau at $d=26$, $+124\%$ at $\sigma/J=4$, $d=14$), and the report cites a further rise of the benchmark plateau from side $81$ to $91$ in \nref{n-exp1}. The fits of (e) have an intercept, so their exponent labels describe finite-distance curvature; a candidate can win the ranking and fail its test. The strongest distances at $12$ and $24$ rest on few effective contributions (for example $3.36$ at $\sigma/J=12$, $d=11$, margin $0$), and the precision gap at $\sigma/J=24$, $d=6$ persists after targeted sampling. The comparison laws of \nref{w-window} and \nref{g-joint} are theorems only in the joint limit; \nref{w-window} requires $h\le\exp[-\exp(10000)]$ and $2\le d\le\ell^{1/1000}$, far from the sampled cells, so the failure of the bridge profile on the tested windows is not a test of those theorems. The sampled cells are two-dimensional patches. No two-site or three-site system enters the evidence of this node; the independent code check of the Check remark uses small patches only as a check of code.
+\end{remark}
+\begin{remark}
+\textbf{Comparison} (the transcriber's remark; EXP2 does not cite these two nodes). On the chain $\Z$, \nref{u-crossing} (every fixed $h>0$) gives $\log\log(JT_f(d))/\log d\to1/2$ with the bounds of its (1), and \nref{v-crossing} (for $0<h\le1/16$, that is $\sigma/J\ge16$) gives $c\sqrt d\le\log(JT_f(d))\le(C+1)\sqrt d$ for $d\ge d_0$ with explicit constants. The present experiment is on two-dimensional patches at moderate $d$; it neither supports nor contradicts these chain results, and this node depends on neither.
+\end{remark}
+\begin{remark}
+\textbf{Check.} The report gives these numerical checks of the code and of the arithmetic: five Gaussian $7\times7$ patches against direct time-domain Gauss--Legendre quadrature, a NumPy sinc contraction and a second LAPACK driver (largest discrepancies $1.44\cdot10^{-15}$, $3.75\cdot10^{-16}$, $1.04\cdot10^{-14}$), the unbinned site calculation against an independent window ($2.29\cdot10^{-16}$), a sampled sinc test at $65{,}536$ phases (maximum error $3.33\cdot10^{-16}$), the geodesic likelihood against enumeration of all ten shortest paths to $(3,2)$, the orbit count, the largest relative zero-time sum-rule residual $6.0\cdot10^{-12}$ over the five ensembles, and, for the large contribution at $(\sigma/J,d)=(24,6)$, agreement of two LAPACK drivers on the site plateau $0.03329837$ and the leading gap $0.11346803J$ (largest window discrepancy relative to the plateau $3.1\cdot10^{-13}$). These concern identities and the arithmetic of the eigenpairs, not the sampling error, the patch dependence or the missing resonances. The report's proposed next steps (larger paired sides, better strong-disorder allocation, a leading-pair comparison) carry the author's subjective odds of about $75\%$, $55\%$ and $40\%$; they are not results. The report was not refereed.
+\end{remark}
+\begin{remark}
+\emph{An unreconciled count (owner's note).} The transcriber compared the report's totals with the run commands printed in its section on reproduction: the $16{,}720$ primary fields agree with the commands; the ``$4{,}736$ additional fields'' do not (the plain and endpoint-only blocks listed there sum to $1{,}760$). The number is quoted above as the report states it; the additional fields serve the comparison of the two estimators in (g). \emph{Resolved by the auditor (campaign 3), from the archive.} The counts in the tilted and endpoint-only run commands are per stratum, not totals: the analysis log \texttt{raw/analysis\_final.log} lists the tilted allocations stratum by stratum (at $12$: $320,320,320,896\times7$, sum $7{,}232$; at $24$: $480\times4$, $1136$, $2496$, $1136\times3$, sum $8{,}960$, so that the primary count $16{,}720=16+128+384+7{,}232+8{,}960$ is a sum over strata), and the archive file names show endpoint-only blocks of $160$ fields in each of $10$ strata at $12$ and of $192$ fields in each of $9$ strata at $24$. Hence the additional fields are the ordinary comparison ensembles $640+768=1{,}408$ and the endpoint-only ensembles $1{,}600+1{,}728=3{,}328$, in all $4{,}736$, which is the report's number; the $1{,}760$ of the earlier remark counted the endpoint-only commands ($160+192$) once instead of once per stratum. The $2{,}196$ second-patch evaluations are likewise $12+24+48+96\cdot10+128\cdot9$. Reconciled; the transcriber's reading of the commands, not the report, was at fault.
+\end{remark}

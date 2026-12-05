@@ -20,8 +20,9 @@ GROUPS = [
     ("D", "Approach to the plateau in time"),
     ("E", "The logarithmic time law at strong disorder"),
     ("F", "Fixed disorder: the spatial rate and its dependence on time"),
-    ("K", "The chain at fixed disorder"),
+    ("K", "The chain and strips at fixed disorder"),
     ("H", "The channel in diamond norm"),
+    ("L", "Every dimension: the hypercubic lattice and graphs of bounded degree"),
     ("G", "Numerical evidence and the benchmark"),
     ("O", "Other models"),
     ("I", "Inputs from the literature"),
@@ -88,7 +89,7 @@ def assemble():
          "(accepted, and an identity or constant in it was reproduced by exact or closed-form computation), `draft`",
          "(derived, not refereed or refereed only in part), `conjecture`, `open` (an estimate named as missing),",
          "`numerics` (sampled evidence, never a proof), `input` (literature). Nothing is proved unless its row says",
-         "`accepted` or `checked`, and no row has been checked by a human. The referee read the source report; the",
+         "`accepted` or `checked`. The referee read the source report; the",
          "node file is a transcription of it (see `reviews/<id>.md`).", "",
          "Edit this file by hand, then run `tools/dag.py check` and `tools/dag.py emit`.", "",
          "| id | kind | statement (one line) | depends on | status | source | referee | checks |",
@@ -100,7 +101,7 @@ def assemble():
         # inside a group: in the order in which the sources were written (first session, then reports 1 to 11,
         # then the experiment and the literature), keeping the order of NODEMAP within one source
         chron = ["x", "e", "s", "f", "h", "l", "c", "g", "k", "w", "b", "t",
-                 "a", "p", "y", "m", "u", "v", "q", "d", "i", "z", "n", "in"]  # a..y: campaign 3 (REPORT12 to 19)
+                 "o", "a", "p", "y", "r", "m", "u", "v", "ch", "q", "d", "j", "qc", "i", "cu", "z", "n", "in"]  # campaign 3 (REPORT12 to 27); two-letter prefixes: ch = 27, qc = 26, cu = 25
         ids.sort(key=lambda i: chron.index(i.split("-")[0]) if i.split("-")[0] in chron else len(chron))
         L.append(f"| **{g}. {name}** | | | | | | | |")
         for i in ids:

@@ -1,0 +1,13 @@
+Run from the project root (Linux with GNU C++, OpenMP, gzip and Python 3).
+
+    cd theory/large_t/scratch30
+    nice -n 10 bash reproduce.sh --scalars-only
+    nice -n 10 bash reproduce.sh
+
+The first command after changing directory checks the independent small propagation, the arithmetic constants, and the final endpoints from the saved large residual table. The full command also rebuilds the large table and compares it byte for byte. It compiles with signed-overflow traps. The full-size production computation and the small independent comparison were run; the scalar-and-small replay was run again on the final frozen data.
+
+The decisive large call streams the decompressed integer orbit list to `rms3` with arguments `/dev/stdin 16 10 30 refined.weights`. These denote sixteen cells per unit time, polynomial degree ten, and thirty cells per forward or backward pass, giving the prefix \(s=15/8\). The source is `rms3.cpp`, with orbit interning and reflection helpers from `grow.cpp`. The output is `refined.out`. Its header counts cells **per direction** and its last norm row is the end of the backward pass. `splitdual` relabels that trailing row and doubles the cell count for the common parser. The proof uses the middle dual-start norm row and all sixty residual rows. All component counts are integers.
+
+The standalone scalar replay is `REPLAY=1 python3 -S socmix.py refined.out barrier_93_20_64_4.json 4.65 refined.weights` followed by the rational horizons in `final.horizons`. It reads `refined.out.mix.json` for the cellwise metric covers and `refined.out.socmix.json` for the terminal multipliers. Each terminal entry is recomputed by `complete.py`; exact barrier controls and the current charge are checked by `barrier.py`, `moment.py` and `currentpoly.py`. The replay needs only the Python standard library. The target column in `final.cert` identifies the spatial witness for each row. `final.sha256` records the frozen certificate inputs and source files.
+
+The principal floating-point searches can be identified without running them: `deep.cpp` generated the first large list with arguments `380000 2.0 27 deep.txt`; `refine.cpp` added two rounds with `410000 2.12 2 refined.txt deep.txt`. The lists are stored with gzip compression. `fit.py`, `dynfit2.py`, `jointfit.py` and `final_search.sh` proposed the spatial, moment and terminal witnesses. A failed optimizer or a different selection would simply propose different data for the exact checker.

@@ -1,0 +1,80 @@
+\nodehead{tp-abel}{Exact Abel and static site densities after integrating out both ports}{accepted}{\nref{tp-current}, \nref{q-rate}, \nref{q-abel}, \nref{a-slab}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$}
+\provenance{REPORT33 \S4 steps $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle4$ (displays (3), (4)) and \S8 step $\langle1\rangle1$ (display (16)); summary item 2 (except the refuted comparison, which is in \texttt{tp-ladder})}{REVIEW33 verdict row 2 (``correct'': exact conditional Abel and static densities, a suppression bound on the complex solution plane), section (b) (lines 55--87), accepted statement 2 (line 255)}{\texttt{theory/large\_t/scratch33/check33.py} and \texttt{theory/large\_t/review33\_scratch/check\_abel.py}: exact rational identities on $2\times5$, $3\times4$ and $2\times3$ patches (bond currents, Schur inverse, imaginary-part Gram identity, (16), the completed square, the Cauchy--Poisson product); finite identities; they do not test an asymptotic assertion}
+\begin{statement}
+Use the setting of \nref{tp-current}: $W\ge2$, $h>0$, a finite open strip box, ports $o,x$ in columns $0$ and $n\ge1$, deleted matrix $\mathbf D$, coupling matrix $\mathbf V$, $\mathsf q_{ox}=\widetilde H_{ox}$, $\mathbf G_z=(\mathbf D-z)^{-1}$, $\mathcal N_z$, $g_z$, $c_z$ of \nref{tp-current} (1). Let $\rho$ be the standard Gaussian density, $M=\norm\rho_\infty$; $v_o,v_x$ are the two independent Gaussian port potentials and all statements are \emph{conditional on all other potentials}. Let $z=E+\ii\eta$, $\eta>0$, and put
+\begin{gather*}
+ \mathfrak A_z=z+(\mathbf V^t\mathbf G_z\mathbf V)_{11},\quad\mathfrak B_z=z+(\mathbf V^t\mathbf G_z\mathbf V)_{22},\\
+ \mathsf a_1=\im\mathfrak A_z,\ \mathsf a_2=\im\mathfrak B_z,\ \mathsf g_1=\re g_z,\ \mathsf g_2=\im g_z .
+\end{gather*}
+The Green entry is $G_{ox}(z)=g_z/[(v_o-\mathfrak A_z)(v_x-\mathfrak B_z)-g_z^2]$. The \emph{Abel site density} at width $\eta$ is $(\eta/\pi)\,\E_{v_o,v_x}\abs{G_{ox}(z)}^2$ (the density in $E$ of the Abel average of the population at $x$, normalisation of \nref{q-abel}, time density $2\eta\ee^{-2\eta u}$ in $u=\sigma t$). The \emph{static site density} at real $E\notin\operatorname{spec}\mathbf D$ is the density in $E$ of $\E_{v_o,v_x}\sum_jb_j^2\delta_{E_j}$, $b_j=u_j(o)u_j(x)$ the marks (the squared-mark measure). $\mathrm{Pois}_s(u)=s/[\pi(u^2+s^2)]$ is the Poisson kernel of width $s>0$ (mass one), $\mathrm{Pois}_0*\rho=\rho$.
+
+\smallskip\noindent(a) (Abel density.) One has $\mathsf a_1\mathsf a_2-\mathsf g_2^2=\eta^2\det\mathcal N_z>0$ and $\mathsf a_1\mathsf a_2+\mathsf g_1^2=\mathsf a_1\mathsf a_2-\mathsf g_2^2+\abs{g_z}^2$. Let $\mathsf y$ be Cauchy distributed with centre $-\mathsf g_1\mathsf g_2/\mathsf a_2$ and width $\sqrt{(\mathsf a_1\mathsf a_2-\mathsf g_2^2)(\mathsf a_1\mathsf a_2+\mathsf g_1^2)}/\mathsf a_2$, put $U=\mathfrak B_z+g_z^2/(\mathsf y-\ii\mathsf a_1)$ and
+\begin{equation*}
+ w_z=\E_{\mathsf y}\bigl[\rho(\re\mathfrak A_z+\mathsf y)\,(\mathrm{Pois}_{\im U}*\rho)(\re U)\bigr],\qquad0\le w_z\le M^2 .\tag{1}
+\end{equation*}
+Then the Abel site density equals
+\begin{equation*}
+ \pi\,w_z\,\frac{c_z^2}{\sqrt{c_z^2+\eta^2}}\tag{2}
+\end{equation*}
+(zero if $g_z=0$).
+
+\smallskip\noindent(b) (Static density.) For real $E\notin\operatorname{spec}\mathbf D$ with $g_E\ne0$ let $\mathsf y$ be Cauchy with centre $-g_E(\mathcal N_E)_{12}/(\mathcal N_E)_{22}$ and width $c_E\det\mathcal N_E/(\mathcal N_E)_{22}$ and $w_E=\E_{\mathsf y}[\rho(\mathfrak A_E+\mathsf y)\rho(\mathfrak B_E+g_E^2/\mathsf y)]\in[0,M^2]$ (the formula (1) with $\mathsf a_1=0$ inside $U$). The static site density equals $\pi\,w_E\,c(E)$; at the isolated zeros of $g_E$ the density is set to zero.
+
+\smallskip\noindent(c) (Pole-free formula.) With $\mathsf n_x(z)=-\mathsf q_{ox}\det(\mathbf D-z)+(\mathbf V^t\operatorname{adj}(\mathbf D-z)\mathbf V)_{12}$,
+\begin{equation*}
+ c_{E+\ii\eta}^2=\frac{\abs{\mathsf n_x(E+\ii\eta)}^2}{\det\bigl[(\mathbf D-E)^2+\mathbf V\mathbf V^t+\eta^2I\bigr]}.\tag{3}
+\end{equation*}
+
+\smallskip\noindent(d) (Suppression on the complex plane.) Let $L_i$ be the restriction of $X_z\mathcal N_z^{-1/2}$ to the two entire columns $i,i+1$ at a separating bond $(i,i+1)$; its two singular values are at most one. If for some $i$ the smaller one is at most $\ee^{-\mathcal H}$, then the conditional Abel site density is at most $\pi M^2h^2\ee^{-2\mathcal H}/\eta$.
+
+\smallskip\noindent(e) (The frozen comparison.) Replace only $(w_z,c_z)$ by $(w_E,c_E)$ in (2). In the box $\mathcal B_d$ of \nref{tp-current} (c), at fixed $W\ge2$, $h>0$ and for $d$ satisfying its finite tests, the integrated, landing-summed value of this frozen density divided by $P_{\mathrm{box}}$ equals exactly $\E_{\mathrm{mark}}\bigl[(1+(\eta/c(E_j))^2)^{-1/2}\bigr]$, and lies between
+\begin{equation*}
+ \frac{1-e_d^+}{\sqrt{1+\eta^2\ee^{66H_+}}}\qquad\text{and}\qquad e_d^-+\frac{h\,\ee^{-2H_-}}{\eta},\tag{4}
+\end{equation*}
+with $e_d^\pm$, $H_\pm$ of \nref{tp-current} (4). The true Abel density uses the two positive-width arguments (1), (2), not the frozen ones.
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the Gaussian endpoint integral.
+\step{2}{1} The identities $\mathsf a_1\mathsf a_2-\mathsf g_2^2=\eta^2\det\mathcal N_z$ and $\mathsf a_1\mathsf a_2+\mathsf g_1^2=\mathsf a_1\mathsf a_2-\mathsf g_2^2+\abs{g_z}^2$.
+\pf From $\im\mathbf G_z=\eta\mathbf G_z^*\mathbf G_z$ the imaginary part of the two-port self-energy including $zI$ is $\eta\mathcal N_z$, whose diagonal entries are $\mathsf a_1,\mathsf a_2$ and whose off-diagonal imaginary part is $\mathsf g_2$ (the symmetric matrix $\eta\mathcal N_z$ has determinant $\eta^2\det\mathcal N_z>0$). The second identity is $\mathsf g_1^2=\abs{g_z}^2-\mathsf g_2^2$.
+\step{2}{2} Elimination of the left port and integration of the landing Gaussian.
+\pf Put $\mathsf y=v_o-\re\mathfrak A_z$ ($\mathsf y$ is the report's $t'$). Then $v_o-\mathfrak A_z=\mathsf y-\ii\mathsf a_1$, and eliminating that port leaves the landing dependence $(v_x-U)^{-1}$ with $U=\mathfrak B_z+g_z^2/(\mathsf y-\ii\mathsf a_1)$. Its imaginary part times $\mathsf y^2+\mathsf a_1^2$ is the quadratic
+\[
+ \mathsf a_2\mathsf y^2+2\mathsf g_1\mathsf g_2\mathsf y+\mathsf a_2\mathsf a_1^2+\mathsf a_1(\mathsf g_1^2-\mathsf g_2^2),
+\]
+whose completion of the square is $\mathsf a_2\bigl[(\mathsf y+\mathsf g_1\mathsf g_2/\mathsf a_2)^2+(\mathsf a_1\mathsf a_2-\mathsf g_2^2)(\mathsf a_1\mathsf a_2+\mathsf g_1^2)/\mathsf a_2^2\bigr]>0$. Integrating the landing Gaussian first gives $\pi(\mathrm{Pois}_{\im U}*\rho)(\re U)/\im U$.
+\step{2}{3} Integration of the source variable and the prefactor.
+\pf Multiply by the Abel normalisation $\eta/\pi$ of \nref{q-abel} (proved from \nref{a-slab} (a)). Integrating the left variable using the quadratic of the previous step gives the mass-one Cauchy variable $\mathsf y$ of the statement times the scalar prefactor
+\[
+ \frac{\pi\eta\abs{g_z}^2}{\sqrt{(\mathsf a_1\mathsf a_2-\mathsf g_2^2)(\mathsf a_1\mathsf a_2+\mathsf g_1^2)}}=\frac{\pi c_z^2}{\sqrt{c_z^2+\eta^2}},
+\]
+by step $\langle2\rangle1$ ($\mathsf a_1\mathsf a_2-\mathsf g_2^2=\eta^2\det\mathcal N_z$ and $\mathsf a_1\mathsf a_2+\mathsf g_1^2=\eta^2\det\mathcal N_z+\abs{g_z}^2$, so the product under the root is $\eta^2\det\mathcal N_z(\eta^2\det\mathcal N_z+\abs{g_z}^2)$, and $c_z^2=\abs{g_z}^2/\det\mathcal N_z$). The remaining expectation is $w_z$ of (1); both densities inside it lie in $[0,M]$, so $0\le w_z\le M^2$. The prefactor vanishes at $g_z=0$, which gives the zero-coupling case.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove (1), (2).
+\step{1}{2} (b): the real endpoint integral.
+\pf Put $g=g_E\ne0$ and $\mathsf y=v_o-\mathfrak A_E$. At right-port (landing) value one, the left value is $g/\mathsf y$ and the landing potential must equal $\mathfrak B_E+g^2/\mathsf y$. Integrating the landing potential, using \nref{q-rate} (a), cancels $u_j(x)^2$ against the real energy Jacobian. What remains is the normalised squared root amplitude $g^2/[(\mathcal N_E)_{22}\mathsf y^2+2g(\mathcal N_E)_{12}\mathsf y+g^2(\mathcal N_E)_{11}]$. Its integral over flat $\dd\mathsf y$ is $\pi\abs g/\sqrt{\det\mathcal N_E}=\pi c(E)$, by completing the square; the normalised kernel is Cauchy with the centre and the width of (b). Its expectation of $\rho(\mathfrak A_E+\mathsf y)\rho(\mathfrak B_E+g^2/\mathsf y)$ is $w_E\in[0,M^2]$. Poles (isolated zeros of $g_E$, eigenvalues of $\mathbf D$) are handled as density exceptions. The assertion $g_E\ne0$ at a fixed energy holds almost surely by \nref{q-rate} step $\langle1\rangle1$. The calculation uses real rank-one integration directly and avoids a height-to-zero limit under an unbounded environment average.
+\step{1}{3} (c): the pole-free formula.
+\pf Since $\mathbf G_z=\operatorname{adj}(\mathbf D-z)/\det(\mathbf D-z)$, $g_z\det(\mathbf D-z)=\mathsf n_x(z)$. Multiply $\det\mathcal N_z$ by $\abs{\det(\mathbf D-z)}^2=\det\mathsf M$, $\mathsf M=(\mathbf D-E)^2+\eta^2I$, in \nref{tp-current} (1): $\det\mathcal N_z\det\mathsf M=\det(\mathsf M+\mathbf V\mathbf V^t)$ by $\det(I+AB)=\det(I+BA)$ with $A=\mathbf V^t$, $B=\mathsf M^{-1}\mathbf V$ (obtained by eliminating either diagonal block in $\bigl(\begin{smallmatrix}I&A\\-B&I\end{smallmatrix}\bigr)$). Dividing $\abs{g_z}^2\abs{\det(\mathbf D-z)}^2=\abs{\mathsf n_x(z)}^2$ by this gives (3).
+\step{1}{4} (d): suppression on the complex plane.
+\pf The lift $X_z\mathcal N_z^{-1/2}$ is an isometry, so both singular values of $L_i$ are at most one. Choose a right singular orthonormal basis of $L_i$; the alternating current in that basis has modulus at most $h\,s_1(L_i)s_2(L_i)$, and it equals $c_z$ by \nref{tp-current} (a) (conservation, basis independence). Hence $c_z\le h\ee^{-\mathcal H}$. By (2), $\pi w_zc_z^2/\sqrt{c_z^2+\eta^2}\le\pi M^2c_z^2/\eta\le\pi M^2h^2\ee^{-2\mathcal H}/\eta$. This is a pointwise bound on the complex-plane event.
+\step{1}{5} (e): the frozen comparison.
+\step{2}{1} The exact value.
+\pf Replacing $(w_z,c_z)$ by $(w_E,c_E)$ in (2) gives $\pi w_Ec_E\cdot c_E/\sqrt{c_E^2+\eta^2}$, which is the static density (b) times $(1+(\eta/c_E)^2)^{-1/2}$. Integrated over $E$ and summed over the landings, the static density gives $P_{\mathrm{box}}\Prob_{\mathrm{mark}}$ (\nref{tp-current} (3)), so the normalised sum is $\E_{\mathrm{mark}}[(1+(\eta/c(E_j))^2)^{-1/2}]$.
+\step{2}{2} The two bounds.
+\pf By \nref{tp-current} (c) on the lower-current good set ($c(E_j)\ge\ee^{-33H_+}$, exception $e_d^+$) the expectation is at least $(1-e_d^+)(1+\eta^2\ee^{66H_+})^{-1/2}$. On the upper-current good set ($c(E_j)\le h\ee^{-2H_-}$, exception $e_d^-$) one has $(1+(\eta/c)^2)^{-1/2}\le c/\eta\le h\ee^{-2H_-}/\eta$, and the exception contributes at most $e_d^-$. This gives (4).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} The sources speak of the ``exact static site density'' without defining it. The transcriber reads it as the density in energy of the conditional expectation of the squared-mark measure $\sum_jb_j^2\delta_{E_j}$: this is what the frozen identity of step $\langle2\rangle1$ (``its integrated, landing-summed value divided by $P_{\mathrm{box}}$ is exactly $\E_{\mathrm{mark}}\dots$'') and the cancellation of $u_j(x)^2$ against the Jacobian in step $\langle1\rangle2$ require. The Abel site density is read as $(\eta/\pi)\E\abs{G_{ox}(z)}^2$, the integrand of the Plancherel identity of the dictionary (``Abel average''). The reading does not strengthen the statement. Read by a referee: REVIEW\_T4 item T4, verdict correct (the static site density as the density of the squared-mark measure is what the frozen identity and the cancellation of $\abs{u_j(x)}^2$ against the rank-one derivative $dE_j/dv_x=\abs{u_j(x)}^2$ of \nref{q-rate} (a) require, and a signed-mark measure would leave a different integrand after the landing Jacobian; the Abel site density $(\eta/\pi)\E\abs{G_{ox}(z)}^2$, $z=E+\ii\eta$, is the integrated kernel of Plancherel for the one-sided function $\one_{u\ge0}\ee^{-\eta u}\langle x\vert\ee^{-\ii u\widetilde H}\vert o\rangle$ at exponential time rate $2\eta$, holding conditionally before averaging the two ports, as in the use of \nref{a-slab} (a) by \nref{q-abel}; both normalisations are correct).
+\end{remark}
+\begin{remark}
+\emph{Repair.} The final wording is that of the referee's list (REVIEW33 line 255). The report's summary writes the Abel density as $\pi w_zc_z[1+(\eta/c_z)^2]^{-1/2}$, which equals (2). The width of the Cauchy variable at positive width, the unit mass of the Poisson kernel, and the pole-free denominator $\det[(\mathbf D-E)^2+\eta^2I+\mathbf V\mathbf V^t]$ are as the referee states them (REVIEW33 lines 57--87); the suppression bound (d) with the singular values of $L_i$ and the two bounds (4) of (e) are the referee's wording of REPORT33 \S4 step $\langle1\rangle4$ and \S8 step $\langle1\rangle1$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is conditional on the off-port environment and concerns the density, not the expectation over the environment. The pointwise absorption comparison $c_z\le C\,c(E)$ is \emph{refuted} (\texttt{tp-ladder}); relating the event of (d) to the real marked range at the exponentially small plateau normalisation is open. The ``numerator can grow from zero'' in (3) while the denominator increases with the width (REVIEW33 line 87). The convention of the width is $\eta$ with time density $2\eta\ee^{-2\eta u}$; the parameter in REPORT21 (43) and \texttt{q-reduction} (1) is the exponential rate and equals $2\eta$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The checks of the header are exact finite identities (the completed square in (a), (3), the equality of the full two-potential density with the Cauchy--Poisson product on a $2\times3$ ladder, and the Gram determinant); they do not test an asymptotic assertion.
+\end{remark}

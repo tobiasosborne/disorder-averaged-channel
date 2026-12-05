@@ -12,7 +12,7 @@ that index `0` denotes the site `o`. REPORT13 section 2 lists its local notation
 
 | report symbol | node symbol | meaning | why |
 |---|---|---|---|
-| `L=\log\ell`, `C=10^{300}`, `L\ge10^{10}` | `L`, `C`, kept | logarithm of `\ell`; common error constant; onset | the report says "Patch radius is written out"; the radius `L` of `b-criteria` and `b-soft` does not occur in the nodes of prefix `m` (the patch radius is written `100(d+1)`) |
+| `L=\log\ell`, `C=10^{300}`, `L\ge10^{10}` | `L`, `C`, kept | logarithm of `\ell`; common error constant; onset | the report says "Patch radius is written out"; the radius `L` of `b-criteria` (b) and `b-soft` does not occur in the nodes of prefix `m` (the patch radius is written `100(d+1)`); each node that uses `L=\log\ell` says so in its notation sentence (audit of campaign 3, `consolidation/audit/m.md`) |
 | `Z=K_0(h^2)` | `Z` (`=Z_h`) | soft step width | dictionary name `Z_h`; the subscript is dropped inside a node of prefix `m` after saying `Z=Z_h` |
 | `p(y)=\ee^{-z(y)}/Z` | `\psi(y)=\ee^{-\varphi(y)}/Z` | the soft step density | `p_t` is the population; `\psi_h(y)` is the name of the same density in `g-path` (b) |
 | `p_m` | `\psi^{*m}` | `m`-fold convolution of `\psi` | same |
@@ -45,6 +45,7 @@ that index `0` denotes the site `o`. REPORT13 section 2 lists its local notation
 | `A`, `B` (section 5 step 6, REVIEW13 repair) | `A_0=2\cdot10^{210}L^{34}/\ell`, `B_0=\sqrt{4(d+1)10^{220}/(\ell L^{10})}+\sqrt{10N\ell^{-100}}` | the two coefficients of the inequality for `X` | `A` is the adjacency matrix; names are those of the referee's repair |
 | `B_0=\sqrt{N\beta_0}` (section 6 step 5, short window) | `B_\flat=\sqrt{N\beta_0}` | same role on the short window | clash with `B_0` above inside one section |
 | `x=h^2` (section 6 step 5) | `\zeta=h^2` | argument of the Bessel functions | `x` is a landing; `g-path` writes `\zeta=h^2` |
+| `b\le\ell` (section 4 step 1, expected number of vertices near the maximum) | `b'` | allowance in `m-geometry` (a) | `b=10^4L` is the tolerance of section 4 step 2 |
 | `r` in "`r=\ell\sqrt d\,m^{-1/4}`" (section 6 sub-step 2.2) and `r=\ell-\log(4M\ell)+\dots` (referee, section 7 step 1) | `r` | scale | kept |
 | `x=(\log\ell)^{1/1000}`, `u=x/1000` (section 7) | `x`, `u`, kept | fixed-disorder parameters | in `m-fixed` only; `x` there is not a site and `u` is not a time |
 | `\tau'=\log(h/\eta')/\ell` (section 7 step 2) | `\tau'` | Abel width parameter | kept: it is the `t`-convention of `\tau` (width `\eta=h\ee^{-\tau\ell}`, see the dictionary) |

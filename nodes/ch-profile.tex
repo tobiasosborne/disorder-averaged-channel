@@ -1,0 +1,136 @@
+\nodehead{ch-profile}{The physical moving-width profile and first-crossing quantiles on the chain at every fixed disorder}{accepted}{\nref{ch-shear}, \nref{ch-plateau}, \nref{ch-local}, \nref{ch-crossing}, \nref{u-riccati}, \nref{v-riccati}, \nref{g-marked}, \nref{l-sqrt}, \nref{v-curvature}, \nref{v-marks}}
+\units{$\sigma$-units: $E$, $\eta$ in $\sigma$-units, times $T$ in physical units with $JT=hS$, $S=\sigma T$; $h=J/\sigma>0$}
+\provenance{REPORT27 \S7 (statement, steps $\langle1\rangle4$ and $\langle1\rangle5$, displays (16) and the quantile limit), \S8 items 3 and 4; summary item 4}{REVIEW27 \S4 (paragraphs ``\S7 $\langle1\rangle4$'' and ``\S7 $\langle1\rangle5$''); summary table item 4 ``CORRECT''; accepted statement 4 (REVIEW27 \S7); second referee REVIEW27b \S(d), (e): CORRECT; supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item A6 ``CORRECT''; item A7 ``CORRECT AFTER REPAIR'', repairs applied (step $\langle1\rangle1$, $\langle2\rangle3$; step $\langle1\rangle2$, $\langle2\rangle2$ and $\langle2\rangle3$); item A10 ``CORRECT AFTER REPAIR'' (scope of (a) to (e) after A7 and A8), no replacement}{none for the limits, which are analytic; the finite-distance quadrature of REVIEW27b \S(f) is floating point without certificate and is not used (remark \emph{Finite distances})}
+\begin{statement}
+This node concerns the Gaussian nearest-neighbour chain on $\Z$, which is a different graph from the square lattice of the dictionary. Fix $h>0$ and use the objects of \nref{ch-plateau}, \nref{ch-local}, \nref{ch-shear} and \nref{v-riccati}: $\mathsf b=2Mh\Lambda(0)$, $v_h=(\log\Lambda)''(0)>0$ (\nref{v-curvature}), $s_h=2\sqrt{v_h}$, $\mathfrak Z_0$, $\mathfrak P_h=\langle\mathcal C_{\mathrm s}\mathfrak a_0,\mathfrak H\rangle_{\Upsilon_0}>0$, $c_\infty=2/(\sqrt{2\pi}\,v_h^{3/2})$, $\kappa_h$, the range CDF $F(\xi)=\sum_{j\in\Z}(1-4j^2\xi^2)\ee^{-2j^2\xi^2}$ (continuous and strictly increasing on $(0,\infty)$, \nref{l-sqrt}); $Q_d(\infty)$ the plateau, $f_d(T)=\bar Q_d(T)/Q_d(\infty)$ the ordinary fraction (\nref{u-riccati}), $Q^{\mathrm A}_d(\eta)$ the Abel average at width $\eta$ (mean time $1/(2\sigma\eta)$), $p^{\mathrm A}_n(E,\eta)$ its site density at the landing $n$ and energy $E$ (\nref{g-marked} (c)); $T_f(d)$ the first time at which $f_d$ equals $f\in(0,1)$ (\nref{ch-crossing}).
+
+\smallskip\noindent(a) (\emph{Pointwise Abel limit at moving energy.}) Let $m=n-1\to\infty$, $x\in\R$, $E=x/\sqrt m$, and $\eta=\eta_m>0$ with $\log(1/\eta_m)/\sqrt m\to2a$, $a>0$. Then
+\begin{equation*}
+ \lim_{m\to\infty}\frac{m^{3/2}\,p^{\mathrm A}_{m+1}(x/\sqrt m,\eta_m)}{\mu_{x/\sqrt m}^{\,m}}=4\pi h\,\mathfrak Z_0\,c_\infty\,\mathfrak P_h^{\,2}\,F\bigl(a/\sqrt{v_h}\bigr). \tag{1}
+\end{equation*}
+
+\smallskip\noindent(b) (\emph{The Abel fraction.}) Let $\xi>0$, $u>0$, and let $\xi_d\to\xi$, $u_d\to u$ be any sequences in $(0,\infty)$. With $\eta_d=u_d\,h\,\ee^{-\xi_ds_h\sqrt d}/2$,
+\begin{equation*}
+ \frac{Q^{\mathrm A}_d(\eta_d)}{Q_d(\infty)}\ \longrightarrow\ F(\xi)\qquad(d\to\infty). \tag{2}
+\end{equation*}
+In particular (2) holds for every $u>0$ at fixed $\xi>0$.
+
+\smallskip\noindent(c) (\emph{The ordinary fraction.}) For every sequence $\xi_d\to\xi>0$, $f_d\bigl(\ee^{\xi_ds_h\sqrt d}/J\bigr)\to F(\xi)$. Consequently $\sup_{\xi\in[\xi_1,\xi_2]}\bigl|f_d(\ee^{\xi s_h\sqrt d}/J)-F(\xi)\bigr|\to0$ for every $0<\xi_1<\xi_2<\infty$: the convergence is locally uniform in $\xi>0$.
+
+\smallskip\noindent(d) (\emph{First-crossing quantiles.}) For every compact $I\subset(0,1)$,
+\begin{equation*}
+ \sup_{f\in I}\Bigl|\frac{\log(JT_f(d))}{s_h\sqrt d}-F^{-1}(f)\Bigr|\ \longrightarrow\ 0 . \tag{3}
+\end{equation*}
+
+\smallskip\noindent(e) (\emph{Uniformities; what is not proved.}) The limits are for $d\to\infty$ at one fixed $h>0$. (c) is locally uniform in $\xi>0$, (d) is uniform on compact subsets of $(0,1)$ in $f$, and there is no uniformity in $h$. No finite-distance error bound is proved for (1) to (3) or for the profile; no statement is made for a strip of width $W\ge2$ or for the square lattice.
+\end{statement}
+\begin{proof}
+\step{1}{1} The pointwise limit (1).
+\pf Fix $\delta'$ with $0<\delta'<a$ and $\epsilon'\in(0,1/10)$. Split the paths of the integral (2) of \nref{ch-shear} by the radial range into three classes: $\operatorname{rg}_m\le(a-\delta')\sqrt m$ (shallow), $\operatorname{rg}_m\ge(a+\delta')\sqrt m$ (deep), and the intervening band.
+\step{2}{1} Shallow class.
+\pf Here $\Delta=1000\,\eta\,\mathsf P_\ast^{10}\ee^{2\operatorname{rg}_m}\le\mathrm{poly}(m)\,\ee^{-2a\sqrt m(1+o(1))+2(a-\delta')\sqrt m}\to0$ uniformly, since $\mathsf P_\ast$ is a power of $m$ and $\log(1/\eta_m)=2a\sqrt m(1+o(1))$. By \nref{ch-shear} (c), (5) the multiplier $\mathfrak B_z$ differs from the static $\mathfrak B_0$ by at most $100M^2W_m(\epsilon'+\sqrt\Delta)$ off the exceptional events of \nref{ch-shear} (b), whose cost is $C_5n^{-11}$ and, with the two bad-lead conditions of \nref{ch-shear} (c), is $o(m^{-3/2})$ in the units of (1) (\nref{ch-shear} step $\langle1\rangle4$, $\langle2\rangle4$ end). Hence after scaling by $m^{3/2}/\mu_E^m$ the shallow contribution to the Abel density differs from the corresponding static contribution (range cut $\le(a-\delta')\sqrt m$) by at most a constant times $\epsilon'$ in the limit superior; sending $\epsilon'\downarrow0$ removes it.
+\step{2}{2} Deep class.
+\pf By \nref{ch-shear} (d) with $\mathcal H_\ast=(a+\delta')\sqrt m$, the stochastic mass is at most a power of $m$ times $\eta_m^{-1}\ee^{-2(a+\delta')\sqrt m}=\ee^{-2\delta'\sqrt m+o(\sqrt m)}$, and with the multiplier $2M^2\mathfrak G_{\mathrm r}$ and the discarded costs ($3M^2\mathfrak G_{\mathrm r}n^{-5}$ and $C_5n^{-11}$) of \nref{ch-shear}, the deep contribution is $o(\mu_E^mm^{-3/2})$ for every fixed $\delta'>0$, including all discarded angular and coefficient costs. (Here the discarded costs $n^{-5}$, $n^{-11}$ before the factor $\pi h\mu_E^m$ are polynomially small; the relation to $m^{-3/2}$ is that of \nref{ch-shear} step $\langle1\rangle5$ and the statement (d) there.)
+\step{2}{3} Band.
+\pf Let $\mathsf X_m$ be the intervening band. Its Abel contribution is
+at most $2\pi hM^2\mu_E^m\mathcal O_m(\mathsf X_m)$ by the
+common multiplier bound. Writing $f_E=\mathfrak t/(g_E\circ\mathcal C_{\mathrm s})$
+and $\widetilde f_E=\mathfrak t/g_E$, integration over the common height
+gives
+$\mathcal O_m(X)=2\mathfrak Z_E
+\langle f_E,(\mathcal Q_E^m;X)\widetilde f_E\rangle_{\Upsilon_E}$.
+Apply \nref{ch-local}\,(d), (e) to these uniformly $\mathfrak t$-dominated
+tests at $E=x/\sqrt m$. Their ratios to $\mathfrak t$ converge uniformly.
+The scaled upper comparison has limit
+\[
+ 4\pi h M^2\mathfrak Z_0c_\infty
+ \langle f_0,\mathfrak H\rangle_{\Upsilon_0}^{\,2}
+ \left[F\!\left(\frac{a+\delta'}{\sqrt{v_h}}\right)
+       -F\!\left(\frac{a-\delta'}{\sqrt{v_h}}\right)\right].
+\]
+Here reversal identifies the two pairings, and continuity of $F$
+allows either choice of endpoint inclusion. The displayed quantity
+tends to zero as $\delta'\downarrow0$.
+\step{2}{4} The static contribution.
+\pf The same static calculation (\nref{ch-local} (d), (e) with the range cut at $r_m=(a-\delta')\sqrt m$, i.e.\ the barrier $-r_m$, and the energy $x/\sqrt m$ fixed, \nref{ch-plateau} step $\langle1\rangle5$) gives the limit of $m^{3/2}\mu_E^{-m}\times$ (static density with range cut) equal to $4\pi h\,\mathfrak Z_0\,c_\infty\mathfrak P_h^2\,F((a-\delta')/\sqrt{v_h})$. Sending $\delta'\downarrow0$ in the three classes and using continuity of $F$ proves (1).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$. The hypotheses are exactly $\log(1/\eta_m)/\sqrt m\to2a>0$; no sequence of widths is excluded.
+\step{1}{2} The Abel fraction (2).
+\step{2}{1} The widths.
+\pf At $\eta_d=u_dh\ee^{-\xi_ds_h\sqrt d}/2$, $\log(1/\eta_d)=\xi_ds_h\sqrt d+\log(2/(u_dh))$; so for every fixed excess landing $j=n-d$, $m=d+j-1$, and $\log(1/\eta_d)/\sqrt m\to\xi s_h=2\xi\sqrt{v_h}$, that is $a=\xi\sqrt{v_h}$ and $a/\sqrt{v_h}=\xi$. The conversion from time to width adds only $\log(2/(u_dh))=O(1)$ at fixed $h$.
+\step{2}{2} Energy and landing integration.
+\pf Use the all-width angular upper bound of \nref{ch-crossing}\,(c)
+on the entire band $\abs E\le\mathsf K$:
+$p_n^{\rm A}(E,\eta)\le V\mu_E^m n^{-3/2}$.
+Only the pointwise calculation (1) requires $\abs E\le1$ eventually.
+At $E=x/\sqrt m$,
+$m^{3/2}p_n^{\rm A}(x/\sqrt m,\eta_d)/\mathsf b^m\le V\ee^{-c_Ex^2}$;
+extend the compact-band integrand by zero outside its $x$-interval.
+At each fixed $j=n-d$, use (1), the energy saddle of
+\nref{ch-plateau}\,(a), and $\dd E=\dd x/\sqrt m$.
+In units $\mathsf b^m m^{-2}$ the energy integral tends to
+$(1-\mathsf b)\mathfrak c_h F(\xi)$.
+In units $\mathsf b^{d-1}d^{-2}$ the compact integral for every
+$j\ge0$ is bounded by $4V\sqrt{\pi/c_E}\,\mathsf b^j$ for $d\ge2$
+and $m\ge2\mathsf D$. Dominated convergence in $x$ and then in $j$
+therefore gives the total compact coefficient $\mathfrak c_h F(\xi)$.
+\step{2}{3} The tails.
+\pf On $\mathsf K<\abs E\le d$ the total cost is at most $4\pi hM^2d(\gamma_\flat/2)^{d-3}/(1-\gamma_\flat/2)$ (\nref{ch-crossing}, compact-tail comparison); on $\abs E>d$ at most $2d(C_\ast/\sqrt d)^{2d}/(\pi\eta_d)$ by the resolvent expansion through order $d-1$ (\nref{v-marks}, constant $C_\ast$ there). By \nref{ch-crossing}\,(c) at $E=0$,
+$\gamma_\flat/2\le\mathsf b/4$. The intermediate band is therefore
+$o(\mathsf b^{d-1}d^{-2})$. The same holds for the high-energy Abel term:
+its logarithm in those units is $-d\log d+O_h(d)+O(\sqrt d)$
+when $\log(1/\eta_d)=O(\sqrt d)$.
+\step{2}{4} Conclusion.
+\pf Dividing by $Q_d(\infty)\sim\mathfrak c_h\mathsf b^{d-1}d^{-2}$ (\nref{ch-plateau} (d)) and using $I_d(\eta)=Q^{\mathrm A}_d(\eta)$ and $\lim_{\eta\downarrow0}I_d(\eta)=Q_d(\infty)$ (\nref{v-riccati} (a), (b)) gives (2) along $(\xi_d,u_d)\to(\xi,u)$; the proof used only the width condition of step $\langle2\rangle1$, which allows any such sequences.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$. This is the estimate (3) of \nref{u-riccati} (c) (and (3) of \nref{v-riccati} (c)), now proved.
+\step{1}{3} The ordinary fraction (c).
+\pf Let $\xi_d\to\xi>0$. By step $\langle1\rangle2$, for every $u>0$ the hypothesis (3) of \nref{u-riccati} (c) holds at the diverging scale $\ell_d=\xi_ds_h\sqrt d$, with the same arbitrary multiplier $u$ and the limit $\mathfrak d=F(\xi)$. The argument of \nref{u-riccati} (c) (Laplace transform of $Q_d(T_dx)\dd x/Q_d(\infty)$ tending to $F(\xi)/u$; push-forward by $y=\ee^{-x}$ with the weight $\ee^{-x}$; convergence of all moments $F(\xi)/(k+1)$; weak convergence to $F(\xi)\dd y$; the bounded test $\one_{[\ee^{-1},1]}(y)/y$ with one jump of limiting measure zero) applies with $T_d=\ee^{\ell_d}/J$ and gives $f_d(\ee^{\xi_ds_h\sqrt d}/J)\to F(\xi)$. Local uniformity: if it failed on $[\xi_1,\xi_2]$ there would be $\epsilon>0$ and $\xi_d\in[\xi_1,\xi_2]$ along a subsequence with $\abs{f_d-F(\xi_d)}\ge\epsilon$; passing to a further subsequence $\xi_d\to\xi_\ast\in[\xi_1,\xi_2]$, the sequential limit and the continuity of $F$ give $f_d\to F(\xi_\ast)$ and $F(\xi_d)\to F(\xi_\ast)$, a contradiction.
+\step{1}{4} Quantiles (d).
+\step{2}{1} Compact confinement of scaled first times.
+\pf Let $I\subset(0,1)$ be compact and $\epsilon=\min(\inf I,1-\sup I)/(100\ee)$. The explicit early and late inequalities of \nref{ch-crossing} (a) with this $\epsilon$ confine all scaled first times $\log(JT_f(d))/(s_h\sqrt d)$, $f\in I$, to one compact subinterval of $(0,\infty)$ for $d\ge d_0$ (the early estimate also handles a possible earlier transient crossing).
+\step{2}{2} Subsequences.
+\pf Suppose (3) failed: there are $\epsilon_1>0$, $f_d\in I$ and (along a subsequence) $\bigl|\log(JT_{f_d}(d))/(s_h\sqrt d)-F^{-1}(f_d)\bigr|\ge\epsilon_1$. Take a further subsequence on which $f_d\to f_\ast\in I$ and the scaled first time $\xi_d=\log(JT_{f_d}(d))/(s_h\sqrt d)\to\xi_\ast\in(0,\infty)$. At the first time the fraction is exactly $f_d$ by continuity of $T\mapsto f_d(T)$, so $f_d(\ee^{\xi_ds_h\sqrt d}/J)=f_d$; by (c), $f_d(\ee^{\xi_ds_h\sqrt d}/J)\to F(\xi_\ast)$. Thus $F(\xi_\ast)=f_\ast$.
+\step{2}{3} Strict monotonicity of $F$.
+\pf $F$ is continuous (the series of REPORT27 \S6, the formula of \nref{l-sqrt} step $\langle1\rangle4$) and strictly increasing on $(0,\infty)$: a Brownian bridge has positive probability in a uniform tube about a piecewise linear bridge of any prescribed positive range, so every open range interval has positive probability. (Prescribe finitely many partition values in small intervals, which has positive Gaussian density, and keep each intervening bridge in a tube of positive width, which has positive probability by the Dirichlet interval heat kernel.) Hence $\xi_\ast=F^{-1}(f_\ast)$, and also $F^{-1}(f_d)\to F^{-1}(f_\ast)$ by continuity of $F^{-1}$, contradicting the failure assumption. This proves (3).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$. This holds even if the fraction crosses $f$ again later: the first time is the one used.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle1$; (b) is step $\langle1\rangle2$; (c) is step $\langle1\rangle3$; (d) is step $\langle1\rangle4$; (e) records scope.
+\end{proof}
+\begin{remark}
+\emph{Reading.} The form of the hypothesis of \nref{u-riccati} (c) and of \nref{v-riccati} (c) was compared with what is proved here. \nref{u-riccati} (c) is stated at fixed $\xi>0$, with $T_d=\ee^{\xi s_h\sqrt d}/J$ and the limit (3) \emph{at every $u>0$}; its Scope remark and the parenthesis in (c) state that any diverging scale may replace $\xi s_h\sqrt d$ in (3) and in $T_d$, and its proof (step $\langle1\rangle4$ to $\langle1\rangle5$) uses the scale only through $\eta_u=uh\ee^{-\ell}/2$ and $2\sigma\eta_u=u/T_d$. The use in step $\langle1\rangle3$ is the diverging scale $\ell_d=\xi_ds_h\sqrt d$ and $T_d=\ee^{\ell_d}/J$, which is that reading; the transcriber's reading (the statement of \nref{u-riccati} (c) does not itself list sequences $\xi_d\to\xi$). \nref{v-riccati} (c) states only fixed $\xi$ and is used here only through (a) and (b) of that node ($I_d(\eta)=Q^{\mathrm A}_d(\eta)$ and the denominator), not through its (c); (2) is exactly the limit (3) of both nodes, proved for every $u>0$ along the same sequence of reference times, which is the hypothesis the two nodes require. There is no mismatch of form between what step $\langle1\rangle2$ proves and what the conditional implication needs, except for the use of a diverging scale $\xi_ds_h\sqrt d$ in place of the fixed $\xi s_h\sqrt d$, noted above. The supplemental referee report REVIEW\_T3, item A6, examined the passage from the Abel fractions to the ordinary averages along sequences $\xi_d\to\xi>0$ (step $\langle1\rangle3$, the use of the diverging scale $\ell_d$ and of the argument of \nref{u-riccati} (c)) and found it correct; its argument is recorded there.
+\end{remark}
+\begin{remark}
+\emph{Relation to the conjectures.} \nref{u-profile} and \nref{v-profile} record the same limit (2), at fixed $\xi,u$, as the conjecture that was open before this node; it is now proved for the Gaussian line at every fixed $h>0$ by (b), and those nodes keep their status. Nothing in the proof of this node uses them.
+\end{remark}
+\begin{remark}
+\emph{Referee's argument.} (i) The statement of (b) along $(\xi_d,u_d)\to(\xi,u)\in(0,\infty)^2$ (REVIEW27 \S4 $\langle1\rangle4$, ``the proof also gives this along''), and the identification $a=\xi s_h/2=\xi\sqrt{v_h}$ with the factor $2$ coming from the two exponents $\eta\ee^{2\operatorname{rg}_m}$ and $\eta^{-1}\ee^{-2\mathcal H_\ast}$. (ii) The quantile argument on compact sets of fractions with the common error budget $\epsilon=\min(\inf I,1-\sup I)/(100\ee)$, the subsequence argument of step $\langle2\rangle2$ and the statement that the limit is unique even if the fraction crosses $f$ again (REVIEW27 \S4 $\langle1\rangle5$ second paragraph; REVIEW27b \S(e)). (iii) The strict monotonicity of $F$ and the tube argument of step $\langle2\rangle3$ are in the report (REPORT27 \S7 step $\langle1\rangle5$, last paragraph) and are repeated by the referee (REVIEW27 \S4 $\langle1\rangle5$); \nref{l-sqrt} gives the formula for $F$, not its strict monotonicity. (iv) The local uniformity in $\xi$ of (c) by compactness (REVIEW27 \S4 $\langle1\rangle5$; REVIEW27b \S(e), ``Compactness of any closed subinterval of positive $\xi$ gives local uniformity'').
+\end{remark}
+\begin{remark}
+\emph{Comparison with the strong-disorder window; the scale.} \nref{u-strong} gives, in the joint window ($h\le\exp[-\exp(10000)]$, $d\le\ell^{1/1000}$, $\ell=\log(1/h)$), the fraction $F(\sqrt3\,\xi/2)$ when $\log(JT)/(\ell\sqrt d)\to\xi$. By \nref{v-curvature}, $s_h/\ell\to2/\sqrt3$ as $h\downarrow0$, so changing scales at fixed $h$ and then letting $h\downarrow0$ in the argument of the limiting CDF gives $\xi\ell/s_h\to\sqrt3\,\xi/2$: the same rescaling of $F$. This is a comparison of the two ordered limits (REVIEW27b \S(f)); it asserts no uniform approximation in the two parameters, and the present statement has no uniformity in $h$.
+\end{remark}
+\begin{remark}
+\emph{Finite distances (second referee's computation; floating point, no certificate).} (REVIEW27b \S(f); a different prediction from the static table of \nref{ch-plateau}, remark \emph{Check}; nothing in the statement or proof depends on it.) At $h=1000/2309$, with $s_h=1.308637871050$ (the independent curvature check of REVIEW20) and widths $(h/2)e^{-\xi s_h\sqrt d}$ for $\xi=.8$ and $\xi=1.22348801972478$ (the median case, $F(\xi)=.5$), $d=12,24,48$, the exact positive Riccati representation of \nref{v-riccati} was propagated (energy-integrated, both stationary half-line leads), in IEEE binary64, with a reviewer-designed energy partition (Gauss--Legendre panels ending at $0,2/\sqrt d,6/\sqrt d,4,12,64,200$; three and five nodes per panel; Riccati meshes three and five). The coarse (mesh three) values, with the corrected (zero-split) zero-width grid, are:
+\begin{center}\begin{tabular}{p{0.8cm}p{1.9cm}p{1.9cm}p{1.9cm}p{1.2cm}p{1.2cm}}
+$d$ & Abel num.\ $\xi=.8$ & Abel num.\ median & split-grid plateau & fraction $\xi=.8$ & fraction median\\\hline
+12 & $1.40273\cdot10^{-3}$ & $2.41075\cdot10^{-3}$ & $2.93939\cdot10^{-3}$ & .47722 & .82016\\
+24 & $3.09093\cdot10^{-5}$ & $6.65508\cdot10^{-5}$ & $8.33691\cdot10^{-5}$ & .37075 & .79827\\
+48 & $4.31472\cdot10^{-8}$ & $1.22212\cdot10^{-7}$ & $1.58726\cdot10^{-7}$ & .27183 & .76996\\
+$F(\xi)$ & & & & .02165 & .50000\\
+\end{tabular}\end{center}
+The split-grid mesh-five fractions at $d=12,24$ are $(0.48801,0.83030)$ and $(0.38331,0.81367)$; the uncorrected mesh-five fractions were $(.48736,.82920)$ and $(.36385,.77235)$. Mesh five changes the positive-width numerators by $0.3\%$ and $1.3\%$ at $d=12$, and $2.1\%$ and $3.4\%$ at $d=24$, relative to mesh three. A narrow central band ($\abs E\le10^{-3}$, midpoint, mesh five) at $d=48$ gave fractions $.30560$ and $.80498$.
+
+\emph{Caveats, as the second referee states them.} (i) The original zero-width evaluator assigned the central $x=0$ representative a positive bin mass, producing $0/0$ and an artificial state; at $d=48$ the uncorrected coarse fractions were $.01246$ and $.03529$. After offsetting the grid so that the central cell is split at zero, the coarse plateau at $d=48$ falls from $3.46317\cdot10^{-6}$ to $1.58726\cdot10^{-7}$ (a factor $21.82$), and the median ratio rises by the same factor. This is a finite-distance numerical failure of the original quadrature setting and does not falsify the analytical law. (ii) Even after the correction the two ratios at $d=48$ exceed $F(\xi)$ by about $.25$ and $.27$; they fall by about $.21$ and $.05$ from $d=12$ to $d=48$. The computations leave appreciable finite-distance effects and discretisation uncertainty; none is a numerical contradiction stable under the grid correction, and the observed approach falls far short of a quantitative validation of the limit. (iii) The corrected zero-width integration uses $[-4,4]$; the omitted panels of the original denominator are negligible in both diagnostic meshes at $d=48$, which checks sensitivity to the sampled panels; a relative error bound for the cutoff is unavailable. For the uncorrected $[-200,200]$ calculation the omitted true Abel energy tail is bounded by $400(C_\ast\sqrt d/200)^{2d}/(\pi\eta)$. Discretisation, coordinate caps and finite lead-iteration errors have no relative certificate. The numbers are not a result and not a certificate; they are evidence of the kind \emph{numerics} of the project's statuses.
+
+\emph{Scripts and commands} (REVIEW27b \S(f); run from the project root with one BLAS thread): the driver \texttt{theory/large\_t/review27b\_scratch/check\_profile.py}, the split-grid evaluator \texttt{riccati\_split.py}, and the outputs \texttt{transfer-coarse.txt}, \texttt{transfer-fine.txt}, \texttt{plateau-split-3.txt}, \texttt{plateau-split-5.txt}, \texttt{tail-diagnostic.txt}, \texttt{near-zero-48.txt} in the same directory; with \texttt{OPENBLAS\_NUM\_THREADS=1 OMP\_NUM\_THREADS=1 PYTHONDONTWRITEBYTECODE=1} and \texttt{nice -n 10}: \texttt{check\_profile.py --brownian}; \texttt{--mesh 3 --order 3 --d 12 24 48}; \texttt{--mesh 5 --order 5 --d 12 24}; \texttt{--split-zero --energy-cap 4 --mesh 3 --order 3 --xi}; \texttt{--split-zero --energy-cap 4 --mesh 5 --order 5 --d 12 24 --xi}; \texttt{--split-zero --energy-cap .001 --d 48 --mesh 5 --order 1}; \texttt{--mesh 3 --order 3 --d 48 --trace-energy --xi}; \texttt{--mesh 5 --order 5 --d 48 --trace-energy --xi}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The profile and the quantile limits are for the Gaussian chain on $\Z$ at one fixed $h>0$; they have no rate, no uniformity in $h$, and no finite-distance error bound. For a strip of fixed open width $W\ge2$ the existence of a positive plateau rate and an $O_{W,h,f}(\sqrt{d\log(d+1)})$ upper bound for the first log crossing are certified elsewhere; its matching lower exponent is open, and the scalar determinant cofactor, the boundary pairings of \nref{ch-plateau} and the one-dimensional free shear of \nref{ch-shear} use a two-component transfer, so this argument gives no sharp prefactor or range profile for wider strips or the square (REPORT27 \S9; see \nref{u-obstruction}).
+\end{remark}
+\begin{remark}
+\emph{Letters local to this node.} $a>0$ (the scaled depth, $\log(1/\eta_m)/\sqrt m\to2a$; not the barrier of \nref{ch-local}), $x$ (scaled energy), $\xi,\xi_d,\xi_1,\xi_2,\xi_\ast$ (scaled log times), $u,u_d$ (width multipliers; $\mathsf u$ is the displacement), $\eta_m,\eta_d$, $\delta'$, $\epsilon'$, $\epsilon_1$, $I$ (a compact set of fractions), $f_\ast$, $\ell_d=\xi_ds_h\sqrt d$ (the diverging scale), $j=n-d$.
+\end{remark}
+\begin{remark}
+\emph{Supplemental referee report REVIEW\_T3.} Item A7 (``CORRECT AFTER REPAIR'') replaced the proofs of steps $\langle1\rangle1$, $\langle2\rangle3$ (band) and $\langle1\rangle2$, $\langle2\rangle2$ (energy and landing integration) and the final comparison sentence of step $\langle1\rangle2$, $\langle2\rangle3$ (tails; the printed tail bounds are kept) by the referee's blocks; the referee's remark on the name $b_h=\langle\mathfrak t/(g\circ\mathcal C_{\mathrm s}),\mathfrak H\rangle_{\Upsilon_0}$ (a local name for the bare boundary pairing, in the referee's discussion only, distinct from $\mathfrak P_h$ with $0<\mathfrak P_h<Mb_h$) does not enter the node text. In the replaced blocks the node's notation is $\mathcal C_{\mathrm s}$ for the referee's $\mathcal C_{\rm s}$. Item A10 (``CORRECT AFTER REPAIR'', no replacement of its own) confirms the scope of parts (a) to (e) after the repairs A7 here and A8 in \nref{ch-shear}: (a) is REPORT27 (16) with the arbitrary log-width sequence of its proof, (b) needs only $\log(2/(u_dh))=O(1)$ in the log width, (c) follows along every sequence $\xi_d\to\xi>0$ by A6, (d) follows from the compactness argument of step $\langle1\rangle4$ with $\epsilon=\min(\min I,1-\max I)/(100\ee)$ and continuity of $F$, and (e) states the actual order of limits; ``there is no excess claim in (a)--(e) after A7--A8''. The referee's ``Downstream'' for A7: ``The repair gives the same pointwise and energy-integrated limits (1) and (2) of \texttt{ch-profile}. The bare coefficient only multiplies an error sent to zero. The geometric landing factor is essential to the normalization in (2).''
+\end{remark}

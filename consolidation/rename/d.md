@@ -48,6 +48,8 @@ atomic plateau `\Psi` of section 3; the node `d-structure` introduces both (`\Ph
 | `p=(\sqrt\pi/2)h` | `p` | leading plateau weight | kept; the dictionary's `p_t` carries a subscript |
 | `r(a,h)` (display (12)) | `r(a,h)` | explicit error function | kept; `r_\pm` of the dictionary carry a sign subscript; `r` is also the ratio `u(x)/u(o)` of the dictionary, the node says which |
 | `r` in (14a) | `r` | gap threshold | kept; report says it is independent of `r(a,h)` |
+| `r=e^{-\theta/4}` (step 5.6, summability of `e_y`) and `r=e^{-\theta/2}` (step 3.9, the moment `m_2`) | `\varsigma` | geometric ratio | `r` is the gap threshold in `d-windows` and a site in `d-structure` step 1.2; added in the audit (`consolidation/audit/d.md`) |
+| `r` (site of maximal modulus, `d-four-site` steps 1.2, 1.3; integration variable, the ratio `u_x/u_0` of `s-distance`, steps 1.5, 1.6) | `r` | centre site; ratio | kept as in the report; the two uses are in different steps and each is defined where it occurs (left, see the audit) |
 | `w=\operatorname{erfc}(a/h)` | `w` | complementary error function | kept |
 | `S_0=\{0,\pm e_1,\pm e_2\}` | `\mathcal S_0` | the five sites of the star | `S_e` is an edge map; calligraphic avoids clash |
 | `L_1=\ii[A,\cdot]` (section 8) | `L_1` | generator of the free hopping | kept (report says it is not `L_a` at `a=1`) |

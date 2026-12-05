@@ -87,7 +87,7 @@ def free_density(R, t, dim):
     return b[:, None, None] * b[None, :, None] * b[None, None, :]
 
 
-def frame_axes(ax, half, major=16, minor=4, labels=True, size=11, lw=1.0):
+def frame_axes(ax, half, major=16, minor=4, labels=True, size=13, lw=1.0):
     """Neatline with lattice ticks, in the manner of an atlas sheet."""
     ax.set_xlim(-half - .5, half + .5); ax.set_ylim(-half - .5, half + .5)
     ax.set_aspect('equal')

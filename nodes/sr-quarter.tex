@@ -1,0 +1,136 @@
+\nodehead{sr-quarter}{Spatial rate of the worst finite-graph quarter moment and its bounds for the plateau rate}{accepted}{\nref{b-inputs}, \nref{s-remainder}, \nref{sr-window}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; $I=[-2,2]$ in $\sigma$-units}
+\provenance{REPORT28 \S6, displays (9) to (14), steps $\langle1\rangle1$ to $\langle1\rangle7$; summary item 5}{REVIEW28 \S4 (``\S6 $\langle1\rangle1$--$2$'' to ``\S6 $\langle1\rangle7$--$8$''), verdict table item 6: ``CORRECT. The worst finite-domain quarter moment has a lower semicontinuous rate, and (13) is an attained minimum. The comparison to $r_-$ uses the smaller $h$ range $\ell\ge10^7$. Formula (14) holds''; accepted statement 6 (REVIEW28 \S7); supplemental referee report \texttt{theory/large\_t/REVIEW\_T3.md}: item B1 ``CORRECT AFTER REPAIR'', repair applied (step $\langle1\rangle1$, $\langle2\rangle1$)}{closed forms: the constants $C_1,z_1,A_0,B_0,K_1,D_0$; the Neumann series with row sums at most $4/5$; $\sum_{j\ge1}2^{-j/2}<3$ and $1/(1-2^{-1/2})$ in the binary assembly; no sampling}
+\begin{statement}
+Let $0<h<1/64$, $M=1/\sqrt{2\pi}$, $\rho$ the standard Gaussian density, $s'=1/4$, $E\in\R$ (in $\sigma$-units). For a finite deterministic induced subgraph $\Omega\subset\Z^2$ (open boundary, independent standard Gaussian potentials) and $a,b\in\Omega$ write $G^\Omega(E)=(\widetilde H_\Omega-E)^{-1}$ (almost surely defined), $\abs{a-b}_1$ for the $\ell^1$ distance, and for integers $n\ge1$
+\begin{equation*}
+ F_n(E)=\sup_{\Omega,\,a,\,b:\ b_1-a_1=n}\ \E\abs{G^\Omega_{ab}(E)}^{s'}, \tag{1}
+\end{equation*}
+the supremum over all finite deterministic induced graphs $\Omega$ and all sites $a,b\in\Omega$ with horizontal separation $n$, with no restriction on transverse separation, shape or size. (The graph and the points are chosen outside the expectation; the supremum over domains is part of the definition and allows arbitrary depletion at a cut.) $F_n$ is \emph{not} a plateau or an infinite-volume resolvent.
+
+For a band $\abs E\le K$, $K>0$, put $z_0=8\sqrt h<1$, $z_1=\sqrt{z_0}$, $C_1=(2/(1-z_0))^{1/2}$, $p_*=hM\ee^{-(K+6h)^2/2}$, $A_0=p_*^2(6h)^{-s'}$, $B_0=6^{s'}p_*^{-2}$, $a_0=-\log z_1$, $b_0=\log^+\bigl(2C_1/[(1-z_1)A_0]\bigr)$, $K_1=4+2(\log B_0+b_0)/a_0$.
+
+\textbf{(a) (Bounds.)} For $\abs E\le K$ and every $n\ge1$,
+\begin{equation*}
+ A_0B_0^{-n}\ \le\ F_n(E)\ \le\ C_1z_1^{\,n}. \tag{2}
+\end{equation*}
+\textbf{(b) (Upper product bound.)} For $\abs E\le K$ and integers $i,j\ge1$,
+\begin{equation*}
+ F_{i+j+2}(E)\ \le\ 6h^{2s'}K_1^2\,(i+1)(j+1)\,F_i(E)\,F_j(E). \tag{3}
+\end{equation*}
+\textbf{(c) (The rate.)} At every real $E$ the limit $\gamma(E)=\lim_{n\to\infty}-n^{-1}\log F_n(E)$ exists, and $-\log z_1\le\gamma(E)\le\log B_0$ for $\abs E\le K$ (the constants $A_0,B_0$ of any $K\ge\abs E$ may be used). With $\mathcal A_v=\log F_{v-2}$ ($v\ge3$), $D_0=2+\log^+(6h^{2s'}K_1^2)$ and $c_k(E)=\mathcal A_k(E)/k+3D_0/\sqrt k$ one has $\gamma(E)=\sup_{k\ge3}[-c_k(E)]$ on the band. The function $\gamma$ is lower semicontinuous. For every nonempty compact $J\subset\R$
+\begin{equation*}
+ \lim_{n\to\infty}-\frac1n\log\max_{E\in J}F_n(E)\ =\ \min_{E\in J}\gamma(E), \tag{4}
+\end{equation*}
+the minimum being attained.
+
+In (d) and (e) let moreover $\ell=\log(1/h)\ge10^7$; use $I=[-2,2]$, $q_n$, $q^\infty_n$, $Q_n=Q_n(\infty)$ and $r_\pm$ (the lower and upper limits of $-n^{-1}\log Q_n$) of \nref{sr-window}, $N=(2n^2+1)^2$.
+
+\textbf{(d) (Bridge to the plateau.)} For every $n\ge2$ and $E\in I$, $q_n(E)\le4Mh^{s'}N\sup_{j\ge n-1}F_j(E)$. Consequently
+\begin{equation*}
+ r_-\ \ge\ \min_{E\in I}\gamma(E)\ >0 .
+\end{equation*}
+\textbf{(e) (Marked envelopes with moving energy.)} Let $f_n=q_n$ or $q^\infty_n$, $a_n(E)=-n^{-1}\log f_n(E)$ on $I$ ($+\infty$ at zeros), $m(J',n)=\inf_{u\in J'}a_n(u)$, and for an infinite $\mathcal N\subset\mathbb N$
+\[
+ l_{\mathcal N}(E)=\lim_{\epsilon\downarrow0}\ \liminf_{n\in\mathcal N,\,n\to\infty}\ m\bigl(I\cap(E-\epsilon,E+\epsilon),n\bigr).
+\]
+Then the minimum over $I$ of each $l_{\mathcal N}$ is attained and
+\begin{equation*}
+ r_-=\min_{E\in I}l_{\mathbb N}(E),\qquad
+ r_+=\sup_{\mathcal N}\ \min_{E\in I}l_{\mathcal N}(E)\ \le\ \inf_{E\in I}\limsup_{n\to\infty}a_n(E). \tag{5}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the band bounds.
+\step{2}{1} Upper bound.
+\pf By the real depleted expansion of \nref{b-inputs}\,(a),
+a path $\gamma=(x_0,\dots,x_k)$ contributes the product of $h^k$
+and the $k+1$ diagonal resolvent factors after deleting earlier
+vertices, up to sign. Condition on all potentials off $\gamma$.
+The depleted inverses exist for almost every such conditioning
+and almost surely in the remaining Gaussians, since the finite
+principal determinants are nonzero polynomials. Integrate in the
+order $x_0,\ldots,x_k$: the factor at $x_i$ is
+$(v_{x_i}-b_i)^{-1}$ with a real shift fixed by the other remaining
+potentials, and all later factors are independent of $v_{x_i}$.
+The layer-cake argument of \nref{s-remainder}, step
+$\langle2\rangle1$ of step $\langle1\rangle1$, gives
+$\E\abs{v-b_i}^{-s}\le c_s=\E\abs v^{-s}$ because every centered
+interval maximises Gaussian mass among intervals of its length.
+Thus the conditional expected $s$-power of this path term is at
+most $h^{sk}c_s^{k+1}$. In particular
+$c_{1/2}=2^{-1/4}\operatorname{Gam}(1/4)/\sqrt{\pi}
+\le1+2M\int_0^1(t^{-1/2}-1)\dd t=1+2M<2$.
+Subadditivity and at most $4^k$ paths of length $k$ give
+\[
+ \E\abs{G^\Omega_{ab}(E)}^{1/2}
+ \le2\sum_{k\ge\abs{a-b}_1}(8\sqrt h)^k
+ = C_1^2 z_0^{\abs{a-b}_1}.
+\]
+Jensen gives $\E\abs{G^\Omega_{ab}(E)}^{1/4}
+\le C_1 z_1^{\abs{a-b}_1}\le C_1 z_1^n$.
+\step{2}{2} Lower bound.
+\pf Take the open rectangle of height two and $n+1$ columns and its two bottom endpoints $a,b$. Require every one of its $2(n+1)$ diagonals to lie in $[E+5h,E+6h]$; for $\abs E\le K$ this has probability at least $p_*^{2(n+1)}$. On this event the inverse is $D^{-1}\sum_k(hAD^{-1})^k$ with $D$ the diagonal of $\widetilde H-E$; the iteration matrix has nonnegative entries and row sum at most $4/5$, so the series converges and all entries of $G$ are nonnegative. Retaining the straight path along the bottom row, $G_{ab}\ge(6h)^{-1}6^{-n}$. Hence $F_n(E)\ge p_*^{2(n+1)}[(6h)^{-1}6^{-n}]^{1/4}=A_0B_0^{-n}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The column sum: for a source site $a$, a column at horizontal separation $i$ and any $\Omega$, $\sum_{b\text{ in the column}}\E\abs{G^\Omega_{ab}(E)}^{1/4}\le K_1(i+1)F_i(E)$.
+\pf Retain the vertical offsets $\abs y\le Y_i=\lceil(i\log B_0+b_0)/a_0\rceil$: at most $2Y_i+1$ sites, each bounded by $F_i$ by (1). For the remaining sites use (2): the geometric tail is at most $2C_1z_1^{Y_i}/(1-z_1)\le A_0B_0^{-i}\le F_i$ (by the choice of $Y_i$ and $b_0$, and (2)). The total is at most $(2Y_i+2)F_i\le K_1(i+1)F_i$ by the definition of $K_1$ (and $\log B_0>0$). By transposition (reflection of the roles of source and landing) the same bound holds for the incoming column of the right-hand piece.
+\step{1}{3} (b): the product bound (3).
+\pf Leave one entire unconditioned column between disjoint left and right regions. After horizontal translation set $a_1=0$, $b_1=i+j+2$; restrict the left part $\Omega_L$ to $x_1\le i$ and the right part $\Omega_R$ to $x_1\ge i+2$. The cut resolvent identities give
+\begin{equation*}
+ G^\Omega_{ab}=h^2\sum_{y,z}G^{\Omega_L}_{a,(i,y)}\,G^\Omega_{(i+1,y),(i+1,z)}\,G^{\Omega_R}_{(i+2,z),b}, \tag{6}
+\end{equation*}
+summing over existing cut edges. Indeed expansion at the left cut gives $h\,G^{\Omega_L}G^\Omega$ with the joined entry from the middle column to $b$; expansion at the right cut in that entry gives $h\,G^\Omega G^{\Omega_R}$. Condition on all potentials except those of the two middle sites with indices $y,z$. For $y=z$ the one real shifted denominator costs at most $1+2M/(1-s')$ in the quarter moment. For $y\ne z$ condition also on the Gaussian difference of the two potentials; their independent common mean has density bounded by $\sqrt2M$ and acts as a scalar on the two-site Schur complement; expand in its two orthogonal spectral projectors, each entry bounded by one; the sum of the two pole bounds is at most $2(1+2\sqrt2M/(1-s'))\le6$. The exceptional deleted poles have probability zero. The outer factors $G^{\Omega_L}_{a,(i,y)}$ and $G^{\Omega_R}_{(i+2,z),b}$ do not involve the middle potentials, so this averaging does not affect them, and they are independent of each other, hence bounded in expectation by their independent quarter moments. The power inequality $\abs{\sum u}^{s'}\le\sum\abs u^{s'}$ for sums and step $\langle1\rangle2$ (for the left and the right pieces) give (3).
+\step{1}{4} Subadditivity with error, the limit $\gamma$ and the sup formula.
+\step{2}{1} Put $\mathcal A_v=\log F_{v-2}$ for $v\ge3$. Then $\mathcal A_{v+w}\le\mathcal A_v+\mathcal A_w+D_0\sqrt{v+w}$ for $v,w\ge3$.
+\pf By (3) with $i=v-2$, $j=w-2$, and $\log u\le\sqrt u$ (the logarithms of the two polynomial factors are bounded by $2\sqrt{v+w}$, that of the constant by $\log^+(6h^{2s'}K_1^2)\sqrt{v+w}$). This is subadditivity with an error, in the $\log F$ direction; ordinary Fekete subadditivity is not an assumption.
+\step{2}{2} For fixed $k\ge3$ put $c_k(E)=\mathcal A_k(E)/k+3D_0/\sqrt k$. Then $\mathcal A_{2^jk}\le2^jk\,c_k$.
+\pf Doubling and dividing by length give a total excess at most $(D_0/\sqrt k)\sum_{j\ge1}2^{-j/2}<3D_0/\sqrt k$.
+\step{2}{3} For $v\ge2k$,
+\begin{equation*}
+ \mathcal A_v/v\ \le\ c_k+6D_0/\sqrt v+\bigl[\max_{k\le j<2k}\abs{\mathcal A_j}+2k\abs{c_k}\bigr]/v. \tag{7}
+\end{equation*}
+\pf Reserve a last block of size $j'=k+(v\bmod k)$ (so $k\le j'<2k$) and assemble $v-j'$ (a multiple of $k$) from its binary multiple-of-$k$ blocks in ascending order. Adding a block $2^ik$ leaves a length less than $2^{i+1}k$, so the total of the errors costs at most $D_0\sqrt{2v}/(1-2^{-1/2})<5D_0\sqrt v$. The reserved block costs one further $D_0\sqrt v$. All terms in the square bracket are bounded uniformly on the band by (2).
+\step{2}{4} The limit and the sup formula.
+\pf Fix $E$ in the band. Let $v\to\infty$ in (7): $\limsup_v\mathcal A_v/v\le c_k$ for every $k$; then take a subsequence of $k$ attaining the $\liminf$ of $\mathcal A_k/k$ (the $3D_0/\sqrt k$ term vanishes): the limit of $\mathcal A_v/v$ exists (finite by (2)), including the harmless index shift of two, hence $\gamma(E)=\lim-n^{-1}\log F_n(E)$ exists. Since $\limsup_v\mathcal A_v/v\le\inf_kc_k$ and $\inf_kc_k\le\liminf_kc_k=\lim\mathcal A_v/v$, $\gamma(E)=-\inf_kc_k(E)=\sup_{k\ge3}[-c_k(E)]$: each term is a lower bound and the terms tend to the limit. By (2), $-\log z_1\le\gamma(E)\le\log B_0$.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$. Every $E\in\R$ lies in some band.
+\step{1}{5} Continuity of $F_n$, lower semicontinuity of $\gamma$, and (4).
+\step{2}{1} For $\abs E,\abs{E'}\le K$, $\abs{F_n(E')-F_n(E)}\le\abs{E'-E}^{s'}C_1^2\bigl[(1+z_1)/(1-z_1)\bigr]^2$, uniformly over the domains.
+\pf The real resolvent identity $G(E')-G(E)=(E'-E)G(E')G(E)$ holds almost surely in each finite graph at two fixed deterministic energies. Use $\bigl\lvert\abs x^{s'}-\abs y^{s'}\bigr\rvert\le\abs{x-y}^{s'}$, subadditivity at exponent $1/4$ over the intermediate site $w$ and Cauchy--Schwarz in the disorder: each $w$ contributes at most $\abs{E'-E}^{1/4}\bigl(\E\abs{G_{aw}(E')}^{1/2}\bigr)^{1/2}\bigl(\E\abs{G_{wb}(E)}^{1/2}\bigr)^{1/2}\le\abs{E'-E}^{1/4}C_1^2z_1^{\abs{a-w}_1+\abs{w-b}_1}$ by the half moments of step $\langle1\rangle1$ at each of the two energies (where the finite inverses exist almost surely), and $\sum_{w\in\Z^2}z_1^{\abs{a-w}_1+\abs{w-b}_1}\le[(1+z_1)/(1-z_1)]^2$. The supremum over domains and endpoint pairs preserves this modulus.
+\step{2}{2} $\gamma$ is lower semicontinuous, and the minimum of $\gamma$ on every nonempty compact $J\subset[-K,K]$ exists.
+\pf By step $\langle2\rangle1$ and positivity of $F_n$ (by (2)), $c_k(E)$ is continuous; $\gamma$ is a supremum of continuous functions (step $\langle1\rangle4$), hence lower semicontinuous, and attains its minimum on compact sets. Continuity of $\gamma$ itself is neither used nor established (referee).
+\step{2}{3} (4) holds.
+\pf Upper bound for the limit superior of $n^{-1}\log\max_JF_n$: $F_n$ is continuous, so choose maximisers $E_n\in J$, a subsequence realising the upper limit of the normalised log maxima, and a further subsequence $E_n\to E_*\in J$. For each fixed $k$, (7) at $E_n$ with $v=n+2$ and continuity of $c_k$ (the bracket being bounded uniformly on the band by (2)) bound the upper limit by $c_k(E_*)$. Infimising over $k$ gives at most $-\gamma(E_*)\le-\min_J\gamma$, that is $\liminf-n^{-1}\log\max_JF_n\ge\min_J\gamma$. For the opposite inequality evaluate at a minimiser $E_0$ of $\gamma$ on $J$: $\max_JF_n\ge F_n(E_0)$, so $\limsup_n-n^{-1}\log\max_JF_n\le\gamma(E_0)=\min_J\gamma$. This is (4), in the order written, using lower semicontinuity of the limiting rate and uniform control at finite length.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ (every compact $J$ lies in some band).
+\step{1}{6} (d): the bridge to the plateau.
+\pf By \nref{b-inputs} (b) with fractional power $s'=1/4$, on the source-deleted box: there are at most four source neighbours (a factor $h^{1/4}$ each from $\abs{\sum u_i}^{1/4}\le\sum\abs{u_i}^{1/4}$), a root density factor $M$, and at most $N$ landings. The deleted graph is induced, and every landing has horizontal separation at least $n-1$ from a root neighbour. Hence for $n\ge2$, $q_n(E)\le4Mh^{1/4}N\sup_{j\ge n-1}F_j(E)$. Apply (4) with $J=I$ ($K=2$) and $g_I=\min_I\gamma>0$ (positive by (c)): for any $0<\epsilon<g_I$, eventually $\max_IF_j\le\ee^{-(g_I-\epsilon)j}$. For $n\ge n_0$ (\nref{sr-window} (b)) $Q_n\le4\int_Iq_n\le16\max_Iq_n$, so eventually $Q_n\le64Mh^{1/4}N\,\ee^{-(g_I-\epsilon)(n-1)}$ (this explicit form is the referee's, REVIEW28 \S4 $\langle1\rangle6$; the report says only that $Q_n/4\le\int_Iq_n$ lets the polynomial $N$ drop from the exponent). Thus $r_-\ge g_I-\epsilon$; let $\epsilon\downarrow0$.
+\step{1}{7} (e): the envelopes (5).
+\pf By \nref{sr-window} (5) (for $n\ge n_1$), $Q_n/16\le\max_If_n\le v_nQ_n$ ($\int_If_n\ge Q_n/4$, $\abs I=4$), so $\min_Ia_n$ has precisely the subsequential lower and upper limits of $-n^{-1}\log Q_n$. For an infinite $\mathcal N$ put $\Lambda_{\mathcal N}=\liminf_{n\in\mathcal N}\min_Ia_n$. Each local liminf is bounded below, $l_{\mathcal N}(E)\ge\Lambda_{\mathcal N}$, since the minimisation set shrinks. Follow a further subsequence attaining $\Lambda_{\mathcal N}$; its minimisers (the maximisers of $f_n$) have a cluster point $E_*\in I$, which lies in every open relative neighbourhood with those minimisers eventually; in each fixed neighbourhood of $E_*$ the local infimum is the global minimum along the convergent subsubsequence, so $l_{\mathcal N}(E_*)\le\Lambda_{\mathcal N}$. This proves attainment, $\min_Il_{\mathcal N}=\Lambda_{\mathcal N}$, and with $\mathcal N=\mathbb N$ the first formula $r_-=\min_Il_{\mathbb N}$. Taking the supremum of the subsequential $\liminf$ values gives the upper limit $r_+$, and $\min_Ia_n\le a_n(E)$ gives the last inequality. The energy neighbourhood is shrunk \emph{after} taking the subsequential envelope; pointwise convergence or a common minimising energy for every length has not entered.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$ prove (a) to (e).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (1) $\gamma(E)$ is the rate of a \emph{supremum over finite deterministic induced graphs} of quarter moments of a Green entry; it is not claimed to equal any lattice rate (the plateau rate $r_\pm$, the Abel rate $r^{\mathrm A}_0$, or the rate of a squared mark). Its use is the one-sided bound $r_-\ge\min_I\gamma$ of (d). The domain supremum absorbs the two exterior deletions of (6), which is why (4) is an actual minimum of fixed-energy rates. (2) The direction of the Fekete-type argument is that of the upper product bound (3) only: $\log F_n$ is subadditive up to the error $D_0\sqrt{\cdot}$ and $\gamma=\sup_k[-c_k]$ is approached from below; no lower product bound for $F_n$ or for the marks is involved, and the report notes that the $o(i+j)$ log defect of multiplicativity at fixed $E$ follows by subtracting three affine asymptotes (bounded indices contributing $O(1)$) but gives no polynomial reverse bound. (3) The range: (a) to (c) hold for $0<h<1/64$; (d) and (e) use also \nref{sr-window} and hold for $\ell\ge10^7$. The bound $r_-\ge\min_I\gamma$ gives no matching upper bound on the plateau inverse rate and no proved improvement of the explicit lower endpoint of \nref{r-enclosure}. (4) The marked density has a normalisation by the entire eigenvector and lacks the upper-factorisation argument; the pointwise marked rate and its identification with the lattice rate are not claimed: (5) is a statement about shrinking-neighbourhood envelopes only (the scalar-factor deletion behind the chain theorem \nref{u-rate} fails on the plane for the reason of \nref{u-obstruction}). (5) says nothing about equality with $r^{\mathrm A}_0$; that comparison is separate and requires a converse exponential comparison (REPORT28 \S6 step $\langle1\rangle8$; REVIEW28 \S4, last paragraph), as in \nref{y-certified}, \nref{a-abel-rate}, \nref{a-width}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report's $A_v$ is written $\mathcal A_v$ ($A$ is the adjacency matrix). The report writes the exponent of $h$ in (3) as $h^{2s'}$ ($=h^{1/2}$), the referee as $h^{1/2}$; they agree. The statement of (c) ``at every real $E$'' uses, for each $E$, a band $K\ge\abs E$; $\gamma$ does not depend on $K$. The integers $n$ in (1) are taken $\ge1$. The letter $F$ is reserved in the dictionary (bridge-range law); here $F_n$ is the local functional (1) of the report, declared there to be neither a plateau nor an infinite-volume resolvent.
+\end{remark}
+\begin{remark}
+\emph{The single-site cost; owner's note of 2026-12-05.} Step $\langle1\rangle1$ uses the single-site cost
+$c_{1/2}=\E\abs{v_0}^{-1/2}<2$ in the depleted expansion at real energy and cites \texttt{b-inputs} (a), (c), as
+REPORT28 does. Part (a) of that node states the expansion at real energy with the weaker constant
+$c_s\le1+2M/(1-s)$, which is $2.6$ at $s=1/2$ and would not give the ratio $8\sqrt h$; part (c) defines
+$c_{1/2}$. The expansion with the constant $c_s=\E\abs v^{-s}$ is the statement of \texttt{s-remainder} (a), at
+complex energy. The audit lists this (\texttt{consolidation/audit/sr.md}, unresolved item 3). The step was sent
+to a referee with the other steps of this kind: the supplemental referee report REVIEW\_T3, item B1
+(``CORRECT AFTER REPAIR''), examined the passage from \texttt{s-remainder} (a) to real energy, found it
+correct after repair, and step $\langle1\rangle1$, $\langle2\rangle1$ now carries the referee's proof of the
+real cost (centered layer-cake argument of \nref{s-remainder}, conditional integration along the path); this
+is why \nref{s-remainder} is now a dependency of this node. The referee's ``Downstream'': ``The factor
+$8\sqrt h$ is used for summability and hence for the constants in the column bound, the quarter-moment rate
+and its comparisons in \texttt{sr-quarter}. Retaining the centered cost proves the full stated interval
+$0<h<1/64$; substituting the rough bound of \texttt{b-inputs} (a) alone would narrow that interval. No
+downstream constant needs changing.''
+\end{remark}

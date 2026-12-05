@@ -1,0 +1,57 @@
+\nodehead{j-row}{On the plane no finite instant or ordinary window is entanglement breaking}{accepted}{\nref{d-hopping}}
+\units{physical units for $a=Jt_\ast$; $\sigma$-units for $s=\sigma t_\ast$ ($t_\ast$ the terminal time of an instant, or $T$ of an ordinary window); the statement holds for all $J,\sigma>0$}
+\provenance{REPORT23 \S1 item 4 (second part) and \S3 ``C continued. On the plane no finite instant or ordinary window is entanglement breaking'', steps $\langle1\rangle1$ to $\langle1\rangle3$, display (C7)}{REVIEW23 summary table item 4: ``CORRECT''; \S3 ``A distant output row witnesses entanglement on the plane'' $\langle1\rangle1$--2, $\langle1\rangle3$; accepted statement 4, second part}{the referee reran the checker: the interleaving counts of (C7) against an independent square-lattice walk recursion for all lengths through nine, the repeated-site simplex moments, the path-count majorant and the tilted window second moment, all in exact rational arithmetic (REVIEW23 \S6)}
+\begin{statement}
+Let $J,\sigma>0$ on $\Z^2$ and let $S\subset\Z^2$ contain two distinct sites $o_1,o_2$. Exchange the coordinate axes if necessary so that $o_1=(x_1,y_1)$, $o_2=(x_2,y_2)$ have distinct horizontal coordinates $x_1\ne x_2$. Fix a terminal time $t_\ast>0$, $a=Jt_\ast$, $s=\sigma t_\ast$, and a time fraction $z\in(0,1]$. For an integer $L\ge1$ let the target row be the row $L$ vertical steps above the higher launch; its vertical distances from $o_1,o_2$ are $D_1,D_2$, with minimum $L$ and maximum $L+l_0$. Identify the target row with $\ell^2(\Z)$ and let $A_x$ be the adjacency operator of the horizontal line $\Z$. Put $c_D(z)=(\ii az)^D/D!$. For $i=1,2$ let $\mathsf C_i(z)\in L^2(\Prob;\ell^2(\Z))$ be the projection onto the target row of the sample column $\ee^{-\ii zt_\ast H(v)}\lvert o_i\rangle$ (the \emph{projected sample column}).
+\begin{enumerate}
+\item[(a)] For $i=1,2$ and $z\in(0,1]$,
+\begin{equation*}
+ \bigl\lVert c_{D_i}(z)^{-1}\mathsf C_i(z)-\ee^{\ii azA_x}\lvert x_i\rangle\bigr\rVert_{L^2(\Prob;\ell^2(\Z))}\le E_L=\frac{\ee^{2a}\bigl[a^2\ee^{a^2}+s\sqrt{2a+2}\bigr]}{\sqrt{L+1}}. \tag{1}
+\end{equation*}
+\item[(b)] Let $L=\bigl\lceil400\bigl[1+\ee^{2a}(a^2\ee^{a^2}+s\sqrt{2a+2})+l_0+2a\bigr]^2\bigr\rceil$ and $e_L=E_L+(l_0+2a)\sqrt{2/[(2L+2)(2L+3)]}$ (for an instant the last term may be dropped). Then $e_L\le1/10$ and the following holds. Prepare the normalised entangled input proportional to $\sum_{i=1}^2c_{D_i}(1)^{-1}\lvert i\rangle_{\mathrm{ref}}\lvert o_i\rangle$ and apply the instantaneous channel $\Phi_{t_\ast}$ (or the ordinary window $\bar\Phi_{t_\ast}$, $T=t_\ast$). The projection of the output onto the target row has strictly positive probability, and the conditional state is within trace half-distance $2e_L$ of the ideal state $2^{-1/2}\sum_{i=1}^2\lvert i\rangle_{\mathrm{ref}}\,\ee^{\ii aA_x}\lvert x_i\rangle$ (a maximally entangled vector on two orthogonal outputs). Its overlap with the ideal projector is at least $1-2e_L>1/2$, whereas every separable state has overlap at most $1/2$ with it.
+\item[(c)] Consequently, for every $J,\sigma>0$ (at all disorder strengths) and every finite time $t_\ast\ne0$, the instantaneous channel $\Phi_{t_\ast}\rvert_S$ and the ordinary window $\bar\Phi_T\rvert_S$ are not entanglement breaking. At $t_\ast=0$ the channel is the identity. For negative times the statement follows by complex conjugation.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the projected column (REPORT23 C continued $\langle1\rangle1$--2).
+\step{2}{1} The ordered hopping expansion.
+\pf Expand in ordered hops around the random diagonal, as in \nref{d-hopping}, step $\langle1\rangle1$; the series is absolutely summable on each finite time interval. A path ending on the target row has $D+m$ up steps, $m$ down steps and $k$ horizontal steps (both horizontal directions allowed), $D=D_i$. The number of ordered direction strings is $(D+2m+k)!\,2^k/[(D+m)!\,m!\,k!]$; the unit simplex time volume $(zt_\ast)^{D+2m+k}/(D+2m+k)!$ cancels the factorial in the numerator. Dividing by $\lvert c_D(z)\rvert$ and using $D!/(D+m)!\le(D+1)^{-m}$ and $az\le a$, the total absolute weight for fixed $m,k$ is at most
+\[
+ \frac{[a^2/(D+1)]^m}{m!}\,\frac{(2a)^k}{k!}.
+\]
+Each random phase has modulus one, so this is also a bound in field and row Hilbert norm by the triangle inequality.
+\step{2}{2} Dropping the paths with down steps.
+\pf Dropping every $m\ge1$ costs at most $\ee^{2a}\bigl[\exp(a^2/(D+1))-1\bigr]$.
+\step{2}{3} The paths with $m=0$ and their phases.
+\pf For $m=0$ the path visits each vertical level in a single stretch; a given site occurs at most $k+1$ times among the $D+k+1$ dwell intervals. For uniform simplex dwell fractions, if $\iota_y$ intervals occur at the site $y$ and their summed fraction is $\mathsf r_y$, then $\E_{\mathrm{simplex}}\sum_y\mathsf r_y^2=\sum_y\iota_y(\iota_y+1)/[(D+k+1)(D+k+2)]\le(k+2)/(D+k+2)$; this follows by integrating the squared fractions (the individual second moment is $2/[\iota(\iota+1)]$ and the cross moment $1/[\iota(\iota+1)]$ for $\iota$ intervals). At fixed fractions the mean-square difference of the Gaussian phase from one is at most $s^2\sum_y\mathsf r_y^2$, by $\lvert\ee^{\ii u}-1\rvert\le\lvert u\rvert$. Minkowski and Jensen (concavity of the square root on the Poisson weights of mean $2a$) bound the cost of replacing all upward-only phases by one by $s\,\ee^{2a}\sqrt{(2a+2)/(D+1)}$.
+\step{2}{4} The phase-free sum.
+\pf Without these phases the summed upward-only paths give exactly $c_D(z)\,\ee^{\ii azA_x}\lvert x_i\rangle$, because the interleavings of the horizontal and vertical steps supply the binomial coefficient that cancels the ordered factorial.
+\step{2}{5} The bound (1).
+\pf Adding the costs of steps $\langle2\rangle2$ and $\langle2\rangle3$, using $D\ge L$ and $\ee^u-1\le u\ee^u$, gives (1).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{2} (b): the purification and the conditioning (REPORT23 C continued $\langle1\rangle3$).
+\step{2}{1} The ideal vector.
+\pf The input coefficients $c_{D_i}(1)^{-1}$ remove the endpoint time factors after the projection onto the distant row; these two finite coefficients can be arbitrarily unequal. Condition the output on the row projection and divide its unnormalised purification (with the field and the time flag) by the norm it would have if the two columns, after the removal of their terminal factors and of the common $z^L$, were $\ee^{\ii aA_x}\lvert x_i\rangle$. The ideal normalised vector factors into the maximally entangled vector on these two orthogonal outputs $\ee^{\ii aA_x}\lvert x_i\rangle$ ($x_1\ne x_2$) and the unit field/time flag proportional to $z^L$ (a point flag at $z=1$ for an instant). For the window the normalised squared flag measure is $(2L+1)z^{2L}\dd z$.
+\step{2}{2} The discrepancy at each time.
+\pf At each time the discrepancy in each remaining column is at most $E_L+(l_0+2a)(1-z)$: the extra factor is $z^{D_i-L}$, so $\lvert z^{D_i-L}-1\rvert\le l_0(1-z)$, and $\lVert\ee^{\ii azA_x}-\ee^{\ii aA_x}\rVert\le2a(1-z)$ since $\norm{A_x}\le2$; combine with (1).
+\step{2}{3} The purification distance.
+\pf Orthogonality of the reference labels makes the squared vector cost the mean of the squared column errors. For the window, $\int_0^1(1-z)^2(2L+1)z^{2L}\dd z=2/[(2L+2)(2L+3)]$ (the beta integral). Minkowski gives the displayed $e_L$ for the norm of the relative unnormalised error; for an instant the last term can be dropped. The specified $L$ makes $e_L\le1/10$ with slack.
+\step{2}{4} Conditioning.
+\pf The projected probability is strictly positive because the vector has relative norm at least $1-e_L$. Normalising costs at most a further $e_L$ in vector norm. After discarding the flags, the conditional state is within trace half-distance $2e_L$ of the ideal entangled state. Its overlap with the ideal projector is therefore at least $1-2e_L>1/2$, whereas every product state has overlap at most $1/2$ with it, by the two equal Schmidt coefficients (Cauchy--Schwarz); the bound extends to the closed convex hull of the product states, the separable states, by trace-norm closure.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} (c): the entanglement witness.
+\pf If $\Phi_{t_\ast}\rvert_S$ (or $\bar\Phi_T\rvert_S$) were entanglement breaking, the output of the entangled input of (b) would be separable. A local projection (here onto the target row) of a separable state is, after normalisation whenever its probability is positive, again separable; but by (b) the conditional state has overlap above $1/2$ with the ideal entangled projector, so it is not separable. This is a contradiction. At zero time the channel is the identity. Complex conjugation of the state and the witness transfers the positive-time result to negative times, since the Hamiltonian is real.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is a local, probabilistic entanglement witness: the conditional state is entangled given a positive-probability row projection. It does not give a positive quantum capacity, nor the absence of antidegradability, at any finite time on the plane. Conditioning matters for the operational interpretation: an erasure channel that delivers the input with probability $r\le1/2$ is antidegradable (it broadcasts by delivering to exactly one of two receivers with probabilities $r$, $r$, and flagging both otherwise), so a heralded perfect transmission coexists with zero unassisted capacity. Finite-time antidegradability, and finite-time death of the unassisted capacity, on the plane are not decided here (\nref{j-open}). The bound is for $S$ with at least two sites and for the two chosen launches; for a larger $S$ the restriction of an entanglement-breaking channel to a subcode is entanglement breaking, so the conclusion is inherited.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $m_y$ and $p_y$ (the referee $r_y$) for the multiplicity of a site among the dwell intervals and the summed fraction; the node writes $\iota_y$ and $\mathsf r_y$ (\texttt{consolidation/rename/j.md}). The projected sample column $\mathsf C_i(z)$ and its identification with the sample propagator at the intermediate time $zt_\ast$ are the transcriber's way of stating the report's ``projected sample column'' at ``time fraction $z\in(0,1]$''; the report and the referee leave the normalisation of the field space ($L^2(\Prob;\ell^2(\Z))$) and the vertical coordinates implicit. ``Row $L\ge1$ vertical steps above the higher launch'' is read as the row whose distances to the two launches have minimum $L$ and maximum $L+l_0$, $l_0=\abs{y_1-y_2}$. That (c) holds for every $S$ containing the two sites is the report's ``every $S$ containing two distinct sites''. The input state requires $c_{D_i}(1)\ne0$, which holds since $a>0$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact rational arithmetic (REVIEW23 \S6): the interleaving counts agree with an independent square-lattice walk recursion for all lengths through nine, and the repeated-site simplex moments, the path-count majorant and the tilted window second moment were verified. The analytic estimates (the Poisson-weight Jensen step and the choice of $L$) were read, not computed numerically.
+\end{remark}

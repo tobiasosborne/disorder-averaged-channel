@@ -65,7 +65,7 @@ $K_m(B)=\sup\{\Tr DB: D\text{ a projection of rank }m\}$.
 
 \dictsection{Strong-disorder scaling}
 \begin{description}
-\item[$\tau$, $\xi$.] $\tau=\log(JT)/\ell$, so $JT=h^{-\tau}$; $\xi=\log(JT)/(\ell\sqrt d)=\tau/\sqrt d$.
+\item[$\tau$, $\xi$.] $\tau=\log(JT)/\ell$, so $JT=h^{-\tau}$; $\xi=\log(JT)/(\ell\sqrt d)=\tau/\sqrt d$. In the nodes on the chain and on strips at a fixed disorder (prefixes \texttt{u}, \texttt{v}, \texttt{ch}, \texttt{cf}, \texttt{cr}, \texttt{tp}) the scale $\ell$ is replaced by the scale $s_h$ of the node, $\xi=\log(JT)/(s_h\sqrt d)$, and each such node writes the scaling in its formulas.
 \emph{Exception.} The nodes of REPORT11 (prefix \texttt{t}) keep that report's convention: for the ordinary
 window $JT_d=d\,\ee^{\tau\ell}$, that is $\tau=\log(JT_d/d)/\ell$, and for the Abel average the width is
 $\eta=h\,\ee^{-\tau\ell}$. Their $\tau$ is smaller than the one above by $\log d/\ell$ for the ordinary window. The nodes
@@ -128,10 +128,132 @@ is a finite connected set of sites containing $o$.
 $t$; a \emph{cone count} is the corresponding term of the expansion in powers of $1/(\sigma t)$.
 \end{description}
 
+\dictsection{Notions added by the third campaign}
+The nodes of the prefixes \texttt{a}, \texttt{p}, \texttt{m}, \texttt{y}, \texttt{u}, \texttt{d}, \texttt{i},
+\texttt{z}, \texttt{v}, \texttt{q}, \texttt{r}, \texttt{j}, \texttt{qc}, \texttt{o} and \texttt{cu}
+share the following. Each is defined in full in the node named, which is the authority.
+\begin{description}
+\item[Abel average $Q^{\mathrm A}_d(\eta)$.] For a width $\eta>0$,
+$Q^{\mathrm A}_d(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}Q_d(u/\sigma)\,\dd u$, the average of the half-plane
+population over an exponential clock of mean time $1/(2\sigma\eta)$ (\texttt{a-slab}). By the Plancherel identity
+it is the energy integral of $\eta^2\,\E\sum_{x_1\ge d}\abs{G_{xo}(E+\ii\eta)}^2$ against $\dd E/(\pi\eta)$.
+\item[Abel rate $r^{\mathrm A}(h,\eta)$, $r^{\mathrm A}_0(h)$.]
+$r^{\mathrm A}(h,\eta)=\lim_{d\to\infty}-d^{-1}\log Q^{\mathrm A}_d(\eta)$, which exists for every $h,\eta>0$
+(\texttt{a-abel-rate}), and $r^{\mathrm A}_0(h)=\lim_{\eta\downarrow0}r^{\mathrm A}(h,\eta)=\inf_{\eta>0}r^{\mathrm A}(h,\eta)$
+(\texttt{a-width}). For $0<h\le20/237$, $r_-\le r_+\le r^{\mathrm A}_0$ (\texttt{a-width}~(d)).
+\item[Slab norms.] $Z_n$ and $\varpi_n$, the summed boundary-to-boundary norm and the Abel mass of the slab of
+$n$ columns, and the joining constant $D$ with $Z_{i+j}\le DZ_iZ_j$ (\texttt{a-slab}). In the \texttt{a} and
+\texttt{y} nodes $Z_n$ with an integer index is a slab norm; $Z_h=K_0(h^2)$ keeps its meaning.
+\item[The comparison at tolerance $\varepsilon$.] $Q_d(\infty)\le\ee^{\varepsilon d}Q^{\mathrm A}_d(\eta)$ for all
+$d\ge d_0$ (\texttt{y-comparison}). The property $(\ast)$ at $h$, that for every $\varepsilon>0$ some $\eta$ and
+$d_0$ exist, is not proved at any fixed $h$; in the certified range it is equivalent to
+$r_-=r_+=r^{\mathrm A}_0$ (\texttt{y-certified}).
+\item[Gap measures.] $\mathcal R_a$, the average over the disorder of the law of the difference of two independent
+draws from the spectral measure of $\delta_a$; $\mathcal D_{xa}$, the averaged signed gap measure of the landing
+$x$ from the launch $a$, so that $p_t(x)=\int\cos(\sigma tg)\,\dd\mathcal D_{xo}(g)$; its atom at zero is
+$\Pi_{xo}$ and the rest has a density $\psi_{xa}\in L^1$ (\texttt{p-gap-measure}).
+\item[Soft-step plateau $B_d$.] $B_d=\sqrt{3\pi/8}\,(2MhZ_h)^d/(\ell d^2)$, the asymptotic form of the half-plane
+plateau for $d\le\ell/100$ (\texttt{m-joint}); $U_d$ remains the hard-step plateau. In the \texttt{m} nodes $L$
+stands for $\log\ell$, not for a radius; each says so.
+\item[The chain.] The nodes of prefix \texttt{u} concern the same Hamiltonian on $\Z$. There
+$\Gamma_{ij}=\zeta^{i+j}K_{i-j}(\zeta)/\sqrt{(2i)!\,(2j)!}$ on $\ell^2(\mathbb N_0)$ with $\zeta=h^2$,
+$\Lambda=\lambda_{\max}(\Gamma)$, $\mathsf b=2Mh\Lambda$ (the chain's base, a different number from $\base$) and
+$r=-\log\mathsf b$ (\texttt{u-transfer}, \texttt{u-rate}).
+\item[The channel as a map.] On the trace class $\mathcal S_1$ of $\ell^2(\Z^2)$: the diamond norm
+$\norm\Lambda_\diamond=\sup_m\norm{\Lambda\otimes\id_{M_m}}_{1\to1}$; the site pinching
+$\Delta(\varrho)=\sum_i\mathcal P_i\varrho\mathcal P_i$; the atomic plateau
+$\Phi_\infty(\varrho)=\E\sum_\lambda\Sp_{\{\lambda\}}\varrho\,\Sp_{\{\lambda\}}$, the matrix-element limit of the
+window averages $\bar\Phi_T$; the weak Choi operator; entanglement breaking, antidegradable, degradable
+(\texttt{d-structure}); and $p=(\sqrt\pi/2)h$ (\texttt{d-plateau}).
+\item[Several particles.] The nodes of prefix \texttt{i} concern $N$ particles (hard-core or bosonic) with
+nearest-neighbour interaction $U$; there $\kappa=U/J$ and $u=U/\sigma$ are couplings, $\nu$ is a density, and
+hypothesis (L) is the multi-particle localisation bound of Aizenman and Warzel (2009), taken from the literature
+(\texttt{i-multiplet}).
+\item[The chain, continued.] In the nodes of prefix \texttt{v}: $\Gamma(\vartheta)$ is the family
+$\Gamma(\vartheta)_{ij}=\zeta^{i+j}K_{i-j+\vartheta/2}(\zeta)/\sqrt{(2i)!\,(2j)!}$ with leading eigenvalue
+$\Lambda(\vartheta)$, so that $\Gamma=\Gamma(0)$ and $\Lambda=\Lambda(0)$; $v_h=(\log\Lambda)''(0)$ is the
+variance per step of the critical angular walk and $s_h=2\sqrt{v_h}$ (\texttt{v-curvature}). The letter $v_h$
+carries its subscript always; $v_x$ with a site as subscript remains the potential.
+\item[The chain at every disorder.] The nodes of prefix \texttt{ch} concern the chain at every fixed $h>0$.
+There $K_E$ is the angular transfer operator at the energy $E$ with leading eigenvalue $\mu_E$, so that
+$\mu_0=\mathsf b$; $\kappa_h=-(\log\mu_E)''_{E=0}$ is the curvature in the energy; $\mathfrak c_h$ is the constant
+of the plateau, $Q_d(\infty)\sim\mathfrak c_h\,\mathsf b^{\,d-1}d^{-2}$ (\texttt{ch-plateau}); and
+$\operatorname{rg}_m$ is the range of the logarithm of the radius of the real recursion over $m$ steps. Every limit
+of these nodes is for $d\to\infty$ at one fixed $h$, with no rate and no uniformity in $h$
+(\texttt{ch-profile} (e)). The chain's fraction $f_d$ and crossing time $T_f(d)$ are those of the half-line of
+sites at distance at least $d$ from the launch.
+\item[Strips.] The nodes of prefix \texttt{q} concern the same Hamiltonian on the strip
+$\Z\times\{1,\dots,W\}$ with open edges, $W\ge1$ the \emph{width}. There $Q_d$ is the population of the sites
+at distance at least $d$ along the axis, for a launch in a stated row; $r_W(h)$ is the rate of its plateau and
+$r^{\mathrm A}_W(h,\eta)$ the rate of its Abel average (\texttt{q-rate}, \texttt{q-abel}).
+\item[A certificate row.] In the nodes of prefix \texttt{z}: a row of the tilted-moment table is
+\emph{strictly contracting} if its number $\mathcal Q=4h^s/\chi$ is certified below one
+(\texttt{z-retention}). A \emph{ceiling for $\sup_tP_R(t)$} bounds the supremum over time of the escape
+probability, which is already an average over the disorder: the supremum is taken after the average.
+\item[Capacities.] In the nodes of prefixes \texttt{j} and \texttt{qc}: $S$ is a finite set of $n\ge2$ sites
+and the channel is $\Phi_t$, a window $\bar\Phi_T$ or, where it preserves the trace, the plateau
+$\Phi_\infty$, restricted to inputs on $\ell^2(S)$, with the whole lattice as output and a fresh potential at
+every use. $Q$, $P_{\mathrm{priv}}$, $C$, $C_E$ are the unassisted quantum, the private, the classical and the
+entanglement-assisted classical capacities, $Q_\leftrightarrow$ the quantum capacity assisted by two-way
+classical communication, $I_c$ the coherent information; rates are in nats per use. The definitions for an
+output of infinite dimension are those of \texttt{j-definitions}, which is the authority.
+\item[The sample population matrix $\Pi_V$.] In the nodes of prefix \texttt{o}:
+$\Pi_V(x,y)=\sum_E\abs{\ip{x}{\Sp_{\{E\}}y}}^2$ for one potential $V=\sigma\,\diag(v)$, a symmetric
+substochastic matrix with $\E\,\Pi_V(x,y)=\Pi_{xy}$ (\texttt{o-inner}). It is a random matrix; the plateau
+$\Pi_{xo}$ of this dictionary is its mean.
+\item[Every dimension.] The nodes of prefix \texttt{cu} concern the hypercubic lattice $\Z^D$ of dimension
+$D\ge1$, or a simple graph of bounded degree with largest degree $\Delta_{\max}$; each says which in its first
+sentence, and each says which letter it uses for the dimension. The site pinching $\Delta$ and the largest
+degree $\Delta_{\max}$ are different objects. On $\Z^D$ the half-space population $Q_d$, the escape $P_R$
+from the cube of radius $R$ and the envelopes $r_\pm$ are defined as on $\Z^2$.
+\item[Every dimension, continued.] In the nodes of prefix \texttt{cw}, on $\Z^D$ with $D\ge3$ fixed and
+$b=2D$: $(S,a)$ is $(Q_d,1)$ for the half-space or $(P_{d-1},2D)$ for the complement of the cube;
+$H_0=100(2D+1)$ and $c(D)=1/(1000H_0^2)$; $J_d$ is the finite soft reference $(2MhK_0(h^2))^dI/\sqrt{d+1}$ with
+$I=d^{-1}\int\psi^{*d}(v)/(2\cosh v)\,\dd v$, $\psi(y)=\ee^{-h^2\cosh(2y)}/K_0(h^2)$, and $\mathsf H_d$ is the
+distribution function of twice the range of the partial sums of $d$ independent steps of density $\psi$,
+reweighted by $1/(2\cosh v)$ in their sum $v$ (\texttt{cw-proportional}). The \emph{sea} is the part of the
+patch off the axial segment; it is \emph{good at an energy} when the conditions of \texttt{cw-chart} hold at
+that energy. These nodes write $L$ or $x$ for $\log\ell$, as the \texttt{m} nodes do, and each says so. Every
+statement of these nodes is a limit or a bound in which the disorder grows with the distance.
+\item[The spatial rate, continued.] In the nodes of prefix \texttt{sr}: $I=[-2,2]$ is a window of energies in
+units of $\sigma$; $q_n(E)$ is the continuous density in the energy of the expected squared-mark measure of the
+Gaussian open square of radius $n^2$ for the half-plane at distance $n$, whose integral over all energies is the
+plateau of that square, and $q^\infty_n$ the same on the lattice (\texttt{sr-window}); $F_n(E)$ is the largest
+quarter moment of a Green function across the horizontal distance $n$ over all finite induced graphs and
+$\gamma(E)$ its rate (\texttt{sr-quarter}).
+\item[The bond channel and its compressions.] In the nodes of prefix \texttt{qa}: $\mathcal N_s$ is the
+restriction of $\Phi_t$ (with $s=\sigma\abs t$) or of $\bar\Phi_T$ (with $s=\sigma T$) to inputs on the bond
+$\{(0,0),(1,0)\}$, with the plane as output; $\mathcal Z_m$ is the compression of the output to the rectangle
+$[-m,1+m]\times[-m,m]$ with one flag for everything outside it, so that $\mathcal Z_m\mathcal N_s$ is a
+different channel from $\mathcal N_s$ (\texttt{qa-rectangle}). Each of these nodes says in its first sentence
+which of the two it concerns.
+\item[The residual certificate at finite times.] In the nodes of prefix \texttt{ft}: the disorder is
+expanded in Hermite polynomials of the Gaussian variables, so that the wave $\ee^{-itH}\delta_o$ is a vector of
+a Hilbert space of functions of the site and of the disorder on the infinite lattice, and $P_R(t)$ is the
+squared norm of its part outside the square. A \emph{trial} is a finite vector of that space given in exact
+rational arithmetic on a mesh of time cells; its \emph{residual} is what it fails to satisfy in the
+Schr\"odinger equation, and Duhamel's formula bounds the distance from the trial to the wave by the integral
+of the norm of the residual. The length of a time cell is $h_{\mathrm c}$, never $h=J/\sigma$, and $T$ in
+these nodes is the horizon $J\abs t\le T$ of a bound, not the length of a window. $U(T)$ is an upper bound for
+$\sup_{J\abs t\le T}P_{10}(t)$ at $\sigma/J=2309/1000$.
+\item[The current of the two ports.] In the nodes of prefix \texttt{tp}: on an open finite strip, with the
+launch site $o$ and a landing site $x$ in distinct columns (the two \emph{ports}), the solutions of the
+eigenvalue equation at the energy $E$ at every site other than $o$ and $x$ form a plane (for $E$ outside
+the spectrum of the operator with the two ports deleted), and $c(E)$ is the
+absolute value of the alternating form $h\,(u_iv_{i+1}-u_{i+1}v_i)$, summed over the bonds of a cut that
+separates the ports, on an orthonormal pair of that plane; it does not depend on the pair, on the cut or on
+the two port potentials. At complex energy $z=E+i\eta$ the same construction gives $c_z$. Each node says under
+which law of the marked level its statement holds. In closed form $c_z=\lvert g_z\rvert/\sqrt{\det\mathcal N_z}$, with $g_z$ and
+$\mathcal N_z$ as in (1) of \texttt{tp-current}. Two further symbols are shared by these nodes and defined in
+them: $\Sigma_j$, the \emph{height} of the walk on the real quotient, the sum of the logarithms of the
+stretches of the marked unit vector through $j$ columns (\texttt{tp-shear}); and $\mathcal C_d(\mathsf w)$,
+the statistic of energy cells of width $\mathsf w$ with a random offset (\texttt{tp-criteria}).
+\end{description}
+
 \dictsection{Status words}
 \begin{description}
 \item[accepted.] The proof in the source report was read by a referee model different from the author model
-and judged correct, with any stated repair applied in the node file. No human has checked it.
+and judged correct, with any stated repair applied in the node file.
 \item[checked.] Accepted, and in addition an identity or a constant in it was reproduced by exact or
 closed-form computation.
 \item[draft.] Derived in a report but not refereed, or refereed only in part.
@@ -146,7 +268,7 @@ The following have one meaning in every node and are never reused:
 $J$, $\sigma$, $h$, $\ell$, $M$, $\rho$ (Gaussian density), $v_x$, $o$, $A$, $H$, $\widetilde H$, $\E$, $\Prob$,
 $t$ and $T$ without subscript (time, window), $t_i$ (pivot exponent), $\tau$, $\xi$, $d$, $R$ with $R=d-1$,
 $p_t$, $\pbar_T$, $\Pi$, $P_R$, $Q_d$, $f_d$, $T_f$, $U_d$, $V_d$, $k_d$, $C_d$, $F$, $\base$, $r_\pm$,
-$\lambda(\tau)$, $\kappa(\tau)$, $\Sp$, $\treepoly$, $\tps$.
+$\lambda(\tau)$, $\kappa(\tau)$, $\Sp$, $\treepoly$, $\tps$, $Q^{\mathrm A}_d$, $r^{\mathrm A}$, $r^{\mathrm A}_0$.
 Every other letter is local to the node that introduces it.
 
 \emph{Known departures.} The comparison of the prose with the nodes

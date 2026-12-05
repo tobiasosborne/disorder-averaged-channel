@@ -34,6 +34,9 @@ configurations (`i-multiplet`).
 | `R_u` (bound on `|U|/\sigma`, REVIEW18 section 1) | `u_{\max}` | bound on `|u|` | `R` reserved |
 | `\mathrm{sup}`-correlator `A_\ast e^{-\mu_\ast d_{\mathrm H}}` | same | Input (L) | `A` is the adjacency; subscripted star kept |
 | marks of the block in the one-sided bound (section 11 step 1, "squared block mark") | `\theta_j=\langle Y,w_j\rangle\langle w_j,X\rangle` | mark of `X,Y` in the eigenvector `w_j` of `K` | the dictionary's `b_j` is the mark in the one-particle problem; plain `b` here is `b=2DNh` (kept, as the report) |
+| `v` (a unit vector of the span of the configurations, section 11 step 1) | `\varphi`, `\widehat\varphi` | unit vector of `\mathcal P` and its replacement | `v` is the disorder; `\xi` (first transcription) is reserved |
+| integer rows of the Gaussian field (section 4 step 2, unnamed) | `\beta_j` | the rows `\beta_1,\dots,\beta_{\mathsf r}` | `a` is the window `a=JT` in the same node |
+| `K` in `(1.6)` of Aizenman-Warzel (`E_0=1`, `K=e^{1/2}`) | `K_{\mathrm{AW}}` | their constant | `K` is the matrix of the comparison lemma |
 | `\alpha_t(\cdot)` (Heisenberg evolution) | `\alpha_t(A)=e^{itH}Ae^{-itH}` | automorphism | kept; `\alpha` is also the exponent of `u=\gamma h^\alpha`, in other nodes only |
 | `X,Y,C` (occupation vectors), `I(C)`, `E_C`, `D_v`, `B`, `b=2DNh`, `W=e^{-itH}`, `u=U/\sigma`, `a=JT` or `a=J|t|` | same | as in `i-multiplet` | kept |
 | `\mathcal D` (physical diagonal divided by `J`), `\Gamma_j=\sigma_l^+\sigma_r^-` and `\Omega_j` | `\mathcal D`, `\Gamma_j=\mathsf s_l^+\mathsf s_r^-`, `\Omega_j` | commutator calculus of `i-memory`, `i-channel` | kept (apart from `\sigma`) |

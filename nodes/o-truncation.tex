@@ -1,0 +1,81 @@
+\nodehead{o-truncation}{How many bridge modes are needed: trace-norm bounds above and below}{accepted}{\nref{x-pl-ko}, \nref{x-am-strong}, \nref{in-ko}, dictionary}
+\units{units $\hbar=1$; $a=Jt$, $b=\sigma^2t^2$ dimensionless}
+\provenance{REPORT24 \S6 (result 5), steps $\langle1\rangle1$ to $\langle1\rangle7$; \S1 item 5; \S7 item 2}{REVIEW24 \S4 (lines 72 to 82) and verdict row 5: ``CORRECT. Both trace-norm estimates and the cutoff hold. The uniform per-word hopping rescaling is WRONG, as witnessed by the close-hop example''; accepted statement 5 (lines 127 to 131)}{exact rational arithmetic for the final lower-bound margin ($1/8-384/10^5=3029/25000>1/10$), the inequality $e^{1+2/\pi^2}<4$, and one-hop integrated tails at $N=1,7,100$ (author's script, rerun by the referee, REVIEW24 \S5); no sampling}
+\begin{statement}
+\emph{Setting.} Let $\Gamma$ be $\Z^2$ or a finite lattice patch of maximal degree $D\le4$; $J,\sigma>0$, $t\ge0$, and
+\[
+a=Jt,\qquad b=\sigma^2t^2,\qquad L=Da .
+\]
+The exact channel is $\Phi_t(\varrho)=\E[\ee^{-\ii tH}\varrho\,\ee^{\ii tH}]$. For an integer $N\ge1$ let $\mathcal F_N$ be the \emph{whole-mode compensation} of \nref{x-pl-ko} (g)(iii): in the representation of \nref{in-ko} and \nref{x-pl-ko} (g), compensate the first $N$ nonconstant cosine modes $e_n=\sqrt2\cos(n\pi s)$, $1\le n\le N$, in the full Gaussian mode average, so that on every doubled timed path with occupation difference $q(s)$ the weight is the exact static-disorder weight times the residual weight $\exp[-(b/2)\sum_{n>N}\norm{\mathsf c_n}^2]$, $\mathsf c_n=\int_0^1\sqrt2\cos(n\pi s)q(s)\dd s$; it is the channel with static disorder plus unitary dephasing in the modes $n>N$, realised (step $\langle1\rangle1$) as the limit of averages of unitary hopping evolutions with independent residual Gaussian fields. $\norm{\cdot}_{1\to1}$ is the norm of a map induced by the trace norm on trace-class operators on $\ell^2(\Gamma)$.
+
+\textbf{(a) Upper bound.} For every $t\ge0$ and $N\ge1$,
+\begin{equation}
+\norm{\mathcal F_N-\Phi_t}_{1\to1}\le\min\Bigl\{2,\ \frac{4b\,(L+2L^2)}{\pi^2N}\Bigr\}. \tag{1}
+\end{equation}
+
+\textbf{(b) The number of modes.} For $\varepsilon>0$ put
+\[
+N(a,b,\varepsilon)=\max\Bigl(1,\Bigl\lceil\frac{4b\,(L+2L^2)}{\pi^2\varepsilon}\Bigr\rceil\Bigr).
+\]
+Then every $N\ge N(a,b,\varepsilon)$ gives $\norm{\mathcal F_N-\Phi_t}_{1\to1}\le\varepsilon$ on trace-norm-one inputs (also when the numerator vanishes).
+
+\textbf{(c) Lower bound on the actual lattice.} Let $y\in\Gamma$ be a site with an incident edge (so $\Gamma$ contains that edge; $\Gamma=\Z^2$ is allowed). For every $0<a\le10^{-5}$, every $0<b\le1$ and every $N\ge1$,
+\begin{equation}
+\bigl\lVert(\mathcal F_N-\Phi_t)\,\mathsf m_y\bigr\rVert_1\ \ge\ \frac{ab}{10\pi^2N},\qquad\mathsf m_y=\lvert y\rangle\langle y\rvert. \tag{2}
+\end{equation}
+So in that range the upper bound (1) and the lower bound (2) have the same order in $a$, $b$ and $N$ (see the remark \emph{Matching}). The lower bound is an estimate on the actual lattice channel; sharpness at growing $a$ or $b$ is not claimed.
+
+\textbf{(d) Contraction.} $\mathcal F_N$ and $\Phi_t$ are trace-norm contractions (each average of unitary channels, also with a finite residual cutoff, is). For a finite patch containing an edge, a single compensated real bridge trajectory in an open set of bridge paths (\nref{x-pl-ko} (g)(ii)) is trace preserving but is not a trace-norm contraction.
+
+\textbf{(e) Close hops: no uniform per-hop rescaling.} For a ket hop across an edge at an interior time and its reverse after the fractional duration $1/N^2$, the bra unchanged and the pair diagonal outside that interval, the squared mode tail satisfies $\sum_{n>N}\norm{\mathsf c_n}^2\le2/N^2$, which for $N\ge10$ is at most one half of the value $4/(\pi^2N)$ that a uniform separate-hop rule (each hop contributing $\ee^{-b/(\pi^2N)}$) would give. Thus the rescaling $J\to J\ee^{-b/(\pi^2N)}$ of every separate hop is refuted as a word-by-word rule, on every patch containing an edge.
+\end{statement}
+\begin{proof}
+\step{1}{1} Whole-mode compensation as an average of unitaries.
+\pf Use \nref{x-pl-ko} (g)(iii). For a doubled timed path with occupation difference $\chi(s)=q(s)$, $0\le s\le1$, put $\mathsf c_n=\int_0^1\sqrt2\cos(n\pi s)\chi(s)\dd s$ for $n>0$; the extra factor compared to the exact static-disorder weight is $\exp[-(b/2)\sum_{n>N}\norm{\mathsf c_n}^2]$. First retain $N<n\le N'$ of the residual Gaussian fields in addition to the static field. Their integrated phase at the site $x$ is
+\[
+\theta_x(s)=\sqrt{2b}\sum_{N<n\le N'}\omega_{x,n}\frac{\sin(n\pi s)}{n\pi},\qquad\omega_{x,n}\ \text{independent standard Gaussians}.
+\]
+It vanishes at both endpoints. Gauging out this diagonal phase and the static phase leaves a hopping Hamiltonian on relative time, with absolute edge amplitudes $a$; compared to the exact static interaction picture the new hopping on the edge $xy$ has the extra phase $\ee^{\ii(\theta_x-\theta_y)}$ (either common sign convention works). The final static diagonal unitary is common to both evolutions. Condition throughout on the static disorder; all estimates are uniform in that conditioning. The interaction-picture hopping is a bounded, strongly continuous operator even on the infinite lattice, by the degree bound and continuity first on finite-support vectors.
+\step{1}{2} A residual perturbation on deterministic vectors.
+\pf Write $\mathsf B(s)$ for the random hopping minus the static interaction-picture hopping, $L=Da$, and put $w_\ast=4b/(\pi^2N)$. The gap phase $\theta_x-\theta_y$ is a centred Gaussian of variance at most $w_\ast$, since $\sum_{n>N}n^{-2}\le1/N$. For any centred Gaussian $Z$ of variance $w$, $\abs{\E(\ee^{\ii Z}-1)}\le w/2$ and $\E\abs{\ee^{\ii Z}-1}^2=2(1-\ee^{-w/2})\le w$. The row and column sums (at most $D$ entries of modulus $a$) give $\norm{\E\mathsf B(s)}\le Lw_\ast/2$. For every deterministic $\psi$,
+\[
+\E\norm{\mathsf B(s)\psi}^2\le Da^2\sum_x\sum_{y\sim x}w_\ast\abs{\psi(y)}^2\le L^2w_\ast\norm\psi^2 .
+\]
+Only Cauchy--Schwarz across the at most $D$ summands is used. Self-adjointness gives the same estimate on the adjoint. This vector bound avoids a supremum of random phases over infinitely many sites.
+\step{1}{3} Contraction inside Duhamel: $\E\norm{\mathsf Y\psi}^2\le L^2w_\ast\norm\psi^2$ and $\norm{\E\mathsf Y}\le(L+L^2)w_\ast/2$.
+\pf Write $\mathsf U_{\mathrm r},\mathsf U_0$ for the unitary propagators of the residual-field and static hopping, and $\mathsf Y=\mathsf U_{\mathrm r}(1,0)-\mathsf U_0(1,0)$. Duhamel with $\mathsf U_{\mathrm r}$ on the left gives $\E\norm{\mathsf Y\psi}^2\le L^2w_\ast\norm\psi^2$ by Cauchy--Schwarz in time on the unit interval, with the deterministic vector $\mathsf U_0(s,0)\psi$ in step $\langle1\rangle2$. For $\E\mathsf Y$, extract the single insertion with the deterministic $\mathsf U_0$ on both sides; it has norm at most $Lw_\ast/2$. The remainder is the integral over $0<s<u<1$ of
+\[
+-\mathsf U_0(1,u)\,\mathsf B(u)\,\mathsf U_{\mathrm r}(u,s)\,\mathsf B(s)\,\mathsf U_0(s,0).
+\]
+This follows by applying the other orientation of Duhamel to the left factor $\mathsf U_{\mathrm r}(1,s)$. In any matrix element between unit vectors the expectation of the absolute integrand is at most $L^2w_\ast$: move the outer $\mathsf B(u)$ to the test vector, use unitarity in the middle and Cauchy--Schwarz in the disorder. Correlated times are allowed. The triangle has area $1/2$. Hence $\norm{\E\mathsf Y}\le(L+L^2)w_\ast/2$.
+\step{1}{4} The trace-norm bound and the infinite residual field, parts (a), (b), (d).
+\pf Expanding the difference of the two unitary channels gives the terms $(\E\mathsf Y)\varrho\,\mathsf U_0^*$, $\mathsf U_0\varrho(\E\mathsf Y)^*$ and $\E[\mathsf Y\varrho\mathsf Y^*]$, where $\mathsf U_0=\mathsf U_0(1,0)$; the two linear terms cost $(L+L^2)w_\ast$ in trace norm per unit of $\norm\varrho_1$. For rank-one $\varrho=\lvert\psi\rangle\langle\phi\rvert$ the last term is bounded in trace norm by $L^2w_\ast\norm\psi\norm\phi$, using step $\langle1\rangle3$ at both ends. Summing a singular-value decomposition gives the bound $(L+2L^2)w_\ast$ on arbitrary trace class, and averaging over the static field preserves it. As $N'\to\infty$ the Gaussian characteristic factors converge on each word, bounded by one; the Dyson absolute word majorant for a matrix unit is $\sum_m(2Da)^m/m!$ (\nref{x-am-strong} (a)), including all output endpoints, hence it also bounds the sum of trace norms of its rank-one output words. Dominated convergence, first on matrix units, then on trace class by density and the contraction of each unitary average, gives $\mathcal F_N$ and the bound $(L+2L^2)w_\ast=4b(L+2L^2)/(\pi^2N)$. The other bound, $2$, is the sum of the two channel norms: each residual-unitary channel and each Gaussian whole-mode resummation is a trace-norm contraction, also with a finite residual cutoff. The cutoff rule (b) follows from the bound with the ceiling, also when the numerator vanishes ($N=1$). The proof uses whole Gaussian mode averages; it supplies no contraction claim for Taylor polynomials.
+\step{1}{5} Individual compensated real bridge trajectories, part (d), second sentence.
+\pf By \nref{x-pl-ko} (g)(ii), already for smooth paths on finite patches with an edge, a single compensated real bridge trajectory can fail Hermiticity preservation. On such a path the evolution is trace preserving, because its generators are commutators and $\mathcal Q$, all trace-annihilating. It cannot be trace-norm contractive: some positive input has a non-Hermitian output (positive inputs span the Hermitian matrices over the reals), whereas for a trace-preserving contraction $\mathsf X=\mathcal E(\varrho)$ of a positive trace-one $\varrho$ one has $\norm{\mathsf X}_1\le1=\re\Tr\mathsf X\le\norm{\mathsf X}_1$, and equality $\norm{\mathsf X}_1=\re\Tr\mathsf X$ forces $\mathsf X\ge0$ by equality in the polar-decomposition trace inequality (the polar partial isometry must fix every eigenvector of $\lvert\mathsf X\rvert$ with positive eigenvalue), in particular $\mathsf X$ Hermitian.
+\step{1}{6} A matching population-input lower bound on the actual graph: the one-hop term.
+\pf Take $\varrho=\mathsf m_y$ and any neighbour $x$; test the output entry $(x,y)$. The unique one-hop contribution is a ket hop at fraction $s$ and no bra hop. It has static weight $\ee^{-b(1-s)^2}$, and the residual weight is $\ee^{-\delta_N(s)}$ where
+\[
+\delta_N(s)=\frac{2b}{\pi^2}\sum_{n>N}\frac{\sin^2(n\pi s)}{n^2}.
+\]
+The phase of the one-hop coefficient is constant, so the modulus of the difference between the two expansions is the integral of the moduli. It is therefore at least
+\[
+a\,\ee^{-b-2b/(\pi^2N)}\int_0^1\delta_N(s)\dd s\ \ge\ \frac{ab\,\ee^{-b-2b/(\pi^2N)}}{\pi^2(N+1)} .
+\]
+Here $1-\ee^{-\delta}\ge\delta\ee^{-\delta}$ with $\delta_N(s)\le2b/(\pi^2N)$, the integral of $\sin^2$ over $[0,1]$ is $1/2$, and $\sum_{n>N}n^{-2}\ge1/(N+1)$. For $b\le1$ this exceeds $ab/(8\pi^2N)$, since $N/(N+1)\ge1/2$ and $\ee^{1+2/\pi^2}<4$ (from $\pi>3$, $\ee<3$, $\ee^{2/9}\le9/7$).
+\step{1}{7} Cancellation from all higher orders: part (c).
+\pf For $m$ separate jumps with changes $\zeta_j$ of norm $\sqrt2$ of the occupation difference, integration by parts gives $\mathsf c_n=-\sqrt2\sum_j\zeta_j\sin(n\pi s_j)/(n\pi)$ (the endpoint sines vanish), so $\norm{\mathsf c_n}^2\le4m^2/(n^2\pi^2)$ and the residual exponent is at most $2bm^2/(\pi^2N)$, for every schedule (simultaneous jumps form a null set of schedules). Each difference of path weights is bounded by that exponent. The total order-$m$ absolute hopping mass before weighting, from the site input and summing both branch choices and neighbour steps on the ordered simplex, is at most $(2Da)^m/m!\le u^m/m!$ with $u=8a\le8\cdot10^{-5}$. The sum of the error bounds of the orders $m\ge2$ is at most
+\[
+\frac{2b}{\pi^2N}\bigl\{(u+u^2)\ee^u-u\bigr\}\ \le\ \frac{384\,a^2b}{\pi^2N}.
+\]
+Indeed $\sum_{m\ge2}m^2u^m/m!=(u+u^2)\ee^u-u\le2u^2/(1-u)\le3u^2$ for $u\le1/3$, from $\ee^u\le(1-u)^{-1}$ and $2/(1-u)\le3$; and $3u^2\cdot2b/(\pi^2N)=384a^2b/(\pi^2N)$. With $a\le10^{-5}$ this is at most $384\cdot10^{-5}\,ab/(\pi^2N)$. Subtracting the higher orders from the one-hop bound of step $\langle1\rangle6$ leaves at least $[1/8-384\cdot10^{-5}]\,ab/(\pi^2N)=\frac{3029}{25000}\cdot\frac{ab}{\pi^2N}\ge\frac{ab}{10\pi^2N}$. A matrix entry has modulus at most the trace norm of the output. The argument works in any patch containing the edge, including the full square lattice, uniformly over $N\ge1$.
+\step{1}{8} The close-hop obstruction, part (e).
+\pf The word is a ket hop across an interior edge and its reverse separated by $1/N^2$, with diagonal initial pair and unchanged bra: the occupation difference $q$ has squared norm $2$ on an interval of length $1/N^2$ and vanishes elsewhere, so $\int_0^1\norm{q}^2\dd s=2/N^2$. By Parseval for the orthonormal basis $\{e_n\}_{n\ge0}$, $\sum_{n>N}\norm{\mathsf c_n}^2\le\int_0^1\norm q^2\dd s=2/N^2$. A uniform separate-hop rule for the squared tail gives $\sum_j\norm{\zeta_j}^2/(\pi^2N)=4/(\pi^2N)$ to first order (the fixed-times asymptotics of \nref{x-pl-ko} (g)(iv$'$)). The ratio is $\pi^2/(2N)\le1/2$ for $N\ge10$, since $\pi^2<10$. At fixed distinct jump times the oscillatory cross terms instead average out as in \nref{x-pl-ko} (g)(iv$'$); the channel estimate here integrates without a separation requirement.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle8$: (a) and (b) are steps $\langle1\rangle1$ to $\langle1\rangle4$, (d) is steps $\langle1\rangle4$ and $\langle1\rangle5$, (c) is steps $\langle1\rangle6$ and $\langle1\rangle7$, (e) is step $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Matching.} For $D\le4$, $L+2L^2\le4a(1+8a)$, so the upper bound (1) is at most $16\,ab(1+8a)/(\pi^2N)$; in the range of (c) the bounds (1) and (2) therefore differ by a factor of at most about $160$, with the same dependence on $a$, $b$ and $N$ (this arithmetic is the transcriber's; the report states only that the lower bound ``matches the upper order in $a,b,N$ in that range''). For fixed $a,b$ both bounds decay like $1/N$. The fixed-$a,b$ $o(1/N)$ agreement of the reduced-hopping formula (\nref{x-pl-ko} (g)(iv$'$)) remains valid (REVIEW24 line 82); this node does not use it and makes no comparison with it.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The upper bound is a whole-channel bound: it is for the trace-norm-induced norm of the difference of the two channels, uniform in the volume, and the cutoff rule (b) takes $N$ proportional to $b(L+2L^2)/\varepsilon$, that is, to $a\,b/\varepsilon$ for small $a$. The input \nref{in-ko} is used only for the bridge representation; REVIEW24 line 15 records that no convergence claim of that node is relied on. It uses whole Gaussian mode averages and no contraction property of Taylor polynomials. The lower bound is for population inputs $\mathsf m_y$ and for $a\le10^{-5}$, $b\le1$ only. The statement (e) refutes a uniform-in-schedule rescaling; it is not a refutation of the fixed-parameter formula of \nref{x-pl-ko} (g)(iv$'$). Individual real compensated bridge trajectories in the original series are not claimed to be positive or contractive (part (d)).
+\end{remark}

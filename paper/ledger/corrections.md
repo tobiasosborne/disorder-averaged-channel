@@ -1,7 +1,7 @@
 # Corrections made by the owner after the ledger passes
 
 Each block names a part of the ledger and a phrase that identifies one row of it (a substring of the
-row's first cell). The row was written against the sentence quoted in it; the owner then changed the
+row's first cell; a phrase of the form `A :: B` needs `A` in the first cell and `B` in the second). The row was written against the sentence quoted in it; the owner then changed the
 sentence. `present` is the sentence as it now stands, `support` and `status` are the owner's, and no
 agent has re-read the present sentence unless the block says so. `tools/ledger.py` reads this file.
 
@@ -228,4 +228,235 @@ status: sampled (the node); project record (the use of the letter)
 ## C1 | a gap function in the proof of b-bracket
 present: dictionary: "a gap function in the remark Check of b-bracket"
 support: `nodes/b-bracket.tex:45`
+status: project record
+
+## E | rail Not proved: "any rate of convergence
+present: rail of the headline on the chain: "Proved in: … rates beyond an explicit onset: cr-abel, cr-ordinary, cr-uniform, cr-scale"; "Not proved: an onset of practical size, a power rate for the profile itself, the first correction: cr-open, cr-conditional, cf-shift; strips and the square lattice: ch-open, u-obstruction"
+support: `cr-abel` (a), (b); `cr-ordinary` (a), (b); `cr-uniform`; `cr-scale`; `cr-open`; `cr-conditional` (hypothesis (O) not proved); `cf-shift` (conjecture); `ch-open`; `u-obstruction`
+status: refereed; refereed, recomputed (`cr-scale`); open; conjecture
+
+## E | (same sentence) "the second instructed to look for an error"
+present: unchanged: "the second instructed to look for an error"
+support: `theory/large_t/CAMPAIGN3.md`, entry "REVIEW27b landed (second referee of REPORT27, instructed to look for the error)"; `theory/large_t/REVIEW27b.md` ("A falsification attempt and a grid defect"). The task text given to the referee is in the session record, not in a brief file.
+status: project record
+
+## E | and the report confirms every statement of this headline
+present: "and the report confirms the statements (a) to (e) of the profile (ch-profile) after these corrections."
+support: `theory/large_t/REVIEW_T3.md` item A10; `reviews/ch-profile.md`, section on REVIEW_T3
+status: project record
+
+## E | the joining estimate with a loss e^{-C n^alpha} follows from two estimates
+present: "the joining estimate with a loss e^{-Cn^α} follows from two estimates under the law weighted by the distant marks, a lower bound for the weighted mass and a bound for a relative entropy on at most three sites together with a logarithmic moment of a local Schur matrix, which are not proved (jc-coupling)"
+support: `jc-coupling` (c): the two hypotheses of its display for (4.3) of the report, Z ≥ e^{−𝖠n^α}∫_I q_n^b and 16 D_loc + 3 E_μ log(1+‖K‖) ≤ 𝖡 n^α
+status: refereed (a conditional implication; the hypotheses are not proved)
+
+## E | (same sentence) the numbers are "the fractions" compared with limits
+present: "give, at the two ordinates where the limits are 0.022 and 0.5, the Abel fractions at the width (h/2)e^{-ξ s_h √d}: 0.29 and 0.79 at d=48, …"
+support: `cf-profile` (a) (definition of the Abel fraction A_d(ξ)) and Table 1
+status: sampled (deterministic floating point without certificate)
+
+## F | this gives \mu_SAW\alpha_*>1 wit
+present: "the constant edge weight α_* is at least 2MhK_0(h²) and, by iterated centred pivots, at least a larger explicit bound (z-obstruction (b)), and at each of σ/J = 2.309, 4, 6, 8, 10, 10.1 the latter gives μ_SAW α_* > 1 with the proved bound μ_SAW ≥ 2.544"
+support: `z-obstruction` (b), display (1), and the table in (d): "2.544 · right side of (1) with N = 2048 ≥ 1.988883, 1.649855, 1.353222, 1.152162, 1.007798"; at σ/J = 10.1 at least 1.001636. The sentence as first written attributed the conclusion to the one-step bound, with which the product is below one at σ/J = 10: it was wrong, and the ledger agent found it.
+status: refereed
+
+## F | and the density in energy of the Abel average at width
+present: "conditionally on all potentials other than those of the two ports, the density in energy of the Abel average at width η of the population at the landing site is π w_z c_z²/√(c_z²+η²) with a weight 0 ≤ w_z ≤ M² (tp-abel)"
+support: `tp-abel`, setting ("all statements are conditional on all other potentials") and (a)
+status: refereed
+
+## F | capacity, (f) :: a filter on that row
+present: "the receiver projects the output onto that row and two clean modes, and after a filter on the reference the hashing protocol gives the rate"
+support: `qc-distillable` (b), (d), (e) and the proof step that defines the filter on the reference
+status: refereed
+
+## F | The constants are not uniform in the width, except
+present: "The constants are not uniform in the width, except for the elementary floor of the plateau, which does not depend on the width at any h > 0 (q-confinement), for the confinement bounds at 0 < h ≤ 20/237, …"
+support: `q-confinement` (c), display (4), and the remark Uniformity
+status: refereed
+
+
+## G | The seven groups, and the line of argument through them
+present: heading "The nine groups, and the line of argument through them"
+support: `dag.md`: the groups A to L of the record, of which the route section names nine with results (the count in the heading was the first edition's)
+status: project record
+
+## G | The two groups added by the third campaign
+present: "The three groups added by the third campaign, on the chain and strips, on the channel in diamond norm and on every dimension, and its additions to the other groups, are described in the last section of this division"
+support: `consolidation/NODEMAP.md`, groups K (chain and strips), H (the channel) and L (every dimension)
+status: project record
+
+## G | where it is shown equivalent to the existence of the pla
+present: "where it is shown equivalent to the existence of the plateau rate together with its equality to the Abel rate at zero width (y-certified, y-order)"
+support: `y-certified` (d4): the three statements (i) to (iii), the last being r_- = r_+ = r_0^A
+status: refereed
+
+## G | the hypotheses of b-criteria are verified in that range
+present: "the result is m-joint, and the static and the time hypotheses of b-criteria (a), (b) are verified in that range (m-criteria)"
+support: `m-criteria` (a1), (a2), (b); the hypothesis (3) of the rate criterion `b-criteria` (c) is not verified (`m-open` (c))
+status: refereed
+
+## G | a floor for the escape from the exact second-order expansion
+present: "a floor for the escape from a comparison of columns combined with an average over the potential at the root (z-floor)"
+support: `z-floor` (d), obtained by signed column substitution and spectral averaging at the root (`in-averaging`). The words "exact second-order expansion" were the owner's and are in neither the node nor REPORT14.
+status: refereed
+
+## G | discrimination of two channels (j-discri
+present: "and discrimination of two launch sites at the plateau (j-discrimination)"
+support: `j-discrimination`, title and statement: two launch sites through the one plateau channel
+status: refereed
+
+## G | two-way assisted capacity is positive at every finite time
+present: "the two-way assisted capacity is positive at every finite time (qc-row, qc-distillable) and, for σ/J ≥ 11.85, tends to zero (qc-upper; an auxiliary channel in qc-conditioned)"
+support: `qc-distillable` (positivity, every J, σ > 0); `qc-upper` (0 < h ≤ 1/11.85); `qc-conditioned` concerns auxiliary conditioned channels and their erasure completions and supports neither half
+status: refereed
+
+## G | the coherent information of one use is negative at late times for inputs
+present: "the coherent information of one use is negative at late times, from a time that depends on how mixed the input is, for each input that is mixed on a bond, at very strong disorder (qc-mixed)"
+support: `qc-mixed`: 0 < h ≤ 2^{-512}, I_c ≤ −r h ℓ/8 for s ≥ s_mix(r); not uniform over inputs
+status: refereed
+
+## G | reproduced its fourteen endpoints with an independent pr
+present: "The referee replayed the certificate with the author's scripts and reproduced its fourteen endpoints with an independent scalar program, written with exact fractions and integer square roots, which is why the result is recorded as checked"
+support: `ft-enclosure`, provenance and remark Check; REVIEW30 says "independent scalar implementation"
+status: refereed, recomputed
+
+## H | 4 :: The weakest sufficient estimate found so far
+present: "An integrated joining estimate for two and three copies of one length at a common energy, with a loss e^{-C√n}, for ℓ ≥ 10^7, suffices (sr-criterion; a pointwise form, sr-pointwise) … The weakest hypothesis found is a loss e^{-U(n)} whose dyadic sum 𝒟(k) tends to zero, for instance e^{-Cn^α} with α<1 (jc-criterion)"
+support: `sr-criterion`; `jc-criterion`, hypothesis (2) with display (1) and part (b); `jc-open` item (1)
+status: refereed (conditional implications; the hypotheses are not proved)
+
+## H | 11 :: accepted after repair
+present: "was refereed in the third campaign and accepted, all but one after repair (x-ch-anylaw with clarifications only; x-pl-ko after it was split); the record of each says what changed"
+support: `reviews/x-ch-anylaw.md`; `consolidation/STATUS_CHANGES.md` (rows of 2026-12-04 for x-pl-ko); `REVIEW_D1.md` to `REVIEW_D3.md`
+status: project record
+
+## H | Closed 1 :: a draft
+present: "The first report records (e-obstructions) that the bound for its cone expansion needs σ/J ≥ 21, …"
+support: `dag.md`, row e-obstructions: accepted (`REVIEW_D3.md`)
+status: refereed
+
+## H | ibid. :: Two further referee reports
+present: "Five further referee reports concern steps that the transcribers had supplied or that the audits could not settle: REVIEW26b.md for qc, REVIEW_T3.md for ch, sr and cu, REVIEW_T4.md for qa, cw, ft and tp, REVIEW_T5a.md for jc and cr, and REVIEW_T5b.md for cf; the second, third and fourth found four statements that needed correction (ch-leads, ch-shear, qa-rank-one, cr-uniform), which were corrected"
+support: the five files in `theory/large_t/`; `consolidation/STATUS_CHANGES.md` (rows for qa-rank-one, tp-criteria, cr-uniform); `reviews/ch-leads.md`, `reviews/ch-shear.md`
+status: project record
+
+## H | Table :: qa: REPORT29 / REVIEW29
+present: the rows qa, ft, cw, tp of the table now name REVIEW_T4.md; the rows jc, cr name REVIEW_T5a.md; the row cf names REVIEW_T5b.md
+support: `theory/large_t/REVIEW_T4.md`, `REVIEW_T5a.md`, `REVIEW_T5b.md`, verdict tables
+status: project record
+
+## H | last paragraph :: parts E to H of the ledger
+present: "was read against the node files by further agents, which wrote the parts E to I of the ledger"
+support: `paper/ledger/E.md` to `paper/ledger/I.md`
+status: project record
+
+## H | para 1, last sentence :: No search was made for earlier statements
+present: "The reports made no search for earlier statements of their own results; the check described below was made afterwards, and that the results are new is not claimed"
+support: `theory/large_t/LIT3_pointwise.md`, `LIT3_chain.md`, `LIT3_channel.md`
+status: literature (search outcome)
+
+## I | Version 1, 4 December 2026
+present: "Version 2, 5 December 2026"
+support: `paper/build-info.tex`
+status: project record
+
+## I | R2 holds for sigma/J>=11.249903
+present: "On the lattice the bound of R2 holds for σ/J ≥ 11.249903"
+support: `z-threshold` (lattice only; the clause of R2 on finite patches is stated at 11.85 in `h-spatial`)
+status: refereed
+
+## I | The method cannot reach the benchmark
+present: "The method, a scalar criterion with one weight for every edge, cannot reach the benchmark (a test on blocks is not excluded): at σ/J = 2.309, 4, 6, 8, 10 and 10.1 its criterion and a convergent sum over self-avoiding walks cannot hold together, whatever weight is chosen"
+support: `z-obstruction` (b), (d) and its remark Scope
+status: refereed
+
+## I | reproduced with an independent program in rational arithmetic
+present: "by a certificate that the referee replayed and reproduced with an independent program, written with exact fractions and integer square roots"
+support: `ft-enclosure`, provenance and remark Check
+status: refereed, recomputed
+
+## I | lies between two explicit multiples of sqrt d
+present: "log(JT) lies between two explicit multiples of √d, for d beyond an onset that is astronomically large"
+support: `ch-crossing`, statement and the remark on the onset d_0(h,f)
+status: refereed
+
+## I | asymptotic to an explicit constant times
+present: "the plateau is asymptotic to a positive constant, given by a formula that is not evaluated in closed form, times β^{d-1}d^{-2}"
+support: `ch-plateau` (6) and the remark that none of the ingredients of c_h is evaluated in closed form
+status: refereed
+
+## I | equals the long-clock limit of the rate of R10
+present: "equals the long-clock limit of the strip's own rate on the Abel clock (the quantity of R10, for the strip)"
+support: `q-rate` (d); the equality with the lattice rate is open (`q-open`)
+status: refereed
+
+## I | is reduced to two estimates that are not proved
+present: "a matching lower bound on strips of width two or more would follow from any one of several estimates, none of which is proved"
+support: `q-reduction` (43); `tp-criteria` (3) or its Abel-excess alternative (5)
+status: refereed (conditional implications)
+
+## I | the 4 is replaced by Delta_max
+present: "On a graph of largest degree Δ_max the distance is √π Δ_max h + o(h), for h below a threshold that depends on the degree; the mixture is proved on Z^D, with 2D matchings"
+support: `cu-diamond` (a) for 0 < h ≤ (16b)^{-128}, b = max(2, Δ_max); (d) for Z^D
+status: refereed
+
+## I | the classical capacity of the plateau is log n minus
+present: "for σ/J ≥ 2^{64} the classical capacity of the plateau is log n minus an explicit term of order h log(1/h), up to o(h)"
+support: `j-plateau`, setting 0 < h ≤ 2^{-64} and display for C
+status: refereed
+
+## I | R14, "and tends to zero"
+present: "and for σ/J ≥ 11.85 it tends to zero"
+support: `qc-upper` (0 < h ≤ 1/11.85)
+status: refereed
+
+## I | every compression of the output to a finite rectangle
+present: "for two neighbouring input sites and σ/J ≥ 2^{64}, the output compressed to a finite rectangle and one flag gives a channel with zero capacity from an explicit time on, which grows with the rectangle"
+support: `qa-rectangle` (0 < h ≤ 2^{-64}; the compression 𝒵_m; the time s_m)
+status: refereed
+
+## I | the question is equivalent to one inequality that is not proved
+present: "whether the channel of the two sites is antidegradable from a finite time on, which would give zero capacity, is equivalent to one inequality that is not proved"
+support: `qa-criterion` (b)
+status: refereed
+
+## I | Each result above was written by one AI model
+present: "Each theorem or bound above was written by one AI model and accepted by a different one acting as referee … The computed values without certificate (R12) and the input from the literature (R15) are marked where they appear"
+support: `dag.md` (statuses); `cf-profile` is numerics and `in-saw3` an input
+status: project record
+
+## I | also reproduced by an independent exact computation
+present: "also reproduced by an exact or closed-form computation (for some of them by the referee running the author's program again)"
+support: `CLAUDE.md`, definition of checked; the provenance lines of `h-certificate`, `c-endpoint`
+status: project record
+
+## I | The audits corrected 31 passages
+present: "The audits corrected 32 passages that differed from their sources in the mathematics"
+support: the Counts sections of `consolidation/audit/*.md`: 9 in the first edition, 22 in the audits of the twenty-four later reports, 1 in `consolidation/audit/n.md`
+status: project record
+
+## I | small compared with a power of ell
+present: "This is proved only when the distance is at most a small constant multiple of ℓ (ℓ/100 on the square lattice)"
+support: `m-joint` (A) (c), 2 ≤ d ≤ ℓ/100; `cw-window` on Z^D
+status: refereed
+
+## A | No human mathematician has checked any of it
+present: the sentence was removed on 5 December 2026 at the request of the project's owner; the Authorship note now reads "The proofs were written by AI models and refereed by a different AI model; the node files printed here were transcribed from the refereed reports by a third. The status printed beside each result says exactly how far it has been checked."
+support: `CLAUDE.md`, Statuses and "Who does what"
+status: project record
+
+## B | None has been checked by a human
+present: the sentence was removed on 5 December 2026 at the request of the project's owner
+support: none needed
+status: project record
+
+## D | No human mathematician has checked any proof
+present: the sentence was removed on 5 December 2026 at the request of the project's owner
+support: none needed
+status: project record
+
+## I | No human mathematician has checked any proof
+present: the sentence was removed on 5 December 2026 at the request of the project's owner
+support: none needed
 status: project record

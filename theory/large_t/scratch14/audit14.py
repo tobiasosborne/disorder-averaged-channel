@@ -41,4 +41,22 @@ for ix,row in enumerate(report.split('also hold at the other four disorders.',1)
  if not re.match(r'^\|\d',row):continue
  w,*v=row.strip('|').split('|');assert list(map(F,v))==[current_rows(['2.309','4','6','8','10'].index(w))[t] for t in range(6,13)],w
 for path in re.findall(r'python3 ([\w]+\.py)',report):assert (base/path).exists(),path
-print('Plateau and finite-time endpoint tables agree with certificate outputs. Seconds',round(time.monotonic()-start,3))
+# Check the threshold and its two finite certificates against the theorem text.
+pivot = lines('pivot14.out')[0].split()
+extended = lines('threshold14.out')[0].split()
+assert pivot[0] == 'parameters' and extended[0] == 'pivot14.out'
+def value(tokens, key):
+    return int(tokens[tokens.index(key)+1])
+def decimal_pattern(integer, digits):
+    return str(integer // 10**digits) + '.' + str(integer % 10**digits).zfill(digits)
+threshold = decimal_pattern(value(extended,'sigma_millionths'),6)
+assert report.count(threshold) >= 3
+for key in ('required_upper','loss_lower','q_upper'):
+    assert decimal_pattern(value(pivot,key),9)[1:] in report
+assert decimal_pattern(value(extended,'q_upper_trillionths'),12)[1:] in report
+assert f"{value(pivot,'leaves'):,} accepted rectangles" in report
+for row in lines('far14.out'):
+    parts=row.split()
+    if parts[0] in ('4.25','5','8','16') and parts[1]=='2.309':
+        assert '10^{-'+parts[4]+'}' in report
+print('Threshold, plateau and finite-time endpoint tables agree with certificate outputs. Seconds',round(time.monotonic()-start,3))

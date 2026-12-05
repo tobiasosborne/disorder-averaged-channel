@@ -1,0 +1,56 @@
+\nodehead{cu-layer}{The first additional landing layer in every dimension}{accepted}{\nref{cu-fixed-distance}, dictionary}
+\units{$\sigma$-units}
+\provenance{REPORT25 \S7 display (7.2) and step $\langle1\rangle7$ (from ``In the half-space after removing $de_1$'' to the end), \S9 step $\langle1\rangle3$ (cube multipliers); summary item 4, second sentence}{REVIEW25 summary table target 8: ``CORRECT'' (expansion after subtracting the full axial plateau or plateaus); \S4 (``\S7 step 7 and \S9 step 3'' and the enumeration table); accepted statement 8 of \S7}{exact counts of paths: the referee's occupied-site depth-first enumeration and independent Manhattan-distance test for $D=2,3$, $d=1,\dots,4$ (table in the remark \emph{Check}); no sampling}
+\begin{statement}
+This node concerns the hypercubic lattice $\Z^D$, $D\ge1$ (not the square lattice of the dictionary), in the notation and limits of \nref{cu-fixed-distance}: $h\downarrow0$ at fixed $D$ and $d\ge1$, $\Theta_m=h^m\ell^{m-1}$, $k_m$, $V_m(\infty)$, $C_m(\infty)=k_mV_m(\infty)$, $Q_d(\infty)=\sum_{x_1\ge d}\Pi_{xo}$, $P_{d-1}(\infty)=\sum_{\abs x_\infty\ge d}\Pi_{xo}$.
+
+\textbf{(a)} (Half-space.) After subtracting the axial site plateau,
+\begin{equation}
+ Q_d(\infty)-\Pi_{de_1,o}=h^{d+1}\ell^{d}\Bigl([1+2(D-1)(d+1)]\,k_{d+1}V_{d+1}(\infty)+o(1)\Bigr).\tag{1}
+\end{equation}
+\textbf{(b)} (Cube.) After subtracting the sum of the $2D$ axial site plateaus $\Pi_{\pm de_j,o}$, the cube escape $P_{d-1}(\infty)-\sum_{j,\pm}\Pi_{\pm de_j,o}$ equals $h^{d+1}\ell^{d}\bigl(\mu_{D,d}\,k_{d+1}V_{d+1}(\infty)+o(1)\bigr)$ with multiplier
+\[
+ \mu_{D,d}=2D\bigl[1+2(D-1)(d+1)\bigr]\ \ (d\ge2),\qquad \mu_{D,1}=2D+8\binom D2 .
+\]
+\textbf{(c)} (Axial detours.) The number of simple nearest-neighbour paths of length $d+2$ from $o$ to $de_1$ (two excess edges) is exactly $2(D-1)\binom{d+1}{2}$.
+
+These are limits at fixed distance: (1) is not a two-term expansion about $\Theta_dC_d(\infty)$, and the count (c) concerns paths; nothing is said about the plateau contribution of the detour paths beyond their number.
+\end{statement}
+\begin{proof}
+\step{1}{1} Reduction to the finite cube at order $m=d+1$.
+\pf By \nref{cu-fixed-distance} step $\langle1\rangle1$ with $m=d+1$ (``use $m=d+1$ for both assertions''), in a cube of fixed radius $L=8(m+3)$ the half-space plateau, the half-space plateau minus the axial site and the cube escape differ from the corresponding sums of cube site plateaus by $o(h^{m+1})$, which is $o(\Theta_{d+1})$, and pure point type with nonnegative summation identifies them with sums of site plateaus. By \nref{cu-fixed-distance} step $\langle1\rangle2$, sites at Manhattan distance greater than $d+1$ contribute $o(\Theta_{d+1})$ in the fixed cube. Hence the left side of (1) is, up to $o(\Theta_{d+1})$, the sum of the plateaus of the sites with $x_1\ge d$, $x\ne de_1$, $\abs x_1=d+1$.
+\step{1}{2} The sites at distance $d+1$ in the half-space after removing $de_1$ and their shortest paths.
+\pf
+In the half-space after removing $de_1$, distance $d+1$ contains $(d+1)e_1$ with one path and $de_1\pm e_j,\ 2\le j\le D$, each with $d+1$ choices for the location of its transverse step.
+Each of these sites has Manhattan distance $d+1$ and each shortest path to it gives the coefficient $C_{d+1}(\infty)$ at the scale $\Theta_{d+1}$, by \nref{cu-fixed-distance} (a): the site $(d+1)e_1$ contributes one path, and each of the $2(D-1)$ sites $de_1\pm e_j$ contributes $d+1$ paths.
+\step{1}{3} Proof of (a).
+\pf By steps $\langle1\rangle1$ and $\langle1\rangle2$ the left side of (1) is $\Theta_{d+1}\bigl([1+2(D-1)(d+1)]C_{d+1}(\infty)+o(1)\bigr)$, and $\Theta_{d+1}=h^{d+1}\ell^d$, $C_{d+1}(\infty)=k_{d+1}V_{d+1}(\infty)$.
+\step{1}{4} Proof of (b): the cube layers.
+\pf
+In (1) the cube version after subtraction of all $2D$ axial site plateaus has coefficient $2D[1+2(D-1)(d+1)]C_{d+1}(\infty)$ for $d\ge2$; each site in the next layer is then assigned to one face. At $d=1$ the double-coordinate sites belong to two faces and there are $4\binom D2$ of them with two paths each, so the factor is $2D+8\binom D2$. These identities follow from the layer enumeration and \S 7's shortest-path result; the runs check only the counts.
+In the cube escape the axial sites are the $2D$ sites $\pm de_j$, and the sites of $\abs x_\infty\ge d$ at Manhattan distance $d+1$ are, for each of the $2D$ faces $\{\pm x_j=d\}$, the site $\pm(d+1)e_j$ (one path) and the $2(D-1)$ sites $\pm de_j\pm e_k$, $k\ne j$ ($d+1$ paths each); for $d\ge2$ these sites lie in one face only, which gives the multiplier $2D[1+2(D-1)(d+1)]$ by \nref{cu-fixed-distance} (a); for $d=1$ the $4\binom D2$ sites $\pm e_j\pm e_k$ ($j<k$) belong to two faces, are counted once, and have two paths each, so that the multiplier is $2D\cdot1+4\binom D2\cdot2=2D+8\binom D2$.
+\step{1}{5} Proof of (c): the axial detours.
+\pf
+For the axial endpoint a simple path with two excess edges has either an impossible longitudinal backtrack on the axis or two opposite transverse steps in distinct columns; these can be chosen in $2(D-1)\binom{d+1}{2}$ ways. This proves the detour count independently of an additivity claim for those longer paths.
+(Spelled out by the transcriber from the definitions: a simple path of length $d+2$ to $de_1$ has two excess edges; a longitudinal backtrack on the axis would revisit a site, so the two excess edges are opposite transverse steps $\pm e_j$, $j\ge2$, taken in two distinct columns $0,\dots,d$ of the axis. Choosing $j$ ($D-1$ ways), the sign ($2$ ways) of the first transverse step, and the pair of columns ($\binom{d+1}{2}$ ways, the first step in the lower column) gives $2(D-1)\binom{d+1}{2}$.)
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a), step $\langle1\rangle4$ gives (b), step $\langle1\rangle5$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The proof uses the proof and the conclusions (a) and steps 1, 2 of \nref{cu-fixed-distance}, which in turn use the proofs of \nref{s-coefficient}, \nref{g-additivity} and \nref{s-series} at the new geometry; REVIEW25 lists for accepted statement 8 ``the static inputs of statement 7, with \nref{g-additivity} steps 1--4 for the path-count comparison'' (these are the additivity over shortest paths contained in \nref{cu-fixed-distance} (a)). (ii) The parenthesis at the end of step $\langle1\rangle5$ spells out the sentence of the report (``either an impossible longitudinal backtrack on the axis or two opposite transverse steps in distinct columns; these can be chosen in $2(D-1)\binom{d+1}{2}$ ways'') using only the definitions; ``a simple path with two excess edges'' means a simple path of length $d+2$. (iii) In step $\langle1\rangle4$ the cube multipliers are those of REPORT25 \S9 step $\langle1\rangle3$ and REVIEW25 \S4 (``For the cube, the corresponding coefficient multiplier is $2D[1+2(D-1)(d+1)]$ for $d\ge2$. At $d=1$, the $4\binom D2$ double-coordinate sites have two paths each, and must only be counted once each. The multiplier is then $2D+8\binom D2$''); the explicit description of the sites of the layer is the transcriber's enumeration, which the enumeration table below confirms for $D=2,3$, $d\le4$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} ``The detour count concerns paths, and its plateau contribution is undetermined at subleading order'' (REVIEW25 \S4); ``In particular the first additional landing layer and the first axial detours encode different effects'' (REPORT25). The dimension dependence of the axial site's own subleading term is not resolved here: (1) does not identify the first dimension-dependent term in the full half-space probability minus its leading monomial.
+\end{remark}
+\begin{remark}
+\emph{Check.} Counts of paths by the referee's independent occupied-site depth-first enumeration and a separate Manhattan-distance test (REVIEW25 \S4), for $d=1,2,3,4$ (identities, not asymptotics):
+\begin{center}\begin{tabular}{@{}lll@{}}
+$D=2$: first half-space layer & $1,1,1,1$ & first cube layer $4,4,4,4$\\
+additional half-space layer & $5,7,9,11$ & additional cube layer $12,28,36,44$\\
+axial detours & $2,6,12,20$ & \\
+$D=3$: first half-space layer & $1,1,1,1$ & first cube layer $6,6,6,6$\\
+additional half-space layer & $9,13,17,21$ & additional cube layer $30,78,102,126$\\
+axial detours & $4,12,24,40$ &
+\end{tabular}\end{center}
+(The additional half-space layer count is $1+2(D-1)(d+1)$: for $D=2$, $1+2(d+1)=5,7,9,11$; for $D=3$, $1+4(d+1)=9,13,17,21$; the additional cube layer is $2D[1+2(D-1)(d+1)]$ for $d\ge2$ and $2D+8\binom D2$ for $d=1$ ($D=2$: $12$; $D=3$: $30$); axial detours $2(D-1)\binom{d+1}2$.) The report states that its runs check only these counts.
+\end{remark}

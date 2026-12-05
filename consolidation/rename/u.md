@@ -70,6 +70,7 @@ forced by reserved symbols (`A`, `b_j`, `C_d`, `U_d`, `D`, `G`, `H`, `P`, `p_i`,
 | (8) | u-rate | u-rate (5) (step 1.5.3) |
 | (9) | u-late | u-late (4) |
 | (10) | u-late | u-late (1) |
+| section 6 step 2, text after (10) (the bound for $\lvert E\rvert>\alpha$, referee $\langle1\rangle2$) | u-late | u-late (2) |
 | (11) | u-late | u-late (5) |
 | (12) | u-late | u-late (6) |
 | (13), (14) | u-late | u-late (7), (8) |

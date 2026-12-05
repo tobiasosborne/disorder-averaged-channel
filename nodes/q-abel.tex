@@ -1,0 +1,101 @@
+\nodehead{q-abel}{Abel rate of an open strip of fixed width: a top eigenvalue of the Riccati transfer}{accepted}{\nref{a-slab}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$ on the strip, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT21 \S3, steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (1), (2), (3); summary item 1 (positive-width part)}{REVIEW21 verdict table row 1 (``correct after repair'': the repair concerns the zero-height continuity of \nref{q-rate}, not this node), the paragraphs ``\S3 steps 1--3'', ``\S3 steps 4--5'' (lines 30--36), accepted statement 1 (line 173--178): no repair of this node; no random symplectic-product theorem is used}{exact rational arithmetic on an open six-column two-row rectangle at $h=2/5$: the Riccati surface, the Gramian and the tagged landing Gramian at six cuts, at $-3/11$ and at $-3/11+\ii/3$, and $\Im\mathcal A=(\eta/h)\mathcal F$; author's scripts \texttt{theory/large\_t/scratch21/check\_exact.py}, rerun by the referee; identities only, on one deterministic configuration}
+\begin{statement}
+Let $W\ge1$ be an integer, $h>0$, $\eta>0$. Let $\mathcal S_W=\Z\times\{1,\dots,W\}$ be the strip with open transverse edges, $\widetilde H=\diag(v)-hA$ its Hamiltonian with independent standard Gaussian potentials, $o=(0,a)$ with launch row $a\in\{1,\dots,W\}$ (arbitrary), and let $Q_{W,d}(u/\sigma)$ be the population in the columns $x_1\ge d$ at time $t=u/\sigma$. Put
+\[
+ Q^{\mathrm A}_{W,d}(\eta)=2\eta\int_0^\infty\ee^{-2\eta u}\,Q_{W,d}(u/\sigma)\,\dd u ,
+\]
+the Abel average at width $\eta$ (mean time $1/(2\sigma\eta)$), and $a_\eta=\log(1+\eta/(8h))$. Let $A_\perp$ be the adjacency of the path on the $W$ rows, $D(v)=\diag(v)-hA_\perp$ for $v\in\R^W$, $z=E+\ii\eta$, $E\in\R$, $D_z(v)=(D(v)-zI)/h$, and let $\rho$ be the standard Gaussian density; each fresh column $v=(v_1,\dots,v_W)$ has independent standard Gaussian entries. On the compact set
+\[
+ \mathcal X_\eta=\{X\in\C^{W\times W}:\ X=X^t,\ \Im X\succeq0,\ \norm X\le h/\eta\}
+\]
+let $C(\mathcal X_\eta)$ be the space of continuous Hermitian-matrix-valued fields $\mathsf H$ with the uniform operator norm $\norm{\mathsf H}_\infty$, and for $X\in\mathcal X_\eta$ put $\mathcal A=(D_z(v)-X)^{-1}$,
+\begin{equation*}
+ (\mathcal L_E\mathsf H)(X)=\int\mathcal A\,\mathsf H(\mathcal A)\,\mathcal A^{\ast}\ \prod_{j=1}^W\rho(v_j)\,\dd v_j . \tag{1}
+\end{equation*}
+\begin{enumerate}
+\item[(a)] (Top eigenvalue.) $\mathcal L_E$ is a bounded positive operator on $C(\mathcal X_\eta)$; with $a_n(E)=\norm{\mathcal L_E^n\mathsf I}_\infty$ ($\mathsf I$ the constant identity field), its spectral radius is $\lambda_W(E,\eta)=\lim_na_n^{1/n}=\inf_na_n^{1/n}>0$, and it is an eigenvalue with a nonzero positive semidefinite eigenfield. The function $E\mapsto\lambda_W(E,\eta)$ is upper semicontinuous, tends to $0$ as $\abs E\to\infty$, and attains a positive maximum $\lambda_\ast(\eta)=\max_{E\in\R}\lambda_W(E,\eta)$.
+\item[(b)] (Abel rate.) For every launch row
+\[
+ r^{\mathrm A}_W(h,\eta):=\lim_{d\to\infty}-d^{-1}\log Q^{\mathrm A}_{W,d}(\eta)=-\log\max_{E\in\R}\lambda_W(E,\eta),
+\]
+and, with $k_0=(q_0+\sqrt{q_0^2+4})/2$, $q_0=h^{-1}\sqrt{1+(2h)^2+\eta^2}$,
+\begin{equation*}
+ 2a_\eta\ \le\ r^{\mathrm A}_W(h,\eta)\ \le\ 2\log k_0\ \le\ 2\operatorname{arsinh}\!\left(\frac{\sqrt{1+(2h+\eta)^2+\eta^2}}{2h}\right). \tag{2}
+\end{equation*}
+\item[(c)] (Dependence on $\eta$.) At fixed $W,h$ the function $\eta\mapsto r^{\mathrm A}_W(h,\eta)$ is nondecreasing and concave on $(0,\infty)$; hence $r^{\mathrm A}_{W,0}(h):=\lim_{\eta\downarrow0}r^{\mathrm A}_W(h,\eta)=\inf_{\eta>0}r^{\mathrm A}_W(h,\eta)$ exists.
+\item[(d)] (Finite slab.) Let $d\ge2$, $n=d-1$, $B=1+(h/\eta)^2$. For the bare slab $[1,n]\times[1,W]$ with the rightmost diagonal block loaded by $-hX$ ($X\in\mathcal X_\eta$) let $\mathsf P_n(X)=hG^X_{n,1}$ be the boundary-to-boundary block of its resolvent at $z$, and $\mathsf b_n(E)=\E\norm{\mathsf P_n(0)}_F^2$. Let $H_R$ be the map that sends a source on column $2$ to the response, in the columns $\ge d$, of the resolvent at $z$ of the detached right lead $[2,\infty)\times[1,W]$. Then, at every $E$,
+\begin{equation*}
+ B^{-2}\,\mathsf b_n(E)/h^2\ \le\ \E\norm{H_R}_F^2\ \le\ B^{3}\,\mathsf b_n(E)/h^2 . \tag{3}
+\end{equation*}
+\end{enumerate}
+No theorem on products of random symplectic matrices is used in this node. $\norm{\cdot}$ is the Euclidean operator norm and $\norm{\cdot}_F$ the Frobenius norm.
+\end{statement}
+\begin{proof}
+\step{1}{1} The iterates of (1) compute a two-end transmission, and $\mathcal L_E$ is bounded, positive and continuous.
+\pf In a bare $n$-column slab $[1,n]$ load the rightmost diagonal block by adding $-hX$, $X\in\mathcal X_\eta$. Its inverse at $z$ exists and has norm $\le1/\eta$, by the imaginary-part inequality. Write $\mathsf P_n(X)=hG^X_{n,1}$. Generating the columns from right to left, the solution satisfies $\psi_j=\mathcal A_j\psi_{j-1}$ with $\mathcal A_j=(D_z(v_j)-\mathcal A_{j+1})^{-1}$ and $\mathcal A_{n+1}=X$; hence $\mathsf P_n=\mathcal A_n\mathcal A_{n-1}\cdots\mathcal A_1$ (the source on column $1$ is $h\psi_0$). Each $\mathcal A_j\in\mathcal X_\eta$, by symmetry of $D_z(v_j)$ and $X$, the inverse imaginary-part identity and the norm bound. With independent columns, $\mathcal L_E^n\mathsf I(X)=\E[\mathsf P_n(X)\mathsf P_n(X)^{\ast}]$. Bounded convergence gives continuity of $\mathcal L_E\mathsf H$ and positivity of (1). Write $a_n(E)=\norm{\mathcal L_E^n\mathsf I}_\infty$; this equals the operator norm of $\mathcal L_E^n$ on the real ordered space of continuous Hermitian fields, by $-\mathsf I\preceq\mathsf H\preceq\mathsf I$ on its unit ball. The complexification has the same exponential growth (a factor at most two, by real and imaginary parts).
+\step{1}{2} The outer load costs a constant, and $\lambda_W(E,\eta)=\lim a_n^{1/n}=\inf a_n^{1/n}$.
+\pf Put $B=1+(h/\eta)^2$, $D_B=1+2(h/\eta)^2$ and $\mathsf b_n(E)=\E\norm{\mathsf P_n(0)}_F^2$. The resolvent identity gives $\mathsf P_n(X)=(I+hG^X_{n,n}(X-Y))\mathsf P_n(Y)$ and the same with $X,Y$ exchanged. Thus either Frobenius norm is at most $D_B$ times the other, and at most $B$ times the other if one load is zero (REVIEW21: the load identity and its reverse cost $1+(h/\eta)^2$ if one load is zero and $1+2(h/\eta)^2$ otherwise). In particular
+\begin{gather*}
+ \mathsf b_n/W\le a_n\le B^2\mathsf b_n,\qquad a_n\le WD_B^2\,\norm{\mathcal L_E^n\mathsf I(X)},\\
+ \norm{\mathcal L_E^n\mathsf I(X)-\mathcal L_E^n\mathsf I(Y)}\le(1+D_B)(h/\eta)\,Wa_n\norm{X-Y}.
+\end{gather*}
+For the last inequality subtract the two products, factor each difference once and use $\E\norm{\mathsf P_n(Y)}_F^2\le Wa_n$ (REVIEW21: expand the difference of $\mathsf P\mathsf P^\ast$ into two terms). The first two inequalities follow by taking traces and the supremum. Submultiplication $a_{m+n}\le a_ma_n$ gives $\lim a_n^{1/n}=\inf_na_n^{1/n}=\lambda_W$ by division into blocks (including the remainder $n=0$); this is the spectral radius formula for a bounded operator.
+\step{1}{3} $\lambda_W(E,\eta)\ge k_E^{-2}>0$ and an eigenfield exists.
+\step{2}{1} The lower bound $\mathsf b_n\ge k_E^{-2n}$.
+\pf Put $q_E=h^{-1}\sqrt{1+(2h+\abs E)^2+\eta^2}$ and $k_E=(q_E+\sqrt{q_E^2+4})/2$, so $k_E^2=q_Ek_E+1$. Generate forward $u_0=0$, $u_1=e_a$, $u_{j+1}=D_z(v_j)u_j-u_{j-1}$. Conditioning on the previous columns gives $\E\norm{D_z(v_j)u_j}^2\le q_E^2\,\E\norm{u_j}^2$ by independence and unit variance (REVIEW21: the conditional mean square of the fresh diagonal action is $\norm{u_j}^2+\norm{(-hA_\perp-E-\ii\eta)u_j}^2$, bounded by $h^2q_E^2\norm{u_j}^2$ before dividing the column equation by $h$). Minkowski's inequality and $k_E^2=q_Ek_E+1$ give $(\E\norm{u_{n+1}}^2)^{1/2}\le k_E^n$. Applying the bare slab operator minus $z$ to the homogeneous solution leaves only the last-column source $hu_{n+1}$; transpose symmetry and Cauchy--Schwarz on $e_a=(hG_{n,1})^tu_{n+1}$ give $\mathsf b_n\ge k_E^{-2n}$. Thus $\lambda_W\ge k_E^{-2}$.
+\step{2}{2} The eigenfield.
+\pf For $\mathsf t>\lambda_W$ form $\mathsf H_{\mathsf t}=\sum_{n\ge0}\mathsf t^{-n-1}\mathcal L_E^n\mathsf I$. Its trace at $X=0$ is at least $B^{-2}\sum_{n\ge0}\mathsf t^{-n-1}a_n\ge B^{-2}/(\mathsf t-\lambda_W)$ (here $\operatorname{tr}\mathcal L_E^n\mathsf I(0)=\mathsf b_n\ge a_n/B^2$ by step $\langle1\rangle2$, and $a_n\ge\lambda_W^n$ by the infimum formula). The Lipschitz bound of step $\langle1\rangle2$, divided by $\norm{\mathsf H_{\mathsf t}}_\infty$, is uniformly bounded, since $\sum\mathsf t^{-n-1}a_n\le B^2W\norm{\mathsf H_{\mathsf t}}_\infty$. Compactness of $\mathcal X_\eta$ and the finite matrix dimension (Arzel\`a--Ascoli) give a uniformly convergent subsequence of $\mathsf H_{\mathsf t}/\norm{\mathsf H_{\mathsf t}}_\infty$ as $\mathsf t\downarrow\lambda_W$. Its limit is positive semidefinite, of norm one, and (1) takes it to $\lambda_W$ times itself, by the resolvent series identity $\mathcal L_E\mathsf H_{\mathsf t}=\mathsf t\mathsf H_{\mathsf t}-\mathsf I$ and the operator resolvent identity. Equation (1) needs neither compactness of $\mathcal L_E$ nor simplicity for this conclusion (REVIEW21).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Reduction from a single launch site to the slab, (3), and the pointwise lower bound.
+\step{2}{1} Inequality (3).
+\pf For $d\ge2$ put $n=d-1$ and cut between columns $1$ and $2$. In the detached right lead let $H_R$ be as in the statement. Use the right surface $X=hG^{[d+1,\infty)}_{d+1,d+1}$ to load $[2,d]$; step $\langle1\rangle2$ applies at the load zero and at this load pointwise, without an independence requirement. The solution beyond $d$ is the detached lead resolvent applied to $h$ times its value at $d$; adding its squared norm costs at most $B$ (REVIEW21: the squared norm beyond the last column of the detached block costs at most $1+(h/\eta)^2$). This gives (3).
+\step{2}{2} The full response and the cavity.
+\pf Eliminate the lead on $(-\infty,0]$ and the lead on $[2,\infty)$ onto column $1$. Write $U_0$ and $U_2$ for their detached surface resolvents. With $g=U_0e_a$ and $y=(D(v_1)-z-h^2U_0-h^2U_2)^{-1}g$, the full response on the observed tail is $h^2H_Ry$, by the block equations. Always $\norm g\le1/\eta$ and $\norm y\le1/\eta^2$.
+\step{2}{3} An explicit row-selection lower bound.
+\pf Set
+\begin{gather*}
+ \mathsf b_{\mathrm{row}}=\frac{\min(1,h,\eta)^{W-1}}{(2h+\eta+1)^W},\qquad
+ \delta=\min(1,\mathsf b_{\mathrm{row}}\eta^2/4),\\
+ V=2+2h+h^2/\eta+h^2/\delta,\qquad K=2+2h+\eta+2h^2/\eta .
+\end{gather*}
+Require all column $-1$ potentials in $[E+V,E+V+1]$ and all column $0$ potentials in $[E-\delta,E+\delta]$. The surface on $-1$ has norm $\le\delta/h^2$ by taking the real part of its inverse, using the norm $1/\eta$ on the farther lead. The bare matrix $(-hA_\perp-\ii\eta)^{-1}e_a$ has every entry of modulus at least $\mathsf b_{\mathrm{row}}$: the endpoint minor between rows $j,a$ factors into $h^{\abs{j-a}}$ and the determinants of the two exterior tridiagonal blocks (expand along the unique chain of off-diagonals between the deleted indices); their combined size is $W-1-\abs{j-a}$, each singular value of either block is at least $\eta$, and the full determinant is at most $(2h+\eta)^W$ in modulus. The inverse identity then bounds the norm change by $2\delta/\eta^2\le\mathsf b_{\mathrm{row}}/2$. Hence $\abs{g_j}\ge\mathsf b_{\mathrm{row}}/2$ for every $j$. This holds at a transverse edge as well (REVIEW21: the constants hold at a transverse edge).
+\step{2}{4} The chosen column-$1$ event, and the lower bound on the tail.
+\pf Choose $j$ maximizing $\norm{H_Re_j}$ using the right lead alone. Set $\mathsf b_1=\mathsf b_{\mathrm{row}}/(4K)$ and
+\[
+ L_1=1+(1/\eta+K/\eta^2)\max\bigl(4K/\mathsf b_{\mathrm{row}},\ 2\sqrt W/\mathsf b_1\bigr).
+\]
+Require the column $1$ entries to lie in $[E,E+1]$ at $j$ and in $[E+L_1,E+L_1+1]$ elsewhere. The equation for $y$ has coefficient $L_1(I-e_je_j^\ast)+D'$ with $\norm{D'}\le K$. Projecting off $j$ gives $\norm{y_{\ne j}}\le(1/\eta+K/\eta^2)/L_1$. The $j$-th equation gives $\abs{y_j}\ge\mathsf b_{\mathrm{row}}/(2K)-\norm{y_{\ne j}}\ge\mathsf b_1$. Consequently $\norm{H_Ry}\ge\mathsf b_1\norm{H_R}_F/(2\sqrt W)$. Conditional on the right lead, the three column events have probability
+\begin{equation*}
+ p(E)=p_{V,1}^{\,W}\,p_{-\delta,2\delta}^{\,W}\,p_{0,1}\,p_{L_1,1}^{\,W-1},\qquad p_{v,l}=\int_{E+v}^{E+v+l}\rho(s)\,\dd s . \tag{4}
+\end{equation*}
+(The event on the column $-1$, the column $0$ and the column $1$: $W$, $W$ and $1+(W-1)$ entries.) Thus the full expected squared resolvent tail is between $h^4p(E)\mathsf b_1^2/(4W)$ and $h^4/\eta^4$ times $\E\norm{H_R}_F^2$. In particular there is no unexplained launch-row equivalence at an open edge.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{5} Energy integration selects the maximum; the rate; bounds; monotonicity and concavity.
+\step{2}{1} Plancherel and the integrand.
+\pf By \nref{a-slab} (a), applied to the strip (the proof of (3) there is the spectral theorem and holds for any graph), the Abel probability is obtained by integrating the expected squared tail against $\eta\,\dd E/\pi$. Each $a_n(E)$ is continuous in $E$, by the resolvent identity uniformly on $\mathcal X_\eta$ (the identity applies to the whole loaded slab). It tends to zero as $\abs E\to\infty$ by step $\langle1\rangle2$ and dominated convergence for the finite bare slab. Also $\int a_n\,\dd E\le B^2\pi Wh^2/\eta$, since the total squared resolvent norm integrated over $E$ for each unit source is $\pi/\eta$ (spectral theorem).
+\step{2}{2} Upper root bound.
+\pf The infimum $\inf_na_n^{1/n}$ of continuous functions is upper semicontinuous; it tends to $0$ at infinity and is positive by step $\langle1\rangle3$, so it attains a positive maximum $\lambda_\ast$. For $\mathsf t>\lambda_\ast$, each point of the energy line compactified by infinity has a neighbourhood and an integer $m\ge1$ with $a_m<\mathsf t^m$ throughout it. Take a finite subcover and the product $k$ of its lengths; then $a_k\le\mathsf t^k$ everywhere. Write $n=jk+r$, $1\le r\le k$, integrate $a_n\le\mathsf t^{jk}a_r$ in $E$, and use (3) and the upper single-source bound of step $\langle1\rangle4$. This proves the upper root bound $\limsup(\ldots)^{1/n}\le\lambda_\ast$ for the Abel probability.
+\step{2}{3} Lower root bound.
+\pf At a maximizer $E_\ast$, the bare $\mathsf b_n(E_\ast+s)$ is the Gaussian integral for $\mathsf b_n(E_\ast)$ after shifting all $nW$ potentials by a common $s$ in their density. Pairing $s$ with $-s$ gives a $\cosh$, at least one, so $\int_{-1/n}^{1/n}\mathsf b_n(E_\ast+s)\,\dd s\ge(2/n)\ee^{-W/(2n)}\mathsf b_n(E_\ast)$. On this interval $p(E)$ has a positive explicit lower bound, replacing each $p_{v,l}$ by $lM\exp[-(\abs{E_\ast}+1+\abs v+l)^2/2]$ (REVIEW21: the common Gaussian shift uses $nW$ variables and gives $2\ee^{-W/(2n)}/n$ on the interval about a maximizer, with the column probabilities bounded there). Equation (3) and step $\langle1\rangle2$ give the matching lower root bound. Hence $\lim_d(Q^{\mathrm A}_{W,d}(\eta))^{1/d}=\lambda_\ast(\eta)$ for every launch row, which is (b).
+\step{2}{4} The bounds (2).
+\pf The weighted evolution argument of \nref{a-slab} (b) (conjugate by the truncated horizontal distance times $a_\eta$; the change of the hopping has norm at most $\eta/2$) on the graph $\mathcal S_W$, an induced subgraph of $\Z^2$, gives $Q^{\mathrm A}_{W,d}(\eta)\le2\ee^{-2a_\eta d}$, hence $r^{\mathrm A}_W\ge2a_\eta$. Step $\langle1\rangle3$ at $E=0$ gives $\lambda_\ast\ge\lambda_W(0,\eta)\ge k_0^{-2}$, hence the upper rate bound $2\log k_0$; $2\log k_0=2\operatorname{arsinh}(q_0/2)$, and the right side of (2) is not smaller since $(2h)^2\le(2h+\eta)^2$.
+\step{2}{5} Monotonicity and concavity.
+\pf Following the Laplace-integral argument of \nref{a-width} (a), at fixed $d$ the unnormalized integral $Q^{\mathrm A}_{W,d}(\eta)/(2\eta)=\int_0^\infty\ee^{-2\eta u}Q_{W,d}(u/\sigma)\,\dd u$ is nonincreasing in $\eta$ by positivity of the integrand (comparison of the integrands with their $2\eta$ factors removed), and log-convex in $\eta$ by H\"older's inequality. Taking $-d^{-1}\log$ and the limit of (b), the factors $2\eta$ have vanishing logarithmic cost per column, so $r^{\mathrm A}_W(h,\cdot)$ is nondecreasing and concave (both properties survive a pointwise limit), and $r^{\mathrm A}_{W,0}=\lim_{\eta\downarrow0}r^{\mathrm A}_W=\inf_{\eta>0}r^{\mathrm A}_W$ exists.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf (a) is steps $\langle1\rangle1$ to $\langle1\rangle3$ together with $\langle2\rangle2$ of step $\langle1\rangle5$; (d) is step $\langle1\rangle4$; (b) and (c) are step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} \nref{a-slab} and \nref{a-width} are stated for $\Z^2$. The transcriber follows REVIEW21 (line 36: ``Plancherel and the weighted evolution estimate are \emph{a-slab} (a),(b), which apply on the strip as an induced graph''; ``concavity \dots\ as in \emph{a-width} (a)''): the identity (3) of \nref{a-slab} is the spectral theorem for any self-adjoint operator, and \nref{a-slab} (b) is stated for every induced subgraph $\Omega$ of $\Z^2$ and bounded weights $w$ vanishing at the source; the displayed consequence $Q^{\mathrm A}_d\le2\ee^{-2ad}$ is for the lattice, and for $\mathcal S_W$ it is the same proof with the weight $w=a_\eta\min(\abs{x_1},d)$ (truncated horizontal distance). The same applies to the convexity argument of \nref{a-width} (a), whose proof does not use the lattice. The statement of \nref{a-width} (a) itself is not used.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Part (b) takes $d\to\infty$ at fixed $\eta>0$; the zero-height limit $\lim_{\eta\downarrow0}r^{\mathrm A}_W(h,\eta)$ exists by (c) and equals the plateau rate $r_W(h)$ only by \nref{q-rate}, where the order of limits (distance first) is essential. The rate is independent of the launch row because (3) and step $\langle2\rangle4$ hold at every row, including edge rows. The width $W$ is fixed; no bound is uniform in $W$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The two scripts of REPORT21 \S14 (exact rational arithmetic on a six-column two-row rectangle at $h=2/5$) reproduce the Riccati surface, the Gramian and the tagged landing Gramian at six cuts and at positive height $\Im\mathcal A=(\eta/h)\mathcal F$; the referee reran them (REVIEW21, line 165) and an independent check of the loaded Riccati product with a complex symmetric boundary load. These are identities on finite systems, a check of formulas and code and not evidence about the lattice; no inequality is verified by them and no sampled quantity enters.
+\end{remark}

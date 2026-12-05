@@ -1,0 +1,49 @@
+\nodehead{j-discrimination}{Distinguishing two launch sites at the plateau}{accepted}{\nref{d-structure}, \nref{d-plateau}, \nref{h-spatial}, \nref{h-certificate}}
+\units{physical units, $h=J/\sigma$, $p=(\sqrt\pi/2)h$; probabilities of error (no rate)}
+\provenance{REPORT23 \S1 item 6 and \S3 E, steps $\langle1\rangle1$, $\langle1\rangle2$, displays (E1), (E2)}{REVIEW23 summary table item 6: ``CORRECT''; \S5 ``E. Distinguishing two launches'' $\langle1\rangle1$--2; accepted statement 6}{the referee's independent site and bond pinching Kraus lists gave the overlap coefficients on five square-patch codes (REVIEW23 \S6); the coefficients $1,\tfrac12,1,0$ are counts of common neighbours (REPORT23 \S4 item 2 for the bond)}
+\begin{statement}
+Let $\Lambda$ be the plane $\Z^2$ or a finite induced patch, $i\ne j$ two sites, with equal priors. Let $\Phi_\infty=\Psi$ be the atomic plateau of \nref{d-structure} and suppose it is trace preserving (this holds on $\Z^2$ and on every patch for $0<h\le1/11.85$, \nref{d-structure}~(b), \nref{h-spatial}~(c)). Write $\Omega_i=\Phi_\infty(\mathcal P_i)$, $\Pi_{yi}$ for the plateau kernel (the population of the landing $y$ from the launch $i$), $p_{\mathrm{best}}$ for the optimal probability of correctly deciding which of $i,j$ was launched, $p_{\mathrm{err}}=1-p_{\mathrm{best}}$, and $p_{\mathrm{pos}}=\frac12\sum_y\min(\Pi_{yi},\Pi_{yj})$ (the error of the site measurement followed by maximum likelihood). Let $0<h\le2^{-64}$, $\deg_i$ the number of neighbours of $i$ in $\Lambda$, $W_{yi}=(1-\deg_ip)\one_{y=i}+p\one_{y\sim i}$ the one-hop population column and $D(h)$ as in \nref{d-plateau}~(1).
+\begin{enumerate}
+\item[(a)] (Helstrom formula and the comparison.) $p_{\mathrm{err}}=\frac12-\frac14\norm{\Omega_i-\Omega_j}_1$ and
+\begin{equation*}
+ \Bigl\lvert p_{\mathrm{err}}-\tfrac12\sum_y\min(W_{yi},W_{yj})\Bigr\rvert\le D(h)/2. \tag{1}
+\end{equation*}
+\item[(b)] (All-distance bounds.)
+\begin{equation*}
+ \tfrac12\Pi_{ij}\ \le\ p_{\mathrm{err}}\ \le\ p_{\mathrm{pos}},\qquad p_{\mathrm{err}}\le P_R(\infty)\ \text{ on the plane if }\norm{i-j}_\infty>2R, \tag{2}
+\end{equation*}
+where $P_R(\infty)=\sum_{\abs y_\infty>R}\Pi_{yo}$ is the plateau escape probability from the sup-norm square of radius $R$ (translation invariance). With $R=\lfloor(\norm{i-j}_\infty-1)/2\rfloor$ and $0<h\le1/11.85$, $p_{\mathrm{err}}\le\min\bigl(1/2,\,U_h\ee^{-\theta(R+1)/2}\bigr)$, with $U_h=\mathcal U$ and $\theta$ of \nref{h-spatial}. At strong disorder ($0<h\le2^{-64}$), $0\le p_{\mathrm{pos}}-p_{\mathrm{err}}\le D(h)$. On a connected graph with $J>0$ and almost surely pure point spectrum, $\Pi_{ij}>0$, so $p_{\mathrm{err}}>0$ at every finite distance.
+\item[(c)] (One-hop coefficients.) For $0<h\le2^{-64}$ on the plane, $\frac12\sum_y\min(W_{yi},W_{yj})=c\,p$ with $c=1$ for neighbouring $i,j$, $c=\frac12$ at axial graph distance two (one common neighbour), $c=1$ at diagonal graph distance two (two common neighbours), and $c=0$ at graph distance greater than two. In particular $p_{\mathrm{err}}=\sqrt\pi h/2+o(h)$ for nearest neighbours, while the escape probability from radius zero is $4p+o(h)$. On a finite induced patch the distance-two coefficient is half the number of ambient common neighbours. At graph distance greater than two (c) gives only an $o(h)$ upper bound, with the all-distance bounds (b); the first nonzero term there is not determined.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a), (b): the Helstrom formula and the all-distance inequalities (REPORT23 E $\langle1\rangle1$).
+\step{2}{1} The Helstrom error.
+\pf For a binary decision effect $0\le\Theta\le I$ the success probability for equal priors is $(1+\operatorname{Tr}\Theta(\Omega_i-\Omega_j))/2$. The positive spectral projection of the trace-zero difference maximises this expression (valid also for trace class), and the positive part of the traceless difference has trace equal to half its trace norm; hence $p_{\mathrm{err}}=\frac12-\frac14\norm{\Omega_i-\Omega_j}_1$. A site measurement followed by maximum likelihood gives the same formula on the diagonals, namely $p_{\mathrm{pos}}$ for the error; the exact output entries are $\E\sum_\lambda u_\lambda(x)u_\lambda(y)u_\lambda(i)^2$ (\nref{d-structure}~(c) and its four-index moments), and the population columns $\Pi_{\cdot i}$ supply their diagonal. In particular $p_{\mathrm{err}}\le p_{\mathrm{pos}}$.
+\step{2}{2} The lower bound.
+\pf Offering the receiver the actual field and the pinching (eigenprojection) outcome can only improve the discrimination, and the output is then a preparation depending only on those labels; the classical error is $\frac12\E\sum_\lambda\min(u_\lambda(i)^2,u_\lambda(j)^2)$. This is at least $\Pi_{ij}/2$ by $\min(v,w)\ge vw$ on $[0,1]$, with $\Pi_{ij}=\E\sum_\lambda u_\lambda(i)^2u_\lambda(j)^2$. Hence $p_{\mathrm{err}}\ge\Pi_{ij}/2$. Positivity: for positive hopping and a trace-preserving pure-point plateau on a connected graph, if all eigenprojections had zero $(i,j)$ entry in a sample, the spectral theorem would give $(H^m)_{ij}=0$ at the graph distance $m$; but that entry is $(-J)^m$ times the positive number of shortest paths, as no stay is possible in $m$ steps. The spectral moment is legitimate since site vectors belong to the domains of all powers. Hence the sum of squared entries of eigenprojections is positive almost surely, and $\Pi_{ij}>0$. (This strictness remains under the weaker requirement that both tested site inputs are almost surely atomic.)
+\step{2}{3} The escape bound.
+\pf Disjoint radius-$R$ launch squares (for $\norm{i-j}_\infty>2R$) permit a decoder that is correct whenever the landing belongs to its own square; the error is at most the mean of the two escape probabilities, which by translation invariance is the single $P_R(\infty)$ on the plane. A patch admits the average of its two launch-specific escape bounds. With $D_\infty=\norm{i-j}_\infty\ge1$ and $R=\lfloor(D_\infty-1)/2\rfloor$, \nref{h-spatial}~(c) gives $\sup_tP_R(t)\le U_h\ee^{-\theta(R+1)/2}$ in the certified range ($\nu<1$ by \nref{h-certificate}), and the plateau limit gives $p_{\mathrm{err}}\le\min(1/2,U_h\ee^{-\theta(R+1)/2})$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$; the comparison $0\le p_{\mathrm{pos}}-p_{\mathrm{err}}\le D(h)$ is step $\langle1\rangle2$.
+\step{1}{2} (a), (c): the comparison with the one-hop model and the coefficients (REPORT23 E $\langle1\rangle2$).
+\step{2}{1} The comparison.
+\pf Each true site output $\Omega_i$ is within $D(h)$ in full trace norm of its diagonal model column $W_{\cdot i}$ (\nref{d-plateau}~(a), applied to $\mathcal P_i$; the diamond norm bounds the trace norm on a state). The triangle inequality in the Helstrom formula, with the two replacements costing $2D(h)/4=D(h)/2$, proves (1). Applying the same argument to the measured outputs (the dephased pair) gives the $D(h)$ comparison with $p_{\mathrm{pos}}$ and $0\le p_{\mathrm{pos}}-p_{\mathrm{err}}\le D(h)$.
+\step{2}{2} The coefficients.
+\pf At adjacent launches $1-\deg_ip$ and $1-\deg_jp$ both exceed $p$ and the graph is triangle free: only the two launch sites contribute to the model overlap, at $p$ each, and there are no common neighbours; the half overlap gives $p$ (coefficient $1$). At graph distance two each common neighbour contributes one $p$ and there is no launch-site contribution; on the plane the number of common neighbours is one (axial) or two (diagonal), whence the half overlaps $p/2$ and $p$. Beyond distance two the model supports are disjoint. On induced patches use the actual shared-neighbour count. In particular for nearest neighbours the true error is $\sqrt\pi h/2+o(h)$ (by (1) and $D(h)=o(h)$), while the escape for radius zero on the plane is $4p+o(h)$.
+\step{2}{3} Order $h$ at larger distance.
+\pf Thus an order-$h$ resolution of distant pairs does not determine their first nonzero error when the columns are disjoint to this order: at graph distance greater than two the result is an $o(h)$ upper bound and the all-distance inequalities (b). The optimal error and the escape are different observables.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} Equal priors and two launches; the plateau channel only where it preserves trace. The coefficients of (c) are for $0<h\le2^{-64}$. The exact Helstrom error involves four-point coefficients of the plateau; no closed form beyond order $h$ is given, and the first nonzero error beyond graph distance two is unresolved (\nref{j-open}). The certified exponential estimate in (b) holds for $0<h\le1/11.85$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes $\Omega_i=\Phi_\infty(P_i)$, $D_\infty$ and $B$ (the effect); the node writes $\Phi_\infty(\mathcal P_i)$, $\norm{i-j}_\infty$ and $\Theta$ (\texttt{consolidation/rename/j.md}). The report writes both $\Pi_{ij}$ and $\Pi_{yi}$ for the plateau kernel (landing from launch); the node defines it as the population of the landing $y$ from the launch $i$, which is $\E\sum_\lambda u_\lambda(y)^2u_\lambda(i)^2$ in the notation of the eigenvector expansion. ``$P_R(\infty)$'' is the plateau limit of the dictionary's escape $P_R(t)$, read as $\sum_{\abs y_\infty>R}\Pi_{yo}$. That $p_{\mathrm{err}}$ is also bounded by the average of the two launch-specific escape bounds on a patch is the report's sentence ``A patch admits the average of its two launch-specific escape bounds''. The statement that on a patch the coefficients at adjacent launches remain $1$ is not claimed: the referee states only the patch rule for graph distance two.
+\end{remark}
+\begin{remark}
+\emph{Check.} Coefficient counts only; no sampled evidence. The referee's Kraus lists (REVIEW23 \S6) reproduced the overlap coefficients on five square-patch codes. The inequalities are analytic.
+\end{remark}

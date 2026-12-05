@@ -25,7 +25,18 @@ the owner's statement of its support. Those present sentences were written by th
 been read by an agent. The same holds for a `↳ now` row below a row with verdict `supported`: the owner
 tightened the sentence after a remark in the note.
 
-**What this ledger does not certify.** No human has checked any row. The agents compared the prose with
+**What this ledger does not certify.** The agents compared the prose with
 the node files; the node files are audited transcriptions of the source reports, and the referee read
 the source reports. A `supported` row therefore says that the prose agrees with the node, and the
 node's status says how far the mathematics was checked.
+
+**The third campaign.** On 5 December 2026 the prose written since the first edition was read in the same
+way by five further Sonnet agents, which wrote the parts `E` to `I`: the second set of headline statements
+(`paper/results3.tex`, parts E and F), the sentences of `paper/paper.tex` added or changed since the first
+edition (part G), those of `open.tex`, `sources.tex`, `audit-note.tex` and `related.tex` (part H), and the
+summary as it stands (part I). Parts A to D are the reading of the first edition and are kept unchanged. Where
+a sentence of the first edition was changed in the third campaign, its row in parts A to D describes the old
+sentence and the row in parts G to I the present one; part I supersedes part D for the summary. As before, the
+owner corrected what the new parts reported as not supported, and those corrections are in
+`paper/ledger/corrections.md`.
+

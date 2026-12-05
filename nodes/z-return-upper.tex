@@ -1,0 +1,56 @@
+\nodehead{z-return-upper}{Return plateau from above by a 3059-term witness, and the tail mass}{checked}{\nref{h-return-upper}, \nref{s-series}, \nref{z-retention}, dictionary}
+\units{both: the trial principle and the witnesses of parts (a) to (c) are in $J$-units ($H/J$, $w=\sigma/J$, as in REPORT14 \S6.1 to \S6.3); the mass bound of part (d) is in $\sigma$-units ($\widetilde H=H/\sigma$, energies in units of $\sigma$)}
+\provenance{REPORT14 \S6 (statement, steps $\langle1\rangle1$ to $\langle1\rangle4$); \S1 items 3 and 4}{REVIEW14 \S3 (paragraphs ``6.1--6.3'' and ``6.4 and scope repair''), verdict rows 3 and 4; accepted statements 3 (upper return) and 4 (second sentence)}{exact integer and rational arithmetic, no sampling: \texttt{theory/large\_t/scratch14/return14.py} (the optional SciPy fit that proposes coefficients is binary floating point and is a search; the frozen check, run as \texttt{return14.py 2309 1000 --check} and \texttt{return14.py w 1 --check} for $w=4,6,8,10$ on the frozen files \texttt{return\_2309\_1000.json}, \texttt{return\_4\_1.json}, \dots, uses arbitrary-size exact integers for the full commutator residual and a ceiling at scale $10^8$; outputs \texttt{verify\_return.out}); \texttt{theory/large\_t/scratch14/dos14.py} (exact rational Hermite moments and the expectation of the squared polynomial, ceiling at scale $10^8$; output \texttt{dos14.out}: two-tail mass upper $979720\cdot10^{-8}$). Every printed upper endpoint is rounded up. The referee reran the five frozen checks (exact check lines match) and computed the benchmark trial independently by expanding the dihedral orbits first and then commuting the full trial (all orbit normalizations were exact divisions; the 3{,}059 benchmark rows expand to 44{,}112 nonzero matrix/Hermite coefficients); \texttt{dos14.py} was reproduced ($.00979720$). The five checks took 41.5 s (report) and 39.45 s (referee)}
+\begin{statement}
+Let $H=\sigma\,\diag(v)-JA$ with independent standard normal $v_x$, $w=\sigma/J$, $\varrho_o=\lvert o\rangle\langle o\rvert$, and $\Pi_{oo}=\E\,\Pi^{\mathrm s}_{oo}$ the return plateau (Ces\`aro limit of the return probability, \nref{h-return-upper}).
+
+\textbf{(a) Trial principle.} For every finitely supported, sample-dependent real antisymmetric matrix $\mathsf B$ whose rows and columns are finite polynomials in finitely many of the variables $v_x$,
+\[
+ \Pi_{oo}\le\E\,\bigl\lVert\varrho_o-[H/J,\mathsf B]\bigr\rVert_{\mathrm{HS}}^2 .\tag{1}
+\]
+
+\textbf{(b) Return plateau from above.} There are frozen integer witnesses $\mathsf B$ (the benchmark witness has $3059$ terms) for which the right side of (1), evaluated exactly, is at most the following (rounded up at scale $10^8$):
+\begin{center}\begin{tabular}{lrrrrr}
+$\sigma/J$ & $2.309$ & $4$ & $6$ & $8$ & $10$\\\hline
+$\Pi_{oo}\le$ & $.43920983$ & $.60942578$ & $.74339746$ & $.82440525$ & $.87449616$
+\end{tabular}\end{center}
+At the benchmark $\sigma/J=2309/1000$ the exact residual norm squared of the frozen witness is $4392098263514198101432558336243264/10^{34}$. The previous $355$-term witness of \nref{h-return-upper} gave $.49032736$.
+
+\textbf{(c) Monotonicity, not a rate.} For nested sets of trial columns the infimum of the residual is nonincreasing by inclusion. This gives no rate of convergence.
+
+\textbf{(d) The mass of the two tails at the benchmark.} At $\sigma/J=2.309$, in $\sigma$-units,
+\[
+ \E\,\bigl\langle o,\one_{\{\abs E\ge3.46\}}(\widetilde H)\,o\bigr\rangle\le.00979720 \tag{2}
+\]
+(rounded up). Consequently the contribution to the plateau retention or to the return plateau of any subband of the two tails $\abs E\ge3.46$ is at most $.00979720$, since each landing probability there is bounded in total by its source spectral mass. In particular no lower bound for either population obtained solely from that source sector can reach $.01$. The statement does not constrain the mass in a lower, newly localized band.
+\end{statement}
+\begin{proof}
+\step{1}{1} Trial principle in $J$-units: (a).
+\pf By \nref{h-return-upper} (1), its Hilbert--Schmidt mean-ergodic projection formula, every finitely supported sample-dependent matrix $\mathsf B$ gives $\Pi_{oo}\le\E\norm{\varrho_o-[H/J,\mathsf B]}_{\mathrm{HS}}^2$ (the commutator $[H/J,\mathsf B]$ is orthogonal to the invariant operators; the finite polynomial trials lie in the generator domain, by the referee: a finitely supported antisymmetric polynomial trial has a finitely supported commutator on the site core). All trial rows and columns are finite polynomials of finitely many variables, hence lie in the needed sample domain.
+\step{1}{2} Integer witnesses.
+\pf A trial atom is a matrix unit times a product of Hermite polynomials. Sum its eight square symmetries and antisymmetrize in the two matrix indices, normalizing the integer coefficients by the first nonzero coefficient as in the original witness (the $355$-term witness of \nref{h-return-upper}). Commuting with the hopping moves the row with a minus sign or the column with a plus sign. The diagonal commutator multiplies the Hermite product by $w(v_i-v_j)$ using the recurrence $v\,\mathrm{He}_k=\mathrm{He}_{k+1}+k\,\mathrm{He}_{k-1}$. Thus the residual is a finite dictionary of integer coefficients after clearing the denominator of $w=P/Q$ (the residual uses $Q$ times the hopping commutator and $P(v_i-v_j)$ for the potential) and the trial denominator $10^{14}$. Squaring and summing with weights $\prod_vk_v!$ (Gaussian orthogonality of the Hermite products), including hops leaving the support, gives an exact upper bound. Independent fitting coefficients are supplied for all five disorders on the frozen benchmark basis.
+\step{1}{3} The five endpoints: (b).
+\pf The exact squared norm of the residual of each frozen witness is evaluated by \texttt{return14.py --check} in arbitrary-size exact integers; its ceiling at scale $10^8$ gives the five endpoints. The referee's independent expanded computation gives the same ceilings and the exact benchmark residual $4392098263514198101432558336243264/10^{34}$, which rounds up to $.43920983$. Floating-point refits select the witnesses and contribute no numerical assumption.
+\step{1}{4} Scaling of the class: (c).
+\pf For a nested set of $n$ trial columns the infimum of the residual is nonincreasing by inclusion. Adding independent columns projects out their components in the residual after they have been orthogonalized against the previous class. The projection principle gives monotonicity but requires a separate estimate for a convergence rate. The previous $355$-term witness gave $.49032736$; the new $3059$-term witness gives $.43920983$. Its construction appended up to $160$ orbit representatives per round, selected by their weighted residual gradients, then refit all coefficients before rounding. The last witness is frozen, and verifying it requires only the residual, without solving any normal equations.
+\step{1}{5} Mass obstruction: (d).
+\step{2}{1} The majorant.
+\pf In $\sigma$-units take $b=3.46^2$ and $p(x)=[(x-1.35)/(b-1.35)]^3$. On $x\ge b$, $p(x)^2\ge1$ (the base is at least one there). Everywhere $p(x)^2$ is nonnegative. Hence $\one_{\{\abs E\ge3.46\}}(\widetilde H)\le p(\widetilde H^2)^2$.
+\step{2}{2} The value.
+\pf Apply it to $x=\widetilde H^2$ and evaluate $\E\langle o,p(\widetilde H^2)^2o\rangle$ with the full-lattice Hermite recurrence of \nref{z-retention} (step $\langle1\rangle4$, with $\widetilde H$ in place of $\widetilde H^o$ and starting at $\delta_o$; moments to degree $12$ of $\widetilde H$). The rational result is at most $.00979720$ (rounded up by \texttt{dos14.py}).
+\step{2}{3} The consequence.
+\pf The contribution from any subband of these two tails to plateau retention or return is bounded by the source spectral mass in the two tails: the atomic weights satisfy $\Pi_{xo}=\E\sum_E\abs{\langle x,\Sp_{\{E\}}o\rangle}^2$ (\nref{s-series}), each landing probability on an eigenvector being at most the weight of the source on it. This is at most (2). A lower bound for either population obtained solely from that source sector is therefore below $.01$. The sector says nothing about a lower, newly localized band.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Check.} The exact integers of the five frozen witnesses, the exact benchmark residual (the numerator $4392098263514198101432558336243264$ and denominator $10^{34}$) and the rational mass bound were reproduced by the referee (header). The trial coefficients were fitted in binary floating point (search); the check evaluates the exact residual of the frozen rounded integers, so nothing in the statement rests on the fit.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The referee notes that the certified remainder of \nref{h-bands} and the mass bound are distinct ingredients (comparison only; nothing of \nref{h-bands} is used in the proof). The upper endpoints are for the exact ratios $\sigma/J\in\{2309/1000,4,6,8,10\}$. Part (d) concerns only the sector $\abs E\ge3.46\sigma$ at the benchmark: it bounds the improvement that any proof confined to those bands can deliver (REPORT14 \S9). The apparent gap between the variational return cap and the rigorous return floor is dominated by missing central-band information (report).
+\end{remark}
+\begin{remark}
+\emph{Reading.} REPORT14 \S6.1 says ``every finite-support sample-dependent matrix $B$''; \nref{h-return-upper} (a) requires a real antisymmetric $\mathsf B$. The node states (a) for real antisymmetric $\mathsf B$ because the witnesses of step $\langle1\rangle2$ are antisymmetrized in the two matrix indices, so that the cited principle applies; the node thereby does not strengthen the report. The $J$-unit form (1) follows from (1) of \nref{h-return-upper} by replacing $\mathsf B$ by a constant multiple of itself (a real antisymmetric finitely supported operator again), since $[H/J,\mathsf B]$ is $[H,\mathsf B/J]$; this rescaling is the transcriber's remark. The Hermite recurrence for the full lattice used in step $\langle2\rangle2$ is that of the report's \S5.4 (step $\langle1\rangle4$ of \nref{z-retention}).
+\end{remark}

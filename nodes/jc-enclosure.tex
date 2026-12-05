@@ -1,0 +1,104 @@
+\nodehead{jc-enclosure}{Wider contracting blocks: finite-distance plateau bound and a narrower spatial-rate enclosure}{accepted}{\nref{r-switch}, \nref{s-cesaro}, \nref{r-upper}, \nref{b-upper}, \nref{y-upper}, \nref{b-inputs}, \nref{r-floor}, \nref{r-enclosure}, \nref{a-abel-rate}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies divided by $\sigma$}
+\provenance{REPORT35 \S1 item 1 (first part), \S3 (statement, steps $\langle1\rangle1$ to $\langle1\rangle6$, first part), displays (3.1), (3.2), (3.3)}{REVIEW35 \S1 (``Transfer audit for the wider blocks'', \S\S1.1 to 1.4, lines 16 to 77), verdict table item 1 (line 9): ``\textbf{CORRECT}. The plane bound gives width $<232\log\ell/\ell$''; accepted statement 1 (REVIEW35 \S8, lines 247 to 253) and its last line (275)}{closed-form arithmetic by the referee and the author: $m=250000$ and $16<\log\ell<16.2$ at $\ell=10^7$; $19/40<12/25$; $12/25-19/40=1/200$; $12\log\ell+19<\ell/1000$; $\log2+10(m+2)+8(m+1)<.54\ell$ and $24/25+.54=3/2$; $24/25+18/40<3/2$; $160^8<(10^7)^3$; $5+1/8-11/2=-3/8$; $(11/2)40+12=232$; the author's script \texttt{theory/large\_t/scratch35/check.py} and the referee's \texttt{theory/large\_t/review35\_scratch/check.py} check exact rational inequalities of this section (identities and constants only); no sampling}
+\begin{statement}
+Fix $\ell\ge10^7$ and put $h=\ee^{-\ell}$, $\varsigma=\log\ell$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, $s=1-\ell^{-2}$, $C_s=4\ell^2$, $m=\lfloor\ell/40\rfloor$ and
+\begin{gather*}
+ \theta=-\log\base-\frac{11}2\,\frac{\varsigma}{m+2},\qquad
+ \theta_0=-\log\base+\frac{12\varsigma}\ell,\qquad
+ \Upsilon_\ast=4C_s(2m+3)^2\ee^{\theta(m+1)},\\
+ C_\ast=2+8Mh^s\ee^{\theta}\,\Upsilon_\ast\,\bigl(4h+\sqrt{2\theta}\bigr).
+\end{gather*}
+(Here $m$ is $\lfloor\ell/40\rfloor$, not the $\lfloor\ell/1024\rfloor$ of \nref{r-upper}; $\Upsilon_\ast$ is the report's $H_\ast$.) Then $\theta>0$, and:
+
+\textbf{(a) (Finite-distance bound.)} For every integer $d\ge1$, with $Q_d=Q_d(\infty)$ the half-plane plateau, in finite open squares and on the plane,
+\begin{equation*}
+ Q_d\ \le\ C_\ast\,(1+\sqrt d)\,\ee^{-\theta d}. \tag{1}
+\end{equation*}
+
+\textbf{(b) (Enclosure.)} With $r_-\le r_+$ the lower and upper limits of $-d^{-1}\log Q_d(\infty)$ on the plane and $r^{\mathrm A}_0=\inf_{\eta>0}r^{\mathrm A}(h,\eta)$,
+\begin{equation*}
+ \theta\ \le\ r_-\ \le\ r_+\ \le\ r^{\mathrm A}_0\ \le\ \theta_0, \tag{2}
+\end{equation*}
+and the width is
+\begin{equation*}
+ \Delta_h=\theta_0-\theta=\frac{11\,\varsigma}{2(m+2)}+\frac{12\,\varsigma}\ell\ <\ 232\,\frac{\log\ell}\ell . \tag{3}
+\end{equation*}
+The range is $\ell\ge10^7$ (the submitted range); the width $232\log\ell/\ell$ holds at every fixed such $\ell$, with strict inequality.
+\end{statement}
+\begin{proof}
+\step{1}{1} The exponent switch at the longer radius.
+\pf The proof of \nref{r-switch} (1) gives at $j=m$ the same multiplier $100\ell^2\ee^{16(m+1)}$ and additive error $\ell^{14}\ee^{-2\ell(m+1)}$. Its proof is used because the stated radius stops at $\ell/1024$ (with the factorial-moment argument of \nref{s-cesaro} for its step 1.2.1; this is the referee's list of the proofs reused, REVIEW35 lines 25 and 253). In the notation of that proof $D_\ast=\ell(m+1)\le\ell^2/16$, $N\le(2m+1)^2\le\ell^2$, $K=\ee^{-4D_\ast}$, $u=K^4$. The mean-disintegration and gap bound (its steps 1 and 2) require only $N\le\ell^2$ and $4h<\ell$. In its steps 3 and 4 the separated intervals use $8K^2<1$ and $3Nu(\ell+3u)<\log2$, both following from $D_\ast\ge\ell$. The pole comparison costs $u^{\tilde s-s}\le\ee^{16(m+1)}$ (here $\tilde s=1-\ell^{-1}$). In its step 5 the two Gaussian tail errors have exponents at most $-\ell^2/4\le-2D_\ast$, and the other errors have exponents $-4D_\ast$, $-3D_\ast$. Their polynomial prefactors sum to at most $\ell^{14}$ as in that step. This exhausts the length conditions of the switch.
+\step{1}{2} Exceptions at $\abs E\le2$.
+\step{2}{1} The exception and its enlargement.
+\pf In a clipped square about the source, a geometric boundary landing has at most one path of length $m$, along an axis; all other paths have length at least $m+1$. For a straight path, keep the good event of \nref{r-upper} step 1 with the sea prefactor changed from $\ee^{\ell/8}$ to $\ee^{24\ell/25}$. Thus the segment square sum is at most $1024(m+1)$ and each nonempty simple sea path of $t$ sites has inverse-detuning product at most $\ee^{24\ell/25}2048^t$. Enlarge the exception using $512$ and $1024$ in place of $1024$ and $2048$. Every translate by at most $3u$ of the exception lies in the enlarged exception: the stronger product bound forces individual detunings at least $\ee^{-24\ell/25}/1024>6u$, and $\sqrt{512}+3u<32$. In the absence of a straight path take both exceptions to be the full space.
+\step{2}{2} The probability of the enlarged sea failure and the cost of the short path.
+\pf The enlarged sea failure probability is at most $N\ee^{-12\ell/25}$: the half moment of one inverse detuning is at most $2$ (a Gaussian places maximal mass in a fixed-length interval when centred there; integrate the tails and use \nref{b-inputs} (c)). Sum Markov's bound over at most $N4^{t-1}$ paths, using $2/\sqrt{1024}=1/16$. On the segment-square failure widen the segment Gaussian variances to two; the likelihood ratio is at most $2^{(m+1)/2}\ee^{-128(m+1)}\le\ee^{-120(m+1)}$. For the short path, \nref{b-inputs} (a) conditions off that path at exponent $\tilde s$, at cost $2\ell(2\ell\ee h)^m$ times the sum of those two failure bounds. All longer paths together, with the indicator dropped, cost at most $4\ell(8\ee\ell h)^{m+1}$, by geometric summation. With no straight path only the latter term occurs.
+\step{2}{3} The exceptional moment.
+\pf Apply step $\langle1\rangle1$. Using $8\ee\ell h/\base<14$, $8\ee\ell h<\ee^{-\ell+2\log\ell}$, $16+\log14<19$ and $\base>h$, the exceptional $s$-moment divided by $\base^m$ is at most
+\begin{equation*}
+ \ell^{10}\ee^{19(m+1)}
+ \bigl(\ee^{-\ell+2\log\ell}+\ee^{-12\ell/25}+\ee^{-120(m+1)}\bigr)
+ +\ell^{14}\ee^{-\ell(m+1)}\ <\ \ee^{-\ell/300}. \tag{4}
+\end{equation*}
+Indeed $12/25-19/40=1/200$, $12\log\ell+19<\ell/1000$ at and above $10^7$ (divide by $\ell$ and differentiate), and $m+1>\ell/40$. Each summand is at most $\ee^{-\ell/250}$, and $4\ee^{-\ell/250}<\ee^{-\ell/300}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The good-event straight-chain comparison survives.
+\step{2}{1} The sea error.
+\pf The one-site sea bound gives $4h\norm{D_{\rm sea}^{-1}}\le8192h\ee^{24\ell/25}<1/2$ for the bare diagonal matrix. On every depleted sea, the inverse diagonal at site $i$ is therefore bounded by $2/\abs{v_i-E}$ by the Neumann expansion. Each bypass of length $t$ from segment index $i$ to $j$ takes at least $\abs{i-j}+2$ hops. The depleted simple-path expansion bounds its sea-site product by $\ee^{24\ell/25}4096^{t-1}$; there are at most $4^t$ choices. Summing these bounds gives normalised Schur error at most $e_0=2\ee^{24\ell/25}h^2\,16384^{m+2}$, with the normalisation $h^{\abs{i-j}}$ for each entry. (The referee's transfer of the sea norm and the initial error is that of \nref{r-upper} 1.3.1, \nref{b-upper} 1.5.1 and \nref{y-upper} 1.2, REVIEW35 line 37; the further reuse of \nref{y-upper} 1.4 and 1.5 is listed in REVIEW35 lines 39, 40, 44, 47, 48 and 253.)
+\step{2}{2} The inductive bound.
+\pf The row shear of \nref{r-upper} step 3.2 amplifies by at most $40(2+\abs{v_{i+1}-E})$ while the error coefficient is below one half. The product of these multipliers is at most $1440^{m+1}$ by the segment square sum and the arithmetic--geometric mean. The bound closes inductively with final coefficient $h^{1/2}$: indeed
+\[
+ \log2+10(m+2)+8(m+1)<.54\ell,\qquad 24/25+.54=3/2 .
+\]
+This is the sup-norm budget that permits the larger sea prefactor.
+\step{2}{3} The congruence comparison.
+\pf The congruence comparison uses \nref{b-upper} steps 5.4 to 7, as quantified in \nref{r-upper} step 3.4. With uniform normalised error $e=h^{1/2}$, the successive restoring scales satisfy $\abs{\log\Delta_i}\le2me$ (the recursion adds at most $2e$ at each step), the diagonal displacement is at most $20(m+1)(\ell+1)e$ by multiplying the corrected diagonal by $\Delta_i^2$, and the endpoint factor is $\Delta_m$. The change is triangular with positive slopes $\Delta_i^2$, hence injective by forward substitution on the retained set. Its image lies in $\abs{w_i}\le\ell$, since initially $\abs{v_i}\le32\sqrt{m+1}<\ell/2$. The log cost for the Jacobian, the endpoint and the Gaussian density comparison is at most $[4m(m+1)+2m+20(m+1)^2\ell(\ell+1)]e<100\ell^4h^{1/2}<\log2$. These estimates are the error-dependent inequalities in those steps; the original numerical target $h^{3/2}$ is unnecessary.
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Only four first exits pay the chain cost.
+\pf The chain integral of \nref{r-upper} step 4, display (4), uses the image cutoff $\ell$ and $s=1-\ell^{-2}$. Its bound relative to $\base^m$, including the density comparison, is $2C_s(1+\ell^2)\exp[(5\log\ell+1)m/\ell]$. Indeed the free-log factor relative to $2\ell$ has logarithm at most $5\log\ell/\ell$, and the reciprocal-excursion factor has logarithm at most $4/\ell^2$. Those one-coordinate estimates have no length restriction. Adding (4) gives at most $18\ell^{4+1/8}$ for a straight landing. Every other landing costs at most $\ee^{-\ell/300}$ relative to $\base^m$, by (4). The four axial sites have just one outward edge each. Summing over the first cut therefore costs at most $80\ell^{4+1/8}\base^m$, since it has at most $8m+4$ edges altogether.
+\step{1}{5} Contraction and the lattice bound.
+\step{2}{1} The contraction at central and exterior energies.
+\pf Apply the two-cut identity of \nref{b-upper} (b) as in \nref{r-upper} step 7. After averaging the middle sites the middle factor costs $2C_s$; the first and last factors then live on disjoint volumes. For a radius $j$ the horizontal displacement across both cuts is at most $j+2$. Here $\theta>0$ since $\ell-\log(4M\ell)>(11/2)\log\ell$. At central energy take $j=m$, charge the first cut by step $\langle1\rangle4$ and the second by $8m+12\le\ell/4$. Since $2C_sh^{2s}/\base^2=\pi\ee^{2/\ell}<4$, the multiplier for the weighted susceptibility is at most
+\begin{equation*}
+ 80\ell^{5+1/8}(\base\ee^\theta)^{m+2}=80\ell^{-3/8}<1/2 . \tag{5}
+\end{equation*}
+At exterior energies use \nref{r-upper} (a) at its unchanged radius $j_1\le m$: both cuts have at most $12\ell$ edges, each inner moment costs $\ell^{-25}\base^{j_1}$, and $\base\ee^\theta<1$. The multiplier is at most $576\ell^{-23}<1/2$.
+\step{2}{2} The susceptibility.
+\pf The local terms have weighted sum at most $2C_s(2m+3)^2\ee^{\theta(m+1)}$, from the same unconditional one- or two-site spectral averaging. Induction on volume for $\sum_y\ee^{\theta\abs{y_1-a_1}}\E\abs{G_{ay}}^s$ thus bounds it by $\Upsilon_\ast$.
+\step{2}{3} The finite-distance bound and the plane.
+\pf By \nref{b-inputs} (b), the four neighbours of the deleted root cost $4Mh^s\ee^\theta$ after weighting. Integrating over $\abs E\le4h+\sqrt{2\theta d}$ and adding the root tail $2\ee^{-\theta d}$ gives the claimed finite-distance bound (1). The static error in \nref{b-inputs} (c) tends to zero at fixed $d$ as the patch radius $L\to\infty$ with cutoff $4h+\sqrt L$. This gives the bound on the plane.
+\qedstep{5}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove (a).
+\step{1}{6} Enclosure.
+\pf Take normalised logarithms in (1) and use the ordering and the right endpoint of \nref{r-enclosure} (d). Since $m+2>\ell/40$, the width
+\begin{equation*}
+ \Delta_h=\frac{11\log\ell}{2(m+2)}+\frac{12\log\ell}{\ell}<232\frac{\log\ell}{\ell} \tag{6}
+\end{equation*}
+(because $(11/2)\cdot40+12=232$). This is (3), and with $\theta\le r_-$ from (1), $r_-\le r_+$, $r_+\le r^{\mathrm A}_0\le\theta_0$ it is (2). Here (REVIEW35 line 61) $r^{\mathrm A}_0\le\theta_0$ is the right endpoint of \nref{r-enclosure} (d): \nref{r-floor} (2) gives $Q^{\mathrm A}_d(\eta)\ge c_-\ee^{-\theta_0d}$ at the Abel width $\eta=\tfrac12\ee^{-10\ell^{3/2}}$ (the per-step loss $12\varsigma/\ell$), the rate $r^{\mathrm A}(h,\eta)$ at that width exists by \nref{a-abel-rate} (d), and the ordering and the infimum are those of \nref{a-width} (a), (d).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Referee's audit (REVIEW35 \S1, lines 16 to 77; supplies the transfer of the earlier proofs).} The report says ``the proof of \nref{r-switch} (1) gives \dots'' and ``as in \nref{r-upper} step 7''; the referee audits, line by line, which numbered steps are reused and which bounds change. (i) \emph{Unchanged} (``Free''): \nref{r-switch} 1.1 (mean disintegration, $S_N=N(1+2M\sqrt N\,\ell^2)\le2\ell^5$), 1.2.1 (with the factorial-moment argument of \nref{s-cesaro}: $\E[N_I(N_I-1)]\le N(N-1)M^2\abs I^2$) and 1.2.2 (subject to $4h<\ell$ and $K<1$); \nref{r-upper} 1.1, \nref{b-upper} 1.1 (geometry), \nref{y-upper} 1.1 (sea test) for uniqueness of the length-$m$ path and the translation argument; the shear algebra \nref{b-upper} 1.5.2 and \nref{r-upper} 1.3.2; \nref{b-upper} 1.5.5 to 1.5.6 (triangular dependence and the endpoint factor $\Delta_m$); \nref{b-upper} 1.6.1 to 1.6.3 and 1.7.1 to 1.7.4 (the log integral, with the image cutoff and the reciprocal excursions, giving $(1+\ell^2)g_{\rm f}^{\,m}(1+16/g_{\rm f}^2)^m$ with $D=\ell+\log(4\ell)$, $g_{\rm f}=2D\ee^{D/\ell^2}$); the exterior statement \nref{r-upper} (a) (only at $\abs E>2$, radius $j_1$, $\ell\ge10^7$); the two-cut identity and averaging \nref{b-upper} 1.8 to 1.9 and \nref{r-upper} 1.7; root averaging and fixed-distance static exhaustion (\nref{b-upper} 1.12, \nref{r-upper} 1.7, \nref{y-upper} 1.5.3 to 1.5.4, \nref{b-inputs} (b), (c)). (ii) \emph{Changed} (the bounds of steps $\langle1\rangle1$ to $\langle1\rangle5$ above): \nref{r-switch} 1.3 to 1.4 (scale $D_\ast=\ell(m+1)$, $K=\ee^{-4D_\ast}$, $u=\ee^{-16D_\ast}$; multiplier $100\ell^2\ee^{16(m+1)}$) and 1.5 (the four contributions $40\ell^{10}\ee^{-4D_\ast}$, $4\ell^7\ee^{-\ell^2/2}$, $3\ell^5\ee^{-\ell^2/4}$, $4\ell^5\ee^{-3D_\ast}$; coefficient sum divided by $\ell^{14}$ at most $51/\ell^4<1$); the product threshold $\ee^{\mathsf a\ell}2048^t$ and the enlarged-exception threshold $\ee^{\mathsf a\ell}1024^t$ with $\mathsf a=24/25$ (the referee's $A$, which is the adjacency matrix elsewhere; justified by $(16-\mathsf a)\ell>\log6144$); the sea probability $N\ee^{-12\ell/25}$ (counting simple sea paths gives $N\ee^{-\mathsf a\ell/2}\sum_{t\ge1}4^{t-1}(2/32)^t=N\ee^{-\mathsf a\ell/2}/12$; $8\ee\ell h<1/2$ since $\ell>8\ee$); the display (4) (relative logarithms $12\varsigma+19(m+1)-\ell$, $10\varsigma+19(m+1)-12\ell/25$, $10\varsigma-101(m+1)$, $14\varsigma-\ell(m+1)$, each below $-\ell/250$; $\log4<\ell/1500$; at $10^7$, $12\varsigma+19<214$ against $\ell/1000=10^4$); the sea norm and initial error ($8192\ee^{-\ell/25}<1/2$, $16384h<1/2$, $e_0=2\ee^{\mathsf a\ell}h^2\,16384^{m+2}$; a bypass of $t$ bonds has $t-1$ sea sites and $t\ge\abs{i-j}+2$ by the unique shortest axial segment and parity, including a two-hop diagonal return); the error budget ($\log2+10(m+2)+8(m+1)<.45\ell+29<.54\ell$, so $\log[e_01440^{m+1}]<-\ell/2$ and $e_i\le e=h^{1/2}<1/2$; also $32\sqrt{m+1}<\ell/2$); the numerical input $e=h^{1/2}$ (with $4me<\log2$, $\abs{\Delta_i^2-1}\le8me$, $\Delta_i^2\le2$, $\abs{w_i-v_i}\le2e+8me(\ell/2+2)\le20(m+1)(\ell+1)e<\ell/2$, $100\ell^4e\le\ee^{5+4\varsigma-\ell/2}<1/2$); the length estimate ($\log(g_{\rm f}/(2\ell))\le2\varsigma/\ell+(1+2\varsigma/\ell)/\ell\le5\varsigma/\ell$, $16/g_{\rm f}^2\le4/\ell^2\le1/\ell$; good-event coefficient at most $8\ell^4(1+\ell^{-2})\ee^{1/40}\ell^{1/8}<17\ell^{4+1/8}$; the cut sum $[72\ell^{4+1/8}+(8m+4)\ee^{-\ell/300}]\base^m\le80\ell^{4+1/8}\base^m$ since $8m+4\le\ell/4$); the multiplier and the local term ($\theta\ge\ell-(13/2)\varsigma-\log(4M)>0$; $160^8<(10^7)^3$ gives (5)$<1/2$; $\ell/20\ge12$ for the cut inequality). The referee's \S1.3 recomputes the prefactor: the source's at most four neighbours contribute $4Mh^s\ee^\theta\Upsilon_\ast\ee^{-\theta d}$, the interval has length $2(4h+\sqrt{2\theta d})$, the root tail is $2\ee^{-\theta d}$, and $[2+8Mh^s\Upsilon_\ast\ee^\theta(4h+\sqrt{2\theta d})]\ee^{-\theta d}\le C_\ast(1+\sqrt d)\ee^{-\theta d}$ (REVIEW35 lines 53 to 58). (iii) The old numerical claims at the central radius of \nref{b-upper} 1.1 to 1.4, \nref{r-upper} 1.8 and \nref{y-upper} 1.3 are \emph{not used}; they are replaced by step $\langle1\rangle2$ (line 49).
+\end{remark}
+\begin{remark}
+\emph{Repair (finite squares and the plane; REVIEW35 \S1.3, lines 53 to 61).} For a square of radius $L$ at fixed $d$ and $h$, \nref{b-inputs} (c) with cutoff $K=4h+\sqrt L$ gives $4\ee^{-L/2}$ plus an error bounded by an $h$-dependent constant times $(4h+\sqrt L)\sqrt{8L+4}\,(8\sqrt h)^{L/2}$; both vanish as $L\to\infty$. The spatial $\liminf$ is taken only after this passage to the plane, giving $\theta\le r_-$. The bound (1) is uniform in the finite graph (referee, line 59). The report says only ``in finite open squares and on the plane''; the quantifier over the radius is the referee's.
+\end{remark}
+\begin{remark}
+\emph{What is and is not new relative to \nref{r-enclosure} (the referee's words, REVIEW35 lines 61 and 63).} ``The right endpoint is exactly $\theta_0=-\log b_\ast+12x/\ell$, the accepted r-enclosure (d) endpoint.'' ``The exact width is $\Delta_h=(11/2)x/(m+2)+12x/\ell$. Since $m+2>\ell/40$, this is $<(220+12)x/\ell$. The earlier $20492x/\ell$ bound is genuinely improved on the common disorder range. The right endpoint and the order $x/\ell$ were already available.'' (Here $x=\log\ell$.) The right endpoint compares with that of \nref{sr-strips} (b), (c), which has the same floor loss after clipping, including edge launches (REVIEW35 line 61); this compares endpoint constants only, and the plane proof uses the full-lattice floor \nref{r-floor} (2) directly and requires no strip rate limit in width. No Abel width changes with $d$.
+\end{remark}
+\begin{remark}
+\emph{Scope (the range; REVIEW35 \S1.4, lines 67 to 77).} The range recorded is the submitted one, $\ell\ge10^7$. The referee remarks that the elementary wider-block tests have slack below $10^7$: all endpoint majorants for the central block still pass at $\ell_\ast=9.5\cdot10^6$ ($16<\log\ell_\ast<16.2$, $160^8<\ell_\ast^3$, $12(16.2)+19<\ell_\ast/1000$), the exterior estimate \nref{r-upper} (a) is stated from $10^7$ and its proof tests (1.5.1, 1.5.2, 1.6) have slack at that test point. ``Thus $10^7$ is a convenient inherited statement threshold \dots\ I record only the submitted range.'' This remark is not part of the statement. The steps that use \nref{sr-window} as a theorem keep its stated threshold; none is used here. The bound (1) is the one that gives the joining ratio of \texttt{jc-window}; it has a loss \emph{linear} in $n$ at fixed disorder. The unsubscripted $t$ in the counts of sea paths (steps $\langle1\rangle2$, $\langle1\rangle3$) is a number of sites, as in the report, not the time.
+\end{remark}
+\begin{remark}
+\emph{Not part of this node.} The integrated consequence (the lower bound for the joining ratio, display (3.4) of the report, step $\langle1\rangle6$ second half) and the narrower energy window of REPORT35 \S3.1 are in \texttt{jc-window}.
+\end{remark}
+\begin{remark}
+\emph{Check.} The inequalities listed under \emph{Checks} are exact arithmetic (rational lower and upper bounds for the exponentials, monotonicity in $\ell$ for the endpoint $10^7$). The scripts check identities and constants on small patches ($2\times4$, $2\times6$ rectangles; a three-row patch; a four-coordinate Schur matrix) and exact rational inequalities of this section. No asymptotic conclusion uses a numerical value from a patch (REPORT35 \S8; REVIEW35 \S7, line 233).
+\end{remark}
+\begin{remark}
+\emph{Read by a referee.} REVIEW\_T5a item J1, verdict correct (statement not changed). Qualification stated by the referee: display (4) is an upper bound; its fourth term is the relative form, obtained from the absolute switch error $\ell^{14}\ee^{-2\ell(m+1)}$ divided by $b_\ast^m$ with $b_\ast=4M\ell\ee^{-\ell}>h=\ee^{-\ell}$, namely $\ell^{14}\ee^{-2\ell(m+1)}/b_\ast^m=\ell^{14}(4M\ell)^{-m}\ee^{-\ell(m+2)}\le\ell^{14}\ee^{-\ell(m+2)}\le\ell^{14}\ee^{-\ell(m+1)}$, and (4) uses this last estimate.
+\end{remark}

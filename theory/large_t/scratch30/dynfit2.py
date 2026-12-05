@@ -1,0 +1,48 @@
+"""Optional conic selection for the integer witness checked by barrier14.py."""
+from moment import gram
+a0,b0,c0=map(float,gram())
+def cap(m):return 2*m-m*m*a0*a0/(m*b0+12*c0)
+import sys,json,time
+from pathlib import Path
+from fractions import Fraction as F
+import numpy as np
+from scipy.sparse import coo_matrix,csc_matrix
+import clarabel
+start=time.monotonic();T=F(sys.argv[1]);N=int(sys.argv[2]);degree=int(sys.argv[3]);d=11;n=12;scale=10**11
+file=Path(__file__).with_name(f'dynamic_{T.numerator}_{T.denominator}_{N}_{degree}.json')
+gsize=(N*degree+1)*n;dim=gsize+N*(degree+1)*(d-1)
+def G(k,j):return [(k*n+j,1.)]
+def times(e,t):return [(i,a*t) for i,a in e]
+def slope(k,l,j):
+ idx=degree*k+l
+ a=times(G(idx+1,j)+times(G(idx,j),-1),degree-l) if l<degree else []
+ b=times(G(idx,j)+times(G(idx-1,j),-1),l) if l else []
+ return times(a+b,N/float(T))
+def Y(k,l,j):
+ if j==0:return slope(k,l,0)
+ if j==d:return []
+ return [(gsize+((degree+1)*k+l)*(d-1)+j-1,1.)]
+rr=[];cc=[];aa=[];rhs=[];cones=[];lam=dim;dim+=N+1
+def append(e,b):
+ i=len(rhs);rhs.append(b)
+ for j,a in e:rr.append(i);cc.append(j);aa.append(-a)
+for j in range(n):append(G(0,j)+[(lam,j*j)],-(j==d))
+cones.append(clarabel.ZeroConeT(n));[append([(i,1.)],0) for i in range(lam,dim)];cones.append(clarabel.NonnegativeConeT(dim-lam))
+for k in range(N):
+ for l in range(degree+1):
+  for j in range(d):
+   a=Y(k,l,j);b=slope(k,l,j+1)+[(lam+1+k,(j+1)**2)]+times(Y(k,l,j+1),-1)
+   f=times(G(degree*k+l,j+1)+times(G(degree*k+l,j),-1),2*(2**.5 if j==0 else 1))
+   append(a+b,0);append(f,0);append(a+times(b,-1),0)
+   cones.append(clarabel.SecondOrderConeT(3))
+A=coo_matrix((aa,(rr,cc)),shape=(len(rhs),dim)).tocsc()
+q=np.zeros(dim);q[N*degree*n: gsize]=1.e-9;q[N*degree*n]=1
+q[lam]=cap(float(T)**2)
+for k in range(N):
+ lo=float(T)*(1-(k+1)/N);hi=float(T)*(1-k/N);mean=(lo*lo+lo*hi+hi*hi)/3
+ q[lam+1+k]=float(T)/N*cap(mean)
+opts=clarabel.DefaultSettings();opts.verbose=False;opts.max_iter=250;opts.max_threads=1
+sol=clarabel.DefaultSolver(csc_matrix((dim,dim)),q,A,np.array(rhs,dtype=float),cones,opts).solve()
+g=np.array(sol.x[:gsize]).reshape((-1,n));raw=np.rint(scale*g).astype('int64').tolist();mult=max(0,round(scale*sol.x[lam]));raw[0]=[(scale if j==d else 0)-mult*j*j for j in range(n)]
+file.write_text(json.dumps([raw,[max(0,round(scale*v)) for v in sol.x[lam+1:]]],separators=(',',':'))+'\n')
+print(T,N,sol.status,sol.obj_val,round(time.monotonic()-start,2))

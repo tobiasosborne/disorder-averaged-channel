@@ -1,0 +1,81 @@
+\nodehead{qa-annulus}{Annulus conditioning of the bond channel and its erasure completion}{accepted}{\nref{qc-row}, \nref{qc-conditioned}, \nref{qc-reduction}, \nref{qc-mixed}, \nref{j-definitions}}
+\units{physical units for $a=Jt_\ast$; $\sigma$-units for $s=\sigma t_\ast$ ($t_\ast=\abs t$ for an instant, $t_\ast=T$ for an ordinary window); entropies and rates in nats per independent use}
+\provenance{REPORT29 \S3 C, steps $\langle1\rangle1$ to $\langle1\rangle4$, displays (8), (9), summary item 4}{REVIEW29 summary table item 6: ``CORRECT''; \S5 (C.1--2, C.3--4); accepted statement 5}{none computed; the finite-qubit and erasure-broadcast algebra is that of \nref{qc-conditioned}; the explicit prescription at $L\ge\lceil65536(1+a^2+s^2+2a)\rceil$ was recomputed term by term by the referee (REVIEW29 \S5)}
+\begin{statement}
+\emph{The channels of this node are auxiliary: they are obtained by conditioning the output of the plane channel on an event of positive probability (the success branch of a projection onto a square annulus) and by an erasure completion. They are \textbf{not} the bond channel of the plane. The zero-capacity statement concerns the erasure completion only. The positive conditional coherent information per success has probability of success tending to zero, and nothing is asserted for the unassisted capacities of the channel of the plane.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$ with \emph{every} $J,\sigma>0$ and a positive finite terminal time of either law: the instant $t_\ast=\abs t>0$ or the ordinary window $t_\ast=T>0$; $a=Jt_\ast$, $s=\sigma t_\ast$. Let $S=\{(0,0),(1,0)\}$ be the bond and $\mathcal N_s$ the restriction of $\Phi_t$ or $\bar\Phi_T$ to $\ell^2(S)$; for $L\ge1$ let $\Lambda_L=([-L,1+L]\times[-L,L])\cap\Z^2$, $\one_{\mathrm{ann}}$ the projection onto the shell $\Lambda_L\setminus\Lambda_{L-1}$ with the corners assigned to its two horizontal sides, and $\mathcal E_L(X)=\one_{\mathrm{ann}}\mathcal N_s(X)\one_{\mathrm{ann}}$ the (unnormalised) success operation. Put
+\[
+ c_L=(\ii a)^L/L!,\quad \mathsf q_L=a/(L+1),\quad \varkappa=1\ (\text{instant}),\ \varkappa=1/(2L+1)\ (\text{window}),
+\]
+$u_L=0$ (instant), $u_L=\sqrt{2/[(2L+2)(2L+3)]}$ (window), and
+\begin{gather*}
+ e_L=\ee^{a^2/(L+1)}-1+s\sqrt{2/(L+2)}+2au_L,\qquad
+ \mathsf H^{\mathrm{ser}}_L=\sum_{k\ge L}(2a)^k/k!,\\
+ \mathfrak d_L=e_L+\mathsf H^{\mathrm{ser}}_L+\mathsf q_L(1+e_L)/\sqrt3 .
+\end{gather*}
+For $\mathfrak d_L<1$ put $\varsigma_L=\mathfrak d_L^2/(1-\mathfrak d_L)^2$. For a fixed flag $\varpi=\lvert\star\rangle\langle\star\rvert$ orthogonal to the sites, the \emph{erasure completion} is $\tilde{\mathcal E}_L(X)=\mathcal E_L(X)+\Tr[(I-\mathcal E_L^\ast(I))X]\,\varpi$. Then:
+\begin{enumerate}
+\item[(a)] (Scalar success effect.) For every $L\ge1$, $\mathcal E_L^\ast(I)=p_LI$ with a scalar $p_L\ge0$ (the success probability, the same for every input state). For $\mathfrak d_L<1$,
+\begin{equation*}
+ (1-\mathfrak d_L)^2\ \le\ \frac{p_L}{3\varkappa\abs{c_L}^2}\ \le\ (1+\mathfrak d_L)^2 . \tag{1}
+\end{equation*}
+In particular $p_L>0$ for $\mathfrak d_L<1$.
+\item[(b)] (Conditional coherent information.) If $\mathfrak d_L<1$ and $\varsigma_L\le3/4$, the normalised success operation $\widehat{\mathcal N}_L=\mathcal E_L/p_L$ is a channel from $\C^2$ to $\ell^2(\Z^2)$ and, at the uniform input $I/2$, in the sense of \nref{j-definitions}\,(b),
+\begin{equation*}
+ \log2-H_2(\varsigma_L)-\varsigma_L\log3\ \le\ I_c(\widehat{\mathcal N}_L,I/2)\ \le\ \log2. \tag{2}
+\end{equation*}
+\item[(c)] (Asymptotics at fixed time.) At fixed $J,\sigma,t_\ast$, $\mathfrak d_L\to0$ as $L\to\infty$ (indeed $\mathfrak d_L=O_{a,s}(L^{-1/2})$; for $L\ge\max(1,a^2)$ one has $e_L\le2a^2/(L+1)+s\sqrt{2/(L+2)}+2a/(L+1)$, and for $L\ge4\ee a$, $\mathsf H^{\mathrm{ser}}_L\le2(2\ee a/L)^L$). Consequently $p_L=3\varkappa(a^L/L!)^2[1+O_{a,s}(L^{-1/2})]$, that is $p_L\sim3\varkappa\abs{a^L/L!}^2$, and the supremum of the conditional coherent information per success is $\log2$: $I_c(\widehat{\mathcal N}_L,I/2)\to\log2$, with deficit $O_{a,s}((1+\log L)/L)$ from one qubit per success.
+\item[(d)] (Explicit radius and the erasure completion.) If $L\ge\lceil65536(1+a^2+s^2+2a)\rceil$, then $e_L<1/64$, $\mathsf q_L\le1/131072$, $\mathsf H^{\mathrm{ser}}_L\le2(2\ee a/L)^L$, $\mathfrak d_L<1/32$, $\varsigma_L<1/961$, $0<p_L\le3(33/32)^24^{-L}<1/2$ and the lower bound in (2) is strictly positive, so $I_c(\widehat{\mathcal N}_L,I/2)>0$. With the flag state $\varpi$, the map
+\begin{equation*}
+ \mathcal B(X)=\mathcal E_L(X)\otimes\varpi+\varpi\otimes\mathcal E_L(X)+(1-2p_L)\Tr(X)\,\varpi\otimes\varpi
+\end{equation*}
+is a completely positive, trace-preserving, receiver-symmetric broadcast channel whose two marginals are $\tilde{\mathcal E}_L(X)=\mathcal E_L(X)+(1-p_L)\Tr(X)\varpi$. Hence the erasure completion $\tilde{\mathcal E}_L$ is antidegradable and has regularised unassisted quantum capacity $Q(\tilde{\mathcal E}_L)=0$, for either time law.
+\item[(e)] (The two-branch flagged output; inherited bound.) Let $0<h\le2^{-512}$, $h=J/\sigma$, $\ell=\log(1/h)$ and let $s_{\mathrm{mix}}(1)$ be the threshold of \nref{qc-mixed}\,(c) for $r=1$, $n=2$. Let $\mathcal F_L(X)=\mathcal E_L(X)\otimes\lvert1\rangle\langle1\rvert+(I-\one_{\mathrm{ann}})\mathcal N_s(X)(I-\one_{\mathrm{ann}})\otimes\lvert0\rangle\langle0\rvert$ be the deterministic projection with both branches flagged. Then $I_c(\mathcal F_L,I/2)$ is the probability-weighted sum of the two conditional coherent informations at the input $I/2$ and, for $s\ge s_{\mathrm{mix}}(1)$, $I_c(\mathcal F_L,I/2)\le I_c(\mathcal N_s,I/2)\le-h\ell/8$ simultaneously for every radius $L\ge1$ (both time laws).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The success effect is scalar.
+\pf Reflection about $x=1/2$ exchanges the two inputs and preserves the shell; with $H(-v)=-\mathsf Z_{\mathrm{cb}}H(v)\mathsf Z_{\mathrm{cb}}$ for the checkerboard sign $\mathsf Z_{\mathrm{cb}}=\diag((-1)^{x_1+x_2})$, the checkerboard argument of \nref{qc-conditioned}\,(a) applies to any real site projection, with opposite signs at the two launches. These force the bond effect $\mathcal E_L^\ast(I)$ to have equal diagonals and an off-diagonal both real and purely imaginary, hence zero: $\mathcal E_L^\ast(I)=p_LI$ at all $L\ge1$. Positivity of $p_L$ at the radii of (1) follows from the estimates below.
+\step{1}{2} The columns and the bound (1).
+\step{2}{1} The ideal Bell vector.
+\pf Embed the shell by zero-padding its sides in four independent copies of $\ell^2(\Z)$. Write $\psi_j=\ee^{\ii aA_x}\lvert j\rangle$, $j=0,1$, for the clean horizontal modes and, for the vertical sides, the corresponding vertical mode $\psi_\perp=\ee^{\ii aA_y}\lvert0\rangle$. In the side order top, bottom, left, right, let
+\[
+ \mathsf w_0=(\psi_0,\psi_0,\psi_\perp,0)/\sqrt3,\qquad \mathsf w_1=(\psi_1,\psi_1,0,\psi_\perp)/\sqrt3 .
+\]
+They are orthonormal by clean unitarity (the common line unitary on the two horizontal profiles and disjoint vertical-side support): each ideal column has two horizontal profiles of norm one and one vertical profile of norm one, and the inner product across the two launches vanishes; this explains the coefficient three rather than four.
+\step{2}{2} The distance-$L$ sides.
+\pf For launch $j$, the two horizontal sides and its near vertical side are at distance $L$. Divide the sample column by $c_Lz^L$ and use the tilted time law of \nref{qc-row}\,(b), proportional to $z^{2L}$, with common field and time on all four sides (the same tilted window law $(2L+1)z^{2L}\,\dd z$ for all near lines and both launches). Each of the three near lines has rms error $e_L$ from its clean terminal mode by that node, with zero height spread (one launch suffices). Omitting the unused part of each clean mode costs at most $\mathsf H^{\mathrm{ser}}_L$: those entries are at displacement at least $L$ from its tangential launch coordinate, and in the exponential series for the line adjacency all orders below $L$ miss them (including omitted corners on the vertical sides).
+\step{2}{3} The far side.
+\pf For the opposite vertical side the distance is $L+1$ and the rms of the entire divided column is at most $\mathsf q_L(1+e_L)$. Indeed divide first by $c_{L+1}z^{L+1}$ and apply the instant bound of \nref{qc-row}\,(b) at the individual time $zs$, uniform in $z\le1$ (so the error is at most $e_L$ for every $0<z\le1$); the ideal mode at that time has unit norm. Restore the factor $\abs{c_{L+1}z/c_L}\le\mathsf q_L$.
+\step{2}{4} The norm interval.
+\pf Orthogonality of the side spaces, followed by the triangle inequality, gives rms error at most $\sqrt3\mathfrak d_L$ from $\sqrt3\mathsf w_j$ for each column; no independence between sides is required. The same normalised error bound $\mathfrak d_L$ holds for the Bell-input purification relative to its ideal vector after division by $\sqrt{3\varkappa}\abs{c_L}$: its field/time factor is the \emph{same} unit vector $z^L/\sqrt\varkappa$ for both launches and all kept sides, up to a common phase, and the purification has orthogonal reference labels. The norm interval $[1-\mathfrak d_L,1+\mathfrak d_L]$ proves (1).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Conditional coherent information (2).
+\step{2}{1} The decoded Bell overlap.
+\pf Deterministically decode the two orthonormal modes $\mathsf w_j$ as qubit labels and map their complement to a fixed qubit state. The perpendicular component of the divided purification to the ideal Bell vector tensored with any field flag has norm at most $\mathfrak d_L$, and the success norm is at least $1-\mathfrak d_L$. The conditional two-qubit Bell overlap is therefore at least $1-\varsigma_L$, $\varsigma_L=\mathfrak d_L^2/(1-\mathfrak d_L)^2$. Decoding cannot reduce the overlap contribution already in that subspace.
+\step{2}{2} Twirling.
+\pf By bilateral Pauli twirling and concavity of conditional entropy, the one-use conditional coherent information before decoding obeys, for $\varsigma_L\le3/4$, the lower bound of (2): the twirl preserves individual conditional entropies and gives a Bell distribution whose entropy is at most $H_2(\varsigma_L)+\varsigma_L\log3$ (this is increasing on that interval); receiver data processing then proves the assertion. This is the finite-qubit argument of \nref{qc-conditioned}\,(b), with the finite-reference conventions of \nref{j-definitions}\,(b). The upper bound follows from the reference entropy.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Asymptotics and the explicit radius: (c), (d).
+\step{2}{1} Fixed time.
+\pf At fixed $a,s$, $\mathfrak d_L\to0$, proving the leading probability in (1) and, by (2), the supremum $\log2$. More explicitly $\mathfrak d_L=O_{a,s}(L^{-1/2})$: for $L\ge\max(1,a^2)$ the bound on $e_L$ of (c) holds, and for $L\ge4\ee a$ the series ratio gives $\mathsf H^{\mathrm{ser}}_L\le2(2\ee a/L)^L$. Thus (1) gives $p_L=3\varkappa(a^L/L!)^2[1+O_{a,s}(L^{-1/2})]$ and (2) gives a deficit $O_{a,s}((1+\log L)/L)$ from one qubit per success, using $H_2(v)\le v(1-\log v)$.
+\step{2}{2} The explicit radius.
+\pf For $L\ge\lceil65536(1+a^2+s^2+2a)\rceil$, $e_L<1/64$ by \nref{qc-row}: the exponential term is bounded by $2/65536$, the square-root term by $\sqrt{2/65536}$ and the tilt term by $1/65536$ using $u_L\le1/(L+1)$. Also $\mathsf q_L\le1/131072$, $2\ee a/L\le\ee/65536$, and $\mathsf H^{\mathrm{ser}}_L\le2(2\ee a/L)^L$ with $L!\ge(L/\ee)^L$. These give $\mathfrak d_L<1/32$, $\varsigma_L<1/961$ (the weaker $\varsigma_L\le1/900$ suffices), and the left side of (2) is positive, using $H_2(v)\le v(1-\log v)$. The factorial cost matters: since $\varkappa\le1$, $\ee a/L<1/2$ and $L\ge65536$, (1) gives $p_L\le3(33/32)^24^{-L}<1/2$.
+\step{2}{3} The erasure completion.
+\pf For either law the normal broadcast $\mathcal B$ of (d) routes the success operation to either receiver with a blank on the other and fills both blanks with probability $1-2p_L$, as in \nref{qc-conditioned}\,(d); it is completely positive and symmetric, trace preserving since $\Tr\mathcal B(X)=2p_L\Tr X+(1-2p_L)\Tr X$, and each marginal is $\mathcal E_L(X)+(1-p_L)\Tr(X)\varpi=\tilde{\mathcal E}_L(X)$. By \nref{qc-reduction}\,(a) and \nref{j-definitions}\,(f) the erasure completion is antidegradable with $Q=0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} Meaning of the optimisation: (e).
+\pf The lower bound (2) is per successful conditional use. For the deterministic projection with both branches flagged, $I_c(I/2)$ is the probability-weighted sum of the two conditional coherent informations, because the conditional entropy with a classical flag averages over it. Data processing bounds this sum by the unmeasured one-use value $I_c(\mathcal N_s,I/2)$. For $0<h\le2^{-512}$, \nref{qc-mixed}\,(c) with $r=1$, $n=2$ gives $I_c(\mathcal N_s,I/2)\le-h\ell/8$ for both time laws for $s\ge s_{\mathrm{mix}}(1)$. This gives the same negative upper bound simultaneously for every deterministic flagged-annulus radius on that input.
+\qedstep{1}
+\pf (a) by steps $\langle1\rangle1$ and $\langle1\rangle2$; (b) by step $\langle1\rangle3$; (c) and (d) by step $\langle1\rangle4$; (e) by step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The channels $\widehat{\mathcal N}_L$ and $\tilde{\mathcal E}_L$ and the flagged output $\mathcal F_L$ are auxiliary. The one-qubit statement (2) is per \emph{successful} conditional use and the success probability $p_L$ tends to zero; it does not give a rate for the plane channel (that would need feedback of the success flag to the sender). The upper bound of (e) is inherited: it is an upper bound on one-use coherent information at the uniform input and ``supplies no sign for the regularised unassisted quantum capacity of the plane channel''; it does not settle optimised block codes. For $J,\sigma>0$ the regularised two-way classically assisted quantum capacity of the plane channel is positive by \nref{qc-distillable}, which allows the receiver to communicate successes back; this is a separate inherited result and is not used here. At zero time every positive-radius annulus has zero success probability, and the original bond channel then transmits a qubit isometrically. The new conclusion relative to \nref{qc-conditioned} is the coherent four-sided annulus, with a far-side error and the factor three in the tiny success probability; the method is inherited, and the rms row bound would also yield the limiting one-qubit statement for a single distant row. The limits in the radius keep the time fixed.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's $b_j,b$, $\eta$, $q_L$, $d_L$, $v_L'$, $H_L$, $K_L$, $P_L$, $F$ are written $\psi_j,\psi_\perp$, $\varkappa$, $\mathsf q_L$, $\mathfrak d_L$, $\varsigma_L$, $\mathsf H^{\mathrm{ser}}_L$, $\Lambda_L$, $\one_{\mathrm{ann}}$, $\varpi$ (\texttt{consolidation/rename/qa.md}); the shell $K_L\setminus K_{L-1}$ of the report is the shell of the rectangles $\Lambda_L=K_L$ of \nref{qc-reduction}, the rectangle of the bond enlarged by $L$ layers. (ii) The hypothesis $\varsigma_L\le3/4$ in (b) is the report's ``for $v_L'\le3/4$''. (iii) The referee gives $\mathfrak d_L=O_{a,s}(L^{-1/2})$ and the explicit inequality for $e_L$ with $L\ge\max(1,a^2)$; the report states only the limit. (iv) In (e) the threshold $s_{\mathrm{mix}}(1)$ is that of \nref{qc-mixed}\,(c) at $r=1$, the referee's ``explicit $s_{\mathrm{mix}}(r=1,n=2)$''. Read by a referee: REVIEW\_T4 item Q3, verdict correct (step 1.1: the checkerboard and reflection argument of \nref{qc-conditioned}\,(a) transfers to the shell projection, a real site projection invariant under the launch reflection, giving $M=p_LI$ with $p_L=\Tr M/2$ for either time law; the referee's transferred step requires a receiver projection $P$ commuting with the reflection $R$ in $x_1=1/2$ and satisfying $Z\overline PZ=P$).
+\end{remark}

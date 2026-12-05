@@ -81,7 +81,7 @@ def ensemble(label, method, paired, draws, rng):
     groups = load(label, method, paired)
     if not groups:
         return None
-    mean = boot = total_square = largest = var = None
+    mean = boot = total_square = largest = None
     clock_min = phase_min = float('inf')
     worst_residual = 0.
     stratum_counts = []
@@ -100,20 +100,18 @@ def ensemble(label, method, paired, draws, rng):
         contribution = denom / n
         m = fields.mean(axis=0)
         s = (contribution ** 2).sum(axis=0)
-        v = denom.var(axis=0, ddof=1) / n if n > 1 else np.zeros_like(s)
         l = contribution.max(axis=0)
         counts = rng.multinomial(n, np.full(n, 1/n), size=draws)
         b = (counts @ fields.reshape(n, -1) / n).reshape(draws, *fields.shape[1:])
         if mean is None:
-            mean, boot, total_square, largest, var = m, b, s, l, v
+            mean, boot, total_square, largest = m, b, s, l
         else:
             mean += m
             boot += b
             total_square += s
             largest = np.maximum(largest, l)
-            var += v
     return dict(mean=mean, boot=boot, ess=mean[..., NT+1] ** 2 / total_square,
-                largest=largest / mean[..., NT+1], variance=var, clock_min=clock_min,
+                largest=largest / mean[..., NT+1], clock_min=clock_min,
                 phase_min=phase_min, worst_residual=worst_residual, counts=stratum_counts,
                 use=PLAIN_INDEX if method == "plain" else np.arange(NT), method=method)
 
@@ -257,10 +255,14 @@ def fit_cell(result, obs, label, size_mask=None):
     exploration_end = int(failures[0])+3 if len(failures) else len(d_all)
     if exploration_end > last:
         windows.append((4, exploration_end, 'exploratory_'))
-    for low, high, prefix in windows:
-        if high - low < 2:
-            continue
-        ids = slice(low-1, high)
+    selections = {f'{prefix}{low}-{high}': np.arange(low-1, high)
+                  for low, high, prefix in windows if high-low >= 2}
+    precision_ids = np.flatnonzero(result['usable'][obs] & (d_all >= 4))
+    if len(precision_ids) >= 3 and precision_ids[-1] >= last:
+        selections['discontinuous_precision'] = precision_ids
+    if CELLS[label][0] >= 12 and 'exploratory_4-8' not in selections and last < 8:
+        selections['concentration_diagnostic_4-8'] = np.arange(3, 8)
+    for name, ids in selections.items():
         d = d_all[ids]
         y = result['y'][obs, ids]
         b = result['b_y'][:, obs, ids]
@@ -285,8 +287,8 @@ def fit_cell(result, obs, label, size_mask=None):
         norm_designs = np.tile(np.eye(4), (len(d), 1))
         def unroll(values):
             return values.reshape(len(b), -1)
-        outcomes[f'{prefix}{low}-{high}'] = dict(
-            fits=fits, median_shrink=median_sensitivity,
+        outcomes[name] = dict(
+            distances=d.tolist(), fits=fits, median_shrink=median_sensitivity,
             free_median_power=free_power(d, y[:,2], b[:,:,2]) if len(d) >= 5 else None,
             bridge_ratio_p=fixed(ratio, unroll(boot_ratio), np.tile((BRIDGE / BRIDGE[2])[f_idx], len(d))),
             affine_bridge_p=fixed(affine.ravel(), unroll(b_affine), np.tile(bridge_affine, len(d))),
@@ -351,7 +353,7 @@ def register_rows(label, result, paired, table):
 def write_csv(path, rows):
     if rows:
         with path.open('w') as stream:
-            writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys(), lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
 

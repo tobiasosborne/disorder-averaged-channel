@@ -126,3 +126,9 @@ Every part of the statement is covered: the chain rate, the matrix, the limit an
 
 Displays compared: 26 node displays (bracket 2, inputs 1, upper 3, shell 2, walk 6, lower 1, soft 6, no-uniform 1, chain 1, criteria 3) against report displays (1)-(14) and the unnumbered ones of sections 1.3, 2.4-2.6, 4, 6.4, 7.1-7.2.
 Corrections: severity A 0; B 3 (b-inputs coverage remark, b-chain coverage remark, b-soft candidate-law attribution) plus 1 (b-criteria hypothesis radius) = 4; C 13 (dependency lists of b-bracket, b-inputs, b-upper, b-lower, b-soft, b-no-uniform, b-criteria, b-conjectures; circular `b-bracket` pointers in b-upper and b-lower; cross-reference format in b-soft and b-criteria; weighted-susceptibility remark; b-soft range wording).
+
+## Owner's note, 2026-12-04 (after the audit of prefix m)
+
+`b-criteria`: the sentence of the statement "The hypotheses (1), (2), (3) are not proved anywhere in the project;
+they are open estimates" became false when `m-criteria` was accepted. It now reads "not proved in this node, nor
+in the report it comes from", and a remark records what `m-criteria` verifies. No implication was changed.

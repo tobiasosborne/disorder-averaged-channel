@@ -7,7 +7,7 @@
    c\sqrt d\le\log(JT_f(d))\le (C+1)\sqrt d\qquad(d\ge d_0).
    \]
    Equations (14)–(16) below specify \(c,C,d_0\) in terms of \(h,f\) only. Neither bound contains a logarithm of the distance. The upper bound concerns the first crossing and does not require uniform late-time convergence of the ordinary window.
-2. **PROVED (marked transfer estimate).** At a fixed energy in a compact interval the squared-mark density on the segment is bounded above and below by constant multiples of \(\lambda_E^{n-1}n^{-3/2}\), uniformly in the lengths of its two leads, for the disorders in item 1. Here \(\lambda_E\) is the critical angular transfer eigenvalue. The fraction in paths of radial range above \(x\sqrt n\) is bounded by a constant times \(x^{-2}+e^{-x\sqrt n/8}\). The upper bound below \(x\sqrt n\) is a constant times \(x+n^{-1/2}\). Equations (5) and (9) give the constants. A cyclic average supplies the factor \(1/n\) in addition to the local-limit factor \(1/\sqrt n\).
+2. **PROVED (marked transfer estimate).** At a fixed energy in a compact interval the squared-mark density on the segment is bounded above and below by constant multiples of \(\lambda_E^{n-1}n^{-3/2}\), uniformly in the lengths of its two leads, for the disorders in item 1. Here \(\lambda_E\) is the critical angular transfer eigenvalue. The fraction in paths of radial range above \(x\sqrt n\) is bounded by a constant times \(x^{-2}+e^{-x\sqrt n/8}\). The upper bound below \(x\sqrt n\) is a constant times \(x+n^{-1/2}\). Equations (5) and (9) give the constants. The energy integral contributes a further \(d^{-1/2}\) at the central transfer rate, with explicit Gaussian bounds in (22)–(23). A cyclic average supplies the factor \(1/n\) in addition to the local-limit factor \(1/\sqrt n\).
 3. **PROVED MODULO (profile).** For fixed \(h>0\), the ordinary fraction at \(JT=\exp(\xi s_h\sqrt d)\) tends to the Brownian-bridge range CDF \(F(\xi)\) under the single scalar moving-width estimate (17), which is REPORT16 (22) in bounded positive-kernel coordinates. This estimate remains open. Deterministic quadrature of the energy-resolved operator with both stationary leads and of the energy-integrated Abel numerator is given in §7 at all three requested disorders. These finite-distance values do not identify a limiting law.
 4. **PROVED (auxiliary bridge).** At fixed \(h>0,E=0\), the angular loop pinned by the triangular density in its final log displacement converges after diffusive scaling to a Brownian bridge (§6 step 5). Its rescaled range has CDF limit \(F\).
 5. **PROVED (variance of the critical transfer).** With \(\Gamma(t)\) of g-clt, \(s_h=2\sqrt{(\log\Lambda)''(0)}\), where \(\Lambda\) is its simple leading eigenvalue near zero. Equation (19) computes the curvature from one eigenvector and a reduced resolvent. For \(\ell\ge4,\ L_e=\ell+(\log2-\gamma_{\rm E})/2\), we obtain \(|v_h-L_e^2/3|\le50000\) and thus the two leading terms \(s_h=2L_e/\sqrt3+O(1/\ell)\), with the explicit error in (20). Identification of \(s_h\) as the physical range scale is conditional as in item 3.
@@ -330,6 +330,33 @@ Divide the limit of the integral by the one with every \(b_j=0\). Completing the
 
 By step 2 at \(b_j=0\), \(\sqrt l\,J_l(w)\to1/\sqrt{2\pi v_h}\). One can also use the explicit lower bound \(J_l(w)\ge D^{-1/3}/\sqrt l\) for \(l\ge D\), by the proof of (2) integrated over \(|q|\le1/2\) and \(w\ge1/2\) there. For any event depending on a segment of length \(m\le l/2\), rotate it first (its relative heights are invariant under moving the cut to its start). The other segment must close the angle and hit an interval of length two. Dividing the second bound of (2) by this lower bound, the pinned probability is at most \(5B^5D^{1/3}\) times the worst initial-angle probability for the segment event. Partition \(l\) into successive intervals of at most \(\lceil l/k\rceil\) steps. For \(k\ge4,\ l\ge\max(D,2k)\), the probability that any such segment oscillates by more than \(\varepsilon\sqrt l\) is at most \(400 B^{25}D^{1/3}/(k\varepsilon^4)\) by the fourth moment and the union bound. Times within \(1/k\) can be covered by at most three such consecutive segments if all except the last have length \(\lceil l/k\rceil\). Linear interpolation cannot enlarge a segment's range. Taking \(k\to\infty\) proves tightness. The continuous range functional gives the stated CDF limit with the Brownian convention of g-joint.
 
+⟨1⟩6. **Energy localization of the physical plateau.** For \(h\le1/16\) the marked energies relevant to (16) concentrate around the energy used in the auxiliary bridge. The following explicit Gaussian sandwich also checks the effect of performing the energy integral. Let \(\beta=\|B_g\|\), let \(\varphi\) be its positive unit eigenfunction at \(\beta\), and set \(m_*=\|B_g(I-|\varphi\rangle\langle\varphi|)\|/\beta\). With the unitary Fourier transform put
+\[
+ c_E=\frac{1-m_*^2}{256h^2}\int_{|k|\le h/K}k^2|\widehat\varphi(k)|^2\,dk .
+\]
+Then \(\beta=2Mh\Lambda(0)\), \(c_E>0\), and on \(|E|\le K\)
+\[
+ \beta e^{-E^2/2}\le\lambda_E\le\beta e^{-c_E E^2}. \tag{22}
+\]
+The constants in this *additional* energy estimate are spectral integrals of the compact Gaussian kernel specified in §4. Equation (17) corresponds to REPORT16's moving-width question.
+
+⟨2⟩1. The compact self-adjoint \(B_g\) has strictly positive kernel by its convolution–inversion formula. Taking absolute values in its maximizing quadratic form gives a nonnegative maximizer, strictly positive by the eigen-equation. Equality in the absolute-value bound excludes a sign-changing extremal eigenvector and excludes eigenvalue \(-\beta\) (the same-sign pairs of arguments have positive mass). Simplicity follows since two orthogonal positive maximizers cannot exist. Compactness gives \(m_*<1\), and parity commutation and uniqueness make \(\varphi\) even. In the factorization \(K_0=(U_iV_0D_g)D_g\), the reversed product is \(B_g V_0\) and has eigenvalue \(\beta\) on \(\varphi\). Applying the first factor to that eigenvector gives a nonzero eigenvector of \(K_0\). The power bound with the middle \(B_gV_0\) factors gives the matching upper bound. This proves \(\lambda_0=\beta\), identified in step 3.
+
+⟨2⟩2. In the unrestricted angular integral \(\int K_E^j 1\,d\mu\) shift each interior Gaussian from \(v\) to \(v-E\). Relative to energy zero the density acquires \(e^{-jE^2/2}\) times an exponential linear in their sum. Changing all shifted Gaussians to their negatives and reflecting the slope preserves all stretches and the initial angle measure: \((p,q)\mapsto(-p,q)\) conjugates \(A(a)\) to \(-A(-a)\). Pairing the linear exponentials gives a cosh at least one. Taking \(j\)-th roots using the bounded positive eigenfunctions proves the lower bound in (22).
+
+⟨2⟩3. Write \(B'=B_g/\beta,\ Q=I-|\varphi\rangle\langle\varphi|\), and \(s=\|QV_E\varphi\|\). For any unit \(f\), the loss \(1-\|B'V_E B'f\|^2\) is at least \((1-m_*^2)(\|Qf\|^2+\|QV_E B'f\|^2)\), by orthogonal decomposition at each application of \(B'\). If \(\|Qf\|\ge s/4\) this gives \((1-m_*^2)s^2/16\). Otherwise the second norm is at least \(s\sqrt{1-\|Qf\|^2}-m_*\|Qf\|\ge s/2\). Pairing factors as in (6) gives \(\lambda_E\le\beta\exp[-(1-m_*^2)s^2/64]\). By evenness, \(V_E\varphi\) is a translate of \(\varphi\). Its overlap with \(\varphi\) lies in \([0,1]\), so \(s^2\) is at least one minus the overlap. In Fourier coordinates this dominates \(E^2\int_{|k|\le h/K}k^2|\widehat\varphi(k)|^2dk/(4h^2)\), by \(1-\cos z\ge z^2/4\) on \([-1,1]\). The integral is positive: the Fourier transform cannot vanish almost everywhere on this interval, since \(\varphi\) has positive pairing with the nonnegative \(L^2\) test \(\operatorname{sinc}^2(hx/(4K))\) whose Fourier transform is supported inside it. This proves (22).
+
+⟨2⟩4. In any finite box containing \(d\), denote by \(P_*(A)\) its plateau mass at energies in \(A\) and landings \(\ge d\). For \(d\ge d_0,\ y\ge0\), (9) and (22) give
+\[
+ \begin{split}
+ P_*([-K,K])&\ge 2e^{-1/2}V^{-1}\beta^{d-1}d^{-2},\\
+ P_*(\{y/\sqrt{d-1}\le |E|\le K\})
+ &\le \frac{V\beta^{d-1}d^{-3/2}}{(1-\beta)\sqrt{d-1}}
+                 \int_{|x|\ge y}e^{-c_E x^2}\,dx .
+ \end{split} \tag{23}
+\]
+For the lower bound use just landing \(d\) and \(|E|\le1/\sqrt d\). For the upper bound put \(x=E\sqrt{d-1}\), enlarge the integration domain, and sum \(\beta^{n-d}\) over all landings. Outside \([-K,K]\) the absolute costs are those of §4 step 6 with \(\gamma\le\beta/2\). In particular all these comparisons permit taking limits of the finite-box energy integrals using the uniform column estimate in that step. They explain quantitatively why the central-energy transfer is relevant to the plateau.
+
 ## 7. Checks and reproducibility
 
 **Exact identities.** At \(q=0\) equation (3) gives \(W^{(i)}=p_i/(1+p_i)\), so the total over all cuts is between \(1/2\) and 1 for every individual path. This checks the inverse-length factor without a continuum approximation. Three rational paths reproduce all 15 cut weights in the exact-arithmetic script. It also checks the endpoint cofactor, the full two-lead denominator in (8), and the half-line Ward identity in §6 on a rational 13-site matrix. All equalities are exact in \(\mathbb Q(i)\). [exact.py](scratch20/exact.py)
@@ -364,6 +391,14 @@ At the median argument of the Brownian CDF, the following calculations compare p
 | 2.309 | .00558812 | .00557686 | .00482476 | .8634 |
 | 6 | \(7.12563\,10^{-5}\) | \(7.06841\,10^{-5}\) | \(6.66419\,10^{-5}\) | .9352 |
 | 12 | \(1.73303\,10^{-6}\) | \(1.51794\,10^{-6}\) | \(1.05436\,10^{-6}\) | .6084 |
+
+**Full energy integral.** At \(d=9,\xi=.25\) the positive-width integrand was also integrated over energy. The table gives \(I_9(\eta)=Q_9^A(\eta)\) at the same widths as above. Centered Gaussian disorder and the unitary staggering \(u_j\mapsto(-1)^ju_j\) make the averaged integrand even in \(E\). We doubled Gauss–Legendre quadrature on the six panels with boundaries \(0,1,2.5,5,12,64,200\). The coarse and fine calculations used respectively five and eight nodes per panel and Riccati meshes 5 and 8. The omitted energy tail is at most \(2(200)(C_*\sqrt9/200)^{18}/(\pi\eta)<9\times10^{-18}\) by the resolvent expansion of §4 step 6 with cutoff 200. This last number controls only the tail, leaving the mesh errors uncertified. [energy.py](scratch20/energy.py)
+
+| \(\sigma/J\) | coarse \(Q_9^A\) | fine \(Q_9^A\) |
+|---:|---:|---:|
+| 2.309 | \(4.66245\,10^{-4}\) | \(4.69952\,10^{-4}\) |
+| 6 | \(4.45312\,10^{-6}\) | \(4.45562\,10^{-6}\) |
+| 12 | \(5.17028\,10^{-8}\) | \(5.17000\,10^{-8}\) |
 
 **Commands from the project root.** The calculations use single-threaded BLAS. The two transfer tables use independent angular and Bessel representations for the curvature, and the positive two-coordinate recurrence for the time observable.
 

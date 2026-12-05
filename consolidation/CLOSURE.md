@@ -27,6 +27,11 @@ proofs; citations in remarks do not count.
 | f-obstructions | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-stz |
 | c-mellin | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-stz |
 | c-blowup | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-stz |
+| o-inner | accepted | — | in-fm, in-ko, in-rage |
+| o-walk | accepted | — | in-ads, in-fm, in-ko, in-rage |
+| o-inverse | accepted | — | in-fm, in-ko, in-rage |
+| o-counterexamples | accepted | — | in-fm, in-ko, in-rage |
+| o-truncation | accepted | — | in-fm, in-ko, in-rage |
 | e-count | accepted | — | — |
 | e-cesaro | accepted | — | — |
 | s-remainder | accepted | — | in-fm, in-rage |
@@ -40,6 +45,9 @@ proofs; citations in remarks do not count.
 | h-direct | accepted | — | in-averaging, in-fm, in-rage |
 | h-obstruction | accepted | — | in-fm, in-rage |
 | k-weak-tail | accepted | — | in-fm, in-rage |
+| z-walk | checked | — | — |
+| z-threshold | accepted | — | in-fm, in-rage |
+| z-obstruction | accepted | — | — |
 | s-series | accepted | — | in-rage |
 | s-distance | accepted | — | in-fm, in-rage |
 | s-coefficient | accepted | — | in-fm, in-rage |
@@ -57,6 +65,10 @@ proofs; citations in remarks do not count.
 | k-plateau | accepted | — | in-averaging, in-fm, in-rage |
 | k-retention | accepted | — | in-averaging, in-fm, in-layercake, in-rage |
 | k-corner | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| z-floor | accepted | — | in-averaging, in-fm, in-rage |
+| z-retention | accepted | — | in-averaging, in-fm, in-rage |
+| z-return-upper | checked | — | in-averaging, in-fm, in-rage |
+| z-table | accepted | — | in-averaging, in-fm, in-rage |
 | e-square | accepted | — | — |
 | e-front | accepted | — | — |
 | e-gap | accepted | — | — |
@@ -75,6 +87,11 @@ proofs; citations in remarks do not count.
 | p-rate | accepted | — | in-averaging, in-fm, in-minami, in-rage |
 | p-window | accepted | — | in-averaging, in-fm, in-minami, in-rage |
 | p-moments | accepted | — | in-bhk, in-fm, in-minami, in-rage |
+| z-finite-time | accepted | — | in-averaging, in-fm, in-rage |
+| ft-certificate | accepted | — | in-averaging, in-fm, in-rage |
+| ft-enclosure | checked | — | in-averaging, in-fm, in-rage |
+| ft-positivity | accepted | — | in-averaging, in-fm, in-rage |
+| ft-costs | accepted | — | in-averaging, in-bhk, in-fm, in-ko, in-minami, in-rage |
 | l-axial | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-volume | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-two | accepted | — | in-bhk, in-fm, in-minami, in-rage |
@@ -134,8 +151,31 @@ proofs; citations in remarks do not count.
 | y-order | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | y-isolation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | y-quadrature | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| r-switch | accepted | — | in-fm, in-minami, in-rage |
+| r-upper | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| r-floor | accepted | — | — |
+| r-enclosure | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| r-seam | accepted | — | — |
+| r-joining | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| r-variational | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| r-gap | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | m-fixed | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
 | m-width | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| sr-bond | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| sr-resampling | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| sr-coupling | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| sr-window | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| sr-criterion | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| sr-pointwise | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range |
+| sr-quarter | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| sr-strips | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| sr-width | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| jc-enclosure | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| jc-window | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| jc-coupling | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-strip |
+| jc-rectangle | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| jc-column | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| jc-criterion | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-strip |
 | u-transfer | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-rate | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-separation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
@@ -145,6 +185,44 @@ proofs; citations in remarks do not count.
 | u-riccati | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-strong | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-obstruction | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| v-bridge | accepted | — | — |
+| v-marks | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| v-crossing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| v-riccati | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| v-pinned | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| v-curvature | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-leads | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-crossing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-local | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-plateau | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-marks | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-shear | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| ch-profile | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| q-abel | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| q-stationary | accepted | — | in-fm, in-rage, in-strip |
+| q-confinement | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-lattice | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-ladder | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-rate | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-crossing | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-gap | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| q-reduction | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-current | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-abel | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-ladder | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-shear | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-bridge | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-energy | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| tp-criteria | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| cf-band | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cf-leads | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cf-boundary | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-discard | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-abel | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-ordinary | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-uniform | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-scale | checked | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cr-conditional | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | d-structure | accepted | — | in-fm, in-rage |
 | d-four-site | accepted | — | in-fm, in-rage |
 | d-plateau | accepted | — | in-fm, in-rage |
@@ -154,16 +232,57 @@ proofs; citations in remarks do not count.
 | d-composition | accepted | — | in-fm, in-rage |
 | d-memory | accepted | — | — |
 | d-obstructions | accepted | — | in-fm, in-rage |
+| j-definitions | accepted | — | in-coding |
+| j-zero | accepted | — | in-coding |
+| j-small | accepted | — | in-coding |
+| j-late | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| j-box | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| j-row | accepted | — | — |
+| j-plateau | accepted | — | in-coding, in-fm, in-rage |
+| j-discrimination | accepted | — | in-fm, in-rage |
+| j-scope | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qc-row | accepted | — | — |
+| qc-distillable | accepted | — | in-assisted |
+| qc-conditioned | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qc-vacuum | accepted | — | — |
+| qc-reduction | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qc-upper | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qc-mixed | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-rectangle | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-tests | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-rank-one | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-core-tail | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-annulus | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-kernel | accepted | — | — |
+| qa-rare | accepted | — | in-coding |
+| qa-neighbourhood | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-vacuum | accepted | — | in-assisted, in-averaging, in-coding, in-fm, in-minami, in-rage |
+| qa-criterion | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| cu-gap | accepted | — | — |
+| cu-pointwise | accepted | — | — |
+| cu-confinement | accepted | — | in-fm, in-rage, in-saw3 |
+| cu-rate | accepted | — | in-averaging, in-fm, in-minami, in-rage, in-saw3 |
+| cu-diamond | accepted | — | in-fm, in-rage, in-saw3 |
+| cu-structure | accepted | — | in-fm, in-rage |
+| cu-fixed-distance | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw3 |
+| cu-layer | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw3 |
+| cu-rates | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw3 |
+| cu-cutoff | accepted | — | in-fm, in-rage |
+| cu-far | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw3 |
+| cw-patch | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw3 |
+| cw-window | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
+| cw-chart | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
+| cw-proportional | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
 | e-obstructions | accepted | — | in-ko |
 | x-ic-xxz | accepted | — | in-ko |
 | x-ct-continuum | accepted | — | — |
-| i-multiplet | accepted | — | — |
-| i-pair | accepted | — | — |
-| i-hop | accepted | — | — |
-| i-boson | accepted | — | — |
-| i-resonance | accepted | — | — |
+| i-multiplet | accepted | — | in-aw |
+| i-pair | accepted | — | in-aw |
+| i-hop | accepted | — | in-aw |
+| i-boson | accepted | — | in-aw |
+| i-resonance | accepted | — | in-aw |
 | i-memory | accepted | — | — |
 | i-channel | accepted | — | — |
-| i-disjoint | accepted | — | — |
+| i-disjoint | accepted | — | in-aw |
 
-157 refereed results; 0 rest on at least one unproved result; 157 rest only on refereed results and literature inputs.
+276 refereed results; 0 rest on at least one unproved result; 276 rest only on refereed results and literature inputs.

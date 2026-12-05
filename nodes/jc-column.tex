@@ -1,0 +1,94 @@
+\nodehead{jc-column}{Exact integration at a separating column, a shared vertex, and the rate on a chain of squares}{accepted}{\nref{sr-window}, \nref{b-inputs}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; valid for every $h>0$ (parts (a), (b)); part (c) uses $E=0$ and, for the explicit rate, $0<h<1/64$}
+\provenance{REPORT35 \S6 (statement, steps $\langle1\rangle1$ to $\langle1\rangle4$), displays (6.1), (6.2); \S1 item 4}{REVIEW35 \S5 (``Separating column and the chain of squares'', lines 170 to 203), verdict table item 4 (line 12): ``\textbf{CORRECT}. The column identity holds at every deterministic energy. The independent-product bound at a shared vertex holds at zero energy on bipartite pieces, and gives a rate for the specified chain of squares''; accepted statement 5 (REVIEW35 \S8, lines 266 to 272)}{exact checks of identities and constants: the author's script reproduces the moving-column determinant on a separate three-row patch (REPORT35 \S8); the referee's script (REVIEW35 \S7, line 233) verifies the triangular diagonal slopes and the endpoint factor on a four-coordinate Schur matrix; closed-form arithmetic $z=8\sqrt h<1$ for $h<1/64$; no sampling}
+\begin{statement}
+\textbf{This node is about a graph with a separating Gaussian column, about two pieces sharing one vertex, and about an auxiliary diagonal chain of squares sharing vertices. Part (c) is a statement about that auxiliary chain, not about the plane.}
+
+\textbf{Setting.} Let $h>0$ and let $E$ be a deterministic real energy. Let $\Gamma$ be a finite open rectangle of $\Z^2$ (all bonds retained) and $\widetilde H=\diag(v)-hA$ with independent standard Gaussian potentials. Let a \emph{genuine separating column} of height $k\ge1$ be an interior column of $k$ sites of $\Gamma$ whose deletion leaves a left slab $L$ and a right slab $R$ with no edge between them. Write $G_i=(\widetilde H_i-E)^{-1}$ ($i=L,R$) for the two detached slab inverses, $B_i=hA_{i,{\rm col}}$ (a matrix with $k$ columns) and $T_i=G_iB_i$. Take $a$ strictly left and $S$ strictly right of the column. Write the column potential as its centred part $v^\circ$ plus the scalar mean $s_c$, and diagonalise the real symmetric $k\times k$ matrix
+\[
+ K_{\rm col}=EI+hA_{\rm vert}+B_L^TT_L+B_R^TT_R-\diag(v^\circ),
+ \qquad K_{\rm col}u_j=\omega_ju_j,\quad \norm{u_j}=1 .
+\]
+$q^\Gamma_{a\to S}$ is the continuous version (\nref{sr-window} (3)) of the energy density of the expected squared-mark measure $\E\sum_j\norm{\one_{\{a\}}\psi_j}^2\norm{\one_S\psi_j}^2\delta_{E_j}$ of $\Gamma$.
+
+\textbf{(a) (The column identity, every deterministic energy.)} At every $h>0$ and every real $E$,
+\begin{equation*}
+ q^\Gamma_{a\to S}(E)=\E_{L,R,v^\circ}
+ \sum_{j=1}^kM\sqrt k\,\ee^{-k\omega_j^2/2}\,
+ \frac{\abs{(T_Lu_j)_a}^2\,\norm{\one_ST_Ru_j}^2}
+ {1+\norm{T_Lu_j}^2+\norm{T_Ru_j}^2}. \tag{1}
+\end{equation*}
+It needs only two independent slab inverses and a centred column of $k-1$ Gaussian degrees of freedom, and it applies without changing the box radii or deleting any bond of the original model.
+
+\textbf{(b) (A shared vertex.)} Let $\Gamma=L\cup R$ be two finite \emph{bipartite} pieces meeting in exactly one vertex $u$, with disjoint independent deleted environments and no edges between them other than through $u$; let $a\in L\setminus\{u\}$ and $S\subset R\setminus\{u\}$. Let $q^L_{u\to a}$ and $q^R_{u\to S}$ be the squared-mark densities of the detached pieces (each including $u$ with its own independent Gaussian). Then at $E=0$
+\begin{equation*}
+ q^{\rm join}_{a\to S}(0)\ \ge\ M^{-1}\,q^L_{u\to a}(0)\,q^R_{u\to S}(0). \tag{2}
+\end{equation*}
+
+\textbf{(c) (The diagonal chain of squares; an auxiliary chain, not the plane.)} For integers $l\ge1$ and $j\ge1$ let $\Gamma^{(l)}_j$ be the induced subgraph of $\Z^2$ consisting of $j$ open squares of side $l$ bonds with lower left corners $(il,il)$, $0\le i<j$ (consecutive squares have exactly one common vertex and no other cross-edges). Let $a_j$ be the energy-zero squared-mark density between the two extreme corners of $\Gamma^{(l)}_j$. Then $a_j\le M$, and
+\[
+ \frac{a_{i+j}}M\ \ge\ \frac{a_i}M\cdot\frac{a_j}M\qquad(i,j\ge1).
+\]
+In particular, at fixed $l$ and $h$ the rate per square exists and equals an infimum:
+\begin{equation}
+\begin{aligned}
+ &\lim_{j\to\infty}-\frac1j\log\frac{a_j}M=\inf_{j\ge1}-\frac1j\log\frac{a_j}M\ \in\ \bigl[0,\log(M/\Xi_l)\bigr],\\
+ &\Xi_l=\frac{\rho(4h)}5\,6^{-4l}\bigl[h\rho(6h)\bigr]^{(l+1)^2-1}.
+\end{aligned}\tag{3}
+\end{equation}
+For $0<h<1/64$ the rate per square is at least $2l\log\bigl(1/(8\sqrt h)\bigr)>0$. \emph{This is a fixed-energy squared-mark rate of an auxiliary sequence of induced graphs with an articulation vertex at every join; it is not a statement about the plane.}
+\end{statement}
+\begin{proof}
+\step{1}{1} Roots and derivative: (1) almost everywhere in $E$.
+\step{2}{1} The scalar mean and the column equation.
+\pf The mean is independent of $v^\circ$, with density $\rho_k(s)=M\sqrt k\,\ee^{-ks^2/2}$, by the orthogonal Gaussian decomposition. Schur elimination gives the column equation $(s_cI-K_{\rm col})u=0$ and the reconstructed vector $(T_Lu,u,T_Ru)$.
+\step{2}{2} Simple roots.
+\pf At fixed $E$ the inverses exist almost surely; for $k>1$ the discriminant of $K_{\rm col}$ as a polynomial of $v^\circ$ on the zero-sum subspace is nonzero. Indeed diagonal values increasingly separated with zero sum give disjoint eigenvalue intervals by the norm bound on the fixed off-diagonal matrix. Its zero set has centred Gaussian measure zero. For $k=1$ simplicity is automatic.
+\step{2}{3} The derivative.
+\pf On intervals of simple roots with no deleted poles, differentiating the eigenvalue equation and multiplying by $u_j^T$ gives $\dd\omega_j/\dd E=1+\norm{T_Lu_j}^2+\norm{T_Ru_j}^2$. Here $\dd G_i/\dd E=G_i^2$. The derivative is the squared norm of the reconstructed vector. Changing from $s_c$ to $E$ on each increasing branch cancels one of the two squared-norm factors of the normalised mark. This gives (1) almost everywhere.
+\step{2}{4} No missing atom of the through measure.
+\pf In detail the potentially missing levels with zero column vector would require simultaneous spectra on both sides to carry a nonzero through mark; independent finite Gaussian slabs have no common eigenvalue almost surely by their independent scalar means. Branch endpoints at deleted poles or degeneracies cause no through atom: for almost every fixed exterior and centred column the exceptional energies form a finite set (determinants and discriminants are rational in $E$, nonidentically zero by the fixed-energy result and Fubini). For each such energy, the full characteristic polynomial in $s_c$ has finitely many roots unless identically zero. At a deleted pole of just one slab, a persistent eigenvalue could contribute via an eigenbranch constant in $s_c$; its column amplitude vanishes by the eigenvalue derivative for a scalar shift on the column, and the other slab has invertible detuning and thus zero amplitude. Equivalently for a simple eigenvalue its derivative in $s_c$ is its column intensity. Full degeneracies occur with joint probability zero, since the full discriminant is nonzero for separated diagonals. These observations justify the change of variables for the disorder-averaged through mark.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} Every deterministic energy.
+\pf In (1) change the integration variables for the slabs to $x_i=v_i-E$. Now all inverses, eigenvectors and the numbers $\omega_j-E$ are independent of $E$ at each integration point. All exceptional sets may be chosen at zero detuning. For each summand its nonnegative integrand, times $\ee^{\abs\Gamma E^2/2}$, is a fixed nonnegative function times an exponential linear in $E$: each slab Gaussian contributes its shift and the mean density contributes $k$ to the quadratic coefficient. The centred-column law is unchanged. For $E$ between two energies where the integral is finite this reweighted integrand is bounded by the sum of its values at the two endpoints. Almost-everywhere equality supplies finite enclosing endpoints for each compact interval. Dominated convergence gives continuity, hence equality everywhere with the continuous version (global Gaussian-mean smoothing, \nref{sr-window} (3)). This argument also applies if the vertical column is replaced by one separating vertex in arbitrary finite pieces. Steps $\langle1\rangle1$ and $\langle1\rangle2$ prove (a).
+\step{1}{3} A shared vertex: (2).
+\step{2}{1} The joined and the detached weights.
+\pf Let the two finite pieces meet in exactly one vertex, with disjoint independent deleted environments and no edges between them. The detached graphs both include that vertex with their own Gaussian when computing detached densities. Put $s_i=B_i^TG_iB_i$, $U_i=1+\norm{T_i}^2$, $X_L=\abs{(T_L)_a}^2$, $X_R=\norm{\one_ST_R}^2$, for the single common column coordinate. Formula (1) reads $\E[\rho(E+s_L+s_R)X_LX_R/(U_L+U_R-1)]$. The two detached root weights are $\rho(E+s_i)X_i/U_i$, by \nref{b-inputs} (b), or the same scalar change of variables.
+\step{2}{2} The elementary factors.
+\pf Pointwise $U_L+U_R-1\le U_LU_R$ and
+\begin{equation*}
+ \frac{\rho(E+s_L+s_R)}{\rho(E+s_L)\rho(E+s_R)}
+ =M^{-1}\ee^{E^2/2-s_Ls_R}. \tag{4}
+\end{equation*}
+\step{2}{3} The sign average at $E=0$.
+\pf If both pieces are bipartite and $E=0$, changing signs of every right potential preserves its law. Conjugation by the diagonal parity signs (root sign $+1$) takes the sign-reversed Hamiltonian to minus the original Hamiltonian. Since all neighbours have parity $-1$, this changes $s_R$ to $-s_R$ and multiplies the response coordinates by parity signs, leaving $U_R,X_R$ unchanged. Pair the two signs after using (4); $\cosh(s_Ls_R)\ge1$. Independence now gives $q^{\rm join}_{a\to S}(0)\ge M^{-1}q^L_{u\to a}(0)q^R_{u\to S}(0)$, with $u$ the common vertex. This is (2).
+\qedstep{3}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} An exactly supermultiplicative squared mark on a chain of squares: (c).
+\step{2}{1} Supermultiplicativity.
+\pf Consecutive squares have precisely one common vertex and no other cross-edges, by their coordinate ranges. Then $a_{i+j}/M\ge(a_i/M)(a_j/M)$ by step $\langle1\rangle3$ and translation, since interchanging source and detector for a pair of sites preserves the squared mark.
+\step{2}{2} The bounds on $a_j$ and $a_1$.
+\pf $a_j\le M$ by one-root averaging. For $a_1$, put all diagonals except the source in $[5h,6h]$. This costs at least the Gaussian power $[h\rho(6h)]^{(l+1)^2-1}$. The source-deleted matrix at zero has inverse norm at most $1/h$ by its quadratic form, so $\norm w\le2$ and its Gaussian shift has modulus at most $4h$. The positive Neumann series in $hAD^{-1}$, with $D$ the bare diagonal, retains a shortest path term $w_{\rm far}\ge6^{-2l}$. This proves $a_1\ge\Xi_l$.
+\step{2}{3} The rate.
+\pf The nonnegative logarithms $-\log(a_j/M)$ are subadditive by the product bound and at most $j\log(M/\Xi_l)$. Writing $j=pk+r$, $0\le r<k$, bounds their upper normalised limit by the normalised logarithm at each $k$, proving the infimum formula and the existence of the limit in (3).
+\step{2}{4} The explicit lower bound for $h<1/64$.
+\pf Write $z=8\sqrt h<1$. Each first neighbour of the source is at distance at least $2lj-1$ from the far corner. Sum the depleted paths in \nref{b-inputs} (a) at half power, with single-site cost at most $2$ by centred Gaussian unimodality. Thus each source-deleted Green entry in the root response costs at most $2z^{2lj-1}/(1-z)$. By \nref{b-inputs} (b), $a_j/M\le8\sqrt h\,z^{2lj-1}/(1-z)$, and normalised logarithms give the rate at least $-2l\log z=2l\log(1/(8\sqrt h))$. This is a fixed-energy squared-mark rate on the specified induced graphs; the geometry has an articulation vertex at every join.
+\qedstep{4}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ prove (c).
+\end{proof}
+\begin{remark}
+\emph{Scope (the chain is auxiliary).} Part (c) concerns the sequence $\Gamma^{(l)}_j$ of induced graphs with successive articulation vertices. The spatial plane plateau is a different observable on a different geometry (REVIEW35 line 203); (c) gives no statement on $r_\pm$. For a full column of height $k>1$ the reconstructed directions in (1) depend on the sum of the two slab Schur matrices; completeness of the $u_j$'s gives no product lower bound for two intensities in the \emph{same} direction (REPORT35 \S6 step $\langle1\rangle3$, last sentences; REVIEW35 line 190: ``An orthonormal basis alone cannot bound the sum of products below by a positive constant times the product of the sums, as seen with the two intensities supported on disjoint basis directions''). Part (b) is for one common Gaussian vertex; it is not a bound for a whole column of bonds, and \texttt{sr-bond} is only compared (below).
+\end{remark}
+\begin{remark}
+\emph{Comparison with \texttt{sr-bond} (REVIEW35 line 190).} In \texttt{sr-bond} the two pieces retain different Gaussian roots joined by one bond, and the factor $(2h/5)\ee^{-17h^2/8}$ acts at arbitrary energy, even conditional on the two passive environments. The new $M^{-1}$ concerns one common Gaussian and the zero-energy annealed parity average. The proof of (1) is independent of \texttt{sr-bond}.
+\end{remark}
+\begin{remark}
+\emph{Referee's audit (REVIEW35 \S5, lines 172 to 203).} The referee recomputes: $\rho_k(s)=M\sqrt k\,\ee^{-ks^2/2}$ and the independence of the slab laws from $v^\circ$; on a simple branch $\dd\omega_j/\dd E=u_j^TK'_{\rm col}u_j=1+\norm{T_Lu_j}^2+\norm{T_Ru_j}^2$ (line 177); the discriminant argument; for the persistent case ``its simple level has zero derivative in $s_c$, hence zero column norm, by the spectral derivative formula; with disjoint slab spectra this level is supported on at most one side, with zero through weight'' (line 179); the multiplication by $\ee^{\abs\Gamma E^2/2}$ cancels the Gaussian quadratic dependence on $E$ in each term, where the column mean contributes $k$ to $\abs\Gamma$ (line 181); the continuous version of the averaged finite-graph density exists by the Gaussian-mean convolution argument of \nref{sr-window} (3), which is dimension-independent and valid at all $h>0$ on finite graphs. For the shared vertex the referee writes the parity step explicitly (line 188): if $\Sigma_R$ denotes the right parity matrix (the referee's $P_R$; $P_R$ is reserved) with sign $+1$ at $u$, then on the deletion $\Sigma_RB_R=-B_R$, so $G_R(-v;0)=-\Sigma_RG_R(v;0)\Sigma_R$, $T_R(-v;0)=\Sigma_RT_R(v;0)$, $s_R(-v;0)=-s_R(v;0)$; the zero energy is used in the inverse sign relation and in the invariance of $\rho(s_R)$, and bipartiteness supplies the parity relation; the left block need not be flipped. For the chain (lines 192 to 203): pair-mark symmetry interchanges launch and detection; the source-deleted detuning operator has lower quadratic-form bound $hI$ because the hopping norm is at most $4h$, so the root response has norm at most $2$ by the root input norm at most $2h$; each of the $2l$ bonds of a shortest path costs at least $1/6$ in the response; subadditivity and division with remainder, with the zero-length log set to zero; for $0<h<1/64$, from any neighbour of the root the detector distance is at least $2lj-1$; the half moments are centred $<2$ for any shift as in \nref{jc-enclosure} step $\langle1\rangle2$; the initial $h^{1/2}$ from the root and at most four neighbours give $a_j/M\le8\sqrt h\,z^{2lj-1}/(1-z)$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes the eigenvalues of $K_{\rm col}$ as $t_j$ and the constant $\Xi_l$ as $\xi_l$; both letters are reserved in the dictionary and are renamed $\omega_j$ and $\Xi_l$. The integer $l$ is the side length of a square, written $l$ as in the report (not $\ell$). In (c) the report calls $\Gamma^{(l)}_j$ ``$j$ open squares of side $l$ bonds''; the notation $\Gamma^{(l)}_j$ is the transcriber's. In step $\langle2\rangle1$ of step $\langle1\rangle4$ the report's ``by step 3 and translation'' is applied to the product of the two induced graphs $\Gamma^{(l)}_i$ and $\Gamma^{(l)}_j$ meeting at one corner; the energy-zero density between the extreme corners of $\Gamma^{(l)}_i$ is $a_i$, and between the two end corners of the whole chain is $a_{i+j}$. In (2) the left and right pieces are detached including $u$; the zero-length logarithm of step $\langle2\rangle3$ is $\log(a_0/M):=0$ as in the referee.
+\end{remark}
+\begin{remark}
+\emph{Check.} The exact rational checks concern identities (the moving-column determinant on a three-row patch; the triangular slopes) and do not prove the inequalities; nothing is sampled.
+\end{remark}

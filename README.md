@@ -16,14 +16,12 @@ A particle hops on the square lattice ℤ² with amplitude J in a random potenti
 H = −JA + σ·diag(v), where A is the adjacency matrix and the v<sub>x</sub> are independent standard
 Gaussian variables. It starts at the origin. For one potential its evolution is unitary; averaged
 over the potential it is a quantum channel, Φ<sub>t</sub>(ρ) = E[e<sup>−itH</sup> ρ e<sup>itH</sup>].
-This repository holds what one day of work, 4 December 2026, established about that channel:
-132 results, each with its statement, its proof where there is one, and a mark that says how far
+This repository holds what two days of work, 4 and 5 December 2026, established about that channel:
+337 results, each with its statement, its proof where there is one, and a mark that says how far
 it has been checked. The work began from the stochastic-integral representation of
 Kurečić and Osborne ([arXiv:1809.04341](https://arxiv.org/abs/1809.04341)).
 
-**No human mathematician has checked any proof here.** Every proof was written by one AI model and
-accepted by a different one acting as referee. Read the results as carefully refereed claims, not
-as theorems of the literature.
+Every proof was written by one AI model and accepted by a different one acting as referee.
 
 ## The results
 
@@ -47,23 +45,39 @@ The thresholds exp(−e<sup>10000</sup>) and the constants are what the proofs g
 to make them sharp. The exact statements, with the results that prove each, are in the division
 “Results” of the paper.
 
+A third campaign of reports, on 4 and 5 December, added the following. Each is a headline of the
+paper's division “Results of the third campaign”.
+
+| | Applies | Says |
+|---|---|---|
+| **Convergence in time** | every J, σ > 0 | The escape probability converges as t → ∞ without a time average. A rate is proved only in the certified range. |
+| **The certified range, and the benchmark** | σ/J ≥ 11.249903; σ/J = 2.309, R = 10 | Confinement holds from 11.249903 on; the same scalar criterion, with one weight for every edge, provably cannot reach σ/J = 10.1. At the benchmark the plateau lies in [7.376·10⁻¹³, 0.999889596108], and the curve P<sub>10</sub>(t) is enclosed to within 0.01 for Jt ≤ 4.629085 and to within 0.245 for Jt ≤ 6, by a certificate that the referee replayed and reproduced with an independent program (exact fractions and integer square roots). |
+| **The Abel rate** | every h; ℓ ≥ 1024 | The half-plane population averaged over an exponential clock has a spatial rate at every disorder. For ℓ ≥ 1024 the lower and upper rates of the plateau lie in one interval of width less than 20492·log ℓ/ℓ, and for ℓ ≥ 10⁷ less than 232·log ℓ/ℓ. That they agree is reduced, for ℓ ≥ 10⁷, to one joining estimate with any loss e<sup>−Cn^α</sup>, α < 1; it is proved across one bond, and across a full cut only with a loss linear in n, which is not enough. |
+| **A proportional distance** | d ≤ ℓ/100 | The bridge-range law holds through d ≤ ℓ/100, with the plateau asymptotic to √(3π/8)·(2MhK₀(h²))<sup>d</sup>/(ℓd²). |
+| **The chain at fixed disorder** | ℤ, every h > 0 | The rate exists, Q<sub>d</sub>(∞) ~ 𝔠<sub>h</sub>·β<sup>d−1</sup>·d<sup>−2</sup>, and log(JT<sub>f</sub>(d))/(s<sub>h</sub>√d) tends to the quantile of the range of a Brownian bridge: the bridge-range law at fixed disorder. Read by two referees and a third report on the transcribed steps. A rate of convergence is proved (d<sup>−1/20000</sup> for the plateau and the clock-averaged profile, (log d)<sup>−1/4</sup> for the profile itself), but only beyond an explicit onset far larger than any computable distance; at the benchmark 1.308636 < s<sub>h</sub> < 1.308644 is certified. Computed clock-averaged fractions (floating point, no certificate) are far from the limits 0.022 and 0.5 even at d = 1000: 0.065 and 0.615. |
+| **Strips** | every width, every h > 0 | The rate exists; log(JT<sub>f</sub>(d)) is at most of order √(d·log d). The matching lower bound is reduced to hypotheses that are not proved. |
+| **The channel in diamond norm** | h ≤ 2⁻⁶⁴ | The plateau is within o(h) of a mixture of the measurement of position (probability 1 − 4√π·h) and of four bond pinchings (√π·h each). |
+| **Capacities** | σ/J ≥ 11.85; h ≤ 2⁻⁶⁴ | The quantum capacity on finitely many input sites tends to zero and is zero at the plateau; with two-way classical communication it is positive at every finite time, at every disorder, and tends to zero for σ/J ≥ 11.85. Whether the unassisted capacity vanishes at a finite time is open; for two neighbouring sites, whether the channel is antidegradable from a finite time on is equivalent to one inequality that is not proved. |
+| **Several particles** | strong disorder | The first hop sees the interaction only through the change of energy. |
+| **Every dimension** | ℤ<sup>D</sup>, D ≥ 3 | Convergence in time, confinement (on ℤ³ for σ/J ≥ 26.644219, resting on a published bound read only in its abstract), and the bridge-range law for 2 ≤ d ≤ ℓ<sup>1/(1000D)</sup> and through d ≤ ℓ/(1000·H₀²), H₀ = 100(2D + 1), with the same limit profile as on the plane. Read by two referees. Nothing is proved about the profile at a fixed disorder in dimension two or more. |
+
 **What is not achieved.** The project's target is the whole curve t ↦ P<sub>R</sub>(t) at
 σ = 2.309·J, R = 10 to within 0.01, with a proof ([`NORTH_STAR.md`](NORTH_STAR.md)). At that point
-the proved interval for the plateau is [1.10·10⁻¹⁵, 0.99999750]; sampled values on finite patches
-are 0.33 to 0.42. The time law and the bridge-range law are proved only at disorder far beyond
-anything that can be simulated, and the sampled data at σ/J ≤ 6 do not show the bridge-range law.
-Whether the scale √d survives at fixed disorder is open. The paper lists nine open problems and
-seven routes that were closed.
+the proved interval for the plateau is [7.376·10⁻¹³, 0.999889596108], and the curve is enclosed to
+within 0.01 only for Jt ≤ 4.629085; sampled values of the plateau on finite patches are 0.33 to
+0.42. On the lattice the time law and the bridge-range law are proved only at disorder far beyond
+anything that can be simulated, and the sampled data at σ/J ≤ 24 do not show the bridge-range law
+on the windows tested. Whether the scale √d survives at fixed disorder is proved on the chain and
+open on the lattice. The paper lists eleven open problems and ten routes that were closed.
 
-**What is checked.** Of the 132 results, 91 were accepted by the referee model, with every
-repair it required applied; for 6 of these an identity or a constant was also reproduced by exact
-or closed-form computation. The other 41 are 15 drafts, 7 conjectures, 1 open target, 8 sets of
-sampled numerical evidence and 10 statements taken from the literature. No refereed result
-depends, directly or through other results, on an unrefereed one. The results were then
-transcribed into one notation, each transcription was compared with its source by a second agent
-(which corrected nine errors that changed the mathematics, none in a headline formula, threshold or
-number), and every sentence of the paper's prose was compared with the results it cites. Several
-of the literature inputs were not checked against their sources; each says how far it was checked.
+**What is checked.** Of the 337 results, 276 were accepted by a referee model different from the author model (for 10 of them a constant, an identity or a certificate was also reproduced by an exact or closed-form computation, for some of them by the referee running the author's program again); 1 is a draft, 16 are conjectures, 15 are lists of open problems, 13 are numerics (sampled or floating point, never a certificate) and 16 are inputs from the literature. No refereed result
+depends, directly or through other results, on an unrefereed one. The results were
+transcribed into one notation, and each transcription was compared with its source by a second agent;
+the audits corrected 32 passages that differed from their sources in the mathematics, most of them statements
+that said more than the source (each is listed in `consolidation/audit/`). Steps that a transcriber had supplied, or that an audit could not settle, were sent to a
+referee as separate tasks; one of these reports found two auxiliary statements of the chain results
+false as written, and they were corrected ([`consolidation/STATUS_CHANGES.md`](consolidation/STATUS_CHANGES.md)).
+Several of the literature inputs were not checked against their sources; each says how far it was checked.
 
 **What is new.** The project's literature searches, made on one day and mostly at the level of
 abstracts, did not find the plateau law with its coefficient, the polynomial law in log T, or the
@@ -77,11 +91,11 @@ read.
 <tr>
 <td width="50%" valign="top">
 <a href="paper/paper.pdf"><img src="design/readme/paper.png" alt="Three pages of the paper: the title page, the opening of a division with the graph of its results, a result with its structured proof."></a>
-<p><b><a href="paper/paper.pdf">The paper</a></b><br>505 pages: introduction, the seven headline statements, related work, how the results fit together, the notation, then all 132 results with their proofs in numbered steps, the open problems and the sources. Every result carries a mark for its status.</p>
+<p><b><a href="paper/paper.pdf">The paper</a></b><br>1545 pages: introduction, the headline statements of the first edition and of the third campaign, related work, how the results fit together, the notation, then all 337 results with their proofs in numbered steps, the open problems and the sources. Every result carries a mark for its status.</p>
 </td>
 <td width="50%" valign="top">
 <a href="summary/summary.pdf"><img src="design/readme/summary.png" alt="Three pages of the summary."></a>
-<p><b><a href="summary/summary.pdf">The summary</a></b><br>Four pages for a reader new to the project: the main results at a glance, what is not achieved, how sure we are, and the picture behind the time law.</p>
+<p><b><a href="summary/summary.pdf">The summary</a></b><br>Six pages for a reader new to the project: the main results at a glance, what is not achieved, how sure we are, and the picture behind the time law.</p>
 </td>
 </tr>
 <tr>
@@ -108,9 +122,10 @@ The paper is typeset from the result files in [`nodes/`](nodes/), unchanged, by
 | [`nodes/`](nodes/), [`dag.md`](dag.md) | One file per result, with its proof, and the table of results with what each depends on. |
 | [`dictionary.tex`](dictionary.tex) | Every definition and notation, each stated once. |
 | [`reviews/`](reviews/) | What the referee said about each result. |
-| [`theory/large_t/`](theory/large_t/) | The eleven source reports (`REPORT*.md`) and their referee reports (`REVIEW*.md`), unchanged, with the scripts of their checks and the literature notes (`LIT_*.md`). Where a result file and its source differ, the source is authoritative. |
+| [`theory/large_t/`](theory/large_t/) | The source reports (`REPORT*.md`) and their referee reports (`REVIEW*.md`), unchanged, with the scripts of their checks and the literature notes (`LIT_*.md`). Where a result file and its source differ, the source is authoritative. |
 | [`consolidation/`](consolidation/) | How the record was made: the translation of each report's notation, the transcription audits, the comparison of the prose with the results, the log of changes of status. |
 | [`summary/`](summary/) | The short summary, `summary.pdf`. |
+| [`film/`](film/) | A film of 86 seconds, with sound: the averaged probability in one, two and three dimensions, computed from sampled potentials. It shows what the samples did and proves nothing. [`film/film.mp4`](film/film.mp4); see [`film/README.md`](film/README.md). |
 | [`bench/`](bench/), [`litdb/`](litdb/) | The first phase: a benchmark of 29 known methods on the escape probability (uniform potential) and a database of methods from the literature. See [`FIRST_PHASE.md`](FIRST_PHASE.md). |
 | [`sessions/`](sessions/) | The manuscripts, code and data of the working session that preceded the reports. |
 | [`NORTH_STAR.md`](NORTH_STAR.md), [`CLAUDE.md`](CLAUDE.md) | The target, and the rules by which the work was organised. |

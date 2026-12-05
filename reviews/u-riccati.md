@@ -11,7 +11,7 @@ None required. The node states the exact identity (21) and the sufficiency state
 ## Gaps
 
 - Whether (22) holds, for the Brownian-bridge range or any profile, is not proved: REVIEW16 §3 ⟨1⟩3 (line 156): "Neither the real tilted curvature nor the tail estimates identify the moving-width expression (22). The Gaussian limit in g-clt concerns only the unweighted final displacement at the marked energy zero."
-- The node depends on `u-rate` for the existence of the ordinary plateau and on `g-marked` (c), `g-clt` (c).
+- The node depends on `u-rate` and `u-late` (the definitions of Q_d, f_d and the convergence of the ordinary means to the plateau) and on `g-marked` (c), `g-clt` (c).
 
 ## Checked
 

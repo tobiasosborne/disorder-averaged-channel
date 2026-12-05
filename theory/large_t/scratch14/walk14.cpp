@@ -1,5 +1,5 @@
 // Length-19 directed suffixes, modulo rotations. Codes are base-three relative turns.
-// Positive vector 1+M+...+M^35, tested with integer quotients. One core.
+// Exact positive vector iteration and componentwise upper bounds. One core.
 #include <array>
 #include <vector>
 #include <cstdint>
@@ -36,13 +36,15 @@ int main(){
  edges.assign(count,{-1,-1,-1});enumerate(1,0,26,25,0,true);
  std::vector<int>().swap(index_of);std::vector<U> v(count,1),w(count);
  U best=3000000;
- for(int n=1;n<=36;++n){
-  U bound=0;
+ for(int n=1;n<=132;++n){
+  U bound=0,maxv=0;
   for(int i=0;i<count;++i){
    U sum=0;for(int j:edges[i])if(j>=0)sum+=v[j];
-   w[i]=1+sum;U up=(__uint128_t(1000000)*sum+v[i]-1)/v[i];bound=std::max(bound,up);
+   maxv=std::max(maxv,v[i]);
+   w[i]=1+(n<=36?sum:3*sum/8);U up=(__uint128_t(1000000)*sum+v[i]-1)/v[i];bound=std::max(bound,up);
   }
+  assert(maxv < (U(1)<<57));
   best=std::min(best,bound);v.swap(w);
-  if(n%6==0){std::printf("K %d count %d p %d mu_upper_millionths %llu seconds %.2f\n",K,count,n,(unsigned long long)best,std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count());std::fflush(stdout);}
+  if(n%6==0){std::printf("K %d count %d p %d mu_upper_millionths %llu max_input %llu seconds %.2f\n",K,count,n,(unsigned long long)best,(unsigned long long)maxv,std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count());std::fflush(stdout);}
  }
 }

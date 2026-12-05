@@ -1,0 +1,45 @@
+\nodehead{cu-far}{Far non-axial landings in the cube of radius $40d$}{accepted}{\nref{cu-fixed-distance}, \nref{s-distance}, \nref{h-criterion}, dictionary}
+\units{$\sigma$-units}
+\provenance{REVIEW25 \S6, the paragraph ``\S10, proof of the far-landing premise'' (premise (i) of REPORT25 \S10, which the report asserts without proof); accepted statement 10, last sentence}{REVIEW25 \S6: ``the premise (i) follows directly from the path upper bound with a fixed-volume Gaussian widening \emph{before} taking $d$ to infinity. Here is an explicit version.'' The explicit version below, with its constants, is the referee's; summary table target 10: the reduction and far-landing estimate are proved}{exact inequalities between explicit expressions (logarithms of $N$, $d$, $b$ against $H_1=\log\ell$); no sampling}
+\begin{statement}
+This node concerns the hypercubic lattice $\Z^D$, $D\ge1$ fixed, not the square lattice of the dictionary. Gaussian model, $h=J/\sigma$, $\ell=\log(1/h)$, $H_1=\log\ell$, $b=2D$, $M=(2\pi)^{-1/2}$, $U_d=h^d\ell^{d-1}k_dV_d(\infty)$ (dictionary, $k_d=2^{d-1}\pi(2\pi)^{-d/2}/\sqrt{d+1}$). Assume $H_1\ge10000(b+1)^2$ and $2\le d\le\ell^{1/(1000D)}$. Let $\mathsf B$ be the launch-centred cube of sup radius $40d$ (a finite induced subgraph with open boundary), $N=\abs{\mathsf B}=(80d+1)^D$ (so $N\le81^D\ee^{H_1/1000}$), and $\Pi^{\mathsf B}_{xo}$ the plateau of the site $x$ in the patch $\mathsf B$ (the finite-volume plateau $\E\sum_ju_j(o)^2u_j(x)^2$).
+
+Let $\mathcal X$ be the set of \emph{nonaxial exterior sites} of $\mathsf B$ in either geometry: in the half-space geometry all $x\in\mathsf B$ with $x_1\ge d$ other than $de_1$; in the cube-escape geometry all $x\in\mathsf B$ with $\abs x_\infty\ge d$ other than the $2D$ axial sites $\pm de_j$. Then
+\begin{equation}
+ \sum_{x\in\mathcal X}\Pi^{\mathsf B}_{xo}\ \le\ 12\cdot2^{N/2}(b\ee)^{d+1}\,2^d\,h^{d+1}\ell^d ,\tag{1}
+\end{equation}
+and its ratio to $U_d$ is at most $\ell^{-2}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Every site of $\mathcal X$ has Manhattan distance at least $d+1$ from $o$, hence every path of the expansion has length at least $d+1$.
+\pf In the half-space geometry $x_1\ge d$ and $x\ne de_1$ give $\abs x_1\ge d+1$; in the cube-escape geometry $\abs x_\infty\ge d$ with $\abs x_1=d$ is exactly an axial site, so excluding the axial sites gives $\abs x_1\ge d+1$. (REVIEW25: ``For every off-axial exterior site in either the half-space or the cube escape geometry, the shortest length is at least $d+1$. Here the cube escape excludes all $2D$ axial sites.'')
+\step{1}{2} The sum of the plateaus of the sites of $\mathcal X$ is bounded by the path expansion of the endpoint estimate.
+\pf Sum over paths to all such sites in the finite patch, using $b^j$ for the total length-$j$ count (REVIEW25). The endpoint estimate of \nref{cu-fixed-distance} step $\langle1\rangle2$ (the simple-path expansion of the coupling $g$ with $\E\abs{g_\gamma}^{s'}\le(\ee h)^j(1+2M\ell)^{j-1}$ for a path of length $j$, $s'=1-1/\ell$, built on \nref{s-distance} steps 2 and 3 and the path bound of \nref{h-criterion} step 1) applies also with variance two; the Gaussian widening is made over the entire finite potential vector \emph{before} $d$ is taken to infinity.
+\step{1}{3} The energy integral: the reconstructed Gaussian likelihood ratio has envelope $2^{N/2}\exp[-(\abs E-bh)_+^2/4]$ of integral $2^{N/2}(2bh+2\sqrt\pi)<6\cdot2^{N/2}$.
+\pf REVIEW25: ``The reconstructed Gaussian ratio has energy envelope $2^{N/2}\exp[-(\abs E-bh)_+^2/4]$, of integral $2^{N/2}(2bh+2\sqrt\pi)<6\cdot2^{N/2}$.'' (At every reconstructed eigenpair some site satisfies $\abs{v_i}\ge(\abs E-bh)_+$ by the hopping norm bound, and the likelihood ratio of the $N$ standard Gaussian densities to the variance-two product is at most $2^{N/2}\exp[-(\abs E-bh)_+^2/4]$ there: \nref{cu-fixed-distance} step $\langle1\rangle2$.)
+\step{1}{4} The bound (1).
+\pf Using $1+2M\ell\le2\ell$, the sum of all the nonaxial plateaus is at most
+\[
+ 6\cdot2^{N/2}\,\frac{(b\ee h)^{d+1}(2\ell)^d}{1-2b\ee h\ell}\ \le\ 12\cdot2^{N/2}(b\ee)^{d+1}2^dh^{d+1}\ell^d .
+\]
+This is a finite-volume bound on the positive population sum and uses no cancellation. The geometric series ratio is at most $1/2$ here, which gives the second inequality (the denominator is at least $1/2$ since $2b\ee h\ell\le1/2$ in the range).
+\step{1}{5} The ratio to $U_d$ is at most $\ell^{-2}$.
+\pf The excursion volume contains $[0,1]^{d-1}$ at $\tau=\infty$, so $V_d(\infty)\ge1$, and $k_d=(\pi/2)(2/\sqrt{2\pi})^d/\sqrt{d+1}\ge2^{-d}/\sqrt{d+1}$. Dividing (1) by $U_d$ thus costs at most $12\cdot2^{N/2}(b\ee)^{d+1}4^d\sqrt{d+1}\,h\ell$. Its logarithm is at most $-2H_1$ in the stated range: indeed $N\le\ee^{H_1/4}$, $d\le\ee^{H_1/1000}$, and $\log(12b\ee),\log(4b\ee)\le H_1/8$, so the positive logarithmic terms, including $3H_1$, are bounded by $\ee^{H_1/4}+H_1\ee^{H_1/1000}+4H_1<\ee^{H_1}=\ell$, while $\log(h\ell)=-\ell+H_1$. This proves premise (i) with the report's constant $1$ (the ratio is at most $\ell^{-2}$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (1), step $\langle1\rangle5$ the ratio.
+\end{proof}
+\begin{remark}
+\emph{Provenance.} The explicit version, with the constants $12\cdot2^{N/2}(b\ee)^{d+1}2^d$, the envelope $2^{N/2}\exp[-(\abs E-bh)_+^2/4]$ and the logarithmic bookkeeping of step $\langle1\rangle5$, is the referee's (REVIEW25 \S6); REPORT25 \S10 lists the estimate as premise (i) of its conditional deduction (``total diagonal plateau of nonaxial half-space landings $\le U_d\ell^{-2}$'') and does not prove it. The steps $\langle1\rangle1$ to $\langle1\rangle5$ are the referee's sentences in order; the sentences in parentheses in steps $\langle1\rangle3$ and $\langle1\rangle4$ are the transcriber's reading of the same text with the definitions of \nref{cu-fixed-distance} step $\langle1\rangle2$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The proof uses the \emph{proofs} of \nref{s-distance} (steps 2 and 3) and of \nref{h-criterion} (step 1) at the new parameters (REVIEW25 statement 10: ``the finite-patch nonaxial estimate \dots\ can also enter the record on its own, in its explicitly stated window, using \nref{s-distance} steps 2--3 and the path bound of \nref{h-criterion} step 1''), not their statements. (ii) The ``cube of radius $40d$'' of the report is the launch-centred sup-norm cube; the ``plateau'' of a site is the finite-patch plateau, as in the review (``a finite-volume bound on the positive population sum''). (iii) The phrase ``with the report's constant $1$'' of the referee is the ratio bound $\ell^{-2}$ of premise (i). (iv) The assumption $2b\ee h\ell\le1/2$ used in step $\langle1\rangle4$ is the referee's ``geometric series ratio is at most $1/2$ here''; the referee states it as ``The geometric series ratio is at most $1/2$ here'' without a derivation, and it is not re-derived by the transcriber.
+\end{remark}
+\begin{remark}
+\emph{Scope.} This node proves only the far-landing premise (i) of the window law in the stated window; it does not prove (ii) or (iii), and nothing here asserts the joint law (see \nref{cu-window}).
+\end{remark}
+\begin{remark}
+\emph{The ratio of the series; owner's note of 2026-12-05.} The referee of REPORT25 asserts without derivation
+that the ratio of the geometric series is at most $1/2$. The referee of REPORT31 derives it: with
+$A_b=2\ee b$ and $r_b=A_bh\ell$, the onset gives $\log(100A_b)\le H_1$ and hence $r_b\le\ee^{2H_1-\ell}<1/2$
+(REVIEW31 \S3.1, steps 1 and 2, where the bound of this node is written $6\,h^d\ell^{d-1}A_b^dr_b2^{N/2}$).
+\end{remark}

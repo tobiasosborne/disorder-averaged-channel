@@ -1,0 +1,90 @@
+\nodehead{z-obstruction}{Necessary edge weight of the scalar signed criterion}{accepted}{\nref{h-criterion}, dictionary}
+\units{$\sigma$-units ($h=J/\sigma$)}
+\provenance{REPORT14 \S1 item 2; \S3 steps $\langle1\rangle8$ and $\langle1\rangle9$ with sub-steps (the obstruction part, including the report's step 3.9); \S8}{REVIEW14 \S2 (``3.8'', ``3.9.1--2'', ``3.9.3--5 and scope repair''), verdict row 2 ``CORRECT AFTER REPAIR'': ``Scope the $11.02$ statement to the specified multiplier''; accepted statement 2 of \S7}{interval arithmetic with directed rounding and exact rationals, no sampling: \texttt{theory/large\_t/scratch14/obstruction14.py} (35-decimal interval arithmetic on the monotone lower Gauss/Bessel sums of step $\langle1\rangle1$, omitting the positive tail, rounded down at scale $10^6$; output \texttt{obstruction14.out}); \texttt{theory/large\_t/scratch14/rank14.py} (rational slab elimination for the bridge count, the rational sum $S_{2048}$, then 35-decimal interval lower sums for $K_0$ and a lower bound for $K_1$, rounded down at scale $10^6$; output \texttt{rank14.out}). Every printed number is a lower bound, rounded down. The referee reran both (all values and the bridge count match, both multiplier columns), and made an independent upper check at $\sigma/J=10.25$ (see the remark \emph{Check})}
+\begin{statement}
+Let $0<s<1$, $h=J/\sigma>0$, $M=1/\sqrt{2\pi}$, $c=\E\abs v^{-s}$, $\mathfrak d(b)=\E\abs{v-b}^{-s}/c$, $\omega(r)=\one_{r>0}\min(r^s,r^{s-1})$, and let $K_q(a)=\int_0^\infty\ee^{-a\cosh v}\cosh(qv)\,\dd v$, so that $K_0(x)=\int_0^\infty\ee^{-x\cosh v}\dd v$. Call $(f,\Lambda)$ \emph{admissible at $h$} if $\Lambda>0$, $\mathfrak d\le f\le1$ and the signed condition (1) of \nref{h-criterion} holds with $h_0=h$ for all real $a,b,k,\varsigma$. Put $\alpha_*=ch^s\Lambda$ (the constant edge weight of the criterion). For every $s$ and every admissible $(f,\Lambda)$ at $h$:
+
+\textbf{(a) One step.} $\alpha_*\ge4Mh\int_0^\infty\ee^{-h^2\cosh2x}\cosh((1-s)x)\,\dd x\ge2MhK_0(h^2)$.
+
+\textbf{(b) Iterated centred pivots.} For every $N\ge1$, with $S_N=\sum_{j=1}^N4^{j-1}((j-1)!)^2/(2j)!$,
+\[
+ \alpha_*\ge Mh\Bigl[K_0(h^2)+\sqrt{K_0(h^2)^2+4S_N\bigl(h^2K_1(h^2)\bigr)^2}\Bigr]. \tag{1}
+\]
+
+\textbf{(c) Walk growth.} The connective constant of the square lattice satisfies $\mu_{\mathrm{SAW}}\ge2.544$, and the number $c_n$ of $n$-step self-avoiding walks has $\sum_nc_n\mathsf z^n=\infty$ for $\mathsf z=1/2.544$.
+
+\textbf{(d) Numerical consequences} (each number a lower bound, rounded down). Let $\sigma/J$ run through $2.309,4,6,8,10$ (in this order).
+\begin{center}{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrr}
+ & $2.309$ & $4$ & $6$ & $8$ & $10$\\\hline
+$2.693851\cdot2MhK_0(h^2)\ge$ & $1.688554$ & $1.554047$ & $1.325492$ & $1.148545$ & $1.014721$\\
+$2.683147\cdot2MhK_0(h^2)\ge$ & $1.681845$ & $1.547872$ & $1.320225$ & $1.143981$ & $1.010689$\\
+$2.544\cdot$ right side of (1) with $N=2048\ \ge$ & $1.988883$ & $1.649855$ & $1.353222$ & $1.152162$ & $1.007798$
+\end{tabular}}\end{center}
+With the multiplier $2.693851$ the one-step bound at $\sigma/J=10.25$ is at least $1.000325$. Multiplying the second row by $2683139/2683147$ gives five strict lower bounds above one also for the multiplier $2.683139$ (the multiplier of the node \texttt{z-walk}; see the remark \emph{Scope}). At $\sigma/J=10.1$ the third-row quantity is at least $1.001636$. At $\sigma/J=11.02$, for every prescribed multiplier $m_{\mathrm{walk}}\ge2.683138$, $m_{\mathrm{walk}}\cdot$(right side of (1) with $N=2048$)$\ \ge1.000588$.
+
+\textbf{(e) Consequence.} Hence, at each of $\sigma/J=2.309,4,6,8,10,10.1$, every admissible $(f,\Lambda)$ at $h$ has $\mu_{\mathrm{SAW}}\alpha_*>1$ and $2.544\,\alpha_*>1$: the criterion and a convergent constant-weight self-avoiding walk susceptibility $\sum_nc_n\alpha_*^n<\infty$ cannot both hold, even with the true square-lattice walk growth. At $\sigma/J=11.02$ the same holds for every prescribed walk multiplier $m_{\mathrm{walk}}\ge2.683138$ in place of $\mu_{\mathrm{SAW}}$ (that is, no admissible $(f,\Lambda)$ gives $m_{\mathrm{walk}}\alpha_*<1$); the substitution of the true connective constant at $11.02$ is conditional on a separate proved lower bound $\mu_{\mathrm{SAW}}\ge2.683138$ (not proved here).
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf Every admissible weight satisfies $f(0)=1$ (since $\mathfrak d(0)=1$ and $\mathfrak d\le f\le1$) and $f(h^2/u)\ge\mathfrak d(h^2/u)\ge\ee^{-h^4/(2u^2)}$, where $\mathfrak d(b)\ge\ee^{-b^2/2}$: indeed, substituting $v=b+u$, $\E\abs{v-b}^{-s}=M\ee^{-b^2/2}\int\ee^{-u^2/2}\cosh(bu)\abs u^{-s}\dd u\ge\ee^{-b^2/2}c$ because $\cosh(bu)\ge1$ (the referee: ``pairing the Gaussian at opposite arguments gives the lower bound $\ee^{-b^2/2}$ by $\cosh(bu)\ge1$''). Set $a_0=b=\varsigma=0$ and $k=1$ in (1) of \nref{h-criterion}: then $\omega(1)=1$ and the condition reads $\int\rho(u)\abs u^{-s}f(h^2/u)\,\dd u/c\le\Lambda f(0)=\Lambda$. Multiply by $ch^s$. Substitute $u=h\ee^x$ on the positive half-line and pair the two signs of $u$ and then of $x$: the Jacobian and the power give $h\ee^{(1-s)x}$ and the Gaussian factor is $M\ee^{-h^2\cosh(2x)}$ (since $u^2/2+h^4/(2u^2)=h^2\cosh2x$). Thus $\alpha_*\ge4Mh\int_0^\infty\ee^{-h^2\cosh2x}\cosh((1-s)x)\,\dd x$. Dropping $\cosh((1-s)x)\ge1$ and changing to $v=2x$ gives $\ge2MhK_0(h^2)$ (referee). For the numbers: the right-endpoint sums for $K_0$ on $[0,9]$ with mesh $1/2000$ are in the Bessel variable $v$; the integrand is positive and decreasing, so the right-endpoint sums are lower bounds, and discarding the tail gives a lower bound (script \texttt{obstruction14.py}).
+\step{1}{2} The centred-pivot operator.
+\pf Fix $a_0=\varsigma=0$ and $k=1$ in (1) of \nref{h-criterion} for every $b$. This gives $\mathcal Kf\le\alpha_*f$, where
+\[
+ (\mathcal KF)(b)=h^s\int\rho(b+u)\abs u^{-s}F(h^2/u)\,\dd u .
+\]
+Here (1) is the general signed criterion at the tested $h$. The function $f$ dominates $\varphi_0(b)=\ee^{-b^2/2}$ (indeed $f\ge\mathfrak d\ge\ee^{-b^2/2}$ by step $\langle1\rangle1$) and $f(0)=1$. This inequality is necessary independently of the particular weight chosen in the certificate of the node \texttt{z-threshold} (see the remark \emph{Scope}).
+\step{1}{3} A lower compression and the iterates at zero.
+\step{2}{1} The matrix.
+\pf Put $\eta=(1-s)/2$ and $\varphi_j(b)=\ee^{-b^2/2}b^{2j}/\sqrt{(2j)!}$. For any finite $N$, expanding the Gaussian shift cosh in nonnegative even powers gives $\mathcal K\varphi_j\ge\sum_{i=0}^N(\mathsf N_\eta)_{ij}\varphi_i$, with
+\[
+ (\mathsf N_\eta)_{ij}=\frac{2Mh\,h^{2i+2j}K_{\eta+i-j}(h^2)}{\sqrt{(2i)!\,(2j)!}} . \tag{2}
+\]
+Indeed $u=h\ee^{v/2}$ on the positive half-line leaves the exponential $\ee^{-h^2\cosh v}$ and the power $\ee^{(\eta+i-j)v}$ integrated over the whole real axis, with Jacobian $\dd v/2$ (referee: exponent $(\eta+i-j)v$ and factor $2Mh\,h^{2i+2j}$).
+\step{2}{2} Iterates at zero.
+\pf Evaluating the positive iterates at zero on $f\ge\varphi_0$ gives $\alpha_*^n\ge(\mathsf N_\eta^n)_{00}$.
+\step{2}{3} Reduction to $\eta=0$.
+\pf By Cauchy--Schwarz on the integral over the full real line, $K_q(a)$ is log convex in $q$, so each matrix entry at $\eta=0$ is at most the geometric mean of the entries at $\pm\eta$. Multiply along each length-$n$ path from $0$ to $0$ and apply Cauchy--Schwarz to the sum of paths. Since $\mathsf N_{-\eta}=\mathsf N_\eta^{\mathsf T}$, the two outer sums coincide. This proves $(\mathsf N_\eta^n)_{00}\ge(\mathsf N_0^n)_{00}$ for every $s$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$: $\alpha_*^n\ge(\mathsf N_0^n)_{00}$ for every $n$ and every $s$.
+\step{1}{4} Part (b): the first row and column.
+\step{2}{1} Reduction to a bordered matrix.
+\pf In $\mathsf N_0$ keep only the first row and first column; this reduces entries, hence reduces the even powers entrywise. The resulting symmetric matrix has the positive eigenvalue $[q_0+\sqrt{q_0^2+4\sum_{j=1}^Nq_j^2}]/2$, where $q_0=2MhK_0(h^2)$ and $q_j=(\mathsf N_0)_{0j}$. Its eigenvector at this eigenvalue has nonzero first entry. The even powers tested at zero dominate the squared first entry of the normalized eigenvector times the corresponding eigenvalue power, by the spectral decomposition; taking even roots gives this eigenvalue as a necessary lower bound for $\alpha_*$.
+\step{2}{2} The Bessel recurrence.
+\pf Integration by parts with $\sinh(jv)\ee^{-a\cosh v}$ gives $K_{j+1}=K_{j-1}+(2j/a)K_j$. Hence $K_j(h^2)\ge(2/h^2)^{j-1}(j-1)!\,K_1(h^2)$ for $j\ge1$ (referee), so $q_j^2\ge4M^2h^2\bigl(h^2K_1(h^2)\bigr)^2\,4^{j-1}((j-1)!)^2/(2j)!$, and the eigenvalue is at least the right side of (1).
+\step{2}{3} A lower bound for $h^2K_1(h^2)$.
+\pf Use $y=h^2\sinh v$ to obtain $h^2K_1(h^2)=\int_0^\infty\ee^{-\sqrt{y^2+h^4}}\,\dd y$. On $[0,h]$ bound the square root above by $y+h^2$, and on $[h,\infty)$ by $y+h^3/2$. This gives the lower bound $\ee^{-h^2}(1-\ee^{-h})+\ee^{-h-h^3/2}$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ prove (1).
+\step{1}{5} Part (c): a constructive lower bound on the growth of self-avoiding walks.
+\step{2}{1} Pieces of walks.
+\pf At positive step fugacity $\mathsf z=1/2.544$, consider walks in columns $0,\dots,m-1$ that begin at $(0,0)$, take horizontal steps and north steps, and exit for the first time into column $m$ by a final east step. A horizontal piece on each row must be straight, and the next north step enters a fresh row. With $\mathsf C_{ij}=\mathsf z^{\abs{i-j}}$ on these $m$ columns, the sum of all these weights is $\mathsf f_m=\mathsf z[(I-\mathsf z\mathsf C)^{-1}\mathsf C]_{0,m-1}$, by summing over the number of north steps. The row sum of $\mathsf z\mathsf C$ is at most $\mathsf z(1+\mathsf z)/(1-\mathsf z)<1$ (referee: the maximum row sum at $\mathsf z=1/2.544$, which justifies the geometric row resolvent). Set $\mathsf f_0=1$.
+\step{2}{2} Primitive pieces.
+\pf An internal vertical cut crossed exactly once must be crossed east. Splitting just after its crossing uniquely decomposes a walk at its first such cut into a first piece with no internal singly crossed cut and an unrestricted remaining piece. Therefore the weight of the former pieces of span $m$ is $\mathsf b_m=\mathsf f_m-\sum_{j=1}^{m-1}\mathsf b_j\mathsf f_{m-j}$.
+\step{2}{3} Concatenation.
+\pf Allow either vertical orientation independently in each piece and concatenate pieces of spans at most seven. Different pieces occupy successive disjoint column slabs up to their common joining vertex. Their cuts, including the final exit, are exactly the singly crossed vertical lines and hence recover the ordered pieces (the list of actual singly crossed cuts makes the concatenation injective; referee). The two orientations overlap only on a horizontal straight path, which belongs to the primitive class only at span one. The total weight of one piece is consequently $2\sum_{m=1}^7\mathsf b_m-\mathsf z$. Exact rational elimination gives a value above $1.000114$.
+\step{2}{4} Divergence.
+\pf The sum over all numbers of concatenated pieces diverges at $\mathsf z=1/2.544$, since one piece has weight above one. Every such concatenation is a self-avoiding walk and distinct concatenations are distinct walks, so $\sum_nc_n\mathsf z^n=\infty$; by the root test $\limsup c_n^{1/n}\ge2.544$, and $\mu_{\mathrm{SAW}}=\lim c_n^{1/n}$ exists by submultiplicativity, so $\mu_{\mathrm{SAW}}\ge2.544$. In particular any spatial susceptibility using a constant edge weight $\alpha_*$ diverges if $2.544\,\alpha_*>1$ (referee).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{6} Part (d): the numbers.
+\pf The script \texttt{obstruction14.py} computes the two one-step rows (multipliers $2.693851$ and $2.683147$, and the values at $\sigma/J=10.25$) as lower bounds by the monotone right-endpoint sums of step $\langle1\rangle1$. The script \texttt{rank14.py} combines the bridge count of step $\langle1\rangle5$ (primitive bridge sum lower bound $1.000114$) with $N=2048$, the exact rational sum $S_{2048}$ and lower right-endpoint sums for $K_0$ on $[0,10]$ of mesh $1/4000$, and the lower bound for $h^2K_1(h^2)$ of the third sub-step of step $\langle1\rangle4$; it prints, as lower bounds rounded down to $10^{-6}$, the edge weights $\alpha_*\ge.781793,\ .648527,\ .531926,\ .452893,\ .396146$ at $\sigma/J=2.309,4,6,8,10$, $\alpha_*\ge.393724$ at $10.1$ and $\alpha_*\ge.372916$ at $11.02$ (\texttt{rank14.out}). The products with $2.544$ (the third row and the value $1.001636$ at $10.1$) and the product with $2.683138$ at $11.02$ ($1.000588$) are printed by the script from its unrounded interval lower bounds and rounded down; the edge weights above are rounded down separately, so their products with the multiplier are slightly smaller than the printed products (for instance $.393724\cdot2.544=1.001633\ldots$ against the printed $1.001636$, and $.372916\cdot2.683138=1.000585\ldots$ against $1.000588$). The statements use the printed products. The bound $1.000588$ holds for every multiplier at least $2.683138$ since the product is monotone in the multiplier. The products with $2683139/2683147$ of the second row exceed one (the smallest, at $\sigma/J=10$, is $1.010689\cdot2683139/2683147>1.010685$).
+\step{1}{7} Parts (e).
+\pf By (d), $2.544\,\alpha_*>1$ at the six points $\sigma/J=2.309,4,6,8,10,10.1$, hence $\mu_{\mathrm{SAW}}\alpha_*>1$ by (c), and $\alpha_*>\mathsf z$, so that $\sum_nc_n\alpha_*^n\ge\sum_nc_n\mathsf z^n=\infty$ by (c). At $11.02$, $m_{\mathrm{walk}}\alpha_*\ge1.000588>1$ for every prescribed multiplier $m_{\mathrm{walk}}\ge2.683138$. The one-step rows give the same conclusion for the prescribed multipliers $2.693851$, $2.683147$ and $2.683139$ at the five points of the table.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The report's summary item 2 states that, using the numerical walk multiplier of the report, the necessary factor exceeds one at $11.02$ (its step $\langle2\rangle5$ already says ``with any fixed multiplier at least $2.683138$''). The referee (\S2, ``3.9.3--5 and scope repair'') requires this to be scoped: the factor is at least $1.000588$ for every prescribed multiplier $m_{\mathrm{walk}}\ge2.683138$, including $2.683139$; substituting the true $\mu_{\mathrm{SAW}}$ there would be conditional on a separate proved lower bound $\mu_{\mathrm{SAW}}\ge2.683138$, which is not available (the proved bound is $\mu_{\mathrm{SAW}}\ge2.544$, at which the factor at $11.02$ is only $.948701$, below one, by \texttt{rank14.out}). Part (d) and part (e) of the statement apply this scope; the unconditional statements are at $2.309,4,6,8,10,10.1$ and the proved bound $\mu_{\mathrm{SAW}}\ge2.544$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The obstruction concerns the universal scalar signed criterion (one-step Schur recursion with a constant edge weight $\alpha_*$ and the walk-sum susceptibility); the report says ``this conclusion concerns the single-edge scalar signed criterion'' and that no necessity for localization itself follows. A joint-pivot or block test with other state information could evade it (REPORT14 \S9). The proof does not depend on \nref{h-obstruction}. The earlier input is \nref{h-criterion}; the old multiplier $2.693851$ is that of \nref{s-threshold}, the multiplier $2.683139$ and the intermediate $2.683147$ (36 updates) are those of \nref{z-walk}, and the certificate of \nref{z-threshold} is one weight to which the necessary condition applies. These four are comparisons only: no result of them is used in the proof, since the statement holds for every prescribed multiplier. The obstruction is a statement about the method (the signed criterion with constant edge weight), not about the model: it says nothing about whether localisation holds at any of the values of $\sigma/J$ listed.
+\end{remark}
+\begin{remark}
+\emph{Check.} The one-step statement at $\sigma/J=10.25$ is recorded only for the multiplier $2.693851$ ($\ge1.000325$): for $2.683147$ the printed lower bound at $10.25$ is $.996350<1$ (\texttt{obstruction14.out}), and the referee's independent upper check, which uses the left sum obtained by telescoping the difference from the right sum and bounds the tail by the tangent of $\cosh$ at nine, gives $2M(2.683147)hK_0(h^2)<.9965$ there. This explains why the one-step obstruction is only recorded at the five listed points for the smaller multipliers. All numbers in (d) are lower bounds by directed rounding; no sampling is involved. The report's statement ``the necessary factor exceeds one at 11.02'' is the scoped one above.
+\end{remark}
+\begin{remark}
+\emph{Literature.} The existence of $\mu_{\mathrm{SAW}}=\lim c_n^{1/n}$ by submultiplicativity (Hammersley--Morton and Fekete) is used in words, as the referee does in \S2 (``by the root test and the existence of the walk growth limit by submultiplicativity''); it is not used for the statements (d), (e), which only need $\limsup c_n^{1/n}\ge2.544$.
+\end{remark}
+\begin{remark}
+\emph{On the conditional clause at $11.02$; owner's note of 2026-12-05.} The clause of (e) that would replace the prescribed multiplier at $\sigma/J=11.02$ by the true connective constant needs a lower bound $\mu_{\mathrm{SAW}}\ge2.683138$. No such bound is proved in the record, and none should be expected: \nref{z-walk} gives $c_n\le4\cdot3^{54}\,2.683139^n$ and hence $\mu_{\mathrm{SAW}}\le2.683139$, so the hypothesis would confine $\mu_{\mathrm{SAW}}$ to an interval of length $10^{-6}$; the numerical estimates of the literature place $\mu_{\mathrm{SAW}}$ near $2.638$ (quoted from memory, not verified, and not used). The statement at $11.02$ is therefore to be read only as it is proved: as an obstruction to certificates that bound the walk sum through a multiplier at least $2.683138$, such as that of \nref{z-walk}. It says nothing about a certificate with a better count of walks, and nothing about localisation.
+\end{remark}

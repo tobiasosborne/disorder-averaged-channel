@@ -1,0 +1,177 @@
+\nodehead{qc-reduction}{Eventual antidegradability: an exact criterion and a sufficient gluing test}{accepted}{\nref{qc-vacuum}, \nref{d-hopping}, \nref{d-structure}, \nref{h-spatial}, \nref{j-box}}
+\units{$\sigma$-units for the scaled time $u=\sigma\abs t$ (instant) or $u=\sigma T$ (ordinary window), $a=hu$; the finite-time statements hold for all $J,\sigma>0$; the eventual statement and the plateau margin are for $0<h\le1/11.85$}
+\provenance{REPORT26 \S6 (display (9), steps $\langle1\rangle1$ to $\langle1\rangle4$), \S8 (display (13), steps $\langle1\rangle1$ to $\langle1\rangle4$), summary item 4}{REVIEW26 summary table item 4: ``CORRECT'' and \S8 supplementary construction: ``CORRECT''; ``Audit of item 4'' steps $\langle1\rangle1$ to $\langle1\rangle4$ and ``Audit of the supplementary sufficient test'' steps $\langle1\rangle1$ to $\langle1\rangle4$; accepted statement 5; supplemental report \texttt{theory/large\_t/REVIEW26b.md} \S4(a) (``CORRECT AFTER REPAIR for the Choi reconstruction wording) and \S5 (``CORRECT AFTER REPAIR for (f), steps $\langle1
+angle2$, $\langle2
+angle4$ of $\langle1
+angle3$, $\langle1
+angle10$)}{none computed: the equivalence and the gluing are analytic; no threshold satisfying (1) or (2) was found or certified; the referee's reproduction (REVIEW26) checked the success of an example with both receiver-swap sectors and equal marginals by exact algebra}
+\begin{statement}
+\emph{This node is a criterion. Inequality (1) is necessary and sufficient for eventual antidegradability; inequality (2) is a sufficient test. Neither inequality is proved to hold at any time or for any $h$; the eventual antidegradability of the plane channel is open (see the remark \emph{Scope}).}
+
+Work in the Gaussian model of the dictionary on $\Z^2$. Let $S\subset\Z^2$ be finite and nonempty, $n=\abs S$, $\mathsf R=\C^S$ the reference, $E_{ij}$ its matrix units. Take either the \emph{instantaneous family} ($\mathcal N_u=\Phi_t\rvert_S$, $u=\sigma\abs t>0$) or the \emph{ordinary windows} ($\mathcal N_u=\bar\Phi_T\rvert_S$, $u=\sigma T>0$), $a=hu$, $h=J/\sigma$; \emph{antidegradable} means that for a Stinespring dilation of $\mathcal N_u$ there is a channel from the complementary system to a copy of the receiver whose composition with the complementary channel is $\mathcal N_u$. Write $f_{xi}$ for the field vectors $\langle x\rvert\ee^{-\ii tH(v)}\lvert i\rangle$ (at the time fraction $z$ and averaged over $z$ for a window).
+
+\emph{Finite objects.} For $m=0,1,\dots$ let $\Lambda_m$ be the set of sites in the smallest axis-aligned rectangle containing $S$, enlarged by $m$ layers, and $\mathsf B_m=\ell^2(\Lambda_m)\oplus\C\lvert\star\rangle$ with one flag $\lvert\star\rangle$ orthogonal to the sites. The compression $\mathcal Z_m$ keeps the sites of $\Lambda_m$ and sends the rest of the output to the flag. Let $\Gamma_{u,m}$ be the normalised reference-first Choi state (block $ij$ equal to $\mathcal Z_m\mathcal N_u(E_{ij})/n$; the node \texttt{d-structure} writes the output first, so that its entries $\langle i,k\rvert\mathcal C\lvert j,l\rangle=\langle i\rvert\Lambda(E_{kl})\lvert j\rangle$ have the output indices $i,j$) of $\mathcal Z_m\circ\mathcal N_u$ on $\mathsf R\otimes\mathsf B_m$, and, for $0<h\le1/11.85$, $\Gamma_{\infty,m}$ the same for the plateau $\Phi_\infty=\Psi$ (a trace-preserving channel there by \nref{d-structure}\,(b) with \nref{h-spatial}\,(c)). In $\mathsf R\otimes\mathsf B_m\otimes\mathsf B_m$ let $\Pi^-_{\mathsf R\mathsf B}$ (resp.\ $\Pi^-_{\mathsf R\mathsf B'}$) be the projection onto the span of the vectors $\lvert i\rangle\lvert k\rangle-\lvert k\rangle\lvert i\rangle$, $i,k\in S$, in the first and second (resp.\ first and third) factors, and zero on every vector whose receiver component is outside $\ell^2(S)$. Let $\mathscr S_m$ be the common kernel of the two projections. For a Hermitian operator $\mathsf O$ on $\mathsf R\otimes\mathsf B_m$ put
+\[
+ \mathsf s_m(\mathsf O)=\lambda_{\max}\Bigl(\one_{\mathscr S_m}\tfrac12\bigl(\mathsf O_{\mathsf R\mathsf B}+\mathsf O_{\mathsf R\mathsf B'}\bigr)\one_{\mathscr S_m}\big\rvert_{\mathscr S_m}\Bigr),
+\]
+each term acting as the identity on the absent receiver. ``Rational'' refers to the real and imaginary parts of the entries in the site and flag basis.
+
+\begin{enumerate}
+\item[(a)] (Extension.) Let $\mathcal N$ be any channel from a finite-dimensional input to the trace class of a separable Hilbert space $\mathsf B$ (in particular $\mathcal N=\mathcal N_u$ for every $J,\sigma>0$ and every finite $u>0$). Then $\mathcal N$ is antidegradable if and only if there is a channel $\mathcal B$ from the input to the trace class of $\mathsf B\otimes\mathsf B'$ ($\mathsf B'$ a copy of $\mathsf B$) both of whose marginals are $\mathcal N$ (a broadcast extension).
+\item[(b)] (One time.) For every $J,\sigma>0$ and every finite $u>0$ (any strength, no hypothesis on the plateau): $\mathcal N_u$ is antidegradable if and only if for every $m\ge0$ and every Hermitian contraction $\mathsf O$ on $\mathsf R\otimes\mathsf B_m$ (equivalently every rational one),
+\[
+ \Tr\mathsf O\,\Gamma_{u,m}\ \le\ \mathsf s_m(\mathsf O).
+\]
+\item[(c)] (The finite coefficients.) For $i,j\in S$ and sites $x,y\in\Lambda_m$: $\langle i,x\rvert\Gamma_{u,m}\lvert j,y\rangle=\E[f_{xi}\overline{f_{yj}}]/n$ (with the time mean for a window); $\langle i,\star\rvert\Gamma_{u,m}\lvert j,\star\rangle=\delta_{ij}/n-\sum_{x\in\Lambda_m}\langle i,x\rvert\Gamma_{u,m}\lvert j,x\rangle$, and all entries linking a site with the flag vanish. The entries of $\Gamma_{\infty,m}$ are the same with the numerator replaced by the real four-point moment $\E\sum_\lambda\psi_\lambda(x)\psi_\lambda(i)\psi_\lambda(y)\psi_\lambda(j)$ of \nref{d-structure}\,(c). Truncating the ordered-hop expansion of \nref{d-hopping}, step $\langle1\rangle1$, at order $k$ changes each column in norm by at most $R_k=\sum_{j>k}(4a)^j/j!$ (uniformly on the window), so truncating both columns changes a coefficient before division by $n$ by at most $2R_k+R_k^2$; the output mass $\varrho_m$ of $\mathcal N_u$ outside $\Lambda_m$ is at most $\min(1,R_m^2)$. The kernel compression in $\mathsf s_m$ uses only coordinate equalities, independent of disorder and time.
+\item[(d)] (Eventual antidegradability.) Let $0<h\le1/11.85$ and fix one of the two time laws. There is a real $u_0$ such that $\mathcal N_u$ is antidegradable for every real $u\ge u_0$ if and only if there is an integer $s_0\ge1$ such that
+\begin{equation*}
+ \sup_{\substack{u\in\mathbb Q,\ u\ge s_0;\ m\ge0\\ \mathsf O=\mathsf O^\ast,\ \mathsf O\ \text{rational},\ \norm{\mathsf O}\le1}}
+ \Bigl\{\Tr\mathsf O\bigl(\Gamma_{u,m}-\Gamma_{\infty,m}\bigr)-\bigl[\mathsf s_m(\mathsf O)-\Tr\mathsf O\,\Gamma_{\infty,m}\bigr]\Bigr\}\le0 . \tag{1}
+\end{equation*}
+If (1) holds then $\mathcal N_u$ is antidegradable for every real $u\ge s_0$; if $\mathcal N_u$ is antidegradable for all $u\ge u_0$ then (1) holds with $s_0=\max(1,\lceil u_0\rceil)$. The same statement holds with the supremum over $u$ omitted and $u$ fixed (then (1) is the test of (b)).
+\item[(e)] (The margin.) For $0<h\le1/11.85$, every $m\ge0$ and every Hermitian contraction $\mathsf O$, $\mathsf s_m(\mathsf O)-\Tr\mathsf O\,\Gamma_{\infty,m}\ge0$. The bracket in (1) is algebraically $\Tr\mathsf O\,\Gamma_{u,m}-\mathsf s_m(\mathsf O)$; the plateau subtraction displays a nonnegative margin and is optional. For $\mathsf O=0$ the margin is zero.
+\item[(f)] (A sufficient gluing test.) Let $J,\sigma>0$ be arbitrary, $\mathcal N_u$ either family at the scaled time $u$, and in this part use \emph{unnormalised} Choi matrices. Let $\Lambda_0\supset S$ be a finite connected open square box of $N_0\ge2$ sites and $x_\flat\in\Lambda_0\setminus S$ a site. Let $\mathcal C$ be the unnormalised reference-first Choi matrix of $\mathcal N_u$ on $\ell^2(S)\otimes\ell^2(\Z^2)$ (entries $\langle i,x\rvert\mathcal C\lvert j,y\rangle=\E[f_{xi}\overline{f_{yj}}]$), written in blocks for the output inside and outside $\Lambda_0$:
+\begin{gather*}
+ \mathcal C=\begin{pmatrix}\mathsf X_{11}&\mathsf X_{12}\\\mathsf X_{12}^\ast&\mathsf X_{22}\end{pmatrix},\quad
+ \mathcal D_t=\begin{pmatrix}\mathcal D_0&\mathsf X_{12}\\\mathsf X_{12}^\ast&\mathsf X_{22}\end{pmatrix},\\
+ \mathcal D_0=\lim_{\varepsilon\downarrow0}\mathsf X_{12}(\mathsf X_{22}+\varepsilon I)^{-1}\mathsf X_{12}^\ast,\quad Z_t=\Tr_{\mathsf B}\mathcal D_t .
+\end{gather*}
+Let $U_0$ be the restriction to the inputs $S$ of the unnormalised Choi matrix $\mathcal C_\infty=\E\sum_j\lvert u_j\otimes u_j\rangle\langle u_j\otimes u_j\rvert$ of the plateau of the finite box $\Lambda_0$ itself.
+Let $\mu_{N_0},c_{N_0}$ be the constants of \nref{j-box}\,(a) for
+$\Lambda_0$ and $h$. For $x\in\{1,2,3,4\}^{N_0}$ put $f_x=x/\norm x_2$,
+and let $\gamma^2$ be the smallest eigenvalue on
+$\operatorname{Sym}^3\ell^2(\Lambda_0)$ of
+\[
+ 4^{-N_0}\sum_{x\in\{1,2,3,4\}^{N_0}}
+ \lvert f_x^{\otimes3}\rangle\langle f_x^{\otimes3}\rvert .
+\]
+Then $r_0=\min(1,h\gamma/(512N_0^2))$,
+$\mu_{N_0}=(\gamma^2/4)[2r_0M\ee^{-(16h+r_0)^2/2}]^{N_0}$, and
+$c_{N_0}=\sqrt{\lambda_{\min}(\mathsf T_\ast\mathsf T_\ast^\ast)}$,
+where $\mathsf T_\ast:\mathrm{Herm}(\operatorname{Sym}^3)\to
+\mathrm{Herm}(\operatorname{Sym}^2)$ is the partial trace in
+orthonormal Hilbert--Schmidt coordinates. Both constants are positive. If
+\begin{equation*}
+ 2\bigl\lVert\mathsf X_{11}-\mathcal D_0-Z_t\otimes\lvert x_\flat\rangle\langle x_\flat\rvert-U_0\bigr\rVert_2\ \le\ \mu_{N_0}\,c_{N_0}, \tag{2}
+\end{equation*}
+with $\norm\cdot_2$ the Hilbert--Schmidt norm, then $\mathcal N_u$ is antidegradable. Here $\mathcal D_t$ is positive, trace class, $\mathcal D_t\le\mathcal C$, and $\mathcal D_0$ is a well-defined bounded positive operator; (2) does not involve the infinite-volume plateau.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): broadcast and antidegrader.
+\pf Let $V:\C^m\to\mathsf B\otimes\mathsf E$ be a Stinespring isometry of $\mathcal N$ (normal Stinespring dilation, $\mathsf E$ separable), $\mathcal N^c$ its complementary channel. If $\mathcal G:\mathsf E\to\mathsf B'$ is an antidegrader, $\mathcal B=(\id_{\mathsf B}\otimes\mathcal G)(V\cdot V^\ast)$ is a broadcast channel with marginals $\mathcal N$ on $\mathsf B$ and $\mathcal G\circ\mathcal N^c=\mathcal N$ on $\mathsf B'$. Conversely let $\mathcal B$ be a broadcast channel with a Stinespring isometry $V_{\mathcal B}:\C^m\to\mathsf B\otimes\mathsf B'\otimes\mathsf K$. Treating $\mathsf B$ as the direct output of $\mathcal N$, its complement is $\mathsf B'\otimes\mathsf K$, and $\Tr_{\mathsf K}$ extracts the second receiver, whose marginal is $\mathcal N$. Stinespring uniqueness (minimal dilations are equivalent by a partial isometry) transfers this degrading map to the complement of $V$: on a nonminimal complement invert the environmental embedding on its range and send its orthogonal complement to a fixed state. This is the referee's finite-input, separable-output proof of the equivalence (see the remark \emph{Literature}).
+\step{1}{2} The antisymmetric kernel and the support.
+\pf Use the sample kernel calculation of \nref{qc-vacuum},
+step $\langle2\rangle1$ of step $\langle1\rangle1$. For any sample
+propagator $U$, the Choi vector
+$n^{-1/2}\sum_{j\in S}\lvert j\rangle_{\mathsf R}U\lvert j\rangle$
+contracts against $\lvert i,k\rangle-\lvert k,i\rangle$ to
+$n^{-1/2}(U_{ki}-U_{ik})=0$ by transpose symmetry. Thus the
+antisymmetric vectors are in the kernel after disorder averaging,
+and also after averaging the sample time for a window. Truncation
+$\mathcal Z_m$ retains $S$ and preserves the kernel. The plateau
+vectors have symmetric coefficients on $S\times S$, since there
+they have entries $\psi_\lambda(i)\psi_\lambda(k)$ with real
+$\psi_\lambda$. Hence the kernel property also holds for
+$\Gamma_{\infty,m}$ where defined. If a positive state $\Theta$
+has either marginal equal to $\Gamma_{u,m}$, the corresponding
+projection $\Pi^-_{\mathsf R\mathsf B}$ or
+$\Pi^-_{\mathsf R\mathsf B'}$ has expectation zero in $\Theta$.
+For a projection $\Pi$ this entails $\Pi\Theta^{1/2}=0$ by
+$\Tr(\Theta\Pi)=\norm{\Pi\Theta^{1/2}}_2^2$. Two such marginals
+therefore force support in $\mathscr S_m$.
+\step{1}{3} (b), (c): the finite support function.
+\step{2}{1} The compact convex set.
+\pf Let $\mathsf C_m$ be the set of the averaged marginals $\tfrac12(\Theta_{\mathsf R\mathsf B}+\Theta_{\mathsf R\mathsf B'})$ of states $\Theta$ supported in $\mathscr S_m$: a compact convex set of states of the finite-dimensional space $\mathsf R\otimes\mathsf B_m$. For Hermitian $\mathsf O$, $\max_{\Theta}\Tr\mathsf O\cdot\tfrac12(\Theta_{\mathsf R\mathsf B}+\Theta_{\mathsf R\mathsf B'})=\max_\Theta\Tr\tfrac12(\mathsf O_{\mathsf R\mathsf B}+\mathsf O_{\mathsf R\mathsf B'})\Theta=\mathsf s_m(\mathsf O)$ by the variational principle: this is the support function of $\mathsf C_m$.
+\step{2}{2} Equal marginals.
+\pf Averaging a state supported in $\mathscr S_m$ with its receiver swap $\mathsf B\leftrightarrow\mathsf B'$ leaves its averaged marginal unchanged and makes the two marginals equal; $\mathscr S_m$ is invariant under the swap (both sectors are included). So $\Gamma_{u,m}$ has an equal-marginal extension (both marginals $\Gamma_{u,m}$) supported in $\mathscr S_m$ if and only if $\Gamma_{u,m}\in\mathsf C_m$; by step $\langle1\rangle2$ every equal-marginal extension is supported in $\mathscr S_m$.
+\step{2}{3} Separation.
+\pf Finite-dimensional separation of a point from a compact convex set: $\Gamma_{u,m}\in\mathsf C_m$ if and only if $\Tr\mathsf O\,\Gamma_{u,m}\le\mathsf s_m(\mathsf O)$ for every Hermitian $\mathsf O$; both sides are positively homogeneous, so contractions suffice. Rational contractions are dense (shrink slightly before rounding), and both functionals change by at most the operator-norm change of $\mathsf O$ ($\abs{\Tr\mathsf O\Gamma}\le\norm{\mathsf O}$, and $\mathsf s_m$ is $1$-Lipschitz), so rational contractions suffice.
+\step{2}{4} The coefficients (c).
+\pf The retained entries of $\Gamma_{u,m}$ are the plane Choi
+entries $\E[f_{xi}\overline{f_{yj}}]/n$. The trace of its $ij$
+reference block is $\delta_{ij}/n$, so the $ij$ entry on the
+flag is $\delta_{ij}/n$ minus the sum of the retained same-site
+entries in that block. The compression creates no coherences
+between a retained site and the flag. The plateau entries are the
+four-point moments of \nref{d-structure}\,(c) divided by $n$.
+The ordered-hop expansion of \nref{d-hopping}, step
+$\langle1\rangle1$, uses the factor
+$\exp[-\sigma^2\sum_x(l_x-l'_x)^2/2]$ for physical dwell times.
+Its operator-norm remainder beyond $k$ hops is at most
+$R_k=\sum_{j>k}(4hu)^j/j!$ by $\norm A\le4$, uniformly on a
+window. Each exact column has norm one and each column error
+has norm at most $R_k$, so expanding the product of two
+truncated columns changes an unnormalised entry by at most
+$2R_k+R_k^2$. The terms with at most $m$ hops from any launch
+are supported in $\Lambda_m$, so the plane propagator followed
+by projection outside $\Lambda_m$ has norm at most $R_m$ on
+the input subspace. The escaped mass is therefore at most
+$\min(1,R_m^2)$ for every input state, including the maximally
+mixed input used for the Choi state. The kernel compression
+uses only coordinate equalities.
+\qedstep{2}
+\pf Step $\langle2\rangle2$ and $\langle2\rangle3$ give the finite-dimensional equivalence: for each fixed $m$, $\Gamma_{u,m}$ has an equal-marginal extension in $\mathscr S_m$ iff $\Tr\mathsf O\Gamma_{u,m}\le\mathsf s_m(\mathsf O)$ for all rational Hermitian contractions.
+\step{1}{4} (b): exhaustion and Choi reconstruction.
+\step{2}{1} Necessity.
+\pf If $\mathcal N_u$ is antidegradable, (a) gives a broadcast channel $\mathcal B$; applying $\mathcal Z_m$ to both receivers gives a state on $\mathsf R\otimes\mathsf B_m\otimes\mathsf B_m$ with both marginals $\Gamma_{u,m}$ (the same truncation on both receivers), supported in $\mathscr S_m$ by step $\langle1\rangle2$; so the finite test holds for every $m$.
+\step{2}{2} Sufficiency: the sequence of extensions.
+\pf Fix one $u$ and suppose that for every $m$ the finite test holds. By step $\langle1\rangle3$ there is $\Theta_m$ on $\mathsf R\otimes\mathsf B_m\otimes\mathsf B_m$ with both marginals $\Gamma_{u,m}$. Embed all $\mathsf B_m$ in a common space with one extra fixed flag. The marginals converge in full trace norm to $\Gamma_u$ (the unmeasured normalised Choi state) embedded with zero flag mass, with error at most $2\sqrt{\varrho_m}+\varrho_m$, $\varrho_m$ the output mass outside $\Lambda_m$: project a purification to see the term $2\sqrt{\varrho_m}$, then add the flag block of trace $\varrho_m$. Here $\varrho_m\to0$ since the state has trace one (a deterministic bound is $\varrho_m\le\min(1,R_m^2)$ by (c)).
+\step{2}{3} Compactness.
+\pf The extensions are relatively compact in trace norm. For any tolerance there is a finite-rank projection capturing all but that tolerance of each marginal, uniformly in the sequence (first handle the tail by the convergence of the marginals, then enlarge it for the finitely many early terms). Compressing both receivers by this same projection loses at most twice that mass (projection union bound); projecting a purification with the same estimate gives uniform finite-rank approximation in full trace norm, hence total boundedness. A convergent subsequence has a positive trace-one limit $\Theta$ on $\mathsf R\otimes\mathsf B\otimes\mathsf B'$ with both marginals $\Gamma_u$. The flag has zero expectation in both marginals, so it is absent from the support of $\Theta$.
+\step{2}{4} Choi reconstruction.
+\pf The reference marginal of $\Theta$ is $I/n$. Write the positive
+trace-class operator $n\Theta=\sum_r\lvert u_r\rangle\langle u_r\rvert$
+with the eigenvalues absorbed into the vectors. Set
+$A_r\lvert i\rangle=(\langle i\rvert\otimes I)u_r$. The channel is
+$X\mapsto\sum_r A_r X A_r^\ast$: the Kraus sum converges in trace norm
+since $\sum_r\norm{A_r}_2^2=\Tr(n\Theta)=n$, and
+$\sum_r A_r^\ast A_r=(\Tr_{\mathsf B\mathsf B'}n\Theta)^{\mathsf T}=I$.
+Its normalised Choi state is $\Theta$, by the block formula
+$(n\Theta)_{ij}=\sum_r A_r E_{ij}A_r^\ast$. Both marginal Choi states
+are $\Gamma_u$, so both marginal channels are $\mathcal N_u$.
+By (a), $\mathcal N_u$ is antidegradable.
+\step{2}{5} Equivalence.
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ with step $\langle1\rangle3$ prove (b). The antidegrader of (a) applied to the complementary output gives an equal-marginal extension, and its receiver-swap average is again a broadcast channel.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{5} (d): uniformity in time.
+\pf By the formula of (c) each entry of $\Gamma_{u,m}$ is continuous in the scaled time $u$ (strong continuity of the sample unitaries and bounded convergence; also for the time average of a window), and $\mathsf s_m(\mathsf O)$ does not depend on $u$. Necessity: if $\mathcal N_u$ is antidegradable for all $u\ge u_0$, (b) gives $\Tr\mathsf O\Gamma_{u,m}\le\mathsf s_m(\mathsf O)$ for every $m$, $\mathsf O$ and every $u\ge u_0$; rounding $u_0$ up to an integer $s_0\ge1$ gives (1) by the algebra of (e). Sufficiency: if (1) holds for some integer $s_0$, then by (e) it states $\Tr\mathsf O\Gamma_{u,m}\le\mathsf s_m(\mathsf O)$ for all rational $u\ge s_0$, $m$ and rational $\mathsf O$; by rational density of $u$ and continuity the same inequality holds for each fixed $m$, $\mathsf O$ at every real $u\ge s_0$, and step $\langle1\rangle4$ (b) applies at each such $u$ separately. This order of limits needs no uniformly convergent sequence of extensions in time. No finite-box evolution appears: the finite objects are marginals of the true plane evolution.
+\step{1}{6} (e): the margin.
+\pf The bracket of (1) equals $\Tr\mathsf O\Gamma_{u,m}-\Tr\mathsf O\Gamma_{\infty,m}-\mathsf s_m(\mathsf O)+\Tr\mathsf O\Gamma_{\infty,m}=\Tr\mathsf O\Gamma_{u,m}-\mathsf s_m(\mathsf O)$. For $0<h\le1/11.85$ the plateau $\Phi_\infty=\Psi$ is a trace-preserving entanglement-breaking channel (\nref{d-structure}\,(a), (b) with \nref{h-spatial}\,(c)), $\Psi(\varrho)=\E\sum_\lambda\lvert\psi_\lambda\rangle\langle\psi_\lambda\rvert\varrho\lvert\psi_\lambda\rangle\langle\psi_\lambda\rvert$ (rank-one atoms with $\sum_\lambda\lvert\psi_\lambda\rangle\langle\psi_\lambda\rvert=I$). It broadcasts by measuring and preparing two copies of the eigenstate conditional on the outcome: $\varrho\mapsto\E\sum_\lambda\langle\psi_\lambda,\varrho\psi_\lambda\rangle\,\lvert\psi_\lambda\rangle\langle\psi_\lambda\rvert\otimes\lvert\psi_\lambda\rangle\langle\psi_\lambda\rvert$. After compression its extension has both marginals $\Gamma_{\infty,m}$, and lies in $\mathscr S_m$ by the kernel argument of step $\langle1\rangle2$ ($\psi_\lambda$ real). So $\Gamma_{\infty,m}\in\mathsf C_m$ and $\Tr\mathsf O\Gamma_{\infty,m}\le\mathsf s_m(\mathsf O)$ by the definition of $\mathsf C_m$ and $\mathsf s_m$ (step $\langle1\rangle3$, $\langle2\rangle1$). At $\mathsf O=0$ both terms vanish.
+\step{1}{7} (f): the tail Schur complement.
+\pf Adding $\varepsilon I$ in the tail corner preserves positivity of $\mathcal C^{(\varepsilon)}=\begin{pmatrix}\mathsf X_{11}&\mathsf X_{12}\\\mathsf X_{12}^\ast&\mathsf X_{22}+\varepsilon I\end{pmatrix}\ge0$ (as $\mathcal C\ge0$). Testing on $(x,-(\mathsf X_{22}+\varepsilon I)^{-1}\mathsf X_{12}^\ast x)$ gives $0\le\mathsf X_{12}(\mathsf X_{22}+\varepsilon I)^{-1}\mathsf X_{12}^\ast\le\mathsf X_{11}$; this operator increases as $\varepsilon\downarrow0$, so the limit $\mathcal D_0$ exists in norm on the finite core. The block with core $\mathsf X_{12}(\mathsf X_{22}+\varepsilon I)^{-1}\mathsf X_{12}^\ast$ and tail $\mathsf X_{22}+\varepsilon I$ is positive by completing the square; its operator-norm limit $\mathcal D_t$ is positive, and $\mathcal C-\mathcal D_t=(\mathsf X_{11}-\mathcal D_0)\oplus0\ge0$. So $\mathcal D_t\le\mathcal C$ and $\mathcal D_t$ is trace class. Both $\mathcal D_t$ and $\mathcal C-\mathcal D_t$ inherit the antisymmetric input--output kernel on $S$ from $\mathcal C$ (a positive operator below $\mathcal C$ has its support in the support of $\mathcal C$, hence in the kernel of the antisymmetric projection); the blank term $Z_t\otimes\lvert x_\flat\rangle\langle x_\flat\rvert$ has that kernel too, since $x_\flat\notin S$.
+\step{1}{8} The lift of the core correction.
+\pf Put $\mathsf E=\mathsf X_{11}-\mathcal D_0-Z_t\otimes\lvert x_\flat\rangle\langle x_\flat\rvert-U_0$, a Hermitian operator supported on the arrays on $S\times\Lambda_0$ symmetric whenever both indices belong to $S$. The restriction $\mathsf T_2=(\one_S\otimes I)\rvert_{\operatorname{Sym}^2\ell^2(\Lambda_0)}$ has a right inverse $\mathsf B_2$ of norm at most $\sqrt2$: retain the entries with both indices in $S$, copy the entries with exactly one index in $S$ into the reflected positions, set the entries with no index in $S$ to zero; this at most doubles the squared vector norm. Lifting $\mathsf E$ to $\mathsf B_2\mathsf E\mathsf B_2^\ast$ on $\operatorname{Sym}^2\ell^2(\Lambda_0)$ costs at most $2\norm{\mathsf E}_2$ in Hilbert--Schmidt norm.
+\step{1}{9} Positivity on the symmetric cube.
+\pf By \nref{j-box}\,(a) (steps $\langle1\rangle2$ and $\langle1\rangle3$ there) the plateau extension $X_\infty=\E\sum_j\lvert u_j^{\otimes3}\rangle\langle u_j^{\otimes3}\rvert$ on $\operatorname{Sym}^3\ell^2(\Lambda_0)$ satisfies $X_\infty\ge\mu_{N_0}I$, and the Hilbert--Schmidt right inverse of the partial trace $\mathsf T_\ast$ has norm $1/c_{N_0}$ ($\mathsf T_\ast$ is onto and $c_{N_0}>0$). Lift the correction of step $\langle1\rangle8$ by this inverse: it has operator norm at most $2\norm{\mathsf E}_2/c_{N_0}\le\mu_{N_0}$ by (2). Adding it to $X_\infty$ gives a positive operator $X$ on $\operatorname{Sym}^3\ell^2(\Lambda_0)$, permutation symmetric by construction. Its compression of the input to $S$ has two identical receiver marginals $U_0+\mathsf E$. No trace-preserving requirement was made on this intermediate operation.
+\step{1}{10} The exact marginal.
+\pf Put $P=\one_S\otimes I\otimes I$ on the finite-box triple space,
+and start from $PXP$ on the reference $\ell^2(S)$ and the two box
+receivers. Embed both receivers in the plane. Add $\mathcal D_t$ on
+the reference and first receiver tensored with
+$\lvert x_\flat\rangle\langle x_\flat\rvert$ on the second receiver,
+and add its receiver swap. The resulting operator is positive and
+has two equal receiver marginals. Each is the core marginal
+$U_0+\mathsf E$ of $PXP$ plus
+$\mathcal D_t+Z_t\otimes\lvert x_\flat\rangle\langle x_\flat\rvert$.
+By the definition of $\mathsf E$ this sum is exactly $\mathcal C$,
+including the cross entries $\mathsf X_{12}$. Its reference marginal
+is therefore $I$ in the unnormalised convention, so Choi
+reconstruction gives a trace-preserving broadcast channel.
+By (a), $\mathcal N_u$ is antidegradable.
+\qedstep{1}
+\pf (a) is step $\langle1\rangle1$; (b) and (c) are steps $\langle1\rangle2$ to $\langle1\rangle4$; (d) is step $\langle1\rangle5$; (e) is step $\langle1\rangle6$; (f) is steps $\langle1\rangle7$ to $\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The supplemental referee report \texttt{theory/large\_t/REVIEW26b.md} (REVIEW26b) judged the transcription details of this node and supplied paste-ready replacements, all applied as written. \emph{The statement of part (f) changed}: the definition of $\gamma^2$ now counts the grid points $x\in\{1,2,3,4\}^{N_0}$ with multiplicity (all $4^{N_0}$ of them, with $f_x=x/\norm x_2$), as in \nref{j-box}\,(a); before, the grid was written as a set $\mathcal Y$ of vectors, so that $(1,\dots,1)$ and $(2,\dots,2)$ counted once. REVIEW26b \S5 (``qc-reduction (f), the grid for the gluing constant''): ``The gluing inequality keeps its form, with the originally cited constant''; \S``Statements and proof text affected'': ``Statements that stand unchanged. \dots parts (a) through (e) of \texttt{qc-reduction}''; ``count grid points with multiplicity in the definition of $\gamma^2$. This restores the exact \texttt{j-box} constant intended by both sources. The sufficient inequality (2) and the antidegradability conclusion stand with that constant.'' No other statement of the node changes. The proof changes, each a replacement of the justification of a step (REVIEW26b \S5 and \S4(a); the claimed bounds are unchanged): step $\langle1\rangle2$ (kernel: cites the sample kernel calculation of \nref{qc-vacuum}, step $\langle2\rangle1$ of $\langle1\rangle1$, instead of \nref{qc-vacuum}\,(a), and adds the projection argument $\Pi\Theta^{1/2}=0$); step $\langle2\rangle4$ of $\langle1\rangle3$ (flag entries, operator-norm Dyson majorant and the escaped mass $\min(1,R_m^2)$ for every input); step $\langle2\rangle4$ of $\langle1\rangle4$ (Choi reconstruction: $\Theta$ is the normalised state, $n\Theta$ the unnormalised operator, explicit Kraus operators $A_r$); step $\langle1\rangle10$ (the input compression $P=\one_S\otimes I\otimes I$ before adding the two tail operators; the factor $2$ in (2) stays). The sentence defining $U_0$ in (f) is kept; the only adaptation to the node's text is that the referee's sentence defining the constants ($\mu_{N_0},c_{N_0}$) now follows the sentence defining $U_0$ as a separate sentence, because the node's sentence was one sentence with $U_0$. The step $\langle1\rangle7$ support implication ($0\le D\le C$, $Cv=0\Rightarrow Dv=0$) was judged ``CORRECT as written'' (REVIEW26b \S5): ``There is no separate repair to REVIEW26 item 4.''
+\end{remark}
+\begin{remark}
+\emph{Scope.} The criterion (1) is exact but is a uniformity problem in $u$, $m$ and $\mathsf O$; ``neither this equivalence nor nonnegativity of the plateau margin proves a threshold in (1)'' (REVIEW26 $\langle1\rangle4$), and ``no finite-dimensional calculation of those coefficients exactly, or finite list of tests for (9), is claimed'' ($\langle1\rangle1$). The plateau coefficients refer to the true plane limit. Neither (1) nor (2) is proved to hold for any $h$, any $S$ or any time; no threshold is certified (REVIEW26 accepted statement 5). The finite-time test (b) applies at all strengths; (d) and (e) are for $0<h\le1/11.85$ because the plateau must be a trace-preserving entanglement-breaking channel. Part (f) applies at an instant or an ordinary window with $J,\sigma>0$ and a specified finite core, and its proof does not show that (2) holds at any late time on the plane. The scalar block $\bigl(\begin{smallmatrix}1&\sqrt q\\\sqrt q&q\end{smallmatrix}\bigr)$ has $\mathcal D_0=1$ for every $q>0$, so a small tail population and the Cauchy--Schwarz bound alone do not control the subtraction $\mathcal D_0$ (REPORT26 \S8 step 4; REVIEW26 supplementary audit step 4). The report states that the antidegradability of the plane output is tested ``without measuring the actual output''. The eventual antidegradability of the plane channel, and the validity of (1) and (2) at late times, are open (\nref{qc-open}).
+\end{remark}
+\begin{remark}
+\emph{Literature.} Myhr and L\"utkenhaus (arXiv:0812.3667), Lemma 5: a bipartite state has a symmetric extension to two copies of the second system if and only if the corresponding channel is antidegradable; the referee states that the lemma and its finite-dimensional proof were read in the full text (\texttt{https://arxiv.org/pdf/0812.3667\#page=9}); this is \nref{in-coding}\,(e) (only its direction from an extension to antidegradability is recorded there). The proof of (a) and of step $\langle2\rangle4$ is the referee's finite-input, separable-output version (``The reconstruction and transfer needed for the infinite receiver were spelled out''; ``This is the finite-input, separable-output proof of the equivalence corresponding to Myhr--L\"utkenhaus Lemma 5''); the finite-dimensional lemma is only the analogue and is not used as a citation. The standard facts used in (a) and in step $\langle2\rangle4$ of $\langle1\rangle4$ (normal Stinespring existence with separable environment, uniqueness and transfer between dilations, finite-input Choi reconstruction for a positive trace-class operator on a separable double receiver) are refereed with proofs in REVIEW26b \S4(a) (``Proof of normal Stinespring existence, ``Proof of uniqueness and transfer, ``Proof of finite-input Choi reconstruction); the node does not contain these proofs. REVIEW26b \S4(a): ``CORRECT for the dilation and transfer uses, ``CORRECT AFTER REPAIR for the Choi reconstruction wording of step $\langle2angle4$ (applied).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's $B_m$, $\mathcal V_m$, $\Lambda_m(D)$, $D$, $q_m$, $B_0$, $b$, $U,V,W_0$, $D_0,D_t$, $L_2,T_2$ are written $\mathsf B_m$, $\mathscr S_m$, $\mathsf s_m(\mathsf O)$, $\mathsf O$, $\varrho_m$, $\Lambda_0$, $x_\flat$, $\mathsf X_{11},\mathsf X_{12},\mathsf X_{22}$, $\mathcal D_0,\mathcal D_t$, $\mathsf B_2,\mathsf T_2$ (\texttt{consolidation/rename/qc.md}); $\Lambda_m$ (the rectangle) and the report's $\Lambda_m(D)$ are therefore different symbols here. (ii) ``Antidegradable'' on the infinite lattice is defined through a Stinespring dilation as above; the referee's equivalence with a broadcast channel is part (a). (iii) The report calls the receiver of (9) ``$\mathsf R\otimes B_m\otimes B_m$'' and ``the sites in the smallest axis-aligned rectangle ... enlarged by $m$ layers, together with a single flag''; $\Lambda_m$ is read as the set of lattice sites of that rectangle. (iv) The report writes the antisymmetric projectors as acting ``as zero on receiver vectors outside $S$''; the definition of $\Pi^-$ above is the transcriber's spelling out of that sentence. (v) ``Instants or windows with scaled time $u$'': the instantaneous time is $u=\sigma\abs t$ and the window time $u=\sigma T$ (the report: ``at scaled time $u$ (instant or ordinary window)''); the integer $s_0$ of (1) is a scaled time and is not the $s_0=6/7$ of \nref{j-late}. (vi) In part (f) the box $\Lambda_0$ is ``any finite connected open square'' as in the report, and the constants of \nref{j-box}\,(a) are those of that node for the box $\Lambda_0$ (a ``square box'' in the sense of \nref{j-box}). The Choi matrix of the plane channel in (f) restricted to the inputs $S$ is the reading of the report's ``true plane Choi matrix''; the definition of $\mathcal D_t$ as an operator on $\ell^2(S)\otimes\ell^2(\Z^2)$ and of $Z_t=\Tr_{\mathsf B}\mathcal D_t$ as an operator on the reference are the transcriber's. (vii) \emph{Generality of (a).} Part (a) is stated for every channel with finite-dimensional input and separable output, not only for $\mathcal N_u$. The proof (steps $\langle1\rangle1$ and $\langle2\rangle4$) uses only finite-input Choi reconstruction, normal Stinespring dilation and uniqueness, and the referee himself applies the equivalence to a channel that is not an $\mathcal N_u$: ``The extension-to-antidegradability argument for separable output is given in item 4 below'' (REVIEW26 audit of item 2 $\langle1\rangle5$, the erasure completion; used in \nref{qc-conditioned}). The report states the equivalence only for the Choi state $\Gamma_u$. (viii) The referee's description of (e) as ``an explicitly nonnegative margin formed from the normalised four-point entries and $\mathsf s_m$'' is the content of (c) and (e).
+\end{remark}

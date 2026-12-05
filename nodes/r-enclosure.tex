@@ -1,0 +1,73 @@
+\nodehead{r-enclosure}{Plateau-to-Abel comparison on three ranges and the enclosure of order log over ell}{accepted}{\nref{r-upper}, \nref{r-floor}, \nref{b-inputs}, \nref{y-certified}, \nref{a-abel-rate}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and widths divided by $\sigma$, time variable $u=\sigma t$}
+\provenance{REPORT22 summary item 1, \S5 steps $\langle1\rangle3$ and $\langle1\rangle4$, displays (1), (7)}{REVIEW22 \S3 (``Steps 3--4'', lines 81--83), summary table item 1: ``CORRECT''; accepted statement 2, second and third paragraphs (REVIEW22 \S7, lines 174--191)}{threshold arithmetic by the referee: $E_{22}<20492\varsigma/\ell$ from $m+2>\ell/1024$; $\varsigma/\ell$ is smallest on $[\log(237/20),128]$ at $128$; $2\log K_\zeta<2\ell+4$ since $K_\zeta\le4/h$; $1+\log14$ against the value at $1024$; $1+\sqrt d\le2\ee^{\sqrt d}$; rational scripts of the author and the referee; no sampling}
+\begin{statement}
+Let $0<h\le20/237$, that is $\ell=\log(1/h)\ge\log(237/20)$; put $\varsigma=\log\ell$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, $\zeta=\exp(-10\ell^{3/2})$ and take the Abel width $\eta=\zeta/2$ (the same at all three ranges below). For $\varepsilon>0$ and an integer $d_0\ge1$ the \emph{comparison at tolerance $\varepsilon$} is the property of the dictionary: $Q_d(\infty)\le\ee^{\varepsilon d}Q^{\mathrm A}_d(\eta)$ for all integers $d\ge d_0$. Define $E'$ and $B$ on the three ranges of $\ell$ as follows.
+\begin{enumerate}
+\item[(i)] $\ell\ge1024$. Let $m=\lfloor\ell/1024\rfloor$, and $\theta$, $C_+$ those of \nref{r-upper}, $c_-$ that of \nref{r-floor} (1). Put
+\[
+ E'=E_{22}(h)=\frac{20\varsigma}{m+2}+\frac{12\varsigma}\ell,\qquad B=\frac{C_+}{c_-}.
+\]
+\item[(ii)] $128\le\ell<1024$. Let $q_\ast=8\ee\ell h$, $\theta'=-\log q_\ast>0$, $C'_+=2+2M(4h+\sqrt{2\theta'})/(1-q_\ast)$ and $c_-$ that of \nref{r-floor} (1). Put
+\[
+ E'=1+\log(q_\ast/\base),\qquad B=C'_+/c_- .
+\]
+\item[(iii)] $\log(237/20)\le\ell<128$. For $\upsilon>0$ let $q_\upsilon=\sqrt{1+4h^2+\upsilon^2}/h$, $K_\upsilon=(q_\upsilon+\sqrt{q_\upsilon^2+4})/2$, $c_\upsilon=\upsilon^4/[(1+4h^2+\upsilon^2)^2(1+K_\upsilon^{-2})]$. Put
+\[
+ E'=2\log K_\zeta,\qquad B=c_\zeta^{-1}.
+\]
+\end{enumerate}
+Then:
+\begin{enumerate}
+\item[(a)] (Ratio.) In each range, for every integer $d\ge1$,
+\begin{equation*}
+ \frac{Q_d(\infty)}{Q^{\mathrm A}_d(\zeta/2)}\ \le\ B\,(1+\sqrt d)\,\ee^{E'd}. \tag{1}
+\end{equation*}
+\item[(b)] (Comparison.) For every $\varepsilon>E'$ the comparison at tolerance $\varepsilon$ holds at $h$ with width $\zeta/2$ from the distance
+\begin{equation*}
+ d_0=\Bigl\lceil\max\Bigl\{1,\ \frac{2\log^{+}(2B)}{\varepsilon-E'},\ \frac{4}{(\varepsilon-E')^2}\Bigr\}\Bigr\rceil,\qquad\log^{+}z=\max(0,\log z). \tag{2}
+\end{equation*}
+\item[(c)] (A simple sufficient tolerance.) In each of the three ranges $E'<20492\,\varsigma/\ell$. Hence for every $0<h\le20/237$ and every $\varepsilon>20492\log\ell/\ell$ the comparison at tolerance $\varepsilon$ holds at the width $\zeta/2$ from the $d_0$ of (2).
+\item[(d)] (Enclosure.) For $\ell\ge1024$, with $r_-\le r_+$ the lower and upper limits of $-d^{-1}\log Q_d(\infty)$ and $r^{\mathrm A}_0=\inf_{\eta>0}r^{\mathrm A}(h,\eta)$,
+\begin{equation*}
+ -\log\base-\frac{20\varsigma}{m+2}\ \le\ r_-\ \le\ r_+\ \le\ r^{\mathrm A}_0\ \le\ -\log\base+\frac{12\varsigma}\ell , \tag{3}
+\end{equation*}
+of width $E_{22}(h)<20492\,\varsigma/\ell$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a) in the range (i).
+\pf By \nref{r-upper} (1), $Q_d(\infty)\le C_+(1+\sqrt d)\ee^{-\theta d}$ with $\ee^{-\theta d}=\base^{\,d}\ee^{20\varsigma d/(m+2)}$. By \nref{r-floor} (2), $Q^{\mathrm A}_d(\zeta/2)\ge c_-\base^{\,d}\ee^{-12\varsigma d/\ell}$. Dividing gives (1) with $E'=E_{22}(h)$.
+\step{1}{2} (a) in the range (ii).
+\step{2}{1} The plateau bound $Q_d(\infty)\le C'_+(1+\sqrt d)\,q_\ast^{\,d}$.
+\pf Sum the single-path bounds of \nref{b-inputs} (a) at the exponent $\tilde s=1-1/\ell$ (per path site $C_{\tilde s}=2\ell$, with $h^{\tilde s}=\ee h$) for the root-deleted response, after summing all half-plane endpoints: the initial hop has the factor $h^{\tilde s}$ and there are $n$ integrated sites on a path of $n$ hops from the deleted source; there are at most $4^n$ choices and $n\ge d$. The total is at most $\sum_{n\ge d}q_\ast^{\,n}=q_\ast^{\,d}/(1-q_\ast)$, since $4C_{\tilde s}h^{\tilde s}=8\ee\ell h=q_\ast$. Part (b) of \nref{b-inputs} with the cutoff $4h+\sqrt{2\theta'd}$ (density at most $M$, root spectral tail at most $2\ee^{-\theta'd}=2q_\ast^{\,d}$) gives $Q_d(\infty)\le C'_+(1+\sqrt d)q_\ast^{\,d}$ with $C'_+=2+2M(4h+\sqrt{2\theta'})/(1-q_\ast)$ on finite squares; part (c) of \nref{b-inputs} ($h<1/64$) passes to the lattice.
+\step{2}{2} The ratio.
+\pf By \nref{r-floor} (2), $Q^{\mathrm A}_d(\zeta/2)\ge c_-\base^{\,d}\ee^{-d}$. Hence the ratio is at most $(C'_+/c_-)(1+\sqrt d)(q_\ast/\base)^d\ee^d$, which is (1) with $E'=1+\log(q_\ast/\base)$; since $q_\ast/\base=2\ee/M<14$ this loss is $<1+\log14$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$.
+\step{1}{3} (a) in the range (iii).
+\pf By \nref{y-certified} (a) with $\upsilon=\zeta$ (valid at every $h,\upsilon>0$), $Q^{\mathrm A}_d(\zeta/2)\ge c_\zeta K_\zeta^{-2d}$. With $Q_d(\infty)\le1$ the ratio is at most $c_\zeta^{-1}\ee^{2d\log K_\zeta}\le B(1+\sqrt d)\ee^{E'd}$.
+\step{1}{4} (b).
+\pf Let $\gamma=\varepsilon-E'>0$. By (1) it suffices that $B(1+\sqrt d)\le\ee^{\gamma d}$. Since $1+\sqrt d\le2\ee^{\sqrt d}$, it suffices that $\log^{+}(2B)\le\gamma d/2$ and $\sqrt d\le\gamma d/2$: for $d\ge d_0$ of (2) the first holds by $d\ge2\log^{+}(2B)/\gamma$ and the second by $d\ge4/\gamma^2$.
+\step{1}{5} (c).
+\pf In the range (i), $m+2>\ell/1024$ gives $20\varsigma/(m+2)<20480\,\varsigma/\ell$, so $E_{22}<20492\,\varsigma/\ell$. In the range (ii), $E'<1+\log14<4$, while $\varsigma/\ell$ is decreasing for $\ell\ge\ee$, so $20492\varsigma/\ell>20492\log(1024)/1024>138$ for $\ell<1024$. In the range (iii), $K_\zeta\le q_\zeta+1\le4/h$ (because $h\le20/237$ and $\zeta<1$), so $E'=2\log K_\zeta<2\ell+4\le2\cdot128+4$; and $\varsigma/\ell$ increases up to $\ell=\ee$ and decreases afterwards, so its minimum on $[\log(237/20),128]$ is attained at $128$ (direct comparison at $\log(237/20)$ and $128$), where $20492\log(128)/128>777>2\cdot128+4$. This establishes the sufficient tolerance on the whole certified interval $0<h\le20/237$ (the coarse comparison of \nref{y-certified} (b) also remains available there).
+\step{1}{6} (d).
+\pf By \nref{r-upper} (1), $-d^{-1}\log Q_d(\infty)\ge\theta-d^{-1}\log[C_+(1+\sqrt d)]$, so $r_-\ge\theta=-\log\base-20\varsigma/(m+2)$ (spatial envelope of the bound on the lattice). The inequality $r_-\le r_+$ is the lower and upper limit of one sequence. The inequality $r_+\le r^{\mathrm A}_0$ is \nref{a-width} (d) (here $h\le\ee^{-1024}\le20/237$). The rate $r^{\mathrm A}(h,\zeta/2)$ exists by \nref{a-abel-rate} (d), $r^{\mathrm A}_0\le r^{\mathrm A}(h,\zeta/2)$ by \nref{a-width} (a), and $r^{\mathrm A}(h,\zeta/2)\le-\log\base+12\varsigma/\ell$ by \nref{r-floor} (2) (the spatial rate of the bound for $\ell\ge1024$). The width is $20\varsigma/(m+2)+12\varsigma/\ell=E_{22}(h)<20492\varsigma/\ell$ by step $\langle1\rangle5$. The proof requires neither a choice of width varying with $d$ nor an interchange of the spatial and zero-width limits.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Open (the referee's closing paragraph).} REVIEW22 \S7, closing paragraph: ``The annealed joining estimate, REPORT19 (17), and the hypothesis (11) of REPORT22 remain open. The arguments establish neither a single plateau rate at a fixed lattice disorder nor a strict gap there. The conjectures and subjective odds in REPORT22 \S10 are not accepted statements.'' In particular, at every fixed $h$ the comparison here has a strictly positive tolerance $E'$, and (3) has strictly positive width; neither equality nor strict inequality between $r^{\mathrm A}_0$ and $r_+$ follows. The ``annealed joining estimate'' is the hypothesis of \nref{r-joining}; ``REPORT19 (17)'' is the lower-tail estimate of \nref{y-quadrature} (4) (hypothesis (H$_b$)); ``(11) of REPORT22'' is the hypothesis (1) of \nref{r-gap}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The comparison is proved only for $\varepsilon>E'$, at the single width $\zeta/2$, from the $d_0$ of (2). On the ranges (ii) and (iii) it is a sufficient tolerance at the prescribed width; \nref{y-certified} can still give a smaller tolerance there with a width chosen for that purpose (REVIEW22 \S6). The property $(\ast)$ of \nref{y-comparison} (the comparison at every tolerance $\varepsilon>0$, at some width, at a fixed $h$) is not proved (it is a conjecture, \nref{r-conjecture}). The statement holds for Gaussian disorder only.
+\end{remark}
+\begin{remark}
+\emph{Comparison with \nref{y-comparison}.} (REVIEW22 \S6, a comparison only; the proof above uses no step of \nref{y-comparison}.) On the common range $\varsigma\ge10000$ the new $m=\lfloor\ell/1024\rfloor$ exceeds $\lfloor\ell/(1000\varsigma)\rfloor$ strictly. The enclosure of \nref{y-comparison} has width of order $\varsigma^2/\ell$ (its stated width is asymptotic to $20000\varsigma^2/\ell$); the width here is asymptotic to $20492\varsigma/\ell$. The Abel endpoint loss $12\varsigma/\ell$ is the one of \nref{y-abel-lower}, now with the lower threshold $\ell\ge128$ (\nref{r-floor}); the gain in order comes from the real-energy box estimate (\nref{r-switch}, \nref{r-upper}). \nref{a-width} supplies the ordering and the coarse endpoint; the older explicit enclosure of \nref{a-bracket} was of order $\varsigma^2/\sqrt\ell$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The three ranges of $\ell$ and the pairs $(E',B)$ are those of REVIEW22 \S7 statement 2 (the report's \S5 steps $\langle1\rangle3$, $\langle1\rangle4$); the node writes the three cases in one statement, with $E'=E_{22}(h)$ in the range (i). In (b) the integer $d_0$ is the one of the referee's statement (the report's display (7) has the same maximum). The remark above attributes the identification of REPORT19 (17) and of the hypothesis (11) to the nodes in which they are stated; the referee's sentence is quoted without change.
+\end{remark}
+\begin{remark}
+\emph{Check.} The arithmetic of the thresholds is exact (REPORT22 \S8 item 3 and REVIEW22 \S6: rational lower and upper bounds for the exponential at the endpoints, complemented by monotonicity); nothing is sampled.
+\end{remark}
