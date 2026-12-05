@@ -48,3 +48,16 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
   single-particle average by a tensor network; continuous Gaussian ancillas; an MPS law of the boundary Green
   matrix; a 2D contraction of the supersymmetric/replica theory; a certificate. About 20 entries are snippet
   level and need checking before any of them is cited in the paper.
+- 2026-12-05. The owner (in conversation): adapt the basis of the Gaussian site variable (Hermite, or adapted as
+  time passes); can the pair path sum be done by stationary phase. ADDENDUM43_44 sent to the authors of 43 and 44;
+  BRIEF45 (stationary phase; localised saddle; saddle as frame for the network) launched (astra, f9f99e1a).
+- 2026-12-05. Referee reports, one round each, all accepted with the repairs written out by the referee:
+  REVIEW36 (sol; item 6 after repair), REVIEW41 (sol; items 4, 5 after repair; the sharp sqrt(d) NOT PROVED),
+  REVIEW39 (astra; item 3 after repair; the capacity question stays open), REVIEW42 (astra; the signed-pivot
+  computation reproduced by an independent program), REVIEW40 (sol; (a) after repair and false as a full-channel
+  identity; (b) for the two-hop bond walk only; (c) false as a whole-space inverse; (d) false as a per-hop rule),
+  REVIEW37 (astra; the power rate 30 (d-1)^{-1/20000} for ordinary windows and the revised onset CORRECT; item 2
+  after repair; the constant shift NOT PROVED).
+- 2026-12-05. NODEMAP rows and Sonnet transcriptions: js (8 rows), ts (7), qm (8), zb (8), ko (5), cx (9). Input
+  node in-saw2 (Couronne 2025, published; Tomar 2026, preprint; Jensen 2004) written by the owner for zb.
+  Still writing: REPORT38 (astra), REPORT43 (astra), EXP3 (sol), REPORT45 (astra).
