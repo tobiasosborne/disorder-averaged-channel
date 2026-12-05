@@ -54,6 +54,9 @@ gap is found.
    a formula or of code. Evidence about the lattice comes from two-dimensional patches.
 6. **Gaussian disorder only.**
 7. **Refereeing.** Every new report is refereed by a model different from its author, at most two rounds.
+   If a second round is needed and what remains is minor or can be fixed as the referee writes, the result
+   is accepted with those repairs applied; there is no third round. A result with a gap that two rounds did
+   not close is recorded with the gap (`draft`, `conjecture` or `open`), not sent round again.
    The referee reads the report; the node file is a transcription of the refereed report, and
    `reviews/<id>.md` says so. A change to the mathematics of a node file after transcription needs a
    new referee report.
