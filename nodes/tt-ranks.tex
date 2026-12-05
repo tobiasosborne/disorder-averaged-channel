@@ -1,0 +1,51 @@
+\nodehead{tt-ranks}{A sufficient but very large Schmidt cap for the diamond profile}{checked}{\nref{tt-certificate}, \nref{tt-patch}, \nref{tt-diamond}}
+\units{$J$-units: $z=J\abs t$ and $w=\sigma/J$ dimensionless, $w=2309/1000$ throughout; $T$ is a horizon ($z\le T$), not a window; $\mathsf d$ (the report's $d$) is a degree threshold, not the dictionary's distance $d=R+1$}
+\provenance{REPORT48 \S3.4 steps $\langle1\rangle1$ and $\langle1\rangle2$ (the part of summary item 6 that is proved), \S3.4 step $\langle1\rangle3$ as a remark}{REVIEW48 \S``\S3.4, all three steps'' (steps 1 to 3); statement 4 of ``Statements eligible for the record'' (``Finite sufficient shell ranks, a corollary''); the referee in step 2: ``This cap is effective but is not a measured cost''}{exact integer and rational arithmetic: \texttt{theory/large\_t/review48\_scratch/exact.py} (output \texttt{exact.out}) reproduces the radii, the degree thresholds $331,532,937$ by the integer test $1024^2(wT)^{2\mathsf d}\le\mathsf d!$, the denominators of the remark, and $2E+E^2=73809/16777216$ at $E=9/4096$; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The benchmark $w=\sigma/J=2309/1000$; the square lattice or an open induced patch containing the launch site; the Gaussian dilated wave $\psi(z)$ of \nref{tt-certificate}, $z=J\abs t$; the diamonds $\Lambda_r$ of \nref{tt-diamond}. For the three horizons $T=4.7,6,8$ use the radii $r=30,37,48$ of \nref{tt-diamond} (d) and the total oscillator degree thresholds $\mathsf d=331,532,937$ respectively (the first integers with $1024^2(wT)^{2\mathsf d}\le\mathsf d!$): the approximant keeps the open-diamond wave $\phi_r$ restricted to total oscillator degree $<\mathsf d$ (the object of the proof is the open-diamond evolution with the degree cutoff, embedded: REVIEW48 line 73, ``embedded truncated evolution'') and the empty vacuum exterior (rank one).
+
+\textbf{(a) The vector error.} For every $0\le z\le T$ the distance from $\psi(z)$ to the truncated approximant is at most $1/512$ ($1/1024$ for the radius, $1/1024$ for the degree).
+
+\textbf{(b) A sufficient Schmidt cap.} At any cut of the retained shells, a sufficient Schmidt rank of the degree-truncated approximant (and so a sufficient bond dimension of a shell-chain tensor train for it) is the smaller, over the two sides of the cut, of
+\[
+ (N_s+1)\binom{N_s+\mathsf d-1}{\mathsf d-1},\tag{1}
+\]
+where $N_s$ is the number of retained diamond sites on that side; outside the diamond the rank is one.
+
+\textbf{(c) The escape charge.} If in addition a verified numerical state error of at most $1/4096$ is incurred, the total state error is at most $E=9/4096$ and the resulting escape charge is at most $2E+E^2=73809/16777216<0.005$.
+
+\emph{This is a sufficient count only. It is far above the ranks sought numerically and gives no measured inner rank, no necessary rank and no growth law.}
+\end{statement}
+\begin{proof}
+\step{1}{1} The radius costs $1/1024$.
+\pf Use the uncapped terms of \nref{tt-diamond} (1) to freeze the state to the diamond at the chosen horizon: by \nref{tt-diamond} (d) the radii $30,37,48$ give $\norm{\psi(z)-\phi_r(z)}\le1/1024$ through $z=4.7,6,8$. Since $\mathsf A_r$ increases in $z$, one comparison pays for the whole interval. For the ranks outside the diamond the approximant uses one. Repeated truncation of an evolving approximation is a different calculation, for which the error is the sum of its measured insertion losses.
+\step{1}{2} The degree truncation costs $1/1024$.
+\step{2}{1} The coupling between degrees.
+\pf On the finite open diamond restrict the total Gaussian degree to $<\mathsf d$ with the unit vacuum launch. Across total degree $j-1$ to $j$ the only coupling is $w\sum_xn_xa_x^\dagger$ (\nref{tt-certificate} step $\langle1\rangle1$: only an occupied raise changes the degree). The output components with different $x$ are orthogonal because they have different particle positions, and the raising coefficient is $w\sqrt{m_x+1}\le w\sqrt j$ on input of total degree $j-1$ with distinct output labels. So the raising map across $j-1\to j$ has norm at most $w\sqrt j$.
+\step{2}{2} The tail norm.
+\pf By the compressed upper-region equation (the compression and forced Duhamel argument of \nref{tt-patch} step $\langle1\rangle1$, here on the degrees at least $j$ with forcing from degree $j-1$) the norm $f_j(z)$ of the part of degree at least $j$ satisfies $f_j(z)\le w\sqrt j\int_0^zf_{j-1}(s)\,\dd s$ with $f_0\le1$, hence $f_j(z)\le(wz)^j/\sqrt{j!}$; also for the evolution with the cutoff.
+\step{2}{3} The truncation error.
+\pf Applying Duhamel to the embedded truncated evolution at its last boundary (the one-step forcing from degree $\mathsf d-1$) gives the norm difference from the open-diamond dynamics at most $(wz)^{\mathsf d}/\sqrt{\mathsf d!}$ (this uses only a finite trial for the forcing estimate). At the benchmark the integer test $1024^2(wT)^{2\mathsf d}\le\mathsf d!$ first passes at $\mathsf d=331,532,937$ for $T=4.7,6,8$, so the error is at most $1/1024$ on $0\le z\le T$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The sum of the two truncations.
+\pf By the triangle inequality the two state truncations together cost at most $1/1024+1/1024=1/512$, which is (a).
+\step{1}{4} Counting.
+\pf A side with $N_s$ retained sites has a basis of at most $(N_s+1)\binom{N_s+\mathsf d-1}{\mathsf d-1}$ elements: choose the head position or the vacancy ($N_s+1$ labels) and the multi-index of total degree $<\mathsf d$ (stars and bars gives $\binom{N_s+\mathsf d-1}{\mathsf d-1}$ oscillator labels). At each cut the Schmidt rank of the approximant is at most the smaller of the two side dimensions; these ranks are simultaneously realisable as shell-chain tensor-train ranks by successive Schmidt decompositions. Outside the diamond the rank is one. This is (b).
+\step{1}{5} The escape charge.
+\pf With a further verified state error $\le1/4096$ the total state error is $E\le9/4096$. Expanding about the true unit vector, the escape charge is at most $2E+E^2=73809/16777216<0.005$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a), step $\langle1\rangle4$ gives (b), step $\langle1\rangle5$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Check.} REVIEW48: ``At the benchmark the integer test $1024^2(wT)^{2d}\le d!$ first passes at $331,532,937$''; the script prints \texttt{degree cutoff 331}, \texttt{532}, \texttt{937}, and \texttt{probability charges 73809/16777216 1025/262144}. These are exact integer comparisons; the dimension count (1) and the inequality chain are proofs and were audited, not recomputed. What was not recomputed: any rank, any measured cut dimension, any numerical evaluation of (1).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The number (1) is huge and is not a measured cost; it is much larger than the ranks sought numerically (compare \texttt{tt-numerics}). It does not show that these ranks are needed, bounds no rank from below, and says nothing about the inner rings at the target horizon, which remain open (\texttt{tt-open}).
+\end{remark}
+\begin{remark}
+\emph{Comparison.} The total-degree cutoff $(\sigma T)^{d_0}/\sqrt{d_0!}$ is already \texttt{tn-certificate} (d), including its total-degree alternative; the proof above derives it from the generator (REVIEW48 step 2), and it reproduces the cutoff of REVIEW43 statement 3. \texttt{tn-schmidt} gives a finite-rank estimate for a single marked scalar amplitude by the same dimension-counting principle (REVIEW48).
+\end{remark}
+\begin{remark}
+\emph{Per-round budgets for a practicable rank test. A separate sufficient procedure, using \nref{tt-certificate} and \nref{tt-patch}; it imposes conditions on computed insertions and supplies no measured inner ranks (REPORT48 \S3.4 step $\langle1\rangle3$; REVIEW48 step 3).} On the squares of radius $L=14,15,18$, \nref{tt-patch} (1) allocates charge at most $0.001$ at $T=4.7,6,8$. A budget of $1/1024$ each for the integrated coefficient and endpoint compression and for all other state errors gives $E=2/1024$ and $2E+E^2\le1025/262144<0.004$. There are $2L+1$ nonempty shells in each square, hence $2L$ inter-shell cuts. For $K=\lceil8T\rceil$ cells, a quartic step with four scaled coefficient rounds and one endpoint round has $5K$ charged rounds. An equal absolute squared loss at most $[1024^2(5K)^2(2L)]^{-1}$ per cut of each single orthogonal sweep suffices, by Pythagoras within each sweep and the triangle inequality between rounds. The three denominators are $1059900620800$, $1811939328000$ and $3865470566400$. For a site sweep replace $2L$ by $(2L+1)^2-1$, giving $31797018624000$, $57982058496000$ and $146887881523200$. These are sufficient tests on the actual inputs to each round. The separately evaluated terminal product error, filtering, local projections, numerical arithmetic and all other omitted charges must fit the remaining allocated budget; the tail of a single final snapshot cannot pay for earlier insertions. The ring allowances are of order $10^{-12}$ in squared norm (REPORT48; the spectra at $10^{-9}$ are informative about the tail but already looser than these equal allocations).
+\end{remark}

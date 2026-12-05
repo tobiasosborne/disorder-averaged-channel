@@ -1,0 +1,16 @@
+Commands before the radial addendum, from the project root.
+Each Python run used env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 10.
+Substitute theory/large_t/scratch48 for S. Default ordering is snake.
+Most runs were stopped after the saved rows. The cap-48 raw-SVD runs hit the MPO allocation guard.
+
+python3 S/tt.py --radius 4 --cap 32 --horizon 6 --output S/pilot
+python3 S/tt.py --radius 21 --cap 8 --levels 18 --step .25 --degree 4 --zip --output S/plane21_cap8
+python3 S/tt.py --radius 5 --cap 40 --levels 22 --step .125 --degree 5 --zip --output S/snake5_loose
+python3 S/tt.py --radius 5 --cap 40 --levels 22 --step .125 --degree 5 --zip --budget .001 --adapt --order column --output S/column5_tight_adapt
+python3 S/tt.py --radius 7 --cap 36 --levels 22 --step .125 --degree 5 --zip --budget .001 --output S/snake7_tight
+python3 S/tt.py --radius 5 --cap 36 --levels 22 --step .125 --degree 5 --zip --adapt --output S/snake5_loose_adapt
+python3 S/tt.py --radius 5 --cap 48 --levels 22 --step .125 --degree 5 --filter --output S/snake5_svd
+python3 S/tt.py --radius 5 --cap 48 --levels 22 --step .125 --degree 5 --filter --adapt --order column --output S/column5_svd_adapt
+python3 S/tt.py --radius 5 --cap 18 --levels 12 --step .0625 --degree 4 --filter --spectral-stride 2 --horizon 1 --output S/early5_snake_loose
+python3 S/tt.py --radius 5 --cap 18 --levels 12 --step .0625 --degree 4 --filter --spectral-stride 2 --horizon 1 --adapt --order column --budget .001 --output S/early5_column_adapt_tight
+python3 S/tt.py --radius 4 --cap 18 --levels 12 --step .0625 --degree 4 --filter --spectral-stride 2 --horizon 1 --budget .001 --output S/early4_snake_tight

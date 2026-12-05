@@ -1,0 +1,74 @@
+\nodehead{rp-columns}{Exact-arithmetic shifted-column batching and grid error bounds}{accepted}{none}
+\units{physical units: $a$ is an energy bound, $E$ an energy, $b>0$ a resolvent height, $\zeta=E+\ii b$; the grid is the report's $R=1$ midpoint grid on $[-16,16]$. Local letters: $K$ is a Chebyshev degree (not a number of Hermite levels), $\mathrm T_k$ the Chebyshev polynomial, $\mathsf Z=H-\zeta$ (the report's $K=H-z$), $\omega=\zeta/a$ (the report's $w=z/a$; $w$ is also used for $\sigma/J$ elsewhere), $\upsilon=\operatorname{arsinh}(b/a)$ (the report's $u$), $c_l$ the quadrature weights (the report's $w_l$), $\mathsf u(E)$ the grid observable (the report's $u_k$), $u_j$ the bin nodes}
+\provenance{REPORT49 \S6.1 steps $\langle1\rangle1$ to $\langle1\rangle3$, \S6 step $\langle1\rangle3$ (the definition of the grid observable), summary item 4 (the part that is proved)}{REVIEW49 \S5.1 steps $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle3$, \S5 step $\langle1\rangle3$ and statement 5 of \S7; verdict row 4 ``\textbf{CORRECT AFTER REPAIR}'' (``Specify how the larger reference and logical query budgets were constructed. These are sampled or floating-point results''), which concerns the numerical part, not these bounds}{none computed for the bounds; floating-point comparisons of the implementations are recorded in \nref{rp-numerics}}
+\begin{statement}
+\emph{Setting.} $H$ is a real symmetric matrix on a finite set of sites (the Hamiltonian of a finite patch for a fixed real field), $a>0$ with $\norm H\le a$, $b>0$, $E\in\R$, $\zeta=E+\ii b$ and $G(\zeta)=(H-\zeta)^{-1}$, so $\norm G\le1/b$. $\mathrm T_k$ are the Chebyshev polynomials ($\mathrm T_k(\cos\theta)=\cos k\theta$). For unit vectors $y,o$ put $m_k(y)=\langle y,\mathrm T_k(H/a)o\rangle$; $\abs{m_k(y)}\le1$. $B_1$ is the nine-site square about the launch site $o$ (the \emph{marks}).
+
+\textbf{(a) Schur batching.} The finite site set is partitioned into three regions $\mathfrak A$, $\mathfrak B$, $\mathfrak C$ (two child witnesses and the complement, which includes the chosen immediate sibling). A bond is \emph{crossing} if it joins two different regions. Let $\mathcal K$ be the set of retained sites: all marks (the nine sites of $B_1$, including $o$) together with every endpoint in $\mathfrak A$ or in $\mathfrak B$ of a crossing bond; let $l_i$ be the sites of region $i\in\{\mathfrak A,\mathfrak B,\mathfrak C\}$ not retained. Put $\mathsf Z=H-\zeta$. Then each $\mathsf Z_{l_il_i}$ is invertible, no bond joins $l_i$ to $l_j$ ($i\ne j$), the \emph{Schur-reduced matrix}
+\[
+ \mathsf S=\mathsf Z_{\mathcal K\mathcal K}-\sum_{i=\mathfrak A,\mathfrak B,\mathfrak C}\mathsf Z_{\mathcal Kl_i}\mathsf Z_{l_il_i}^{-1}\mathsf Z_{l_i\mathcal K}
+\]
+is invertible, and $\mathsf S^{-1}=(\mathsf Z^{-1})_{\mathcal K\mathcal K}$; in particular, for the source $o$ and every mark $y$, $G_{yo}(\zeta)=(\mathsf S^{-1})_{yo}$: the marked source solve of the reduced matrix is the full physical column at its marks. At fixed energy and fixed complement, each correction $\mathsf Z_{\mathcal Kl_i}\mathsf Z_{l_il_i}^{-1}\mathsf Z_{l_i\mathcal K}$ and each retained diagonal entry of $\mathsf Z_{\mathcal K\mathcal K}$ depends only on the field in its own region (and on $\zeta$ and the geometry), so the complement's correction can be computed once and each child's correction once per distinct witness, and adding them gives exactly the same marked source solve for each pair.
+
+\textbf{(b) Chebyshev series of a column.} Let $\omega=\zeta/a$, let $q$ be the root of $q^2-2\omega q+1=0$ with $\abs q<1$ (it exists and is unique), $s=(q^{-1}-q)/2$ (so $s^2=\omega^2-1$) and $\upsilon=\operatorname{arsinh}(b/a)$. Then $\abs q\le\ee^{-\upsilon}$, $a\abs s\ge b$ and, for unit vectors $y,o$,
+\begin{equation}
+ \bigl((H-\zeta)^{-1}\bigr)_{yo}=-\frac1{a s}\Bigl(m_0(y)+2\sum_{k\ge1}m_k(y)q^k\Bigr).\tag{1}
+\end{equation}
+The error of keeping the terms of degree at most $K$ is at most
+\begin{equation}
+ e_K=\frac2b\,\frac{\ee^{-(K+1)\upsilon}}{1-\ee^{-\upsilon}} .\tag{2}
+\end{equation}
+The same bound holds for the Cauchy kernel $\kappa(x)=1/(x-\zeta)$ on $[-a,a]$ (its Chebyshev truncation of degree $K$ has uniform error at most $e_K$).
+
+\textbf{(c) Cosine quadrature and nearest-bin evaluation.} Let $L=K+1$, $\theta_l=\pi(l+1/2)/L$, $x_l=a\cos\theta_l$ ($0\le l<L$), and $c_l=\bigl(m_0+2\sum_{k=1}^Km_k\cos k\theta_l\bigr)/L$. Then $\sum_l\abs{c_l}\le1+2K$ and $\sum_lc_l\,\mathrm T_j(x_l/a)=m_j$ for $0\le j\le K$, and
+\[
+ \Bigl\lvert\sum_lc_l\,\kappa(x_l)-\bigl((H-\zeta)^{-1}\bigr)_{yo}\Bigr\rvert\le(2+2K)e_K .
+\]
+Let $(u_j)_{j\in\Z}$ be a mesh of spacing $\Delta\le b/2$ (for the report's grid, the midpoint mesh of $[-16,16]$ with $M_b=\lceil64/b\rceil$ points has $\Delta=32/M_b\le b/2$, extended to all integer indices), and replace $\kappa(x_l)$ by the first $40$ terms of the expansion about the nearest node $u_j$, $\sum_{p=0}^{39}(u_j-x_l)^p/(u_j-\zeta)^{p+1}$. Then, in exact arithmetic, the entry $((H-\zeta)^{-1})_{yo}$ is obtained with absolute error at most
+\begin{equation}
+ (2+2K)e_K+\frac{(1+2K)\,4^{-40}}{b\,(1-1/4)} .\tag{3}
+\end{equation}
+
+\textbf{(d) The marked grid observable.} For $E\in\R$ put $\mathsf u(E)=\frac{32}\pi\bigl(\operatorname{Im}G_{oo}(E+\ii b)-b\sum_{y\in B_1}\abs{G_{yo}(E+\ii b)}^2\bigr)$. If each of the nine entries $G_{yo}$, $y\in B_1$, is replaced by a number with absolute error at most $e$, the value $\mathsf u(E)$, and hence any average of such values over a grid of energies, changes by at most $\frac{32}\pi(19e+9be^2)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Schur batching (a).
+\step{2}{1} The eliminated blocks are invertible and uncoupled.
+\pf $H_{l_il_i}$ is real symmetric, so it has real spectrum and $\mathsf Z_{l_il_i}=H_{l_il_i}-\zeta$ is invertible for $b>0$. A crossing bond has at least one endpoint in $\mathfrak A\cup\mathfrak B$, and every such endpoint is retained, so every bond leaving a region and every bond between two regions has an endpoint in $\mathcal K$: no bond joins $l_i$ and $l_j$, $i\ne j$, and $\mathsf Z_{l_il_j}=0$.
+\step{2}{2} Elimination.
+\pf Let $g=\mathsf Z^{-1}e_o$ ($e_o$ supported on the retained site $o$). On the rows of $l_i$ the source is zero and there is no coupling to $l_j$, so $0=\mathsf Z_{l_il_i}g_{l_i}+\mathsf Z_{l_i\mathcal K}g_{\mathcal K}$, that is $g_{l_i}=-\mathsf Z_{l_il_i}^{-1}\mathsf Z_{l_i\mathcal K}g_{\mathcal K}$. On the rows of $\mathcal K$, $\mathsf Z_{\mathcal K\mathcal K}g_{\mathcal K}+\sum_i\mathsf Z_{\mathcal Kl_i}g_{l_i}=e_o$, that is $\mathsf Sg_{\mathcal K}=e_o$ with a minus sign for each correction, as displayed.
+\step{2}{3} Invertibility of $\mathsf S$ and the identification.
+\pf If $\mathsf Su=0$, put $g_{\mathcal K}=u$ and $g_{l_i}=-\mathsf Z_{l_il_i}^{-1}\mathsf Z_{l_i\mathcal K}u$: then $\mathsf Zg=0$, so $g=0$ (as $\mathsf Z$ is invertible, $\zeta$ being nonreal) and $u=0$. So $\mathsf S$ is invertible and, for a source in $\mathcal K$, $g_{\mathcal K}=\mathsf S^{-1}e_o=(\mathsf Z^{-1}e_o)_{\mathcal K}$; the marks are in $\mathcal K$, so $G_{yo}=(\mathsf S^{-1})_{yo}$.
+\step{2}{4} Dependence on the regions.
+\pf $\mathsf Z_{l_il_i}$ contains the field of $l_i\subset$ region $i$ and the bonds inside $l_i$; $\mathsf Z_{\mathcal Kl_i}$ contains only hopping constants (the retained and eliminated sets are disjoint, so no diagonal field enters); $\zeta$ is the fixed energy. Hence each correction depends only on region $i$, and each diagonal entry of $\mathsf Z_{\mathcal K\mathcal K}$ at a retained site of region $i$ depends only on the field at that site. With the energy and the complement fixed, the complement's correction and its retained entries are computed once, and each distinct child witness contributes its own correction once; adding them reproduces $\mathsf S$ exactly.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} The series (1) and its tail (2) (b).
+\step{2}{1} The root $q$.
+\pf If $\abs q=1$ then $q+q^{-1}=2\cos\theta$ would be real and $\omega$ real, but $\operatorname{Im}\omega=b/a>0$; the roots $q,q^{-1}$ have product one, so exactly one lies in the open unit disk. With $q=\varrho\ee^{\ii\theta}$, $\operatorname{Im}\omega=\tfrac12(\varrho-\varrho^{-1})\sin\theta$, so $2\operatorname{Im}\omega\le\varrho^{-1}-\varrho$: $b/a\le\sinh(-\log\varrho)$ and $\varrho\le\ee^{-\upsilon}$. Also $\abs s^2=\abs{\omega-1}\abs{\omega+1}\ge(b/a)^2$, so $a\abs s\ge b$.
+\step{2}{2} The generating series.
+\pf For $x=\cos\theta'$, summing the two geometric series in $q\ee^{\pm\ii\theta'}$ gives $1+2\sum_{k\ge1}q^k\mathrm T_k(x)=(1-q^2)/(1-2qx+q^2)$. Since $2\omega=q+q^{-1}$ and $2s=q^{-1}-q$, $1-2qx+q^2=2q(\omega-x)$ and $1-q^2=2qs$, so the ratio is $s/(\omega-x)$. By the spectral theorem, applied to $x=H/a$ (spectrum in $[-1,1]$), $(H-\zeta)^{-1}=a^{-1}(H/a-\omega)^{-1}=-(as)^{-1}\bigl(1+2\sum_{k\ge1}q^k\mathrm T_k(H/a)\bigr)$, convergent since $\abs q<1$ and $\norm{\mathrm T_k(H/a)}\le1$. Taking the matrix element gives (1).
+\step{2}{3} The tail.
+\pf The omitted terms have modulus at most $(a\abs s)^{-1}\cdot2\sum_{k>K}\abs q^k\abs{m_k}\le b^{-1}\cdot2\sum_{k\ge K+1}\ee^{-k\upsilon}=e_K$, using $\abs{m_k}\le1$. For the scalar kernel at real $x=a\cos\theta'$ use $\abs{\mathrm T_k}\le1$ in the same computation. The same bound holds for the marked resolvent by the spectral theorem.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The cosine quadrature: moments and variation.
+\pf For $1\le j<2L$, $\sum_{l=0}^{L-1}\cos j\theta_l=0$ (real part of a finite geometric series; for even $j$ the complex sum is zero, for odd $j$ it is purely imaginary). By product-to-sum, for $0\le k,j\le K$ ($k+j\le2K<2L$): $\sum_l\cos k\theta_l\cos j\theta_l=L$ for $k=j=0$, $=L/2$ for $k=j\ge1$ and $=0$ for $k\ne j$. Hence $\sum_lc_l\cos j\theta_l=m_j$ for $0\le j\le K$, that is $\sum_lc_l\mathrm T_j(x_l/a)=m_j$. Since $\abs{m_k}\le1$, $\abs{c_l}\le(1+2K)/L$ and $\sum_l\abs{c_l}\le1+2K$.
+\step{1}{4} The quadrature error $(2+2K)e_K$.
+\pf In the eigenbasis of $H$, $m_k=\int\mathrm T_k(\lambda/a)\,\dd\mu(\lambda)$ with the signed spectral measure $\mu=\sum_\lambda\langle y,e_\lambda\rangle\langle e_\lambda,o\rangle\delta_\lambda$, whose total variation is at most $1$ by Cauchy--Schwarz on the two eigenvector rows. Let $\kappa_K$ be the degree-$K$ Chebyshev truncation of $\kappa$ on $[-a,a]$; $\abs{\kappa-\kappa_K}\le e_K$ there (step $\langle1\rangle2$). Since $\kappa_K$ is a polynomial of degree at most $K$ in $x/a$, step $\langle1\rangle3$ gives $\sum_lc_l\kappa_K(x_l)=\int\kappa_K\,\dd\mu$ (the common integral of the truncation). Therefore $\bigl\lvert\sum_lc_l\kappa(x_l)-\int\kappa\,\dd\mu\bigr\rvert\le\sum_l\abs{c_l}\,e_K+e_K\le(2+2K)e_K$, and $\int\kappa\,\dd\mu=((H-\zeta)^{-1})_{yo}$.
+\step{1}{5} The nearest-bin evaluation: (3).
+\pf The nearest node $u_j$ to $x_l$ satisfies $\abs{x_l-u_j}\le\Delta/2\le b/4$, and $\abs{u_j-\zeta}\ge\operatorname{Im}\zeta=b$. Expanding $1/(x_l-\zeta)=1/((u_j-\zeta)-(u_j-x_l))=\sum_{p\ge0}(u_j-x_l)^p/(u_j-\zeta)^{p+1}$ with ratio $\abs{u_j-x_l}/\abs{u_j-\zeta}\le1/4$, the tail after the first $40$ terms (degrees $0$ to $39$) is at most $\abs{u_j-\zeta}^{-1}4^{-40}/(1-1/4)\le4^{-40}/[b(1-1/4)]$. Summing against the weights, with $\sum_l\abs{c_l}\le1+2K$, adds at most $(1+2K)4^{-40}/[b(1-1/4)]$. With step $\langle1\rangle4$ this is (3).
+\step{1}{6} The observable (d).
+\pf $\norm G\le1/b$, so $\abs{G_{yo}}\le1/b$. If $\abs{\widehat G_{yo}-G_{yo}}\le e$, then $\abs{\operatorname{Im}\widehat G_{oo}-\operatorname{Im}G_{oo}}\le e$ and $\bigl\lvert\abs{\widehat G_{yo}}^2-\abs{G_{yo}}^2\bigr\rvert\le\bigl\lvert\abs{\widehat G_{yo}}-\abs{G_{yo}}\bigr\rvert(\abs{\widehat G_{yo}}+\abs{G_{yo}})\le e(2/b+e)$. The nine moduli squares contribute at most $b\cdot9\cdot(2e/b+e^2)=18e+9be^2$, so $\mathsf u(E)$ changes by at most $\frac{32}\pi(e+18e+9be^2)=\frac{32}\pi(19e+9be^2)$; an average over energies satisfies the same bound.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ give (a) to (d).
+\end{proof}
+\begin{remark}
+\emph{Scope.} These are exact-arithmetic algorithm bounds. (i) Nothing here bounds a floating-point evaluation; the comparisons of REPORT49 \S6.1 of the implementations with independent dense spectral sums are floating point (REVIEW49 \S5.1) and are recorded in \texttt{rp-numerics}. (ii) The report chooses $K$ so that $e_K\le10^{-13}$ at $b=0.3$ (direct sum) and, for the narrow-height evaluation, $e_K\le10^{-21}$ with $K+1$ rounded up to an FFT-friendly length (which preserves the bound); these are parameter choices. (iii) The evaluation of the binned sums by zero-padded FFT convolution is an implementation of the same finite sums: grouping the coefficients with the same node yields a convolution in the integer index difference; with $B$ bins and $M_b$ queried nodes there are $M_b+B-1$ consecutive needed differences, and the driver's FFT length is at least this, so none of these differences collide modulo that length (REVIEW49 \S5.1 step $\langle1\rangle3$). (iv) The observable $\mathsf u(E)$ is the integrand of the midpoint rule for the Abel-averaged escape from $B_1$ at the physical clock rate $2b$ on $[-16,16]$ (\texttt{fm-tree} (g); REVIEW49 \S5 step $\langle1\rangle3$); that identification is not used in the proof. (v) The statement of (d) is per energy and per entry; it is not an error bound for the trained tree.
+\end{remark}
+\begin{remark}
+\emph{Comparison.} \texttt{mm-spatial} (a) states the Schur data of a matching cut; REVIEW49 \S7 statement 5 names it ``for the Schur precedent, with the elimination proved here'', and the proof of (a) is the block elimination above, independent of that node. The Ward identity $\operatorname{Im}G_{oo}=b\norm{Go}^2$ and the Abel readout are those of \texttt{fm-tree} (g).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The source states the Schur matrix for the regions $A$, $B$, $C$ of the report (written $\mathfrak A$, $\mathfrak B$, $\mathfrak C$ here, since $A$ is the adjacency) with ``every endpoint in $A$, $B$ of a bond crossing between $A$, $B$, $C$''; the transcriber writes the retained set $\mathcal K$ as the marks together with those endpoints and the eliminated sets as the remaining sites of each region (a mark lying in $C$ is retained). (ii) The source leaves undefined whether $H$ is real; real symmetric is the transcriber's reading, as for the patch Hamiltonian throughout, and is used for $\mathsf Z_{l_il_i}$ having real spectrum and for real weights $c_l$. (iii) The mesh in (c) is any mesh of spacing at most $b/2$ with nodes extended to all integer indices; the source's mesh is the midpoint mesh of $[-16,16]$. These readings do not strengthen the statement.
+\end{remark}

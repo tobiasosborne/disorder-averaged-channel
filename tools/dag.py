@@ -367,26 +367,50 @@ def emit():
         # title to the right, dependencies inside the group as arcs on the left
         row = {n["id"]: r for r, n in enumerate(gs)}
         dy, x0 = 3.55, 29.0
-        T = [f"\\expandafter\\def\\csname ps@routefig@{g}\\endcsname{{%",
-             "\\begin{tikzpicture}[x=1mm,y=1mm,>={Stealth[length=1.3mm,width=0.9mm]}]",
-             f"\\path[use as bounding box] (0,{dy * 0.6:.2f}) rectangle (150,{-(len(gs) - 1) * dy - dy * 0.6:.2f});"]
-        for n in gs:
-            y = -row[n["id"]] * dy
-            title = heads[n["id"]].get("title", n["id"])
-            if len(title) > 74:
-                title = title[:72].rsplit(" ", 1)[0].rstrip(",;:") + "\\,\\dots"
-            T.append(f"\\node[inner sep=0.9pt] ({n['id']}) at ({x0:.2f},{y:.2f}) {{{mark[n['status']]}}};"
-                     f"\\node[anchor=west,inner sep=0pt] at ({x0 + 2.6:.2f},{y:.2f}) "
-                     f"{{\\routefiglabel{{{n['id']}}}{{{title}}}}};")
-        for n in gs:
-            for d in n["deps"]:
-                if d in row:
-                    y0, y1 = -row[d] * dy, -row[n["id"]] * dy
-                    w = min(2.2 + 1.15 * abs(row[d] - row[n["id"]]), 27.0)
-                    T.append(f"\\draw[->,rule,line width=0.3pt] ({x0 - 1.3:.2f},{y0:.2f}) .. controls "
-                             f"({x0 - 1.3 - w:.2f},{y0:.2f}) and ({x0 - 1.3 - w:.2f},{y1:.2f}) .. "
-                             f"({x0 - 1.3:.2f},{y1:.2f});")
-        T.append("\\end{tikzpicture}}")
+        # a figure longer than a page is cut into pieces: the first shares its page with the
+        # heading of the division, the others fill a page each
+        FIRST, FULL = 30, 50
+        cuts, r0 = [], 0
+        while r0 < len(gs):
+            r1 = min(len(gs), r0 + (FIRST if not cuts else FULL))
+            cuts.append((r0, r1))
+            r0 = r1
+        piece = {}
+        for k, (a0, a1) in enumerate(cuts):
+            for n in gs[a0:a1]:
+                piece[n["id"]] = k
+        T = [f"\\expandafter\\def\\csname ps@routefig@{g}\\endcsname{{%"]
+        for k, (a0, a1) in enumerate(cuts):
+            T += ["\\ps@routepiece{%" if k == 0 else "\\ps@routenext{%",
+                  "\\begin{tikzpicture}[x=1mm,y=1mm,>={Stealth[length=1.3mm,width=0.9mm]}]",
+                  f"\\path[use as bounding box] (0,{dy * 0.6:.2f}) rectangle (150,{-(a1 - a0 - 1) * dy - dy * 0.6:.2f});"]
+            for n in gs[a0:a1]:
+                y = -(row[n["id"]] - a0) * dy
+                title = heads[n["id"]].get("title", n["id"])
+                if len(title) > 74:
+                    title = title[:72].rsplit(" ", 1)[0].rstrip(",;:") + "\\,\\dots"
+                T.append(f"\\node[inner sep=0.9pt] ({n['id']}) at ({x0:.2f},{y:.2f}) {{{mark[n['status']]}}};"
+                         f"\\node[anchor=west,inner sep=0pt] at ({x0 + 2.6:.2f},{y:.2f}) "
+                         f"{{\\routefiglabel{{{n['id']}}}{{{title}}}}};")
+            for n in gs[a0:a1]:
+                for d in n["deps"]:
+                    if d not in row:
+                        continue
+                    y1 = -(row[n["id"]] - a0) * dy
+                    if piece[d] == k:
+                        y0 = -(row[d] - a0) * dy
+                        w = min(2.2 + 1.15 * abs(row[d] - row[n["id"]]), 27.0)
+                        T.append(f"\\draw[->,rule,line width=0.3pt] ({x0 - 1.3:.2f},{y0:.2f}) .. controls "
+                                 f"({x0 - 1.3 - w:.2f},{y0:.2f}) and ({x0 - 1.3 - w:.2f},{y1:.2f}) .. "
+                                 f"({x0 - 1.3:.2f},{y1:.2f});")
+                    else:
+                        # the result used is on another piece: a dashed stub from that side
+                        sgn = 1.0 if piece[d] < k else -1.0
+                        T.append(f"\\draw[->,rule,line width=0.3pt,densely dashed] "
+                                 f"({x0 - 5.3:.2f},{y1 + sgn * dy * 0.42:.2f}) .. controls "
+                                 f"({x0 - 5.3:.2f},{y1:.2f}) .. ({x0 - 1.3:.2f},{y1:.2f});")
+            T.append("\\end{tikzpicture}}%")
+        T.append("}")
         F += T
         ext = sorted({d for n in gs for d in n["deps"] if d in idx and idx[d]["group"] != g})
         F.append(f"\\expandafter\\def\\csname ps@routeext@{g}\\endcsname{{{','.join(ext)}}}")

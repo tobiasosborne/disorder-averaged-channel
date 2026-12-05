@@ -40,3 +40,15 @@ sentence and the row in parts G to I the present one; part I supersedes part D f
 owner corrected what the new parts reported as not supported, and those corrections are in
 `paper/ledger/corrections.md`.
 
+
+**The fourth campaign.** On 5 December 2026 the prose of the fourth campaign was read in the same way by three
+further Sonnet agents, which wrote the parts `J`, `K` and `L`: the section "The fourth campaign"
+(`paper/campaign4.tex`, parts J, K and the first piece of L), and in part L the paragraph of `paper/paper.tex`
+on the third and fourth campaigns, the items added to `open.tex`, the sentences and rows added to
+`sources.tex`, the last paragraph of `audit-note.tex`, and the block R17 to R23 of the summary with the
+sentences of the summary that carry counts. The agent of part L reports that for the summary block it checked
+the headline numbers and ranges and, for several items, only matched the claim to the statement of the node
+without rechecking constants; and that many of its rows cite a node without a line number. The owner corrected
+what the three parts reported as not supported (29 sentences); those corrections are in
+`paper/ledger/corrections.md`. Sentences of the summary changed on 5 December outside the block R17 to R23
+other than the count sentences were not read again.

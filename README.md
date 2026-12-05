@@ -17,7 +17,7 @@ H = −JA + σ·diag(v), where A is the adjacency matrix and the v<sub>x</sub> a
 Gaussian variables. It starts at the origin. For one potential its evolution is unitary; averaged
 over the potential it is a quantum channel, Φ<sub>t</sub>(ρ) = E[e<sup>−itH</sup> ρ e<sup>itH</sup>].
 This repository holds what two days of work, 4 and 5 December 2026, established about that channel:
-337 results, each with its statement, its proof where there is one, and a mark that says how far
+508 results, each with its statement, its proof where there is one, and a mark that says how far
 it has been checked. The work began from the stochastic-integral representation of
 Kurečić and Osborne ([arXiv:1809.04341](https://arxiv.org/abs/1809.04341)).
 
@@ -61,16 +61,32 @@ paper's division “Results of the third campaign”.
 | **Several particles** | strong disorder | The first hop sees the interaction only through the change of energy. |
 | **Every dimension** | ℤ<sup>D</sup>, D ≥ 3 | Convergence in time, confinement (on ℤ³ for σ/J ≥ 26.644219, resting on a published bound read only in its abstract), and the bridge-range law for 2 ≤ d ≤ ℓ<sup>1/(1000D)</sup> and through d ≤ ℓ/(1000·H₀²), H₀ = 100(2D + 1), with the same limit profile as on the plane. Read by two referees. Nothing is proved about the profile at a fixed disorder in dimension two or more. |
 
+A fourth campaign, on 5 December, returned to open problems of the third and asked how the averaged
+evolution can be stored and computed without sampling, and what it does to Fourier modes and to
+smeared states. Each row is a headline of the paper's section “The fourth campaign”.
+
+| | Applies | Says |
+|---|---|---|
+| **Strips and the chain** | every width W ≥ 2, every h > 0; ℤ | On strips log log(JT<sub>f</sub>(d))/log d → 1/2. On the chain the bridge-range profile holds for ordinary windows with error 30·(d−1)<sup>−1/20000</sup> beyond an explicit distance. |
+| **The certified curve** | σ/J = 2.309, R = 10 | 0 ≤ P<sub>10</sub>(t) ≤ 0.009961368 for J\|t\| ≤ 4.700; a certificate that uses only shell masses, conservation, absolute bounds on currents and the moment budget, and doubles a bound for one coordinate, cannot give a ceiling below 0.014545770 at J\|t\| = 6 from the exact shell masses at J\|t\| = 17/8. |
+| **The exterior as a past** | every real field, clock rate λ > 0 | The exterior Green function at a complex energy is enclosed by nested operator balls whatever the field outside. This gives an exact sample of the landing site on the infinite lattice after finitely many queries. At clock rate zero no algorithm reading finitely many values of an already drawn field reproduces the plateau weight of a finite set whose mean weight is positive. |
+| **Memory and tensor networks** | every J, σ | The averaged evolution is a unitary evolution with one conserved Gaussian coordinate per site, with explicit product and frame structure; the truncations that were run have no certified error and showed no advantage over sampling. |
+| **Fourier modes** | every J, σ; numbers at σ/J = 2.309 | The mean evolution is multiplication by g<sub>t</sub>(k), and \|g<sub>t</sub>(k)\|² is the weight left at the incoming momentum: below 0.01 for all k on 71/32 ≤ J\|t\| ≤ 27/8, and decaying exponentially, uniformly in k, for σ/J > 4√(π/2) ≈ 5.0133. The contrast of a density wave is the Fourier transform of a probability measure of gaps; its time averages converge at every disorder. |
+| **Smeared launches** | every J, σ | The averaged energy distribution of any launch vector has variance Var<sub>ψ</sub>(H₀) + σ²: smearing does not make a launch narrow in energy. For every unit vector and every compact detector the averaged expectation converges without a time average. |
+
+A selection of the three most significant results and three conjectures, with what was found in the
+literature for each, is in [`HIGHLIGHTS.md`](HIGHLIGHTS.md).
+
 **What is not achieved.** The project's target is the whole curve t ↦ P<sub>R</sub>(t) at
 σ = 2.309·J, R = 10 to within 0.01, with a proof ([`NORTH_STAR.md`](NORTH_STAR.md)). At that point
 the proved interval for the plateau is [7.376·10⁻¹³, 0.999889596108], and the curve is enclosed to
-within 0.01 only for Jt ≤ 4.629085; sampled values of the plateau on finite patches are 0.33 to
+within 0.01 only for Jt ≤ 4.700; sampled values of the plateau on finite patches are 0.33 to
 0.42. On the lattice the time law and the bridge-range law are proved only at disorder far beyond
 anything that can be simulated, and the sampled data at σ/J ≤ 24 do not show the bridge-range law
 on the windows tested. Whether the scale √d survives at fixed disorder is proved on the chain and
-open on the lattice. The paper lists eleven open problems and ten routes that were closed.
+open on the lattice. The paper lists fourteen open problems and fourteen routes that were closed.
 
-**What is checked.** Of the 337 results, 276 were accepted by a referee model different from the author model (for 10 of them a constant, an identity or a certificate was also reproduced by an exact or closed-form computation, for some of them by the referee running the author's program again); 1 is a draft, 16 are conjectures, 15 are lists of open problems, 13 are numerics (sampled or floating point, never a certificate) and 16 are inputs from the literature. No refereed result
+**What is checked.** Of the 508 results, 412 were accepted by a referee model different from the author model (for 37 of them a constant, an identity or a certificate was also reproduced by an exact or closed-form computation, for some of them by the referee running the author's program again); none is a draft, 18 are conjectures, 35 are open problems or lists of them, 26 are numerics (sampled or floating point, never a certificate) and 17 are inputs from the literature. No refereed result
 depends, directly or through other results, on an unrefereed one. The results were
 transcribed into one notation, and each transcription was compared with its source by a second agent;
 the audits corrected 32 passages that differed from their sources in the mathematics, most of them statements
@@ -91,11 +107,11 @@ read.
 <tr>
 <td width="50%" valign="top">
 <a href="paper/paper.pdf"><img src="design/readme/paper.png" alt="Three pages of the paper: the title page, the opening of a division with the graph of its results, a result with its structured proof."></a>
-<p><b><a href="paper/paper.pdf">The paper</a></b><br>1545 pages: introduction, the headline statements of the first edition and of the third campaign, related work, how the results fit together, the notation, then all 337 results with their proofs in numbered steps, the open problems and the sources. Every result carries a mark for its status.</p>
+<p><b><a href="paper/paper.pdf">The paper</a></b><br>2320 pages: introduction, the headline statements of the first edition and of the third and fourth campaigns, related work, how the results fit together, the notation, then all 508 results with their proofs in numbered steps, the open problems and the sources. Every result carries a mark for its status.</p>
 </td>
 <td width="50%" valign="top">
 <a href="summary/summary.pdf"><img src="design/readme/summary.png" alt="Three pages of the summary."></a>
-<p><b><a href="summary/summary.pdf">The summary</a></b><br>Six pages for a reader new to the project: the main results at a glance, what is not achieved, how sure we are, and the picture behind the time law.</p>
+<p><b><a href="summary/summary.pdf">The summary</a></b><br>Seven pages for a reader new to the project: the main results at a glance, what is not achieved, how sure we are, and the picture behind the time law.</p>
 </td>
 </tr>
 <tr>

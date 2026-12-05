@@ -57,6 +57,39 @@ proofs; citations in remarks do not count.
 | fm-reflection | accepted | — | in-averaging, in-fm, in-rage |
 | fm-leaf | accepted | — | — |
 | fm-kernel | accepted | — | in-fm, in-ko, in-rage |
+| tt-diamond | checked | — | — |
+| tt-ranks | checked | — | — |
+| tt-vacuum | checked | — | — |
+| cg-gram | accepted | — | — |
+| cg-optimum | accepted | — | — |
+| cg-rotation | accepted | — | in-averaging, in-fm, in-rage |
+| cg-moving | accepted | — | — |
+| cg-obstruction | accepted | — | — |
+| cg-volume | accepted | — | — |
+| cp-balls | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cp-source | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cp-cylinder | accepted | — | — |
+| cp-tilt | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| cp-minorisation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-strip |
+| rp-diamond | checked | — | — |
+| rp-contraction | accepted | — | — |
+| rp-tree | accepted | — | — |
+| rp-residual | accepted | — | — |
+| rp-columns | accepted | — | — |
+| dg-halfplane | checked | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| dg-obstruction | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| dg-corners | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| dg-ranks | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| dg-cylinder | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| dg-circuit | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| fb-fibres | accepted | — | — |
+| fb-coherent | accepted | — | in-fm, in-rage |
+| fb-majorant | accepted | — | in-ko |
+| fb-bridge | accepted | — | in-fm, in-ko, in-rage |
+| df-transfer | accepted | — | — |
+| df-strong | accepted | — | in-bhk, in-fm, in-minami, in-rage |
+| wp-energy | accepted | — | — |
+| wp-continuum | accepted | — | — |
 | e-count | accepted | — | — |
 | e-cesaro | accepted | — | — |
 | s-remainder | accepted | — | in-fm, in-rage |
@@ -77,6 +110,7 @@ proofs; citations in remarks do not count.
 | zb-buffered | accepted | — | in-fm, in-rage, in-saw2 |
 | zb-radii | accepted | — | in-fm, in-rage, in-saw2 |
 | tn-schmidt | accepted | — | in-averaging, in-bhk, in-fm, in-ko, in-minami, in-rage, in-stz |
+| wp-far | accepted | — | — |
 | s-series | accepted | — | in-rage |
 | s-distance | accepted | — | in-fm, in-rage |
 | s-coefficient | accepted | — | in-fm, in-rage |
@@ -101,6 +135,12 @@ proofs; citations in remarks do not count.
 | zb-obstruction | accepted | — | in-fm, in-rage, in-saw2 |
 | zb-grouped | accepted | — | in-fm, in-rage, in-saw2 |
 | zb-energy | accepted | — | in-fm, in-rage, in-saw2 |
+| cp-plateau | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| fb-plateau | accepted | — | in-averaging, in-fm, in-ko, in-rage, in-saw2 |
+| df-existence | accepted | — | — |
+| df-floors | accepted | — | in-averaging, in-fm, in-rage |
+| df-queries | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| wp-queries | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | e-square | accepted | — | — |
 | e-front | accepted | — | — |
 | e-gap | accepted | — | — |
@@ -141,6 +181,24 @@ proofs; citations in remarks do not count.
 | fm-return | checked | — | in-averaging, in-fm, in-rage |
 | fm-positivity | checked | — | — |
 | fm-ladder | accepted | — | — |
+| tt-certificate | accepted | — | — |
+| tt-patch | checked | — | — |
+| cp-sampler | accepted | — | — |
+| cp-debias | accepted | — | — |
+| cp-certificate | checked | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| rp-propagation | checked | — | in-averaging, in-bhk, in-fm, in-ko, in-minami, in-rage |
+| dg-sweep | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| fb-enclosure | checked | — | in-fm, in-rage |
+| fb-beam | accepted | — | in-fm, in-rage |
+| fb-temporal | accepted | — | in-fm, in-rage |
+| fb-strong | accepted | — | in-fm, in-ko, in-rage |
+| df-gap | accepted | — | — |
+| df-grid | checked | — | in-averaging, in-fm, in-rage |
+| df-clock | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| wp-plateau | accepted | — | — |
+| wp-certificate | accepted | — | in-averaging, in-bhk, in-fm, in-ko, in-minami, in-rage |
+| wp-detector | accepted | — | — |
+| wp-selector | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | l-axial | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-volume | accepted | — | in-bhk, in-fm, in-minami, in-rage |
 | l-two | accepted | — | in-bhk, in-fm, in-minami, in-rage |
@@ -335,6 +393,7 @@ proofs; citations in remarks do not count.
 | qm-impurity | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
 | qm-ranges | accepted | — | — |
 | qm-vacuum | accepted | — | in-averaging, in-coding, in-fm, in-minami, in-rage |
+| fb-diamond | accepted | — | — |
 | cu-gap | accepted | — | — |
 | cu-pointwise | accepted | — | — |
 | cu-confinement | accepted | — | in-fm, in-rage, in-saw3 |
@@ -362,4 +421,4 @@ proofs; citations in remarks do not count.
 | i-channel | accepted | — | — |
 | i-disjoint | accepted | — | in-aw |
 
-353 refereed results; 0 rest on at least one unproved result; 353 rest only on refereed results and literature inputs.
+412 refereed results; 0 rest on at least one unproved result; 412 rest only on refereed results and literature inputs.

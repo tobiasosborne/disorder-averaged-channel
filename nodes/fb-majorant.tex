@@ -1,0 +1,32 @@
+\nodehead{fb-majorant}{Obstruction: the absolute walk majorant of the coherent multiplier is not polynomially bounded at the benchmark}{accepted}{\nref{x-am-strong}}
+\units{physical units: $\sigma$, $J$, $b$ are energies (inverse times), $t\ge0$ a time, $w=\sigma/J=2309/1000$ at the benchmark}
+\provenance{REPORT53 \S5.3 step $\langle1\rangle3$, display (12), summary item 5 (the obstruction: ``FALSE'')}{REVIEW53 verdict row 5 ``\textbf{CORRECT}'' (``The stated obstruction is correct. The bounded-absolute-majorant assertion that the author labels FALSE is refuted by the directed subfamily.''), \S Section 5.3 step $\langle1\rangle3$ (``Divergent positive subseries''), statement 5 (second half)}{closed-form Gaussian integral and Tonelli; the value $b/J\simeq0.11408$ is arithmetic on the displayed formula}
+\begin{statement}
+Let $J,\sigma>0$, $H=-JA+\sigma\diag(v)$ on $\ell^2(\Z^2)$, $\phi(s)=\ee^{-\sigma^2s^2/2}\mathbf 1_{s\ge0}$ and $\widehat\phi(b)=\int_0^\infty\ee^{-bs}\phi(s)\dd s$. For a nearest-neighbour walk $\omega$ with $n$ steps the \emph{ungrouped absolute walk weight} is the integral over the ordered time simplex $0<s_1<\dots<s_n<t$ of $J^n\ee^{-\frac{\sigma^2}2\norm{l_\omega}_2^2}$, $l_\omega$ the residence-time vector (\nref{x-am-strong} (a)); the \emph{ungrouped absolute walk sum} $\mathcal M(t)$ is the sum of these weights over all walks from $o$ (the modulus of the momentum phase is one, so it majorises the absolute value of the walk expansion of $g_t(k)$ for every $k$). Let $\mathcal M_+(t)\le\mathcal M(t)$ be the sum over the walks that step only east or north ($2^n$ walks of $n$ steps). Then:
+
+\textbf{(a)} For every $b>0$, 
+\begin{equation}
+ \int_0^\infty\ee^{-bt}\mathcal M_+(t)\,\dd t=\widehat\phi(b)\sum_{n\ge0}\bigl(2J\widehat\phi(b)\bigr)^n,\qquad\mathcal M_+(t)=\sum_{n\ge0}(2J)^n\phi^{*(n+1)}(t),\tag{1}
+\end{equation}
+which diverges whenever $2J\widehat\phi(b)\ge1$. Moreover $\widehat\phi(b)\ge\sigma^{-1}(\sqrt{\pi/2}-b/\sigma)$.
+
+\textbf{(b)} At the benchmark $w=\sigma/J=2309/1000$ take $b=\sigma(\sqrt{\pi/2}-w/2)/2>0$ ($b/J\simeq0.11408$ at the benchmark). Then $2J\widehat\phi(b)>1$, so the east/north subseries has an infinite Laplace integral at the positive rate $b$. Consequently $\mathcal M(t)\ge\mathcal M_+(t)$ cannot be bounded polynomially on all nonnegative times, in particular is not bounded: no bounded or polynomially bounded absolute majorant of the walk expansion of $g_t$ exists in this form (taking absolute values of individual hopping paths).
+\end{statement}
+\begin{proof}
+\step{1}{1} East/north walks never revisit a site.
+\pf The sum of the coordinates increases by one at each step, so a walk with $n$ steps visits $n+1$ distinct sites; each visit has its own dwell time $\tau_j=s_{j+1}-s_j$ and $\norm{l_\omega}_2^2=\sum_j\tau_j^2$ exactly. The integral over the ordered times of $\prod_j\ee^{-\sigma^2\tau_j^2/2}$ is the integral over the $n+1$ dwell times with sum $t$, that is $\phi^{*(n+1)}(t)$; there are $2^n$ such walks and each carries the factor $J^n$; the momentum phase has modulus one. So $\mathcal M_+(t)=\sum_n(2J)^n\phi^{*(n+1)}(t)$.
+\step{1}{2} The Laplace integral (1).
+\pf By Tonelli (all terms nonnegative) and $\int_0^\infty\ee^{-bt}\phi^{*(n+1)}(t)\dd t=\widehat\phi(b)^{n+1}$, $\int_0^\infty\ee^{-bt}\mathcal M_+(t)\dd t=\sum_n(2J)^n\widehat\phi(b)^{n+1}=\widehat\phi(b)\sum_n(2J\widehat\phi(b))^n$, a geometric series that diverges whenever $2J\widehat\phi(b)\ge1$.
+\step{1}{3} The lower bound for $\widehat\phi(b)$.
+\pf $\ee^{-bs}\ge1-bs$ gives $\widehat\phi(b)\ge\int_0^\infty\phi-b\int_0^\infty s\phi(s)\dd s=\sigma^{-1}\sqrt{\pi/2}-b\sigma^{-2}$, using $\int_0^\infty\ee^{-\sigma^2s^2/2}\dd s=\sqrt{\pi/2}/\sigma$ and $\int_0^\infty u\ee^{-u^2/2}\dd u=1$.
+\step{1}{4} The choice of $b$.
+\pf For $b=\sigma(\sqrt{\pi/2}-w/2)/2$ we have $b/\sigma=(\sqrt{\pi/2}-w/2)/2$, hence $\sqrt{\pi/2}-b/\sigma=(\sqrt{\pi/2}+w/2)/2$ and $2J\widehat\phi(b)\ge\frac{2J}\sigma\cdot\frac{\sqrt{\pi/2}+w/2}2=\frac12+\frac{\sqrt{\pi/2}}w>1$ exactly when $w<2\sqrt{\pi/2}\approx2.5066$, which holds at the benchmark; at $w=2.309$, $b/J=w(\sqrt{\pi/2}-w/2)/2\simeq0.11408>0$. Therefore the Laplace integral of $\mathcal M_+$ at the positive rate $b$ is infinite. A bounded or polynomially bounded $\mathcal M$ (hence $\mathcal M_+\le\mathcal M$) would have $\int_0^\infty\ee^{-bt}\mathcal M_+(t)\dd t<\infty$ for every $b>0$: a contradiction.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{What this does and does not say.} It is an obstruction to an \emph{estimate}: the ungrouped sum of absolute values of path weights cannot serve as a long-time majorant at the benchmark, even though the physical evolution is contractive ($\abs{g_t}\le1$). It is a counterexample to that form of absolute-path majorisation, with no restriction on signed regroupings and no conclusion about the actual late-time supremum $\sup_k\abs{g_t(k)}$, whose decay at the benchmark remains open (\texttt{fb-open}); it leaves cancellations between paths and between hopping orders available (the signed hopping-derivative resummation of \texttt{fb-enclosure} (a)(iii) is of that kind). The report labels its summary item 5 ``FALSE'': the assertion that taking absolute values of individual hopping paths can yield a bounded long-time majorant is false at the benchmark. The one-path Gaussian residence-time formula is that of \texttt{x-am-strong} (a); the sufficient high-disorder bound of \texttt{fb-strong} uses the same weight with the inequality $\norm l_2^2\ge\sum\tau_j^2$ in the opposite (useful) direction.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The statement is at the benchmark $w=2309/1000$, as in the sources. Step $\langle1\rangle4$ shows that the inequality $2J\widehat\phi(b)>1$ holds for the chosen $b$ exactly when $w<2\sqrt{\pi/2}$ (the referee: ``at $w=2.309<2\sqrt{\pi/2}$''); the sources do not state this wider range as a result and \emph{no claim is made here for other $w$}: the obstruction of (b) is asserted at the benchmark only. The identification of the momentum-independent absolute sum $\mathcal M$ as ``the absolute majorant of the walk expansion of $g_t$'' is the transcriber's naming of the object of the sources' ``ungrouped absolute walk sum''.
+\end{remark}

@@ -14,7 +14,7 @@ None required. The referee covers the conventional form $a+b/s+\int(s+r)^{-1}d\n
 
 ## Checked
 
-Line 111 to 123: the leading $2\times2$ determinant 112328828293167337/7665840000000000000, $\det H$, the quadratic form of the polynomial $y^2-19y/20+6/29$ and $n_0n_2-n_1^2=-1043621529158593589/7665840000000000000<-0.136$ are printed with exact fractions; the independent script `independent_taylor.py` (output `independent-taylor.out`: "Laplace principal minors", "Laplace tested square", "Stieltjes determinant") gives the same fractions. Not recomputed: the analytic arguments.
+Line 111 to 123: the leading $2\times2$ determinant 112328828293167337/7665840000000000000, $\det H$, the quadratic form of the polynomial $y^2-19y/20+6/29$ and $n_0n_2-n_1^2=-1043621529158593589/7665840000000000000<-0.136$ are printed with exact fractions; the independent script `independent_taylor.py` (output `independent-taylor.out`: "Laplace principal minors", "Laplace tested square", "Stieltjes determinant") gives the same fractions. Line 166 names the script: "`independent_taylor.py` (monomial coefficients and Hankel determinants)". Not recomputed: the analytic arguments.
 
 ## Scope of this record
 

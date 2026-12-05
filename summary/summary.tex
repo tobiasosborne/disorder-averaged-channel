@@ -9,7 +9,7 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\id}[1]{\texttt{#1}}
 \title{The disorder-averaged channel on the square lattice:\\ summary of the current state}
-\author{}\date{Version 2, 5 December 2026}
+\author{}\date{Version 3, 5 December 2026}
 \begin{document}\maketitle
 
 \noindent This is a short account for a reader new to the project. The full record, with every
@@ -86,9 +86,9 @@ $10$ and $10.1$ its criterion and a convergent sum over self-avoiding walks cann
 whatever weight is chosen. At the benchmark $\sigma/J=2.309$, $R=10$ the plateau of the escape
 probability lies in $[7.376\cdot10^{-13},\,0.999889596108]$ and that of the return probability in
 $[0.000011643517,\,0.43920983]$; at finite times the escape probability is enclosed to within
-$0.01$ for $Jt\le4.629085$, is at most $0.030186561$ for $Jt\le5$ and at most $0.244507900$ for
-$Jt\le6$, by a certificate that the referee replayed and reproduced with an independent program, written
-with exact fractions and integer square roots. No endpoint of these tables rests on a
+$0.01$ for $Jt\le4.700$, is at most $0.024268878$ for $Jt\le5$ and at most $0.198652972$ for
+$Jt\le6$, by a certificate that the referee replayed, with the table of endpoints reproduced by an
+independent program in exact fractions. No endpoint of these tables rests on a
 floating-point diagnostic. (\id{z-threshold}, \id{z-obstruction}, \id{z-table},
 \id{z-finite-time}, \id{ft-certificate}, \id{ft-enclosure})
 \item[R10 (a rate that exists at every disorder).] The half-plane population averaged over an
@@ -171,10 +171,85 @@ R11 the disorder and the distance grow together; at a fixed disorder the profile
 any dimension above one. (\id{cw-window}, \id{cw-proportional})
 \end{description}
 
+\noindent\emph{Results of the fourth campaign} (5 December 2026). The first part returned to open
+problems of the third campaign; the second asked how the averaged evolution can be stored and
+computed without sampling, and what it does to Fourier modes and to smeared states.
+\begin{description}[leftmargin=1.5em]
+\item[R17 (strips, the chain, the rate, the threshold).] On open strips of every width $W\ge2$, at
+every disorder, $\log\log(JT_f(d))/\log d\to1/2$: the scale $\sqrt d$ of R12 holds on strips up to a
+factor of order $\log d$. On the chain the profile of R12 is proved for ordinary windows with the
+error $30(d-1)^{-1/20000}$. On the lattice the existence of the spatial rate is reduced, for
+$\ell\ge10^7$, to one integral estimate that is not proved, and three inferences towards it are refuted.
+A pivot on blocks lowers the certified threshold of R9 to $\sigma/J\ge11.135$ (to $11.110$ with a
+bound from a preprint); the block test does not contract at the benchmark for any radius up to $19$.
+(\id{ts-crossing}, \id{cx-ordinary}, \id{js-criterion}, \id{js-cap}, \id{js-entropy},
+\id{js-quarter}, \id{zb-threshold}, \id{zb-obstruction})
+\item[R18 (the certified curve, and why it stops).] At the benchmark
+$0\le P_{10}(t)\le0.009961368$ for $J\abs t\le4.700$, with ceilings $0.024268878$ through $5$ and
+$0.198652972$ through $6$; the referee replayed the largest computation. A certificate that uses
+only shell masses, conservation, absolute bounds on currents and the moment budget, and doubles a
+bound for one coordinate, cannot give a ceiling below $0.014545770$ at $J\abs t=6$ from the exact
+shell masses at $J\abs t=17/8$, and the escape has no positive Laplace or Stieltjes
+representation near zero. (\id{fc-curve}, \id{fc-budget}, \id{fc-relaxation}, \id{fc-hankel})
+\item[R19 (the exterior as a past).] At a complex energy $E+ib$, $b>0$, the Green function of the
+exterior of a diamond is enclosed by nested images of one ball of operators, of diameter at most
+$4\lVert\Gamma\rVert^2b^{-3}(1+b/(8J))^{-2(n-1)}$ after $n$ shells, whatever the fields outside. With an
+oracle for the field this gives an exact sample of the landing site on the infinite lattice at any
+positive clock rate after finitely many queries, and enclosures for single fields that the referee
+verified in directed rounding. At clock rate zero no algorithm that reads finitely many values of
+an already drawn field reproduces the plateau weight of a finite set whose mean weight is positive. On diagonals the same recursion lives on
+one fixed space, with a unique stationary law, and the number of singular values above $\epsilon$
+across a cut is at most $\lceil\log(2/(b\epsilon))/(2\log(1+b/(8J)))\rceil$ for every field and
+length; nothing is uniform as $b\to0$. These are statements about single fields and positive clock
+rates; the average over the disorder is still sampled. (\id{cp-balls}, \id{cp-source},
+\id{cp-sampler}, \id{cp-certificate}, \id{cp-plateau}, \id{dg-halfplane}, \id{dg-ranks},
+\id{dg-sweep})
+\item[R20 (memory and tensor networks).] The averaged evolution is a unitary evolution with one
+conserved Gaussian coordinate per site. Its wave is within an explicit distance of a product with
+an empty exterior across the diamond of radius $r$; the pair of paths remembers exactly the two
+positions and the difference of the two dwell profiles; the best Gaussian frame for truncating the
+oscillators is explicit. Against this: the local dimension that is known to suffice grows linearly in $\sigma t$, on
+a fixed patch the occupation outside any $m$ modes grows at least linearly in $\sigma t$ in every
+Gaussian frame, the truncated networks that were run have no certified error, and no advantage over
+sampling at equal cost was found. (\id{tn-dilation}, \id{tt-diamond}, \id{mm-register},
+\id{cg-optimum}, \id{tn-bases}, \id{cg-obstruction}, \id{rp-contraction}, \id{rp-numerics},
+\id{fm-numerics})
+\item[R21 (the channel in Fourier space).] The channel is a direct integral over the momentum
+transfer $q$ of contractions; the mean evolution $\E\,e^{-itH}$ is multiplication by a function
+$g_t(k)$, and $\abs{g_t(k)}^2$ is exactly the weight left at the incoming momentum. At the benchmark
+$\sup_k\abs{g_t(k)}^2$ is enclosed to within $0.00953325$ for $J\abs t\le27/8$ and is below $0.01$ on
+$[71/32,27/8]$; at all times the weight integrated over $k$ is at most $1.17^2(1+J\abs t)^{-0.074}$,
+and $\limsup_t\sup_k\abs{g_t(k)}\le e^{-(\sigma/J)^2/8}\approx0.51$; exponential decay uniform in $k$
+is proved for $\sigma/J>4\sqrt{\pi/2}\approx5.0133$. The contrast of a density wave of wavevector $q$ is multiplied by
+$F(q,t)=\sum_xe^{-iq\cdot x}p_t(x)$, the Fourier transform in time of a probability measure of
+gaps; its time averages converge at every disorder, and the plateau has mass one if and only if
+the limit of $F(q,t)$ exists at every $q$ and is continuous at $q=0$. $F$ is enclosed on a grid
+through $Jt=4.700$. At all times the return probability exceeds $7\cdot10^{-16}$: positive, and far
+too small to show that anything macroscopic is retained. (\id{fb-fibres}, \id{fb-coherent},
+\id{fb-enclosure}, \id{fb-beam}, \id{fb-temporal}, \id{fb-strong}, \id{df-transfer}, \id{df-gap},
+\id{df-existence}, \id{df-grid}, \id{df-floors})
+\item[R22 (smeared launches and smooth detectors).] For every fixed launch vector the energy
+distribution averaged over the disorder has variance $\mathrm{Var}_\psi(H_0)+\sigma^2$: smearing the
+launch over many sites does not make it narrow in energy. For every unit vector and every compact
+detector the averaged expectation converges as $t\to\infty$ with no time average, at every
+disorder. At the benchmark an explicit localisation bound holds for $\abs E\ge16J$, where every
+launch has less than $2.74\cdot10^{-6}$ of its weight. Sampled on open squares of side $41$ to $69$,
+the plateau of the escape from $B_{10}$ still grows with the patch for point launches, for packets
+at rest and for packets at the band centre, with a sharp and with a smooth detector. (\id{wp-energy},
+\id{wp-plateau}, \id{wp-far}, \id{wp-numerics})
+\item[R23 (smaller items).] Of the four claims about the interpolation family left as a draft, three
+are false as stated and one holds for the two-hop bond walk only (\id{ko-inner}, \id{ko-walk},
+\id{ko-plateau}, \id{ko-bridge}); new criteria and bounds for
+the quantum capacity of the plateau, which is still not decided at intermediate disorder
+(\id{qm-tangent}, \id{qm-blocks}, \id{qm-early}); stationary phase does not select an isolated
+trajectory (\id{sp-words}, \id{sp-stationary}); intervals for the Abel average of the return
+probability at clock rates $J$, $0.3J$, $0.1J$ (\id{fm-return}).
+\end{description}
+
 \emph{What is not achieved.} The project's target (its ``north star'') is the whole curve
 $t\mapsto P_R(t)$ at $\sigma=2.309\,J$, $R=10$ to within $0.01$, with a proof. At that point the
 proved interval for the plateau is $[7.376\cdot10^{-13},\,0.999889596108]$, and the curve is
-enclosed to within $0.01$ only for $Jt\le4.629085$ (\id{z-table}, \id{ft-enclosure}); sampled values of
+enclosed to within $0.01$ only for $Jt\le4.700$ (\id{z-table}, \id{fc-curve}); sampled values of
 the plateau on finite patches are $0.33$ to $0.42$. R1 and R3 are
 limits as $h\to0$ with no explicit range of $h$; R4 to R6 hold for $h\le\exp(-e^{10000})$ or
 smaller, far beyond any disorder that can be simulated; R10 and R11 need $h\le e^{-1024}$ or
@@ -186,8 +261,8 @@ time law is proved.
 \emph{How sure we are.} Each theorem or bound above was written by one AI model and accepted by a different
 one acting as referee (\texttt{gpt-6.2-astra} and \texttt{gpt-6.2-sol}, in one direction or the
 other); where the referee required repairs, they are applied. The computed values without
-certificate (R12) and the input from the literature (R15) are marked where they appear. Of the 337 results in the
-record, 276 have this status; for 10 of them an identity, a constant or a certificate was
+certificate (R12) and the input from the literature (R15) are marked where they appear. Of the 508 results in the
+record, 412 have this status; for 37 of them an identity, a constant or a certificate was
 also reproduced by an exact or closed-form computation (for some of them by the referee
 running the author's program again). The record was then transcribed into a common
 notation by a third model, and each transcription was compared with its source by a further
@@ -239,7 +314,7 @@ same leading term plus an explicit excess $\kappa(\tau)>0$, which decreases as $
 interval for the plateau at the benchmark.
 
 \section{What is open, and what failed}
-The record lists eleven open problems. The main ones: the north star itself; a localisation
+The record lists fourteen open problems. The main ones: the north star itself; a localisation
 criterion that works at intermediate disorder (the certified one stops at $\sigma/J=11.249903$,
 and with a constant weight on the edges its criterion cannot hold at $\sigma/J=10.1$); an estimate,
 uniform in the volume, for pairs of levels with a small gap; the existence of the spatial rate on
@@ -248,19 +323,21 @@ the chain and on strips, and is reduced on the lattice to joining estimates that
 the time law at fixed disorder on the lattice (proved on the chain, bounded from above on
 strips); whether the quantum capacity of the averaged channel vanishes from some finite time on;
 and, in dimension three and more, the profile at a fixed disorder and the mass that stays
-localised at weak disorder. Ten routes are recorded as closed, each
-with its ground (a refereed result for most; a rule of the project for the last two): the
+localised at weak disorder. Fourteen routes are recorded as closed, each
+with its ground (a refereed result for most; a rule of the project for two of them): the
 strong-disorder expansions at the benchmark, a supersymmetric model with a hard constraint and a
 convexity argument, scalar fractional-moment criteria at intermediate disorder, a bound on the
 plateau for each single potential, the window method at fixed disorder, joining slabs sample by
 sample and isolating the marked level, a generator for the plateau from the stochastic-integral
 series, the factorisation of the chain on the lattice, evidence from systems of two or three
-sites, and certificates obtained by sampling.
+sites, certificates obtained by sampling, the plateau of one field from finitely many of its
+values, a positive representation of the escape, sums over paths with absolute values at the
+benchmark, and truncated tensor networks as they were tried.
 
 \section{How the record is organised}
 \begin{itemize}[leftmargin=1.5em]
 \item \texttt{paper/paper.pdf}: the canonical report. It states the headline results, explains
-how the results fit together, fixes the notation, and then prints all 337 results with their
+how the results fit together, fixes the notation, and then prints all 508 results with their
 proofs, each with a mark that says how far it has been checked.
 \item \texttt{dag.md}: one row per result, with its dependencies and status;
 \texttt{tools/dag.py check} verifies it against the files.

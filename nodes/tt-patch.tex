@@ -1,0 +1,60 @@
+\nodehead{tt-patch}{Detector-dependent error of the open square with two crossings}{checked}{dictionary}
+\units{$J$-units: $z=J\abs t$ is dimensionless, every time in the proof is in units of $1/J$ and every coupling has norm at most $1$ in these units; $B_L=\{x:\abs{x}_\infty\le L\}$ is the open square (open boundary conditions), so all squares and radii here are in the maximum norm; $T$ is a horizon ($z\le T$), not a window}
+\provenance{REPORT48 \S3.2 (steps $\langle1\rangle1$, $\langle1\rangle2$, display (2)), \S1 item 2}{REVIEW48 \S``\S3.2, both steps'' (steps 1 and 2) and verdict row 2 ``CORRECT'' (``Two crossings give the stated probability bound, including the factor 8. The three radii are sufficient uniformly over the time intervals''); statement 2 of ``Statements eligible for the record''}{exact rational arithmetic: the referee's script \texttt{theory/large\_t/review48\_scratch/exact.py} (output \texttt{exact.out}) compares $8z^{2L-8}/(2L-8)!$ with $1/1000$ in rational arithmetic for every integer $L\ge10$ and prints the first sufficient radius and the charge, for $z=4.7,6,7,8$; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The square lattice $\Z^2$, $J>0$, launch at the origin $o$ with $\delta_o$, any real diagonal potential $V$ (a fixed real function on the sites, not necessarily bounded), hopping $-JA$, the same field on the open square $B_L=\{x:\abs{x}_\infty\le L\}$ (open boundary conditions) and on the plane; $z=J\abs t$. For integers $L\ge R\ge0$ write $P_R(t)$ for the escape probability from $B_R$ of the plane evolution and $P_{R,B_L}(t)$ for the escape probability from $B_R$ of the evolution on $B_L$.
+
+\textbf{(a) The bound.} For every real diagonal and every $z\ge0$,
+\begin{equation}
+ \bigl\lvert P_R(t)-P_{R,B_L}(t)\bigr\rvert\le\frac{8z^{2L-R+2}}{(2L-R+2)!},\tag{1}
+\end{equation}
+for each field sample, and, after averaging over independent standard Gaussian site variables with any $\sigma\ge0$ ($H=-JA+\sigma\diag(v)$), for the averaged probabilities as well. The right-hand side increases in $z$, so (1) holds uniformly on $0\le z\le T$ with $z$ replaced by $T$.
+
+\textbf{(b) Radii at $R=10$.} At $R=10$ the right-hand side is $8z^{2L-8}/(2L-8)!$, and it is below $1/1000$ at the following first radii $L$ (every smaller integer $L\ge R$ fails):
+\begin{center}{\footnotesize\begin{tabular}{rr}
+$T$ & first $L$\\\hline
+$4.7$ & $14$\\ $6$ & $15$\\ $7$ & $17$\\ $8$ & $18$
+\end{tabular}}\end{center}
+with the exact charges $8T^{2L-8}/(2L-8)!$
+\begin{align*}
+ T=4.7,\ L=14&:\ \frac{2766668711962335809450748011342401}{30411275102208000000000000000000000000},\\
+ T=6,\ L=15&:\ \frac{102036672}{108919435625},\\
+ T=7,\ L=17&:\ \frac{27368747340080916343}{146972106824564736000000},\\
+ T=8,\ L=18&:\ \frac{4611686018427387904}{9086380738369043484375}.
+\end{align*}
+Thus radius $14$ suffices for charge $10^{-3}$ uniformly through $z=4.7$, and $15,17,18$ suffice through $z=6,7,8$. These are sufficient radii, not necessary ones.
+\end{statement}
+\begin{proof}
+\step{1}{1} Half-plane entrance. A vector supported at or below the coordinate $x_1=R$ has at time $u\ge0$ norm on the half-plane $\{x_1\ge R+k\}$ at most $u^k/k!$ times its norm, for $k\ge0$.
+\pf Fix the real diagonal. Compress to the half-plane $\{x_1\ge R+k\}$ by cutting its incoming edges. All omitted couplings are bounded, so the decoupled half-plane dynamics is unitary even for an unbounded diagonal. The initial data in the half-plane vanish for $k\ge1$. Forced Duhamel: the forcing from the preceding vertical line $\{x_1=R+k-1\}$ is a partial translation of coupling norm at most $1$ in $J$-units. If $f_k(u)$ is the norm on the half-plane $\{x_1\ge R+k\}$, then $f_k(u)\le\int_0^uf_{k-1}(s)\,\dd s$ and $f_0\le\norm{f(0)}$; iterating gives $f_k(u)\le\norm{f(0)}u^k/k!$. The argument holds for arbitrary data on the starting side, for either signed coordinate, for either sign of time, and for the half-plane intersected with an open box (the compression to a box only deletes edges). In particular, for the launched vector (supported at $x_1\le0$) the portion at any one exterior face $\{\abs{x_i}=L+1\}$ of $B_L$ has norm at most $s^{L+1}/(L+1)!$ at time $s$.
+\step{1}{2} Integrate both legs.
+\step{2}{1} The difference of the two solutions on $B_L$.
+\pf Let $\psi$ be the plane solution and $\psi_L$ the solution on $B_L$ (same field, open boundary). Compress $\psi$ onto $B_L$ and subtract $\psi_L$: the difference has zero initial data and is forced on the boundary lines of $B_L$ by the exterior wave on the four outer faces. An entrance from one face is a copy of the exterior wave on the line $\{\abs{x_i}=L+1\}$ into the corresponding boundary line of $B_L$ (a norm-one partial translation) with coupling norm at most $1$, and the exterior wave on a face has norm at most $s^{L+1}/(L+1)!$ by step $\langle1\rangle1$.
+\step{2}{2} Return to $B_R$.
+\pf Propagation inside $B_L$ from a boundary line back to $B_R$ has operator norm at most $(z-s)^{L-R}/(L-R)!$: this is the adjoint of the estimate of step $\langle1\rangle1$ from $B_R$ to the boundary line at distance $L-R$, for the evolution of $B_L$ (also for $L=R$). Corner contributions are added by the triangle inequality.
+\step{2}{3} The integral.
+\pf The difference on $B_R$ has norm at most
+\[
+ 4\int_0^z\frac{s^{L+1}(z-s)^{L-R}}{(L+1)!\,(L-R)!}\,\dd s=\frac{4z^{2L-R+2}}{(2L-R+2)!},
+\]
+since the convolution of $s^a/a!$ and $s^b/b!$ is $z^{a+b+1}/(a+b+1)!$ (equivalently, $L-R$ integrations by parts), here with $a=L+1$, $b=L-R$.
+\step{2}{4} From vectors to probabilities.
+\pf The evolved vectors $\psi$ and $\psi_L$ are unit vectors; by unitarity the escape from $B_R$ equals one minus the retention in $B_R$ in each of the two volumes, so the difference of the escapes equals the negative difference of the retentions, $\norm{\one_{B_R}\psi_L}^2-\norm{\one_{B_R}\psi}^2$, and this costs at most twice the norm of the difference of the projected vectors $\one_{B_R}(\psi_L-\psi)$. With step $\langle2\rangle3$ this is (1).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} The Gaussian average and the horizon.
+\pf The bound holds for every field sample, hence for the average of the absolute difference, hence for the difference of the averages. The right-hand side increases in $z$, so replacing $z$ by the horizon $T$ gives the bound uniformly on $0\le z\le T$.
+\step{1}{4} The radii.
+\pf Put $R=10$ so that $2L-R+2=2L-8$. For $T=4.7,6,7,8$ the rational numbers $8T^{2L-8}/(2L-8)!$ are compared with $1/1000$ for each integer $L\ge10$; the first $L$ at which the comparison holds is $14,15,17,18$, with the exact values of the table. Each is below $1/1000$, and every smaller integer $L\ge R$ fails the comparison (integer comparisons in the script of the remark \emph{Check}).
+\qedstep{1}
+\pf Steps $\langle1\rangle2$ and $\langle1\rangle3$ give (a); step $\langle1\rangle4$ gives (b).
+\end{proof}
+\begin{remark}
+\emph{Check.} REVIEW48 \S3.2: ``For $R=10$, the first sufficient $L\ge R$ under this inequality at $T=6,7,8$ is $15,17,18$. The exact charges there are respectively $102036672/108919435625$, $27368747340080916343/146972106824564736000000$ and $4611686018427387904/9086380738369043484375$. Each is below $1/1000$; the integer comparisons with every smaller allowed radius are in the independent script.'' The script is \texttt{theory/large\_t/review48\_scratch/exact.py} and its output \texttt{exact.out} (first line: \texttt{square 47/10 14 \dots} with the exact charge of the table at $4.7$ and the charge $1252453015827223091648143056289/800296713216000000000000000000000$ at the previous radius $13$, which exceeds $1/1000$). The charges at the previous radii printed in \texttt{exact.out} are $17006112/1414538125$ ($T=6$, $L=14$), $558545864083284007/226110933576253440000$ ($T=7$, $L=16$) and $288230376151711744/48076088562799171875$ ($T=8$, $L=17$). These are exact comparisons in rational arithmetic; decimals are display only. The inequality (1) itself is a proof, not a computation, and was audited by the referee step by step.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The bound depends on the detector radius $R$ through $2L-R+2$; ``it cannot be used as the error of the whole wave'' (REVIEW48 step 2): it compares the escape from $B_R$ only. It is a sufficient radius, not a necessary one, and it is a bound on the probability, not on the vector. The patch charge of \texttt{tt-certificate} (d) for a patch-only generator is this bound, added once. REPORT48 \S3.4 step 3 uses it at $L=14,15,18$ and $T=4.7,6,8$ ($\le0.001$, see \texttt{tt-ranks}).
+\end{remark}
+\begin{remark}
+\emph{Comparison.} The half-plane entrance of step $\langle1\rangle1$ is the argument of \texttt{ft-positivity} (a), proof step 1, and of \texttt{ft-costs} (c), rederived above for general starting support; neither of them is a premise. \texttt{ft-costs} (c) gives the probability bound $4\sqrt2\,T^{L+1}/(L+1)!$; with its rational upper prefactor $6$ the same test gives the sufficient radii $21,24,27$ at $T=6,7,8$ (and $18$ at $4.7$; REVIEW48, the script's \texttt{majorant}), against $15,17,18$ here. \texttt{mm-cutoffs} (a), (d) (from REVIEW46) uses a separate exponential estimate and gives $L=28$ at $T=7$ for charge $738\cdot10^{-6}$ (REVIEW48). No orbit enclosure is a premise. None of these comparisons determines a necessary radius. What is new here is the return leg to the detector and the improved sufficient radii at these horizons (REVIEW48).
+\end{remark}

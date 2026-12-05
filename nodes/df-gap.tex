@@ -1,0 +1,108 @@
+\nodehead{df-gap}{Positive gap law of a density wave, its zero atom and the tightness criterion}{accepted}{\nref{df-transfer}, \nref{p-pointwise}, \nref{cu-pointwise}, dictionary}
+\units{physical units, every $J,\sigma>0$: the gaps $\omega$ of $\mu_q$ are physical energy differences (not $\sigma$-units), times are physical, $t\in\R$, $\lambda>0$ is a physical clock rate. The letters $F$, $C$, $K$ are those of this node (the multiplier, collision probabilities, the atom); $F$ is not the dictionary's bridge-range law}
+\provenance{REPORT54 \S3.2 (statement, displays (3), (4), steps $\langle1\rangle1$ to $\langle1\rangle3$) and \S3.3 (statement, displays (6), (7), step $\langle1\rangle2$); summary item 2}{REVIEW54 verdict row 2 ``\textbf{CORRECT AFTER REPAIR}'' (``Specify the time average in the summary's squared-norm claim. The ordinary-time defect bounds, tightness criterion and every-mode clock limits in the body are correct''); \S2 steps 1 to 5 (step 3 is the construction of the gap law; step 5 gives the replacement wording used for (e)); \S7 statement 2}{none by computation: the gap law, the limits and the equivalences are proved analytically; the second-moment constant $4J^2\beta(q)$ is a bond count; no identity or constant was reproduced numerically}
+\begin{statement}
+\emph{Notation.} $F(q,t)=\sum_xe^{-\ii q\cdot x}p_t(x)$ and $\beta(q)=2-\cos q_1-\cos q_2$ are those of \nref{df-transfer}, $\dd m=\dd q/(2\pi)^2$ on $\mathbb T^2$. For $T,\lambda>0$ put $\bar F(q,T)=T^{-1}\int_0^TF(q,t)\,\dd t$ and $F^\lambda(q)=\lambda\int_0^\infty\ee^{-\lambda t}F(q,t)\,\dd t$; $\bar p_T(x)=T^{-1}\int_0^Tp_t(x)\,\dd t$ and $p^\lambda(x)=\lambda\int_0^\infty\ee^{-\lambda t}p_t(x)\,\dd t$ are the Ces\`aro and Abel averaged landing laws. $\Pi_{xo}$ is the plateau of the dictionary, which exists as the limit of $p_t(x)$ by \nref{p-pointwise}; put
+\[
+ M_\Pi=\sum_x\Pi_{xo},\qquad m_0=1-M_\Pi,\qquad\widehat\Pi(q)=\sum_xe^{-\ii q\cdot x}\Pi_{xo},\qquad C_\Pi=\sum_x\Pi_{xo}^2,
+\]
+and $C_t=\sum_xp_t(x)^2$, $C(p)=\sum_xp(x)^2$ for a law $p$, $C^\lambda=\lambda\int_0^\infty\ee^{-\lambda t}C_t\,\dd t$, $\bar C_T=T^{-1}\int_0^TC_t\,\dd t$. The family $(p_t)$ is \emph{asymptotically tight} if for every $\epsilon>0$ there is a finite $S\subset\Z^2$ with $\liminf_{t\to\infty}p_t(S)\ge1-\epsilon$.
+
+\textbf{(a) The positive gap law.} For every $J,\sigma>0$ and every $q\in\mathbb T^2$ there is a symmetric Borel probability measure $\mu_q$ on $\R$ (the \emph{gap law} of the wave $q$) with
+\begin{equation}
+ F(q,t)=\int_{\R}\cos(t\omega)\,\dd\mu_q(\omega)\quad(t\in\R),\qquad\int\omega^2\,\dd\mu_q(\omega)\le4J^2\beta(q). \tag{1}
+\end{equation}
+Put $K(q)=\mu_q(\{0\})$. The measure is constructed from the normalised trace of the phase operator, as in the proof, and uses no localisation property.
+
+\textbf{(b) Limits in time.} For every $q$, $\bar F(q,T)\to K(q)$ as $T\to\infty$ and $F^\lambda(q)\downarrow K(q)$ monotonically as $\lambda\downarrow0$. Moreover $K(0)=1$, $K=\widehat\Pi$ for $m$-almost every $q$, $\liminf_{t\to\infty}F(q,t)\le K(q)\le\limsup_{t\to\infty}F(q,t)$, and
+\begin{equation}
+ 0\le K(q)-\widehat\Pi(q)\le m_0\quad\text{for every }q. \tag{2}
+\end{equation}
+In particular any ordinary-time limit $\lim_{t\to\infty}F(q,t)$ at a specified $q$ equals $K(q)$.
+
+\textbf{(c) Cluster values.} For every $q$, without any tightness assumption,
+\begin{equation}
+ \widehat\Pi(q)-m_0\le\liminf_{t\to\infty}F(q,t)\le\limsup_{t\to\infty}F(q,t)\le\widehat\Pi(q)+m_0. \tag{3}
+\end{equation}
+
+\textbf{(d) The tightness criterion.} The following are equivalent: (i) $M_\Pi=1$; (ii) $(p_t)$ is asymptotically tight; (iii) $\sum_x\abs{p_t(x)-\Pi_{xo}}\to0$; (iv) $\sup_q\abs{F(q,t)-\widehat\Pi(q)}\to0$; (v) $\lim_{t\to\infty}F(q,t)$ exists for every $q\in\mathbb T^2$ and the resulting function is continuous at $q=0$. The same criterion holds for $K$: $K$ is continuous at $0$ if and only if $M_\Pi=1$. Also $M_\Pi=\lim_{r\downarrow0}m([-r,r]^2)^{-1}\int_{[-r,r]^2}K\,\dd m$, the limit of the averages of $K$ over the squares shrinking to $q=0$. By \nref{cu-pointwise} (c), $M_\Pi=\E\ip o{\Sp_{\rm pp}o}$, the expected spectral mass of $\delta_o$ in the pure point subspace.
+
+\textbf{(e) Collisions.} For every $J,\sigma>0$:
+\begin{equation}
+ \begin{gathered}C_\Pi\le\liminf_{t\to\infty}C_t\le\limsup_{t\to\infty}C_t\le C_\Pi+\frac{m_0^2}4,\\ C(p^\lambda)\to C_\Pi\ (\lambda\downarrow0),\qquad C(\bar p_T)\to C_\Pi\ (T\to\infty), \end{gathered}\tag{4}
+\end{equation}
+that is, \emph{the squared $\ell^2$ norm of the Ces\`aro- or Abel-time-averaged annealed landing law tends to $C_\Pi$ whether or not $M_\Pi=1$}; for the instantaneous annealed law (4) bounds its $\liminf$ and $\limsup$. The time means of the squared norm of the instantaneous law, $\bar C_T$ and $C^\lambda$, have the possibly different common limit
+\begin{equation}
+ \lim_{T\to\infty}\bar C_T=\lim_{\lambda\downarrow0}C^\lambda=\int_{\mathbb T^2}\sum_{\omega\in\R}\mu_q(\{\omega\})^2\,\dd m(q), \tag{5}
+\end{equation}
+which equals $C_\Pi$ if $M_\Pi=1$ (then $C_t\to C_\Pi$). Always $C^\lambda\ge C(p^\lambda)$ and $\bar C_T\ge C(\bar p_T)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Tightness, the mass defect and the cluster values: (c) and (d)(i) to (iv).
+\pf \step{2}{1} For every finite $S\subset\Z^2$, $\sum_{x\in S}\Pi_{xo}=\lim_tp_t(S)\le1$, hence $M_\Pi\le1$.
+\pf By \nref{p-pointwise}, $p_t(x)\to\Pi_{xo}$ for each $x$, so on a finite set the masses converge; $p_t(S)\le1$; let $S\uparrow\Z^2$ (Fatou).
+\step{2}{2} Inequality (3).
+\pf For finite $S$ and every $t$, $\bigl\lvert F(q,t)-\sum_{x\in S}e^{-\ii q\cdot x}p_t(x)\bigr\rvert\le1-p_t(S)$, since the remaining terms have modulus at most their total mass. Let $t\to\infty$: $p_t(S)\to\sum_S\Pi_{xo}$ and $\sum_Se^{-\ii q\cdot x}p_t(x)\to\sum_Se^{-\ii q\cdot x}\Pi_{xo}$, so the $\liminf$ and $\limsup$ of $F(q,t)$ lie within $1-\sum_S\Pi_{xo}$ of $\sum_Se^{-\ii q\cdot x}\Pi_{xo}$. Now let $S\uparrow\Z^2$; $\sum_S\to\widehat\Pi(q)$ and $1-\sum_S\Pi_{xo}\to m_0$. (In words: time goes to infinity before space is exhausted.)
+\step{2}{3} (i)$\Rightarrow$(iii).
+\pf Let $M_\Pi=1$ and $\epsilon>0$; choose a finite $S$ with $\sum_S\Pi_{xo}\ge1-\epsilon$. Then $\sum_x\abs{p_t(x)-\Pi_{xo}}\le\sum_S\abs{p_t-\Pi}+p_t(S^c)+\Pi(S^c)$, where $p_t(S^c)=1-p_t(S)\to1-\sum_S\Pi\le\epsilon$ and $\Pi(S^c)\le\epsilon$; the first term tends to zero. So the $\limsup$ is at most $2\epsilon$.
+\step{2}{4} (iii)$\Rightarrow$(iv) and (iv)$\Rightarrow$(i).
+\pf $\sup_q\abs{F(q,t)-\widehat\Pi(q)}\le\sum_x\abs{p_t(x)-\Pi_{xo}}$. If (iv) holds, evaluate at $q=0$: $F(0,t)=1$ and $\widehat\Pi(0)=M_\Pi$, so $M_\Pi=1$.
+\step{2}{5} (i)$\Leftrightarrow$(ii).
+\pf If $M_\Pi=1$ the finite set $S$ of step $\langle2\rangle3$ has $\liminf p_t(S)=\sum_S\Pi\ge1-\epsilon$. Conversely, if for every $\epsilon$ some finite $S$ has $\liminf p_t(S)\ge1-\epsilon$, then $\sum_S\Pi_{xo}=\lim p_t(S)\ge1-\epsilon$, so $M_\Pi\ge1-\epsilon$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{2} The gap law, (a).
+\pf \step{2}{1} The finite-square trace law.
+\pf On an open square $\Lambda\subset\Z^2$ with the Gaussian field restricted to $\Lambda$, let $H_\Lambda=-JA_\Lambda+\sigma\diag(v)$ (real symmetric, real eigenvectors $u_j$, eigenvalues $e_j$), $U_t=\ee^{-\ii tH_\Lambda}$ and let $\mathsf W_q=\diag(e^{\ii q\cdot x})$ be the phase operator on $\ell^2(\Lambda)$. Then $\abs\Lambda^{-1}\E\Tr(\mathsf W_q^*U_t\mathsf W_qU_t^*)=\abs\Lambda^{-1}\E\sum_{x,y}e^{-\ii q\cdot(x-y)}\abs{(U_t)_{xy}}^2$ is the spatial average of the launch-referenced Fourier transforms of the finite-square populations. In the energy basis it equals $\abs\Lambda^{-1}\E\sum_{j,k}\abs{(\mathsf W_q)_{jk}}^2e^{-\ii t(e_j-e_k)}$, the transform of the probability weights $\abs\Lambda^{-1}\E\abs{(\mathsf W_q)_{jk}}^2$ (total mass $\abs\Lambda^{-1}\E\Tr(\mathsf W_q^*\mathsf W_q)=1$) at the gaps $e_j-e_k$ (the sign of the gap is immaterial). The trace is real and even in $t$ because $U_t^{\mathsf T}=U_t$ and $U_{-t}=\overline{U_t}$; so symmetrising the gap measure ($\omega\mapsto-\omega$) gives a symmetric probability measure $\mu_\Lambda$ with $\int\cos(t\omega)\,\dd\mu_\Lambda=\abs\Lambda^{-1}\E\Tr(\mathsf W_q^*U_t\mathsf W_qU_t^*)$.
+\step{2}{2} Second moment, uniformly in $\Lambda$.
+\pf $\int\omega^2\dd\mu_\Lambda=\abs\Lambda^{-1}\E\norm{[H_\Lambda,\mathsf W_q]}_{\rm HS}^2$. The potential commutes with $\mathsf W_q$, so $[H_\Lambda,\mathsf W_q]=[-JA_\Lambda,\mathsf W_q]$ has entries only on directed bonds $(x,y)$, of modulus $J\abs{e^{\ii q\cdot x}-e^{\ii q\cdot y}}$, whose square is $J^2(2-2\cos q_i)$ for a bond in the direction $i$. A site has at most two directed bonds per axis, so the Hilbert--Schmidt norm squared per site is at most $J^2\bigl[2(2-2\cos q_1)+2(2-2\cos q_2)\bigr]=4J^2\beta(q)$.
+\step{2}{3} Coupling to the lattice and convergence of the transforms at fixed $t$.
+\pf Couple the field of $\Lambda$ to the lattice field by restriction. Fix $t$ and $k\in\N$. For a launch column $y$ at distance at least $k$ from the boundary of $\Lambda$ the bounded-hopping (Dyson) expansions of $\ee^{-\ii tH_\Lambda}e_y$ and $\ee^{-\ii tH}e_y$ agree through order $k-1$, so the two states differ in norm by at most $2\sum_{n\ge k}(4J\abs t)^n/n!$. The Fourier readout of the population of a unit vector tests it against a phase, which changes by at most twice the distance of the two unit vectors; so the Fourier error of such a column tends to zero as $k\to\infty$ uniformly in $q$ and in the field. The fraction of sites within distance $k$ of the boundary tends to zero as the square grows at fixed $k$. Hence the trace of step $\langle2\rangle1$ tends to $F(q,t)$ as $\Lambda\uparrow\Z^2$ through squares (translation invariance of the infinite-lattice law gives the same $F(q,t)$ for every interior column).
+\step{2}{4} Passage to the limit.
+\pf The moment bound of step $\langle2\rangle2$ is uniform in $\Lambda$, so the family $\mu_\Lambda$ is tight and every sequence of squares has a weakly convergent subsequence with symmetric probability limit $\mu$ and $\int\omega^2\dd\mu\le4J^2\beta(q)$ (lower semicontinuity). Since $\cos(t\,\cdot)$ is bounded and continuous, $\int\cos(t\omega)\,\dd\mu=F(q,t)$ for every $t$ by step $\langle2\rangle3$; a probability law is determined by its characteristic function, so every subsequential limit is the same measure, $\mu_q$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Time means, (b), and the remaining equivalences of (d).
+\pf \step{2}{1} The two means.
+\pf Integrating $\cos(t\omega)$ against the two clocks gives the kernels $\sinc(T\omega)$ (for $\bar F$) and $\lambda^2/(\lambda^2+\omega^2)$ (for $F^\lambda$). Both have modulus at most one and tend, as $T\to\infty$ and $\lambda\downarrow0$ respectively, to the indicator of $\{\omega=0\}$ at every $\omega$. By dominated convergence $\bar F(q,T)\to K(q)$ and $F^\lambda(q)\to K(q)$. The kernel $\lambda^2/(\lambda^2+\omega^2)$ is increasing in $\lambda$, so $F^\lambda(q)$ decreases as $\lambda\downarrow0$ and $K(q)=\inf_{\lambda>0}F^\lambda(q)$. $K(0)=1$ because $F(0,t)=1$ forces $\mu_0=\delta_0$.
+\step{2}{2} $K$ is upper semicontinuous, and $K=\widehat\Pi$ almost everywhere.
+\pf $F^\lambda(q)=\sum_xe^{-\ii q\cdot x}p^\lambda(x)$ with $p^\lambda$ summable, so each $F^\lambda$ is continuous and $K=\inf_\lambda F^\lambda$ is upper semicontinuous. For each $x$, $\int K(q)e^{\ii q\cdot x}\dd m=\lim_{\lambda\downarrow0}\int F^\lambda(q)e^{\ii q\cdot x}\dd m=\lim_{\lambda\downarrow0}p^\lambda(x)$ by dominated convergence under the torus integral ($\abs{F^\lambda}\le1$); and $p^\lambda(x)\to\Pi_{xo}$ because $p_t(x)\to\Pi_{xo}$ (\nref{p-pointwise}). So $K$ and the continuous function $\widehat\Pi$ have the same Fourier coefficients $\Pi_{xo}$; trigonometric polynomials are dense in the continuous functions, so $K=\widehat\Pi$ almost everywhere.
+\step{2}{3} $K\ge\widehat\Pi$ everywhere.
+\pf The set where $K=\widehat\Pi$ is dense. For any $q$ take $q_n\to q$ in that set: $\widehat\Pi(q)=\lim\widehat\Pi(q_n)=\lim K(q_n)\le K(q)$ by upper semicontinuity.
+\step{2}{4} $\liminf F\le K\le\limsup F$, and $K\le\widehat\Pi+m_0$.
+\pf A bounded function's two long-time means lie asymptotically between its ordinary $\liminf$ and $\limsup$, because a fixed initial interval has vanishing weight in either mean (discard it and then let its length tend to infinity). With step $\langle2\rangle1$ this gives $\liminf F\le K\le\limsup F$; with (3), $K\le\widehat\Pi+m_0$. With step $\langle2\rangle3$ this is (2). In particular an ordinary-time limit at $q$, being equal to both of its time means, equals $K(q)$.
+\step{2}{5} (iv)$\Rightarrow$(v) and (v)$\Rightarrow$(i).
+\pf If (iv) holds the limit exists at every $q$ and equals $\widehat\Pi$, which is continuous (absolutely summable coefficients). Conversely, if all ordinary limits exist they equal $K$ (step $\langle2\rangle4$), their value at $0$ is $1$ and they equal $\widehat\Pi$ on a set of full measure. If the limit function $\Phi=K$ is continuous at zero, take $q\to0$ through the full-measure set: $\Phi(q)=\widehat\Pi(q)\to\widehat\Pi(0)=M_\Pi$ and $\Phi(q)\to\Phi(0)=1$, so $M_\Pi=1$. The same argument applies to $K$ alone: if $K$ is continuous at $0$ then $M_\Pi=1$; if $M_\Pi=1$ then $m_0=0$ and (2) gives $K=\widehat\Pi$, continuous.
+\step{2}{6} The averages on shrinking squares, and $M_\Pi=\E\ip o{\Sp_{\rm pp}o}$.
+\pf $K=\widehat\Pi$ almost everywhere and $\widehat\Pi$ is continuous with $\widehat\Pi(0)=M_\Pi$, so the averages of $K$ over squares shrinking to $0$ tend to $M_\Pi$. The identification with the expected pure-point mass of $\delta_o$ is \nref{cu-pointwise} (c).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle6$; with step $\langle1\rangle1$ this proves (b), (c), (d).
+\step{1}{4} Collisions, (e).
+\pf \step{2}{1} The instantaneous bounds (4).
+\pf For finite $S$, $C_t\ge\sum_Sp_t(x)^2\to\sum_S\Pi_{xo}^2$; letting $S\uparrow\Z^2$, $\liminf C_t\ge C_\Pi$. For the upper bound take $S=B_n$ (a centred square; square-symmetric, with square-symmetric complement). The mass $a_t=1-p_t(B_n)$ outside it is carried by orbits of at least four sites, each of which contributes at most its squared mass divided by four to $C_t$, so the part of $C_t$ outside $B_n$ is at most $a_t^2/4$ (step $\langle1\rangle10$ of \nref{df-transfer}). Hence $\limsup C_t\le\sum_{B_n}\Pi_{xo}^2+(1-\sum_{B_n}\Pi_{xo})^2/4$, and $n\to\infty$ gives $C_\Pi+m_0^2/4$.
+\step{2}{2} Averaged laws.
+\pf $p^\lambda$ and $\bar p_T$ are summable with transforms $F^\lambda$ and $\bar F(\cdot,T)$, so by Parseval $C(p^\lambda)=\int(F^\lambda)^2\dd m$ and $C(\bar p_T)=\int\bar F(\cdot,T)^2\dd m$. By step $\langle1\rangle3$ the integrands are bounded by one and converge pointwise to $K^2$, which equals $\widehat\Pi^2$ almost everywhere, and $\int\widehat\Pi^2\dd m=C_\Pi$ by Parseval.
+\step{2}{3} The time means (5).
+\pf Since $\mu_q$ is symmetric, $F(q,t)^2=\int\!\!\int\cos(t\omega)\cos(t\omega')\dd\mu_q\dd\mu_q=\int\cos(t\omega)\,\dd(\mu_q*\mu_q)(\omega)$, with $\mu_q*\mu_q$ symmetric. Both clock kernels of step $\langle1\rangle3$, step $\langle2\rangle1$, select the zero atom of $\mu_q*\mu_q$, which is $\sum_{\omega}\mu_q(\{\omega\})\mu_q(\{-\omega\})=\sum_\omega\mu_q(\{\omega\})^2$ by symmetry. This is measurable in $q$ as the pointwise limit of the clock means of $F(q,\cdot)^2$. With $C_t=\int F(q,t)^2\dd m$ (\nref{df-transfer} (4)) and Fubini, the means $\bar C_T$ and $C^\lambda$ are the torus integrals of the clock means of $F^2$, which are bounded by one, so bounded convergence over the torus gives (5). Under $M_\Pi=1$, $\ell^1$ convergence (iii) gives $C_t\to C_\Pi$ directly (the square of the $\ell^2$ norm is continuous for $\ell^1$ limits of probability laws), so both limits of (5) equal $C_\Pi$.
+\step{2}{4} The Jensen inequalities.
+\pf $C^\lambda=\lambda\int\ee^{-\lambda t}\sum_xp_t(x)^2\dd t\ge\sum_x\bigl(\lambda\int\ee^{-\lambda t}p_t(x)\dd t\bigr)^2=C(p^\lambda)$ by convexity of the square, and likewise $\bar C_T\ge C(\bar p_T)$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The summary of the report states that ``the squared norm of the averaged landing law has a limit even if the limiting mass is deficient'' without naming the average. The referee requires the time average to be specified and gives the replacement wording used in (e) (REVIEW54 \S2 step 5): ``The squared $\ell^2$ norm of the Ces\`aro- or Abel-time-averaged annealed landing law tends to $C_\Pi=\sum_x\Pi_{xo}^2$, whether or not $M_\Pi=1$. For the instantaneous annealed law (6) bounds its $\liminf$ and $\limsup$. The time means of its squared norm have the possibly different common limit (7).'' (The display numbers are the report's; they are (4) and (5) here.) The upper bound $C_\Pi+m_0^2/4$ of (4) for the instantaneous law is the referee's ``Exhaustion proves the instantaneous bounds''.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The existence of an ordinary-time limit of $C_t$ when the mass is deficient ($M_\Pi<1$) is \emph{not proved here}; (4) only brackets it. (ii) Nothing here says that $M_\Pi=1$, or that $M_\Pi<1$, at any disorder: the criterion (d) and the examples of \texttt{df-existence} are independent of any claim about localisation at the benchmark. (iii) The Abel and Ces\`aro limits of $F(q,\cdot)$ exist at every $q$ and equal $K(q)$; the pointwise ordinary limit need not exist at every $q$ unless (d) holds. (iv) A weak limit of the finite-box laws has a zero atom that need not be the limit of the zero atoms of the finite-box laws (the referee); only the weak limit of the laws, tested against the bounded continuous Abel kernel at each positive $\lambda$, is used downstream (\texttt{df-floors}).
+\end{remark}
+\begin{remark}
+\emph{Not the signed local gap measure.} $\mu_q$ is a new object: a positive, symmetric probability law of \emph{physical} gaps, the limit of the normalised trace law of the phase operator $\mathsf W_q$ on finite squares, with $\mu_q$ depending on the wave number $q$ and carrying the whole observable $F(q,\cdot)$. It is distinct from the signed local gap measure $\mathcal D_{xo}$ of \texttt{p-gap-measure} (a signed measure in $\sigma$-units for the pair of sites $x,o$, with the atom $\Pi_{xo}$ at zero and an $L^1$ density $\psi_{xo}$ elsewhere, of total variation at most one \emph{per site}). The referee (\S2 step 1): ``A variation bound of one \emph{per site} cannot be summed over infinitely many sites. In particular these nodes alone supply neither a density off zero nor positivity for the wave gap measure.'' The only inputs from \texttt{p-gap-measure}, through \texttt{p-pointwise}, and from \texttt{cu-pointwise} are the sitewise limits $p_t(x)\to\Pi_{xo}$ for every $J,\sigma>0$ and the identification of $M_\Pi$ with the expected pure-point mass.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report does not define $\widehat\Pi$; the node takes $\widehat\Pi(q)=\sum_xe^{-\ii q\cdot x}\Pi_{xo}$, the transform of the plateau with the sign convention of $F$ (the transcriber's reading; since $\Pi_{xo}$ is invariant under the symmetries of the square it is real). (ii) The report speaks of ``asymptotic tightness of $p_t$'' without a formula; the node takes the definition stated in the Notation, which is what steps $\langle2\rangle3$ and $\langle2\rangle5$ of step $\langle1\rangle1$ use (the transcriber's reading). (iii) The time $t$ in (1) ranges over $\R$ because $F(q,\cdot)$ is even.
+\end{remark}
+\begin{remark}
+\emph{Check.} Nothing in this node was computed. The second moment $4J^2\beta(q)$ is a bond count (step $\langle1\rangle2$, $\langle2\rangle2$) and the examples that show the criterion cannot be weakened are in \texttt{df-existence}.
+\end{remark}

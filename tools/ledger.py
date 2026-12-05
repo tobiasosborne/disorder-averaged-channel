@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble paper/LEDGER.md from the parts paper/ledger/{A,B,C1,C,D,E,F,G,H,I}.md and the owner's
+"""Assemble paper/LEDGER.md from the parts paper/ledger/{A,B,C1,C,D,E,F,G,H,I,J,K,L}.md and the owner's
 corrections paper/ledger/corrections.md.
 
   tools/ledger.py          write paper/LEDGER.md and print the counts
@@ -23,6 +23,10 @@ PARTS = [  # (file, title, first heading taken, heading at which to stop)
     ("G", "Part G: sentences of paper.tex added or changed since the first edition", None, "## Not supported"),
     ("H", "Part H: open.tex, sources.tex, audit-note.tex, related.tex: sentences added or changed since the first edition", None, "## Not supported"),
     ("I", "Part I: the summary as it stands (summary/summary.tex); supersedes part D", None, "## Not supported"),
+    # fourth campaign, written on 5 December 2026 against the prose as it stands
+    ("J", "Part J: the fourth campaign, the first nine headlines (campaign4.tex)", None, "## Not supported"),
+    ("K", "Part K: the fourth campaign, the next six headlines (campaign4.tex)", None, "## Not supported"),
+    ("L", "Part L: the fourth campaign, the last headlines (campaign4.tex); sentences of paper.tex, open.tex, sources.tex and summary.tex added on 5 December 2026", None, "## Not supported"),
 ]
 NCOL = 7
 

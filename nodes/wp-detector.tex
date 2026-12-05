@@ -1,0 +1,51 @@
+\nodehead{wp-detector}{Lipschitz detectors, divided-gap commutator bound, resonant-pair mark}{accepted}{dictionary}
+\units{physical units; $H=-JA+\sigma\diag(v)$ with arbitrary real potentials in (a) to (d); $\varkappa$ is the complex hopping of an isolated two-state system (not the reserved $\kappa(\tau)$), $\omega$ half its gap, $\delta$ its centred detuning}
+\provenance{REPORT55 \S3.3 (statement, display (6), steps $\langle1\rangle1$, $\langle1\rangle2$), summary item 2 (last part)}{REVIEW55 \S2 step 7; verdict row 2 (the detector inequalities and the pair mark: ``The packet kernel, compact-detector plateau and detector inequalities hold''); \S8 table row 4 (``Self-contained'')}{identities and inequalities only; the smooth-detector gradient bound is the elementary maximisation stated in step $\langle1\rangle5$; no sampling}
+\begin{statement}
+\emph{Setting.} $\Z^2$, $H=-JA+V$ with $V=\diag(V_x)$ \emph{any} real potential (for the disorder $V=\sigma\diag(v)$), $U_t=\ee^{-\ii tH}$. For a bounded real function $f$ on $\Z^2$ let $D_f$ be multiplication by $f$ and
+\[
+ \Lip_1(f)=L_f=\sup_{\abs{x-y}_1=1}\abs{f(x)-f(y)}
+\]
+(the supremum over nearest-neighbour pairs, equivalently the Lipschitz constant for the graph distance $\abs{x-y}_1$). For a unit launch $\psi$ and the disorder average put $S_{\psi,f}(t)=\E\ip{U_t\psi}{D_fU_t\psi}$.
+
+\textbf{(a) Time Lipschitz bound.} For every real potential, every unit $\psi\in\ell^2$ and all real $s,t$: $\abs{\ip{U_t\psi}{D_fU_t\psi}-\ip{U_s\psi}{D_fU_s\psi}}\le4JL_f\abs{t-s}$; hence for every average over potentials, in particular
+\[
+ \abs{S_{\psi,f}(t)-S_{\psi,f}(s)}\le4J\,L_f\,\abs{t-s},\qquad
+ \abs{f(a)-f(b)}\le L_f\,\abs{a-b}_1 . \tag{1}
+\]
+\textbf{(b) Coupling and strip.} If $\mu,\nu$ are probability laws on $\Z^2$ and $\pi$ is a coupling of them with $\E_\pi\abs{X-Y}_1<\infty$, then $\bigl\lvert\sum_xf(x)(\mu(x)-\nu(x))\bigr\rvert\le L_f\,\E_\pi\abs{X-Y}_1$. If two detectors $f,f'$ with values in $[0,1]$ agree outside a set $\Sigma$ (a boundary strip), then $\abs{\sum_x(f-f')\mu}\le\mu(\Sigma)$.
+
+\textbf{(c) Divided-gap lattice commutator bound.} For normalised eigenvectors $u_i,u_j$ of $H$ with energies $E_i\ne E_j$: $\abs{\ip{u_i}{D_fu_j}}\le4JL_f/\abs{E_i-E_j}$.
+
+\textbf{(d) The smooth detector.} For $f(x)=1-\ee^{-\abs x_2^2/100}$, $\abs x_2$ the Euclidean norm, $L_f\le\sqrt{2/\ee}/10<0.086$; moreover $f(x)=\int_0^\infty\one\{\abs x_2>r\}\,\frac{2r}{100}\ee^{-r^2/100}\,\dd r$, an average of sharp circular cuts of radius $r$ with density $(2r/100)\ee^{-r^2/100}$.
+
+\textbf{(e) The resonant-pair mark.} Consider an exact two-state Hamiltonian on the span of two sites $a,b$ with centred diagonal $\pm\delta$ (diagonal difference $2\delta$, $\delta$ real), hopping of modulus $\abs\varkappa$, so that the energies are $\pm\omega$ with $\omega=\sqrt{\delta^2+\abs\varkappa^2}>0$ (gap $2\omega$), and the detector $D=\diag(f(a),f(b))$ diagonal in the site basis. Let $\lvert\pm\rangle$ be the energy eigenvectors and $D_{+-}=\ip+{D-}$. Then
+\[
+ \abs{D_{+-}}=\abs{f(a)-f(b)}\,\frac{\abs\varkappa}{2\omega}. \tag{2}
+\]
+For a launch with components $c_\pm=\ip\pm{\psi}$ in the two energy states the time-dependent part of $\ip{U_t\psi}{DU_t\psi}$ is a sinusoid of angular frequency $2\omega$ and amplitude $2\abs{c_+c_-}\abs{D_{+-}}$. For the launch at $a$ the signal equals $f(a)+(f(b)-f(a))\abs\varkappa^2\sin^2(\omega t)/\omega^2$. If normalised states $u_\pm$ are within $\eta_\pm$ in norm of the ideal doublet built on $\delta_a,\delta_b$, replacing the ideal matrix element $D_{+-}$ by $\ip{u_+}{Du_-}$ costs at most $\norm f_\infty(\eta_++\eta_-)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The commutator of $D_f$ with $H$ is the hopping commutator, with row and column absolute sums at most $4JL_f$.
+\pf $D_f$ preserves the domain of the multiplication operator $V$ (and so the domain of $H$), and commutes with $V$. Hence $[H,D_f]=-J[A,D_f]$, whose matrix entries are $-J(f(y)-f(x))$ for $x\sim y$ and zero otherwise. Each row and each column has at most four nonzero entries, each of modulus at most $JL_f$, so the row and column absolute sums are at most $4JL_f$.
+\step{1}{2} The operator norm of $[H,D_f]$ is at most $4JL_f$.
+\pf By the Schur test (Cauchy--Schwarz with the row and column sum bounds of step $\langle1\rangle1$).
+\step{1}{3} Part (a), first inequality of (1).
+\pf For $\psi$ in the domain, $\frac{\dd}{\dd t}\ip{U_t\psi}{D_fU_t\psi}=\ip{U_t\psi}{\ii[H,D_f]U_t\psi}$, of modulus at most $4JL_f$ by step $\langle1\rangle2$ and $\norm{U_t\psi}=1$; integrate. For a general unit vector approximate in norm: both sides of the inequality are continuous in $\psi$ uniformly in $t$ since $\norm{D_f}<\infty$. Averaging over the potential gives the statement for $S_{\psi,f}$.
+\step{1}{4} Parts (c), (b) and the second inequality of (1).
+\pf (c): take the matrix element of $[H,D_f]$ between the eigenvectors: $\ip{u_i}{[H,D_f]u_j}=(E_i-E_j)\ip{u_i}{D_fu_j}$ and the left side has modulus at most $4JL_f$ by step $\langle1\rangle2$. Second inequality of (1): sum the bond differences along a shortest lattice path from $a$ to $b$, of $\abs{a-b}_1$ bonds. (b): multiply the pointwise inequality by the coupling $\pi(x,y)$ and sum, $\sum_{x,y}\pi(x,y)(f(x)-f(y))=\sum_xf(x)(\mu(x)-\nu(x))$ (both sums converge absolutely when the right side is finite and $f$ is bounded). For the strip, $\abs{f-f'}\le\one_\Sigma$ since both take values in $[0,1]$ and agree off $\Sigma$.
+\step{1}{5} Part (d).
+\pf For $F(r)=1-\ee^{-r^2/100}$ the extension $x\mapsto F(\abs x_2)$ to $\R^2$ has gradient norm $F'(r)=2r\ee^{-r^2/100}/100$, maximised at $r^2=50$ with value $\sqrt{2/\ee}/10<0.086$; a nearest-neighbour step has Euclidean length one, so $L_f\le\sup\abs{\nabla F}$. The representation follows by integrating the density $(2r/100)\ee^{-r^2/100}$ over $0\le r<\abs x_2$. The smooth detector therefore samples different radii, and a different geometry, than a square.
+\step{1}{6} Part (e): the matrix element (2).
+\pf Remove the mean energy and change the phase of $b$ so that the hopping is the real number $\abs\varkappa$. The resulting traceless matrix $H_{\mathrm{pair}}=\begin{psmallmatrix}\delta&\varkappa\\\overline\varkappa&-\delta\end{psmallmatrix}$ squares to $\omega^2I$, so the projections on the energy eigenvectors are $(I\pm H_{\mathrm{pair}}/\omega)/2$, and $\abs{\ip{+}{a}\ip{a}{-}}=\sqrt{(1+\delta/\omega)(1-\delta/\omega)}/2=\abs\varkappa/(2\omega)$. Write $D=f(b)I+(f(a)-f(b))\lvert a\rangle\langle a\rvert$; the first term is diagonal in the energy basis, so $\abs{D_{+-}}=\abs{f(a)-f(b)}\abs{\ip+a\ip a-}=\abs{f(a)-f(b)}\abs\varkappa/(2\omega)$.
+\step{1}{7} Part (e): oscillation, the launch at $a$ and the perturbation.
+\pf With $\ip{U_t\psi}{DU_t\psi}=\sum_{\epsilon,\epsilon'=\pm}\overline{c_\epsilon}c_{\epsilon'}D_{\epsilon\epsilon'}\ee^{\ii(E_\epsilon-E_{\epsilon'})t}$, the off-diagonal terms are $2\operatorname{Re}(\overline{c_+}c_-D_{+-}\ee^{2\ii\omega t})$, a sinusoid of angular frequency $2\omega$ and amplitude $2\abs{c_+c_-}\abs{D_{+-}}$. For the launch $\delta_a$, direct exponentiation gives the transfer probability to $b$ equal to $\abs\varkappa^2\sin^2(\omega t)/\omega^2$ and the signal is $f(a)(1-P)+f(b)P=f(a)+(f(b)-f(a))P$. If $u_\pm$ are within $\eta_\pm$ of the ideal doublet, adding and subtracting one inner product at a time gives $\abs{\ip{u_+}{Du_-}-D_{+-}}\le\norm D(\eta_++\eta_-)\le\norm f_\infty(\eta_++\eta_-)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a); step $\langle1\rangle4$ gives (b), (c) and the second inequality of (1); step $\langle1\rangle5$ gives (d); steps $\langle1\rangle6$ and $\langle1\rangle7$ give (e).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The pair formula is an algebraic check of the mark. At zero detuning the mark $\abs{f(a)-f(b)}/2$ is half the payoff difference; the sketch's formula is this zero-detuning value. Nothing follows about the density or the dominance of such pairs at $\sigma/J=2.309$ or in any disordered system (REVIEW55 \S2 step 7: ``the two-level calculation proves no population of such pairs on the plane''). Separation of two sites alone does not force a mark: a long pair with very different detector responses can contribute an order-one mark even for small $L_f$; a long pair with equal responses has zero mark. Adding a common energy places the pair in any desired energy interval and leaves its gap and mark unchanged. The inequality (c) is an operator bound between eigenvectors of $H$ and says nothing about the number of resonant pairs.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes $\kappa$ for the hopping of the pair and $L_f$ for the bond Lipschitz constant; the node writes $\varkappa$ and keeps $L_f=\Lip_1(f)$ (see the rename table). (ii) ``Exact two-state Hamiltonian'' is read as the restriction of the clean two-site problem to $\operatorname{span}\{\delta_a,\delta_b\}$ in which the two sites are isolated from all others, as in the referee's ``isolated two-level system''; with this reading the statement (e) is a statement about the $2\times2$ matrices only. (iii) Part (b) is the report's ``The second inequality also bounds detector approximation by the mean displacement under any coupling of two landing laws''; the transcriber states it with the hypothesis that the right side is finite, as the report's proof does. None of these readings strengthens the statement.
+\end{remark}

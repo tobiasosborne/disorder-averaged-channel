@@ -1,0 +1,100 @@
+\nodehead{df-floors}{Positive floors at every time for return, collision and density waves}{accepted}{\nref{df-transfer}, \nref{df-gap}, \nref{z-retention}, \nref{z-table}, \nref{fm-return}, \nref{p-pointwise}}
+\units{the benchmark $\sigma/J=2309/1000$, so $h=J/\sigma=1000/2309$, for parts (a), (b), (d); part (c) holds for every $J,\sigma>0$. The proof of the majority bound works in $\sigma$-units (energies divided by $\sigma$, as in \nref{z-retention}) on finite open squares; the statements are unit-free (time $t\in\R$ arbitrary). In the formulas of (c) with $J=1$ the rate is $\lambda/J$. The letters $F,K,C$ are those of \nref{df-transfer}, \nref{df-gap}}
+\provenance{REPORT54 \S3.5 (statement, display (9); steps $\langle1\rangle2$ to $\langle1\rangle6$, display (9a)); summary item 4}{REVIEW54 verdict row 4 ``\textbf{CORRECT}'' (``The instantaneous return and collision floors, the universal clock-atom floor and the checkerboard upper bound all hold at the benchmark. The quoted return plateau interval was already in the record''); \S4 items 1 to 5; \S7 statement 4; \S8 (first paragraph, the sentence on what the floors do not establish; and the rate-$0.1J$ remark)}{exact rational and integer comparisons of \texttt{scratch54/constants.py} (the $\mathcal Q$ comparison to the twelfth power, $\rho(7.02)>7.9\cdot10^{-12}$ by the exponential series through $100$ plus a geometric tail of ratio $7.02^2/204$), reproduced by the referee: $\eta=7.4009884807\ldots10^{-16}$, collision floor $6.9681546120\ldots10^{-12}$, $C_\Pi$ lower bound $1.3557148812\ldots10^{-10}$, checkerboard bound $0.6571156370\ldots$ (see the remark \emph{Check})}
+\begin{statement}
+\emph{Notation.} $F(q,t)$, $F^\lambda(q)$, $K(q)$, $\widehat\Pi(q)$, $r_t=p_t(o)$, $C_t$, $C_\Pi$ are those of \nref{df-transfer} and \nref{df-gap}; $\beta_i=1-\cos q_i$, and
+\[
+ m_2(q)=4J^2(\beta_1+\beta_2),\qquad m_4^+(q)=24J^4(\beta_1^2+\beta_2^2)+96J^4\beta_1\beta_2+2\sigma^2m_2(q).
+\]
+
+\textbf{(a) Instantaneous floors.} At the benchmark, for every $t\in\R$,
+\begin{equation}
+ r_t>7\cdot10^{-16},\qquad C_t>6.968\cdot10^{-12}. \tag{1}
+\end{equation}
+
+\textbf{(b) Clock floors for every density wave.} At the benchmark, for every $q\in\mathbb T^2$ (the checkerboard $(\pi,\pi)$ included) and every $\lambda>0$,
+\[
+ \begin{gathered}F^\lambda(q)\ge K(q)>7\cdot10^{-16},\qquad\bar F(q,T)\to K(q)\ (T\to\infty),\\ F(q,t)\ge2K(q)-1\ \text{ for every }t ,\end{gathered}
+\]
+and $\widehat\Pi(q)>7\cdot10^{-16}$ for every $q$. The Ces\`aro \emph{limit} is bounded; no finite Ces\`aro window is bounded by this argument.
+
+\textbf{(c) Second and fourth gap moments.} For every $J,\sigma>0$, every $q\ne0$ and every $\lambda>0$,
+\begin{equation}
+ \begin{gathered}F^\lambda(q)\le1-\frac{m_2(q)^2}{\lambda^2m_2(q)+m_4^+(q)},\qquad K(q)\le1-\frac{m_2(q)^2}{m_4^+(q)},\\ F(q,t)\le1-\frac{t^2m_2(q)}2+\frac{t^4m_4^+(q)}{24} .\end{gathered} \tag{2}
+\end{equation}
+At the benchmark ($J=1$) the checkerboard atom satisfies $K(\pi,\pi)<0.657116$, and $F^\lambda(\pi,\pi)\le1-16/\bigl[(\lambda/J)^2+36+2(2.309)^2\bigr]$.
+
+\textbf{(d) Collision plateau bounds (corollaries).} At the benchmark, with $\Pi_{oo}\in[0.000011643517,\ 0.43920983]$ (\nref{z-table}) and $\Pi_{oo}\le0.434563$ (\nref{fm-return}): $C_\Pi\ge\Pi_{oo}^2>1.355\cdot10^{-10}$, and
+\[
+ 1.355\cdot10^{-10}<C_\Pi\le\liminf_{t\to\infty}C_t,\qquad\limsup_{t\to\infty}C_t\le0.271550,\ \text{and in fact}\le0.268775 ,
+\]
+the common limit (5) of \nref{df-gap} of the Abel and Ces\`aro means of $C_t$ lies in $[C_\Pi,\,0.268775]$, and $\lim_{\lambda\downarrow0}C(p^\lambda)=\lim_{T\to\infty}C(\bar p_T)=C_\Pi>1.355\cdot10^{-10}$.
+
+\textbf{(e) What the floors do not give.} These floors do not establish tightness ($M_\Pi=1$), a macroscopic retained fraction, a positive instantaneous checkerboard contrast, or the long-time fate of a single generic wave.
+\end{statement}
+\begin{proof}
+\step{1}{1} The cavity data and the root spectral weight.
+\pf Work in $\sigma$-units on a finite open square, $\widetilde H=\diag(v)-hA$, with the root $o$ any site of it. Let $\widetilde H^o$ be $\widetilde H$ with the site $o$ deleted, $u=h\mathbf 1_{x\sim o}$, $\mathbf q_E=(\widetilde H^o-E)^{-1}u$, $\Sigma_o=\ip u{\mathbf q_E}$, $\zeta(E)=E+\Sigma_o$ and $a_E=1/(1+\norm{\mathbf q_E}^2)$. By \nref{z-retention} (a), away from the finitely many cavity poles an eigenvalue at energy $E$ occurs for the root potential $v_o=\zeta(E)$, with normalised eigenvector $(1,\mathbf q_E)/\sqrt{1+\norm{\mathbf q_E}^2}$ (root weight $a_E$) and $\dd\zeta/\dd E=1+\norm{\mathbf q_E}^2=1/a_E$. A field has at most one eigenvector whose root weight exceeds $\tfrac12$ (the root weights of orthonormal eigenvectors sum to at most one).
+\step{1}{2} The fractional moment of the cavity vector at the energies $E\in I=[6.1,6.25]$.
+\pf \step{2}{1} The certified row.
+\pf Take the checked lower ratio row $(e,s,\chi)=(6.1,\,11/12,\,3.759)$ among the $84$ rows of \nref{z-retention} (f) (recorded in \texttt{scratch14/bands14.json}; written $(122/20,11/12,3.759)$ by the referee). Its role is solely $\chi\le\chi_s(e)$ of \texttt{h-bands}. Put $\mathcal Q=4h^s/\chi$; at $h=1000/2309$ one has $\mathcal Q<0.4942$.
+\step{2}{2} The killed walk sum.
+\pf By step $\langle1\rangle5$ of the proof of \nref{z-retention}, for every $E\ge6.1$ conditioning the cavity equation on one site gives for $\E\abs{(\mathbf q_E)_x}^s$ an $s$-power source $\mathcal Q/4$ on the neighbours of $o$ and a coefficient $\mathcal Q/4$ per remaining bond; iteration at positive height and then Fatou at zero height bound $\E\norm{\mathbf q_E}^s$ (the $s$-power of a Euclidean norm is at most the sum of the entrywise $s$-powers) by the total weight of the nontrivial walks from the root that do not return to it. Enlarging the finite square to the full plane only adds walks, and a root near a boundary has fewer. Splitting an unrestricted walk at its last visit to $o$ gives (all walks) $=$ (closed walks, weight $D_0=\sum_{j\ge0}\binom{2j}j^2(\mathcal Q/4)^{2j}$) $\times$ (walks that never return); the total weight of all walks is $1/(1-\mathcal Q)$; so the walks that never return, with the empty path removed, have weight $1/[(1-\mathcal Q)D_0]-1$. This is increasing in $\mathcal Q$ (a positive series), so for $\mathcal Q<0.4942$ it is at most its value at $0.4942$, and replacing $D_0$ by its first five terms $j=0,\dots,4$ gives
+\[
+ \E\norm{\mathbf q_E}^s\ \le\ \frac1{(1-\mathcal Q)\sum_{j=0}^4\binom{2j}j^2(\mathcal Q/4)^{2j}}-1\Big|_{\mathcal Q=0.4942}\ <\ 0.846 .
+\]
+\step{2}{3} Markov.
+\pf For $r=0.88<1$ and $0<s<1$, $\Prob(\norm{\mathbf q_E}\le r)\ge1-0.846/r^s\ge1-0.846/r>0$ for every $E\in I$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The expected number of majority eigenstates.
+\pf On the good set $\{\norm{\mathbf q_E}\le r\}$, $\abs\zeta\le6.25+2hr<7.02$ (since $u$ has at most four nonzero entries, each equal to $h$, $\norm u\le2h$ and $\abs{\ip u{\mathbf q_E}}\le2hr$), $a_E\ge1/(1+r^2)>\tfrac12$. For a fixed cavity field integrate, branch by branch, the indicator of the good set times the root weight $a_E$ against the Gaussian density $\rho$ of $v_o$ under $v_o=\zeta(E)$, $\dd v_o=\dd\zeta=a_E^{-1}\dd E$: the Jacobian cancels and
+\[
+ \E_{v_o}\sum_{E_j\in I\ \mathrm{good}}a_{E_j}=\int_{I\cap\mathrm{good}}\rho(\zeta(E))\,\dd E\ \ge\ \rho(7.02)\,\abs{I\cap\mathrm{good}}.
+\]
+Average over the cavity field and use Step $\langle1\rangle2$: $\abs I=0.15$ and $\E\abs{I\cap\mathrm{good}}\ge0.15(1-0.846/r)$, so $\E\sum_{\mathrm{good}}a_{E_j}\ge0.15\,\rho(7.02)(1-0.846/r)$. By the uniqueness of a strict majority (step $\langle1\rangle1$), $\sum_{\mathrm{good}}a_{E_j}\le\mathbf 1\{\text{the field has a good eigenstate}\}$ (root-invisible eigenstates have zero weight, the cavity poles have zero energy length). Hence the probability $P_{\rm g}$ that the root has a good (majority) eigenstate satisfies, for every root site of every finite open square,
+\[
+ P_{\rm g}\ \ge\ 0.15\,\rho(7.02)(1-0.846/0.88)\ \ge\ 0.15\,(7.9\cdot10^{-12})(1-0.846/0.88),
+\]
+where $\rho(7.02)>7.9\cdot10^{-12}$ is a rational comparison (exponential series).
+\step{1}{4} Part (a), return.
+\pf On the good event the root spectral measure of the eigenstate gives, for every $t$ simultaneously, $\abs{\ip o{U_to}}=\bigl\lvert\sum_j\abs{u_j(o)}^2e^{-\ii tE_j}\bigr\rvert\ge a_E-(1-a_E)=2a_E-1\ge(1-r^2)/(1+r^2)$ (reverse triangle inequality). So on a finite square $\E\abs{\ip o{U_to}}^2\ge P_{\rm g}\bigl[(1-r^2)/(1+r^2)\bigr]^2\ge\eta$ for every $t$, where
+\[
+ \eta=0.15\,(7.9\cdot10^{-12})(1-0.846/0.88)\Bigl[\frac{1-0.88^2}{1+0.88^2}\Bigr]^2=7.4009884807\ldots\cdot10^{-16}>7\cdot10^{-16}.
+\]
+At each fixed $t$ the finite-square amplitudes converge to those of the lattice by the bounded-hopping expansion (the argument of step $\langle2\rangle3$ of step $\langle1\rangle2$ of \nref{df-gap}), which preserves the bound; so $r_t\ge\eta>7\cdot10^{-16}$ for every $t$ (the same constant for all $t$, after averaging over the disorder).
+\step{1}{5} Part (a), collision.
+\pf By \nref{z-table} the all-time ceiling of the escape from $B_{10}$ is $0.999944565749$, so the averaged mass in the radius-$10$ square is $p_t(B_{10})\ge1-0.999944565749=0.000055434251$ at every $t$. By \nref{df-transfer} (e), $C_t\ge p_t(B_{10})^2/441\ge(0.000055434251)^2/441=6.9681546120\ldots\cdot10^{-12}>6.968\cdot10^{-12}$.
+\step{1}{6} Part (b).
+\pf Use the finite-square trace law of step $\langle1\rangle2$ of \nref{df-gap}, $\mu_\Lambda$, with the phase operator $\mathsf W_q$. For a root $x\in\Lambda$ on its good event with eigenvector $u$, $\abs{\ip u{\mathsf W_qu}}=\bigl\lvert\sum_ye^{\ii q\cdot y}\abs{u(y)}^2\bigr\rvert\ge2\abs{u(x)}^2-1\ge2a_E-1\ge(1-r^2)/(1+r^2)$ for every $q$ (reverse triangle inequality on the site masses of $u$). Two distinct roots cannot be the majority sites of the same normalised eigenstate, so distinct good roots assign distinct eigenstates; the zero-gap weight of $\mu_\Lambda$ is at least $\abs\Lambda^{-1}\E\sum_{x\in\Lambda}\mathbf 1_{\rm good}(x)\bigl[(1-r^2)/(1+r^2)\bigr]^2\ge\eta$ by step $\langle1\rangle3$ at every root, including those near the boundary, independently of $\Lambda$ and $q$. The kernel $\lambda^2/(\lambda^2+\omega^2)$ is nonnegative and equals one at $\omega=0$, so $\int\lambda^2/(\lambda^2+\omega^2)\,\dd\mu_\Lambda\ge\eta$ for every $\lambda>0$. This kernel is bounded and continuous, so it passes to the weak limit $\mu_q$ of \nref{df-gap} (a): $F^\lambda(q)\ge\eta$ for every $\lambda>0$ and every $q$. Letting $\lambda\downarrow0$, $K(q)\ge\eta>7\cdot10^{-16}$; also $F^\lambda\ge K$ and $\bar F(\cdot,T)\to K$ by \nref{df-gap} (b). Since $F(q,t)=\int\cos(t\omega)\dd\mu_q\ge\mu_q(\{0\})-(1-\mu_q(\{0\}))$, $F(q,t)\ge2K(q)-1$. Finally $K=\widehat\Pi$ almost everywhere (\nref{df-gap} (b)) and $\widehat\Pi$ is continuous, so $\widehat\Pi\ge\eta$ everywhere.
+\step{1}{7} Part (c): the two moments of $\mu_q$.
+\pf \step{2}{1} Finite-square moments.
+\pf For a finite open square, $\int\omega^2\dd\mu_\Lambda=\abs\Lambda^{-1}\E\norm{[H,\mathsf W_q]}^2_{\rm HS}$ (step $\langle1\rangle2$ of \nref{df-gap}) and $\int\omega^4\dd\mu_\Lambda=\abs\Lambda^{-1}\E\norm{[H,[H,\mathsf W_q]]}^2_{\rm HS}$, because $[H,[H,\mathsf W_q]]_{jk}=(e_j-e_k)^2(\mathsf W_q)_{jk}$ in an energy basis. Write $H=T+V$ with $T=-JA$ and $V=\sigma\diag(v)$. Then $[H,\mathsf W_q]=[T,\mathsf W_q]$ has entries on bonds only, and $[H,[H,\mathsf W_q]]=[T,[T,\mathsf W_q]]+[V,[T,\mathsf W_q]]$. The cross term of the squared Hilbert--Schmidt norm vanishes in expectation by centering of $V$, and each bond entry of $[V,[T,\mathsf W_q]]$ carries the multiplier $V_x-V_y$ of variance $2\sigma^2$. So $\E\norm{[H,[H,\mathsf W_q]]}^2_{\rm HS}=\norm{[T,[T,\mathsf W_q]]}^2_{\rm HS}+2\sigma^2\norm{[T,\mathsf W_q]}^2_{\rm HS}$.
+\step{2}{2} The free term.
+\pf $[T,[T,\mathsf W_q]]$ has range at most two, so the boundary terms divided by the volume vanish and interior columns give the same squared norm per site. By Fourier transformation of the free hopping, the normalised free squared norm is the fourth moment of the clean energy difference across $q$, which in terms of independent uniform momenta $\kappa_1,\kappa_2$ is distributed as $4J(\sin(q_1/2)\sin\kappa_1+\sin(q_2/2)\sin\kappa_2)$. With $\E\sin^2\kappa=\tfrac12$, $\E\sin^4\kappa=\tfrac38$ and $\sin^2(q_i/2)=\beta_i/2$ its second moment is $4J^2(\beta_1+\beta_2)=m_2$ and its fourth moment is $24J^4(\beta_1^2+\beta_2^2)+96J^4\beta_1\beta_2$. The finite-square second moments tend to $m_2$ by the bond count; the uniform fourth-moment bound makes the second moments uniformly integrable, so the weak limit $\mu_q$ has $\int\omega^2\dd\mu_q=m_2(q)$, and by lower semicontinuity $\int\omega^4\dd\mu_q\le m_4^+(q)$.
+\step{2}{3} The inequalities (2).
+\pf Let $X=\omega^2$ under $\mu_q$, $q\ne0$ so $m_2>0$. Cauchy--Schwarz applied to $\sqrt{X/(\lambda^2+X)}$ and $\sqrt{X(\lambda^2+X)}$ gives $(\E X)^2\le\E[X/(\lambda^2+X)]\,\E[X(\lambda^2+X)]$, that is $m_2^2\le(1-F^\lambda(q))(\lambda^2m_2+\E X^2)\le(1-F^\lambda(q))(\lambda^2m_2+m_4^+)$, which is the first inequality of (2) (note $F^\lambda=\E[\lambda^2/(\lambda^2+X)]$). Letting $\lambda\downarrow0$ gives the bound for $K$. For the third: $\cos u\le1-u^2/2+u^4/24$ for all real $u$ (integrate $1-\cos u\ge0$ four times from zero), so $F(q,t)=\int\cos(t\omega)\dd\mu_q\le1-t^2m_2/2+t^4\int\omega^4\dd\mu_q/24$.
+\step{2}{4} The checkerboard.
+\pf At $q=(\pi,\pi)$, $\beta_1=\beta_2=2$: $m_2=16J^2$, $m_4^+=576J^4+32\sigma^2J^2$, so $m_2^2/m_4^+=16/(36+2(\sigma/J)^2)$ and $m_2^2/(\lambda^2m_2+m_4^+)=16/[(\lambda/J)^2+36+2(\sigma/J)^2]$. At $\sigma/J=2.309$: $1-16/(36+2(2.309)^2)=0.6571156370\ldots<0.657116$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{8} Part (d).
+\pf Return plateau: by \nref{p-pointwise} (through \nref{df-gap}) $r_t\to\Pi_{oo}$, and \nref{z-table} gives $\Pi_{oo}\in[0.000011643517,0.43920983]$. The Abel return of \nref{fm-return} (a), $\mathcal A^{\rm ret}(\lambda)=\int s/(s+x)\dd\mu$ with $s=\lambda^2$, increases with $\lambda$ and tends as $\lambda\downarrow0$ to the atom of the return gap law, which is $\Pi_{oo}$ (the positive return gap law of \nref{fm-return} (a)); so $\Pi_{oo}\le\mathcal A^{\rm ret}(0.1J)\le0.434563$ (\nref{fm-return} (c)), and $\Pi_{oo}$ is at most the Abel return at every rate. By (5) of \nref{df-transfer}, $\limsup_tC_t\le\Pi_{oo}^2+(1-\Pi_{oo})^2/4$ because $r_t\to\Pi_{oo}$; the function $r\mapsto r^2+(1-r)^2/4$ is convex, so on $[0.000011643517,0.43920983]$ it is at most its value at the upper endpoint, $0.2715266785\ldots$ (ten decimals; below $0.271550$), and on $[0.000011643517,0.434563]$ at most $0.268775$. Further $C_\Pi\ge\Pi_{oo}^2\ge(0.000011643517)^2=1.3557148812\ldots\cdot10^{-10}>1.355\cdot10^{-10}$, and $\liminf C_t\ge C_\Pi$ by \nref{df-gap} (e). The limit (5) of \nref{df-gap} lies between $\liminf C_t$ and $\limsup C_t$ (it is the limit of the Ces\`aro and Abel means), and $C(p^\lambda),C(\bar p_T)\to C_\Pi$ by \nref{df-gap} (e).
+\qedstep{1}
+\pf Steps $\langle1\rangle4$, $\langle1\rangle5$ give (a); step $\langle1\rangle6$ gives (b); step $\langle1\rangle7$ gives (c); step $\langle1\rangle8$ gives (d); (e) is the content of the remark \emph{Scope}.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) $r_t$, $C_t$ and $F$ have upper endpoint one uniformly in $t\ge0$, attained at $t=0$; the sharper time-dependent and plateau upper bounds have other scopes. (ii) The size $7\cdot10^{-16}$ allows nearly all the mass to leave; the larger collision floor $6.968\cdot10^{-12}$ comes from the existing square-retention estimate of \texttt{z-table} and does not by itself locate the colliding particles. The two positive floors for local observables do not assert $M_\Pi=1$. (iii) The bound $F(q,t)\ge2K(q)-1$ leaves the sign of the instantaneous imbalance ($q=(\pi,\pi)$) undecided; the certified axis row at $Jt=1$ of \texttt{df-grid} ($F((\pi,0),1/J)\in[-0.00987,-0.00199]$) rules out a general instantaneous nonnegativity theorem for $F$. (iv) The bound on $K$ and $F^\lambda$ does not bound every finite Ces\`aro window below by $\eta$. (v) The time-averaged imbalance has a uniform positive lower bound whose size is too small to resolve the sampled contrast (\texttt{df-numerics}). (vi) In the statement (e) the referee's sense (REVIEW54 \S8): ``Neither establishes tightness, a macroscopic retained fraction, a positive instantaneous checkerboard contrast, or the long-time fate of a generic single wave. The nonzero annealed local component is real evidence of partial retention in the mathematical sense, and its much better late lower bound comes from \texttt{z-table}.''
+\end{remark}
+\begin{remark}
+\emph{Not new.} The return plateau interval $[0.000011643517,0.43920983]$ ``was already in the record'' (\texttt{z-table}, resting on \texttt{z-retention}); the upper endpoint $0.434563$ is the Abel return endpoint of \texttt{fm-return} at the rate $0.1J$ (the three endpoints at the rates $J,0.3J,0.1J$ are $[0.331734,0.496239]$, $[0.050619,0.440237]$, $[0.005999,0.434563]$; it remains valid at $0.03J$ by monotonicity of the positive return gap law); they are attributed, not new. The older benchmark lower floor $7.27\cdot10^{-8}$ for the return plateau is in \texttt{h-return-lower} (d). \texttt{p-rate} requires $h\le1/11.85$ (outside the benchmark) and supplies no late-time estimate here. The new content is (a) at every time, the all-mode clock floor (b), and (c).
+\end{remark}
+\begin{remark}
+\emph{Referee's remark.} (REVIEW54 \S8; not part of the statement.) ``There is already a nontrivial low-order rate-$0.1J$ checkerboard bracket. Jensen on the convex function $X\mapsto\lambda^2/(\lambda^2+X)$ supplies the lower $0.01/(16+0.01)$, while (9a) supplies the upper $1-16/(0.01+36+2(2.309)^2)$. The resulting interval fits inside $[0.00062460,\,0.657190]$.'' Here $\lambda/J=0.1$, the second moment of $\mu_{(\pi,\pi)}$ is $m_2=16J^2$, and the Jensen step gives $F^\lambda(\pi,\pi)\ge\lambda^2/(\lambda^2+m_2)$. The referee adds that a forecast about getting \emph{some} such bracket ``has already been overtaken by the report's own moments'', and that narrowing the bracket or proving a substantial zero-clock contrast are separate questions (\texttt{df-open}).
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee reproduced the constants by exact rational comparison and with high-precision floating checks: $\mathcal Q<0.4942$, the walk sum $<0.846$, $\rho(7.02)>7.9\cdot10^{-12}$, $\eta=7.4009884807\ldots\cdot10^{-16}$, $(0.000055434251)^2/441=6.9681546120\ldots\cdot10^{-12}$, the checkerboard bound $0.6571156370\ldots$, and $0.2715266785$ (ten decimals) for the larger endpoint value. The proofs of the inequalities (not the constants) are analytic and were read by the referee. The inequality $\mathcal Q<0.4942$ rests on the certified row $\chi=3.759$ of \texttt{z-retention}; no new certified row is computed here.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report and the referee give $(e,s,\chi)=(6.1,11/12,3.759)$ for the row used; the referee writes $e$ as $122/20$. The node takes the energy interval $I=[6.1,6.25]$ in $\sigma$-units as in the report. The check that the row's $\mathcal Q=4h^s/\chi$ is below $0.4942$ at $h=1000/2309$ is in the sources (\texttt{constants.py}), not re-derived here.
+\end{remark}

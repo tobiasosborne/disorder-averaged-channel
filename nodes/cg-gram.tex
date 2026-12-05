@@ -1,0 +1,58 @@
+\nodehead{cg-gram}{Dwell Gram matrix, its anomalous partner and the uniform coordinate}{accepted}{\nref{sp-frame}}
+\units{physical units: $J,\sigma>0$, $t\ge0$; $\mu_x$ and $s_x$ are times, $\sigma t$ is dimensionless}
+\provenance{REPORT50 \S3.1 (steps $\langle1\rangle1$ to $\langle1\rangle4$, display (1)), summary item 1}{REVIEW50 \S A (Record A, steps 1 to 4), verdict row 1 ``CORRECT'': ``Equation (1), including the sign of the anomalous matrix. The raw-to-centered correction has rank one for $\sigma t>0$ and vanishes at $t=0$.''}{referee: exact Taylor/Wick check on a plaquette launch through degree six (\texttt{review50\_scratch/exact.py}), a check of the formulas, not of the plane; author: floating-point finite-difference check on a random open $3\times3$ field (\texttt{scratch50/checks.log})}
+\begin{statement}
+\emph{Setting.} Let $\Lambda$ be a finite induced patch of $\Z^2$ with $N=\abs\Lambda$ sites and open edges, $o\in\Lambda$ the launch site, $J,\sigma>0$, $t\ge0$, $H(v)=-JA+\sigma\diag(v)$ with $v=(v_x)_{x\in\Lambda}$ independent standard Gaussians, $U_u(v)=\ee^{-\ii uH(v)}$, $\Psi(v)=U_t(v)\delta_o$, $n_x=\lvert x\rangle\langle x\rvert$, and
+\[
+ K_x=K_x(t)=\int_0^tU_u^*n_xU_u\,\dd u,\qquad \mathsf k_x(v)=\langle\delta_o,K_x\delta_o\rangle,\qquad \mu_x=\E\,\mathsf k_x,
+\]
+so that $\mu_x$ is the mean dwell of \nref{sp-frame} (b). Vectors $f$ of the joint space $L^2(\text{Gaussian}^\Lambda;\ell^2(\Lambda))$ have the inner product $\langle f,g\rangle=\E\langle f(v),g(v)\rangle_{\ell^2}$, conjugate-linear in the first and linear in the second slot. Put $a_x=\partial_{v_x}$, $a_x^\dagger=v_x-\partial_{v_x}$ (its adjoint) and, for a deterministic real vector $s\in\R^\Lambda$, $a_{s,x}=a_x+\ii\sigma s_x$. Define
+\[
+\begin{aligned}
+ G_{s,xy}&=\langle a_{s,x}\Psi,a_{s,y}\Psi\rangle,\qquad B_{s,xy}=\langle\Psi,a_{s,x}a_{s,y}\Psi\rangle,\\
+ \langle a_x\rangle&=\langle\Psi,a_x\Psi\rangle,\qquad G=G_\mu .
+\end{aligned}
+\]
+
+\medskip\noindent(a) \emph{Finite patch.} With $\one$ the vector of ones and $\top$ the transpose,
+\[
+\begin{aligned}
+ G_{s,xy}&=\sigma^2\,\E\langle(K_x-s_x)\delta_o,(K_y-s_y)\delta_o\rangle,\qquad B_s=-G_s,\\
+ \langle a_x\rangle&=-\ii\sigma\mu_x,\qquad \sum_x\mu_x=t,\qquad G_s=G+\sigma^2(\mu-s)(\mu-s)^\top,\\
+ G\one&=0,\qquad G_0\one=\sigma^2t\,\mu,\qquad 0\le\tr G\le\tr G_0\le(\sigma t)^2 .
+\end{aligned}\tag{1}
+\]
+Every $G_s$ is real symmetric positive semidefinite.
+
+\smallskip\noindent(b) \emph{The uniform coordinate.} Let $u_0=N^{-1/2}\sum_xv_x$. The wave factors as $\ee^{-\ii\sigma tu_0/\sqrt N}$ times a function of the remaining independent Gaussian coordinates and of the particle: the uniform oscillator is in a coherent state of amplitude $-\ii\sigma t/\sqrt N$, hence in its vacuum in the frame displaced by the mean $\mu$ (that is, in the frame $a_{\mu,x}$).
+
+\smallskip\noindent(c) \emph{The plane.} Let $\Lambda=\Z^2$, with $H(v)$, $K_x$, $\mathsf k_x$, $\mu_x$ defined in the same way, and let $s\in\ell^2(\Z^2)$ be real. Then the entries $G_{s,xy}$, $B_{s,xy}$, $\langle a_x\rangle$ satisfy the identities of (1) entrywise (those that do not contain $\one$): $G_{s,xy}=\sigma^2\E\langle(K_x-s_x)\delta_o,(K_y-s_y)\delta_o\rangle$, $B_s=-G_s$, $\langle a_x\rangle=-\ii\sigma\mu_x$, $G_s=G+\sigma^2(\mu-s)(\mu-s)^\top$, with $\mu\in\ell^1$, $\norm\mu_{1}=t$; the raw $G_0$ and the centered $G$ are real symmetric positive semidefinite and trace class on $\ell^2(\Z^2)$, and $0\le\tr G\le\tr G_0\le(\sigma t)^2$. The plane has no normalised uniform oscillator: the constant vector is not in $\ell^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Dwell vectors, means, and the identities of (1) other than $B_s=-G_s$.
+\pf By \nref{sp-frame} (b), the bounded-rank perturbation identity gives $a_{s,x}\Psi=-\ii\sigma U_t(K_x-s_x)\delta_o$ (so $a_x\Psi=-\ii\sigma U_tK_x\delta_o$). Unitarity of $U_t$ gives the Gram formula for $G_{s,xy}$ and the first moment $\langle a_x\rangle=-\ii\sigma\,\E\langle\delta_o,K_x\delta_o\rangle=-\ii\sigma\mu_x$. Since $\sum_xn_x=I$, the integrands of $K_x$ are positive operators summing to the identity, so $\sum_xK_x=tI$; each $K_x$ is positive and $K_x^2\le tK_x$. Subtracting the means in the Gram product gives $G_s=G+\sigma^2(\mu-s)(\mu-s)^\top$ (and $\sum_x\mu_x=t$). Multiplying $G$ and $G_0$ by $\one$ and using $\sum_yK_y=tI$ gives $G\one=0$ and $G_0\one=\sigma^2t\mu$. Summing the diagonal of $K_x^2\le tK_x$ on $\delta_o$ gives $\tr G_0=\sigma^2\sum_x\E\norm{K_x\delta_o}^2\le\sigma^2t\sum_x\mu_x=(\sigma t)^2$, and $\tr G=\tr G_0-\sigma^2\norm\mu^2\le\tr G_0$. The matrix $G_s$ is a Gram matrix, hence positive semidefinite once it is real (step $\langle1\rangle2$).
+\step{1}{2} Reality, from bipartiteness.
+\pf Let $S\lvert x\rangle=(-1)^{x_1+x_2}\lvert x\rangle$. Real hopping and $SAS=-A$ give $H(-v)=-SH(v)S$, whence $U_u(-v)=S\,\overline{U_u(v)}\,S$ and $K_x(-v)=S\,\overline{K_x(v)}\,S$. The launch $\delta_o$ is an eigenvector of $S$, so the two launch signs cancel from each inner product. Pairing $v$ and $-v$ makes the Gram integrand a sum of the integrand and its complex conjugate, so $G_{s,xy}$ is real, and $\mathsf k_y(v)=\langle\delta_o,K_y(v)\delta_o\rangle$ is even under simultaneous field reversal. This argument uses joint field reversal and needs no geometric symmetry of the patch about the launch.
+\step{1}{3} The anomalous matrix, by Gaussian integration by parts.
+\pf Pointwise, $\Psi(v)^\dagger\partial_{v_y}\Psi(v)=-\ii\sigma\,\mathsf k_y(v)$ and $\Psi(v)^\dagger\Psi(v)=1$. Gaussian integration by parts on $v_x$ in the derivative of $\Psi^\dagger\partial_{v_y}\Psi$ gives
+\[
+ G_{0,xy}+B_{0,xy}=\E\,v_x\Psi^\dagger\partial_{v_y}\Psi=-\ii\sigma\,\E\,v_x\mathsf k_y=0 ,
+\]
+the first product term being $G_{0,xy}$ and the second $B_{0,xy}$, and the last expectation vanishing because $\mathsf k_y$ is even and $v_x$ odd. Iterating Duhamel for bounded rank-one perturbations gives two ordered time integrals over triangles of total area $t^2$ (also for a repeated derivative) with integrand norms at most $\sigma^2$; the first and mixed derivatives are therefore in Gaussian $L^2$ with bounds $\sigma t$ and $\sigma^2t^2$, and integration by parts with cutoffs converges against the Gaussian. Expanding $a_{s,x}a_{s,y}$ with $\langle a_x\rangle=-\ii\sigma\mu_x$ adds $\sigma^2(s_x\mu_y+s_y\mu_x-s_xs_y)$ to $B_{0,xy}$, which is exactly the negative of the change of $G_{0,xy}$ to $G_{s,xy}$. Hence $B_s=-G_s$.
+\step{1}{4} The uniform coordinate and the plane.
+\pf Write $v=N^{-1/2}u_0\one+v_\perp$. Then $H=\sigma u_0I/\sqrt N+H_\perp(v)$, where $H_\perp$ depends only on the remaining independent Gaussian coordinates. The scalar term factors the wave by $\ee^{-\ii\sigma tu_0/\sqrt N}$, independently of the other coordinates, and the uniform component of the displacement $\sum_x\mu_x=t$ cancels this factor, so the centered vacuum of the uniform oscillator is exact; this is (b). A raw product (without the displacement by $\mu$) can have nonzero cross moments through products of means. On the plane, the same derivative and anomalous identities hold entrywise by bounded coordinate perturbations; $\sum_xK_x=tI$ holds strongly by monotone summation of the positive dwell operators, and summability of the diagonal norms ($\tr G_0\le(\sigma t)^2$ by the same bound as in step $\langle1\rangle1$) makes the column map Hilbert--Schmidt; also $\norm\mu_1=t$. That $G_0$ and $G$ are positive and trace class follows from the trace bound.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$: (1) is steps $\langle1\rangle1$ to $\langle1\rangle3$, (b) and (c) are step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is exact algebra of first and second moments of the field operators in the state $\Psi$ (a unit vector at each field value). It does not determine the number distribution of any mode, the reduced state, or any tensor-network rank. The raw-to-centered correction $G_0-G=\sigma^2\mu\mu^\top$ has rank one for $\sigma t>0$ (then $\sum_x\mu_x=t>0$) and vanishes at $t=0$ (verdict table, row 1). On the plane, statements involving $\one$ (the identities $G\one=0$, $G_0\one=\sigma^2t\mu$ and the uniform oscillator) are not made. The plane statement is entrywise and is for a fixed time.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The inner product is linear in its second slot, as REPORT50 \S2 says; $G_{s,xy}=\langle a_{s,x}\Psi,a_{s,y}\Psi\rangle$ is then the Gram matrix of the vectors $a_{s,x}\Psi$. (ii) The report's $\langle a_x\rangle$ is read as $\langle\Psi,a_x\Psi\rangle$; the report and referee write the identity $\langle a_x\rangle=-\ii\sigma\mu_x$ without defining the bracket. (iii) The report's $G_{s,xy}=\langle a_{s,x}\Psi,a_{s,y}\Psi\rangle$ in the statement of \S3.1 is written as the first line of (1) with the dwell formula; the equality of the two is the first sentence of step $\langle1\rangle1$. (iv) The letter $\mu$ is the mean dwell vector, local to this prefix. (v) The sentence ``the moment identities hold entrywise on the plane, with \dots admissible full phase shifts $s\in\ell^2$'' is read as the identities of (c); the statement of (c) asserts positivity and the trace-class property only for the raw $G_0$ and the centered $G$, as the referee writes (``trace-class raw and centered Grams''); the corresponding property of $G_s$ for $s\ne0$ is in the remark \emph{Not refereed}. These readings do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} Referee (\S J): an independent exact Taylor/Wick computation at a plaquette launch, in exact rational arithmetic, verifies every raw normal and anomalous matrix entry through degree six, including off-diagonal signs (all $16$ entries; every coefficient of $G$ real and $B=-G$ through order $6$); for example the degree-four launch row of the normal Gram at $J=\sigma=1$ is $(-5/6,1/12,1/12,0)$. This is a formula check on a four-site system, not evidence about the lattice. Author (\S4.1): in the decoupled case $J=0$, $K_o=tn_o$ and $K_x=tn_x$ elsewhere, so $G_0=(\sigma t)^2\delta_o\delta_o^\top$, $B_0=-G_0$, $G=0$ and the displaced state is exactly the product vacuum; a central finite-difference check on a random open $3\times3$ field gives a maximum Gram-entry defect of $2.41\times10^{-10}$ and a mean-entry defect of $1.23\times10^{-10}$ (floating point, \texttt{scratch50/checks.log}); the consistency $\sum_y\operatorname{Re}(W^*W)_{xy}=\operatorname{Re}(d^\top W)_x$ of the numerical array of \texttt{cg-numerics} with $\sum_xK_x=tI$ is a check of code. These are floating-point checks of code, not proofs.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} For a real $s\in\ell^2(\Z^2)$ the matrix $G_s=G+\sigma^2(\mu-s)(\mu-s)^\top$ of (c) is real symmetric, positive semidefinite and trace class on $\ell^2(\Z^2)$, because $G$ is and $\mu-s\in\ell^2$ (as $\mu\in\ell^1\subset\ell^2$). Neither REPORT50 nor REVIEW50 prints this; it is the transcriber's consequence of the printed identity $G_s=G+\sigma^2(\mu-s)(\mu-s)^\top$ and of the trace-class property of $G$, and it is not used by any node.
+\end{remark}

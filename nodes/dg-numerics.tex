@@ -1,0 +1,96 @@
+\nodehead{dg-numerics}{Sampled and floating-point observations of the banded sweep, the cylinder and the diamond ranks}{numerics}{\nref{dg-sweep}, \nref{dg-cylinder}, \nref{dg-ranks}, dictionary}
+\units{$J=1$ throughout (the absolute tolerances $\epsilon$ are in $J=1$ units of the Green function), $\sigma=2.309$ (the exact decimal $2309/1000$), $R=10$, $E=0$ for the rank diagnostics; $\lambda$ is the physical clock rate, quoted as $\lambda/J$, and $b=\lambda/2$ the resolvent height; \emph{every rate in the tables is $\lambda/J$ except where a column is headed $b/J$}; run times in seconds on a shared machine, one low-priority numerical thread per trial}
+\provenance{REPORT52 \S4 (the closed-form and algebra checks, the Abel benchmark paragraph and table, the cylinder and diamond rank tables and their paragraphs), summary items 5 and 6 (the measured parts), \S3.4 step $\langle1\rangle6$ for the rates; scripts and data in \texttt{theory/large\_t/scratch52/} (\texttt{reproduce.sh}, the raw CSV files, \texttt{summary.out})}{REVIEW52 \S4 (``Replays, endpoints and timing'', the table and the paragraph ``Timing wording''), \S5 step 2 (``Rank and depth tables'') and the paragraph ``Archive as numerics'' of \S6; verdict rows 5 and 6; replay of the author's scripts in \texttt{theory/large\_t/review52\_scratch/}; not refereed as mathematics}{sampled or floating point as labelled in each part; the referee replayed the checkpoints of four fields at $0.1$ and two at $0.03$ (every printed low and high, coefficient count, defect and tail matched), checked the archived $0.01$ input and two checkpoint rows (the long $0.01$ pilot not repeated), and reproduced exactly all $576$ cylinder, $410$ annulus and $20$ deep non-timing records}
+\begin{statement}
+\textbf{This node records numbers for particular fields and seeds. It is evidence, never a proof and never a certificate.} Every number below is labelled \emph{floating point} or \emph{sampled}; the intervals of Table 1 are the enclosures of \nref{dg-sweep} (f), repeated only to place the timings and the comparisons, and they are conditional on the arithmetic model stated there; they say nothing about the Gaussian mean.
+
+\textbf{1. The Abel sweep: stopping radii and intervals (floating point, frozen fields).} At $\sigma/J=2.309$, $R=10$, the per-site energies were produced by NumPy's seeded generator in the shell order of REPORT51 (increasing shell, lexicographic order on each shell); seeds $510000$ to $510003$ at $\lambda/J=0.1$ (four fields), $510000$ and $510001$ at $0.03$ (two fields) and $510000$ at $0.01$ (one field). Half-bandwidth $18$ in the folded coordinates, $\mathsf d_0/J=4$. The first tested radius at which the intersection of the checkpoint enclosures has full width at most $10^{-3}$ was recorded (the stopping rule). The tests start at radius $10$ and proceed in strides $8$ (at $0.1$) and $24$ (at $0.03$), as in REPORT51; at $0.01$ a coarser pilot was started at radius $178$ with stride $24$ and passed at $202$ (after $244.69$ s at $178$ and a further $293.75$ s at $202$). None of the three schedules identifies a minimum radius among untested radii. All six stopping radii at $0.1$ and $0.03$ matched those of REPORT51.
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrl}
+\multicolumn{4}{c}{Table 1. Stopping radius and frozen-field interval}\\
+$\lambda/J$ & seed & first passing radius & REPORT52 interval\\\hline
+$0.1$ & $510000$ & $66$ & $[0.0210032854312,\ 0.0216945584056]$\\
+$0.1$ & $510001$ & $66$ & $[0.0289558944293,\ 0.0297703552100]$\\
+$0.1$ & $510002$ & $66$ & $[0.0421129086139,\ 0.0430814563597]$\\
+$0.1$ & $510003$ & $74$ & $[0.0223605924523,\ 0.0226371890319]$\\
+$0.03$ & $510000$ & $130$ & $[0.0892746878914,\ 0.0895383931993]$\\
+$0.03$ & $510001$ & $130$ & $[0.1133041547100,\ 0.1136390729136]$\\
+$0.01$ & $510000$ & $202$ & $[0.1764057044165,\ 0.1768742441672]$
+\end{tabular}}\end{center}
+Each original REPORT51 interval and each independently directed REVIEW51 interval is \emph{contained} in the interval of Table 1 (exact decimal comparisons by the referee). The independently directed intervals of REVIEW51 (floating point with directed rounding, an independent implementation, a check and not an error bound):
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrl}
+\multicolumn{3}{c}{Table 2. Independent directed REVIEW51 intervals}\\
+$\lambda/J$ & seed & interval\\\hline
+$0.1$ & $510000$ & $[0.0210033354299,\ 0.0216945072355]$\\
+$0.1$ & $510001$ & $[0.0289559609683,\ 0.0297702873538]$\\
+$0.1$ & $510002$ & $[0.0421129802205,\ 0.0430813835989]$\\
+$0.1$ & $510003$ & $[0.0223607227008,\ 0.0226370576020]$\\
+$0.03$ & $510000$ & $[0.0892754558133,\ 0.0895376237766]$\\
+$0.03$ & $510001$ & $[0.1133050715999,\ 0.1136381542807]$\\
+$0.01$ & $510000$ & ---
+\end{tabular}}\end{center}
+The largest widths of the intervals of Table 1, rounded up, are $0.000968548$ (at $0.1$), $0.000334919$ (at $0.03$) and $0.000468540$ (at $0.01$). The report's outward means over the listed fields, which follow from the endpoints and refer to the finite lists only (four, two and one field) and not to the disorder mean, are $[0.0286081702,\,0.0292958898]$ at $0.1$, $[0.1012894213,\,0.1015887331]$ at $0.03$ and $[0.1764057044165,\,0.1768742441672]$ at $0.01$.
+
+\textbf{2. Timings (sampled, observed costs on a shared machine).} The times are sums of the timed checkpoint evaluations for each field, including patch geometry, band setup, coefficient solves and the Python endpoint calculation; field generation, process start-up, the final intersection and the output lie outside the checkpoint timers.
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrr}
+\multicolumn{4}{c}{Table 3. Seconds per field}\\
+$\lambda/J$ & seed & REPORT52 (s) & referee (s)\\\hline
+$0.1$ & $510000$ & $2.983$ & $2.950$\\
+$0.1$ & $510001$ & $2.428$ & $2.313$\\
+$0.1$ & $510002$ & $2.755$ & $2.589$\\
+$0.1$ & $510003$ & $4.108$ & $3.783$\\
+$0.03$ & $510000$ & $36.386$ & $36.031$\\
+$0.03$ & $510001$ & $30.325$ & $31.455$\\
+$0.01$ & $510000$ & $538.447$ & ---
+\end{tabular}}\end{center}
+The author's mean checkpoint-evaluation sums are $3.069$, $33.356$ and $538.447$ seconds (quoted in the report as $3.07$, $33.36$ and $538$ seconds per field); the referee's sums average $2.909$ and $33.743$ seconds at the two repeated rates. The $0.01$ log gives $538.68$ seconds of whole-process wall time and a maximum resident set of $99{,}260$ KiB. The mean times of REPORT51 recomputed from its CSV files are $18.510$ and $206.879$ seconds; its baseline is sparse SuperLU with reused factors (REPORT51 is often described as dense; its actual source solver is not). The same-host comparisons at seed $510000$ are $6.933$ against $2.983$ and $117.741$ against $36.386$ seconds, factors about $2.32$ and $3.24$; the ratios of the historical means are about $6.03$ and $6.20$ (on different runs). The referee's independent single-thread replays of the sparse baseline at seed $510000$ took $6.774$ and $74.300$ seconds and stopped at $66$ and $130$; against the matched banded replays the factors are $2.30$ and $2.06$. The smaller second factor illustrates the variability of the timing comparison. \emph{None of these ratios isolates the effect of the bandwidth from the compiler, the inner loops, the shift or the load on the host.}
+
+\textbf{3. The diagonal cylinder (floating point, binary64, $E=0$, sampled fields).} Six fields at each circumference $L=64,128$, with a common identity of the first $64$ columns and common height inputs, and both $384$ and $768$ layers on every draw (the longer reveal for the diagnostics). One cut: a split of an interval of half the circumference at its midpoint. Two seams: a split into halves crossing the two seams. The ranks (the absolute $\epsilon$-rank of \nref{dg-ranks}) count the singular values strictly above the absolute tolerance. The report's table (diagonal quantiles of $J\Im g$ at $L=128$ are medians over the six fields of the empirical $10$th, $50$th and $90$th percentiles within each field; the rank tuples list maxima over the fields at the tolerances $(10^{-2},10^{-3},10^{-4})$):
+\begin{center}{\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{rllll}
+\multicolumn{5}{c}{Table 4. Cylinder diagnostics}\\
+$b/J$ & quantiles of $J\Im g$ ($L=128$) & fitted length & one-cut, $L=64/128$ & two-seam, $L=64/128$\\\hline
+$0.5$ & $(0.062,0.283,0.823)$ & $1.29$ & $(1,3,3)\,/\,(2,2,3)$ & $(3,5,7)\,/\,(4,5,7)$\\
+$0.15$ & $(0.033,0.203,1.069)$ & $2.04$ & $(3,4,5)\,/\,(2,4,5)$ & $(5,7,10)\,/\,(4,8,9)$\\
+$0.05$ & $(0.015,0.140,1.091)$ & $2.85$ & $(3,5,7)\,/\,(3,5,6)$ & $(6,9,12)\,/\,(6,9,12)$\\
+$0.015$ & $(0.008,0.078,0.923)$ & $3.90$ & $(3,6,7)\,/\,(4,5,7)$ & $(6,10,14)\,/\,(8,10,13)$
+\end{tabular}}\end{center}
+The fitted length is the inverse of the magnitude of the slope of a least-squares line through the mean of $\log\abs{g_{j,j+d}}$ against $d=4,8,12,16,24,32$ at $L=128$, pooling the six draws and all cyclic shifts: a length in diagonal steps for this geometric-mean statistic, \emph{not} a statement about the expectation of the entries or a spectral-type criterion. The referee's reaggregation at the tolerance $10^{-3}$ (maxima; the pair in each cell is $L=64$, $L=128$) and the fitted lengths at $L=128$ to four decimals:
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rccr}
+\multicolumn{4}{c}{Table 5. Referee's reaggregation at $10^{-3}$}\\
+$b/J$ & one cut & two seams & fitted length ($L=128$)\\\hline
+$0.5$ & $3,\ 2$ & $5,\ 5$ & $1.2915$\\
+$0.15$ & $4,\ 4$ & $7,\ 8$ & $2.0352$\\
+$0.05$ & $5,\ 5$ & $9,\ 9$ & $2.8493$\\
+$0.015$ & $6,\ 5$ & $10,\ 10$ & $3.9003$
+\end{tabular}}\end{center}
+At $L=128$ the largest sampled two-seam rank at the tolerance $10^{-3}$ rose from $5$ (at $b/J=0.5$) to $10$ (at $b/J=0.015$). The largest observed $384$-to-$768$ layer discrepancy in the Frobenius norm over all coupled cylinder runs was below $1.7\cdot10^{-12}$ (the referee: about $1.6905\cdot10^{-12}$). Doubling the circumference gave similar rank maxima at each height and a sensitivity of the longest-distance decay to the wraparound. The $10^{-2}$ and $10^{-4}$ tuples and the field-median quantiles agree with the referee's reaggregation. \emph{What the data do not show:} a stationary rank certificate at the sampled tolerances, a spectral-type inference, or a planar difference: the worst-case bound (1) of \nref{dg-cylinder} is too large to certify a planar difference of the order of the observed ranks at $L=128$ and low $b$.
+
+\textbf{4. The finite diamond annulus (floating point, sampled fields).} Two Gaussian planes (seeds $520200$ and $520201$), $r=65,97,129$, open exterior depth $48$, fields reused across $r$ and $b$; the open annulus inner edge has $r-1\ge64$ sites; circular order of the sites (independent of the folded storage order of the sweep). Table entries are maximum ranks at $\epsilon=10^{-3}$ over the eight field-and-edge pairs, or over the two fields for the two-seam split; midpoint windows use up to $32$ sites on either side; the two near-corner windows crop at the endpoint of the edge, so their smaller available row counts do not measure a corner effect by themselves. The raw CSV also reports the two other tolerances.
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrccccc}
+\multicolumn{7}{c}{Table 6. Annulus ranks at $\epsilon=10^{-3}$}\\
+$b/J$ & $r$ & cut $j=8$ & cut $j=16$ & window & edge split & two seams\\\hline
+$0.5$ & $65$ & $3$ & $3$ & $3$ & $3$ & $3$\\
+$0.5$ & $97$ & $3$ & $3$ & $3$ & $3$ & $4$\\
+$0.5$ & $129$ & $3$ & $3$ & $3$ & $3$ & $3$\\
+$0.15$ & $65$ & $4$ & $4$ & $4$ & $4$ & $5$\\
+$0.15$ & $97$ & $4$ & $4$ & $4$ & $4$ & $5$\\
+$0.15$ & $129$ & $4$ & $4$ & $4$ & $4$ & $5$\\
+$0.05$ & $65$ & $4$ & $5$ & $5$ & $5$ & $6$\\
+$0.05$ & $97$ & $4$ & $5$ & $5$ & $5$ & $7$\\
+$0.05$ & $129$ & $4$ & $5$ & $5$ & $5$ & $6$\\
+$0.015$ & $65$ & $5$ & $6$ & $5$ & $5$ & $7$\\
+$0.015$ & $97$ & $5$ & $6$ & $6$ & $6$ & $7$\\
+$0.015$ & $129$ & $5$ & $5$ & $5$ & $5$ & $7$
+\end{tabular}}\end{center}
+\emph{The sampled diamond ranks showed no steady decline with the radius}: neither the maxima nor the medians (in \texttt{summary.out}) show a steady fall with $r$; at $b/J=0.015$ the median full-edge split rank was $5$ at all three radii; the two-seam ranks tend to exceed the one-edge ranks at the lower heights; the near-corner ranks are typically comparable to the midpoint ranks. These patterns concern unmarked exterior matrices. In an added depth comparison on seed $520200$ the two-seam rank tuples at $b/J=0.05$ and $0.015$ were unchanged by the depth $48\to96\to192$ at $r=65$ and $129$; at the low height the successive Frobenius differences were, in the referee's reaggregation, $0.014443$ ($48\to96$) and $8.458\cdot10^{-6}$ ($96\to192$) at $r=65$, and $0.034991$ and $5.0852\cdot10^{-5}$ at $r=129$ (the report quotes $0.0145$ and $0.0350$, and $8.46\cdot10^{-6}$ and $5.09\cdot10^{-5}$, rounded up). This tests the finite-depth approximation on these faces and heights; \emph{it does not certify the annulus ranks as infinite-exterior ranks.} The report states that the ranks of the cylinder tables are at finite fixed tolerances and no inference about the large-$r$ behaviour follows.
+
+\textbf{5. Closed-form and code checks (floating point; small systems are checks of code, not evidence about the lattice).} With $J=1$ and $z=3\ii$ the clean surface values at $q=0,\pi$ are $\ii/4$ and $\ii/3$ (closed form, \texttt{dg-halfplane} (g)). The check script tests the sine-transform formula for the clean surface function by quadrature in several fibres (deterministic floating point) and compares the dense clean diagonal recursion with the sparse real-space solve on a small square-lattice diamond (code check only); it enumerates the shell coordinates and bonds of the folding and the cut proof and checks the intervals of Table 1 against independent directed enclosures. The author's checks through radius $320$, the dense code checks and $12$ sine integrals passed; the referee's checks are in the remark \emph{Check}.
+\end{statement}
+\begin{remark}
+\emph{Scope.} (i) The timings are observed costs on a shared machine for these particular fields; they carry no guarantee and no population statement, and the slow-rate rows rest on two fields and one field. (ii) The intervals of Table 1 are conditional enclosures for the seven frozen prefixes (\texttt{dg-sweep} (f)); the means of Section 1 describe the listed finite samples only. (iii) The cylinder and annulus ranks are sampled maxima at fixed tolerances on finite computations; they show the reported dependence on the height and no steady fall with the radius for these cuts, and nothing more. (iv) The diamond table does not enter the lower bound of \texttt{dg-ranks}, which is a statement about probability and about a different quantity (the entry across a midpoint).
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee rebuilt the sources with g++ 13.3 and single-thread NumPy 1.26.4, SciPy 1.11.4 and mpmath 1.2.1, and replayed four fields at $0.1$ and both at $0.03$ from the initial checkpoint: every printed low, high, coefficient count, defect and tail matched. He checked the archived $0.01$ input, two checkpoint rows and the arithmetic bounds, and did not repeat that long pilot. He replayed all six cylinder fields (lengths $64$, $128$; depths $384$, $768$), the two finite annulus fields at $r=65,97,129$ and the deeper comparison on seed $520200$: all $576$ cylinder, $410$ annulus and $20$ deep non-timing records reproduced exactly. The annulus solver uses the circular boundary order and the physical sparse Hamiltonian; the cylinder recurrence shifts rows and columns in the required directions; the script counts singular values strictly above the absolute threshold. The referee's directory holds the two unchanged proposal sources, the build and run commands, the raw checkpoint outputs, the sparse baseline replays, the rank replays and the exact rational checks with SHA-256 field identifiers (the hash input is the sequence of little-endian binary64 energies in increasing shell and then lexicographic site order); the deeper annulus replay used $563{,}260$ KiB peak resident memory.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) In Table 4 the diagonal quantiles and the fitted lengths are those of the report (rounded as printed), the fitted length to four decimals is the referee's. (ii) The assignment of the referee's two pairs of Frobenius differences to $r=65$ and $r=129$ (and to the lower height $b/J=0.015$) is the referee's (``at $r=65,129$ \dots respectively''); the report says only ``at the lower height''. (iii) The numbers of the report's means in Section 1 are quoted from its table; the referee states that they follow from the listed endpoints and certify finite-list averages only. None of these readings strengthens the statement.
+\end{remark}

@@ -1,0 +1,57 @@
+\nodehead{dg-corners}{Diamond interface: four edges, four corner rows, and the local comparison with a half-plane}{accepted}{\nref{dg-halfplane}, \nref{tt-diamond}, dictionary}
+\units{physical units; $J>0$, $z=E+\ii b$ with $E\in\R$ and $b>0$, $\varkappa=\log(1+b/(8J))$; the site energies are arbitrary real numbers (unbounded allowed); $\mathsf u_s$ denotes the axis directions and $S_r=\{\abs x_1=r\}$ the Manhattan shell (not the shift of \texttt{dg-halfplane}); $\Gamma_r$ is the hopping block from $S_{r+1}$ into $S_r$ (local symbol, see \texttt{consolidation/rename/dg.md}); all sets are in the ambient graph distance $\operatorname{dist}$ of $\Z^2$}
+\provenance{REPORT52 \S3.2 (statement, steps $\langle1\rangle1$ and $\langle1\rangle2$), summary item 3}{REVIEW52 \S2 steps 1 and 2 (the interface and the cut comparison), verdict row 3 ``\textbf{CORRECT}'' (``The incidence bound is $\le\sqrt5J$, sharp as a uniform bound. The comparison is a compression to one stretch, with equality of fields on the whole common half-plane.''), statement 3 of \S6}{the incidence counts and the maximal Gram row sums verified for $r=0,\dots,48$ by the exact script of \texttt{tt-diamond}; the two cut distances enumerated independently in Cartesian coordinates through radius $44$ by the referee; see the remark \emph{Check}}
+\begin{statement}
+\emph{Notation.} $\mathsf u_0=(1,0)$, $\mathsf u_1=(0,1)$, $\mathsf u_2=(-1,0)$, $\mathsf u_3=(0,-1)$, indices modulo four. The corners of $S_r$ are $r\mathsf u_s$ and the open edge $s$ is $e^r_s(j)=(r-j)\mathsf u_s+j\mathsf u_{s+1}$, $1\le j<r$ (the same formula is used at $j=0,r$ for the corners). For $r\ge0$ let $\Gamma_r:\ell^2(S_{r+1})\to\ell^2(S_r)$ be the block of $H=-JA+V$ with rows in $S_r$ and columns in $S_{r+1}$; every nearest-neighbour bond changes $\abs x_1$ by one, so $H$ is block tridiagonal in the shells. Let $\Omega_r=\{\abs x_1\ge r\}$ and, for an edge $s$, $U_{s,r}=\{(\mathsf u_s+\mathsf u_{s+1})\cdot x\ge r\}$ (a half-plane contained in $\Omega_r$); $H_\Omega$, $H_U$ are the restrictions of $H$ to these sets and $G_\Omega=(H_\Omega-z)^{-1}$, $G_U=(H_U-z)^{-1}$. For an integer $0\le m\le r/2$ let $W_{s,m}=\{e^r_s(j):m\le j\le r-m\}\subseteq S_r\cap U_{s,r}$.
+
+\textbf{(a) The incidence.} For $r\ge1$, $\Gamma_r$ consists of four open-edge blocks and four corner rows, which determine it entirely: the children of $e^r_s(j)$ are $e^{r+1}_s(j)$ and $e^{r+1}_s(j+1)$, so the open edge $s$ block sends $f$ on $j=1,\dots,r$ to $-J[f(j)+f(j+1)]$ on $j=1,\dots,r-1$ (empty rows for $r=1$); the row of the corner $r\mathsf u_s$ sends the three coordinates $(r+1)\mathsf u_s$, $e^{r+1}_s(1)$, $e^{r+1}_{s-1}(r)$ to $-J$ times their sum. There are $8r+4$ bonds and $4(r+1)-4r=4$ new sites. At the origin there is one row with four bonds and $\norm{\Gamma_0}=2J$.
+
+\textbf{(b) The norm.}
+\begin{equation}
+ \norm{\Gamma_r}\le\sqrt5\,J\quad(r\ge1),\qquad\norm{\Gamma_1}=\sqrt5\,J,\tag{1}
+\end{equation}
+so the bound is uniform in the radius and sharp (attained at $r=1$).
+
+\textbf{(c) The local comparison.} Let $r\ge1$, $0\le m\le r/2$ an integer and $s$ an edge, and assume that the potentials of $H_\Omega$ and of $H_U$ agree at every site of $U=U_{s,r}$; the (arbitrary real) values on $\Omega_r\setminus U$ need not match anything. Then in operator norm
+\begin{equation}
+ \bigl\lVert\mathsf r_WG_\Omega\mathsf r_W^*-\mathsf r_WG_U\mathsf r_W^*\bigr\rVert\le8Jb^{-2}\,\ee^{-\varkappa(4m+1)},\qquad W=W_{s,m}.\tag{2}
+\end{equation}
+That is, the exterior surface of the diamond, compressed to the stretch of an edge at least $m$ diagonal steps from both corners, differs from the half-plane compression by at most the right side. This is a quenched comparison, valid in any coupling of the two fields with the stated equality.
+\end{statement}
+\begin{proof}
+\step{1}{1} The children and the parents of the sites of $S_r$ ($r\ge1$).
+\pf The neighbours of $e^r_s(j)=(r-j)\mathsf u_s+j\mathsf u_{s+1}$ ($1\le j<r$) with $\abs x_1=r+1$ are $x+\mathsf u_s=e^{r+1}_s(j)$ and $x+\mathsf u_{s+1}=e^{r+1}_s(j+1)$. The corner $r\mathsf u_s$ has the outward neighbours $(r+1)\mathsf u_s$, $r\mathsf u_s+\mathsf u_{s+1}=e^{r+1}_s(1)$ and $r\mathsf u_s+\mathsf u_{s-1}=e^{r+1}_{s-1}(r)$. A site $e^{r+1}_s(i)$, $1\le i\le r$, has the two parents $e^r_s(i-1),e^r_s(i)$ (a corner when the index is $0$ or $r$); the axis site $(r+1)\mathsf u_s$ has the single parent $r\mathsf u_s$.
+\step{1}{2} Part (a): the rows, the number of bonds and of new sites.
+\pf Step $\langle1\rangle1$ gives the rows of the open-edge blocks and of the corner rows; the block entries are $-J$. There are $4(r-1)$ open rows with two bonds and four corner rows with three: $8(r-1)+12=8r+4$ bonds. The shell $S_{r+1}$ has $4(r+1)$ sites against $4r$. At the origin the four neighbours $\pm\mathsf u_s$ are the children of the single site, one row of norm $\sqrt{4J^2}=2J$.
+\step{1}{3} Part (b): the norm.
+\pf The unsigned incidence from $S_r$ to $S_{r+1}$ has norm at most $\sqrt5$ for $r\ge1$ and $2$ for $r=0$ by \nref{tt-diamond}, proof step $\langle1\rangle2$ (checked), and $\Gamma_r=-J$ times it. The count behind it: the Gram matrix $\Gamma_r\Gamma_r^*/J^2$ on $S_r$ has, in the row of a site $x$, the entry sum $\sum_{c\text{ child of }x}\#\{\text{parents of }c\}$; a child on an axis has one parent and any other child two. Thus the row sum is $1+2+2=5$ at a corner and $2+2=4$ at an open-edge site. A symmetric matrix with nonnegative entries has norm at most its largest row sum, so $\norm{\Gamma_r}^2\le5J^2$. At $r=1$ the shell has four sites, no open sites and $\Gamma_1\Gamma_1^*/J^2=3I+\mathsf A_4$ with $\mathsf A_4$ the adjacency of the $4$-cycle (two corners share one child); the constant vector gives the eigenvalue $5$, so $\norm{\Gamma_1}=\sqrt5J$.
+\step{1}{4} Part (c): the comparison.
+\pf Rotate the edge to $s=0$, so $U=\{x_1+x_2\ge r\}$, $W=\{(r-j,j):m\le j\le r-m\}$. Let $\Omega'=\Omega_r\setminus U$; delete from $H_\Omega$ the bonds between $U$ and $\Omega'$, obtaining $H_{\rm dec}=H_U\oplus H_{\Omega'}$ with $H_\Omega=H_{\rm dec}-\mathsf C_2$, where $\mathsf C_2$ has the off-diagonal blocks $C$ and $C^*$, $C:\ell^2(\Omega')\to\ell^2(U)$ with entries $J$ on the crossing bonds (the potentials of $H_U$ and of $H_\Omega$ on $U$ agree, so $H_{\rm dec}$ restricted to $U$ is $H_U$).
+\step{2}{1} $\norm C\le2J$.
+\pf A bond that crosses joins $u\in U$ with $y\in\Omega'$, hence $u\in D_r$ and $y$ has $y_1+y_2=r-1$ (a bond changes $x_1+x_2$ by one and $U$ is the set of sums $\ge r$). Each endpoint has at most two crossing neighbours (the two decreasing hops), so every row and every column of $C$ has at most two entries $J$ and $\norm C\le2J$ (Schur test).
+\step{2}{2} The $U$-endpoints $\mathcal E_U$ of the crossing bonds lie on $D_r$ with $j'\le0$ or $j'\ge r$, where $u=(r-j',j')$.
+\pf If $0<j'<r$ then $u$ has both coordinates positive and each decreasing hop lands on $y$ with $y_1,y_2\ge0$, $y_1+y_2=r-1$, that is $\abs y_1=r-1<r$ and $y\notin\Omega_r$ (such a hop would land inside the removed diamond).
+\step{2}{3} $\operatorname{dist}(W,\mathcal E_U)\ge2m$.
+\pf For $w=(r-j,j)\in W$ and $u=(r-j',j')\in\mathcal E_U$ with $j'\le0$ the Manhattan distance is $\abs{j-j'}+\abs{(r-j)-(r-j')}=2(j-j')\ge2j\ge2m$. If $j'\ge r$ it is $2(j'-j)\ge2(r-j)\ge2m$.
+\step{2}{4} The opposite endpoints $\mathcal E_\Omega\subseteq\Omega'$ have $\operatorname{dist}(W,\mathcal E_\Omega)\ge2m+1$.
+\pf Let $j'\le0$ and $y\in\Omega'$ be obtained from $u$ by a decreasing hop. Then $y_1+y_2=r-1$ and $\abs y_1\ge r$ forces $y_1\ge r$ and $y_2\le-1$ (the case $y_2=0$ would give $\abs y_1=r-1$), and $y_1=r-1-y_2$. For $w=(r-j,j)$ the distance is $(y_1-(r-j))+(j-y_2)=2(j-y_2)-1\ge2(j+1)-1=2j+1\ge2m+1$. If $j'\ge r$ interchange the two coordinates: the bound is $2(r-j)+1\ge2m+1$.
+\step{2}{5} The product.
+\pf The first resolvent identity $G_\Omega=G_{\rm dec}+G_{\rm dec}\mathsf C_2G_\Omega$ (as $H_\Omega-z=H_{\rm dec}-z-\mathsf C_2$) compressed to $W\subseteq U$: $\mathsf r_WG_{\rm dec}=\mathsf r_WG_U\,\mathsf r_U$ reaches only the $U$ side, and $\mathsf C_2$ carries the $\Omega'$ component into $U$ through $C$ only. Therefore
+\[
+ \mathsf r_W(G_\Omega-G_U)\mathsf r_W^*=\mathsf r_WG_U\mathsf r_{\mathcal E_U}^*\;C\;\mathsf r_{\mathcal E_\Omega}G_\Omega\mathsf r_W^*,
+\]
+a single product ($C$ is supported on $\mathcal E_U\times\mathcal E_\Omega$). Apply (5) of \nref{dg-halfplane} to the first factor (in the induced graph $U$, distance $\ge2m$) and to the third (in the induced graph $\Omega_r$, distance $\ge2m+1$): the norm is at most $(2/b)\ee^{-2\varkappa m}\cdot2J\cdot(2/b)\ee^{-\varkappa(2m+1)}=8Jb^{-2}\ee^{-\varkappa(4m+1)}$. The other edges follow by the rotation symmetry of the hypotheses.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf (a) is steps $\langle1\rangle1$ and $\langle1\rangle2$, (b) is step $\langle1\rangle3$, (c) is step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The bound (1) is sharp as a uniform bound (attained at $r=1$); for $r>1$ the referee notes that the Gram matrix connects consecutive sites of the whole cycle and has some row sums below $5$, so its Perron eigenvalue is strictly below $5$, hence $\norm{\Gamma_r}<\sqrt5J$ (not part of the listed statement). (ii) The sparse incidence does not give four independent surface inversions: the self-energy $\Gamma_rg_{r+1}\Gamma_r^*$ can couple every part of the shell that carries a nonzero block of $g_{r+1}$. (iii) (2) is a compression to \emph{one stretch}, with equality of fields on the whole common half-plane $U$, which is stronger than matching the fields on a neighbourhood of the stretch; the values on $\Omega_r\setminus U$ are unrestricted. (iv) The bound degrades as $b\downarrow0$. (v) The comparison adds to the whole-diamond cut estimate of \texttt{tt-diamond}, which concerns a different observable (the dilated wave); the report states that its norm bound reproduces the interface norm of REVIEW48 \S3.3, step 1.
+\end{remark}
+\begin{remark}
+\emph{Check.} The incidence counts and the maximal Gram row sums were verified for $r=0,\dots,48$ by the exact script of \texttt{tt-diamond}; the referee enumerated the two cut distances of steps $\langle2\rangle3$ and $\langle2\rangle4$ independently in Cartesian coordinates through radius $44$. The resolvent-identity step and the application of (5) were audited analytically and not recomputed numerically.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle3$ states the Gram row-sum computation in full ($1+2+2$ and $2+2$) and the eigenvalue $5$ at $r=1$ ($\Gamma_1\Gamma_1^*/J^2=3I+\mathsf A_4$); the report and the referee give the row sums and say that the constant vector gives equality at $r=1$, but do not write the matrix $3I+\mathsf A_4$. The proof does not rely on it for the bound, which is the cited result of \texttt{tt-diamond}, step $\langle1\rangle2$.
+\end{remark}

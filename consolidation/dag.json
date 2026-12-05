@@ -815,10 +815,533 @@
     "fm-ladder",
     "fm-kernel"
    ],
-   "statement": "Open: no new benchmark horizon from F1–F5; full ambient moment dictionaries of dimension 10⁷⁰ to 10²²⁸ are costs, not necessary ranks; missing: a small certifiably accurate spatial test space for marked two-energy data; the author's subjective odds 50%, 20%, below 10%.",
+   "statement": "Open: no new benchmark horizon from F1–F5; full ambient moment dictionaries of dimension about 10^70.3 to 10^228.3 are costs, not necessary ranks; missing: a small certifiably accurate spatial test space for marked two-energy data; the author's subjective odds 50%, 20%, below 10%.",
    "source": "REPORT47 §11, §12, §1 item 7",
    "referee": "REVIEW47 §8 last paragraph, §6 step 6; no statement on the odds",
    "checks": "none"
+  },
+  {
+   "id": "tt-diamond",
+   "group": "A",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "tt-certificate",
+    "tt-patch"
+   ],
+   "statement": "A_r = min{4·5^r z^{2r+2}, 5(2z)^{2r+2}}/((r+1)!)²: the open-diamond wave ⊗ empty exterior vacuum is within squared distance A_r of the dilated wave; squared Schmidt tail after one term ≤ min(1, A_r); uniform in the disorder and the volume; radii 30, 37, 48 give vector error ≤ 1/1024 through z = 4.7, 6, 8.",
+   "source": "REPORT48 §3.3 steps ⟨1⟩1, ⟨1⟩2, (3), §3.4 step ⟨1⟩1, summary item 3",
+   "referee": "REVIEW48 §3.3 steps 1, 2, §3.4 step 1, verdict row 3 CORRECT; statement 3",
+   "checks": "exact rational scan of the radii, incidence norms to r = 48, β_r(1/2) (exact.py, exact.out)"
+  },
+  {
+   "id": "tt-ranks",
+   "group": "A",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "tt-certificate",
+    "tt-patch",
+    "tt-diamond"
+   ],
+   "statement": "At σ/J = 2309/1000, radii 30, 37, 48 with total oscillator degree < 331, 532, 937 cost ≤ 1/512 in vector norm through z = 4.7, 6, 8; sufficient Schmidt cap min over the two sides of (N_s+1)·C(N_s+d−1, d−1); escape charge 73809/16777216 < 0.005 with a further error 1/4096; a sufficient count, far above the ranks sought numerically; no measured rank.",
+   "source": "REPORT48 §3.4 steps ⟨1⟩1, ⟨1⟩2 (step ⟨1⟩3 as a remark)",
+   "referee": "REVIEW48 §3.4, statement 4",
+   "checks": "exact integer thresholds 331, 532, 937 and charges (exact.py, exact.out)"
+  },
+  {
+   "id": "tt-vacuum",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "checked",
+   "deps": [
+    "tt-certificate"
+   ],
+   "statement": "For w > 0 at the launch cut r = 0 the exterior reduced state has the entry iwz³/6 + O(z⁴) between the one-quantum state at a neighbour and the vacuum, nonzero for 0 < z < w/(4(4+4w)⁴), so the exterior vacuum is not in general a Schmidt vector; ring rank ≤ ∏D_e; the ring spectrum fixes neither the allocation (Bell pair) nor the doubled-leg ranks; tail test \\|τ_k(φ) − τ_k(ψ)\\| ≤ ‖φ − ψ‖.",
+   "source": "REPORT48 §3.3 steps ⟨1⟩3–⟨1⟩5, summary item 4",
+   "referee": "REVIEW48 §3.3 steps 3–5, verdict row 4 FALSE (proposed assertion), refutation correct; statement 5",
+   "checks": "exact application of the Hamiltonian three times: coefficient 2309/1000, cubic 2309/6000 at w = 2309/1000 (exact.py)"
+  },
+  {
+   "id": "tt-open",
+   "group": "A",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "tt-certificate",
+    "tt-patch",
+    "tt-diamond",
+    "tt-ranks",
+    "tt-vacuum",
+    "tt-numerics"
+   ],
+   "statement": "Not proved: an accuracy-sufficient economical inner rank profile at z = 4.7, 6, 8, a law of growth in time, per-bond or angular ranks, a new enclosure; the failure of the computed trajectory proves no lower bound on a rank; the author's subjective odds (opinions).",
+   "source": "REPORT48 §§5, 6, summary item 6",
+   "referee": "REVIEW48 verdict row 6 NOT PROVED, closing paragraph",
+   "checks": "none"
+  },
+  {
+   "id": "cg-gram",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "sp-frame"
+   ],
+   "statement": "Finite patch, launch δ_o: G_s,xy = σ²E⟨(K_x−s_x)δ_o,(K_y−s_y)δ_o⟩, anomalous B_s = −G_s, ⟨a_x⟩ = −iσμ_x, G_s = G + σ²(μ−s)(μ−s)ᵀ, G·1 = 0, G_0·1 = σ²tμ, 0 ≤ tr G ≤ tr G_0 ≤ (σt)²; the uniform coordinate is a coherent state of amplitude −iσt/√N, a vacuum after mean displacement; plane: entrywise, trace class, no uniform oscillator.",
+   "source": "REPORT50 §3.1 steps ⟨1⟩1–⟨1⟩4, (1), summary item 1",
+   "referee": "REVIEW50 §A, Record A, steps 1–4, verdict row 1 CORRECT",
+   "checks": "exact Taylor/Wick check on a plaquette launch through degree six (formula check); floating-point finite-difference check on a 3×3 field"
+  },
+  {
+   "id": "cg-optimum",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cg-gram",
+    "mm-reached"
+   ],
+   "statement": "After mean displacement, real eigenbasis of G and squeezes e^{4r_k} = 1+4n_k give occupations g(n_k), g(n) = (√(1+4n)−1)/2, zero first and anomalous moments; over ALL affine Gaussian frames the least occupation outside any m modes is Σ_{k>m} g(n_k); vacuum, total-degree and per-mode cutoff bounds (one-sided, one time); plane version; pair-vector Gram 2G − 2σ²Cov(k).",
+   "source": "REPORT50 §3.2 steps ⟨1⟩1–⟨1⟩4, summary item 2",
+   "referee": "REVIEW50 §B, Record B, steps 1–5, verdict row 2 CORRECT; step 5 replaces the §6 sentence on higher moments",
+   "checks": "none (algebra); oscillator example of step 3 checked by the referee"
+  },
+  {
+   "id": "cg-rotation",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "ft-certificate"
+   ],
+   "statement": "A fixed real orthogonal field rotation u = Ov leaves the dilation and spatial probabilities unitarily equivalent: generator −JA + σΣ n_x Σ_k O_kx(a_k + a_k†), residual inequality for a finite Hermite trial, operator error δ√(e_c e_r) of a rounded block; the exact inequalities of ft-certificate (a)–(e) transport under its hypotheses, its rounding allowances do not; D_4 signed-permutation reduction.",
+   "source": "REPORT50 §3.3 steps ⟨1⟩1–⟨1⟩3, summary item 3 first part",
+   "referee": "REVIEW50 §C, Record C, steps 1–3, verdict row 3 CORRECT",
+   "checks": "none in the node; 3×3 code check of the degree-two cutoff in cg-numerics"
+  },
+  {
+   "id": "cg-moving",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cg-gram",
+    "cg-optimum"
+   ],
+   "statement": "Finite patch, frame W = D(c)L_Ω with C¹ c, real invertible Ω: the Hamiltonian is W*HW − iW*Ẇ = −JA + σΣ n_x(Ω⁻¹q)_x − (Ω⁻ᵀċ)ᵀq + ¼{pᵀΘq + (Θq)ᵀp}, Θ = Ω̇Ω⁻¹; c = σμ, Ω = (I+4G)^{1/4} is C¹ through eigenvalue coincidences and attains the minimum total occupation Σ g(n_k) at every time.",
+   "source": "REPORT50 §3.4 steps ⟨1⟩1–⟨1⟩2, (2), summary item 3 second part",
+   "referee": "REVIEW50 §D, Record D, steps 1–2, verdict row 3 CORRECT",
+   "checks": "none (product-rule check of signs and the factor 1/4 by the referee)"
+  },
+  {
+   "id": "cg-obstruction",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "cg-gram",
+    "cg-optimum"
+   ],
+   "statement": "Obstruction on a FIXED finite connected patch (N ≥ 2), ϖ = ½·38^{−D}, γ = p_Λϖ²/(16N): for Jt ≥ 1/ϖ, G ≽ γ(σt)²(I − 11ᵀ/N) and every affine Gaussian frame has occupation ≥ (N−m−1)g(γ(σt)²) ≥ (N−m−1)(√γ σt − ½) outside any m ≤ N−2 modes; finite limit Σ√θ_k; conditional plane reduction (no positive θ or onset proved).",
+   "source": "REPORT50 §3.5 steps ⟨1⟩1–⟨1⟩5, summary item 3 third part",
+   "referee": "REVIEW50 §E, Record E, steps 1–5 incl. E.4 and E.5, verdict row 3 CORRECT",
+   "checks": "pinning margin (45/98)² > 1/16 in exact rational arithmetic (arithmetic of step 2)"
+  },
+  {
+   "id": "cg-volume",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "sp-frame",
+    "cg-gram"
+   ],
+   "statement": "Open square B_r of radius r ≥ 0 coupled to the plane by restriction of the field; c_a = 2J sinh a, 𝓛 = 2√2 J e^{−ar}(e^{c_a t}−1)/c_a: wave norm difference and Hilbert–Schmidt difference of the normalised derivative arrays ≤ 𝓛, trace-norm difference of raw and centered Grams over (σt)² ≤ 2𝓛 and 6𝓛; evaluations 3.98617·10⁻⁹, < 2.598·10⁻⁵, < 2.259·10⁻⁸.",
+   "source": "REPORT50 §3.6 steps ⟨1⟩1–⟨1⟩2, §4.2 evaluations",
+   "referee": "REVIEW50 §F, Record F, steps 1–4, verdict row 3 (radius-zero repair)",
+   "checks": "closed form evaluated in floating point with upward rounding (exact.log)"
+  },
+  {
+   "id": "cg-open",
+   "group": "A",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "cg-optimum",
+    "cg-rotation",
+    "cg-obstruction",
+    "cg-volume",
+    "cg-numerics"
+   ],
+   "statement": "Open: no tested Gaussian frame gives a cost advantage or a new enclosure (last tabulated width-0.01 horizon stays 4.700 in fc-curve); positivity and onset on the benchmark plane; late-spectra volume convergence; lower bounds on projection loss or basis size; feasibility of 4.75, 6, 8; the author's odds (15%, below 5%, below 1%).",
+   "source": "REPORT50 §6, §7",
+   "referee": "REVIEW50 §I step 6, §E.5, §J (not refereed as a result; the odds are the author's)",
+   "checks": "none"
+  },
+  {
+   "id": "cp-balls",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "mm-spatial"
+   ],
+   "statement": "Positive height b = λ/2: Schur recursion on diamond shells (8j+4 bonds) and rows; exact image (2) of the relaxed class ‖2bg − iI‖ ≤ 1 with centre/radius factors, ‖B‖ ≤ ‖Υ‖²/(b+‖Υ‖²); nested, enclosing all completions, diameter ≤ 4‖Γ‖²b⁻³e^{−2ϰ(n−1)}, ϰ = log(1+b/(8J)), uniform in E; repaired energy-integral budget.",
+   "source": "REPORT51 §1 steps ⟨1⟩1–⟨1⟩6, (1)–(4), summary item 1",
+   "referee": "REVIEW51 §1, verdict row 1 CORRECT AFTER REPAIR; accepted statement 1",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-source",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "cp-balls"
+   ],
+   "statement": "Source-direction enclosure (1) of the projected escape by the same balls, with deviations ς, ς_Θ and p_D; uniform under continuation; convergence for diamonds.",
+   "source": "REPORT51 §2, (5), summary item 1",
+   "referee": "REVIEW51 §2, verdict row 1; accepted statement 1",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-cylinder",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "mm-register"
+   ],
+   "statement": "The labelled return cylinder (ket hops o→y→o at 0 < s₁ < s₂ < t, bra path still) has density −J²exp[−σ²(s₂−s₁)²] < 0; no positive measure or positive hidden pushforward reproduces the signed cylinders; positive laws exist for other objects.",
+   "source": "REPORT51 §5 step ⟨1⟩1, summary item 4",
+   "referee": "REVIEW51 §5 step 1, verdict row 4 CORRECT; accepted statement 4",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-tilt",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cp-balls",
+    "cp-source",
+    "mm-spatial"
+   ],
+   "statement": "The \\|G_xo\\|²-tilted field at fixed E, b is sampled exactly by rejection with acceptance b²\\|G_xo\\|²; one-site conditional (9) with explicit Gaussian integral; on finite connected patches two-sweep CFTP reset with probability (pq)ⁿ > 0 (volume-dependent constants); the three tilts differ.",
+   "source": "REPORT51 §5 steps ⟨1⟩2–⟨1⟩6, (9)–(11), summary item 4",
+   "referee": "REVIEW51 §5, verdict row 4 CORRECT; accepted statement 4",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-minorisation",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "cp-balls",
+    "tn-cut"
+   ],
+   "statement": "Metric contraction ‖Γ‖²/(b²+‖Γ‖²) in the Finsler length; one-step common mass is zero for any nonzero coupling (check of the Schur formula in its scalar case); explicit two-step scalar common mass δ at fixed E, b; matrix multi-layer open.",
+   "source": "REPORT51 §6 steps ⟨1⟩1–⟨1⟩3, summary item 5",
+   "referee": "REVIEW51 §6, verdict row 5 CORRECT (contraction, scalar two-step), one-step minorisation FALSE; accepted statement 5",
+   "checks": "none (analytic); scalar two-step constant verified"
+  },
+  {
+   "id": "cp-open",
+   "group": "A",
+   "kind": "open",
+   "status": "open",
+   "deps": [],
+   "statement": "Open: a common component after several matrix layers; a population bound on cost or patch bias; an input model allowing a plateau sample; the author's subjective odds 0.9 (0.1J), 0.15 (0.03J, two fields), 0.6 (halving time at 0.1J).",
+   "source": "REPORT51 §9, summary items 5, 7",
+   "referee": "REVIEW51 verdict row 7 NOT PROVED as a runtime prediction",
+   "checks": "none"
+  },
+  {
+   "id": "rp-diamond",
+   "group": "A",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "tn-dilation"
+   ],
+   "statement": "Plane or open patch: the uncut interface of the diamond of radius r has 8r+4 edges; the open-diamond trial ⊗ empty exterior vacuum is within squared distance 4·6^r z^{2r+2}/[(r+1)!]² (z = J\\|t\\|) of the dilated wave; projection loss and Σ_{i>1}s_i² (capped at one) obey it; conditioning on the vacuum changes a commuting detector by at most the loss; PEPS rank ≤ ∏D_e; radii 30/31, 39/40, 52/53 at z = 4.7, 6, 8. Weaker than tt-diamond (preferred).",
+   "source": "REPORT49 §3 steps ⟨1⟩1–⟨1⟩5, (1), summary item 1",
+   "referee": "REVIEW49 §2, verdict row 1 CORRECT; statement 1",
+   "checks": "exact rational scan of radii (both constants), edge counts to r = 19, rational patch bound (exact_checks.py)"
+  },
+  {
+   "id": "rp-contraction",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "tn-dilation"
+   ],
+   "statement": "Exact arithmetic, all nonzero directions kept: the paired-leg angular sweep contracts the identity or vacancy network of the occupation/field PEPS on a centred square clipped by a diamond; regular-stretch stencil −J[f(k)+f(k+1)] and inward Schur term C_r G_{r+1} C_r^*; exact normalised vacancy = escape in the one-particle sector. No error bound for a truncated contraction, no rank estimate.",
+   "source": "REPORT49 §4 opening, steps ⟨1⟩1–⟨1⟩4, §4.4 step ⟨1⟩1, summary item 2 (proved part)",
+   "referee": "REVIEW49 §3.1 steps ⟨1⟩3, ⟨1⟩4, §3.4 step ⟨1⟩1, verdict row 2 CORRECT AFTER REPAIR; statement 2",
+   "checks": "none (small code checks of the readout are not used)"
+  },
+  {
+   "id": "rp-tree",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Finite binary tree, independent true leaves, probability rules per occurrence, fixed postorder: 𝔼f − ν_rt f = Σ_v (π_v − ν_v) t_v exactly, one term per occurrence, coefficient one; with fitted tests integrable under π_v and ν_v: error ≤ Σ_v(\\|(π_v − ν_v)t̂_v\\| + osc_{π_v+ν_v}(t_v − t̂_v)).",
+   "source": "REPORT49 §5 statement, (2), steps ⟨1⟩1, ⟨1⟩2",
+   "referee": "REVIEW49 §4, verdict row 3 CORRECT AFTER REPAIR; statement 4 (first part)",
+   "checks": "toy rational two-leaf checks of the telescope (exact_checks.py)"
+  },
+  {
+   "id": "rp-residual",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Obstruction: vanishing residuals of all-current-sibling tests do not imply zero root error; two independent standard Gaussians, point masses at 0, f = g(x)g(y), g = 1 − e^{−x²/2}: all such residuals vanish, root error (1 − 1/√2)²; the first mixed residual is the full error.",
+   "source": "REPORT49 §5 step ⟨1⟩3, summary item 3",
+   "referee": "REVIEW49 §4 step ⟨1⟩3, verdict row 3 (implication FALSE); statement 4 (second half)",
+   "checks": "closed-form Gaussian integral"
+  },
+  {
+   "id": "rp-columns",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Exact arithmetic: retaining marks and region endpoints gives the exact Schur-reduced marked resolvent with cacheable region corrections; degree-K shifted-column series error ≤ e_K = (2/b)e^{−(K+1)arsinh(b/a)}/(1−e^{−arsinh(b/a)}); cosine quadrature with 40-term nearest-bin evaluation (spacing ≤ b/2) adds ≤ (2+2K)e_K + (1+2K)4^{−40}/[b(1−1/4)]; observable error ≤ (32/π)(19e + 9be²).",
+   "source": "REPORT49 §6.1 steps ⟨1⟩1–⟨1⟩3, §6 step ⟨1⟩3, summary item 4 (proved part)",
+   "referee": "REVIEW49 §5.1, statement 5",
+   "checks": "none for the bounds (floating-point grid checks in rp-numerics)"
+  },
+  {
+   "id": "rp-open",
+   "group": "A",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "rp-diamond",
+    "rp-contraction",
+    "rp-propagation",
+    "rp-tree",
+    "rp-residual",
+    "rp-columns",
+    "rp-numerics"
+   ],
+   "statement": "Not proved: a repeatable advantage of the radial PEPS or the trained tree over sampling at equal cost; a certified error for a truncated radial contraction; a single profile valid at all times; the error of the tree's fitted tests; the author's 15% and 20% estimates (opinions).",
+   "source": "REPORT49 §8, summary item 5",
+   "referee": "REVIEW49 verdict row 5 NOT PROVED, §6",
+   "checks": "none"
+  },
+  {
+   "id": "dg-halfplane",
+   "group": "A",
+   "kind": "theorem",
+   "status": "checked",
+   "deps": [
+    "mm-spatial"
+   ],
+   "statement": "Diagonal half-plane at height b = λ/2: Schur recursion g_r = f_r(g_{r+1}) with Γ = −J(I+S) (injective, dense non-closed range); exact image of the relaxed class ‖2bg − iI‖ ≤ 1, nesting, enclosure, forgetting with diameter min(1/b, 16J²b⁻³e^{−2ϰ(n−1)}), set estimate, relative path-length contraction 4J²/(b²+4J²) in the tangent size, clean symbol −2/(z+√(z²−4c_q²)), unique stationary law of the fresh-layer kernel.",
+   "source": "REPORT52 §3.1 steps ⟨1⟩1–⟨1⟩7, (1)–(7), summary item 1",
+   "referee": "REVIEW52 §1 steps 1–7, verdict row 1 CORRECT; accepted statement 1",
+   "checks": "clean symbol at rational decaying roots and the two imaginary-part identities (exact, referee); the author's 12 sine integrals and dense code checks (floating point)"
+  },
+  {
+   "id": "dg-obstruction",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "dg-halfplane"
+   ],
+   "statement": "Two obstructions: the one-step norm derivative at g = 0 is −iΓΓ*/b² with norm 4J²/b² (also a.s. on a Gaussian layer), so no strict norm contraction for 0 < b ≤ 2J; no bounded forward inverse-hopping transfer on the full port; even cylinder has a staggered kernel.",
+   "source": "REPORT52 §3.1 steps ⟨1⟩5, ⟨1⟩7, §5, summary item 2",
+   "referee": "REVIEW52 §1, verdict row 2 FALSE for both properties, CORRECT as refutations; accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "dg-corners",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "dg-halfplane",
+    "tt-diamond"
+   ],
+   "statement": "Diamond incidence: 8r+4 bonds between shells, ‖Γ_r‖ ≤ √5 J (sharp at r = 1), ‖Γ_0‖ = 2J; local comparison of the unmarked exterior surface compressed to m ≤ j ≤ r−m with the half-plane, 8Jb⁻²e^{−ϰ(4m+1)}.",
+   "source": "REPORT52 §3.2 steps ⟨1⟩1–⟨1⟩2, summary item 3",
+   "referee": "REVIEW52 §2 steps 1–2, verdict row 3 CORRECT; accepted statement 3",
+   "checks": "incidence counts for r = 0,…,48 (exact, REVIEW48 script, via tt-diamond); cut distances enumerated by the referee through radius 44"
+  },
+  {
+   "id": "dg-ranks",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "dg-halfplane",
+    "dg-corners"
+   ],
+   "statement": "Absolute ε-rank bounds independent of length: [⌈log(2/(bε))/(2ϰ)⌉]₊ for a straight cut and 2[⌈log(2/(bε))/ϰ⌉]₊ for diamond arcs and cyclic splits; positive probability p of rank ≥ 1 across a midpoint for large radius and ε < g_*/4; no typical rank or radial rate.",
+   "source": "REPORT52 §3.3 steps ⟨1⟩1–⟨1⟩3, summary item 4",
+   "referee": "REVIEW52 §2 steps 3–4, verdict row 4 CORRECT; accepted statement 4",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "dg-cylinder",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "dg-halfplane"
+   ],
+   "statement": "Cylinder quotient by (−L, L), L ≥ 3: the compression of the cylinder surface operator to a window with buffer m differs from the half-plane one by at most 4Jb⁻²(e^{−2ϰm}+e^{−ϰ(2m+1)}) under coupling of the fields on L consecutive columns; fixed windows converge; zero-termination bound.",
+   "source": "REPORT52 §3.5 steps ⟨1⟩1–⟨1⟩2, (8), summary item 6",
+   "referee": "REVIEW52 §5 step 1, verdict row 6 CORRECT; accepted statement 6",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "dg-circuit",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "tt-certificate",
+    "tt-diamond",
+    "dg-corners"
+   ],
+   "statement": "Product-formula circuit at fixed depth: four disjoint-bond stages (direction, parity of the smaller layer label) and one on-site stage per slice; regular diagonal edge incidence ending in the four diamond corner rows; geometry only.",
+   "source": "REPORT52 §3.6, summary item 7",
+   "referee": "REVIEW52 §5 step 3, verdict row 7 CORRECT; accepted statement 7",
+   "checks": "none (combinatorial)"
+  },
+  {
+   "id": "dg-open",
+   "group": "A",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "cp-plateau"
+   ],
+   "statement": "Open: bound uniform as b → 0; typical rank or radial rate; certified statement about the Gaussian mean; general compressed-inversion complexity; the finite-query plateau obstruction unchanged by the slicing; the author's runtime odds 0.97, 0.75, 0.02, 0.55.",
+   "source": "REPORT52 §5, §6, summary item 8",
+   "referee": "REVIEW52 verdict row 8 (odds NOT PROVED; obstruction CORRECT), statement 8",
+   "checks": "none"
+  },
+  {
+   "id": "fb-fibres",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Static Gaussian square lattice, every finite t: the Hilbert–Schmidt channel is the periodic anchored direct integral (1)–(2) over momentum transfer q; each fibre is a norm-continuous contraction on every L^p(dk), adjoint B_{−t}(q); common-kick covariance positive semidefinite; zero fibre bistochastic; nonzero fibres not order preserving; diamond norms bound the L¹, L^∞ and (geometric mean) L² fibre norms.",
+   "source": "REPORT53 §1 steps ⟨1⟩1–⟨1⟩7, (1), (2), summary item 1",
+   "referee": "REVIEW53 §1, verdict row 1 CORRECT; accepted statement 1",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-coherent",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "fb-fibres",
+    "x-ch-dilation",
+    "d-hopping",
+    "d-plateau"
+   ],
+   "statement": "Plane: M_t = E e^{−itH} is multiplication by g_t(k), ‖M_t‖ = max∣g_t∣ ≤ 1, Φ_t = M_t·M_t* + Ξ_t with Ξ_t normal and completely positive; zero fibre bistochastic with forward atom exactly ∣g_t(p)∣² and continuous scattered density; symmetries; bond, window and plateau expansions with explicit remainders; B_{2t}−B_t² = −2σ²t²(I−D_0)+O(t³).",
+   "source": "REPORT53 §§1–2, summary item 2",
+   "referee": "REVIEW53 §1 step ⟨1⟩6 and §2, verdict row 2 CORRECT; accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-majorant",
+   "group": "A",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "x-am-strong"
+   ],
+   "statement": "Obstruction: at the benchmark the east/north subseries of the ungrouped absolute walk sum has divergent Laplace integral at b = σ(√(π/2) − w/2)/2; no bounded absolute majorant of the walk expansion of g_t exists in that form.",
+   "source": "REPORT53 §5.3, display (12), summary item 5 (FALSE)",
+   "referee": "REVIEW53 §5.3 step ⟨1⟩3, verdict row 5 CORRECT; accepted statement 5 (second half)",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-bridge",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "in-ko",
+    "fb-coherent"
+   ],
+   "statement": "At every finite t the compensated Brownian-bridge hopping expansion of in-ko (3), Fourier-summed with its endpoint phase, gives g_t(k); the pair interpolation is entire in α² with uniform remainder e^{4z−B}Σ_{j>D}B^j/j! at α = 1 and resummation e^{−(1−α²)B}g_t(k;ασ) on [0,1].",
+   "source": "REPORT53 §7, summary item 8",
+   "referee": "REVIEW53 Item 8, verdict row 8 CORRECT AFTER REPAIR; accepted statement 7",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "df-transfer",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "p-pointwise"
+   ],
+   "statement": "The population map of the averaged channel is convolution with p_t, so a density wave e^{iq·x} is an eigenvector with real square-invariant multiplier F(q,t) = Σ_x e^{−iq·x}p_t(x); 0 ≤ 1−F ≤ β(q)𝔐₂ for sign-change invariant laws with equal second moments; sharp split at diamond escape; weighted converse P◇_R ≤ Y_d/(1−π⁻²), factor < 1.113.",
+   "source": "REPORT54 §3.1, §3.3, summary item 1",
+   "referee": "REVIEW54 §1, verdict row 1 CORRECT; accepted statement 1",
+   "checks": "none (analytic); rational sine enclosures for the sharp factor 1.04923002–1.04923004 at R = 10"
+  },
+  {
+   "id": "df-strong",
+   "group": "A",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "d-hopping",
+    "d-plateau",
+    "d-four-site",
+    "d-structure",
+    "f-measure",
+    "f-expansion",
+    "p-pointwise",
+    "df-transfer",
+    "df-gap"
+   ],
+   "statement": "At fixed a = Jt and small h = J/σ: F = 1 − h𝔭(a)(4−2cos q₁−2cos q₂) with remainder r(a,h), its Cesàro version, the plateau form with coefficient (√π/2)h and D(h) for h ≤ 2⁻⁶⁴, the face expansion with L(a) = a𝔭(a), explicit remainder (13), and an ℓ¹ remainder (14) below 8.36e−5 at a = 0.05, h = 0.001.",
+   "source": "REPORT54 §3.7, summary item 6",
+   "referee": "REVIEW54 §6, verdict row 6 CORRECT; accepted statement 6",
+   "checks": "rational majorant 0.0000835481868421 recomputed (transcriber); 16,000-field patch sample reproduced by referee (sampled)"
+  },
+  {
+   "id": "wp-energy",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Deterministic unit launch ψ: averaged spectral law has mean ⟨ψ,H₀ψ⟩, variance Var_ψ(H₀)+σ²; disorder variance of the mean σ²Σ∣ψ∣⁴ = σ²I₄ (owner sketch S1 false); discrete Gaussian packet constants (3); tail 2exp[−(r−4J)²/(2σ²)]; full averaged support; omitted mass ε costs √ε (same-field normalised), ε+√ε (unnormalised).",
+   "source": "REPORT55 §3.1, summary item 1",
+   "referee": "REVIEW55 §1, verdict row 1 CORRECT; accepted statement 1",
+   "checks": "referee reproduced packet decimals (rest means −3.529988…−3.968872, I₄ = .07959393…)"
+  },
+  {
+   "id": "wp-continuum",
+   "group": "A",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "wp-energy"
+   ],
+   "statement": "At σ/J = Γ/𝔴: scalar shifts cancel at every cutoff; scaled rest variance Γ²𝔴²+1/4+o(1); averaged weight at H ≥ −3J of order 𝔴⁻² with explicit two-sided bound (10); strong resolvent convergence in probability implies channel convergence (conditional; Hsu–Labbé input not in the record; lattice limit open).",
+   "source": "REPORT55 §3.5, summary item 5",
+   "referee": "REVIEW55 §4 steps 1–4, verdict row 5 CORRECT; accepted statement 6",
+   "checks": "referee: upper bound at 𝔴 = 8 is b₈²+(Γ/8)² with b₈² ≈ .0001217134"
   },
   {
    "id": "e-count",
@@ -1127,6 +1650,20 @@
    "source": "REPORT43 §5 steps 4–6, (18); summary item 6",
    "referee": "REVIEW43 §5, verdict row 6: CORRECT; accepted statement 6",
    "checks": "replay of the scalar threshold script: 11249903 millionths, contraction 999999945852 trillionths (pivot verification not repeated)"
+  },
+  {
+   "id": "wp-far",
+   "group": "B",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "wp-energy",
+    "p-gap-measure"
+   ],
+   "statement": "At σ/J = 2.309, s = 3/4: fractional-moment bound (11) for ∣E∣ ≥ 16J, q(16J) = 0.9731532… ≤ 49/50 (contracts for ∣E∣/J > 15.75896759…); exterior norm (12) for d ≥ 3 uniformly in time; sector mass < 2.74·10⁻⁶; omission costs < 0.00166.",
+   "source": "REPORT55 §3.6, summary item 6",
+   "referee": "REVIEW55 §5 steps 1–5, verdict row 6 CORRECT AFTER REPAIR (range of the recursion); accepted statement 7",
+   "checks": "exact rational test 4⁴ < (49/50)⁸(16−4σ)³; 2exp[−72/σ²] = 2.729087736·10⁻⁶"
   },
   {
    "id": "s-series",
@@ -1515,6 +2052,105 @@
    "source": "REPORT42 §1, §5, §6",
    "referee": "not refereed (REVIEW42's closing sentence: the transfer and the benchmark radius remain open)",
    "checks": "none"
+  },
+  {
+   "id": "cp-plateau",
+   "group": "C",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "cp-balls"
+   ],
+   "statement": "Finite-query obstruction: for iid nondegenerate Gaussian potentials on the plane, ess inf(Π_Do \\| V_F) = 0 for finite D, F; no finite-query algorithm on an iid field oracle reproduces Π_Do(V) when EΠ_Do > 0, even with Gaussian-null exceptions; a sampler of a separately known annealed law is outside the statement.",
+   "source": "REPORT51 §4 steps ⟨1⟩1–⟨1⟩4, summary item 3",
+   "referee": "REVIEW51 §4, verdict row 3 CORRECT; accepted statement 3",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-plateau",
+   "group": "C",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "fb-fibres",
+    "fb-coherent",
+    "k-moment",
+    "d-structure",
+    "z-threshold",
+    "zb-threshold",
+    "in-saw2",
+    "ko-inner"
+   ],
+   "statement": "J,σ > 0 on the plane: the window average of the zero fibre converges strongly to a bistochastic positive contraction; bin bound (13) ⟨f,B_∞f⟩ ≥ ∣∫f∣² + ∣∫εf∣²/(4J²+σ²) at every disorder; tori: density (14), (15), Gram; plane density under uniform exponential confinement, with ranges w ≥ 11.249903, 11.135, 11.110 (conditions stated).",
+   "source": "REPORT53 §6, summary item 6",
+   "referee": "REVIEW53 §6 and replacement for the plane, verdict row 6 CORRECT AFTER REPAIR; accepted statement 6",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "df-existence",
+   "group": "C",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Existence of the ordinary limit of F(q,t) at every q does not imply tightness: uniform squares, mixtures a·δ_o with squares (any defect), axial four sites with (−1)ⁿ at the checkerboard; these are lattice laws, not a mass loss of the Gaussian model.",
+   "source": "REPORT54 §3.2 step ⟨1⟩4, §5 first item, summary item 2",
+   "referee": "REVIEW54 §2 item 2, verdict row 2; accepted obstruction",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "df-floors",
+   "group": "C",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "df-transfer",
+    "df-gap",
+    "z-retention",
+    "z-table",
+    "fm-return",
+    "p-pointwise"
+   ],
+   "statement": "At σ/J = 2.309, p_t(o) > 7e−16 and Σp_t² > 6.968e−12 for every t; F^λ(q) ≥ K(q) > 7e−16 and F(q,t) ≥ 2K−1 for every q and λ > 0; second and fourth gap moments give K(π,π) < 0.657116; these floors do not establish tightness.",
+   "source": "REPORT54 §3.5 steps 2–6, summary item 4",
+   "referee": "REVIEW54 §4, verdict row 4 CORRECT; accepted statement 4",
+   "checks": "rational and integer comparisons of constants.py reproduced (η = 7.4009884807e−16, 6.9681546120e−12, 0.6571156370)"
+  },
+  {
+   "id": "df-queries",
+   "group": "C",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "cp-plateau"
+   ],
+   "statement": "With an already drawn iid Gaussian field and finitely many adaptive site queries, the limiting collision of the quenched Abel law has conditional essential infimum zero after every finite reveal; no dominated finite-query success has positive probability; the annealed argument of df-floors is not subject to it.",
+   "source": "REPORT54 §3.6 step ⟨1⟩5, summary item 5",
+   "referee": "REVIEW54 §5 step 8, verdict row 5; accepted obstruction",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "df-open",
+   "group": "C",
+   "kind": "open",
+   "status": "open",
+   "deps": [],
+   "statement": "Open: tightness and a macroscopic retained fraction at the benchmark, instantaneous imbalance floor, finite Cesàro windows, quenched statements beyond the obstruction, small-q peak width as the rate falls, ordinary-time limit of C_t with deficient mass; the author's odds 55%, 25%, 65%, 20%, 25%.",
+   "source": "REPORT54 §5, §6",
+   "referee": "REVIEW54 §8",
+   "checks": "none"
+  },
+  {
+   "id": "wp-queries",
+   "group": "C",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "cp-plateau"
+   ],
+   "statement": "Compact nonnegative diagonal retention: quenched plateau has conditional ess inf zero after every finite reveal (periodic completion, softened atom); if its mean is positive, no exact finite-query Bernoulli retention sampler in the iid-field oracle; smearing the launch does not remove the obstruction.",
+   "source": "REPORT55 §3.4 last step, summary item 3",
+   "referee": "REVIEW55 §3 steps 3–4, verdict row 3 CORRECT; accepted statement 5",
+   "checks": "none (analytic)"
   },
   {
    "id": "e-square",
@@ -2141,6 +2777,279 @@
    "source": "REPORT47 §7 steps ⟨1⟩1–⟨1⟩6, (11)–(14), summary item 5",
    "referee": "REVIEW47 §5, verdict row 5 CORRECT; accepted statement 6",
    "checks": "none (analytic); author's ladder.py identities"
+  },
+  {
+   "id": "tt-certificate",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Finite Hermite coefficients, positive cells, b_{m+1}=0, charge one: state error ≤ initial error + crossed jumps + Σ θ^{j+1}‖b_{j+1} − δG b_j/(j+1)‖; split (a,𝗱,c) valid for coefficients supported by the cell projection; escape charge 2‖Qp‖E + E²; rational coupling floor 2δ‖b_j‖/[C(j+1)]; exact contraction; no exact TT witness claimed; patch-only residual needs a separate patch charge.",
+   "source": "REPORT48 §3.1 steps ⟨1⟩1–⟨1⟩6, (1), summary item 1",
+   "referee": "REVIEW48 §3.1, verdict row 1 CORRECT AFTER REPAIR; accepted statement 1",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "tt-patch",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [],
+   "statement": "Any real diagonal, integers L ≥ R ≥ 0, z = J\\|t\\|: \\|P_R − P_{R,B_L}\\| ≤ 8z^{2L−R+2}/(2L−R+2)! (open square in the maximum norm), samplewise and averaged; at R = 10 radii 14, 15, 17, 18 give < 10⁻³ for T = 4.7, 6, 7, 8 (exact charges given).",
+   "source": "REPORT48 §3.2 steps ⟨1⟩1, ⟨1⟩2, (2), summary item 2",
+   "referee": "REVIEW48 §3.2, verdict row 2 CORRECT; statement 2",
+   "checks": "exact rational comparisons for every smaller radius (exact.py, exact.out)"
+  },
+  {
+   "id": "cp-sampler",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Exact discrete landing/escape decision at clock rate λ for a fixed field with a real-value oracle: nested certified intervals, finite queries a.s., finite-time bound e_L(t) = min{2, 2√2(Jt)^{L+1}/(L+1)!}, finite-bit repair T₊Δ_V + 𝔐₀Δ_t, cost formula and radius tails.",
+   "source": "REPORT51 §3 steps ⟨1⟩1–⟨1⟩4, (6), (7), summary item 2",
+   "referee": "REVIEW51 §3, verdict row 2 CORRECT AFTER REPAIR; accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-debias",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cp-sampler"
+   ],
+   "statement": "Random-level debiasing with γ = min(log 4, λ/(2eJ)) gives an unbiased ESTIMATOR (not a landing sample) of the Abel escape: finite second moment, finite expected real-arithmetic work under iid Gaussian disorder; stratified rounding identity for enclosures independent of the fresh uniform.",
+   "source": "REPORT51 §3 steps ⟨1⟩5–⟨1⟩6, (8), §7 step 4, summary item 2",
+   "referee": "REVIEW51 §3 steps 4–6, verdict row 2; accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "cp-certificate",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "tn-endpoints",
+    "cp-balls",
+    "cp-source"
+   ],
+   "statement": "Recurrence h_{j+1} = (I−2aΩ⁻¹)h_j with Abel multiplier 2b/(2b+i(e−f)) and tail; verified-residual enclosure; directed-rounding verification: 50 frozen-input stop intervals, four matched differences at 0.1J (mean [0.0102037712, 0.0108913304]), A₁₀(0.03J) ∈ [0, 0.818338148] by exact rational evaluation.",
+   "source": "REPORT51 §7, §8 tables, summary item 6",
+   "referee": "REVIEW51 §7–§8, verdict row 6 CORRECT AFTER REPAIR; accepted statement 6",
+   "checks": "referee reran directed-rounding code (50 intervals, 4 differences, exact rational 0.03J)"
+  },
+  {
+   "id": "rp-propagation",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "z-finite-time",
+    "ft-costs"
+   ],
+   "statement": "Finite patch, fixed field, a = 4J + max\\|σv_x\\|: Chebyshev/Bessel propagation through degree m has launch-vector error ≤ 2^{1−m}e^{3aT/4} for \\|t\\| ≤ T (exact arithmetic, no rounding claim); B_52 to the plane changes the escape probability from B_10 by ≤ 4√2·16^{53}/53! < 0.000009 through J\\|t\\| ≤ 16.",
+   "source": "REPORT49 §4.3 steps ⟨1⟩1, ⟨1⟩3",
+   "referee": "REVIEW49 §3.3, statement 3 (row 2 for §4)",
+   "checks": "exact rational check 4√2 < 5.66 and 5.66·16^{53}/53! < 9·10⁻⁶ (exact_checks.py)"
+  },
+  {
+   "id": "dg-sweep",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "dg-halfplane",
+    "mm-spatial"
+   ],
+   "statement": "Storage-error charges, disc enclosure of the source, Laguerre readout with shift 4J, residual charges and banded-selected-inverse proposals verified on the original sparse matrix; enclosure for every continuation; seven frozen-input boxes conditional on the arithmetic model; referee's computable retraction and underflow count.",
+   "source": "REPORT52 §3.4 steps ⟨1⟩1–⟨1⟩6, (7), §4 first table, summary item 5",
+   "referee": "REVIEW52 §3 steps 1–6 and repair paragraph, §4; verdict row 5 CORRECT AFTER REPAIR; accepted statement 5",
+   "checks": "replays of four fields at 0.1 and two at 0.03, rounding constants (floating point, exact decimals)"
+  },
+  {
+   "id": "fb-enclosure",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "x-ch-dilation",
+    "fb-coherent"
+   ],
+   "statement": "σ/J = 2309/1000: certified enclosures of g_t(k) on the momentum grid, of max_k∣g_t(k)∣ and of the return amplitude for all J∣t∣ ≤ 7/2 from exact walk counts through 19 hops, integer and rational reconstruction; sup_k∣g_t∣² has width ≤ 0.00953325 through 27/8 and is < 0.01 on [71/32, 27/8].",
+   "source": "REPORT53 §§3–4, certified benchmark values, summary item 3",
+   "referee": "REVIEW53 Item 3, checks, verdict row 3 CORRECT; accepted statement 3",
+   "checks": "counts recounted byte for byte (SHA-256 3c5bf28b…); verifier rerun; independent exact Hermite calculation inside the reported disc (exact)"
+  },
+  {
+   "id": "fb-beam",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "fb-enclosure"
+   ],
+   "statement": "σ/J = 2309/1000: radial complex contour shift gives an integrated power-law envelope of the coherent mass (exponent 2η = 0.0740…, C < 1.17), a horizon after which aperture averages are below a target, and an effective all-time reduction for aperture averages with computable densities.",
+   "source": "REPORT53 §5.1, summary items 4, 9",
+   "referee": "REVIEW53 §5.1 and replacement for item 9, verdict rows 4, 9; accepted statement 4 (first half)",
+   "checks": "none (analytic); referee's horizon 6.12e28"
+  },
+  {
+   "id": "fb-temporal",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "fb-enclosure",
+    "d-structure"
+   ],
+   "statement": "σ/J = 2309/1000: torus transfer gives the uniform time mean-square bound (10) of g_t(k), the atomless instantaneous ceiling limsup_t sup_k∣g_t(k)∣ ≤ e^{−w²/8} (amplitude, ≈ 0.51), and the root marginal statement; no decay of the supremum is claimed.",
+   "source": "REPORT53 §§5.2–5.3, summary item 4",
+   "referee": "REVIEW53 §§5.2–5.3, verdict row 4 CORRECT; accepted statement 4 (second half)",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-strong",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "fb-coherent",
+    "x-am-strong"
+   ],
+   "statement": "For σ/J > 4√(π/2): explicit exponential-in-time envelope (11) for ∣g_t(k)∣ uniform in k, from the one-path Gaussian residence-time formula and ‖M_t‖ ≤ 1.",
+   "source": "REPORT53 §5.3, summary item 5 (proved part)",
+   "referee": "REVIEW53 §5.3, verdict row 4 CORRECT (stronger-disorder bound); accepted statement 5 (first part)",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "fb-open",
+   "group": "D",
+   "kind": "open",
+   "status": "open",
+   "deps": [],
+   "statement": "Open: an evaluated all-time enclosure of sup_k∣g_t∣² or of the momentum kernel at the benchmark; decay rate of the instantaneous supremum; confinement on the plane below σ/J = 11.110; the full two-leg kernel; the author's odds (labelled as hers) 0.25, 0.10, <0.05, 0.5.",
+   "source": "REPORT53 \"What failed\" and \"What to do next\", summary item 9",
+   "referee": "REVIEW53 verdict row 9 and closing paragraph; odds are the author's estimates",
+   "checks": "none"
+  },
+  {
+   "id": "df-gap",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "df-transfer",
+    "p-pointwise",
+    "cu-pointwise"
+   ],
+   "statement": "For every J, σ and q, F(q,·) is the transform of a symmetric positive probability μ_q (gap of the density wave); Cesàro and Abel limits equal K(q) = μ_q({0}), K = Π̂ a.e., 0 ≤ K−Π̂ ≤ 1−M_Π; unit plateau mass ⇔ tightness ⇔ ℓ¹ ⇔ uniform convergence; collision brackets.",
+   "source": "REPORT54 §3.2, §3.3, summary item 2",
+   "referee": "REVIEW54 §2, verdict row 2 CORRECT AFTER REPAIR (time-average wording of the squared-norm claim); accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "df-grid",
+   "group": "D",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "ft-certificate",
+    "ft-enclosure",
+    "k-moment",
+    "fc-budget",
+    "fc-curve",
+    "df-transfer"
+   ],
+   "statement": "Deterministic finite-time grid at σ/J = 2.309: 216 enclosures (18 times × 12 observables) with full-space error charges, e.g. F((π,0),1/J) ∈ [−0.00987, −0.00199], moment budget for late small-frequency lower endpoints, widenings 2\\|z−z*\\| and 4\\|z−z*\\|.",
+   "source": "REPORT54 §3.4, §3.5 step 1, §4.1, summary item 3",
+   "referee": "REVIEW54 §3, verdict row 3 CORRECT; accepted statement 3",
+   "checks": "referee reran from source (1,051 and 2,104 checkpoint lines); rational table script reproduced all 216 rows byte for byte"
+  },
+  {
+   "id": "df-clock",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cp-sampler",
+    "cp-certificate",
+    "df-transfer",
+    "df-gap"
+   ],
+   "statement": "Unbiased ideal-law estimators of the Abel return, cosines and the two distinct collisions; per-field total variation δ = min(1, 𝔈 + 2𝔊/λ) with cut norm √2; 104 published intervals for 8 fixed fields at two seeds, valid for every exterior of the rounded inputs (real component; imaginary intervals separate).",
+   "source": "REPORT54 §3.6, §4.3, §4.4, summary item 5",
+   "referee": "REVIEW54 §5 steps 1–7, verdict row 5 CORRECT AFTER REPAIR; accepted statement 5",
+   "checks": "referee's directed-rounding verification passed all 104 intervals; fields.py rate-one replay"
+  },
+  {
+   "id": "wp-plateau",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "p-gap-measure",
+    "p-pointwise",
+    "wp-energy"
+   ],
+   "statement": "Packet kernel (4) with translation covariance and small-transfer approximation; for all J, σ > 0, unit ψ and compact self-adjoint D the averaged ordinary-time expectation → E Σ_e⟨P_eψ,DP_eψ⟩ (complex cross spectral measures, zero-gap atom); matched return has positive symmetric gap law, second moment 2[V₀+σ²(1−I₄)].",
+   "source": "REPORT55 §3.2, summary item 2",
+   "referee": "REVIEW55 §2 steps 1–4, verdict row 2 CORRECT AFTER REPAIR (complex gap measure); accepted statement 2",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "wp-certificate",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "ft-certificate",
+    "fc-budget",
+    "z-finite-time",
+    "ft-costs",
+    "k-moment",
+    "wp-plateau"
+   ],
+   "statement": "Finite-time packet certificate: residual, translated column, box cut Σ(4z)ⁿ/n!, RMS moment budget, cost bounds, with the initial pairing ∣⟨d(0),e₀⟩∣ and terminal error charged; truncation bound (5) for ‖x‖² detector with exponentially weighted input; no new packet endpoint is computed.",
+   "source": "REPORT55 §3.2 certificate steps, summary item 2",
+   "referee": "REVIEW55 §2 steps 5–6, verdict row 2 CORRECT AFTER REPAIR (initial pairing); accepted statement 3",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "wp-detector",
+   "group": "D",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Diagonal payoff f: ∣d/dt E⟨U_tψ,D_fU_tψ⟩∣ ≤ 4J Lip₁(f); divided-gap commutator bound; smooth profile gradient < √(2/e)/10; two-state resonance mark ∣f(a)−f(b)∣∣κ∣/(2ω) under the stated hypotheses.",
+   "source": "REPORT55 §3.3, summary item 2",
+   "referee": "REVIEW55 §2 step 7; accepted statement 4",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "wp-selector",
+   "group": "D",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "cp-source",
+    "dg-sweep"
+   ],
+   "statement": "For b > 0: Lorentzian and Abel identities for G(E+ib)ψ, normalised shape (7) fieldwise or signal-weighted, exact-arithmetic residual interval (8) for a diagonal effect, all completions of a given field; eight stopping radii belong to wp-numerics.",
+   "source": "REPORT55 §3.4, summary item 3",
+   "referee": "REVIEW55 §3 steps 1–2, verdict row 3 CORRECT; accepted statement 5",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "wp-open",
+   "group": "D",
+   "kind": "open",
+   "status": "open",
+   "deps": [],
+   "statement": "Open: all-time width-0.01 enclosure of the matched return E∣⟨ψ₂,₀,U_tψ₂,₀⟩∣² and of the smooth escape of ψ₄,₀; a time of permanent 0.01 settling; the lattice-to-continuum limit; the author's odds 25%, 10%, conditional 65% (the author's); the referee's replacement wording of the three-sentence answer.",
+   "source": "REPORT55 §§5–6, §8, summary item 7",
+   "referee": "REVIEW55 §7, verdict row 7 CORRECT as proposals; no theorem",
+   "checks": "none"
   },
   {
    "id": "l-axial",
@@ -5763,6 +6672,17 @@
    "checks": "none"
   },
   {
+   "id": "fb-diamond",
+   "group": "H",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Obstruction: fibre norms do not control the diamond distance. Two random-translation channels along one axis (Rudin–Shapiro-type sign polynomials R_j, S_j) have diamond distance 2 while every fibre difference has norm ≤ 2√(2/N) on every L^p.",
+   "source": "REPORT53 §1 (summary item 1, last part)",
+   "referee": "REVIEW53 §1 last paragraph, verdict row 1 CORRECT; accepted statement 1 (second half)",
+   "checks": "none (analytic)"
+  },
+  {
    "id": "cu-gap",
    "group": "L",
    "kind": "theorem",
@@ -6315,13 +7235,116 @@
    "group": "G",
    "kind": "numerics",
    "status": "numerics",
-   "deps": [
-    "a-slab"
-   ],
+   "deps": [],
    "statement": "Sampled/floating point on an open 16² patch, R = 1, σ = 2.309, b/J = 0.3, 0.1, 0.03 (4096 ED fields; reference SE ≈ 0.0012–0.0022): plain sampling had the smaller discrepancy in all 27 comparisons; cap-16 response-rule errors +0.0166, −0.1591, −0.1089 vs plain +0.0017, −0.0018, +0.0040; uncompressed eight-level tree agrees with direct solves to roundoff.",
    "source": "REPORT47 §9, §10, §11 first bullet, summary item 6",
    "referee": "REVIEW47 §6, verdict row 6 NUMERICS, REPRODUCED",
    "checks": "referee reran: 27/27 inequalities, banded solves within 1e-14, exact_tree discrepancies ≤ 1.12e-13"
+  },
+  {
+   "id": "tt-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Floating-point and sampled data: reference spectra across diamond cuts at z = 0.5, 1 (trial support B_7) with the referee's brackets; early pilots; both long runs (radial B_15, snake B_21) have vacuous error bounds; corrected orbit counts (4.700 witness: 13,681,815 active, 43,216,443 with exterior, propagated to 17/8); sampled escape on B_15 and B_21 (32 and 48 fields). Nothing about the lattice.",
+   "source": "REPORT48 §4, summary item 5",
+   "referee": "REVIEW48 audit of the numerical section, verdict row 5 CORRECT AFTER REPAIR (numerics only)",
+   "checks": "floating point and sampled; reruns by the referee, sample files reproduced byte for byte"
+  },
+  {
+   "id": "cg-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "cg-gram",
+    "cg-optimum",
+    "cg-rotation",
+    "cg-volume"
+   ],
+   "statement": "Sampled (σ/J = 2.309; open squares of side 25, 33, 41; 2000, 200, 40 fields): spectra of the dwell Gram at Jt = 1 to 64; at Jt = 4.7 crossings 41/126/223 raw, 62/152/251 centered and squeezed; late-time volume sensitivity; fixed hierarchies; model counts on point estimates (exact-zero repair); nine-site residual check of code. No new enclosure.",
+   "source": "REPORT50 §4, §5, summary items 4–6",
+   "referee": "REVIEW50 §H, §I, §J; verdict rows 4 and 6 CORRECT AFTER REPAIR, row 5 CORRECT (code check)",
+   "checks": "sampled, floating point; referee regenerated matched fields and replayed reductions, 20 CSVs byte-identical"
+  },
+  {
+   "id": "cp-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "cp-certificate",
+    "cp-sampler",
+    "mm-cutoffs"
+   ],
+   "statement": "Sampled/floating point at σ/J = 2.309, R = 10: Ŷ means 0.00001897(157), 0.002533(393), 0.02888(480), 0.10146(1218) at λ/J = 1, 0.3, 0.1, 0.03 (32, 12, 4, 2 fields); they do not narrow the population intervals; four reset decisions certified, no frequency inference; timings are observed costs on a shared machine.",
+   "source": "REPORT51 §8, summary items 6–7",
+   "referee": "REVIEW51 §8, verdict row 6 NUMERICS; replayed",
+   "checks": "referee replayed 278 initial tests, patch sets, matrix diagnostics, heat-bath run (differences < 5e-14)"
+  },
+  {
+   "id": "rp-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled and floating point (σ/J = 2.309): radial PEPS on the open 25² patch against 4,096 exact-diagonalised fields; profiles selected per time passed 0.001 at Jt = 1 to 8 (C/8, C/8, C/4, C/4, C/8, F/16, C/16, C/16), none at 10, 12, 16; at Jt = 8 squared norm 0.039 and P_1 = 0.880 against 0.712; costs; tying; tree tables 25/27, 5/27, 2/27, repeat ratios 6.10, 6.82. No certified rank, norm or interval.",
+   "source": "REPORT49 §4, §6, §7, summary items 2, 4",
+   "referee": "REVIEW49 §3.2–§3.4, §5, §5.2, §6, rows 2 and 4 CORRECT AFTER REPAIR (numerics only)",
+   "checks": "reruns and recomputation by the referee; sampled and floating point"
+  },
+  {
+   "id": "dg-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "dg-sweep",
+    "dg-cylinder",
+    "dg-ranks"
+   ],
+   "statement": "Floating-point and sampled observations: banded-sweep stopping radii and intervals, timings, cylinder quantiles and ranks, diamond annulus ranks with no steady decline in the radius.",
+   "source": "REPORT52 §4, summary items 5 and 6 (measured parts)",
+   "referee": "REVIEW52 §4, §5 step 2, \"Archive as numerics\"; replays of all non-timing records",
+   "checks": "576 cylinder, 410 annulus, 20 deep records reproduced exactly"
+  },
+  {
+   "id": "fb-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled float64: periodic 48 × 48 square, 160 fields at the benchmark; coherent mass 0.35009, 0.002400, 0.0000012 at Jt = 0.5, 2, 8 with jackknife SEs, forward and reverse bin densities; the referee's independent 64 × 64 estimate. Evidence only; no plane peak or onset time.",
+   "source": "REPORT53 sampled illustration, summary item 7",
+   "referee": "REVIEW53 verdict row 7 CORRECT as NUMERICS; replay of sample.py",
+   "checks": "sampled (float64), author seed 530240, referee seed 531017"
+  },
+  {
+   "id": "df-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [
+    "cp-sampler",
+    "df-clock",
+    "df-strong"
+   ],
+   "statement": "Sampled Abel profiles at λ/J = 1, 0.3, 0.1, 0.03 from 800, 800, 600, 360 primary draws with paired square comparisons and jackknife errors, and a 16,000-field 7×7 patch check at σ = 1000, a = 0.05; sampled evidence, not results.",
+   "source": "REPORT54 §4.2, §4.5, summary items 5, 6",
+   "referee": "REVIEW54 §5 steps 2–4, §6 step 6, §8; numerics",
+   "checks": "referee replayed all 2,560 primary records and the 16,000 strong-disorder records byte for byte"
+  },
+  {
+   "id": "wp-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled at σ/J = 2.309: paired 41→69 sharp changes 0.077(11), 0.028(3), 0.096(3), smooth 0.057(8), 0.020(2), 0.067(2); centre weights 0.488(56), 0.119(4), 0.661(6); time grid to Jt = 8192 shows no permanent 0.01 settling; stops 73.0(2.6), 43.0(3.5), 20.0(0.0); continuum widths 4 vs 8 differ ≤ 0.008 for Γ ≤ 2, 0.029(12) at Γ = 4.",
+   "source": "REPORT55 §4.1–4.6, §5, §7",
+   "referee": "REVIEW55 §6, verdict row 4 CORRECT; numerics",
+   "checks": "referee replayed 48 side-41 fields (max discrepancy 3.3e−10), 32 continuum fields of one cell, 8 stopping sweeps"
   },
   {
    "id": "x-ic-xxz",
@@ -6645,13 +7668,14 @@
   }
  ],
  "cross_group": {
-  "A->B": 3,
-  "A->D": 6,
+  "A->B": 4,
+  "A->C": 5,
+  "A->D": 19,
   "A->E": 6,
-  "A->G": 4,
+  "A->G": 11,
   "A->O": 1,
   "B->A": 10,
-  "B->C": 30,
+  "B->C": 32,
   "B->D": 12,
   "B->E": 10,
   "B->F": 22,
@@ -6659,7 +7683,7 @@
   "B->H": 16,
   "B->K": 15,
   "B->L": 7,
-  "C->A": 9,
+  "C->A": 10,
   "C->B": 9,
   "C->D": 7,
   "C->E": 29,
@@ -6668,12 +7692,12 @@
   "C->H": 1,
   "C->K": 3,
   "C->L": 6,
-  "D->A": 13,
-  "D->B": 1,
-  "D->C": 5,
+  "D->A": 26,
+  "D->B": 2,
+  "D->C": 9,
   "D->E": 2,
   "D->F": 9,
-  "D->G": 3,
+  "D->G": 9,
   "D->H": 6,
   "D->K": 1,
   "D->L": 4,
@@ -6685,14 +7709,17 @@
   "E->L": 28,
   "F->A": 4,
   "F->E": 14,
-  "F->G": 1,
   "F->K": 9,
   "F->L": 11,
+  "G->A": 3,
   "G->C": 1,
+  "H->A": 6,
+  "H->C": 1,
+  "H->D": 1,
   "H->L": 5,
-  "I->A": 11,
+  "I->A": 12,
   "I->B": 4,
-  "I->C": 8,
+  "I->C": 9,
   "I->D": 6,
   "I->E": 7,
   "I->F": 5,
@@ -6703,6 +7730,7 @@
   "K->A": 4,
   "K->F": 8,
   "K->G": 8,
-  "L->A": 1
+  "L->A": 1,
+  "L->D": 1
  }
 }

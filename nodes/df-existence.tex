@@ -1,0 +1,37 @@
+\nodehead{df-existence}{Existence of every Fourier limit does not imply tightness}{accepted}{dictionary}
+\units{no physical units: the statement concerns sequences of probability laws on $\Z^2$ (square-symmetric, with Fourier transforms on $\mathbb T^2=[-\pi,\pi]^2$); it is not a statement about $H$. The letter $F_p$ is the Fourier transform of a law, not the dictionary's bridge-range law $F$}
+\provenance{REPORT54 \S3.2 step $\langle1\rangle4$ (``Counterexamples to the sketch as a statement about taking Fourier transforms''), \S5 first item (``What failed''), summary item 2 (the part marked FALSE)}{REVIEW54 verdict row 2 (``The proposed implication from existence alone is FALSE for lattice laws''); \S2 item 2 (the counterexamples: ``The counterexamples refute a general inference about transforms. They do not furnish a disorder ratio with a proved defect in this Gaussian model''; ``The even-orbit and step-two walk examples are valid, including the latter's Gaussian scaling limit with a persistent lattice checkerboard phase'')}{the transforms of the examples are computed in the proof (geometric sums); no numerical check}
+\begin{statement}
+For a probability law $p$ on $\Z^2$ put $F_p(q)=\sum_xe^{-\ii q\cdot x}p(x)$. For a sequence $(p_n)_{n\in\N}$ of probability laws on $\Z^2$ with $F_n=F_{p_n}$, say that $(p_n)$ \emph{has sitewise limits} $\pi(x)=\lim_np_n(x)$ with \emph{plateau mass} $\sum_x\pi(x)\le1$, and that it is \emph{tight} if for every $\epsilon>0$ there is a finite $S$ with $\liminf_np_n(S)\ge1-\epsilon$ (equivalently, when sitewise limits exist, if the plateau mass is $1$). The implication
+\[
+ \bigl[\lim_{n\to\infty}F_n(q)\text{ exists for every }q\in\mathbb T^2\bigr]\ \Longrightarrow\ \bigl[(p_n)\text{ is tight}\bigr]
+\]
+is \textbf{false}, even for sequences of square-symmetric laws with sitewise limits. Precisely:
+
+\textbf{(a)} Let $p_n$ be the uniform law on $\{-n,\dots,n\}^2$. Then $p_n(x)\to0$ at every site (plateau mass $0$), and $F_n(q)$ converges for every $q$, to $1$ at $q=0$ and to $0$ at every $q\ne0$.
+
+\textbf{(b)} For every $a\in[0,1)$ let $p_n=a\delta_o+(1-a)\,\mathrm{unif}(\{-n,\dots,n\}^2)$. Then $p_n(x)\to a\,\delta_{x,o}$ (plateau mass $a<1$; every defect $1-a\in(0,1]$ occurs), and $F_n(q)$ converges for every $q$ (to $1$ at $q=0$ and to $a$ at every $q\ne0$).
+
+\textbf{(c)} Let $p_n$ be the law with mass $1/4$ on each of the four axial sites $(\pm n,0),(0,\pm n)$. Then $p_n(x)\to0$ at every site, $F_n(q)=(\cos nq_1+\cos nq_2)/2$, and at the checkerboard mode $F_n(\pi,\pi)=(-1)^n$, so that $\liminf F_n(\pi,\pi)=-1$ and $\limsup F_n(\pi,\pi)=+1$. Along the even $n$ the checkerboard phase is retained, $F_n(\pi,\pi)=1$, while all the mass leaves every finite set.
+
+In (a) and (b) the limit function is discontinuous at $q=0$ (value $1$ at $0$, and $0$, respectively $a$, nearby).
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf The law is a product of two uniform laws on $\{-n,\dots,n\}$, each site has mass $(2n+1)^{-2}\to0$, and $F_n(q)=\prod_{i=1,2}D_n(q_i)$ with $D_n(s)=(2n+1)^{-1}\sum_{k=-n}^ne^{-\ii ks}$ (the normalised geometric sum). $D_n(0)=1$; for $s\in[-\pi,\pi]\setminus\{0\}$, $D_n(s)=\sin((n+\tfrac12)s)/\bigl((2n+1)\sin(s/2)\bigr)$ and $\abs{D_n(s)}\le1/\bigl((2n+1)\abs{\sin(s/2)}\bigr)\to0$. If $q=0$ the product is $1$; if some $q_i\ne0$ one factor tends to zero and the other has modulus at most one, so $F_n(q)\to0$. The laws are square-symmetric.
+\step{1}{2} Part (b).
+\pf $F_n=a+(1-a)\prod_iD_n(q_i)$ by linearity, so by step $\langle1\rangle1$ $F_n(0)=1$ and $F_n(q)\to a$ for $q\ne0$. The sitewise limit is $a\delta_{x,o}$: the weight $(1-a)(2n+1)^{-2}$ at each site vanishes in the limit. The plateau mass is $a$. As $a$ ranges over $[0,1)$ the defect $1-a$ ranges over $(0,1]$ (part (a) is $a=0$).
+\step{1}{3} Part (c).
+\pf $F_n(q)=\tfrac14\sum_{\pm}(e^{\mp\ii nq_1}+e^{\mp\ii nq_2})=(\cos nq_1+\cos nq_2)/2$, and at $q=(\pi,\pi)$ this is $\cos(n\pi)=(-1)^n$. For fixed $x$, $p_n(x)=0$ once $n>\abs x_\infty$. The $\liminf$ and $\limsup$ along $n\to\infty$ are $-1$ and $+1$; along even $n$ the value is $1$.
+\qedstep{1}
+\pf Parts (a) to (c) are the examples; in (a) and (b) the sequences have a limit of $F_n$ at every $q$ and are not tight, which refutes the implication.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is about sequences of lattice probability laws. It is \emph{not} a claim that the averaged population of the Gaussian model loses mass at any disorder: the referee notes that the counterexamples ``do not furnish a disorder ratio with a proved defect in this Gaussian model''. The report and the referee also give the following two-walk example, with the same status: two independent simple symmetric walks whose spatial steps have size two converge, on the diffusive scale, to a Gaussian law while their checkerboard phase $(-1)^{x_1+x_2}$ equals $1$ at every time; so even a diffusive scaling limit alone does not force the vanishing of the Fourier transform at every nonzero fixed mode. (This example was not re-derived in this node.) Consequently neither mass loss alone nor the existence or size of a particular Fourier limit diagnoses tightness.
+\end{remark}
+\begin{remark}
+\emph{Comparison (what is true instead).} The correct statement is the equivalence of \texttt{df-gap} (d): unit plateau mass, asymptotic tightness, $\ell^1$ convergence to $\Pi_{\cdot o}$, uniform convergence of $F(\cdot,t)$ to $\widehat\Pi$, and \emph{existence of every ordinary pointwise Fourier limit together with continuity at $q=0$} are equivalent. The continuity at $q=0$ cannot be dropped: in (a) and (b) the limits exist at every $q$ and are discontinuous at $0$. The referee adds that an equality of an all-mode limit \emph{to} $\widehat\Pi$, if imposed even at $q=0$, already forces full mass (since $F(0,t)=1$ and $\widehat\Pi(0)=M_\Pi$). The cluster values of $F(q,t)$ at one $q$ are always within $m_0=1-M_\Pi$ of $\widehat\Pi(q)$ (\texttt{df-gap} (c)); part (c) with the checkerboard attains both extremes of that bracket for the sequence there ($\widehat\Pi=0$, $m_0=1$).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report speaks of ``asymptotic tightness of $p_t$'' for a family indexed by the time $t$; here the same notion is written for a sequence $(p_n)$ (the transcriber's reading: ``tight'' as in the statement). The indexing by $n\in\N$ rather than by a continuous time is the transcriber's; the report's examples are indexed by $n$.
+\end{remark}

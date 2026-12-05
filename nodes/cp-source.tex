@@ -1,0 +1,46 @@
+\nodehead{cp-source}{Source-direction enclosure of the Abel escape of one field}{accepted}{\nref{cp-balls}, dictionary}
+\units{physical units; $\lambda>0$ is the physical clock rate (an inverse time), $b=\lambda/2>0$ the resolvent height, $z=E+\ii b$, $E\in\R$}
+\provenance{REPORT51 \S2 steps $\langle1\rangle1$, display (5); the last sentence of \S1 step 5}{REVIEW51 \S2 (step 1 and the paragraph on convergence), last part of statement 1 of \S10 (``The source-direction enclosure (5) with $d_Q$ as in \S2, including its uniform continuation and convergence guarantees, is eligible as a separate readout formula'')}{none computed; the proof is analytic. The arithmetic evaluation of the three quantities is in \texttt{cp-certificate}}
+\begin{statement}
+\emph{Setting.} Let $\mathcal D$ be a finite open (Dirichlet) patch containing the launch site $o$, with a real field $V$ on $\mathcal D$ and the Hamiltonian $\mathcal H_{\mathcal D}$; let $C$ be the hopping map from the exterior to $\mathcal D$ (the Hamiltonian block is $-C$), supported on the \emph{first unrevealed shell}, and let $V$ be continued by \emph{any} real values (unbounded ones included) outside $\mathcal D$, with full resolvent $G=(\mathcal H-z)^{-1}$ of the infinite lattice. Put $u_{\mathcal D}=(\mathcal H_{\mathcal D}-z)^{-1}e_o$ embedded by zero in $\ell^2(\Z^2)$ and $\varphi=C^*u_{\mathcal D}$ (computed from the inner state and the known bonds). Let $\Theta$ be a site projection (the detector), in the application $\Theta=\one_{B_R^c}$, and
+\[
+ p_{\mathcal D}=\frac b\pi\int_\R\norm{\Theta u_{\mathcal D}}^2\dd E,\qquad
+ \varsigma^2=\frac b\pi\int_\R\frac{\norm{\varphi}^2}{4b^2}\dd E,\qquad
+ \varsigma_\Theta^2=\frac b\pi\int_\R\frac{\norm{\Theta\varphi}^2}{4b^2}\dd E .
+\]
+Thus $p_{\mathcal D}$ is the Abel escape of the open patch, and $4b^2\varsigma^2=\lambda\int_0^\infty\ee^{-\lambda t}\norm{C^*\ee^{-\ii t\mathcal H_{\mathcal D}}e_o}^2\dd t$ is the clock average of the cut intensity. Let $\mathcal A^V_R(\lambda)=\frac b\pi\int_\R\norm{\Theta G(E+\ii b)e_o}^2\dd E$ be the Abel escape of the whole field, $\Theta=\one_{B_R^c}$.
+
+\textbf{(a) The enclosure.} For every continuation of the field,
+\begin{equation}
+ \mathcal A^V_R(\lambda)\ \in\ \Bigl[\bigl(\sqrt{p_{\mathcal D}+\varsigma_\Theta^2}-\varsigma\bigr)_+^2,\ \bigl(\sqrt{p_{\mathcal D}+\varsigma_\Theta^2}+\varsigma\bigr)^2\Bigr]\cap[0,1].\tag{1}
+\end{equation}
+Here $\Theta$ also acts on $u_{\mathcal D}$. Always $0\le\varsigma_\Theta\le\varsigma$. If $\Theta=\one_{B_R^c}$ and $\mathcal D$ is a diamond $\Diamond_L$ with $L\ge2R$, or an open square of radius at least $R$, then every site of the residual shell is outside $B_R$ and $\varsigma_\Theta=\varsigma$. Successive intervals (1) for increasing patches may be intersected to give nested probability enclosures.
+
+\textbf{(b) Convergence.} Let $\mathcal D=\Diamond_L$ be the diamond of radius $L$ (the same holds for the open stack of straight rows) and hold the root energy $V_o$ fixed. Then $\sup\varsigma^2\to0$ as $L\to\infty$, the supremum being over all real values of the rest of the revealed field: given a tolerance, first choose an energy cutoff $K$, then $L$. Consequently stopping on (1) is validated without a localization assumption.
+\end{statement}
+\begin{proof}
+\step{1}{1} $Ge_o=u_{\mathcal D}+G\varphi$.
+\pf With the Hamiltonian cut block $-C$, the embedded open vector satisfies $(\mathcal H-z)u_{\mathcal D}=e_o-\varphi$ (the cut term is $C^*u_{\mathcal D}$ on the first unrevealed shell), so $e_o=(\mathcal H-z)u_{\mathcal D}+\varphi$ and the full vector is $Ge_o=u_{\mathcal D}+G\varphi$.
+\step{1}{2} At each energy $\norm{G\varphi-\ii\varphi/(2b)}\le\norm\varphi/(2b)$.
+\pf The full resolvent at height $b$ lies in the disc $\mathcal D_b$ of \nref{cp-balls} (a)(i): $G=(\ii I+\mathsf K)/(2b)$ with $\norm{\mathsf K}\le1$ (the Weyl ball applied to the residual). Hence $Ge_o$ lies within $\norm\varphi/(2b)$ of the centre $u_{\mathcal D}+\ii\varphi/(2b)$, and so does its projection $\Theta Ge_o$ within $\norm{\Theta\mathsf K\varphi}/(2b)\le\norm\varphi/(2b)$ of $\Theta(u_{\mathcal D}+\ii\varphi/(2b))$.
+\step{1}{3} The enclosure (1).
+\pf Take the $L^2$ norm in $((b/\pi)\dd E;\ell^2)$; by Plancherel (\nref{cp-balls} (f), step $\langle2\rangle1$) the square of the $L^2$ norm of $\Theta Ge_o$ is $\mathcal A^V_R(\lambda)$. The triangle inequality, with the projected deviation $\le\varsigma$ (step $\langle1\rangle2$), gives $\abs{\sqrt{\mathcal A^V_R(\lambda)}-N}\le\varsigma$ where $N$ is the $L^2$ norm of the centre $\Theta(u_{\mathcal D}+\ii\varphi/(2b))$. At each energy $u_{\mathcal D}$ and $\varphi$ have disjoint supports ($u_{\mathcal D}$ lives in $\mathcal D$, $\varphi$ on the first unrevealed shell), so $N^2=p_{\mathcal D}+\varsigma_\Theta^2$. Squaring gives (1) after intersection with $[0,1]$.
+\step{1}{4} The comparison of $\varsigma_\Theta$ with $\varsigma$.
+\pf $\norm{\Theta\varphi}\le\norm\varphi$ gives $0\le\varsigma_\Theta\le\varsigma$ (conservative). For $\Theta=\one_{B_R^c}$ and a diamond $\Diamond_L$, $L\ge2R$, the residual shell $\{\abs x_1=L+1\}$ contains no site of $B_R$ (sites of $B_R$ have $\abs x_1\le2R$), so $\Theta\varphi=\varphi$; for an open square of radius $L\ge R$ the residual shell has $\abs x_\infty=L+1>R$. Intersection of successive intervals is legitimate since each contains the same $\mathcal A^V_R(\lambda)$.
+\step{1}{5} Part (b).
+\pf
+\step{2}{1} On $[-K,K]$ the squared residual integral tends to zero uniformly in the rest of the open field.
+\pf At each energy, open-stack propagation from the root to the last shell is at most $2\ee^{-\varkappa L}/b$, by the proof of \nref{cp-balls} (3) without a terminal load (the weighted-inverse argument of step $\langle1\rangle6$ of \nref{cp-balls}, with $\varkappa=\log(1+b/(8J))$ and $n-1=L$ for the diamond of radius $L$); hence $\norm\varphi\le\norm C\,2\ee^{-\varkappa L}/b$ uniformly in the rest of the field, and the integral of $\norm\varphi^2/(4b^2)$ over $[-K,K]$ is at most $(b/\pi)2K\cdot\norm C^2\ee^{-2\varkappa L}/b^4$.
+\step{2}{2} Off $[-K,K]$ the integral is at most $\norm C^2$ times the identity-detector tail, uniformly in $L\ge1$.
+\pf $\norm\varphi\le\norm C\norm{u_{\mathcal D}}$, and the identity-detector tail beyond $K$ of $(b/\pi)\norm{u_{\mathcal D}}^2$ is bounded by $4m_2/K^2+4b/(\pi K)$ (\nref{cp-balls} (f), step $\langle2\rangle3$ and display (4) of the report), with $m_2=V_o^2+4J^2$ the root sample moment, which does not depend on $L\ge1$ (all neighbours of $o$ lie in $\mathcal D$). Thus $\int_{\abs E>K}\norm\varphi^2/(4b^2)\,(b/\pi)\dd E\le\norm C^2(4m_2/K^2+4b/(\pi K))/(4b^2)$.
+\qedstep{2}
+\pf Given a tolerance, choose $K$ so that step $\langle2\rangle2$ is below half of it, then $L$ so that step $\langle2\rangle1$ is below the other half.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a) and step $\langle1\rangle5$ gives (b).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The enclosure (1) is a source-specific outer Weyl disc: it is looser than evaluating the exact ball (2) of \nref{cp-balls} at every energy, and it charges the unseen exterior for every continuation, including coherent returns. It is cheaper because there is one launch. (ii) The convergence (b) is stated for diamonds (open stacks of shells) and straight rows; the squares of the numerical work are covered by (a) only. (iii) The statement is for one revealed field and every continuation; it is not a statement about the disorder average. (iv) The arithmetic evaluation of $p_{\mathcal D}$, $\varsigma^2$, $\varsigma_\Theta^2$ at all energies at once and its verified enclosure are in \nref{cp-certificate}; a convergence of the width of (1) at a stated rate is not asserted (only the integrated decay of the residual).
+\end{remark}
+\begin{remark}
+\emph{Reading.} REVIEW51 \S2 defines $d_Q$ as ``the corresponding projected residual'' of $4b^2d^2$; the node reads it as $\varsigma_\Theta^2=(b/\pi)\int\norm{\Theta\varphi}^2/(4b^2)\,\dd E$, which is the quantity for which the squared norm of the centre is $p_{\mathcal D}+\varsigma_\Theta^2$ (referee: ``The centre's squared norm is $p_D+d_Q^2$ because the two terms have disjoint support at each energy''). The explicit constant $\norm C^2$ in the estimates of step $\langle1\rangle5$ is the one the referee writes (``bounded by $\norm C^2$ times the identity-detector bound (4)''); the bound $2\ee^{-\varkappa L}/b$ on the propagation is the referee's. Neither strengthens the statement.
+\end{remark}

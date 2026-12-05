@@ -1,0 +1,95 @@
+\nodehead{df-numerics}{Sampled positive-rate transfer profiles and a strong-disorder patch check}{numerics}{\nref{cp-sampler}, \nref{df-clock}, \nref{df-strong}}
+\units{$J=1$ (hopping $-1$); $\lambda$ is the clock rate, \emph{every rate in the tables is $\lambda/J$, not $b/J$}; $q=(i,j)\pi/16$ unless a row is labelled $\pi/s$ axis or diag, when $q=(\pi/s,0)$ or $(\pi/s,\pi/s)$ with $s\in\{128,64,32\}$; part 1 is at the benchmark $\sigma/J=2.309$ (floating point $2.309$); part 2 is at $\sigma=1000$, $a=Jt=0.05$, $h=0.001$; the letter $F$ is the density transfer function of \texttt{df-transfer}, not the dictionary's bridge-range law}
+\provenance{REPORT54 \S3.6 step $\langle1\rangle2$ (the estimands), \S4.2 (the tables and the paragraph on small $q$), \S4.5 (the strong-disorder sample), summary items 5 and 6 (the sampled parts); scripts and data in \texttt{theory/large\_t/scratch54/} (\texttt{reproduce.sh}, \texttt{rate1.csv}, \texttt{rate03.csv}, \texttt{rate01.csv}, \texttt{rate003.csv}, \texttt{stats.py}, \texttt{stats.out}, \texttt{strong.py}, \texttt{strong.out}, \texttt{strong\_raw.csv}, \texttt{abel\_shape.png})}{REVIEW54 \S5 step 2 (the statistics: ``Recomputing \texttt{stats.py} from the raw CSVs gives all displayed means and SEs''), step 3 (the repair of the uncertainty statement), step 4 (the time propagation for a sampled decision); \S6 step 6 (the strong-disorder sample); \S8, last paragraph before the reproduction record (``Archive the rate-grid sample means, marginal and paired SEs, auxiliary-clock collisions, profile figure, patch comparisons, strong-disorder patch results and measured timings as numerics''); \emph{Reproduction record}: not refereed as mathematics}{sampled; the referee replayed the raw records (see the remark \emph{Reproduction})}
+\begin{statement}
+\textbf{This node records sampled numbers for particular seeds. It is evidence, never a proof and never a certificate. Every number below is a sampled mean (with one sampled standard error in brackets, the sample standard deviation divided by $\sqrt N$), a delete-one jackknife standard error, or a floating-point leading-order value, and says nothing beyond the seeds and sample sizes stated.}
+
+\textbf{1. Sampled Abel landing profiles (sampled).} The estimators are those of \nref{df-clock} (i) with the ideal-law sampler of \nref{cp-sampler} run on frozen binary inputs: each \emph{primary} sample is one landing at an independent exponential age (rate $\lambda$), independent uniform and independent iid Gaussian field; it scores the indicator of $o$ (``ret'') and the square-orbit average $c_q(x)$ for the listed $q$; $C(p^\lambda)$ is the fraction of ordered pairs of distinct primary draws that agree with the delete-one jackknife standard error; Abel(C) $=C^\lambda$ scores the equality of the landing of the primary and of a second independent field and uniform at the \emph{same} age. The sample sizes at the rates $\lambda/J=1,0.3,0.1,0.03$ were $800$, $800$, $600$, $360$; the base seeds were $54100$, $54030$, $54010$, $54004$; the largest exposed square radii were $23$, $44$, $82$, $156$ (including the auxiliary exposures); the primary landing changed under truncation to the open square $[-11,11]^2$ in $0$, $13$, $92$, $177$ draws respectively. The same primary observations, with the same age, uniform and interior field, give the square columns.
+
+\emph{Table 1 (sampled): infinite-lattice landing mean (SE).}
+\begin{center}\small\begin{tabular}{lllll}
+observable & $\lambda/J=1$ & $0.3$ & $0.1$ & $0.03$\\\hline
+ret & 0.425\,(0.017) & 0.223\,(0.015) & 0.152\,(0.015) & 0.106\,(0.016)\\
+$(1,0)$ & 0.975\,(0.002) & 0.924\,(0.005) & 0.847\,(0.009) & 0.704\,(0.019)\\
+$(2,0)$ & 0.909\,(0.006) & 0.759\,(0.011) & 0.600\,(0.018) & 0.410\,(0.028)\\
+$(4,0)$ & 0.731\,(0.014) & 0.457\,(0.018) & 0.339\,(0.022) & 0.222\,(0.029)\\
+$(8,0)$ & 0.482\,(0.020) & 0.233\,(0.021) & 0.206\,(0.023) & 0.087\,(0.029)\\
+$(16,0)$ & 0.375\,(0.025) & 0.172\,(0.026) & 0.162\,(0.030) & 0.069\,(0.039)\\
+$(1,1)$ & 0.952\,(0.003) & 0.861\,(0.008) & 0.733\,(0.014) & 0.552\,(0.025)\\
+$(2,2)$ & 0.841\,(0.009) & 0.631\,(0.014) & 0.441\,(0.021) & 0.285\,(0.030)\\
+$(4,4)$ & 0.619\,(0.016) & 0.341\,(0.019) & 0.204\,(0.024) & 0.172\,(0.028)\\
+$(8,8)$ & 0.390\,(0.021) & 0.200\,(0.020) & 0.127\,(0.024) & 0.072\,(0.029)\\
+$(16,16)$ & 0.270\,(0.034) & 0.105\,(0.035) & 0.103\,(0.041) & 0.106\,(0.052)\\
+$C(p^\lambda)$ & 0.198\,(0.014) & 0.063\,(0.006) & 0.033\,(0.004) & 0.016\,(0.003)\\
+Abel(C) & 0.315\,(0.016) & 0.128\,(0.012) & 0.052\,(0.009) & 0.033\,(0.009)\\
+$\pi/128$ axis & 1.000\,(0.000) & 0.999\,(0.000) & 0.997\,(0.000) & 0.993\,(0.001)\\
+$\pi/128$ diag & 0.999\,(0.000) & 0.997\,(0.000) & 0.994\,(0.000) & 0.987\,(0.001)\\
+$\pi/64$ axis & 0.998\,(0.000) & 0.995\,(0.000) & 0.988\,(0.001) & 0.974\,(0.003)\\
+$\pi/64$ diag & 0.997\,(0.000) & 0.990\,(0.001) & 0.977\,(0.002) & 0.949\,(0.004)\\
+$\pi/32$ axis & 0.994\,(0.000) & 0.980\,(0.001) & 0.956\,(0.003) & 0.903\,(0.008)\\
+$\pi/32$ diag & 0.988\,(0.001) & 0.960\,(0.002) & 0.915\,(0.006) & 0.828\,(0.012)\\
+\end{tabular}\end{center}
+\emph{Table 2 (sampled): the same primary observations, open square $[-11,11]^2$ landing mean (SE).}
+\begin{center}\small\begin{tabular}{lllll}
+observable & $\lambda/J=1$ & $0.3$ & $0.1$ & $0.03$\\\hline
+ret & 0.425\,(0.017) & 0.223\,(0.015) & 0.148\,(0.015) & 0.106\,(0.016)\\
+$(1,0)$ & 0.975\,(0.002) & 0.924\,(0.004) & 0.851\,(0.009) & 0.738\,(0.016)\\
+$(2,0)$ & 0.909\,(0.006) & 0.758\,(0.011) & 0.593\,(0.018) & 0.375\,(0.030)\\
+$(4,0)$ & 0.731\,(0.014) & 0.456\,(0.018) & 0.348\,(0.022) & 0.241\,(0.028)\\
+$(8,0)$ & 0.482\,(0.020) & 0.234\,(0.021) & 0.212\,(0.022) & 0.079\,(0.029)\\
+$(16,0)$ & 0.375\,(0.025) & 0.170\,(0.026) & 0.128\,(0.030) & 0.092\,(0.038)\\
+$(1,1)$ & 0.952\,(0.003) & 0.861\,(0.008) & 0.742\,(0.013) & 0.581\,(0.022)\\
+$(2,2)$ & 0.841\,(0.009) & 0.631\,(0.014) & 0.434\,(0.022) & 0.295\,(0.030)\\
+$(4,4)$ & 0.619\,(0.016) & 0.339\,(0.019) & 0.218\,(0.024) & 0.146\,(0.028)\\
+$(8,8)$ & 0.390\,(0.021) & 0.200\,(0.020) & 0.120\,(0.023) & 0.089\,(0.029)\\
+$(16,16)$ & 0.270\,(0.034) & 0.110\,(0.035) & 0.090\,(0.041) & 0.061\,(0.053)\\
+$C(p^\lambda)$ & 0.198\,(0.014) & 0.063\,(0.006) & 0.032\,(0.004) & 0.016\,(0.003)\\
+Abel(C) & 0.315\,(0.016) & 0.128\,(0.012) & 0.052\,(0.009) & 0.033\,(0.009)\\
+$\pi/128$ axis & 1.000\,(0.000) & 0.999\,(0.000) & 0.997\,(0.000) & 0.995\,(0.000)\\
+$\pi/128$ diag & 0.999\,(0.000) & 0.997\,(0.000) & 0.995\,(0.000) & 0.990\,(0.001)\\
+$\pi/64$ axis & 0.998\,(0.000) & 0.995\,(0.000) & 0.989\,(0.001) & 0.981\,(0.001)\\
+$\pi/64$ diag & 0.997\,(0.000) & 0.990\,(0.001) & 0.979\,(0.001) & 0.962\,(0.002)\\
+$\pi/32$ axis & 0.994\,(0.000) & 0.980\,(0.001) & 0.959\,(0.003) & 0.925\,(0.005)\\
+$\pi/32$ diag & 0.988\,(0.001) & 0.961\,(0.002) & 0.921\,(0.005) & 0.859\,(0.009)\\
+\end{tabular}\end{center}
+The rows $(i,j)$ are the modes $q=(i,j)\pi/16$; the six last rows are the small modes of the second table of the report (``axis'': $q=(\pi/s,0)$, ``diag'': $q=(\pi/s,\pi/s)$).
+
+\emph{Paired differences (sampled).} The standard errors of the difference infinite-lattice minus square use the standard deviation of the \emph{paired} differences over the same primaries. At $\lambda/J=0.03$ and $q=(\pi/16,0)$ the paired difference is $-0.03466$ with standard error $0.00786$. At the same rate the two collisions are $C(p^\lambda)=0.01636$ (jackknife SE $0.00327$) and Abel(C) $=0.03333$ (SE $0.00947$). The \emph{paired} full-minus-square differences of $C(p^\lambda)$ with their \emph{paired} delete-one jackknife standard errors (the referee's repair, see the remark \emph{Repair}) are, at $\lambda/J=1,0.3,0.1,0.03$:
+\begin{center}\small\begin{tabular}{rrr}
+$\lambda/J$ & difference & paired jackknife SE\\\hline
+$1$ & $0$ & $0$\\
+$0.3$ & $0.0000156446$ & $0.0000225781$\\
+$0.1$ & $0.000601002$ & $0.000595449$\\
+$0.03$ & $-0.0000464253$ & $0.001076401$
+\end{tabular}\end{center}
+These are empirical uncertainties; they do not bound unobserved patch errors.
+
+\emph{Small $q$ (sampled).} At $\lambda/J=0.03$ the diagonal gives $0.9867(13)$ at $s=\pi/128$, $0.9494(45)$ at $\pi/64$, $0.8285(122)$ at $\pi/32$ and $0.5520(248)$ at $\pi/16$ ($q=(\pi/16,\pi/16)$, the row $(1,1)$ of Table 1). The observations are compatible with a profile continuous at zero; they show a narrowing peak over the measured rates, and \emph{do not determine whether its width stabilises as the rate vanishes}. In this sample the patch biases the axis mode $\pi/16$ at rate $0.03$ visibly, while return and either collision show little difference at the available precision. The sign of a sampled high-frequency mean close to zero is a poor diagnostic, since the true Abel multiplier is positive (\texttt{df-floors}).
+
+\textbf{2. A strong-disorder patch check (sampled, floating point).} $J=1$, $\sigma=1000$ ($h=0.001$), $a=Jt=0.05$; $16{,}000$ iid Gaussian fields on the open $7\times7$ square, seed $54900$, binary64 diagonalisation. Sampled means with one standard error in brackets, against the leading first-order values of \nref{df-strong} ((1) and (3) there; floating point):
+\begin{center}\scriptsize\setlength{\tabcolsep}{1pt}\begin{tabular}{lcccc}
+quantity & fixed-time leading & sampled (SE) & plateau leading & sampled plateau (SE)\\\hline
+Return & $.999645805$ & $.999652514\,(.000005922)$ & $.996455092$ & $.996484659\,(.000233292)$\\
+$F(\pi,0)$ & $.999645805$ & $.999650155\,(.000008319)$ & $.996455092$ & $.996437674\,(.000318916)$\\
+$F(\pi,\pi)$ & $.999291609$ & $.999305129\,(.000011842)$ & $.992910185$ & $.993076615\,(.000460915)$\\
+$F(\pi/4,\pi/4)$ & $.999896259$ & $.999898204\,(.000001735)$ & $.998961721$ & $.998941135\,(.000074811)$
+\end{tabular}\end{center}
+The plateau column is the diagonal ensemble of \emph{this finite patch}; there is no certified volume error attached to it at $h=0.001$, and $h=0.001$ is outside the range $h\le2^{-64}$ of the effective plateau bound (3) of \nref{df-strong}, so the plateau comparison is only sampled. The fixed-time comparison carries, in addition to the sampling error, the infinite-volume patch error of the deterministic factorial cut, at most $4\sqrt2\,(0.05)^4/4!<1.48\cdot10^{-6}$ in each displayed observable (the author's bound, confirmed by the referee). For a leading probability law with neighbour probability $\alpha$ and $0\le4\alpha\le1$ the collision of the law built from the root and four neighbour masses is $(1-4\alpha)^2+4\alpha^2=1-8\alpha+20\alpha^2$ (exact algebra).
+
+\emph{What the data do not show.} Nothing about the Gaussian mean at other rates, radii or $\sigma/J$; nothing about the width of the small-$q$ peak as $\lambda\downarrow0$; nothing about a patch bias for any quantity other than the sampled paired differences stated; no statement about the plateau of the infinite lattice at $h=0.001$.
+\end{statement}
+\begin{remark}
+\emph{Scope.} The node has no proof environment and states no theorem. The exact-law result of \texttt{cp-sampler} is for ideal random inputs; the executable uses reproducible pseudorandom inputs, a fixed binary clock and Gaussian generator, which are realisations, so the means above are sampled evidence for the ideal law. The per-draw landing decisions were certified for their frozen binary inputs (REPORT54 \S3.6 step $\langle1\rangle1$, REVIEW54 \S5 step 4), but the estimates of the Gaussian expectations remain sampled. The certified intervals of \texttt{df-clock} (iii) are for eight particular fields and are \emph{not} repeated here.
+\end{remark}
+\begin{remark}
+\emph{Repair.} The author's \texttt{stats.out} omitted the paired jackknife for $C(p^\lambda)$: two marginal jackknife errors cannot be combined as independent. The referee's repair is the paired delete-one statistic: for each deleted primary index take the difference $d_i$ of the two delete-one statistics (the infinite-lattice and square collisions) and use $\sqrt{(N-1)N^{-1}\sum_i(d_i-\bar d)^2}$. The resulting differences are in the table of part 1. The delete-one statistic for the collision is $[S-2(n_{x_i}-1)]/[(N-1)(N-2)]$, $S=\sum_xn_x(n_x-1)$.
+\end{remark}
+\begin{remark}
+\emph{Reproduction.} Run \texttt{scratch54/reproduce.sh}; the CSV files retain the seeds, times, uniforms and landing decisions. The referee's replay (\texttt{replay\_samples.sh}): all $2{,}560$ primary records, each with its independent-field same-age partner and paired square comparison, matched the four raw author CSVs byte for byte (for the slowest rate the referee run used the primary stream through index $244$, then the disjoint ranges $245$ to $301$ and $302$ to $359$ with the same PRNG stream and unmodified landing decision); the $16{,}000$-row strong-disorder raw file also matched byte for byte; recomputing \texttt{stats.py} from the raw files gives all displayed means and standard errors. These comparisons establish reproduction of the observations, not any statement about the Gaussian mean. The transcriber has not rerun anything.
+\end{remark}
+\begin{remark}
+\emph{Not recorded.} No timing is recorded in this node. The only measured timings and memory figures printed in REPORT54 are those of the earlier runs of \texttt{fc-curve} in \S3.4 step 5, which are in the remark \emph{Cost} of \texttt{df-grid}; for the sampling runs \S7 is qualitative (replaying all $360$ realisations at the smallest clock takes significantly longer than regenerating the printed tables). The file \texttt{scratch54/prefix.time} is not transcribed here.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The label ``C(Abel)'' of the report's table is written $C(p^\lambda)$ (the collision of the Abel law, from ordered pairs of distinct primary draws) and ``Abel(C)'' is the Abel mean of the instantaneous collision, $C^\lambda$, estimated from the same-age auxiliary draw (the report's \S3.6 step $\langle1\rangle2$); the report's own table lists them under those two labels. The columns of the small-mode rows labelled ``axis'' and ``diag'' are the report's suffixes $1$ and $2$.
+\end{remark}

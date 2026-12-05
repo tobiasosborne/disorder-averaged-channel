@@ -81,7 +81,7 @@ group `a`/`q`/`tn`, not the clock rate. The report's `\lambda_{\min},\lambda_{\m
 | section 6 (10) | `fm-return` | (4) |
 | section 6 step 6 and REVIEW47 section 4 step 6 (envelope integral at the rate `0.3J`) | `fm-return` | (5) |
 | section 6 table (squared-gap degree, three rates) | `fm-return` | statement (c) |
-| section 6 step 7 (the five coefficients, the Laplace square, the variances) | `fm-positivity` | statement and parts (a) to (c); the clock-averaged variance is (2) |
+| section 6 step 7 (the five coefficients, the Laplace square, the variances) | `fm-positivity` | statement and parts (a) to (c); the clock-averaged variance is (1) |
 | section 7 (11) | `fm-ladder` | (1) |
 | section 7 (12) | `fm-ladder` | (2) |
 | section 7 (13) | `fm-ladder` | (3) |
@@ -89,3 +89,14 @@ group `a`/`q`/`tn`, not the clock rate. The report's `\lambda_{\min},\lambda_{\m
 | section 8 (15) | `fm-kernel` | (1) |
 | section 9 (tables, steps 1 to 5) | `fm-numerics` | statement (tables) |
 | sections 11 and 12 | `fm-open` | statement (a) to (d); numerical content of the F1 bullet in `fm-numerics` |
+
+## Added by the audit (consolidation/audit/fm.md)
+
+| report symbol | node symbol | node | meaning | why |
+|---|---|---|---|---|
+| `\xi` (certified optimization slack, referee) | `\varsigma` | `fm-ladder` (b) | slack of the sample objective | `\xi` is reserved |
+| `y=\Vert R_bW_ia\Vert` (section 4 step 4) | `\mathsf n` | `fm-reflection` step <2>1 | norm of the port response | `y` is a site in part (g) of the same node |
+| `\Pi` (orthogonal projection, referee) | `\mathcal Q` | `fm-reflection` (g), `fm-positivity` step <1>2 | projection | `\Pi` is reserved (population matrix); in `fm-reflection` it is the same kind of object as the landing projection `\mathcal Q` of (e) |
+| `\tau` (rescaling variable of the Laplace integral) | `\mathsf u` | `fm-kernel` step <1>5 | `t=\mathsf u/p` | `\tau` is reserved |
+
+Display numbers: the clock-averaged variance of `fm-positivity` is (1) (it was (2) in the first transcription; there is only one numbered display).

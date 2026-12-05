@@ -16,10 +16,13 @@
 \input{route-figure}
 \newcommand\routefiglabel[2]{\hbox to 7.5mm{\ps@num\fontsize{6.6}{8}\selectfont\ref*{node:#1}\hss}%
   {\fontsize{6.9}{8}\selectfont #2}}
-\newcommand\routefigure[1]{\par\medskip\noindent\makebox[\textwidth][l]{\csname ps@routefig@#1\endcsname}\par\smallskip
+\newcommand\ps@routepiece[1]{\par\noindent\makebox[\textwidth][l]{#1}\par}
+\newcommand\ps@routenext[1]{\newpage\ps@routepiece{#1}}
+\newcommand\routefigure[1]{\par\medskip\csname ps@routefig@#1\endcsname\par\smallskip
   {\railsize\color{muted}\noindent The results of this division in the order of print. An arc
   runs from a result to a later or earlier result of the division whose proof uses it; the
-  arrowhead is at the result that uses. Marks as in the key on the contents page.
+  arrowhead is at the result that uses. A short dashed arc marks a use of a result that is
+  printed on another page of this figure. Marks as in the key on the contents page.
   \edef\ps@tmp{\csname ps@routeext@#1\endcsname}\ifx\ps@tmp\@empty\else
   Results of other divisions used here:
   \def\ps@sep{}\@for\ps@id:=\ps@tmp\do{\ps@sep{\ps@num\ref*{node:\ps@id}}\def\ps@sep{, }}.\fi\par}\medskip}
@@ -237,6 +240,21 @@ of the plateau in pinned logarithmic coordinates, which fails at the benchmark o
 of nine by nine sites (\nref{f-obstructions}). No general impossibility is claimed. The estimate that is missing for the approach in time is a bound,
 uniform in the volume, on the weight of pairs of levels with a small gap; it is stated as a
 target in \nref{f-target}.
+
+\emph{After the third and fourth campaigns.} The intervals above are those of the first edition.
+The later ones are: the escape plateau lies in $[7.376\cdot10^{-13},\,0.999889596108]$ and the return
+plateau in $[0.000011643517,\,0.43920983]$ (\nref{z-table}), with the upper end $0.434563$ for the
+return from the Abel averages (\nref{fm-return}); at finite times $0\le P_{10}(t)\le0.009961368$
+for $J\abs t\le4.700$ (\nref{fc-curve}); the weight that the averaged evolution leaves in the
+incoming plane wave is below $0.01$, for every momentum, on the interval $71/32\le J\abs t\le27/8$;
+its enclosure reaches $7/2$ and no longer stays below $0.01$ there (\nref{fb-enclosure}); the multiplier of density waves is enclosed on a
+grid through $Jt=4.700$ (\nref{df-grid}); and at all times the return probability exceeds
+$7\cdot10^{-16}$ (\nref{df-floors}). None of these narrows the plateau of the escape. Two statements
+of the fourth campaign say where the difficulty lies. At every positive clock rate the Abel average
+of the escape of a single field is enclosed by a finite computation, and at clock rate zero no
+finite set of values of the field determines it (\nref{cp-source}, \nref{cp-plateau}). And the
+sampled plateau still depends on the patch at side $69$, for point launches and for smeared ones,
+with sharp and with smooth detectors (\nref{wp-numerics}).
 
 \section{How to read this volume}
 Every result is one numbered item with a status mark, a line saying which report it comes from,
@@ -855,6 +873,8 @@ exterior, after two fresh columns, is false on rectangles of two rows (\nref{jc-
 density across a separating Gaussian column has an exact formula, and squares joined corner to
 corner satisfy a product bound at zero energy, so that a chain of such squares has a rate
 (\nref{jc-column}); this chain is not the plane. \nref{jc-open} lists what is missing.
+
+\input{campaign4}
 
 % ------------------------------------------------------------------ 5 notation
 \division{Notation and definitions}{The shared notation, each item stated once}

@@ -10,7 +10,7 @@ None (nothing is accepted in this node).
 
 ## Gaps
 
-All of the node: a small certifiably accurate spatial test space for marked two-energy data (or model-specific time regularity strong enough to defeat the abstract obstruction of fm-ladder); a new benchmark horizon; the effective kernel's tail limit and a logarithmic-size history fit (fm-kernel); the author's counts of full ambient dictionaries (10^70 to 10^228), which are costs of a full ambient dictionary and not necessary ranks; the author's three estimates with their subjective odds (50%, 20%, below 10%), which are not the referee's.
+All of the node: a small certifiably accurate spatial test space for marked two-energy data (or model-specific time regularity strong enough to defeat the abstract obstruction of fm-ladder); a new benchmark horizon; the effective kernel's tail limit and a logarithmic-size history fit (fm-kernel); the author's counts of full ambient dictionaries (about 10^70.3 to 10^228.3, from the report's base-ten logarithms 70.3, 125.4, 228.3), which are costs of a full ambient dictionary and not necessary ranks; the author's three estimates with their subjective odds (50%, 20%, below 10%), which are not the referee's.
 
 ## Checked
 

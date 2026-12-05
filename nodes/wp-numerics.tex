@@ -1,0 +1,302 @@
+\nodehead{wp-numerics}{Sampled packet and detector benchmarks, continuum family and fixed-energy stopping radii}{numerics}{dictionary}
+\units{$J=1$, $\sigma=2.309$ (floating point; the exact rational is $2309/1000$); $\mathfrak w$ is the packet width in sites (the report's $w$); open squares of side $41,55,69,81$; $Jt$ is the physical time; $b$ the resolvent height and $E$ the energy, both in units of $J$; $\Gamma=(\sigma/J)\mathfrak w$ and the scaled time $\vartheta$ of \texttt{wp-continuum} (the report's $\tau$); every standard error (SE) is one standard error of the mean over fields, with the clustering stated where it differs}
+\provenance{REPORT55 \S\S4.1 to 4.6, \S5 (the numbers of the items S3 to S6), \S7 (seeds), summary items 3, 4 and 5 (the sampled parts); scripts and data in \texttt{theory/large\_t/scratch55/} (\texttt{reproduce.sh}, \texttt{analyze.py}, \texttt{checks.py}, \texttt{tables.md}, \texttt{benchmark\_time.csv}, \texttt{tails.csv}, \texttt{continuum\_curves.csv}, \texttt{resolvent.csv})}{REVIEW55 \S6 (``Numerical audit and what may be archived'', the replay of all 48 side-41 fields, the 32 fields of the continuum cell $(\Gamma,\mathfrak w)=(1,2)$ and the eight stopping sweeps; scripts and logs in \texttt{theory/large\_t/review55\_scratch/}), verdict row 4 (``CORRECT'': ``Paired finite-patch numerics only. The energy-bin identity holds field by field. The drifts and last exits are sample statistics.'') and the part of verdict row 3 on the stops (``The eight-field stops are floating-point observations'')}{sampled throughout: floating-point eigendecompositions in double precision, Chebyshev propagation, sparse solves, seeded pseudorandom fields; the referee's replays are reproductions of floating-point calculations}
+\begin{statement}
+\textbf{This node records sampled and floating-point numbers for particular fields and seeds at one disorder strength. It is evidence, never a proof and never a certificate. Every number below is sampled or floating point; the two-sided and exact statements of the packet nodes are not repeated here.}
+
+\textbf{0. Protocol (sampled).} Disorder: iid standard Gaussian fields with $J=1$, $\sigma=2.309$; the same fields on nested squares (open squares, the packet restricted to the square and normalised there). The seed families (NumPy default PCG64 with SeedSequence) are $5512309$ for the benchmark and its matched resolvent squares, $551230912$ for the continuum draws and $551230956$ for the independent single-energy stopping test; the side-81 fields share the interior of the corresponding benchmark field and use an independently seeded exterior. Sample counts on the sides $(41,55,69)$ are $(48,32,24)$ fields; paired changes use the first $24$ fields; the energy attribution uses the first $12$ matched fields for $69-41$ and $6$ for $81-69$; the continuum uses $32$ draws (outer-square comparison $12$); the stopping test uses $8$ separate fields. The launches are the point launch, and the Gaussian packet of width $\mathfrak w=1,2,3,4$ at the carrier $(0,0)$ (``rest'', tagged rest$\mathfrak w$) and $(\pi/2,\pi/2)$ (``centre'', tagged centre$\mathfrak w$). The detectors are the sharp $\mathbf 1_{B_{10}^c}$ (box10), the sharp $\mathbf 1_{B_{15}^c}$ (box15), the smooth $1-\exp(-\abs x_2^2/100)$ (smooth10), and $\abs x_2^2$ in sites squared (r2). Eigenvalues are almost surely simple on a Gaussian patch. The diagonal-ensemble value is $\sum_j\abs{u_j(x)}^2\abs{c_j}^2$ summed against the detector. An initial single-precision eigensolve for the band decomposition changed one side-69 escape value by about $0.0133$ and was discarded; all adopted plateau and band calculations are double precision, and some time-propagation matrix products after the eigensolve use float32 where marked in the raw files.
+
+\textbf{1. Diagonal ensemble (the Ces\`aro plateau of the finite patch), sampled.} Each cell is mean $\pm$ one field SE. The columns $69-41$ and $69-55$ are paired over the first $24$ fields.
+
+\emph{box10.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrr}
+Launch & $41$ & $55$ & $69$ & 69$-$41, paired & 69$-$55, paired\\\hline
+point & $0.283\pm0.018$ & $0.329\pm0.023$ & $0.367\pm0.033$ & $0.077\pm0.011$ & $0.033\pm0.007$\\
+rest1 & $0.173\pm0.008$ & $0.199\pm0.010$ & $0.220\pm0.017$ & $0.043\pm0.011$ & $0.018\pm0.007$\\
+centre1 & $0.343\pm0.006$ & $0.401\pm0.009$ & $0.431\pm0.013$ & $0.088\pm0.005$ & $0.031\pm0.004$\\
+rest2 & $0.140\pm0.005$ & $0.163\pm0.006$ & $0.178\pm0.010$ & $0.032\pm0.006$ & $0.010\pm0.004$\\
+centre2 & $0.368\pm0.005$ & $0.430\pm0.007$ & $0.466\pm0.009$ & $0.097\pm0.004$ & $0.033\pm0.003$\\
+rest3 & $0.143\pm0.004$ & $0.165\pm0.005$ & $0.179\pm0.007$ & $0.029\pm0.004$ & $0.008\pm0.003$\\
+centre3 & $0.383\pm0.004$ & $0.447\pm0.006$ & $0.482\pm0.008$ & $0.098\pm0.003$ & $0.034\pm0.003$\\
+rest4 & $0.168\pm0.003$ & $0.189\pm0.004$ & $0.202\pm0.006$ & $0.028\pm0.003$ & $0.008\pm0.003$\\
+centre4 & $0.405\pm0.004$ & $0.468\pm0.006$ & $0.503\pm0.007$ & $0.096\pm0.003$ & $0.033\pm0.002$\\
+\end{tabular}}\end{center}
+\emph{box15.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrr}
+Launch & $41$ & $55$ & $69$ & 69$-$41, paired & 69$-$55, paired\\\hline
+point & $0.130\pm0.009$ & $0.203\pm0.016$ & $0.249\pm0.024$ & $0.112\pm0.013$ & $0.042\pm0.008$\\
+rest1 & $0.073\pm0.004$ & $0.115\pm0.006$ & $0.140\pm0.012$ & $0.062\pm0.008$ & $0.022\pm0.007$\\
+centre1 & $0.157\pm0.003$ & $0.248\pm0.006$ & $0.289\pm0.009$ & $0.132\pm0.006$ & $0.044\pm0.005$\\
+rest2 & $0.056\pm0.002$ & $0.091\pm0.004$ & $0.107\pm0.007$ & $0.048\pm0.005$ & $0.014\pm0.004$\\
+centre2 & $0.170\pm0.003$ & $0.268\pm0.005$ & $0.316\pm0.007$ & $0.146\pm0.004$ & $0.048\pm0.004$\\
+rest3 & $0.055\pm0.002$ & $0.088\pm0.003$ & $0.103\pm0.005$ & $0.045\pm0.003$ & $0.012\pm0.003$\\
+centre3 & $0.176\pm0.002$ & $0.277\pm0.004$ & $0.327\pm0.006$ & $0.150\pm0.003$ & $0.050\pm0.003$\\
+rest4 & $0.059\pm0.001$ & $0.092\pm0.002$ & $0.106\pm0.004$ & $0.044\pm0.003$ & $0.011\pm0.003$\\
+centre4 & $0.184\pm0.002$ & $0.286\pm0.004$ & $0.337\pm0.006$ & $0.153\pm0.003$ & $0.051\pm0.003$\\
+\end{tabular}}\end{center}
+\emph{smooth10.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrr}
+Launch & $41$ & $55$ & $69$ & 69$-$41, paired & 69$-$55, paired\\\hline
+point & $0.415\pm0.022$ & $0.452\pm0.027$ & $0.477\pm0.037$ & $0.057\pm0.008$ & $0.023\pm0.006$\\
+rest1 & $0.309\pm0.012$ & $0.325\pm0.014$ & $0.333\pm0.020$ & $0.034\pm0.009$ & $0.014\pm0.006$\\
+centre1 & $0.488\pm0.007$ & $0.530\pm0.010$ & $0.551\pm0.013$ & $0.065\pm0.004$ & $0.022\pm0.003$\\
+rest2 & $0.297\pm0.007$ & $0.311\pm0.008$ & $0.317\pm0.012$ & $0.024\pm0.005$ & $0.008\pm0.003$\\
+centre2 & $0.524\pm0.005$ & $0.568\pm0.007$ & $0.594\pm0.008$ & $0.071\pm0.003$ & $0.024\pm0.003$\\
+rest3 & $0.337\pm0.005$ & $0.351\pm0.006$ & $0.357\pm0.008$ & $0.021\pm0.003$ & $0.007\pm0.002$\\
+centre3 & $0.551\pm0.004$ & $0.595\pm0.005$ & $0.621\pm0.006$ & $0.070\pm0.002$ & $0.024\pm0.002$\\
+rest4 & $0.394\pm0.004$ & $0.407\pm0.004$ & $0.414\pm0.006$ & $0.020\pm0.002$ & $0.006\pm0.002$\\
+centre4 & $0.582\pm0.003$ & $0.625\pm0.004$ & $0.649\pm0.006$ & $0.067\pm0.002$ & $0.023\pm0.002$\\
+\end{tabular}}\end{center}
+\emph{r2.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrr}
+Launch & $41$ & $55$ & $69$ & 69$-$41, paired & 69$-$55, paired\\\hline
+point & $109.1\pm6.5$ & $164.0\pm11.8$ & $227.5\pm21.2$ & $115.9\pm12.6$ & $62.0\pm8.7$\\
+rest1 & $72.1\pm3.0$ & $100.7\pm4.4$ & $131.1\pm8.3$ & $59.3\pm5.8$ & $30.9\pm4.0$\\
+centre1 & $130.5\pm2.2$ & $197.8\pm4.5$ & $267.2\pm8.0$ & $137.0\pm5.3$ & $70.8\pm4.4$\\
+rest2 & $63.1\pm1.7$ & $86.2\pm2.6$ & $109.8\pm4.9$ & $46.0\pm3.2$ & $22.6\pm2.7$\\
+centre2 & $140.6\pm1.6$ & $213.0\pm3.6$ & $291.6\pm5.7$ & $151.4\pm4.0$ & $78.1\pm3.5$\\
+rest3 & $68.4\pm1.2$ & $90.8\pm1.9$ & $112.6\pm3.5$ & $43.2\pm2.4$ & $20.6\pm2.3$\\
+centre3 & $147.0\pm1.4$ & $221.3\pm3.2$ & $302.4\pm5.0$ & $155.6\pm3.3$ & $80.6\pm2.8$\\
+rest4 & $79.2\pm1.0$ & $101.8\pm1.5$ & $123.0\pm2.7$ & $42.5\pm2.0$ & $20.0\pm2.0$\\
+centre4 & $154.8\pm1.2$ & $230.6\pm2.9$ & $312.7\pm4.8$ & $158.0\pm3.1$ & $82.0\pm2.4$\\
+\end{tabular}}\end{center}
+\textbf{2. Time diagnostics (sampled).} The time grid has spacing $0.25$ through $Jt=20$, $1$ through $100$, $2$ through $200$ and $51$ geometric points from $205$ to $8192$ in $Jt$. At each time the field's own diagonal-ensemble value is subtracted from its instantaneous payoff to give $d$; each triple is the first grid time after the last failure of the tolerance $0.01$ for $(\abs{\bar d}-2\mathrm{SE})_+$, $\abs{\bar d}$, $\abs{\bar d}+2\mathrm{SE}$ in this order, with the end censored: ``$>8192$'' means the condition failed at the final grid time. Times in $Jt$, rounded.
+
+\emph{Side 41, 48 fields.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+Launch & box10 & box15 & smooth10 & r2\\\hline
+point & 275/773/7068 & 275/319/3639 & 238/773/7610 & 3639/$>$8192/$>$8192\\
+rest1 & 296/461/7610 & 256/370/461 & 178/296/$>$8192 & 461/$>$8192/$>$8192\\
+centre1 & 256/832/8192 & 275/344/832 & 256/773/8192 & 8192/$>$8192/$>$8192\\
+rest2 & 238/344/497 & 192/256/319 & 166/256/$>$8192 & 461/$>$8192/$>$8192\\
+centre2 & 256/296/3639 & 275/344/1395 & 221/256/1395 & 8192/$>$8192/$>$8192\\
+rest3 & 221/275/398 & 182/221/256 & 164/256/2710 & 2710/$>$8192/$>$8192\\
+centre3 & 256/1395/3639 & 275/296/1395 & 221/238/1395 & 3639/$>$8192/$>$8192\\
+rest4 & 196/275/398 & 174/192/238 & 162/238/296 & 2710/$>$8192/$>$8192\\
+centre4 & 256/275/2172 & 275/296/1395 & 221/238/1395 & 3639/$>$8192/$>$8192\\
+\end{tabular}}\end{center}
+\emph{Side 55, 32 fields.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+Launch & box10 & box15 & smooth10 & r2\\\hline
+point & 398/461/$>$8192 & 461/576/$>$8192 & 370/6099/$>$8192 & 3381/$>$8192/$>$8192\\
+rest1 & 497/8192/$>$8192 & 535/896/$>$8192 & 620/718/$>$8192 & 8192/$>$8192/$>$8192\\
+centre1 & 429/497/7068 & 535/620/6099 & 398/461/7068 & 2517/$>$8192/$>$8192\\
+rest2 & 497/718/8192 & 461/620/896 & 275/718/8192 & 1039/$>$8192/$>$8192\\
+centre2 & 429/2017/6566 & 497/667/4888 & 398/2017/6099 & 7068/$>$8192/$>$8192\\
+rest3 & 429/497/4218 & 429/497/620 & 256/398/7068 & 1039/$>$8192/$>$8192\\
+centre3 & 429/2017/4888 & 497/667/4888 & 370/429/2017 & 4888/$>$8192/$>$8192\\
+rest4 & 398/497/620 & 398/461/576 & 256/398/1395 & 1039/$>$8192/$>$8192\\
+centre4 & 398/2017/2338 & 497/667/4888 & 370/398/2017 & 4888/$>$8192/$>$8192\\
+\end{tabular}}\end{center}
+\emph{Side 69, 24 fields.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+Launch & box10 & box15 & smooth10 & r2\\\hline
+point & 535/832/$>$8192 & 620/1039/$>$8192 & 497/620/$>$8192 & 1395/$>$8192/$>$8192\\
+rest1 & 497/8192/$>$8192 & 576/8192/$>$8192 & 429/7610/$>$8192 & 2172/$>$8192/$>$8192\\
+centre1 & 620/7068/7610 & 896/1204/8192 & 620/7068/7610 & 7068/$>$8192/$>$8192\\
+rest2 & 497/2017/$>$8192 & 535/1118/$>$8192 & 429/2338/7610 & 2338/$>$8192/$>$8192\\
+centre2 & 667/1039/7610 & 896/1204/7610 & 620/896/7610 & 7068/$>$8192/$>$8192\\
+rest3 & 497/773/6566 & 576/773/6099 & 429/2172/6566 & 2338/$>$8192/$>$8192\\
+centre3 & 667/1039/7610 & 896/1204/7068 & 620/667/5665 & 7068/$>$8192/$>$8192\\
+rest4 & 497/620/6566 & 535/667/1395 & 398/497/5665 & 2338/$>$8192/$>$8192\\
+centre4 & 667/1039/7610 & 896/1204/5665 & 576/667/5665 & 7068/$>$8192/$>$8192\\
+\end{tabular}}\end{center}
+\textbf{The time grid through $Jt=8192$ establishes no permanent settling within $0.01$:} for every launch and detector the sampled triples show a long approach, for the second moment (r2) even the mean-only entry fails at the last grid time for all launches on sides $41$ to $69$, and no entry of any table is a certified time after which a curve stays within $0.01$ (this is the report's ``does not resolve a permanent $0.01$ time'' and the referee's ``Two pointwise SEs have no simultaneous coverage guarantee after selecting a crossing. Between-grid peaks, later times and patch errors are uncontrolled'').
+
+\textbf{3. Spectral histograms and shell lengths (sampled).} Energy in units of $J$, $24$ fields on side $69$; the pooled spectral standard deviation uses the delete-one-field jackknife; the bin edges have zero spectral mass almost surely.
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrr}
+Launch & mean & pooled SD\\\hline
+point & $-0.285\pm0.538$ & $3.263\pm0.369$\\
+rest1 & $-3.524\pm0.158$ & $2.370\pm0.110$\\
+centre1 & $0.006\pm0.158$ & $2.645\pm0.094$\\
+rest2 & $-3.909\pm0.066$ & $2.288\pm0.058$\\
+centre2 & $-0.032\pm0.066$ & $2.384\pm0.055$\\
+rest3 & $-3.979\pm0.039$ & $2.294\pm0.038$\\
+centre3 & $-0.034\pm0.039$ & $2.340\pm0.037$\\
+rest4 & $-3.998\pm0.030$ & $2.309\pm0.027$\\
+centre4 & $-0.029\pm0.030$ & $2.336\pm0.027$\\
+\end{tabular}}\end{center}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+Launch & $<$$-$6 & $-$6 to $-$4 & $-$4 to $-$2 & $-$2 to 2\\\hline
+point & $0.038\pm0.035$ & $0.118\pm0.049$ & $0.127\pm0.024$ & $0.488\pm0.056$\\
+rest1 & $0.074\pm0.029$ & $0.420\pm0.030$ & $0.299\pm0.039$ & $0.174\pm0.021$\\
+centre1 & $0.012\pm0.005$ & $0.060\pm0.011$ & $0.150\pm0.015$ & $0.562\pm0.016$\\
+rest2 & $0.088\pm0.015$ & $0.529\pm0.016$ & $0.221\pm0.015$ & $0.133\pm0.009$\\
+centre2 & $0.009\pm0.002$ & $0.046\pm0.004$ & $0.131\pm0.009$ & $0.637\pm0.012$\\
+rest3 & $0.103\pm0.010$ & $0.537\pm0.011$ & $0.206\pm0.009$ & $0.123\pm0.005$\\
+centre3 & $0.009\pm0.001$ & $0.043\pm0.003$ & $0.123\pm0.005$ & $0.656\pm0.008$\\
+rest4 & $0.112\pm0.008$ & $0.532\pm0.009$ & $0.206\pm0.007$ & $0.119\pm0.004$\\
+centre4 & $0.009\pm0.001$ & $0.043\pm0.002$ & $0.120\pm0.003$ & $0.661\pm0.006$\\
+\end{tabular}}\end{center}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrr}
+Launch & 2 to 4 & 4 to 6 & $>$6\\\hline
+point & $0.139\pm0.034$ & $0.054\pm0.020$ & $0.035\pm0.035$\\
+rest1 & $0.018\pm0.003$ & $0.012\pm0.003$ & $0.003\pm0.002$\\
+centre1 & $0.144\pm0.014$ & $0.061\pm0.008$ & $0.012\pm0.009$\\
+rest2 & $0.017\pm0.001$ & $0.011\pm0.001$ & $0.002\pm0.001$\\
+centre2 & $0.124\pm0.007$ & $0.046\pm0.004$ & $0.007\pm0.003$\\
+rest3 & $0.018\pm0.001$ & $0.010\pm0.001$ & $0.003\pm0.000$\\
+centre3 & $0.118\pm0.004$ & $0.042\pm0.002$ & $0.008\pm0.002$\\
+rest4 & $0.018\pm0.001$ & $0.010\pm0.001$ & $0.003\pm0.000$\\
+centre4 & $0.116\pm0.003$ & $0.041\pm0.002$ & $0.008\pm0.001$\\
+\end{tabular}}\end{center}
+Observed weight at $\abs E\ge15J$ is zero in all $24$ side-$69$ draws for each of the nine launches. Shell profiles of the point launch (averaged over disorder and over the sites of each shell $\abs x_\infty=r$): the reciprocal of minus the fitted log-intensity slope, in sites, with a field jackknife, on the stated ranges of $r$ (a finite-volume intensity diagnostic, in sites):
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+abs(E)/J & 41, r=6--18 & 41, r=12--24 & 55, r=6--18 & 55, r=12--24 & 69, r=6--18 & 69, r=12--24\\\hline
+0--2 & $8.45\pm0.25$ & -- & $7.17\pm0.24$ & $10.79\pm0.47$ & $7.08\pm0.25$ & $9.84\pm0.58$\\
+2--3 & $6.71\pm0.31$ & -- & $6.22\pm0.31$ & $9.82\pm0.69$ & $6.23\pm0.42$ & $8.03\pm0.54$\\
+3--4 & $5.32\pm0.30$ & -- & $5.23\pm0.34$ & $5.11\pm0.30$ & $5.62\pm1.07$ & $6.43\pm0.44$\\
+4--5 & $3.24\pm0.32$ & -- & $3.74\pm0.54$ & $3.72\pm0.38$ & $3.54\pm0.29$ & $3.42\pm0.28$\\
+5--6 & $1.45\pm0.10$ & -- & $1.48\pm0.17$ & $2.16\pm0.18$ & $1.58\pm0.34$ & $2.24\pm0.63$\\
+6--8 & $0.76\pm0.08$ & -- & $0.78\pm0.09$ & $0.83\pm0.23$ & $0.78\pm0.18$ & $0.66\pm0.20$\\
+8--inf & $0.31\pm0.00$ & -- & $0.32\pm0.01$ & $0.30\pm0.01$ & $0.32\pm0.02$ & $0.31\pm0.01$\\
+\end{tabular}}\end{center}
+\textbf{4. Which energies carry the change (sampled).} Paired differences in the unnormalised contributions to the plateau, bands $\abs E<2$ (centre), $2\le\abs E<4$ (shoulders), $\abs E\ge4$ (wings); $12$ matched fields for $69-41$, $6$ for $81-69$ (the side $81$ evaluates the plateau only). The attribution is by bins of the individual spectral contributions, before differencing. Columns: $69-41$ in the bands centre, shoulders, wings and their total; the plateau on side $81$ (``81 plat.''); the total change $81-69$.
+
+\emph{box10.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+Launch & centre & shoulders & wings & total & 81 plat. & $81-69$\\\hline
+point & $0.072\pm0.012$ & $0.020\pm0.007$ & $0.003\pm0.002$ & $0.094\pm0.013$ & $0.468\pm0.027$ & $0.014\pm0.006$\\
+rest1 & $0.013\pm0.003$ & $0.021\pm0.012$ & $-0.001\pm0.002$ & $0.034\pm0.014$ & $0.245\pm0.027$ & $0.009\pm0.001$\\
+centre1 & $0.062\pm0.005$ & $0.027\pm0.004$ & $0.002\pm0.001$ & $0.091\pm0.005$ & $0.477\pm0.029$ & $0.022\pm0.006$\\
+rest2 & $0.015\pm0.002$ & $0.014\pm0.005$ & $-0.000\pm0.003$ & $0.028\pm0.007$ & $0.193\pm0.021$ & $0.005\pm0.004$\\
+centre2 & $0.072\pm0.004$ & $0.022\pm0.002$ & $0.002\pm0.001$ & $0.096\pm0.005$ & $0.496\pm0.024$ & $0.017\pm0.005$\\
+rest3 & $0.015\pm0.001$ & $0.012\pm0.003$ & $0.001\pm0.003$ & $0.028\pm0.005$ & $0.186\pm0.014$ & $0.002\pm0.006$\\
+centre3 & $0.075\pm0.004$ & $0.019\pm0.001$ & $0.002\pm0.001$ & $0.096\pm0.005$ & $0.507\pm0.023$ & $0.017\pm0.004$\\
+rest4 & $0.014\pm0.001$ & $0.011\pm0.003$ & $0.001\pm0.003$ & $0.027\pm0.004$ & $0.203\pm0.010$ & $0.002\pm0.006$\\
+centre4 & $0.075\pm0.004$ & $0.018\pm0.001$ & $0.001\pm0.000$ & $0.094\pm0.005$ & $0.523\pm0.022$ & $0.016\pm0.004$\\
+\end{tabular}}\end{center}
+\emph{box15.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+Launch & centre & shoulders & wings & total & 81 plat. & $81-69$\\\hline
+point & $0.104\pm0.013$ & $0.029\pm0.006$ & $0.001\pm0.001$ & $0.133\pm0.014$ & $0.322\pm0.021$ & $0.022\pm0.007$\\
+rest1 & $0.023\pm0.003$ & $0.033\pm0.012$ & $0.002\pm0.001$ & $0.057\pm0.013$ & $0.152\pm0.018$ & $0.014\pm0.002$\\
+centre1 & $0.098\pm0.007$ & $0.036\pm0.004$ & $0.001\pm0.000$ & $0.135\pm0.007$ & $0.334\pm0.023$ & $0.030\pm0.007$\\
+rest2 & $0.023\pm0.002$ & $0.023\pm0.005$ & $0.002\pm0.002$ & $0.048\pm0.008$ & $0.118\pm0.012$ & $0.009\pm0.004$\\
+centre2 & $0.112\pm0.005$ & $0.030\pm0.002$ & $0.002\pm0.001$ & $0.144\pm0.007$ & $0.350\pm0.020$ & $0.027\pm0.006$\\
+rest3 & $0.023\pm0.001$ & $0.021\pm0.003$ & $0.003\pm0.003$ & $0.046\pm0.005$ & $0.112\pm0.010$ & $0.006\pm0.005$\\
+centre3 & $0.119\pm0.005$ & $0.028\pm0.002$ & $0.002\pm0.001$ & $0.148\pm0.006$ & $0.357\pm0.020$ & $0.026\pm0.005$\\
+rest4 & $0.022\pm0.001$ & $0.020\pm0.003$ & $0.003\pm0.003$ & $0.045\pm0.005$ & $0.112\pm0.008$ & $0.006\pm0.006$\\
+centre4 & $0.122\pm0.005$ & $0.027\pm0.001$ & $0.001\pm0.000$ & $0.150\pm0.006$ & $0.365\pm0.019$ & $0.026\pm0.005$\\
+\end{tabular}}\end{center}
+\emph{smooth10.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+Launch & centre & shoulders & wings & total & 81 plat. & $81-69$\\\hline
+point & $0.054\pm0.009$ & $0.014\pm0.006$ & $0.002\pm0.002$ & $0.071\pm0.011$ & $0.591\pm0.022$ & $0.011\pm0.004$\\
+rest1 & $0.010\pm0.002$ & $0.017\pm0.011$ & $-0.000\pm0.002$ & $0.027\pm0.012$ & $0.365\pm0.032$ & $0.007\pm0.001$\\
+centre1 & $0.046\pm0.004$ & $0.021\pm0.003$ & $0.001\pm0.001$ & $0.068\pm0.005$ & $0.598\pm0.023$ & $0.016\pm0.005$\\
+rest2 & $0.011\pm0.001$ & $0.011\pm0.004$ & $-0.000\pm0.002$ & $0.021\pm0.006$ & $0.327\pm0.021$ & $0.003\pm0.003$\\
+centre2 & $0.052\pm0.003$ & $0.016\pm0.001$ & $0.002\pm0.001$ & $0.070\pm0.004$ & $0.622\pm0.019$ & $0.013\pm0.004$\\
+rest3 & $0.011\pm0.001$ & $0.009\pm0.003$ & $0.000\pm0.002$ & $0.020\pm0.004$ & $0.362\pm0.015$ & $0.001\pm0.004$\\
+centre3 & $0.054\pm0.003$ & $0.014\pm0.001$ & $0.001\pm0.000$ & $0.069\pm0.003$ & $0.642\pm0.017$ & $0.012\pm0.003$\\
+rest4 & $0.010\pm0.001$ & $0.008\pm0.002$ & $0.001\pm0.002$ & $0.019\pm0.003$ & $0.415\pm0.011$ & $0.001\pm0.004$\\
+centre4 & $0.053\pm0.003$ & $0.012\pm0.001$ & $0.001\pm0.000$ & $0.066\pm0.003$ & $0.665\pm0.016$ & $0.011\pm0.003$\\
+\end{tabular}}\end{center}
+\emph{r2.}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+Launch & centre & shoulders & wings & total & 81 plat. & $81-69$\\\hline
+point & $108.4\pm12.8$ & $26.9\pm4.7$ & $0.7\pm0.5$ & $136.1\pm13.0$ & $333.9\pm19.7$ & $60.2\pm7.8$\\
+rest1 & $25.7\pm2.6$ & $28.4\pm7.3$ & $0.8\pm1.1$ & $54.9\pm8.0$ & $164.0\pm18.0$ & $32.7\pm5.9$\\
+centre1 & $104.7\pm6.9$ & $34.6\pm3.7$ & $0.7\pm0.2$ & $140.0\pm7.8$ & $347.7\pm21.9$ & $68.8\pm8.7$\\
+rest2 & $24.4\pm1.6$ & $19.8\pm3.2$ & $1.6\pm1.7$ & $45.9\pm4.9$ & $130.4\pm10.4$ & $20.5\pm4.9$\\
+centre2 & $119.6\pm4.7$ & $29.3\pm2.1$ & $1.1\pm0.5$ & $150.0\pm6.5$ & $369.3\pm19.3$ & $71.3\pm7.1$\\
+rest3 & $24.1\pm1.2$ & $18.2\pm2.4$ & $2.2\pm2.0$ & $44.4\pm3.7$ & $130.5\pm7.7$ & $16.7\pm5.6$\\
+centre3 & $125.2\pm4.7$ & $26.8\pm1.4$ & $1.0\pm0.4$ & $153.1\pm5.9$ & $378.8\pm18.9$ & $72.8\pm6.7$\\
+rest4 & $23.6\pm1.0$ & $17.8\pm2.0$ & $2.4\pm2.1$ & $43.8\pm3.4$ & $139.4\pm5.9$ & $16.6\pm5.7$\\
+centre4 & $128.0\pm4.7$ & $26.1\pm1.1$ & $0.9\pm0.3$ & $155.0\pm5.5$ & $387.0\pm18.0$ & $73.4\pm6.7$\\
+\end{tabular}}\end{center}
+\textbf{5. The referee's table (sampled; REVIEW55 \S6).} From the per-field arrays, with the paired SE the sample SD of within-field differences divided by the square root of the pair count (differences of standalone means would be the wrong estimates). Each cell is mean (SE) in units of the last digits shown.
+\begin{center}{\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrr}
+Sample quantity & point & rest $\mathfrak w=4$ & centre $\mathfrak w=4$\\\hline
+Side 69 centre mass, 24 fields & $.4881(.0559)$ & $.1187(.0038)$ & $.6612(.0060)$\\
+Sharp $69-41$, 24 matched & $.07675(.01055)$ & $.02752(.00315)$ & $.09645(.00259)$\\
+Smooth $69-41$, same 24 & $.05672(.00825)$ & $.01969(.00232)$ & $.06748(.00180)$\\
+Sharp $81-69$, six matched & $.01389(.00557)$ & $.00208(.00597)$ & $.01620(.00419)$\\
+Smooth $81-69$, same six & $.01079(.00447)$ & $.00087(.00422)$ & $.01131(.00300)$
+\end{tabular}}\end{center}
+For the energy attribution (first $12$ matched fields, sharp escape): point centre contribution $.07176(.01157)$ out of $.09420(.01312)$; width-four centre carrier $.07483(.00417)$ out of $.09381(.00451)$. For the rest packet the three contributions (centre, shoulders, wings) are $.01449(.00080)$, $.01117(.00265)$, $.00135(.00321)$; smooth gives $.01013(.00058)$, $.00832(.00208)$, $.00075(.00228)$. Side $81$ point sharp plateau $.468(.027)$ (six fields; compare only with the six fields' own side-$69$ plateau). On side $69$ the sharp triples are $535/832/{>}8192$ (point), $497/620/6566$ (rest four) and $667/1039/7610$ (centre four); smooth gives $497/620/{>}8192$, $398/497/5665$ and $576/667/5665$.
+
+\textbf{6. Continuum family (sampled; $32$ paired draws, same fields across widths and strengths).} Bounded smooth readout $1-\ee^{-\abs z_2^2/9}$ in scaled coordinates $z=x/\mathfrak w$ at the scaled times $\vartheta=0$ to $4$ (rows: $\Gamma$, $\mathfrak w$), mean $\pm$ SE:
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+$\Gamma$ & w & $0.0$ & $0.125$ & $0.25$ & $0.5$ & $0.75$\\\hline
+$0.5$ & $2$ & $0.182\pm0.000$ & $0.184\pm0.000$ & $0.191\pm0.000$ & $0.217\pm0.001$ & $0.257\pm0.003$\\
+$0.5$ & $4$ & $0.182\pm0.000$ & $0.184\pm0.000$ & $0.192\pm0.000$ & $0.219\pm0.001$ & $0.261\pm0.003$\\
+$0.5$ & $8$ & $0.182\pm0.000$ & $0.184\pm0.000$ & $0.192\pm0.000$ & $0.220\pm0.001$ & $0.261\pm0.003$\\
+$1.0$ & $2$ & $0.182\pm0.000$ & $0.184\pm0.000$ & $0.192\pm0.001$ & $0.222\pm0.003$ & $0.267\pm0.005$\\
+$1.0$ & $4$ & $0.182\pm0.000$ & $0.185\pm0.000$ & $0.194\pm0.001$ & $0.227\pm0.003$ & $0.274\pm0.005$\\
+$1.0$ & $8$ & $0.182\pm0.000$ & $0.185\pm0.000$ & $0.195\pm0.001$ & $0.228\pm0.003$ & $0.274\pm0.005$\\
+$2.0$ & $2$ & $0.182\pm0.000$ & $0.185\pm0.000$ & $0.195\pm0.001$ & $0.235\pm0.004$ & $0.288\pm0.007$\\
+$2.0$ & $4$ & $0.182\pm0.000$ & $0.186\pm0.000$ & $0.202\pm0.001$ & $0.251\pm0.005$ & $0.307\pm0.008$\\
+$2.0$ & $8$ & $0.182\pm0.000$ & $0.188\pm0.000$ & $0.205\pm0.001$ & $0.254\pm0.005$ & $0.308\pm0.008$\\
+$4.0$ & $2$ & $0.182\pm0.000$ & $0.186\pm0.001$ & $0.201\pm0.002$ & $0.245\pm0.004$ & $0.277\pm0.006$\\
+$4.0$ & $4$ & $0.182\pm0.000$ & $0.192\pm0.001$ & $0.218\pm0.002$ & $0.273\pm0.004$ & $0.308\pm0.006$\\
+$4.0$ & $8$ & $0.182\pm0.000$ & $0.196\pm0.001$ & $0.230\pm0.003$ & $0.289\pm0.006$ & $0.324\pm0.008$\\
+\end{tabular}}\end{center}
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrrrr}
+$\Gamma$ & w & $1.0$ & $1.5$ & $2.0$ & $3.0$ & $4.0$\\\hline
+$0.5$ & $2$ & $0.307\pm0.004$ & $0.420\pm0.006$ & $0.529\pm0.008$ & $0.696\pm0.009$ & $0.795\pm0.009$\\
+$0.5$ & $4$ & $0.312\pm0.004$ & $0.425\pm0.006$ & $0.534\pm0.008$ & $0.698\pm0.009$ & $0.795\pm0.009$\\
+$0.5$ & $8$ & $0.313\pm0.004$ & $0.427\pm0.006$ & $0.536\pm0.008$ & $0.701\pm0.009$ & $0.799\pm0.009$\\
+$1.0$ & $2$ & $0.320\pm0.007$ & $0.433\pm0.011$ & $0.536\pm0.014$ & $0.680\pm0.015$ & $0.752\pm0.015$\\
+$1.0$ & $4$ & $0.327\pm0.007$ & $0.441\pm0.011$ & $0.543\pm0.013$ & $0.686\pm0.016$ & $0.760\pm0.016$\\
+$1.0$ & $8$ & $0.328\pm0.007$ & $0.442\pm0.010$ & $0.547\pm0.013$ & $0.693\pm0.015$ & $0.768\pm0.015$\\
+$2.0$ & $2$ & $0.340\pm0.010$ & $0.427\pm0.014$ & $0.490\pm0.017$ & $0.555\pm0.020$ & $0.583\pm0.019$\\
+$2.0$ & $4$ & $0.360\pm0.010$ & $0.448\pm0.013$ & $0.511\pm0.016$ & $0.589\pm0.019$ & $0.623\pm0.021$\\
+$2.0$ & $8$ & $0.362\pm0.010$ & $0.453\pm0.012$ & $0.519\pm0.015$ & $0.596\pm0.018$ & $0.630\pm0.019$\\
+$4.0$ & $2$ & $0.300\pm0.007$ & $0.330\pm0.008$ & $0.356\pm0.009$ & $0.380\pm0.010$ & $0.400\pm0.009$\\
+$4.0$ & $4$ & $0.333\pm0.006$ & $0.358\pm0.008$ & $0.382\pm0.008$ & $0.412\pm0.010$ & $0.427\pm0.011$\\
+$4.0$ & $8$ & $0.351\pm0.008$ & $0.385\pm0.009$ & $0.405\pm0.009$ & $0.433\pm0.011$ & $0.456\pm0.012$\\
+\end{tabular}}\end{center}
+For each pair of widths, the signed mean difference of the stated detector at the grid time of maximum absolute mean difference (``at'' gives that scaled time; the SE is paired and pointwise at that selected time). The column outer$-$inner compares scaled half-sides $16$ and $12$ at $\mathfrak w=8$ ($12$ matched draws).
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+$\Gamma$ & Detector & 4$-$2 & 8$-$4 & outer$-$inner\\\hline
+$0.5$ & smooth3 & $0.006\pm0.001$ at 1.5 & $0.003\pm0.001$ at 4 & $0.000\pm0.000$ at 4\\
+$0.5$ & box3 & $0.011\pm0.001$ at 1.5 & $0.005\pm0.001$ at 4 & $0.000\pm0.000$ at 3\\
+$0.5$ & r2/$w^2$ & $0.763\pm0.160$ at 4 & $0.328\pm0.113$ at 4 & $1.012\pm0.070$ at 4\\
+$1.0$ & smooth3 & $0.008\pm0.004$ at 4 & $0.008\pm0.002$ at 4 & $0.000\pm0.000$ at 4\\
+$1.0$ & box3 & $0.014\pm0.006$ at 4 & $0.010\pm0.003$ at 4 & $0.000\pm0.000$ at 4\\
+$1.0$ & r2/$w^2$ & $1.300\pm0.088$ at 2 & $0.389\pm0.183$ at 4 & $2.123\pm0.145$ at 4\\
+$2.0$ & smooth3 & $0.040\pm0.012$ at 4 & $0.008\pm0.005$ at 2 & $0.001\pm0.000$ at 4\\
+$2.0$ & box3 & $0.054\pm0.017$ at 4 & $0.009\pm0.005$ at 2 & $0.001\pm0.000$ at 4\\
+$2.0$ & r2/$w^2$ & $4.527\pm0.598$ at 4 & $0.836\pm0.079$ at 1.5 & $3.059\pm0.153$ at 4\\
+$4.0$ & smooth3 & $0.034\pm0.007$ at 1 & $0.029\pm0.012$ at 4 & $0.000\pm0.000$ at 4\\
+$4.0$ & box3 & $0.053\pm0.005$ at 1.5 & $0.037\pm0.007$ at 2 & $0.001\pm0.000$ at 4\\
+$4.0$ & r2/$w^2$ & $3.899\pm0.279$ at 4 & $3.546\pm0.284$ at 4 & $2.168\pm0.062$ at 4\\
+\end{tabular}}\end{center}
+The largest absolute smooth mean differences between widths $4$ and $8$ on the ten-time grid are $0.003(1)$, $0.008(2)$, $0.008(5)$, $0.029(12)$ for $\Gamma=0.5,1,2,4$ (referee: $.003286(.001082)$, $.008130(.002483)$, $.007783(.004899)$, $.028914(.011890)$ at $\vartheta=4,4,2,4$); between widths $2$ and $4$ at $\Gamma=4$ it is $0.034(7)$. The scaled second moment moves appreciably with the box size at $\vartheta=4$ ($1$ to $3$ scaled length units squared in the tested cases). The largest mass defect of the continuum propagation was below $4.3\cdot10^{-13}$.
+
+\textbf{7. Fixed-energy launch and stopping radii (floating point).} Height $b/J=0.03$, $12$ matched fields, four nested squares of sides $41,55,69,81$: for the point launch at $b/J=0.03$ the largest sharp $41\to69$ change over the energy grid has magnitude $0.001074$ ($0.0011(11)$ at $E=0$); over all nine launches the largest signed change is $-0.002429\pm0.001282$ at $E=-2J$ (width-four centre carrier); the largest magnitude $69\to81$ change is $0.00002205$ (SE $0.00003439$). The full signal table (energies $-8$ to $8$, heights $0.15$ and $0.03$) is in \texttt{resolvent.csv} and is not transcribed here. The diamond stop test (eight separate fields, point launch, sharp $B_{10}$, normalised quenched shape of the fixed-energy source-disc intervals of \texttt{wp-selector} (c), first radius from $20$ in steps of $8$ at which the intersection has full width at most $0.01$; tested Manhattan radii $20,28,\dots,108$; right censoring explicit; floating-point sparse solves). At $b/J=0.03$ and $E/J=0,4,8$ the first passing radii in seed order were $(60,76,76,84,76,68,76,68)$, $(44,44,44,52,52,28,28,52)$ and eight $20$s:
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+b/J & E/J & stopped & mean radius & range\\\hline
+$0.15$ & $0$ & 8/8 & $27.0\pm1.0$ & 20--28\\
+$0.15$ & $2$ & 8/8 & $27.0\pm1.0$ & 20--28\\
+$0.15$ & $3$ & 8/8 & $27.0\pm1.0$ & 20--28\\
+$0.15$ & $4$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+$0.15$ & $5$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+$0.15$ & $6$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+$0.15$ & $8$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+$0.03$ & $0$ & 8/8 & $73.0\pm2.6$ & 60--84\\
+$0.03$ & $2$ & 8/8 & $63.0\pm4.0$ & 44--84\\
+$0.03$ & $3$ & 8/8 & $53.0\pm2.8$ & 44--68\\
+$0.03$ & $4$ & 8/8 & $43.0\pm3.5$ & 28--52\\
+$0.03$ & $5$ & 8/8 & $24.0\pm1.5$ & 20--28\\
+$0.03$ & $6$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+$0.03$ & $8$ & 8/8 & $20.0\pm0.0$ & 20--20\\
+\end{tabular}}\end{center}
+Mean $\pm$ SE: $73.0\pm2.6$, $43.0\pm3.5$, $20.0\pm0.0$ at $E/J=0,4,8$ (a stop at radius $20$ means the first tested radius; $20.0\pm0.0$ means zero sample dispersion).
+\end{statement}
+\begin{remark}
+\emph{What the referee reran, and what it did not.} The referee ran the author's side-$41$ solver on all $48$ seeds, the continuum $(\Gamma,\mathfrak w)=(1,2)$ cell on all $32$ seeds (all three payoffs, ten times) and the independent single-energy sweep on all eight fields; the larger-size comparisons were recomputed from the per-field arrays. Maximum side-$41$ absolute discrepancies from the saved data were $7.11\cdot10^{-11}$ for the diagonal ensembles and $3.32\cdot10^{-10}$ for the time traces including the unbounded readout; the continuum replay matched all saved entries for that cell (at $\vartheta=4$ the smooth value is $0.7522143\pm0.0151503$); all evaluated sweep radii and passing decisions matched. Rebuilding the six summary CSVs from the indexed archived fields reproduced every numerical entry, including the $28{,}296$ time rows; this checks table generation independently of the fresh solves. The replay used NumPy 1.26.4 and SciPy 1.11.4 for side-$41$ fields $0$ to $4$ and NumPy 2.5.4 and SciPy 1.18.1 for fields $5$ to $47$ and the continuum and sweep replays. These are reproductions of floating-point calculations, not exact arithmetic. The referee does not report having re-solved the side-$55$, $69$ and $81$ fields (recomputed from per-field arrays only), the other continuum cells, or the energy-bin tables from fresh eigensolves.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) These numbers are for finite open squares. The energy-bin identity ($\sum_j\abs{\langle u_j,\psi\rangle}^2\langle u_j,Du_j\rangle$ assigned to exactly one bin) holds field by field in exact arithmetic; the archived eigenvectors, marks and bin weights are floating point. A difference of bin contributions includes changes of launch weights and of eigenfunction readouts, including possible crossings of a bin boundary; no eigenstate matching or infinite-volume attribution follows. (ii) The six side-$81$ draws do not establish stabilisation, even where a mean is close to zero. The radial exponential changes the detector geometry and mixes cut radii; an effect attributable purely to boundary differentiability is not identified. (iii) The shell fits are intensity decay lengths on the sampled patch; they measure neither an infinite-volume localisation length nor a band-resolved transport velocity. (iv) The time-grid triples: two pointwise SEs have no simultaneous coverage guarantee after selecting a crossing. (v) The fixed-height patch differences, the field-to-field fluctuations and the deterministic errors for all possible exteriors answer three different questions; the stops are empirical evaluations of a deterministic stopping formula with floating-point residuals, not verified stops, and do not estimate the zero-height radius. (vi) The continuum table supports similarity of bounded readouts on the tested times at weaker strengths; it gives no discretisation rate, no continuum limit and no all-time estimate; the comparison of half-sides $16$ and $12$ uses only $12$ matched draws at $\mathfrak w=8$. The mesh centres are at half-integer lattice coordinates relative to the origin, whereas \texttt{wp-energy} (3) and \texttt{wp-continuum} (c) are proved for the site-centred packet. (vii) The sampled sector masses (zero observed weight at $\abs E\ge15J$) are not the analytic bound of \texttt{wp-far}, which applies to the actual ensemble.
+\end{remark}
+\begin{remark}
+\emph{Not a source.} The directory \texttt{theory/large\_t/scratch55\_probe/} is a probe of the owner model's; it is not a source of this node and no number above comes from it.
+\end{remark}
+\begin{remark}
+\emph{Reproduction.} \texttt{theory/large\_t/scratch55/reproduce.sh} contains the commands and the precision split; the report's tables are regenerated by \texttt{analyze.py} into \texttt{tables.md}; the exact rational checks of the algebraic constants are in \texttt{checks.py} (output \texttt{checks.out}). The referee's scripts, logs and independent tabulations are in \texttt{theory/large\_t/review55\_scratch/}. The numerical environment of the report was NumPy 2.5.4 and SciPy 1.18.1 with bundled OpenBLAS, three-CPU affinity, nice level $10$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The tables are transcribed from REPORT55 \S\S4.1 to 4.6 with the report's numbers and rounding; ``$\pm$'' is one field standard error, as the report states. (ii) The report's $\tau$ is written $\vartheta$ (the reserved $\tau$ is not used) and its $w$ is written $\mathfrak w$. (iii) The report's ``hist'' table column ``mean'' and ``pooled SD'' are printed in a separate block from the bin weights only for layout. (iv) The signal table of \S4.6 and the figures of the report are not transcribed. None of these readings strengthens any statement.
+\end{remark}

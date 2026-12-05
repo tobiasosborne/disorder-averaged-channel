@@ -186,3 +186,267 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
   measured value; the shell-ordered train is not the owner's PEPS (the author says the same), and REPORT49 is
   the test of that. Referee: astra (b32606bd).
 - 2026-12-05. Transcription fc (9 nodes, REPORT38) landed; NODEMAP rows fc-curve, fc-budget corrected (26 rows in the checker's table, 18 printed; the count of sinc pairs). Sonnet audit launched.
+- 2026-12-05. REPORT50 landed (sol): collective Gaussian modes. PROVED (unrefereed): by the bipartite symmetry
+  the dwell Gram matrix is real and the anomalous matrix is its negative; after the mean displacement the
+  uniform field mode is exactly in its vacuum; the optimal Gaussian occupation (sqrt(1+4n) − 1)/2 needs no
+  near-Gaussian assumption; on a connected finite patch, freezing two or more modes leaves a mean occupation
+  that grows at least linearly, even in a moving Gaussian frame (an obstruction). NUMERICS: at Jt = 4.7 (2,000
+  fields) 62, 152, 251 squeezed modes for 90%, 99%, 99.9% of the trace; shell harmonics ordered from the launch
+  site capture 93.1% at rank 64 against 93.8% for the optimal modes; late-time ranks sensitive to the volume.
+  No Gaussian basis tested extends the certified curve. Referee: astra (fb592e97).
+- 2026-12-05. REPORT51 landed (astra): coupling from the past. PROVED (unrefereed): at height b > 0 the
+  backward shell elimination converges and the revealed shells give nested operator balls (rectangular
+  diamond couplings included) of diameter at most 4c²b⁻³(1 + b/(8J))^{−2(n−1)} after n layers, valid for every
+  continuation of the field; a retrospective sampler outputs the escape indicator and the landing site of the
+  infinite plane with the exact Abel-averaged law at any positive clock rate (one Poisson age, the factorial
+  cut bound); a random-level estimator is unbiased with finite second moment; at the plateau no algorithm that
+  queries finitely many values of the iid field can output a site with its prescribed nonzero quenched plateau
+  weight (obstruction, also modulo Gaussian-null sets); a returning pair cylinder of negative weight excludes
+  a positive law on labelled pair histories; the tilted field law at fixed height admits exact rejection
+  sampling and, on a finite connected patch, a two-sweep heat-bath coupling from the past (constants depend on
+  the volume). FALSE: a positive one-shell minorisation, already on a chain (factor ‖T‖²/(b² + ‖T‖²)); two
+  scalar steps have an explicit common component; several matrix layers open. NUMERICS (σ/J = 2.309, R = 10):
+  width-10⁻³ per-field enclosures first reached at diamond radii 11–16, 30–42, 66–74, 130 at λ/J = 1, 0.3, 0.1,
+  0.03 (32, 12, 4, 2 fields); sampled infinite-plane escape 0.00001897(157), 0.002533(393), 0.02888(480),
+  0.1015(122); on four matched fields at 0.1J the open radius-11 patch underestimates the escape by between
+  0.01020 and 0.01090 (enclosed on those fields); 18.5 s and 207 s per field at 0.1J and 0.03J. Sketch
+  corrections: the ball encloses more than the physical exterior laws; continuous states can coalesce under
+  another coupling; debiasing gives an estimator, not a landing sample. Referee: sol (d631c02e).
+- 2026-12-05. Audits fc and fm landed (Sonnet). fc: no error of substance (0 A, 1 B, 6 C); all 18 rows of the
+  table, the nine Taylor fractions and the Hankel numbers match the referee's files digit for digit. fm: 2 A
+  (fm-tree (g) lacked the disorder average; fm-open asserted an equivalence no source states), 3 B, 14 C, all
+  corrected from the sources. Neither audit found new mathematics among the supplied passages; no supplemental
+  referee pass for fc or fm. Owner's decisions appended to both audit files; dictionary departures extended.
+- 2026-12-05. REVIEW48 (astra; one round): items 2, 3 correct; item 1 correct after repair (the split residual
+  needs coefficients supported by the cell projection); item 4: the vacuum is not a Schmidt vector (cubic entry
+  iwz³/6), the refutation correct; item 5 numerics after repair (REPORT48 attributed the 4.700 witness to the
+  wrong orbit list: it has 13,681,815 active orbits propagated to 17/8); item 6 not proved. No new enclosure.
+  Prefix `tt`, seven rows (tt-patch, tt-diamond, tt-ranks, tt-vacuum checked: the factorial comparisons and the
+  cubic entry reproduced exactly). Sonnet transcription launched.
+- 2026-12-05. REVIEW50 (astra; one round): items 1, 2, 3, 5 correct; 4 and 6 correct after repair (wording of
+  the sampled ranks; the exact zero mode in the counts). Matched fields show that the difference between the
+  triples at 4.7 is sampling, and that the late spectra depend on the volume (408/590/621 against 505/942/1065
+  at Jt = 64 on sides 25 and 33). No new certificate. Prefix `cg`, eight rows. Sonnet transcription launched.
+- 2026-12-05. Owner's question: has the Möbius/Weyl-disc structure been observed before for the 2D model?
+  Preliminary answer from memory given (classical in 1D, strips, trees; radial shells: Sadel); Sonnet sweep
+  LIT_moebius.md launched to check it.
+- 2026-12-05. Owner: "The key unlock about diamonds: look at each edge at large r: if we contract along a
+  diagonal we have a full regular transfer operator ... I assume the moebius interp still holds for the diagonal
+  transfer operator acting from down-left to up-right?" Answer given: yes; on diagonal layers the inter-layer
+  hopping is −J(1 + S) at every step, no bond lies inside a layer, the boundary Green operator obeys
+  G_r = (σV_r − z − J²(1+S)G_{r+1}(1+S)*)^{-1} on the fixed space ℓ²(ℤ); 1 + S is not boundedly invertible, so
+  there is no transfer matrix but the Möbius map needs none; the diamond is four such edges and four corners.
+  BRIEF52 written and launched (author sol, 2bcc2e27): the half-plane map, the corners with an explicit bound,
+  compressibility of the boundary operator (off-diagonal block ranks), a fast compressed certified sweep at
+  λ = 0.1J, 0.03J, 0.01J, the cylinder at 45 degrees. The author of REPORT49 was told of the regular edge
+  operator (steer); the sweep LIT_moebius was extended (diagonal layers, Richter–Werner, compressed Schur
+  complements).
+- 2026-12-05. paper/open.tex (items 1 and 11) and summary/summary.tex (R9 and "What is not achieved") updated
+  to the horizon 4.700 of fc-curve and to "no result is a draft"; four entries in paper/ledger/corrections.md.
+  paper/campaign4.tex: paragraphs for fc and fm.
+- 2026-12-05. LIT_moebius.md landed (Sonnet; first part). The Schur/Möbius map on boundary Green matrices for
+  a graph cut into spheres, rectangular blocks included, with a Finsler contraction and backward convergence,
+  is Froese–Hasler–Spitzer 2006 (Theorem 3.6, read through their review arXiv:1004.4843); Sadel
+  arXiv:1903.10114 has the diamond shells of ℤ^d with nested scalar Weyl discs. Not found: an explicit
+  per-shell operator rate, a per-realisation enclosure with a stopping rule, exact sampling. Corrections to
+  the owner model's recollections recorded in the note and relayed to the owner (in particular: Im G → 0
+  excludes only absolutely continuous spectrum; pure point needs Im G = O(b)). The referee of REPORT51 and the
+  author of REPORT52 were pointed to the note. The diagonal-layer part of the sweep is still running.
+- 2026-12-05. REPORT49 landed (astra): the owner's radial PEPS, implemented (site PEPS with D falling with the
+  shell, local gates, double layer contracted outward on angular MPS rings), and the tree with
+  environment-chosen truncation. NUMERICS (open 25², σ/J = 2.309, R = 10, against 4,096 diagonalised fields):
+  some tested profile within 0.001 of the reference at every integer Jt from 1 to 8 (at 8: D = 4, 3, 2 on
+  3, 4, 6 shells, χ = 16, 9, 4; 0.0069824 against 0.0064631(607); 152 field equivalents), none at 10, 12, 16;
+  0.01 at 16 at 720 field equivalents. The author's own controls: the agreement at 8 partly cancels a
+  discretisation error against a truncation error (squared norm 0.039; P_1 0.880 against 0.712); two of 70
+  cells beat a plain sample of equal cost; a Chebyshev sampler is five times cheaper than the diagonalisation
+  billed. Edge and corner ranks measured separately (equal maxima); reusing the edge wiring is exact, tying
+  the edge tensors worsened Jt = 16. Tree: improved 25 of REPORT47's 27 errors; beat matched sampling in
+  5/27 (16²) and 2/27 (32²); on fresh designs 6.10 and 6.82 times the plain RMS error. PROVED (unrefereed): a
+  factorial bound for the diamond Schmidt tail; the root error of the tree as an exact sum of local residuals
+  on mixed-environment tests. No repeatable advantage over sampling. Referee: sol (e215c7dd).
+- 2026-12-05. REVIEW51 (sol; one round): items 3, 4 correct; 1, 2, 6 correct after repair (the energy integral
+  with a corrected full-width budget; the finite-bit proof of the sampler accounts for clock and comparison
+  precision; the arithmetic of the certificate replaced by a verified-residual prescription with directed
+  rounding); 5 correct (one-step uniform minorisation false, as the report says); 7 an estimate. The referee's
+  own directed-rounding implementation verified all 50 archived stop intervals for the frozen inputs and every
+  continuation, and the bracket [0.0102037712, 0.0108913304] for the mean patch deficit on the four matched
+  fields at 0.1J. New deterministic corollary: A_10(0.03J) ≤ 0.818338148. The structure is attributed to
+  Froese–Hasler–Spitzer and Sadel; the explicit ball diameter, the stopping enclosure and the exact sampler
+  are the additions. Prefix `cp`, eleven rows (cp-certificate checked). Sonnet transcription launched.
+- 2026-12-05. Transcription tt landed (seven nodes); NODEMAP row tt-numerics corrected (the snake run misses
+  the test from its first mesh point; its bound becomes vacuous later). Sonnet audit launched. An error of
+  the owner model: the follow-up for the literature sweep (diagonal layers) was sent to the transcriber of tt
+  instead, which wrote a thin section 7 over LIT_moebius.md; the sweep's sections 1 to 6 were lost from disk.
+  The thin draft is kept as LIT_moebius_section7_draft.md and the sweep agent was resumed to restore its note
+  from its own record and to do the diagonal part properly. Until it lands, LIT_moebius.md holds section 7
+  only; the referee of REPORT51 read the primary preprints itself (REVIEW51 section 9).
+- 2026-12-05. LIT_moebius.md restored in full by the sweep agent (435 lines), with a proper section 7. Section 7:
+  no Anderson or tight-binding work found with transfer matrices or recursive Green functions on (1,1)
+  layers in the Green-operator form (not found is not proof of absence); Schulz-Baldes arXiv:2211.05029
+  allows non-invertible blocks and infinite fibres but needs closed ranges, which fail for 1 + S; Sadel and
+  Froese–Hasler–Spitzer need finite shells; Richter–Werner (J. Stat. Phys. 82 (1996)) mention the
+  two-dimensional construction in one sentence and refer to Richter's thesis, which is not online; ranks of
+  hierarchical compressions of Schur complements: bounded for the 2D Laplacian, "poorly understood" for
+  wave problems (Gatto–Hesthaven), nothing on disordered lattices.
+- 2026-12-05. Transcription cg landed (eight nodes; test and check clean for cg). Sonnet audit launched with
+  the writer's flagged passages (four supplied passages in cg-obstruction; the plane trace-class reading
+  in cg-gram). Audit tt landed: nine corrections (0 A, 1 B, 8 C); owner's decisions appended to
+  consolidation/audit/tt.md (no dependency added to tt-certificate; tt-ranks Setting names the truncated
+  evolution; tt-vacuum stays checked); no supplemental pass.
+- 2026-12-05. REVIEW49 (sol; one round) on REPORT49: item 1 correct (the 6^r constant follows; REVIEW48's
+  bound is stronger); 2, 3, 4 correct after repair; 5 not proved. Record: the profiles that passed 0.001 at
+  each integer time through 8 were selected per time against the reference (C/8, C/8, C/4, C/4, C/8, F/16,
+  C/16, C/16); no single profile passed all eight; the sampler is 5.47 times cheaper per field than the
+  diagonalisation billed; the claim that zero residual on all current-sibling tests suffices is FALSE
+  (two Gaussians, root error (1 − 1/√2)²). Prefix `rp`, eight rows (rp-diamond and rp-propagation checked).
+  Sonnet transcription launched.
+- 2026-12-05. REPORT52 (sol) landed: the diagonal half-plane Möbius map on the fixed space with hopping
+  −J(1 + S): nested balls, diameter ≤ 16J²b⁻³e^{−2κ(n−1)}, κ = log(1 + b/(8J)); unique shift-covariant
+  stationary law; clean surface symbol −2/(z + √(z² − 4c_q²)), c_q = 2J|cos(q/2)|. FALSE: a one-layer
+  operator-norm contraction at all heights (derivative norm 4J²/b²); a bounded inverse-hopping transfer
+  matrix. Diamond = four edge incidences and four three-bond corner rows; distance m from the corners costs
+  ≤ 8Jb⁻²e^{−κ(4m+1)}. Off-diagonal ranks ≤ ⌈log(2/(bε))/(2κ)⌉ uniformly in length and fields; sampled
+  diamond ranks do not fall with radius (against the owner's expectation). Banded sweep reproduces
+  REPORT51's stopping radii at λ/J = 0.1, 0.03 in 3.07 s and 33.36 s per field (against 18.5 s and 207 s);
+  one field at 0.01 stopped at radius 202 in 538 s. All unrefereed. Referee: astra (12cbc568).
+- 2026-12-05. The owner's question: "what do we know about the action of the averaged channel on fourier
+  modes?" Answered from the record (translation covariance only in remarks; d-hopping, d-plateau give the
+  blocks at strong disorder; k-moment and fc-budget give small q; p-pointwise gives the limit; cp-sampler
+  gives Abel averages by sampling) with the owner model's sketch: blocks at fixed momentum transfer; the
+  density transfer function F(q,t); the decomposition Φ_t = M_t·M_t* + (completely positive), M_t = E e^{−itH}
+  a Fourier multiplier (the object of in-ko), which decays in time. BRIEF53 (astra, 2b4dddf9: blocks,
+  multiplier, momentum kernel, all-time enclosure of the multiplier if reachable) and BRIEF54 (sol,
+  1c4b80a6: F(q,t), certified table at finite times, all-time statements, Abel averages by the exact
+  sampler). Sonnet sweep LIT_fourier.md launched (kinetic limit, analyticity of the averaged Green function,
+  backscattering and forward peaks, Haken–Strobl, covariant channels).
+- 2026-12-05. Audit cg landed: twelve corrections (3 A, 1 B, 8 C); the A corrections removed sentences that
+  the sources do not print (a divisor in a proof step of cg-volume; a plane trace-class claim in cg-gram; a
+  metaplectic parenthesis in cg-optimum). Owner's decisions appended; no supplemental pass. Transcription cp
+  landed (eleven nodes; compiles); Sonnet audit launched with the writer's flags (unre-read supplied passages
+  in cp-source, cp-tilt, cp-minorisation, cp-debias; dependencies on ft-costs, ft-positivity).
+- 2026-12-05. LIT_fourier.md landed. Verdict: no rigorous effective description of the static averaged channel
+  in Fourier space outside the kinetic limit and outside time-dependent noise; no time decay of E e^{-itH} with
+  explicit constants at intermediate disorder (for the Gaussian law only Lipschitz continuity of the integrated
+  density of states, Veselić 2011); the block decomposition is explicit in Kang–Schenker 2009 for Markov noise
+  and not stated for the static channel; forward and backward peaks are physics and numerics only. Corrections
+  to the owner model's recollections are listed in the note (Erdős–Yau is the continuum, d ≥ 2; Chen's lattice
+  results are d = 3; the lattice diffusion paper is Ann. Henri Poincaré 8 (2007), d = 3).
+- 2026-12-05. REVIEW52 (astra; one round) on REPORT52: items 1, 3, 4, 6, 7 correct; 2 both proposed properties
+  false (counterexamples correct); 5 correct after repair (rescaling budget, underflow count); 8 odds not
+  proved. All six boxes at λ/J = 0.1 and 0.03 replayed, every endpoint reproduced, stops 66, 66, 66, 74 and 130,
+  130, times 2.91 s and 33.74 s; the 0.01 box audited without rerunning the solve. The seven intervals are
+  certified for their frozen fields conditional on the audited binary64 rounding model. Prefix `dg`, nine rows
+  (dg-halfplane checked). Sonnet transcription launched.
+- 2026-12-05. The owner: "I would be happy to simulate the action of the averaged channel on a particle in a
+  smeared initial state ... Could it be the difficulty of the escape prob is the wideband of the initial state
+  and the sharpness of the box?" BRIEF55 (sol, d2eb9d82): the launch state as an energy filter, smeared
+  launches and smooth detectors, the continuum family σ/J = Γ/w, where the project's localisation bounds hold
+  in energy, a soft benchmark. Sonnet sweep LIT_continuum.md. The owner model's own sampled probe (not a
+  result): theory/large_t/scratch55_probe/.
+- 2026-12-05. The owner model's probe for BRIEF55 (sampled; 64 fields; open squares of side 31 and 41;
+  scratch55_probe/summary_L31_L41.txt; side 61 with 24 fields still running) and a correction of its own
+  sketch: the averaged energy distribution of ANY launch vector has variance Var_ψ(H_0) + σ² (exact), so a
+  smooth packet is not a narrow energy filter at lattice-scale disorder. Sampled: packets at rest have mean
+  energy ≈ −3.9J, standard deviation 2.2J, 11 to 13 per cent of their weight in |E| < 2J (δ_o: 47 per cent);
+  plateau of the escape from B_10 on side 31 → 41: δ_o 0.223(9) → 0.306(12); width 2 at rest 0.110(4) →
+  0.135(4); width 2 at the band centre 0.266(3) → 0.367(4); a smooth detector of the same scale moves with
+  the patch in the same way; the approach in time has the same shape for every launch. BRIEF55 carries the
+  correction and R55 was steered (energy-resolved object E[G(E+ib)ρG(E+ib)*] added to its targets).
+- 2026-12-05. Transcription rp landed (eight nodes; compiles; no check error on an rp row). The writer flagged a
+  general definition of the all-current-sibling test in rp-residual that the sources give only through the
+  two-leaf example, and that ft-costs (c) states the patch inequality only for special cases. Sonnet audit
+  launched with both points. NODEMAP row rp-contraction: "exactly if".
+- 2026-12-05. Audit cp landed: eight corrections (1 A: the hypothesis b < J in cp-balls (d); 2 B; 5 C); every
+  listed number agrees with REVIEW51; no supplied passage is new mathematics. Owner's decisions appended (the
+  per-field sign counts at rates 1, 0.3, 0.03 moved out of the statement of cp-certificate); no supplemental
+  pass.
+- 2026-12-05. REPORT54 (sol) landed: density waves diagonalise the population map; sharp bound
+  1 − F ≤ [2 − cos q₁ − cos q₂]·M₂; FALSE that pointwise Fourier limits imply tightness (continuity at 0 is
+  needed); Cesàro and Abel limits exist at every q; deterministic grid of F(q,t) to Jt = 4.700 (many late
+  large-q intervals vacuous); all-time floors at the benchmark: p_t(o) > 7·10⁻¹⁶, collision > 6.968·10⁻¹²;
+  return plateau in [0.000011643517, 0.43920983]; sampled Abel ensembles and eight per-field intervals.
+  Author's verdict: the return probability has the most leverage. Unrefereed. Referee: astra (22f7eab4).
+- 2026-12-05. Audit rp landed: seven corrections (1 A: rp-residual restated in the referee's wording; 6 C); no
+  supplied passage is new mathematics. Owner's decisions appended; no supplemental pass. Paper: paragraphs
+  for tt, cg, cp added to paper/campaign4.tex.
+- 2026-12-05. REPORT53 (astra) landed: the channel as a direct integral of contractions at fixed momentum
+  transfer, positivity as a covariance kernel, fibre norms can underestimate the diamond distance without
+  bound; |g_t(k)|² is exactly the specular atom of the zero fibre; computer-assisted enclosure of
+  sup_k|g_t(k)|² at the benchmark to width ≤ 0.00953325 through J|t| = 27/8, below 0.01 on [71/32, 27/8]; all
+  times: ∫|g_t|² dk ≤ min(1, C²(1+z)^{−2η}), η = w²/144 ≈ 0.037, C < 1.17, by a radial complex shift of the
+  field (the owner model's shift with a profile b/(3+r) instead of a box; the bound reaches 0.01 only at
+  Jt ≈ 7·10²⁸); time-mean-square decay uniform in k with an explicit weak rate, no energy atoms; limsup of the
+  instantaneous supremum ≤ e^{−w²/8} ≈ 0.51; exponential decay uniform in k for σ/J > 4√(π/2) ≈ 5.01; FALSE
+  that absolute values of paths give a bounded majorant at the benchmark; forward-bin enhancement of the
+  plateau, P_∞(−k|k) = P_∞(k|k) ≥ 1 + ε(k)²/(4J²+σ²) on tori and on the plane for σ/J ≥ 11.85; the bridge
+  formula of in-ko averaged walk by walk. The all-time width-0.01 curve for the instantaneous supremum was
+  not obtained. Unrefereed. Referee: sol (d075079b).
+- 2026-12-05. LIT_continuum.md landed. The 2D white-noise operator exists and its unitary group is the strong
+  limit of the mollified ones (Gubinelli–Ugurcan–Zachhuber); the lattice operator with potential ε times the
+  hopping converges on a torus in the sense of the lowest eigenvalues, after a shift ~ |log ε|, with no rate
+  (Chouk–Gairing–Perkowski 2017, Thm 6.2); that the renormalisation is a phase is said by Debussche–Weber,
+  not for the density matrix; no averaged continuum dynamics found; localisation in 2D open. Aizenman 1994
+  is an explicit energy-dependent fractional-moment criterion that lists the Gaussian law; no threshold
+  E*(σ/J) is printed anywhere; the sweep agent's own evaluation (unrefereed, a lead only) gives |E| ≳ 12.5J
+  at σ/J = 2.309, where sampled diagonalisation finds essentially no states, and all-energy localisation for
+  σ/J > 17.3 by adapting Schenker. Band-centre localisation length for box disorder W = 8: about 10 to 13
+  sites, read off a figure of Cerovski et al. (±30%). Dynamical localisation is proved window by window in
+  energy (Aizenman–Schenker–Friedrich–Hundertmark). No theorem on sharp against smooth detectors;
+  Klein–Lenoble–Müller on Mott's formula needs a bounded density. Corrections to the owner model's
+  recollections are in the note.
+- 2026-12-05. REVIEW54 (astra) landed, one round: items 1, 3, 4, 6 CORRECT; 2 and 5 CORRECT AFTER REPAIR (the time
+  average in the squared-norm claim; the real-component wording of the per-field intervals, with the imaginary
+  intervals supplied). The implication "all Fourier limits exist ⇒ tightness" is false for lattice laws
+  (continuity at q = 0 is needed): the owner model's sketch (D4) was wrong there. The referee reran the
+  deterministic grid from scratch: all 216 rows reproduced byte for byte. It agrees that the return probability
+  has the clearest long-time leverage and says plainly that the all-time floors (7·10⁻¹⁶, 6.968·10⁻¹²) establish
+  neither tightness nor a macroscopic retained fraction. Prefix `df` (ten nodes).
+- 2026-12-05. REVIEW53 (sol) landed, one round: items 1 to 5 CORRECT; 6, 8, 9 CORRECT AFTER REPAIR (the
+  confinement hypothesis and sharper ranges on the plane; the compensation convention of the bridge expansion,
+  with a direct proof; the integration model of the aperture algorithm); 7 correct as numerics. The 19-hop
+  counts were recounted (byte-for-byte match), the integer and rational verifier rerun, and an independent exact
+  Hermite calculation at Jt = 1/4, k = (π/2, 0) lies inside the reported disc. The envelope of the integrated
+  beam reaches 0.01 only near Jt = 6.12·10²⁸ (the referee's figure). Prefix `fb` (twelve nodes).
+- 2026-12-05. REPORT55 (sol) landed and REVIEW55 (astra), one round: items 1, 3, 4, 5 CORRECT; 2 and 6 CORRECT
+  AFTER REPAIR (a rounded or truncated launch needs an initial pairing term in the backward certificate; the
+  far-energy recursion contracts already for |E|/J > 15.75896759…). Accepted: the variance identity (averaged
+  spectral variance Var_ψ(H₀) + σ² for every deterministic launch; the owner model's sketch (S1) refuted);
+  ordinary-time convergence, with no time average, of the averaged expectation of every compact detector for
+  every deterministic packet at every J, σ > 0; the packet certificates (no new endpoint); the Lorentzian
+  energy selector with an exact-arithmetic exterior enclosure; the finite-query obstruction survives smearing;
+  scalar shifts cancel at every cutoff and the weight above −3J is of order w⁻² along σ/J = Γ/w; an explicit
+  fractional-moment bound for |E| ≥ 16J at the benchmark, where every launch has less than 2.74·10⁻⁶ of its
+  averaged mass. Sampled: the plateau of the escape from B₁₀ still moves between sides 41 and 69 for every
+  launch and detector (0.077(11) point, 0.028(3) width four at rest, 0.096(3) width four at the band centre;
+  smooth detector 0.057(8), 0.020(2), 0.067(2)); no permanent settling within 0.01 through Jt = 8192. Prefix
+  `wp` (ten nodes).
+- 2026-12-05. Audit of `dg`: no severity-A correction, no new mathematics; owner's decisions appended; the
+  NODEMAP row of dg-obstruction reworded (no strict contraction for 0 < b ≤ 2J; nothing claimed above).
+- 2026-12-05. The owner asked to wind up: land and consolidate, then select the three most significant results
+  and three conjectures. No further research briefs. Two independent nomination notes commissioned
+  (NOMINATIONS_sol.md, NOMINATIONS_astra.md); the choice is the owner model's.
+- 2026-12-05. The owner model's probe at side 61 finished (24 fields; sampled, unrefereed, superseded by
+  REPORT55's larger runs): plateau of the escape from B₁₀ for the point launch 0.223(9), 0.306(12), 0.357(25) at
+  sides 31, 41, 61; width two at rest 0.110(4), 0.135(4), 0.162(7); width two at the band centre 0.266(3),
+  0.367(4), 0.456(6); the plateau of the second moment grows with the side for every launch (point launch
+  77(3), 117(4), 194(14)). `scratch55_probe/summary_all.txt`.
+- 2026-12-05. Wind-up. Prefixes `fb` (12 nodes), `df` (10), `wp` (10) transcribed and audited. Audits: `fb` two
+  severity-A corrections (the amplitude ceiling of fb-temporal recorded as a bound on the square, in the graph
+  row and in the review record), `df` one (a digit of the table of df-grid), `wp` two (an unsupported clause
+  of wp-certificate (b4); the square B_β of wp-far replaced by a ball). No new mathematics among the supplied
+  steps in any of the three; no supplemental referee report; no change of status. `dag.md`: 508 nodes (375
+  accepted, 37 checked, 18 conjecture, 35 open, 26 numerics, 17 input), check passes.
+- 2026-12-05. Ledger parts J, K, L for the prose of the fourth campaign (428 rows); 29 sentences corrected
+  (`paper/ledger/corrections.md`): hypotheses and scope dropped in the prose, two citations moved, the
+  threshold of fb-strong written 5.0133 and not 5.01, the end of the enclosure of fb-enclosure (7/2), the
+  relaxation bound of fc-relaxation stated with its stop and its doubling. No headline number was wrong.
+- 2026-12-05. The figures that open the divisions are cut into page-sized pieces (`tools/dag.py`; four of
+  them ran off the page, two already at the previous commit); the table of sources is split in three.
+- 2026-12-05. Two literature checks for the selection (`LIT4_timelaw.md`, `LIT4_structure.md`, `LIT4_verify.md`):
+  the September 2026 preprint on pure point spectrum covers the uniform law only and claims no dynamical
+  localisation; Ivanov–Ostrovsky–Skvortsov (2009) have a linear Mott scale and an unexplained ln² scale in the
+  far tail, no time-domain statement and no limit law.
+- 2026-12-05. `HIGHLIGHTS.md`: the owner model's selection of three results (the bridge clock; convergence
+  without a time average at every disorder; the plateau channel in diamond norm) and three conjectures (one
+  rate at every disorder; the bridge clock on the plane at fixed disorder; Mott's law in the time domain).

@@ -1,0 +1,21 @@
+# cp-certificate
+
+## Verdict
+
+REVIEW51 sections 7 and 8 and verdict row 6 ("CORRECT AFTER REPAIR as numerical observations and frozen-field enclosures. Use the arithmetic wording in sections 7-8. The 50 rows are field/rate observations from 32 different seeds."). Statement 6 of section 10: "the recurrence and tail of section 7 compute the Abel quadratic readouts, with the verified residual and directed-rounding enclosure there"; A_10(0.03J) in [0, 0.818338148] by exact rational evaluation; "The 50 verified frozen-input intervals and the four-field matched bound in section 8 can enter as deterministic checks of the certificate at specifically listed inputs, with seed construction and endpoint files retained." The referee verified with his own directed-rounding implementation (REVIEW51 section 7 step 4, line 158; section 8, lines 164-183): (i) all 50 archived stop intervals of the frozen binary64 inputs, for each of the 50 rows (the directed enclosure at the reported radius lies inside the archived interval, and each archived interval has width at most 1e-3), "for these frozen inputs and every continuation"; (ii) the four matched fields at 0.1J (diamond radii 66, 66, 66, 74, with the open B_11 values each enclosed to 1e-13), whose per-field differences give the mean bracket [0.0102037712, 0.0108913304]; (iii) the corollary A_10(0.03J) <= 0.818338148, not by directed rounding but by exact rational arithmetic with Taylor brackets of the exponentials (all four rates, same billionth). The replay and independent files are those listed under "Reproduction files" of REVIEW51 (directed.c, directed.py, directed_all.csv, directed.csv, audit_data.out, schur.out, exact.out, reset_bounds.out, replay/run.sh, replay/run_extra.sh, run_independent.sh).
+
+## Repairs
+
+Arithmetic wording of sections 7-8 adopted (the node states the referee's form). Where the author's archived per-field sums at 0.1J differ from the referee's, the referee's form stands (the four matched differences sum to the mean [0.0102037712, 0.0108913304]).
+
+## Gaps
+
+What the directed verification did not cover: it bounds the true values at the published radii and does not assert that another enclosure could not have stopped earlier; the open B_11 values at rates 1, 0.3, 0.03 were replayed but not enclosed by directed arithmetic, so the per-field signs at those rates (0, 11, 2 positive cases) rest on the author's archived intervals; the paired-difference table at the other rates, the sampled means and all timings are not certified. The bracket on the four matched fields is an arithmetic statement about those revealed potentials: it gives neither a sign for every field nor a bound on the population patch bias (REVIEW51 line 183). What stays floating point: the author's binary64 allowance of step 4 is an a posteriori argument with hypotheses on the dot products; the matrix-ball diagnostics are floating point. The statements are about the listed fields and frozen binary64 inputs, not the disorder average. The first tested radius depends on the checkpoint schedule (strides 1, 4, 8, 24).
+
+## Checked
+
+By the referee's own directed-rounding code (a different finite recurrence from the author's, exact rational rate, a+b=4): all 50 stop intervals (directed_all.csv), the four matched differences (directed.csv, audit_data.out), the seed-510000 interval [0.0210033354299, 0.0216945072355] inside the author's [0.02100328, 0.02169456]. In exact rational arithmetic: the envelope values at the four rates (exact.out: 0.002323478, 0.142633454, 0.515253234, 0.818338148). In exact Gaussian-rational arithmetic: the radius-one diamond on the dyadic prefix of seed 510000 (two rectangular Schur steps) and the exact plaquette (centre 5/9+73i/81, radius 8/81, boundary point 131/255+69i/85); in floating point only: the centre and radius formulas of part (c) against an independent sparse solve (centre disagreement below 6.5e-14). Read analytically: the recurrence, the tail bound and the verified-residual enclosure (steps 1-2) and the ball of part (c) (step 3). Part (c) is REPORT51 section 7 step 3, refereed in REVIEW51 section 7 step 3 (line 156).
+
+## Scope of this record
+
+The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.

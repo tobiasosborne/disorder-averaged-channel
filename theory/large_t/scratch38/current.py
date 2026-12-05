@@ -4,9 +4,6 @@ from pathlib import Path
 from collections import defaultdict, Counter
 from math import prod, factorial, sqrt, ceil
 from fractions import Fraction as F
-import numpy as np
-from scipy.sparse import coo_matrix
-from scipy.sparse.linalg import cg, LinearOperator
 base=Path(__file__).resolve().parent
 scale=10**14
 src={((1,0),()):1,((-1,0),()):-1}
@@ -32,6 +29,11 @@ def certify(witness):
     d=F(12*sum(weight(k)*v*v for k,v in b.items()),scale**2)
     return [ceil(10**12*z) for z in (a,d)]
 def search(size,mass,previous):
+    import numpy as np
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.linalg import cg, LinearOperator
+    from inspect import signature
+    tolkey="rtol" if "rtol" in signature(cg).parameters else "tol"
     basis=set(previous)
     for it in range(10):
         keys=sorted(basis); norms=np.array([sqrt(weight(k)) for k in keys])
@@ -48,13 +50,13 @@ def search(size,mass,previous):
         op=LinearOperator((len(keys),len(keys)),matvec=lambda x: at@(A@x)+alpha*x)
         diag=1/(np.asarray(A.power(2).sum(axis=0)).ravel()+alpha)
         pre=LinearOperator(op.shape,matvec=lambda x:diag*x)
-        b,_=cg(op,at@target,M=pre,tol=1.e-9,atol=0,maxiter=300)
+        b,_=cg(op,at@target,M=pre,atol=0,maxiter=300,**{tolkey:1.e-9})
         res=target-A@b
         print(mass,len(keys),len(rows),mass*(res@res)+12*(b@b),flush=True)
         if len(keys)>=size or it==9:break
         grad=defaultdict(float)
         # Examine the largest residual coordinates; every chosen column is verified later.
-        inds=np.argsort(abs(res))[-min(9000,len(res)):]
+        inds=np.argsort(abs(res))[-min((40000 if mass==20 and size>60000 else 9000),len(res)):]
         rows_by_index=list(rows)
         for j in inds:
             l=rows_by_index[j]

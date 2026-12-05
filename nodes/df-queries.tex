@@ -1,0 +1,60 @@
+\nodehead{df-queries}{Finite-query obstruction for the collision of the quenched Abel law}{accepted}{\nref{cp-plateau}}
+\units{physical units; $\lambda>0$ is a clock rate (an inverse time), the plateau is the limit $\lambda\downarrow0$; the field $V_y=\sigma v_y$ is iid Gaussian and the finite-query model is that of \nref{cp-plateau} (c); the letters $F$, $C$ are not used with their other meanings}
+\provenance{REPORT54 \S3.6 step $\langle1\rangle5$ (``What the plateau obstruction forbids''), summary item 5 (last two sentences); \S6 (the sentence ``The finite-query obstruction addresses quenched detectors'')}{REVIEW54 verdict row 5 (the sentence on the finite-query obstruction); \S5 step 8 (``Zero-rate repair and extension''), \S7 statement 5 (last half)}{none computed; the proofs are analytic}
+\begin{statement}
+\emph{Setting.} $\Z^2$, $J,\sigma>0$, $H=-JA+\diag(V)$ with iid $V_y\sim N(0,\sigma^2)$. For a real field $V$ and $\lambda>0$ let
+\[
+ P^\lambda_V(x,y)=\int_0^\infty\lambda\ee^{-\lambda t}\abs{\ip x{\ee^{-\ii tH}e_y}}^2\dd t
+\]
+be the \emph{Abel landing matrix} (its column $P^\lambda_V(\cdot,o)$ is the Abel landing law $\pi^\lambda_V$ of \nref{cp-plateau}), $\Pi_V(x,o)=\lim_{\lambda\downarrow0}P^\lambda_V(x,o)$ the quenched plateau of \nref{cp-plateau} (a), and
+\[
+ \mathcal C^\lambda(V)=\sum_xP^\lambda_V(x,o)^2\qquad\text{the collision of the quenched Abel law.}
+\]
+
+\textbf{(a) Positivity and contraction.} For every real field $V$ and $\lambda>0$ the matrix $P^\lambda_V$ is symmetric, doubly stochastic, a contraction on $\ell^2(\Z^2)$ and positive semidefinite. Consequently
+\begin{equation}
+ \mathcal C^\lambda(V)=\bigl((P^\lambda_V)^2\bigr)_{oo}\le P^\lambda_V(o,o),\qquad P^\lambda_V(x,o)\le\sqrt{P^\lambda_V(o,o)\,P^\lambda_V(x,x)}\le\sqrt{P^\lambda_V(o,o)}. \tag{1}
+\end{equation}
+
+\textbf{(b) The limiting collision.} For every real field $V$ the limit $\mathcal C^0(V)=\lim_{\lambda\downarrow0}\mathcal C^\lambda(V)$ exists and
+\[
+ \mathcal C^0(V)=\sum_x\Pi_V(x,o)^2\le\Pi_V(o,o).
+\]
+
+\textbf{(c) The obstruction.} In the finite-query model of \nref{cp-plateau} (c) (an already drawn iid field, arbitrary coins, finitely many adaptive exact coordinate queries, output in finite time): for every finite $F\subset\Z^2$ and real values $V_F$, $\operatorname{ess\,inf}\bigl(\mathcal C^0(V)\mid V_F\bigr)=0$. Consequently, if an algorithm outputs a Bernoulli success after finitely many queries with conditional (over the coins) success probability $q(V)$ and $q\le\mathcal C^0$ almost surely, then $q=0$ almost surely. In particular, when $\E\,\mathcal C^0>0$ no such algorithm has $q=\mathcal C^0$ almost surely, even allowing Gaussian-null exceptions. The hypothesis $\E\,\mathcal C^0>0$ is used only in this last sentence and is \emph{not proved in this node}; at the benchmark $\sigma/J=2.309$ the referee states that it follows from $\E\,\Pi_V(o,o)>0$ and the term $x=o$ of the sum $\mathcal C^0=\sum_x\Pi_V(x,o)^2$ (REVIEW54 \S5 step 8), and the positivity of $\E\,\Pi_V(o,o)$ is not established by this node.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): symmetry, stochasticity and contraction.
+\pf The Hamiltonian $H$ is real symmetric, so $\ee^{-\ii tH}$ is a symmetric unitary matrix, whence $\abs{\ip x{\ee^{-\ii tH}e_y}}=\abs{\ip y{\ee^{-\ii tH}e_x}}$ and $P^\lambda_V$ is symmetric. By unitarity each column of $\abs{\ip x{\ee^{-\ii tH}e_y}}^2$ sums to one over $x$, hence (Tonelli) each column of $P^\lambda_V$ sums to one, and by symmetry each row does. A symmetric matrix with nonnegative entries and unit row and column sums is a contraction on $\ell^2$ (Schur test).
+\step{1}{2} Part (a): positive semidefiniteness.
+\pf Let $g:\Z^2\to\R$ be finitely supported, $\mathsf D=\diag(g)$ and $U_t=\ee^{-\ii tH}$. Then
+\[
+ \sum_{x,y}g_xg_yP^\lambda_V(x,y)=\int_0^\infty\lambda\ee^{-\lambda t}\,\operatorname{tr}\bigl(\mathsf D\,U_t\mathsf D\,U_t^*\bigr)\dd t=\int_0^\infty\lambda\ee^{-\lambda t}\ip{\mathsf D}{\alpha_t(\mathsf D)}_{\rm HS}\dd t,
+\]
+where $\alpha_t(A)=U_tAU_t^*$ is a strongly continuous unitary group on the Hilbert--Schmidt operators ($\mathsf D$ is Hilbert--Schmidt as $g$ is finitely supported). By the spectral theorem there is a finite positive measure $\nu_{\mathsf D}$ on $\R$ (the spectral measure of the generator, the commutator with $H$) with $\ip{\mathsf D}{\alpha_t(\mathsf D)}=\int\ee^{-\ii t\omega}\dd\nu_{\mathsf D}(\omega)$. Hence the sum equals $\int\frac{\lambda}{\lambda+\ii\omega}\dd\nu_{\mathsf D}(\omega)$; it is real (the matrix is real symmetric), so it equals the real part $\int\frac{\lambda^2}{\lambda^2+\omega^2}\dd\nu_{\mathsf D}(\omega)\ge0$. By boundedness of $P^\lambda_V$ on $\ell^2$ and density of the finitely supported vectors, $P^\lambda_V\ge0$ on $\ell^2$.
+\step{1}{3} Part (a): the inequalities (1).
+\pf A positive semidefinite contraction satisfies $0\le P\le I$, so $P^2\le P$; evaluating at $e_o$ gives $\mathcal C^\lambda=\norm{Pe_o}^2=(P^2)_{oo}\le P_{oo}$. For a positive semidefinite matrix the $2\times2$ minors are nonnegative, $P_{xo}^2\le P_{xx}P_{oo}$, and $P_{xx}\le1$.
+\step{1}{4} Part (b).
+\pf Let $\mathsf Q_\lambda=\lambda\int_0^\infty\ee^{-\lambda t}\alpha_t\dd t=\lambda(\lambda+\ii\mathcal L)^{-1}$ (with $\mathcal L$ the self-adjoint generator of $\alpha$) acting on Hilbert--Schmidt operators. As $\lambda\downarrow0$ the multiplier $\lambda/(\lambda+\ii\omega)$ tends boundedly, pointwise, to the indicator of $\{\omega=0\}$, so $\mathsf Q_\lambda\to\mathsf Q_0$ strongly, $\mathsf Q_0$ the projection onto the kernel of $\mathcal L$. In particular $\mathsf Q_\lambda(\lvert o\rangle\langle o\rvert)\to\mathsf Q_0(\lvert o\rangle\langle o\rvert)$ in Hilbert--Schmidt norm. The diagonal map $A\mapsto(A_{xx})_x$ is a contraction from the Hilbert--Schmidt operators to $\ell^2$ ($\sum_x\abs{A_{xx}}^2\le\sum_{x,y}\abs{A_{xy}}^2$), and the diagonal of $\mathsf Q_\lambda(\lvert o\rangle\langle o\rvert)$ is $P^\lambda_V(\cdot,o)$. Hence $P^\lambda_V(\cdot,o)$ converges in $\ell^2$, to some $\pi^0$; by \nref{cp-plateau} (a) the pointwise limit is $\Pi_V(\cdot,o)$, so $\pi^0=\Pi_V(\cdot,o)$ and $\mathcal C^\lambda\to\sum_x\Pi_V(x,o)^2$. The inequality $\mathcal C^0\le\Pi_V(o,o)$ is the limit of (1).
+\step{1}{5} Part (c): the essential infimum.
+\pf By step $\langle1\rangle4$, $0\le\mathcal C^0(V)\le\Pi_V(o,o)=\Pi_V(D,o)$ for $D=\{o\}$. By \nref{cp-plateau} (b) $\operatorname{ess\,inf}(\Pi_V(o,o)\mid V_F)=0$ for every finite $F$ and every $V_F$; the nonnegative $\mathcal C^0$ lies below it, so its conditional essential infimum is zero.
+\step{1}{6} Part (c): no dominated finite-query success.
+\pf If $q\le\mathcal C^0$ almost surely then $q\le\Pi_V(o,o)$ almost surely, and \nref{cp-plateau} (c) with $D=\{o\}$ gives $q=0$ almost surely. If moreover $q=\mathcal C^0$ almost surely then $\mathcal C^0=0$ almost surely and $\E\,\mathcal C^0=0$, which contradicts $\E\,\mathcal C^0>0$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a); step $\langle1\rangle4$ gives (b); steps $\langle1\rangle5$ and $\langle1\rangle6$ give (c).
+\end{proof}
+\begin{remark}
+\emph{Repair.} The report (\S3.6 step $\langle1\rangle5$) states the bound $P^\lambda_V(x,o)\le\sqrt{P^\lambda_V(o,o)\,P^\lambda_V(x,x)}\le\sqrt{P^\lambda_V(o,o)}$, so that $C(p^\lambda(v))$ is bounded by the same square root and its $\limsup$ at zero clock by $\sqrt{\Pi_{oo}(v)}$. The referee (\S5 step 8) adds, for the obstruction and for a reference to the limiting quenched collision unconditionally: $C(P^\lambda e_o)=((P^\lambda)^2)_{oo}\le P^\lambda_{oo}$ by spectral calculus, and the existence of the limit (strong continuity of the conjugation group on Hilbert--Schmidt operators, the Abel multiplier tending boundedly to the zero-gap indicator, the diagonal contracting into $\ell^2$), with $\Pi_V(x,o)$ the identification of the components by \texttt{cp-plateau}, hence $\mathcal C^0=\sum_x\Pi_V(x,o)^2\le\Pi_V(o,o)$. The node states the referee's form in (a) and (b).
+\end{remark}
+\begin{remark}
+\emph{Scope.} The obstruction is for the collision \emph{of} the quenched Abel law (the sum of squares of the field's own landing probabilities) and for the limiting object at zero rate; the proof gives \emph{no} corresponding statement about the clock mean \emph{of} the instantaneous quenched collisions $\lambda\int\ee^{-\lambda t}C_t(V)\dd t$, nor about the signed imbalance (the referee: ``This proves an obstruction for the collision \textbf{of} the quenched clock law. The proof gives no corresponding bound for the clock mean \textbf{of} instantaneous quenched collisions, or for the signed imbalance''). At a positive rate the per-field intervals of \texttt{df-clock} are not subject to it (they are finite-radius certificates for fixed fields and never claim an ensemble mean).
+\end{remark}
+\begin{remark}
+\emph{Not subject to it.} The annealed majority-eigenstate argument of \texttt{df-floors} (spectral averaging across the unobserved values of the root potential) is a statement about the Gaussian average, not a finite-query sampler of a quenched quantity, and escapes the obstruction (REPORT54 \S3.6 step $\langle1\rangle5$, last sentence: ``It does not obstruct the annealed bounds in \S3.5''; summary item 5; REPORT54 \S6, D6).
+\end{remark}
+\begin{remark}
+\emph{Benchmark.} At the benchmark $\sigma/J=2.309$ the positivity hypothesis $\E\,\mathcal C^0>0$ of (c) follows from $\E\,\Pi_V(o,o)>0$, since $\mathcal C^0\ge\Pi_V(o,o)^2$ (the term $x=o$ of the sum; the referee: ``positivity follows from $\mathbb E\Pi_V(o,o)>0$ and the root square in the sum''). The positivity of $\E\,\Pi_V(o,o)$ is not proved here; it is a consequence of the return floor of \texttt{df-floors} and is cited as a comparison only. Parts (a), (b) and the first sentence of (c) do not use it.
+\end{remark}
+\begin{remark}
+\emph{Reading.} In step $\langle1\rangle2$ the real symmetric matrix $P^\lambda_V$ is shown positive on real test vectors; the extension to complex vectors is by symmetry (the referee: ``extend from real tests by symmetry''). The generator $\mathcal L$ and the measure $\nu_{\mathsf D}$ are named by the transcriber to display the referee's ``Hilbert--Schmidt spectral measure of the commutator''.
+\end{remark}

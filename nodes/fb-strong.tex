@@ -1,0 +1,39 @@
+\nodehead{fb-strong}{Exponential decay of the coherent multiplier uniform in momentum at strong disorder}{accepted}{\nref{fb-coherent}, \nref{x-am-strong}}
+\units{physical units: $\sigma$ and $J$ are energies, $t$ a time, $\sigma\abs t$ dimensionless; $w=\sigma/J$. The letter $\varpi_{\mathrm b}$ is local (the report's $d_b$)}
+\provenance{REPORT53 \S5.3 step $\langle1\rangle2$, display (11), summary item 4 (last sentence)}{REVIEW53 verdict row 4 ``\textbf{CORRECT}'', \S Section 5.3 (the paragraph on (11) is in the report's step $\langle1\rangle2$; the referee's step $\langle1\rangle3$ and ``Novelty in the record'' compare it with \texttt{x-am-strong} (i)), statement 5 (first sentence)}{the elementary integral bound $\int_0^\infty u\ee^{-u^2/2+\varpi u}\dd u<3$ on $[0,1/4]$ and positivity of the denominator are checked in the proof; no computation}
+\begin{statement}
+Let $J,\sigma>0$ with $w=\sigma/J>4\sqrt{\pi/2}$, $H=-JA+\sigma\diag(v)$ on $\ell^2(\Z^2)$ with independent standard Gaussians, and $g_t(k)=\sum_a(\E\langle a,\ee^{-\ii tH}o\rangle)\ee^{-\ii k\cdot a}$ (\texttt{fb-fibres} (2)). Put
+\[
+ \varpi_{\mathrm b}=\min\Bigl\{\frac14,\ \frac{w/4-\sqrt{\pi/2}}6\Bigr\}.
+\]
+Then $1-4(\sqrt{\pi/2}+3\varpi_{\mathrm b})/w>0$, and for every $k\in\mathbb T^2$ and every real $t$
+\begin{equation}
+ \abs{g_t(k)}\le\min\Bigl\{1,\ \frac{\ee^{\varpi_{\mathrm b}^2/2-\varpi_{\mathrm b}\sigma\abs t}}{1-4(\sqrt{\pi/2}+3\varpi_{\mathrm b})/w}\Bigr\}.\tag{1}
+\end{equation}
+In particular $\sup_k\abs{g_t(k)}$ decays exponentially in $\abs t$, at the rate $\varpi_{\mathrm b}\sigma$, uniformly in the momentum.
+\end{statement}
+\begin{proof}
+\step{1}{1} The denominator is positive.
+\pf $\varpi_{\mathrm b}\le(w/4-\sqrt{\pi/2})/6$ gives $3\varpi_{\mathrm b}\le(w/4-\sqrt{\pi/2})/2$, so $\sqrt{\pi/2}+3\varpi_{\mathrm b}\le w/8+\sqrt{\pi/2}/2$ and $4(\sqrt{\pi/2}+3\varpi_{\mathrm b})/w\le\tfrac12+2\sqrt{\pi/2}/w<1$ exactly when $w>4\sqrt{\pi/2}$. ($\varpi_{\mathrm b}>0$ for the same reason.)
+\step{1}{2} The walk expansion and the bound on a walk weight.
+\pf By \nref{x-am-strong} (a) with one matrix element ($b=1$, a single path with sign $\epsilon=+1$): for a nearest-neighbour walk $\omega$ with $n$ steps, jump times $0<s_1<\dots<s_n<\abs t$ and residence-time vector $l_\omega=\sum_j(s_{j+1}-s_j)e_{\omega_j}$ (with $s_0=0$, $s_{n+1}=\abs t$; by time reversal $t\ge0$ may be assumed), the disorder average of the path weight is $(\ii J)^n\exp[-\tfrac{\sigma^2}2\norm{l_\omega}_2^2]$ integrated over the ordered time simplex, and the absolute series is bounded by $\ee^{4J\abs t}$ (so the series may be summed in any order). Hence $g_t(k)=\sum_{n\ge0}(\ii J)^n\sum_{\omega:\abs\omega=n}\ee^{-\ii k\cdot\omega_n}\int\ee^{-\frac{\sigma^2}2\norm{l_\omega}_2^2}\dd s$. For actual dwell times $s_j$ at the visits, a revisit of a site gives a nonnegative cross term: $\norm{l_\omega}_2^2=\sum_x(\sum_{j:\omega_j=x}\tau_j)^2\ge\sum_j\tau_j^2$ for the dwell times $\tau_j=s_{j+1}-s_j\ge0$. So the weight of a walk is bounded, in modulus, by $J^n\,\phi^{*(n+1)}(\abs t)$, where $\phi(s)=\ee^{-\sigma^2s^2/2}\mathbf 1_{s\ge0}$ and $\phi^{*(n+1)}$ is the $(n+1)$-fold convolution (the integral over the ordered times being the integral over the $n+1$ dwell times with sum $\abs t$); the momentum phase has modulus one.
+\step{1}{3} Exponential tilting.
+\pf Let $\phi_\varpi(s)=\ee^{\varpi\sigma s}\phi(s)$ for $0\le\varpi\le1/4$. Then $\phi^{*(n+1)}(\abs t)=\ee^{-\varpi\sigma\abs t}\phi_\varpi^{*(n+1)}(\abs t)$. The tilted single factor has sup norm $\sup_s\ee^{\varpi\sigma s-\sigma^2s^2/2}=\ee^{\varpi^2/2}$ and integral $\norm{\phi_\varpi}_1=\sigma^{-1}\int_0^\infty\ee^{-u^2/2+\varpi u}\dd u\le(\sqrt{\pi/2}+3\varpi)/\sigma$: at $\varpi=0$ the integral is $\sqrt{\pi/2}/\sigma$, and its derivative in $\varpi$ is $\int_0^\infty u\ee^{-u^2/2+\varpi u}\dd u\le\ee^{1/16}\int_0^\infty u\ee^{-u^2/4}\dd u<3$ on $[0,1/4]$ (since $-u^2/2+\varpi u\le-u^2/4+\varpi^2$).
+\step{1}{4} Summation.
+\pf A convolution of $n+1$ nonnegative functions is bounded by one sup norm times $n$ integral norms: $\phi_\varpi^{*(n+1)}\le\norm{\phi_\varpi}_\infty\norm{\phi_\varpi}_1^n$. There are $4^n$ walks of length $n$, each of weight at most $J^n$ in this bound. With $\varpi=\varpi_{\mathrm b}$,
+\[
+ \abs{g_t(k)}\le\ee^{\varpi_{\mathrm b}^2/2}\ee^{-\varpi_{\mathrm b}\sigma\abs t}\sum_{n\ge0}\Bigl(4J\frac{\sqrt{\pi/2}+3\varpi_{\mathrm b}}\sigma\Bigr)^n=\frac{\ee^{\varpi_{\mathrm b}^2/2-\varpi_{\mathrm b}\sigma\abs t}}{1-4(\sqrt{\pi/2}+3\varpi_{\mathrm b})/w},
+\]
+the series being geometric with positive denominator by step $\langle1\rangle1$. The minimum with one is $\abs{g_t}\le1$ ($g_t$ is the symbol of $M_t=\E U_t$, a contraction, \nref{fb-coherent} (a): $\norm{M_t}=\max_k\abs{g_t(k)}\le1$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Comparison with \texttt{x-am-strong} (i).} The closed-walk criterion of \texttt{x-am-strong} (i), for the convergent strong-disorder expansion of the \emph{density of states}, requires in two dimensions $4h\exp((\eta+\beta)^2/2)/\beta<1$, which already at $\eta=0$ needs $w>4\sqrt{\ee}\ (\approx6.595)$ when optimised over $\beta$ (REVIEW53). The threshold of (1), $w>4\sqrt{\pi/2}\ (\approx5.013)$, is lower, for a different conclusion: an exponential Fourier-time bound for the coherent multiplier, uniform in the momentum. This is not a dependency: \texttt{x-am-strong} (a) is used only for the walk formula. Based on \texttt{LIT\_fourier.md} the referee records that the intermediate-disorder decay with explicit constants is an addition relative to the literature surveyed there, without a universal priority claim.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The bound (1) holds for $w>4\sqrt{\pi/2}$ only; at the benchmark $w=2309/1000$ it is not available (and the absolute walk majorant is divergent there, \texttt{fb-majorant}). (ii) The proof uses absolute values of the walk weights after the Gaussian average at fixed dwell times, with the bound $\ee^{-\sigma^2\norm l^2/2}\le\ee^{-\sigma^2\sum\tau_j^2/2}$; it does not use cancellations between paths. (iii) $\varpi_{\mathrm b}$ is the report's $d_b$ (the letter $d$ is reserved).
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle1$ (positivity of the denominator, written out from the definition of $\varpi_{\mathrm b}$; the report says ``positive by construction''), the identification of the dwell-time integral with the convolution in step $\langle1\rangle2$, and the explicit value $\ee^{1/16}\int_0^\infty u\ee^{-u^2/4}\dd u=2\ee^{1/16}<3$ in step $\langle1\rangle3$ (the report states $<3$).
+\end{remark}

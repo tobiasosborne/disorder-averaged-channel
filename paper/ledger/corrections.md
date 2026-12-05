@@ -460,3 +460,168 @@ status: project record
 present: the sentence was removed on 5 December 2026 at the request of the project's owner
 support: none needed
 status: project record
+
+## H | 1 :: the curve is enclosed to within 0.01 only for Jt <= 4.629085
+present: "The curve is enclosed to within 0.01 only for Jt <= 4.700, and to within 0.199 for Jt <= 6 (fc-curve; the earlier enclosures reached Jt = 4.629085, ft-enclosure, and Jt = 4.25, z-finite-time)."
+support: `fc-curve` (a), table (1): U(4.700) = 0.009961368, U(6) = 0.198652972; (b): "The last row of the table whose width is below 0.01 is T = 4.700"; `fc-open`
+status: refereed, recomputed (fc-curve, `checked`, REVIEW38). "only" is read as "in this volume".
+
+## H | 11. Unrefereed results
+present: "No result is a draft. The four claims about the interpolation family of the stochastic-integral series that the referee of the third campaign found not established were each decided in the fourth (ko-inner, ko-walk, ko-plateau, ko-bridge): three are false as they were stated and one holds for the two-hop bond walk only. x-pl-ko-open keeps the claims in their original form, with the status open, and ko-open says what is undecided."
+support: `dag.md` (no row of status draft); `consolidation/STATUS_CHANGES.md`, row of 2026-12-05 for x-pl-ko-open (REVIEW40: (a), (c), (d) false as stated, (b) proved for the two-hop bond walk only)
+status: project record
+
+## I | R9, "at finite times the escape probability is enclosed to within 0.01 for Jt<=4.629085"
+present: "at finite times the escape probability is enclosed to within 0.01 for Jt <= 4.700, is at most 0.024268878 for Jt <= 5 and at most 0.198652972 for Jt <= 6, by a certificate that the referee replayed, with the table of endpoints reproduced by an independent program in exact fractions."
+support: `fc-curve` (a), table (1), and its review record (REVIEW38: the largest replay rebuilt all 17 forward and 17 backward cells on 13,681,815 active orbits; an independent rational postprocessor reproduced all 26 endpoint rows)
+status: refereed, recomputed
+
+## I | At that point the proved interval for the plateau is
+present: "At that point the proved interval for the plateau is [7.376e-13, 0.999889596108], and the curve is enclosed to within 0.01 only for Jt <= 4.700 (z-table, fc-curve)"
+support: `z-table` row 2.309; `fc-curve` (a), (b)
+status: refereed; refereed, recomputed
+
+## K | so moment methods for positive measures do not apply in that variable
+present: "neither a positive Laplace nor a positive Stieltjes representation near zero; other kernels, signed measures and transformations are not excluded (fc-hankel)."
+support: `fc-hankel` statement (nodes/fc-hankel.tex:5): only a positive Laplace and a positive Stieltjes representation are excluded; it "says nothing about other kernels, signed measures, transformations"
+status: refereed
+
+## K | being the coupling across the cut
+present: "Γ being the coupling of the last revealed shell to the next; a coupling C_0 across the cut multiplies the bound by ‖C_0‖² (cp-balls)."
+support: `cp-balls` (nodes/cp-balls.tex:16, :29)
+status: refereed
+
+## K | These are statements about the fields that were drawn
+present: "These are statements about the fields that were drawn. The same node gives A_10(0.03J) <= 0.818338148 for the average over the disorder."
+support: `cp-certificate` (e), (f) (the listed fields) and its deterministic corollary for the disorder average (nodes/cp-certificate.tex:38, :48)
+status: refereed, recomputed
+
+## K | cannot give a ceiling below 0.014545770 at 6 from the stop 17/8
+present: "cannot bound the tail of one coordinate below 0.007272885 at 6 from the stop 17/8, so that a ceiling for P_10 obtained from it by doubling cannot be below 0.014545770"
+support: `fc-relaxation` (b), (c) (nodes/fc-relaxation.tex:21, :23)
+status: refereed
+
+## K | at equal size in all 27 comparisons
+present: "less accurate than plain sampling at equal charged cost in all 27 comparisons (fm-numerics)"
+support: `fm-numerics` (nodes/fm-numerics.tex:20, :35): equal charged cost, counted in requested resolvent-column solves
+status: sampled
+
+## K | no algorithm that reads finitely many values of the field reproduces the plateau weight of a finite set
+present: "if a finite set has positive mean plateau weight, no algorithm that reads finitely many exact values of an already drawn field reproduces its plateau weight almost surely (cp-plateau)"
+support: `cp-plateau` (c) (nodes/cp-plateau.tex:11)
+status: refereed
+
+## K | with the corners the only exceptions
+present: "with the axis sites, the clipped wall and the seam as the exceptions (rp-contraction)"
+support: `rp-contraction` (nodes/rp-contraction.tex:19)
+status: refereed
+
+## K | costs at most 1/512
+present: "a cutoff of the total oscillator degree at 331, 532, 937 costs at most a further 1/1024, so that the two cuts together give a vector error of at most 1/512"
+support: `tt-ranks` (nodes/tt-ranks.tex:7): 1/1024 for each cut, 1/512 together
+status: refereed
+
+## J | The four unqualified claims kept in x-pl-ko-open were each decided
+present: "Of the four unqualified claims kept in x-pl-ko-open, three were shown false as stated and the fourth is proved only for the two-hop bond walk."
+support: `dag.md` row x-pl-ko-open; `ko-inner`, `ko-plateau`, `ko-bridge` (false as stated); `ko-walk` (e): not proved for the microscopic model
+status: refereed
+
+## J | Three ways of proving it are closed
+present: "Three inferences towards it are refuted: ..."
+support: `js-cap`, `js-entropy`, `js-quarter`, each with its Scope remark (specific inferences, not routes on the lattice)
+status: refereed
+
+## J | an estimate that uses only an exponential cap of the density cannot give it for the constructed tilt
+present: "an exponential cap on the density, the ordinary Wegner tail and zero entropy of the fresh sites together do not imply a sublinear logarithmic moment (a remark of js-cap)"
+support: `js-cap`, remark
+status: refereed (a remark of the node, and the sentence says so)
+
+## J | an entropy bound on the fresh sites alone does not
+present: "no bound on the entropy of the capped mark by a function of the norm of the block operator alone holds uniformly over the exteriors, by a local counterexample (js-entropy)"
+support: `js-entropy` statement (the six-site counterexample)
+status: refereed
+
+## J | Whether the quantum capacity of the plateau vanishes at intermediate disorder stays open
+present: "Whether the unassisted quantum capacity of the bond channel of the plane vanishes from some finite time on, and whether that channel is antidegradable from some time on, stays open for 0 < h <= 2^-64."
+support: `qm-open` (U1), (U2)
+status: open
+
+## J | New are a criterion in terms of the tangent cone of the free reference face
+present: "an exact description of the closed tangent cone of the free reference face at the plateau, which gives no step size (qm-tangent)"
+support: `qm-tangent` statement; `qm-open` (U3)(i)
+status: refereed
+
+## J | The local dimension that an adapted basis needs grows linearly in sigma t for the evolved state
+present: "A local dimension linear in sigma t suffices for the evolved state in a displaced and squeezed frame"
+support: `tn-bases` (f): an upper bound
+status: refereed
+
+## J | A bounded grid of the conserved coordinate gives the escape probability at the benchmark within 0.001
+present: "reproduces the escape probability of the open patch at the benchmark within 0.001 through JT = 7, 70, 700, 7000 with 45, 357, 3755, 40515 levels per site; the comparison with the infinite lattice costs a separate 0.000257"
+support: `tn-grid` statement
+status: refereed
+
+## J | and from Abel averages at positive widths only with an amplification of input errors
+present: "from Abel averages at positive widths by an inversion formula whose worst-case amplification of input errors grows geometrically in the number of widths"
+support: `tn-time` (d): the amplification of the inversion (3) is at least 8^m/(2m+1) for m+1 widths
+status: refereed
+
+## J | informative at the clock rate J only
+present: "narrow at the clock rate J only (upper endpoint 0.0023235; at 0.1J, 0.01J, 0.001J the upper endpoints are 0.515, 0.935, 0.993)"
+support: `tn-endpoints` statement
+status: refereed
+
+## J | without it the specified dense contraction is far out of reach
+present: "without it the dense contraction specified in tn-open is far out of reach by that node's floating-point planning estimate, which is not a bound on any method"
+support: `tn-open` (a floating-point planning estimate)
+status: open
+
+## J | the future weight depends on the past only through the two positions and the difference of the two dwell-time profiles
+present: "For a pair of timed, labelled histories and futures with unrestricted hopping the future weight depends on the past only through the two positions and the difference of the two dwell-time profiles, and nothing less suffices (mm-register)"
+support: `mm-register` (d)
+status: refereed
+
+## J | Across a cut in space at one energy the memory is the boundary Green matrix
+present: "Across a cut in space at one energy the data are the boundary Green matrix of one half and its marked source vector, whose joint law is a finite positive matrix-valued measure (a probability law when unmarked)"
+support: `mm-spatial` (c), (d)
+status: refereed
+
+## J | its law is a probability measure
+present: (merged into the sentence above) "whose joint law is a finite positive matrix-valued measure (a probability law when unmarked)"
+support: `mm-spatial` (c): mass at most b^-2
+status: refereed
+
+## L | against 18.5 s and 207 s for the dense computation of the paragraph before last
+present: "against 18.5 s and 207 s for the computation of the paragraph before last, measured on different runs (dg-numerics, cp-numerics)"
+support: `dg-numerics` (nodes/dg-numerics.tex:45: the solver of REPORT51 is not dense); `cp-numerics` (nodes/cp-numerics.tex:26-27: the two timings)
+status: sampled
+
+## L | the fibres are not a semigroup in t
+present: "the fibres are not a semigroup in t (fb-coherent)"
+support: `fb-coherent` (g) (nodes/fb-coherent.tex:51-55)
+status: refereed
+
+## L | is below 0.01, for every momentum, on 71/32
+present: "below 0.01, for every momentum, on the interval 71/32 <= J|t| <= 27/8; its enclosure reaches 7/2 and no longer stays below 0.01 there (fb-enclosure)"
+support: `fb-enclosure` (nodes/fb-enclosure.tex:52, :103)
+status: refereed, recomputed
+
+## L | is forgotten at the rate log(1+b/(8J)) per shell
+present: "the images of the exterior of a diamond after n shells have diameter at most 4‖Γ‖² b⁻³ (1+b/(8J))^{-2(n-1)}, for every field (cp-balls, dg-halfplane)"
+support: `cp-balls` (3); `dg-halfplane` (d)
+status: refereed; refereed, recomputed
+
+## L | Fourier modes: whether sup_k
+present: "stays below 0.01 after J|t| = 27/8, beyond which its enclosure, which ends at 7/2, no longer shows it, and whether it decays at all (fb-open)"
+support: `fb-enclosure` (nodes/fb-enclosure.tex:52, :103); `fb-open`
+status: open
+
+## L | A certificate ... cannot give a ceiling below 0.014545770
+present: "A certificate that uses only shell masses, conservation, absolute bounds on currents and the moment budget, and doubles a bound for one coordinate, cannot give a ceiling below 0.014545770 at J|t| = 6 from the exact shell masses at J|t| = 17/8"
+support: `fc-relaxation` (b), (c) (nodes/fc-relaxation.tex:21, :23)
+status: refereed
+
+## L | exponential decay uniform in k is proved for sigma/J>5.01
+present: "exponential decay uniform in k is proved for σ/J > 4√(π/2) ≈ 5.0133"
+support: `fb-strong` statement (nodes/fb-strong.tex:5-13)
+status: refereed

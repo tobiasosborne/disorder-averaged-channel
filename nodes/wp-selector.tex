@@ -1,0 +1,62 @@
+\nodehead{wp-selector}{Lorentzian energy selector at positive height and a one-energy residual enclosure}{accepted}{\nref{cp-source}, \nref{dg-sweep}}
+\units{physical units; $H=-JA+\sigma\diag(v)$ (parts (c) and (d): any real potential); $G(E+\ii b)=(H-E-\ii b)^{-1}$ is the physical resolvent at the real energy $E$ and the height $b>0$ (an energy; the Abel clock rate is $2b$); the letter $b$ is not a site; $\mathsf K$ is a contraction (not an energy cutoff)}
+\provenance{REPORT55 \S3.4 (statement; steps $\langle1\rangle1$ and $\langle1\rangle2$; displays (7), (8)), summary item 3 (the proved identities)}{REVIEW55 \S3 steps 1 and 2; verdict row 3 ``CORRECT'' (``Lorentzian and residual formulas for the stated diagonal effects and the conditional quenched obstruction. The eight-field stops are floating-point observations.''); \S8 table row 5 (first half)}{identities and inequalities only; exact arithmetic is assumed in (d); the floating-point stopping radii are not part of this node (they are in \texttt{wp-numerics})}
+\begin{statement}
+\emph{Setting.} Let $\psi$ be a deterministic unit launch in $\ell^2(\Z^2)$, $f:\Z^2\to[0,1]$, $D_f$ multiplication by $f$ (an effect), $\mu_{v,\psi}$ the spectral probability of $H$ for $\psi$, $b>0$ and $E\in\R$. Put $G=G(E+\ii b)$ and
+\[
+ \mathcal E_{E,b}(\varrho)=\E\bigl[G\varrho G^*\bigr],\qquad
+ \mathcal L_{\psi,f}(E,b)=\frac b\pi\operatorname{Tr}\bigl(D_f\mathcal E_{E,b}(\lvert\psi\rangle\langle\psi\rvert)\bigr)=\frac b\pi\E\norm{D_f^{1/2}G\psi}^2 .
+\]
+The map $\mathcal E_{E,b}$ is a bounded completely positive map ($\norm G\le1/b$). The \emph{signal-weighted} (annealed) shape of the readout at the energy $E$ is $\mathcal L_{\psi,f}/\mathcal L_{\psi,1}$ (a ratio of expectations); the \emph{fieldwise} (quenched) shape of the field $v$ is $\varsigma_v(E,b)=\norm{D_f^{1/2}G_v\psi}^2/\norm{G_v\psi}^2$. These are different quantities: an expectation of ratios is not a ratio of expectations.
+
+\textbf{(a) Lorentzian and Abel identities.} $\mathcal L_{\psi,1}(E,b)=\frac b\pi\E\int[(u-E)^2+b^2]^{-1}\mu_{v,\psi}(\dd u)$, and $\int_\R\mathcal L_{\psi,1}(E,b)\,\dd E=1$. In norm, $G(E+\ii b)\psi=\ii\int_0^\infty\ee^{-bt+\ii Et}U_t\psi\,\dd t$, and for every diagonal effect $D_f$
+\[
+ \int_\R\mathcal L_{\psi,f}(E,b)\,\dd E=2b\int_0^\infty\ee^{-2bt}S_{\psi,f}(t)\,\dd t,\qquad S_{\psi,f}(t)=\E\ip{U_t\psi}{D_fU_t\psi}.
+\]
+\textbf{(b) The shape of the filtered launch.} Let $0<r\le R$. In a field with $m=\mu_{v,\psi}([E-r,E+r])>0$ the normalised vector $G\psi/\norm{G\psi}$ has at most
+\[
+ \min\Bigl(1,\ \frac{1-m}m\cdot\frac{r^2+b^2}{R^2+b^2}\Bigr) \tag{1}
+\]
+of its spectral probability outside $[E-R,E+R]$ (fieldwise normalisation). Let $\bar m=\E\mu_{v,\psi}([E-r,E+r])>0$ (the mass of the averaged spectral law). The same bound (1) with $m$ replaced by $\bar m$ holds for the signal-weighted ratio $\E\norm{\one_{\{\abs{H-E}>R\}}G\psi}^2/\E\norm{G\psi}^2$, the numerator being the same-field spectral measurement.
+
+\textbf{(c) One-energy residual interval.} Let $\Lambda\subset\Z^2$ be finite, $H_\Lambda$ the Hamiltonian of the open patch $\Lambda$ with the revealed real values $V\vert_\Lambda$ (extended by zero outside $\Lambda$), and $H$ the Hamiltonian of \emph{any} real completion of $V$ to $\Z^2$ (unbounded ones included). Let $u_\Lambda$ be an \emph{arbitrary} vector supported in $\Lambda$ (an approximate patch solution), and put
+\[
+ \mathsf r_{\mathrm i}=\psi-(H_\Lambda-E-\ii b)u_\Lambda,\qquad
+ \mathsf r_{\mathrm e}(y)=J\sum_{x\in\Lambda,\,x\sim y}u_\Lambda(x)\ \ (y\notin\Lambda),\quad \mathsf r_{\mathrm e}\vert_\Lambda=0,
+\]
+so that $\psi-(H-E-\ii b)u_\Lambda=\mathsf r_{\mathrm i}+\mathsf r_{\mathrm e}$; $\mathsf r_{\mathrm e}$ lives on the first omitted layer and is the positive hopping incidence times $u_\Lambda$, and any part of $\psi$ outside $\Lambda$ is kept in $\mathsf r_{\mathrm i}$. Neither $\mathsf r_{\mathrm i}$ nor $\mathsf r_{\mathrm e}$ depends on the completion. With
+\[
+ e_L=\frac{\norm{\mathsf r_{\mathrm e}}}{2b}+\frac{\norm{\mathsf r_{\mathrm i}}}b,\qquad
+ c_g^2=\norm{D_g^{1/2}u_\Lambda}^2+\frac{\norm{D_g^{1/2}\mathsf r_{\mathrm e}}^2}{4b^2}\quad(g=f,\ 1-f),
+\]
+let $\alpha_g^-=(c_g-e_L)_+^2$ and $\alpha_g^+=(c_g+e_L)^2$. Then for every completion $\norm{D_g^{1/2}G\psi}^2\in[\alpha^-_g,\alpha^+_g]$ for $g=f,1-f$, and the fieldwise shape of that completion satisfies
+\[
+ \varsigma_v(E,b)\ \in\ \Bigl[\frac{\alpha_f^-}{\alpha_f^-+\alpha_{1-f}^+},\ \frac{\alpha_f^+}{\alpha_f^++\alpha_{1-f}^-}\Bigr] \tag{2}
+\]
+with the vacuous endpoints $0,1$ on a zero denominator. (2) is a deterministic statement in exact arithmetic about the given field on $\Lambda$ and all its completions, at one energy $E$ and one height $b>0$; it encloses the \emph{quenched} shape, not the ratio $\mathcal L_{\psi,f}/\mathcal L_{\psi,1}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The Lorentzian density.
+\pf By the spectral theorem $\norm{G\psi}^2=\int[(u-E)^2+b^2]^{-1}\mu_{v,\psi}(\dd u)$; taking $f=1$ and expectations gives $\mathcal L_{\psi,1}$. Its integral over $E$ is one: $\int\frac b\pi[(u-E)^2+b^2]^{-1}\dd E=1$ for each $u$ and Tonelli.
+\step{1}{2} The Abel identity.
+\pf Since $\norm{\ee^{-bt}U_t\psi}=\ee^{-bt}$ the integral $\ii\int_0^\infty\ee^{-bt+\ii Et}U_t\psi\,\dd t$ converges in norm, and for each spectral value $\lambda$, $\ii\int_0^\infty\ee^{-bt+\ii Et-\ii t\lambda}\dd t=\ii/(b-\ii E+\ii\lambda)=1/(\lambda-E-\ii b)$; hence it equals $G(E+\ii b)\psi$. Apply $D_f^{1/2}$ (bounded, it commutes with the integral) and Plancherel for the vector-valued Fourier transform of $t\mapsto\ee^{-bt}\one_{t\ge0}D_f^{1/2}U_t\psi\in L^1\cap L^2$: $\int\norm{D_f^{1/2}G\psi}^2\dd E=2\pi\int_0^\infty\ee^{-2bt}\norm{D_f^{1/2}U_t\psi}^2\dd t$. Multiply by $b/\pi$ and take expectations (Tonelli). For $f=1$ this gives again $\int\mathcal L_{\psi,1}\dd E=1$.
+\step{1}{3} The filter shape (1).
+\pf The spectral mass of $\psi$ outside $[E-r,E+r]$ is $1-m$, hence outside $[E-R,E+R]$ at most $1-m$ (the complement of $[E-R,E+R]$ is contained in the complement of $[E-r,E+r]$ since $R\ge r$), and the squared multiplier is at most $1/(R^2+b^2)$ there, so $\norm{\one_{\{\abs{H-E}>R\}}G\psi}^2\le(1-m)/(R^2+b^2)$. Inside $[E-r,E+r]$ the squared multiplier is at least $1/(r^2+b^2)$, so $\norm{G\psi}^2\ge m/(r^2+b^2)$. Divide the tail bound by the lower bound for the squared norm; the ratio is also at most one. For the signal-weighted ratio bound numerator and denominator separately before dividing: $\E\norm{\one_{\{\abs{H_v-E}>R\}}G_v\psi}^2\le(1-\bar m)/(R^2+b^2)$ and $\E\norm{G_v\psi}^2\ge\bar m/(r^2+b^2)$, using the same field in numerator and denominator, with the joint spectral projection of each field; a single deterministic projection applied to the averaged output is not this measurement.
+\step{1}{4} The disc.
+\pf $\mathsf K=2bG-\ii I$ has $\norm{\mathsf K}\le1$: for real $\lambda$, $\lvert2b/(\lambda-E-\ii b)-\ii\rvert=\lvert b-\ii(\lambda-E)\rvert/\lvert\lambda-E-\ii b\rvert=1$, and the spectral theorem applies. So $G=(\ii I+\mathsf K)/(2b)$ and $\norm{Gx-\ii x/(2b)}\le\norm x/(2b)$ for every vector $x$ (this is the pointwise form of the disc used in \nref{cp-source}, step $\langle1\rangle2$, and in \nref{dg-sweep} (b), for the Abel-integrated escape).
+\step{1}{5} The residual enclosure.
+\pf By the definition of $\mathsf r_{\mathrm i},\mathsf r_{\mathrm e}$, $\psi=(H-E-\ii b)u_\Lambda+\mathsf r_{\mathrm i}+\mathsf r_{\mathrm e}$, so $G\psi=u_\Lambda+G\mathsf r_{\mathrm i}+G\mathsf r_{\mathrm e}$ for every completion. Here $\norm{G\mathsf r_{\mathrm i}}\le\norm{\mathsf r_{\mathrm i}}/b$ since $\norm G\le1/b$, and by step $\langle1\rangle4$ $\norm{G\mathsf r_{\mathrm e}-\ii\mathsf r_{\mathrm e}/(2b)}\le\norm{\mathsf r_{\mathrm e}}/(2b)$. Hence $\norm{G\psi-(u_\Lambda+\ii\mathsf r_{\mathrm e}/(2b))}\le e_L$. Let $g\in\{f,1-f\}$; $D_g^{1/2}$ is a contraction, so $\norm{D_g^{1/2}G\psi}$ lies within $e_L$ of $\norm{D_g^{1/2}(u_\Lambda+\ii\mathsf r_{\mathrm e}/(2b))}$. Since $D_g$ is diagonal and $u_\Lambda$ (supported in $\Lambda$) and $\mathsf r_{\mathrm e}$ (supported off $\Lambda$) have disjoint supports, the squared norm of this centre is $c_g^2$. Therefore $\norm{D_g^{1/2}G\psi}\in[(c_g-e_L)_+,c_g+e_L]$ and squaring gives the interval $[\alpha_g^-,\alpha_g^+]$ for every completion.
+\step{1}{6} The shape (2).
+\pf $D_f+D_{1-f}=I$, so $\norm{G\psi}^2=\norm{D_f^{1/2}G\psi}^2+\norm{D_{1-f}^{1/2}G\psi}^2$ and the fieldwise shape is $a/(a+c)$ with $a=\norm{D_f^{1/2}G\psi}^2\in[\alpha_f^-,\alpha_f^+]$ and $c=\norm{D_{1-f}^{1/2}G\psi}^2\in[\alpha_{1-f}^-,\alpha_{1-f}^+]$. The map $(a,c)\mapsto a/(a+c)$ is increasing in $a$ and decreasing in $c$ for nonnegative masses, which gives (2); when a denominator vanishes the endpoint is the vacuous $0$ or $1$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (a); step $\langle1\rangle3$ gives (b); steps $\langle1\rangle4$ to $\langle1\rangle6$ give (c).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The identities (a) hold for the unit launch $\psi$ and every bounded diagonal effect; for a general detector the identity-readout Lorentzian formula alone does not determine the signal. Integration over the energy models a clock of rate $2b$ (the Abel formula); taking an energy bin, or renormalising at each energy, changes the readout. (ii) The filter has Lorentzian wings and a low signal where the input lacks spectral weight; (1) gives its resolution $r$ and wing cost. (iii) (2) concerns the quenched shape at one positive height; it gives no $b\downarrow0$ extrapolation and does not enclose the annealed ratio. The eight-field stopping radii at $b/J=0.03$ and $0.15$ of the report are floating-point observations of the stopping formula (2) and belong to \texttt{wp-numerics}: the implementation uses binary floating-point sparse LU and computed residual norms, supplies no enclosure of the roundoff of the residual evaluation, and its first passing radii are empirical evaluations of a deterministic formula, not verified stops.
+\end{remark}
+\begin{remark}
+\emph{Comparison.} (2) is the fixed-energy version of the source-direction enclosure (1) of \nref{cp-source}, which is Abel-integrated, with a solve residual $\mathsf r_{\mathrm i}$ as in \nref{dg-sweep} (b) and (d); the verified integrated and arithmetic steps of \texttt{cp-certificate} and the integrated banded sweep of \nref{dg-sweep} establish different numbers. The report uses the source residual that REPORT52 charges in its integrated fast sweep and does not use or extrapolate REPORT52's Laguerre-integrated stop counts.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's sentence ``the full residual decomposes as interior $d$ and exterior $r$'' is read, with the referee, as $\psi-(H-E-\ii b)u=\mathsf r_{\mathrm i}+\mathsf r_{\mathrm e}$ with a plus sign; ``arbitrary approximate open-patch solution for the source supported in the patch'' is read as an arbitrary vector $u_\Lambda$ supported in $\Lambda$, with the part of $\psi$ outside $\Lambda$, if any, in $\mathsf r_{\mathrm i}$ (the report: ``keep that part in $d$ and charge its norm separately''). (ii) ``Fieldwise'' and ``signal-weighted'' are the referee's words for the two normalisations; the definitions are the transcriber's reading of the report's ``conventionally normalized readout density'' and ``normalized annealed shape''. (iii) $f$ is taken with values in $[0,1]$, so that $D_f$ and $D_{1-f}$ are effects, as the report's ``effect''; it does not strengthen the statement.
+\end{remark}

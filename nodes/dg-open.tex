@@ -1,0 +1,31 @@
+\nodehead{dg-open}{Open: uniformity as the height tends to zero, typical ranks, the Gaussian mean, general inversion cost; the author's runtime odds}{open}{\nref{cp-plateau}, dictionary}
+\units{physical units; $\lambda$ is the clock rate (an inverse time), quoted as $\lambda/J$, and $b=\lambda/2$ the resolvent height; $\epsilon$ is an absolute tolerance on singular values}
+\provenance{REPORT52 \S5 (``What failed and what is there instead'', items D5 and D6), \S6 (``What to do next''), summary items 7 and 8}{REVIEW52 verdict row 8 (``\textbf{NOT PROVED} as a runtime prediction; \textbf{CORRECT} on the inherited plateau obstruction''; ``Rates, odds and proposed future speedups are the author's estimates. The oracle hypothesis and positive target-mass condition matter.''), statement 8 of \S6 (``A change of slicing does not alter it. There is no additional plateau theorem to transcribe from REPORT52.'')}{none; nothing is computed in this node}
+\begin{statement}
+Nothing in this node is a result. It records what \texttt{dg-halfplane}, \texttt{dg-obstruction}, \texttt{dg-corners}, \texttt{dg-ranks}, \texttt{dg-sweep}, \texttt{dg-cylinder}, \texttt{dg-circuit} and \texttt{dg-numerics} leave open, and one inherited obstruction.
+
+\smallskip\noindent(a) (\emph{A bound uniform as $b\downarrow0$. Open.}) Every deterministic bound of the \texttt{dg} nodes is at a fixed height $b>0$ and degrades as $b\downarrow0$ (the diameters, the set estimate, the local comparisons, the rank bounds). REPORT52 states that fixed-height bounds alone give no certificate uniform as $b\downarrow0$. No statement informative at $b=0$ is proved.
+
+\smallskip\noindent(b) (\emph{A typical rank or a radial rate of decay of the ranks. Open.}) The absolute rank bounds of \texttt{dg-ranks} are uniform in the lengths and give no monotone radial taper. The lower bound of \texttt{dg-ranks} rules out eventual rank zero in probability at a sufficiently small fixed tolerance, and supplies no typical rank and no radial rate. The sampled ranks of \texttt{dg-numerics} show no steady decline with the radius; this is an observation and not a result.
+
+\smallskip\noindent(c) (\emph{A certified statement about the Gaussian mean. Open.}) The enclosures of \texttt{dg-sweep} concern a frozen field and its integrated source observable, conditional on the arithmetic model stated there; the listed endpoints extend to no annealed confidence statement and to no statement about the disorder mean. The sampled cylinder tables of \texttt{dg-numerics} do not approach the plateau by a uniform bound, and a positive-height solver together with a pooled rank test at $E=0$ do not determine the spectral type of the benchmark.
+
+\smallskip\noindent(d) (\emph{The complexity of the compressed inversion in general. Open.}) Uniform cross-block ranks at positive height give no stated hierarchical inversion cost and no licence to truncate a Möbius map inside an enclosure. The speedup recorded in \texttt{dg-numerics} is that of the banded sweep for the per-field escape test; no general complexity of a hierarchically compressed inversion (HSS or similar) is established.
+
+\smallskip\noindent(e) (\emph{Inherited obstruction; unchanged by the slicing.}) The finite-query quenched plateau obstruction of \nref{cp-plateau} holds under its own hypotheses, a finite-query quenched oracle on an iid field and $\mathbb E\Pi_{Do}>0$ (a positive target mass), exactly as there. The diagonal geometry, the change of slicing and the corner analysis do not change that oracle or that obstruction. There is no additional plateau theorem in REPORT52.
+
+\smallskip\noindent(f) (\emph{The author's runtime odds. The author's subjective estimates, not results and not the referee's.}) REPORT52 \S6 records, for ``the current sweep'' and for 100 independent width-$10^{-3}$ enclosures in two single-core hours on the host:
+\begin{enumerate}
+\item \textbf{Estimate, subjective odds $0.97$} at $\lambda/J=0.1$ (based on four draws).
+\item \textbf{Estimate, subjective odds $0.75$} at $\lambda/J=0.03$ (based on two draws).
+\item \textbf{Estimate, subjective odds $0.02$} at $\lambda/J=0.01$ (extrapolated from one pilot, reflecting the larger checkpoint and recurrence lengths; the report adds that a few individual enclosures at $0.01$ fit this budget).
+\item \textbf{Estimate, subjective odds $0.55$} of halving the median time at $\lambda/J=0.03$ by comparing source-adaptive angular widths and a reused radial prefix with the fixed-width sweep, at identical residual budgets and with $20$ paired seeds. The report states that the large-radius runs spend most of their time applying the factors to the Laguerre coefficients, so that such an experiment should measure both factor setup and repeated solves.
+\end{enumerate}
+The report also proposes, for the stationary surface at smaller $b$, a coupled comparison of larger circumferences with the same central window, then a depth increase at each size, as the next diagnostic. This is a proposal and not a result.
+\end{statement}
+\begin{remark}
+\emph{Scope.} This node has no proof. The referee's verdict on item (f) is ``\textbf{NOT PROVED} as a runtime prediction'': the probabilities and the proposed speedups are the author's estimates. On item (e) the verdict is \textbf{CORRECT} as an inherited obstruction, under the oracle hypothesis and the positive target-mass condition of \texttt{cp-plateau}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The label ``Estimate'' for the items of (f) is the report's (``ESTIMATE''); the status is \texttt{open}, as fixed by the owner. (ii) Items (a) to (d) are the transcriber's grouping of the points that REPORT52 \S5, \S6 and the summary state as absent or not established (``no certificate uniform as $b\downarrow0$'', ``no typical rank or radial rate'', ``does not extend to an annealed confidence statement'', ``no general HSS inversion complexity''); the sources do not call them open problems. None of these readings strengthens the statement.
+\end{remark}
