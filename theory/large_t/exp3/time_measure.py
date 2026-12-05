@@ -23,12 +23,14 @@ def time_amplitudes(patch,left,right,pairs,landings,times=TIMES):
     weights[...,1:] *= 2
     weights *= (-1j)**(k%4)
     weights[np.abs(weights)<1e-18] = 0
+    scale_idx = np.ascontiguousarray(scale_idx,dtype=np.int32)
+    weights = np.ascontiguousarray(weights)
     values = np.zeros((len(times),len(pairs),len(landings)),complex)
     native().propagate(len(pairs),patch.west+patch.east+1,2*patch.height+1,
                        patch.origin,degree,len(times),len(landings),ptr(patch.lmap),
                        ptr(patch.rmap),ptr(left),ptr(right),left.shape[1],right.shape[1],
                        ptr(pairs),ptr(landings),ptr(scale),
-                       ptr(np.ascontiguousarray(scale_idx,dtype=np.int32)),ptr(weights),
+                       ptr(scale_idx),ptr(weights),
                        ptr(values))
     return values, degree
 

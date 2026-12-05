@@ -34,7 +34,8 @@ def check_marked_abel_row():
                                          (-1, sp.Rational(2, 5))]:
             marked_energy = energy - 2 * h * sp.cos(angle)
             green = ham - (marked_energy + sp.I * rate) * sp.eye(size)
-            green_inverse = green.inv(method="DM")
+            field = sp.QQ.algebraic_field(sp.sqrt(3), sp.I)
+            green_inverse = DomainMatrix.from_Matrix(green).convert_to(field).inv().to_Matrix()
             row_sum += longitudinal_mark * transverse_mark * rate * sp.im(
                 sp.expand_complex(green_inverse[landing, launch])
             )
@@ -52,6 +53,7 @@ def check_angular_measure_and_kernels():
     )
     assert sp.cancel(jacobian * norm_squared) == 1
     assert sp.cancel(inverse_norm_squared * norm_squared) == 1
+    assert sum(sp.Rational(25, 4)**k / sp.factorial(k) for k in range(13)) > 500
     assert 4 * (1 - sp.Rational(1, 24))**2 > 1
     assert 2 * sp.integrate(4 * scale * (1 - 4 * scale * x),
                             (x, 0, 1 / (4 * scale))) == 1
