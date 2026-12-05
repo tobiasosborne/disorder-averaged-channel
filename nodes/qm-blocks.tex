@@ -1,0 +1,106 @@
+\nodehead{qm-blocks}{Principal-block criterion for plane antidegradability, with symmetry reduction}{accepted}{\nref{qa-kernel}, \nref{qc-reduction}, \nref{qa-rectangle}}
+\units{$\sigma$-units for the scaled time $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window), $h=J/\sigma$}
+\provenance{REPORT39 \S3 B, steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (1) to (5); summary item 2}{REVIEW39 summary table item 2 (B): ``CORRECT''; audit B.1 to B.5 (lines 29--44); accepted statement 2 (line 153)}{the block dimensions (5) were checked by the author's script \texttt{theory/large\_t/scratch39/check\_exact.py} and rerun by the referee: for $m=0,1,2$ and $(\nu,\eta)=(++,+-,-+,--)$ they are $(2,0,0,0)$, $(42,30,30,30)$, $(240,210,210,210)$; the checkerboard sign was also checked (REVIEW39 \S``Checks''); exact counting of dimensions, no SDP was solved and no sampling was used}
+\begin{statement}
+\emph{\textbf{Which channel.} The maximisation (1) below concerns the bond channel of the \emph{whole plane}, cut to a rectangle on the receivers \emph{without a flag}: the blocks $\Gamma^{\circ}_m$ are unflagged principal blocks of the plane Choi state, of trace $1-q_m<1$. They are not the Choi states of the rectangle-plus-flag compression $\mathcal Z_m\mathcal N_s$ of \nref{qa-rectangle}, whose antidegradability (a) is a statement about an auxiliary channel. Part (e) is the only place where that compression enters, and it gives only the passage of this node's test. A positive defect $\mathsf w_m>0$ certifies that the plane channel is not antidegradable; no sign of any defect is established here, and neither eventual antidegradability nor the sign of the unassisted capacity at late finite times is decided.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$, $H=-JA+\sigma\diag(v)$, with \emph{every} $h,s>0$ (unless (e) says otherwise) and either time law (instant $s=\sigma\abs t$, ordinary window $s=\sigma T$). Let $S=\{(0,0),(1,0)\}$, $\mathsf R=\C^S$, $\mathsf B=\ell^2(\Z^2)$, $\mathsf B'$ a copy, $\Gamma_s$ the normalised reference-first Choi state of the plane channel $\mathcal N_s$ on $\mathsf R\otimes\mathsf B$, and $\lvert\mathsf{as}\rangle=(\lvert0,1\rangle-\lvert1,0\rangle)/\sqrt2$. For an integer $m\ge0$ let $\Lambda_m=([-m,1+m]\times[-m,m])\cap\Z^2$ (both intervals restricted to lattice sites), $P_{\Lambda_m}$ the projection of $\mathsf B$ onto $\ell^2(\Lambda_m)$,
+\[
+ \Gamma^{\circ}_m=(I\otimes P_{\Lambda_m})\Gamma_s(I\otimes P_{\Lambda_m}),\qquad q_m=1-\Tr\Gamma^{\circ}_m
+\]
+(the unflagged principal block; $q_m$ is the Choi mass outside $\Lambda_m$). Let $\mathscr S^{\circ}_m$ be the common kernel, in $\mathsf R\otimes\ell^2(\Lambda_m)\otimes\ell^2(\Lambda_m)'$, of the two bond antisymmetric projections $\lvert\mathsf{as}\rangle\langle\mathsf{as}\rvert_{\mathsf R\mathsf B}$ and $\lvert\mathsf{as}\rangle\langle\mathsf{as}\rvert_{\mathsf R\mathsf B'}$ (no flag), and $\mathscr S$ the same kernel for the plane. For an operator $Y$ on the triple space let $\mathcal L(Y)$ be the average of its two reference-receiver marginals $Y_{\mathsf R\mathsf B}$ and $Y_{\mathsf R\mathsf B'}$ in a common receiver coordinate system. Put
+\begin{equation*}
+\begin{aligned}
+ b_m&=\max\bigl\{\Tr Y:\ Y\succeq0,\ \supp Y\subset\mathscr S^{\circ}_m,\\
+ &\qquad\qquad Y=\operatorname{Swap}Y\operatorname{Swap},\ \mathcal L(Y)\preceq\Gamma^{\circ}_m\bigr\},\\
+ \mathsf w_m&=1-2q_m-b_m .
+\end{aligned}\tag{1}
+\end{equation*}
+All spaces in (1) are finite dimensional. Let $b_\infty$ be the maximum of $\Tr Y$ over positive, receiver-swap invariant operators $Y$ on $\mathsf R\otimes\mathsf B\otimes\mathsf B'$ supported in $\mathscr S$ with $\mathcal L(Y)\preceq\Gamma_s$ (common marginal dominated by $\Gamma_s$). Then:
+\begin{enumerate}
+\item[(a)] (Monotone defect.) The maximum in (1) exists. $-q_m\le\mathsf w_m\le1$, and $\mathsf w_m\le\mathsf w_n$ for $n\ge m$; the limit $\mathsf w_\infty=\lim_m\mathsf w_m$ exists, is nonnegative, and equals $1-b_\infty$; the maximum $b_\infty$ is attained.
+\item[(b)] (Criterion.) $\mathsf w_\infty=0$ if and only if the plane channel $\mathcal N_s$ is antidegradable. If $\mathcal N_s$ is antidegradable then $\mathsf w_m\le0$ for every $m$. If $\mathsf w_m>0$ for one $m$, then $\mathcal N_s$ is not antidegradable (a positive finite defect certifies failure of whole-plane antidegradability).
+\item[(c)] (Dual.) For each $m$,
+\begin{equation*}
+ b_m=\inf\Bigl\{\Tr\mathsf D_m\Gamma^{\circ}_m:\ \mathsf D_m\succeq0,\ \ \tfrac12P_{\mathscr S^{\circ}_m}\bigl((\mathsf D_m)_{\mathsf R\mathsf B}+(\mathsf D_m)_{\mathsf R\mathsf B'}\bigr)P_{\mathscr S^{\circ}_m}\succeq I_{\mathscr S^{\circ}_m}\Bigr\},\tag{2}
+\end{equation*}
+the variable $\mathsf D_m$ ranging over positive operators on the allowed reference--receiver support, and the two values are equal (strong duality). Every single feasible $\mathsf D_m$ gives the rigorous upper bound $b_m\le\Tr\mathsf D_m\Gamma^{\circ}_m$.
+\item[(d)] (Symmetry reduction.) Let $\mathsf X$ be the flip of the bond, $\mathsf{Fl}_x$ the receiver reflection $(x,y)\mapsto(1-x,y)$, $\mathsf{Fl}_y$ the receiver reflection $(x,y)\mapsto(x,-y)$, $\mathsf{Ck}$ the checkerboard sign $(-1)^{x+y}$ on receiver sites, $\mathsf{Ck}_S$ its restriction to $S$, and on the triple space
+\[
+ \mathsf{Rf}_x=\mathsf X\otimes\mathsf{Fl}_x\otimes\mathsf{Fl}_x,\quad
+ \mathsf{Rf}_y=I\otimes\mathsf{Fl}_y\otimes\mathsf{Fl}_y,\quad
+ \mathcal J=(\mathsf{Ck}_S\otimes\mathsf{Ck}\otimes\mathsf{Ck})\operatorname{conj},
+\]
+where $\operatorname{conj}$ is complex conjugation in the site basis ($\mathcal J$ is antiunitary). In the maximisation (1) one may restrict to operators of the form
+\begin{equation*}
+ Y=Z+\mathcal J Z\mathcal J^{-1}, \tag{3}
+\end{equation*}
+where $Z$ is a sum of four positive blocks $Z_{\nu\eta}$, $\nu,\eta\in\{+1,-1\}$, supported in the eigenspaces $\mathsf{Rf}_x=+1$, $\mathsf{Rf}_y=\nu$, $\operatorname{Swap}=\eta$ of $\mathscr S^{\circ}_m$; conversely every such $Z$ gives a positive symmetric $Y$ supported in $\mathscr S^{\circ}_m$. Then $b_m$ equals the maximum of $2\Tr Z$ subject to
+\begin{equation*}
+ \mathcal L(Z)+\mathcal J_{\mathsf R\mathsf B}\mathcal L(Z)\mathcal J_{\mathsf R\mathsf B}^{-1}\preceq\Gamma^{\circ}_m,\qquad\text{objective }\ 2\Tr Z,\tag{4}
+\end{equation*}
+a real-linear semidefinite program in which, with $l=(2m+2)(2m+1)-2$ and $j=2m$, the dimension of the block $Z_{\nu\eta}$ is
+\begin{equation*}
+ \mathsf d_{\nu\eta}=2\cdot\mathbf1_{\{\nu=\eta=+1\}}+\frac{3(l+\nu j)}4+\frac{l(l+\eta)+\nu(j^2+\eta l)}4 .\tag{5}
+\end{equation*}
+For $m=0,1,2$ the dimensions $(\mathsf d_{++},\mathsf d_{+-},\mathsf d_{-+},\mathsf d_{--})$ are $(2,0,0,0)$, $(42,30,30,30)$, $(240,210,210,210)$. The reduction removes one horizontal reflection sector of the \emph{variable}; no reflection sector of the target state $\Gamma^{\circ}_m$ is discarded.
+\item[(e)] (Eventual passage of each fixed test.) Let $0<h\le2^{-64}$ and let $s_m$ be the threshold of \nref{qa-rectangle}\,(2). For $s\ge s_m$ one has $\mathsf w_m\le0$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a), first part: cutting both receivers.
+\step{2}{1} Necessity.
+\pf If the plane channel has a broadcast Choi state, compress it to $P_{\Lambda_m}$ on both receivers. Its two new marginals are bounded in positive order by $\Gamma^{\circ}_m$: the kept block of the original marginal is the sum of the kept and discarded diagonal blocks on the other receiver. The joint mass lost is at most $2q_m$, from $I-P_{\Lambda_m}\otimes P_{\Lambda_m}\le(I-P_{\Lambda_m})\otimes I+I\otimes(I-P_{\Lambda_m})$. The kernel condition holds before and after the cut by \nref{qa-kernel}\,(a) and positivity, since the projections preserve $S$. Receiver symmetrisation gives feasibility in (1). Thus $\mathsf w_m\le0$ for all $m$.
+\step{2}{2} Monotonicity.
+\pf If $n\ge m$, cut an optimiser for $b_n$ in the same way. Each lost marginal mass is bounded by $\Tr[(I\otimes(P_{\Lambda_n}-P_{\Lambda_m}))\Gamma^{\circ}_n]=q_m-q_n$. Its new trace is at least $b_n-2(q_m-q_n)$, so $\mathsf w_m\le\mathsf w_n$. Optima exist because the feasible set is closed and $\Tr Y\le1-q_m$. The bounds $-q_m\le\mathsf w_m\le1$ and $q_m\to0$ give the asserted limit.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} The limit identifies the largest dominated extension; criterion (b).
+\step{2}{1} Convergence of the targets.
+\pf Embed each optimiser and $\Gamma^{\circ}_m$ in the plane. $\norm{\Gamma^{\circ}_m-\Gamma_s}_1\le2\sqrt{q_m}$ by projecting a purification and using the outer-product identity with the original and projected vectors, whose norms are at most one.
+\step{2}{2} A limit point.
+\pf For any tolerance, a finite receiver projection captures all but that tolerance of each optimiser's marginal, uniformly in $m$. Use its domination by $\Gamma^{\circ}_m$, convergence of $\Gamma^{\circ}_m$ in trace norm, and enlarge the projection for the finitely many early terms. The loss of joint trace is bounded by the sum of the two marginal losses. The same purification bound gives uniform approximation by finite-dimensional bounded sets and hence a trace-norm convergent subsequence. Its limit is positive, swap invariant, has both marginals dominated by $\Gamma_s$ and trace $1-\mathsf w_\infty$.
+\step{2}{3} Optimality of the plane limit.
+\pf For any feasible plane operator of trace $b$, cutting both receivers gives a test point of trace at least $b-2q_m$, so $\mathsf w_m\le1-b$. Together with step $\langle2\rangle2$ this proves $\mathsf w_\infty=1-b_\infty$ and that $b_\infty$ is attained.
+\step{2}{4} Zero defect gives an antidegrader.
+\pf If $\mathsf w_\infty=0$, the positive marginal differences have trace zero and thus both marginals equal $\Gamma_s$, with reference $I/2$. By \nref{qc-reduction}\,(a) this gives a plane antidegrader.
+\step{2}{5} The reverse direction.
+\pf Step $\langle2\rangle1$ of step $\langle1\rangle1$ (an antidegradable plane channel has $\mathsf w_m\le0$ for all $m$, hence $\mathsf w_\infty\le0$; with $\mathsf w_\infty\ge0$ it is zero). A positive $\mathsf w_m$ for one $m$ gives $\mathsf w_\infty\ge\mathsf w_m>0$ by monotonicity, hence no antidegrader.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{3} (c): the finite SDP has a positive dual.
+\pf On the allowed reference--receiver support use a variable $\mathsf D_m\succeq0$; (2) holds. The adjoint of the averaged marginal is the compressed average in (2). Swap symmetry can be dropped while forming the dual, since averaging a feasible point over swap preserves its trace and averaged marginal. The primal has a strictly feasible point: the principal block is positive definite on its allowed support by \nref{qa-kernel}\,(a), so a sufficiently small positive multiple of $I_{\mathscr S^{\circ}_m}$ has strictly smaller marginal there. The dual also has the strictly feasible point $2I$ on the allowed support. Finite-dimensional SDP strong duality therefore gives equality. One can alternatively use an individual feasible $\mathsf D_m$ as a rigorous upper bound by multiplying the operator inequalities and taking the trace, without solving for the optimum.
+\step{1}{4} (d): horizontal reflection and checkerboard conjugation remove one sector.
+\step{2}{1} Invariances of the target.
+\pf The block $\Gamma^{\circ}_m$ is invariant under $\mathsf X\otimes\mathsf{Fl}_x$, $I\otimes\mathsf{Fl}_y$ and the antiunitary $(\mathsf{Ck}_S\otimes\mathsf{Ck})\operatorname{conj}$. For the reflections use invariance of the Gaussian law and of hopping under relabelling. For the conjugation use $\widetilde H(-v)=-\mathsf{Ck}\widetilde H(v)\mathsf{Ck}$, with the reality of $\widetilde H(v)$. Both identities apply also inside the window integral.
+\step{2}{2} Action on the triple space.
+\pf The maps $\mathsf{Rf}_x,\mathsf{Rf}_y,\mathcal J$ and receiver swap preserve $\mathscr S^{\circ}_m$, since the paired transformations on the reference and the core receiver preserve their symmetric square. The three unitary involutions $\mathsf{Rf}_x,\mathsf{Rf}_y,\operatorname{Swap}$ commute. The antiunitary $\mathcal J$ commutes with the last two and anticommutes with $\mathsf{Rf}_x$, from the three sign changes under crossing the bond reflection.
+\step{2}{3} Twirling.
+\pf Twirl by conjugations with these involutions, which commute as actions on operators even when their implementing maps anticommute. Feasibility and trace are preserved, by covariance of $\mathcal L$ and invariance of $\Gamma^{\circ}_m$. The positive operator now has the exact form (3), where $Z$ is the sum of four positive blocks with $\mathsf{Rf}_x=+1$, labelled by eigenvalues $\nu$ of $\mathsf{Rf}_y$ and $\eta$ of swap. Conversely every such $Z$ gives a positive symmetric $Y$ supported on $\mathscr S^{\circ}_m$.
+\step{2}{4} The reduced program.
+\pf The only remaining marginal inequality and objective are (4). This is a real-linear SDP. The unflagged receiver is used here, so checkerboard sign is defined on every receiver basis vector.
+\step{2}{5} Block dimensions.
+\step{3}{1} The three types of sectors.
+\pf Let $l=(2m+2)(2m+1)-2$ be the exterior dimension in the rectangle and $j=2m$ the number of exterior sites fixed by $\mathsf{Fl}_y$. Write $\mathscr X_m=\ell^2(\Lambda_m)\ominus\ell^2(S)$. With two core receivers $\mathscr S^{\circ}_m$ is $\operatorname{Sym}^3\ell^2(S)$: the two reference-to-core transpositions generate all permutations of the three slots. With one core receiver the paired core and reference are symmetric. Combining the two placements with swap sign $\eta$ gives one copy of $\operatorname{Sym}^2\ell^2(S)\otimes\mathscr X_m$ for each $\eta$. With no core receiver the space for sign $\eta$ is $\mathsf R\otimes\operatorname{Sym}^2\mathscr X_m$ or $\mathsf R\otimes\bigwedge^2\mathscr X_m$, respectively.
+\step{3}{2} Halving.
+\pf Every $\mathsf{Rf}_y$ eigenspace in each such sector is halved in dimension by restricting $\mathsf{Rf}_x=+1$, because $\mathcal J$ exchanges the two horizontal eigenspaces.
+\step{3}{3} Dimensions and vertical traces.
+\pf On the one-core sector, the dimension and vertical trace are $3l,3j$. On the no-core sector they are $l(l+\eta)$, $j^2+\eta l$, by taking the trace of $(I+\eta\operatorname{Swap})(\mathsf{Fl}_y\otimes\mathsf{Fl}_y)/2$ and then multiplying by the reference dimension two.
+\qedstep{3}
+\pf The four dimensions in (4) are consequently (5). (Checked for $m=0,1,2$ by the script quoted under \emph{Checks} of the head.)
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\step{1}{5} (e): the passage of the fixed test at the thresholds of \nref{qa-rectangle}.
+\pf At $0<h\le2^{-64}$ and $s\ge s_m$ the compressed channel $\mathcal Z_m\mathcal N_s$ is antidegradable (\nref{qa-rectangle}\,(a)). A broadcast of the flagged channel can be cut to the same unflagged block, counting each flag in its marginal with probability $q_m$; the same union bound as in step $\langle2\rangle1$ of step $\langle1\rangle1$ gives feasibility of a test point of the program (1), hence $\mathsf w_m\le0$. This is only the test $\mathsf w_m\le0$ at that $m$.
+\qedstep{1}
+\pf (a) by steps $\langle1\rangle1$ to $\langle1\rangle2$; (b) by step $\langle1\rangle2$; (c) by step $\langle1\rangle3$; (d) by step $\langle1\rangle4$; (e) by step $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The node is a criterion. It does not say that any $\mathsf w_m$ is positive or that $\mathsf w_\infty=0$ at any time; the question whether $\mathsf w_\infty=0$ for all large $s$ (eventual antidegradability) is open (\texttt{qm-open}, \nref{qa-criterion}). A single defect $\mathsf w_m$ may be negative; only the limit is nonnegative. The unflagged program (1) and the flagged distance of \texttt{qm-distance} are different finite approximations of the plane problem. Part (e) concerns each fixed test separately at the thresholds $s_m$; it does not give a uniform statement over $m$ at a given time (REVIEW39: ``Neither antecedent is established''). The relation of the dimensions (5) to the full program: ``These dimensions apply before adding a flag'' (REVIEW39 B.5).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes $C_m$, $K_m$, $K$, $w_m$, $D_m$, $H_x$, $H_y$, $\mathsf F_x$, $\mathsf F_y$, $\mathsf Z$, $E$, $P_m$ for $\Gamma^{\circ}_m$, $\mathscr S^{\circ}_m$, $\mathscr S$, $\mathsf w_m$, $\mathsf D_m$, $\mathsf{Rf}_x$, $\mathsf{Rf}_y$, $\mathsf{Fl}_x$, $\mathsf{Fl}_y$, $\mathsf{Ck}$, $\mathscr X_m$, $P_{\Lambda_m}$ (\texttt{consolidation/rename/qm.md}). (ii) In (2) the report writes $D_{m,\mathsf R\mathsf B}$ and $D_{m,\mathsf R\mathsf B'}$; the transcriber reads these as the operator $\mathsf D_m$ placed on the factors $\mathsf R\mathsf B$ (resp.\ $\mathsf R\mathsf B'$) and tensored with the identity on the remaining receiver; the referee writes ``the compression of $(D_{RB}+D_{RB'})/2$ to $K_m$''. (iii) The report states the identification of $\mathsf w_\infty$ with the largest dominated plane operator and the criterion in its section statement; the node splits them into (a), (b). The report's sentence describing the largest dominated plane operator does not mention the bond kernel; the node imposes the support condition $\supp Y\subset\mathscr S$ in $b_\infty$, as in the referee's accepted statement 2 (``The two bond kernels can be imposed'') and as the limit of step $\langle2\rangle2$ of step $\langle1\rangle2$ requires. (iv) ``Receiver symmetrisation'' in step $\langle2\rangle1$ of step $\langle1\rangle1$ is the report's phrase (averaging a cut broadcast Choi state over swap). (v) The range in (e) is that of \nref{qa-rectangle}\,(2); the referee lists \texttt{qa-rectangle (a)} as proof input ``for the separate eventual passage of each fixed test at $0<h\le2^{-64}$''. (vi) The report's step $\langle1\rangle5$ describes the sector spaces with ``respectively''; the transcriber reads it as symmetric square for $\eta=+1$ and antisymmetric square for $\eta=-1$ (the dimensions $l(l+\eta)$ in the referee's audit B.5 agree with this reading).
+\end{remark}
+\begin{remark}
+\emph{Check.} The block dimensions $(2,0,0,0)$, $(42,30,30,30)$, $(240,210,210,210)$ at $m=0,1,2$ were reproduced by exact counting (the referee's rerun of the author's script); this verifies formula (5) for these three rectangles and the checkerboard sign. No semidefinite program was solved and nothing was sampled.
+\end{remark}

@@ -76,10 +76,12 @@ def run_case(label, patch, n, energy, eta, sigma, exterior):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("modes",nargs="+",choices=["width","large","energy","geometry","contrast","exterior"])
+    parser.add_argument("--n",type=int)
     parser.add_argument("--part",default="0/1",help="zero-based part index / number of parts")
     args = parser.parse_args()
     part, parts = map(int,args.part.split("/"))
     for mode in args.modes:
         for index, case in enumerate(make_cases(mode)):
             if index%parts == part:
-                run_case(*case)
+                label,patch,n,*rest = case
+                run_case(label,patch,args.n or n,*rest)

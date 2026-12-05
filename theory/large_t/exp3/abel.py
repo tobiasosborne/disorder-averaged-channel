@@ -16,23 +16,44 @@ RANKS = np.array([1,2,4,8,16,32,64,128,256,512])
 PATCH = Patch(12,12,12)
 
 
+HOPPING = PATCH.hopping.toarray()
+EXTERIOR = np.max(np.abs(PATCH.xy),axis=1)>10
+
+
+def spectral_one(potential):
+    h = HOPPING.copy(order="F")
+    h.flat[::len(h)+1] = potential
+    e,u = linalg.eigh(h,overwrite_a=True,check_finite=False,driver="evd")
+    gaps = e[:,None]-e[None,:]
+    marks = u[EXTERIOR]*u[PATCH.origin]
+    products = marks.T@marks
+    return np.array([np.sum(products/(1+(gaps/rate)**2)) for rate in RATES])
+
+
 def direct(n=1024):
     potentials = fields(PATCH,n,ED_SEED)
     values = np.empty((n,len(RATES)))
-    pick = np.max(np.abs(PATCH.xy),axis=1)>10
-    hopping = PATCH.hopping.toarray()
     for i, potential in enumerate(potentials):
-        h = hopping.copy(order="F")
-        h.flat[::len(h)+1] = potential
-        e,u = linalg.eigh(h,overwrite_a=True,check_finite=False,driver="evd")
-        gaps = e[:,None]-e[None,:]
-        marks = u[pick]*u[PATCH.origin]
-        products = marks.T@marks
-        for j, rate in enumerate(RATES):
-            values[i,j] = np.sum(products/(1+(gaps/rate)**2))
+        values[i] = spectral_one(potential)
         if (i+1)%128 == 0:
             print("ED",i+1, values[:i+1].mean(axis=0),flush=True)
     np.savez_compressed(RAW/"abel_ed.npz", rates=RATES, seed=ED_SEED, values=values)
+
+
+def checked_dictionary(n, workers):
+    left,right = [dictionary(ids,n,seed) for ids,seed in zip(
+        (PATCH.left,PATCH.right),QUAD_SEEDS)]
+    potentials = np.empty((n*n,len(PATCH.xy)))
+    potentials[:,PATCH.left] = np.repeat(left,n,axis=0)
+    potentials[:,PATCH.right] = np.tile(right,(n,1))
+    # Global sign changes leave the spectral observable unchanged, so use one
+    # representative from each orbit of that involution.
+    indices = np.flatnonzero(np.arange(n*n)//n%2==0)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        values = np.array(list(pool.map(spectral_one,potentials[indices],chunksize=4)))
+    np.savez_compressed(RAW/f"abel_dictionary_ed_{n}.npz",rates=RATES,indices=indices,
+                        left=left,right=right,values=values,seeds=QUAD_SEEDS)
+    print("SAME-DICTIONARY ED",n,values.mean(axis=0),flush=True)
 
 
 def dictionary(indices, n, seed):
@@ -78,7 +99,7 @@ def contract(rate, n, grid, workers):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("part",choices=["direct","contract"])
+    parser.add_argument("part",choices=["direct","contract","control"])
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--n",type=int)
     parser.add_argument("--grid",type=float,default=1.5)
@@ -86,6 +107,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.part == "direct":
         direct(args.n or 1024)
+    elif args.part == "control":
+        checked_dictionary(args.n or 32,args.workers)
     else:
         for rate in args.rates:
             contract(rate,args.n or (64 if rate>=.1 else 32),args.grid,args.workers)

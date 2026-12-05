@@ -129,3 +129,52 @@ When \(k\le e_J\log s/[8\log(\sqrt2/\beta_h)]\) the exponential in \(k\) costs a
 ## Checks, novelty and disposition of the research target
 
 The author's deterministic script was rerun from the project root using
+
+    nice -n 10 python3 -B theory/large_t/scratch39/check_exact.py
+
+It passed. In the order \((\nu,\eta)=(++,+-,-+,--)\), the block dimensions at \(m=0,1,2\) are \((2,0,0,0),(42,30,30,30),(240,210,210,210)\). It also checked the checkerboard sign, simplex coefficients, frame constants and early witness inequalities.
+
+The independent exact checks are in review39_scratch/independent.py, run with
+
+    nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B theory/large_t/review39_scratch/independent.py
+
+All five groups passed. Two distinct returning two-hop paths gave paired simplex moments \(1/4,1/18,1/48\) at powers 0,1,2 before the Gaussian Taylor coefficient, and a window integral \(1/432\) at power 2. A full occupation-basis calculation gave the restricted Bell spectrum \(0,0,2/3,2/3\). A complex orthogonal pair in a finite quotient by the bond line gave exactly one common range direction. A complex singular exterior Gram reproduced both terms of the Schur limit. A rank-two reference filter on two uses reproduced both the pair determinant difference and the ordered-pair sum. These exact finite algebra checks verify identities used in the proofs. The infinite-plane statements rely on the analytic arguments above.
+
+**Novelty within the record.** A specialises the free-reference tangent theorem of qa-tests to the trace-preserving slice, with a quantitative reference correction. B and C refine the existing qc-reduction/qa-criterion equivalences by a monotone dominated-trace deficit, smaller real-linear SDPs and a quantitative distance approximation. The time integral combines these tests and carries their optimisation cost. D gives an explicit early violation for the physical plane and a simple two-law capacity range; qualitative persistence at fixed finite time as hopping tends to zero already follows from j-zero and continuity (compare j-small for instants). E extends the one-use, lower-eigenvalue obstruction of qc-mixed to arbitrary finite blocks, including singular mixed inputs, over \(h\le2^{-64}\). Its coefficient is very small and does not improve the order-\(rh\log(1/h)\) one-use bound of qc-mixed in that node's regime. F adds an exact range intersection to qa-kernel and gives order non-domination via qc-row. G identifies the vacuum contribution to the Schur cost by combining a row estimate already used in qc-vacuum with the Gram representation of qc-reduction (f). It supplies a lower bound on that cost.
+
+**Open questions.** The §5 neighbourhood refutation concerns the auxiliary comparison channels of qa-neighbourhood, whose kernel and proximity do not force extendibility. In §6.1 “PROVED MODULO” records two implications: for a fixed sufficiently small \(h\), a nonpositive defect for every remaining rectangle at every sufficiently large time proves U1, and positive defects at an unbounded sequence of times refute U1. B handles the exhaustion and qa-rectangle (a) handles the omitted fixed rectangles at the specified times. Neither antecedent is established. Failure of U1 by itself would leave U2 open. The §6.2–3 odds describe conjectures. No entry for a terminal antidegrader or for a late finite-time capacity sign is warranted.
+
+## Statements that may enter the record as accepted
+
+Use the model, normalisations and independent time laws above. All statements below concern the bond channel with the whole plane as receiver, with each auxiliary construction identified explicitly.
+
+1. **Closed physical tangent cone.** For \(0<h\le2^{-64}\), let \(\mathcal C_{\rm tp}\) be the two-extendible plane states supported in \(W\) with reference \(I/2\). The trace-norm closure of \(\{b(\gamma-\Gamma_\infty):b\ge0,\ \gamma\in\mathcal C_{\rm tp}\}\) consists exactly of the Hermitian trace-class \(X=P_WXP_W\) satisfying \(\operatorname{Tr}_B X=0\). It contains \(\Gamma_s-\Gamma_\infty\) for either law at every \(s>0\). Proof inputs: qa-tests (b),(c), qa-kernel (a).
+
+2. **Principal-block criterion.** At every \(h,s>0\) put \(C_m=(I\otimes P_m)\Gamma_s(I\otimes P_m)\) for the unflagged cut to \(\Lambda_m=[-m,1+m]\times[-m,m]\cap\mathbb Z^2\) (both coordinate intervals restricted to lattice sites), \(q_m=1-\operatorname{Tr}C_m\). Maximise \(\operatorname{Tr}Y=b_m\) over positive, swap-invariant operators on the two kept receivers and reference with common marginal \(\le C_m\). The two bond kernels can be imposed. Then \(1-2q_m-b_m\uparrow 1-b_\infty\ge0\), where \(b_\infty\) is the attained maximum with both receivers on the plane and common marginal \(\le\Gamma_s\). Zero limit is equivalent to antidegradability of the plane channel. A positive finite defect certifies failure. The dual is B.3. On the unflagged triple space keep four positive blocks \(Z_{\nu\eta}\) of horizontal parity \(+\), of dimensions \(d_{\nu\eta}\) in B.5. With \(Z=\oplus Z_{\nu\eta}\), restore \(Y=Z+\mathcal J Z\mathcal J^{-1}\) by triple checkerboard conjugation, enforce \(\mathcal L(Y)\le C_m\) and maximise \(2\operatorname{Tr}Z\). This gives exactly \(b_m\). Proof inputs: qa-kernel (a), qc-reduction (a); qa-rectangle (a) for the separate eventual passage of each fixed test at \(0<h\le2^{-64}\).
+
+3. **Distance and integral test.** At all \(h,s>0\), let \(\mathfrak d_h(s)\) be full trace-norm distance of \(\Gamma_s\) to \(\mathcal C_{\rm tp}\), and \(\mathfrak d_{h,m}\) the corresponding finite rectangle-plus-flag distance with the same reference and kernel constraints. Then \(\mathfrak d_{h,m}\uparrow\mathfrak d_h\), with error at most \(2\sqrt{q_m}+q_m\), \(q_m\le\min(1,R_m(4hs)^2)\). Zero plane distance is equivalent to plane antidegradability. Rational \(h,s\) admit rational complex Choi data with the factorial errors of C.2–3 and a certified finite distance computation as in C.4. For every real \(0<h\le2^{-64}\) and integer \(s_0\ge1\), inequality (1) of qa-criterion at that \(s_0\) is equivalent to \(\int_0^\infty e^{-u}\mathfrak d_h(s_0+u)\,du=0\). The time Lipschitz constants for \(\mathfrak d_h\) are \(2\sqrt{1+4h^2}\) (instant) and \(\sqrt{1+4h^2}\) (window). The integral can be approximated to arbitrary certified accuracy given rational \(h\), or certified rational approximations to \(h\). Proof inputs: B, d-hopping proof 1, qc-reduction (a), qa-criterion (b),(c).
+
+4. **Early obstruction and a joint-parameter lower bound on \(Q\).** At \(h=2^{-64},\ 0<s\le1/2\), for each law \(b_0\le3/8+12h,\ q_0\le4h^2\), and the plane channel fails the \(m=0\) necessary test. At any \(h,s>0\) satisfying \(1600hs\le g_s^4\), the actual plane channel has \(Q\ge I_c(\mathcal N_s,I/2)\ge g_s^2/4\) nats per use, with \(g_s=e^{-s^2}\) for instants or \(s^{-1}\int_0^s e^{-u^2}du\) for windows. Thus arbitrarily large scaled times with positive \(Q\) occur as \(h\) is allowed to decrease. Proof inputs: B, j-zero, j-definitions (d),(g)(i).
+
+5. **Finite-block impurity bound.** For \(0<h\le2^{-64}\), use \(p_*,V,\eta_0,\delta_0,w\) in E.1 and \(\beta_h=9p_*/3200>0\). For every \(k\ge1\), \(D=2^k\), and every state \(\omega\) of the \(k\) bond inputs, the plane plateau has \(I_c\le-\beta_h^k(1-\operatorname{Tr}\omega^2)/2\). For the evolving plane at \(s\ge2\) under either law, add to this upper bound
+\[
+ f_D\!\left(\min\{1,DkC_hs^{-e_J/2}/2\}\right),\qquad
+ f_D(b)=2b\log D+(1+b)\log(1+b)-b\log b .
+\]
+Here \(C_h,e_J\) are those of qa-rectangle (2). If impurity is at least \(r>0\), the upper bound is at most \(-\zeta/2\) at the explicit threshold of E.6. Positive finite-block coherent information requires the impurity bound in E.6, in particular impurity tending to zero uniformly for \(1\le k\le e_J\log s/[8\log(\sqrt2/\beta_h)]\) at fixed \(h\). Proof inputs: marked-energy proof in qa-rectangle and its uncompressed comparison (b), d-structure (spectral plateau), qa-tests proof 1.1 and j-definitions (g)(i).
+
+6. **Range intersection and order.** For either law at any \(h,s>0\) and orthonormal bond vectors \(\alpha,\beta\), the full-field complementary states (including time for windows) satisfy
+\[
+ \operatorname{Ran}\mathfrak e_\alpha^{1/2}\cap\operatorname{Ran}\mathfrak e_\beta^{1/2}
+ =\operatorname{span}\left\{\sum_{i,j\in S}\alpha_i\beta_j f_{ji}\right\},
+ \qquad f_{xi}(v,z)=\langle x|e^{-izs\widetilde H(v)}|i\rangle .
+\]
+The span has dimension one. Neither complementary state is bounded above by a finite multiple of the other. The same two order failures hold on the full receiver of any \(k\ge1\) independent plane uses for each pair of orthonormal pure block inputs, including entangled codewords. The complementary range assertion is for one use. Proof inputs: qa-kernel (a), qc-row (b).
+
+7. **Instantaneous exterior projection.** For \(h,s>0\) in the whole-plane instant dilation, \(\Omega=1\) belongs to the closed span \(\mathcal E_C=\overline{\operatorname{span}}\{\overline{f_{xi}}:x\notin C,\ i\in S\}\) for every finite kept set \(C\). In the unnormalised Choi convention and with \(A_C:e_{i,x}\mapsto\overline{f_{xi}}\) on kept coordinates, the Schur cost is
+\[
+ D_0=A_C^*P_{\mathcal E_C}A_C
+ = A_C^*|\Omega\rangle\langle\Omega|A_C+
+ A_C^*(P_{\mathcal E_C}-|\Omega\rangle\langle\Omega|)A_C .
+\]
+The second term is positive. Along exhausting rectangles and on each fixed finite kept subblock the cost converges in norm to the formula with the intersection projection. For windows the Gram projection formula holds in the enlarged field/time space; the vacuum inclusion proved here is instantaneous. Applied in qc-reduction (f), the sufficient gluing test retains that node's square, blank and other terms. Proof inputs: qc-row (b), qc-reduction (f) for the definition and application of the cost.

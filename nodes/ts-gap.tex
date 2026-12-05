@@ -1,0 +1,46 @@
+\nodehead{ts-gap}{Gap between the positive-width spatial rate and the plateau rate}{accepted}{\nref{ts-abel}, \nref{ts-contraction}, \nref{ts-transmission}, \nref{q-rate}, \nref{q-confinement}, \nref{q-abel}, \nref{q-gap}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, $\eta$ the Abel width divided by $\sigma$ (mean time $1/(2\sigma\eta)$)}
+\provenance{REPORT41 \S3.6 (display (15)); summary item 4 (last sentences); \S3.4 for the undivided estimate}{REVIEW41 verdict row 4 (``CORRECT AFTER REPAIR'': ``The rate proof below gives the ordinary-to-Abel cut calculation at the claimed constant''), proof audit $\langle1\rangle6$ (``Replacement for \S3.6 step $\langle1\rangle2$'' and the explicit small-$\eta$ bound), accepted statement 4 (second half)}{the referee's script checks the ordinary-to-Abel cut constant (identity, $\zeta^2\int_0^\infty S^2e^{-\zeta S}\,\mathrm dS=2/\zeta=1/\eta$); no sampled quantity}
+\begin{statement}
+Let $W\ge2$ be an integer and $h>0$, launch row arbitrary, energies in $\sigma$-units. Use $\Lambda$, $k$, $k_s$ of \nref{q-rate}, $r_W(h)=-\log\Lambda$ (\nref{q-rate} (4)), $q_0$ of \nref{ts-transmission} (1), $H_{\mathrm c}$, $b_{\mathcal H}$ of \nref{ts-contraction} (1), $B_\nu$ of \nref{q-gap} (1), and the Abel rate $r^{\mathrm A}_W(h,\eta)=\lim_{d\to\infty}-d^{-1}\log Q^{\mathrm A}_{W,d}(\eta)$ of \nref{q-abel} (b). For every fixed $\eta>0$, with $\mathcal H=\max\{H_{\mathrm c},\log(h/(2\eta))\}$,
+\begin{equation}
+ r^{\mathrm A}_W(h,\eta)-r_W(h)\ \ge\ \min\Bigl\{\frac{\log2}{b_{\mathcal H}},\ \tfrac12\log\frac\Lambda{q_0}\Bigr\}\ >\ 0 .\tag{1}
+\end{equation}
+For $\eta\le(h/2)e^{-H_{\mathrm c}}$ this gives the explicit lower bound
+\begin{equation}
+ r^{\mathrm A}_W(h,\eta)-r_W(h)\ \ge\ \frac{\min\bigl\{\log2/(k_s+kB_\nu),\ \tfrac12\log(\Lambda/q_0)\bigr\}}{1+\log^2(h/(2\eta))}.\tag{2}
+\end{equation}
+\end{statement}
+\begin{proof}
+Write $Q^{\mathrm A}_{\mathrm{box}}(\eta)$, $P_{\mathrm{box}}$, $C_A$, $j(d,\mathcal H)$, $U_d^{\mathrm{tail}}$ as in \nref{ts-abel} (1), (3), and $\zeta=2\eta$; $\mathcal H\ge H_{\mathrm c}$ and $\zeta=2\eta\ge he^{-\mathcal H}$ hold by the choice of $\mathcal H$.
+\step{1}{1} Hold $\eta,\mathcal H$ fixed and send $d$ to infinity in the absolute, undivided estimate (3) of \nref{ts-abel}: $\limsup_d\bigl(Q^{\mathrm A}_{\mathrm{box}}(\eta)\bigr)^{1/d}\le\max\{\Lambda\,2^{-1/b_{\mathcal H}},\sqrt{q_0\Lambda}\}$.
+\pf The two terms of that estimate are $C_A\Lambda^{d-1}2^{-j(d,\mathcal H)}$ and $N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}}$. The $d$-th root of the first tends to $\Lambda2^{-1/b_{\mathcal H}}$, since $j(d,\mathcal H)/d\to1/b_{\mathcal H}$. In the second, $N^{1/d}\to1$, the $\limsup$ of the $d$-th root of $U_d^{\mathrm{tail}}$ is at most $q_0$ (the first term of $U_d^{\mathrm{tail}}$ is $2dMq_0^d/(1-q_0)$ and the Gaussian term is superexponentially small; this is the transcriber's reading, see the remark Reading), and the $d$-th root of the box plateau $P_{\mathrm{box}}$ tends to $\Lambda$, because \nref{q-rate} (4) gives the full-strip limit and \nref{q-confinement} (5) gives a superexponentially small absolute difference at $L=d^2$. The limsup of the $d$-th root of the sum is therefore at most the maximum of the two limits.
+\step{1}{2} The full Abel average and the box Abel average differ by at most $(4h/\eta)\sqrt U\,e^{-\beta d^2/2}$, which is superexponential in $d$ at fixed $\eta$.
+\step{2}{1} For any bounded instantaneous expected population $p$ and $\bar p(S)=S^{-1}\int_0^Sp(u)\,\mathrm du$, Fubini gives
+\[
+ \zeta\int_0^\infty e^{-\zeta u}p(u)\,\mathrm du=\zeta^2\int_0^\infty Se^{-\zeta S}\,\bar p(S)\,\mathrm dS .
+\]
+\pf Replace $\bar p(S)$ by its definition and integrate in $S$ first.
+\step{2}{2} Apply this to the box and to the full strip, and use \nref{q-confinement} (5) in the right-hand integral.
+\pf The dynamic estimate of \nref{q-confinement} (5) is an estimate on \emph{ordinary windows}: $\abs{\bar Q^{V_L}(O;T)-\bar Q(O;T)}\le4hS\sqrt Ue^{-\beta L/2}$. Since $\zeta^2\int_0^\infty S^2e^{-\zeta S}\,\mathrm dS=2/\zeta=1/\eta$, the Abel difference is at most $(4h/\eta)\sqrt Ue^{-\beta d^2/2}$ ($L=d^2$).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} (1).
+\pf The full Abel rate exists by \nref{q-abel} (b). By steps $\langle1\rangle1$ and $\langle1\rangle2$, $\limsup_dQ^{\mathrm A}_{W,d}(\eta)^{1/d}\le\max\{\Lambda2^{-1/b_{\mathcal H}},\sqrt{q_0\Lambda}\}$. Taking negative logarithms, $r^{\mathrm A}_W(h,\eta)\ge\min\{-\log\Lambda+\log2/b_{\mathcal H},\ \tfrac12(-\log q_0-\log\Lambda)\}$, and subtracting $r_W(h)=-\log\Lambda$ gives the minimum in (1). It is positive: $b_{\mathcal H}<\infty$ and $q_0<\Lambda/2$ (\nref{ts-transmission} (a)), so $\tfrac12\log(\Lambda/q_0)>\tfrac12\log2$. The rate limit is taken at each fixed $\eta$; the moving-height use of the uniform finite-box estimate in \nref{ts-abel} (b), (c) is separate.
+\step{1}{4} (2).
+\pf For $\eta\le(h/2)e^{-H_{\mathrm c}}$, $\mathcal H=\log(h/(2\eta))\ge H_{\mathrm c}\ge1$. By \nref{q-gap} (1) at $\mathcal H\ge1$, $j_{\mathcal H}\le B_\nu\mathcal H^2$, so $b_{\mathcal H}=k_s+kj_{\mathcal H}\le k_s+kB_\nu\mathcal H^2\le(k_s+kB_\nu)(1+\log^2(h/(2\eta)))$. Insert this in (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle3$ and $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW41 (verdict row 4, ``CORRECT AFTER REPAIR''; proof audit $\langle1\rangle6$, ``Replacement for \S3.6 step $\langle1\rangle2$'') replaces the report's second step. The report integrated the dynamic cut estimate of \nref{q-confinement} (5) directly against the exponential time law; the referee points out that (5) is an estimate on \emph{ordinary windows} and supplies the Fubini identity of step $\langle2\rangle1$ above, which converts the ordinary-window bound into the Abel bound with the printed constant $4h\sqrt Ue^{-\beta d^2/2}/\eta$. Steps $\langle1\rangle2$ and the explicit bound (2) are the referee's. The first step of the report (limsup of the $d$-th root) is unchanged.
+\end{remark}
+\begin{remark}
+\emph{Reading.} In step $\langle1\rangle1$ the sources (REPORT41 \S3.6 step 1, REVIEW41 $\langle1\rangle6$) state that the two terms are $C_A\Lambda^{d-1}2^{-J}$ and $N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}}$, that the $d$-th root of $P_{\mathrm{box}}$ tends to $\Lambda$, and that ``the limsup of the $d$-th root of the sum is therefore at most $\max\{\Lambda2^{-1/b_{\mathcal H}},\sqrt{q_0\Lambda}\}$''; they do not write the $d$-th root of $U_d^{\mathrm{tail}}$. That its $\limsup$ is at most $q_0$, and the factor $\sqrt{q_0}\sqrt\Lambda$ that follows, is the transcriber's reading of that sentence, from the displayed form (1) of \nref{ts-abel}. The reading does not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The inequality is at each fixed $\eta>0$ (a limit in $d$ at fixed $\eta$); it is not uniform in a moving $\eta$ and does not interchange the rate limit with the pointwise width limit. Strictness $r^{\mathrm A}_W(h,\eta)>r_W(h)$ at every $\eta>0$ already follows from the accepted results (REVIEW41, ``Novelty and remaining issue'': extend the concave function of \nref{q-abel} (c) to zero by \nref{q-rate} (11), unbounded by \nref{q-abel} (b), the secant argument and monotonicity); that argument gives a lower bound only linear in small $\eta$. What (1), (2) add is the explicit quantitative gap, of order at least $(1+\log^2(h/(2\eta)))^{-1}$ as $\eta\downarrow0$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script checks the cut constant $\zeta^2\int_0^\infty S^2e^{-\zeta S}\,\mathrm dS=1/\eta$ and the other constants of \nref{ts-abel}; they are identity checks, and do not test (1) or (2).
+\end{remark}

@@ -1,0 +1,68 @@
+\nodehead{ts-exterior}{Exterior-square identity and its obstruction at width two on physical marks}{accepted}{\nref{q-rate}, \nref{q-ladder}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies divided by $\sigma$}
+\provenance{REPORT41 \S3.7 (display (16)); summary item 5 (``REFUTED'')}{REVIEW41 verdict row 5 (``CORRECT AFTER REPAIR'': ``The quotient identity and the unrestricted-flag counterexample hold. The proof below also realises the obstruction with an actual eigenstate marked at two physical ports''), proof audit $\langle1\rangle7$ including ``Physical-port version of the counterexample'' (supplied by the referee), accepted statement 5}{referee's \texttt{theory/large\_t/review41\_scratch/check\_review41.py}: the passive-line projection bounds and the transversality at the terminal cuts in the deterministic ladder example, through $120$ interior columns (exact checks on a deterministic ladder; identities and bounds on one finite system); author's \texttt{check41.py}: none for this node}
+\begin{statement}
+Let $W=2$, $h>0$, energies in $\sigma$-units, $A_\perp=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, and for a column $v\in\R^2$ let $\mathsf T_E(v)$ be the real symplectic column matrix of \nref{q-rate} (the matrix of \texttt{q-confinement} (1)). Let $\varrho=(3+\sqrt5)/2$.
+\begin{enumerate}
+\item[(a)] (Identity.) For $g\in\mathrm{Sp}(4,\R)$, a unit generator $\mathbf f$ of the real passive line $\mathsf F=\R\mathbf f$ and a minimal unit representative $\mathsf e$ in $\mathsf F^\omega\cap\mathsf F^\perp$ of a unit vector of the quotient $\mathsf F^\omega/\mathsf F$,
+\begin{equation}
+ \norm{g^{[\mathsf F]}\mathsf e}=\frac{\norm{(\wedge^2g)(\mathbf f\wedge\mathsf e)}}{\norm{g\mathbf f}} ,\tag{1}
+\end{equation}
+where the left side is the norm in the quotient metric of $(g\mathsf F)^\omega/g\mathsf F$ of the image of $\mathsf e$, that is the norm of its minimal representative.
+\item[(b)] (Free input flag.) Let $E\in\R$, $n=6j$, $j\ge1$, and take on each of $n$ successive columns both potentials equal to $E+2h$ (\nref{q-ladder} (a)), $g=\mathsf T_E(v)^n$. Let $\mathbf f$ be the expanding antisymmetric unit eigenvector and $\mathsf e$ any symmetric unit pair. Then the numerator in (1) equals $\varrho^n$ and $\norm{g^{[\mathsf F]}\mathsf e}=1$, while all intermediate marked quotient norms are bounded above and below by the maximum norm of the six powers of the symmetric block and of its reciprocal. Hence a bounded marked quotient trajectory does not imply a polynomial bound on the unnormalized exterior-square norm of the product, even on arbitrarily long open ladders.
+\item[(c)] (Physical marked eigenstate.) Let $E\in\R$, $h>0$, $n=6j$, $j\ge1$, and take the open width-two rectangle with columns $0,\dots,n+1$ ($n$ interior columns), both potentials equal to $E+2h$ in every column, and the two marked sites $o=(0,1)$, $x=(n+1,1)$ in row $1$. Then $E$ is a simple eigenvalue with an eigenvector having both marked amplitudes nonzero; its actual passive input line (the passive generator of the marked flag at the port) transported through the $n$ interior columns has unit-input quotient norms, along the $n$ interior columns, in $[1/\sqrt2,\sqrt{6/5}]$, with terminal quotient norm at least one; the right passive generator has a nonzero symplectic pairing with the transported left line (so the physical join exists at this mark); and the unnormalized exterior-square numerator $\norm{(\wedge^2g)(\mathbf f\wedge\mathsf e)}$ at the last cut is at least
+\[
+ \frac{\varrho^{\,n+1}}{\sqrt{12(1+\varrho^{-2})}} .
+\]
+For each fixed length $n$, for the continued marked level (simple, with its passive line and quotient projections depending continuously on the potentials) the relaxed bounds ``quotient norms in $[1/2,2]$ and exterior-square numerator at least half of the displayed bound'' hold on a nonempty open set of potentials, hence with positive Gaussian probability. Thus bounded physical quotient trajectories do not imply any polynomial upper bound in the length on the unnormalized exterior-square norm.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a).
+\pf A symplectic $g$ maps $\mathsf F^\omega$ onto $(g\mathsf F)^\omega$. Subtracting from $g\mathsf e$ its orthogonal projection on $g\mathbf f$ gives the minimal representative of its quotient class. Its norm times $\norm{g\mathbf f}$ is the parallelogram area $\norm{g\mathbf f\wedge g\mathsf e}=\norm{(\wedge^2g)(\mathbf f\wedge\mathsf e)}$, proving (1).
+\step{1}{2} The passive line moves with the columns.
+\pf When the two potentials of a column are independent there is no fixed symmetric and antisymmetric decomposition: in the sum/difference basis the transverse potential has the off-diagonal entry $(v_{i1}-v_{i2})/2$, nonzero almost surely.
+\step{1}{3} (b).
+\step{2}{1} Splitting.
+\pf In the equal-row word $v_{i1}=v_{i2}=E+2h$ of \nref{q-ladder} (a), $\mathsf T_E(v)$ is block diagonal in the symmetric and antisymmetric channels with the real blocks $\mathsf T_+=\begin{psmallmatrix}1&-1\\1&0\end{psmallmatrix}$ and $\mathsf T_-=\begin{psmallmatrix}3&-1\\1&0\end{psmallmatrix}$. The vectors $\mathbf f$ (expanding antisymmetric) and $\mathsf e$ (symmetric) belong to orthogonal symplectic channels.
+\step{2}{2} Powers.
+\pf For $n=6j$ the symmetric block is the identity ($\mathsf T_+^6=I$), while the antisymmetric block maps $\mathbf f$ to $\varrho^n\mathbf f$ ($\varrho=(3+\sqrt5)/2$, \nref{q-ladder} (a)). Hence at $n=6j$ the numerator of (1) is $\varrho^n$ and $\norm{g^{[\mathsf F]}\mathsf e}=\varrho^n\cdot1/\varrho^n=1$.
+\step{2}{3} Intermediate norms.
+\pf All intermediate marked quotient norms are bounded above and below by the maximum norm of the six powers of the symmetric matrix and of its reciprocal.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$. This refutes the proposed implication for raw minor norms of the product. It gives no obstruction to the normalized, word-averaged test of \texttt{ts-contraction} (3).
+\step{1}{4} (c): the marked eigenstate.
+\pf In the transverse coordinate write $s_+=(1,1)/\sqrt2$, $s_-=(1,-1)/\sqrt2$. In the two channels the real column matrices at energy $E$ are $\mathsf T_+$ and $\mathsf T_-$ (renamed from the report's $A_\pm$). There is a symmetric eigenstate at $E$ with unnormalized pair $y_0=(s_+,s_+)$ and ghost amplitude zero at column $-1$. After propagation through the $n$ interior columns the pair is again $(s_+,s_+)$ (since $\mathsf T_+^{6j}=I$), so the last open equation holds with zero ghost at $n+2$. Both marked amplitudes are nonzero. In the symmetric channel the simple longitudinal eigenvalues are $E+h-2h\cos(\pi k/(n+3))$, $1\le k\le n+2$; the antisymmetric eigenvalues are $E+3h-2h\cos(\pi k/(n+3))>E$, so the marked eigenvalue is simple.
+\step{1}{5} (c): the quotient trajectory.
+\step{2}{1} The initial passive generator.
+\pf By the chart of \nref{q-rate}, proof step $\langle1\rangle2$, the actual initial passive generator is $\mathbf f_0=((2I-A_\perp)e_2,e_2)$ of norm $\sqrt6$, with $e_2=(0,1)$. In the two-channel pair coordinates it is $((1,1),-(3,1))/\sqrt2$, and the eigenstate pair is $((1,1),0)$.
+\step{2}{2} The projected marked pair.
+\pf At step $i\in[0,n]$ let $w_i^+=\mathsf T_+^i(1,1)^t$, $w_i^-=\mathsf T_-^i(3,1)^t$. The symplectic orthogonality of the marked pair to the passive line follows at step zero from these coordinates and is preserved by transfer. Its Euclidean quotient-projection norm is
+\[
+ \frac{\norm{w_i^+}\,\norm{w_i^-}}{\sqrt{\norm{w_i^+}^2+\norm{w_i^-}^2}} .
+\]
+\step{2}{3} Bounds.
+\pf The six values of $w_i^+$ cycle with norms in $[1,\sqrt2]$, and the two positive coordinates of $w_i^-$ are nondecreasing by the recurrence $(a,b)\mapsto(3a-b,a)$ on $a>b>0$; in particular $\norm{w_i^-}\ge\sqrt{10}$. The initial projection has norm $\sqrt{5/3}$. After input unit normalization the quotient trajectory lies in $[1/\sqrt2,\sqrt{6/5}]$, with terminal quotient norm at least one because $w_n^+=w_0^+$.
+\step{2}{4} The physical join exists.
+\pf The right passive generator has two-channel coordinates $((1,1),-(1,3))/\sqrt2$. Its symplectic pairing with the transported left line is nonzero: if $w_n^-=(a,b)^t$, the antisymmetric contribution is proportional to $3a-b>0$ and the symmetric contribution is zero.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{6} (c): the exterior-square numerator.
+\pf The covector $(1,-1/\varrho)$ on the antisymmetric channel is a left eigenvector of $\mathsf T_-$ for $\varrho$ and evaluates to $\varrho$ on $(3,1)^t$. Thus $\norm{g(\mathbf f_0/\sqrt6)}\ge\varrho^{n+1}/\sqrt{12(1+\varrho^{-2})}$. By (1) the unnormalized exterior-square numerator is at least this large (the quotient norm at the last cut being at least one, step $\langle1\rangle5$). This is exponential growth along a bounded quotient trajectory of an actual two-port mark.
+\step{1}{7} (c): positive probability.
+\pf Simplicity (step $\langle1\rangle4$) and the nonzero join (step $\langle1\rangle5$) ensure continuity of the marked eigenvalue, the passive line and the quotient projections near the displayed potentials. For each fixed length, slightly relaxing the bounds for the continued simple mark, for example to quotient norms in $[1/2,2]$ and half the exterior-square lower bound, gives an open Gaussian positive-probability neighbourhood. The two physical ports can therefore be used in the obstruction.
+\qedstep{1}
+\pf Step $\langle1\rangle1$ gives (a), steps $\langle1\rangle3$ (with $\langle1\rangle2$) give (b), and steps $\langle1\rangle4$ to $\langle1\rangle7$ give (c).
+\end{proof}
+\begin{remark}
+\emph{Repair.} REVIEW41 (verdict row 5, ``CORRECT AFTER REPAIR''; proof audit $\langle1\rangle7$) found that the report's example uses a free input flag, which is not the flag of an open port. The referee supplied the construction of part (c) (steps $\langle1\rangle4$ to $\langle1\rangle7$ above) with an actual eigenstate marked at two physical ports; the node follows the referee's version, which is the final wording of accepted statement 5. Part (b), the report's own example, is kept as the unrestricted-flag version.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes the quotient norm $\norm{g^{[F]}e}$ without defining it; the transcriber reads it, as the proof of (1) does, as the norm of the minimal representative in $(g\mathsf F)^\omega\cap(g\mathsf F)^\perp$. (ii) In (c), ``terminal quotient norm at least one'' and ``numerator at least'' are those of the referee; the transcriber uses the former to pass from $\norm{g(\mathbf f_0/\sqrt6)}$ to the numerator of (1) in step $\langle1\rangle6$, which the referee states without writing the step. (iii) ``The quotient trajectory lies in $[1/\sqrt2,\sqrt{6/5}]$'' is the referee's statement; the transcriber has not recomputed the interval. (iv) The two-channel pair coordinates and the identification of the transfer with $\mathsf T_\pm$ are those of \nref{q-ladder} (a). None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} This is an obstruction to one proposed route: a polynomial bound on the unnormalized exterior-square norm from a bounded marked quotient trajectory. It does not obstruct the normalized, word-averaged test of \nref{ts-contraction}, which is what \nref{ts-abel} uses. The example is a fixed finite length, at width two; the probability asserted in (c) is positive at each fixed length and is not estimated. REVIEW41 notes that the example strengthens the full-product obstruction of \nref{q-ladder} (a) to this exterior-square numerator, including on physical port flags.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script verifies, on a deterministic ladder through $120$ interior columns, the passive-line projection bounds and the transversality at the terminal cuts. These are exact checks on one finite system; the example is itself a check of a formula, not evidence about the lattice.
+\end{remark}

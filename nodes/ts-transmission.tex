@@ -1,0 +1,76 @@
+\nodehead{ts-transmission}{Mean transmission of a fresh block and a deterministic clipped product bound}{accepted}{\nref{q-rate}, \nref{s-energy}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and heights $\zeta$ divided by $\sigma$}
+\provenance{REPORT41 \S2 (display (2)), \S3.1 (mean transmission), \S3.2 (display (4), identity (5)); summary item 3}{REVIEW41 verdict rows 3 (``CORRECT'': ``The first-moment estimate is uniform over the closed upper half-plane. The clipped product holds in every finite open strip with the indicated column separation''), proof audit $\langle1\rangle1$ and $\langle1\rangle2$, accepted statement 3}{author's exact script \texttt{theory/large\_t/scratch41/check41.py}: the two successive geometric cut identities and the signed contact-removal factors on two interior intervals of a rational $2\times14$ ladder, and the characteristic-polynomial identity for the two real transmission singular values (exact arithmetic); the referee's independent \texttt{theory/large\_t/review41\_scratch/check\_review41.py}: exact rational complex solve on a width-two rectangle. Identity and constant checks on finite systems, no sampled quantity; the distance claims use the analytic estimates}
+\begin{statement}
+Let $W\ge2$ be an integer, $h>0$, $\widetilde H=\diag(v)-hA$ on the open strip $\Z\times\{1,\dots,W\}$ with independent standard Gaussian potentials, energies in $\sigma$-units. Use $K_0$, $\Lambda$, $R_s$ of \nref{q-rate} (b), (c), $D_0=4+W/h$, and put
+\begin{equation*}
+ s=\tfrac34,\quad K_t=\tfrac{24}{25}(K_0-5)^s,\quad q_0=\frac{4h^s}{K_t},\quad
+ C_T=2WR_s+\frac{W^2(2h)^s}{\Lambda K_t(1-q_0)} .\tag{1}
+\end{equation*}
+($24/25=.96$.) For an interval $\mathcal I=[a,b]$ of columns, $a\le b$, let $\widetilde H_{\mathcal I}$ be the restriction of $\widetilde H$ to the columns $a,\dots,b$ and $\mathbf P_a,\mathbf P_b$ the projections on the two end columns; for $\Im z\ge0$ let $\mathbf G^{\mathrm{LR}}(z)=\bigl(\widetilde H_{\mathcal I}-z-\ii h(\mathbf P_a+\mathbf P_b)\bigr)^{-1}$ be the inverse with the ideal contact $-\ii hI_W$ added on each end column (twice, that is $-2\ii hI_W$, if $a=b$), and $\mathbf G^{\mathrm{LR}}_{ba}$ its $W\times W$ block from column $a$ to column $b$. The \emph{forward transmission matrix} $\mathsf t_{\mathcal I}(z)$ of $\mathcal I$ (the ideal contacts of \nref{q-rate}, proof step $\langle1\rangle13$) satisfies $\norm{\mathsf t_{\mathcal I}(z)}=2h\norm{\mathbf G^{\mathrm{LR}}_{ba}(z)}$.
+\begin{enumerate}
+\item[(a)] (Mean transmission of a fresh block.) $q_0<\Lambda/2$, and for every $m\ge1$, every interval $\mathcal I$ of $m$ consecutive columns carrying independent standard Gaussian potentials, and every $z$ with $\Im z\ge0$,
+\begin{equation*}
+ \E\norm{\mathsf t_{\mathcal I}(z)}\ \le\ C_T\Lambda^m .
+\end{equation*}
+\item[(b)] (Deterministic clipped product.) Let a finite open strip with arbitrary \emph{real} potentials be given, $G=(\widetilde H-z)^{-1}$ its resolvent, $o$ a site of column $0$ and $x$ a site of column $n\ge1$. Let $\mathcal I_1=[a_1,b_1],\dots,\mathcal I_r=[a_r,b_r]$ be intervals of columns with $0<a_1\le b_1$, $b_i+1<a_{i+1}$ (at least one unused column between neighbours) and $b_r<n$. For every real $E$ and every $\zeta>0$, with $z=E+\ii\zeta$,
+\begin{equation}
+ \zeta\,\abs{G_{xo}(z)}\ \le\ \prod_{i=1}^r\varkappa_{\mathcal I_i}(E,\zeta),\qquad
+ \varkappa_{\mathcal I}(E,\zeta)=\min\Bigl(1,\ \frac h{2\zeta}\Bigl(1+\frac h\zeta\Bigr)^2\norm{\mathsf t_{\mathcal I}(E+\ii\zeta)}\Bigr),\tag{2}
+\end{equation}
+where $\mathsf t_{\mathcal I}$ is computed from the potentials inside $\mathcal I$ alone. The bound does not depend on the potentials outside the intervals nor on the length of the strip, and the choice of the intervals involves no union bound.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} $q_0<\Lambda/2$.
+\pf By the definition of $K_0$ in \nref{q-rate} (b), $(K_0-5)^{3/4}>8h^{3/4}D_0/.96$, so $K_t>8h^sD_0$ and $q_0<1/(2D_0)\le\Lambda/2$, since $\Lambda\ge1/D_0$ by \nref{q-rate} (b).
+\step{1}{2} Real band: for $\abs E\le K_0$ and $z=E$, $\E\norm{\mathsf t_{\mathcal I}(E)}\le2WR_s\Lambda^m$.
+\step{2}{1} Let $g$ be the real transfer product of the $m$ columns at the energy $E$, with expanding singular values $e^{x_1}\ge\dots\ge e^{x_W}\ge1$. Its largest transmission singular value is $1/\cosh x_W\le2e^{-x_W}$.
+\pf This is \nref{q-rate}, proof step $\langle1\rangle13$ (real contact transmission; the real transfer decomposes as $\mathcal K_1\diag(e^{x_i},e^{-x_i})\mathcal K_2$). The statement holds also when the spectator channels expand exponentially, since only $x_W$ enters.
+\step{2}{2} Let $\mathsf B_{\mathrm{inv}}(g)$ be the mean inverse quotient stretch of $g$ over invariant flags. Then $\mathsf B_{\mathrm{inv}}(g)\ge e^{-x_W}/W$.
+\pf The flag first chooses a Lagrangian $L$, then a uniform normal $e$ to a hyperplane of $L$. The inverse stretch is $\norm{(g|_L)^{-*}e}$ in orthonormal frames, by the volume formula of \nref{q-rate}, proof step $\langle1\rangle14$. The least stretch of $g$ on any such $L$ is at most $e^{x_W}$ by the singular-value min--max principle. Projecting on the least-stretch input direction gives $\mathsf B_{\mathrm{inv}}(g)\ge e^{-x_W}/W$, since the mean absolute coordinate of a uniform unit vector is at least the mean squared coordinate $1/W$.
+\step{2}{3} $\E\,\mathsf B_{\mathrm{inv}}(g)=\int\mathcal V_E^m1\,\mathrm d\omega\le R_s\lambda(E)^m$.
+\pf By the positive eigenfunction $e_E$ of \nref{q-rate} (b), (c) ($1\le e_E/\min e_E$ and $\max e_E/\min e_E\le R_s$).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give $\E\norm{\mathsf t_{\mathcal I}(E)}\le2\E e^{-x_W}\le2W\E\,\mathsf B_{\mathrm{inv}}(g)\le2WR_s\lambda(E)^m\le2WR_s\Lambda^m$, the first summand of $C_T$.
+\step{1}{3} Outside the band: for $\abs E\ge K_0$, $\E\norm{\mathsf t_{\mathcal I}(E)}\le W^2(2h)^s\Lambda^m/[\Lambda K_t(1-q_0)]$.
+\step{2}{1} Work at height $y>0$, $z=E+\ii y$, with the contacts $-\ii hI$ on the end columns, counted twice for one column. Fix a source site $j$ and put $\Phi_i=\E\abs{\mathbf G^{\mathrm{LR}}_{ij}}^s$. Then $K_t\Phi_i\le\one_{i=j}+h^s\sum_{l\sim i}\Phi_l$.
+\pf The scalar Schur formula in $v_i$ writes the row entry as a numerator independent of $v_i$ divided by $v_i-\xi$ (if the numerator vanishes the inequality holds with zero on the left). By \nref{s-energy} (b) the conditional law tilted by that power puts mass at least $1-20e^{-25/4}>24/25$ on $\abs{v_i}\le5$. On this event the modulus of the row diagonal $v_i-E-\ii(y+\text{contact strength})$ is at least $\abs E-5\ge K_0-5$. The row equation and subadditivity of $t\mapsto t^s$ at $s=3/4$ give the inequality.
+\step{2}{2} $\Phi_i\le q_0^{m-1}/[K_t(1-q_0)]$ for the end column.
+\pf Iterate the positive inequality of step $\langle2\rangle1$ (at most four neighbours, $q_0=4h^s/K_t$). All loaded inverse norms are at most $1/y$ by the imaginary part of their quadratic forms, so the remainder after $p$ steps is at most $q_0^py^{-s}$, and the walk from the first to the last column needs at least $m-1$ steps.
+\step{2}{3} Height zero.
+\pf The real contacted inverse exists: a null vector has zero end amplitudes by taking imaginary parts and then vanishes by the column equations. Fatou gives the same bound at height zero, letting $y\downarrow0$ at fixed $m,E$.
+\step{2}{4} Conclusion.
+\pf The real contact matrix is contractive (\nref{q-rate}, proof step $\langle1\rangle13$), so every entry of $\mathsf t_{\mathcal I}$ has modulus at most one. Bound its norm by the sum of its entrywise $s$-powers, $W^2$ entries each of expectation at most $(2h)^s\Phi$, and use $q_0^{m-1}\le\Lambda^{m-1}=\Lambda^m/\Lambda$ (step $\langle1\rangle1$). This gives the second summand of $C_T$, including $m=1$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{4} For every real $E$: $\E\norm{\mathsf t_{\mathcal I}(E)}\le C_T\Lambda^m$.
+\pf Steps $\langle1\rangle2$ and $\langle1\rangle3$; $C_T$ is the sum of the two summands.
+\step{1}{5} (a) for $\Im z\ge0$.
+\pf For each sample the matrix $2h\mathbf G^{\mathrm{LR}}_{ba}(z)$ is a bounded rational analytic matrix on the upper half-plane, continuous on the real line (the contacted inverse exists at real $z$ by step $\langle1\rangle3$) and vanishing at infinity; its phase convention has no effect on its norm. Each entry equals the Poisson extension of its real-axis boundary values: writing the kernel as $[(t-z)^{-1}-(t-\bar z)^{-1}]/(2\pi\ii)$ and closing the contour above gives precisely the value at $z$. The triangle inequality, positivity of the Poisson kernel (of integral one) and Tonelli give a Poisson average of the \emph{unweighted} real-energy expected norms, which step $\langle1\rangle4$ bounds by $C_T\Lambda^m$ at every real energy. In particular this extension uses the global maximum $\Lambda$, even when the real mark is at another energy; no continuity modulus in $E$ is needed. With step $\langle1\rangle1$ this proves (a).
+\step{1}{6} The cut identities. For $\mathcal I=[a,b]$, $0<a\le b<n$, write $\mathbf G^{\mathcal I}$ for the bare isolated interval and $\mathbf G^{\ge a}$ for the box to the right of the cut just before $a$. For any target column $y>b$, in whole-column coordinates,
+\begin{equation}
+ G_{yo}=h\mathbf G^{\ge a}_{ya}G_{a-1,o}=h^2\mathbf G^{\ge a}_{y,b+1}\mathbf G^{\mathcal I}_{ba}G_{a-1,o}.\tag{3}
+\end{equation}
+\pf The two resolvent identities at the cuts. The first formula has the decoupled inverse on its left; the second uses the decoupled inverse on its right inside $\mathbf G^{\ge a}$. Only one longitudinal coupling $-hI$ crosses each cut. The first factor $\mathbf G^{\ge a}_{y,b+1}$ in the last product has norm at most $1/\zeta$.
+\step{1}{7} Removal of the contacts. With $\mathbf G^{\mathrm L},\mathbf G^{\mathrm{LR}}$ the isolated inverse after adding the left contact and then both contacts,
+\[
+ \mathbf G^{\mathcal I}_{ba}=(I-\ii h\mathbf G^{\mathrm L}_{bb})\mathbf G^{\mathrm{LR}}_{ba}(I-\ii h\mathbf G^{\mathcal I}_{aa}).
+\]
+\pf Twice the rank-$W$ resolvent identity; the left load $-\ii h\mathbf P_a$ gives $\mathbf G^{\mathcal I}_{ba}=\mathbf G^{\mathrm L}_{ba}(I-\ii h\mathbf G^{\mathcal I}_{aa})$ and the right load $-\ii h\mathbf P_b$ gives $\mathbf G^{\mathrm L}_{ba}=(I-\ii h\mathbf G^{\mathrm L}_{bb})\mathbf G^{\mathrm{LR}}_{ba}$ (both hold also for $a=b$). Each exterior factor costs at most $1+h/\zeta$, since the loaded inverses remain dissipative.
+\step{1}{8} One interval: $\zeta\norm{G_{yo}}\le\varkappa_{\mathcal I}(E,\zeta)\,\zeta\norm{G_{a-1,o}}$ whenever the multiplier in $\varkappa_{\mathcal I}$ is below one.
+\pf By (3) and step $\langle1\rangle7$, with $\norm{\mathbf G^{\mathrm{LR}}_{ba}}=\norm{\mathsf t_{\mathcal I}}/(2h)$: $\zeta\norm{G_{yo}}\le\zeta h^2\zeta^{-1}(1+h/\zeta)^2\frac{\norm{\mathsf t_{\mathcal I}}}{2h}\norm{G_{a-1,o}}=\frac h{2\zeta}(1+h/\zeta)^2\norm{\mathsf t_{\mathcal I}}\,\zeta\norm{G_{a-1,o}}$.
+\step{1}{9} (b).
+\pf Apply step $\langle1\rangle8$ at precisely those intervals whose multiplier is below one, from right to left (decreasing column order). At the next cut the new target column is $a-1$, which is strictly beyond the next interval because at least one column is unused between neighbours. For the intervals with multiplier at least one the factor $\varkappa=1$ costs nothing. The final untested column entry has norm at most $1/\zeta$. Compression to the chosen port rows gives (2). The selection of the intervals is deterministic given their matrices and introduces no union bound; it holds simultaneously for every permitted family of intervals and every real exterior sample.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle5$ give (a); step $\langle1\rangle9$ gives (b).
+\end{proof}
+\begin{remark}
+\emph{Reading.} The sources write ``the two ideal contacts of \texttt{q-rate}, proof step 13'' and ``$\norm{t_I}=2h\norm{R^{LR}_{ba}(z)}$''. The transcriber reads the ideal contact as the term $-\ii hI_W$ added to the diagonal blocks of the two end columns of $\widetilde H_{\mathcal I}-z$ (as in \nref{q-rate}, proof step $\langle1\rangle13$: ``the slab inverse with $-\ii hI$ added on each end (twice if the ends coincide)''), and takes $\norm{\mathsf t_{\mathcal I}(z)}=2h\norm{\mathbf G^{\mathrm{LR}}_{ba}(z)}$ as the definition of the norm of the transmission matrix at complex $z$. The reading does not strengthen the statement. In (b) ``real open strip'' is the transcriber's reading of ``any finite open strip'' with real potentials; the sources use only that the potentials are real (so that every loaded inverse has norm at most $1/\zeta$).
+\end{remark}
+\begin{remark}
+\emph{Scope.} Part (a) is an expectation over the Gaussian potentials of the fresh block alone and holds for all $z$ in the closed upper half-plane, with $\Lambda$ the global band maximum even where the mark is at another energy; $C_T$ depends on $W$ and $h$. Part (b) is deterministic and says nothing about the probability that $\varkappa_{\mathcal I}<1$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee verified $1-20e^{-25/4}>24/25$ by truncating the exponential series at degree $12$ ($e^{25/4}>500$). The author's script checks the identities of steps $\langle1\rangle6$ and $\langle1\rangle7$ and the identity $4/(e^{2x}+e^{-2x}+2)=1/\cosh^2x$ for the singular values of $\mathsf t$ in exact arithmetic on a rational $2\times14$ ladder (finite identities); they do not test the inequalities of (a).
+\end{remark}

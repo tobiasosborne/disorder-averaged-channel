@@ -1,0 +1,55 @@
+\nodehead{ts-contraction}{Contraction of the real transfer tested jointly with the transmission of the same columns}{accepted}{\nref{ts-transmission}, \nref{q-rate}, \nref{q-gap}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies and $\zeta$ divided by $\sigma$}
+\provenance{REPORT41 \S2 (display (3)), \S3.3 (displays (6), (7)); summary item 4 (first half)}{REVIEW41 verdict row 4 (``CORRECT AFTER REPAIR'': ``The block estimate holds with its printed constants. The rate proof below gives the ordinary-to-Abel cut calculation at the claimed constant''; the repair concerns the rate, see \texttt{ts-gap}), proof audit $\langle1\rangle3$, first half of accepted statement 4}{author's script \texttt{theory/large\_t/scratch41/check41.py}: the Fourier coefficient $32/\sqrt{2^{16}}=1/8$ reproduced independently; referee's \texttt{theory/large\_t/review41\_scratch/check\_review41.py}: the angular Jacobian and inverse-map relation in a singular-vector basis, the Fourier majorant constants (identity and constant checks, no sampled quantity)}
+\begin{statement}
+Let $W\ge2$ be an integer, $h>0$, energies in $\sigma$-units, and use $K_0$, $\Lambda$, $B_s$, $R_s$, $D_{\mathrm c}$, $k$, $k_s$, the real transfer $\mathcal V_E$ (\nref{q-rate} (3)) with its positive eigenfunction $e_E$ and eigenvalue $\lambda(E)\le\Lambda$ (\nref{q-rate} (b), (c)), the constants $a_0,v_\nu,B_\nu$ of \nref{q-gap} (1), and $C_T$, $\varkappa_{\mathcal I}$ of \nref{ts-transmission}. For $\mathcal H\ge1$ put
+\begin{equation}
+ \begin{gathered}
+ j_{\mathcal H}=\Bigl\lceil\frac{2^{16}\pi(1+\mathcal H)^2}{a_0v_\nu}\Bigr\rceil,\quad
+ m_{\mathcal H}=kj_{\mathcal H},\quad b_{\mathcal H}=k_s+m_{\mathcal H},\\
+ H_{\mathrm c}=\max\bigl\{1,\log(16B_sR_sD_{\mathrm c}^{k_s}C_T)\bigr\}.
+ \end{gathered}\tag{1}
+\end{equation}
+Let $\abs E\le K_0$, $\mathcal H\ge H_{\mathrm c}$ and $\zeta\ge he^{-\mathcal H}$. Consider $b_{\mathcal H}$ consecutive fresh columns with independent standard Gaussian potentials, with transfer matrices $\mathsf T_E(v_1),\dots,\mathsf T_E(v_{b_{\mathcal H}})$. Leave the first $k_s$ columns free, and let $\mathcal I$ be the interval formed by the following $m_{\mathcal H}$ columns. Let $\mathsf K_{\mathrm{blk}}$ be the nonnegative block kernel which acts on a nonnegative field $\mathsf H$ on the flags $\mathrm{Fl}_W$ as the $b_{\mathcal H}$-fold composition of the kernel $\mathcal V_E$ of \nref{q-rate} (3), the real path integrand being multiplied by $\varkappa_{\mathcal I}(E,\zeta)$ computed from the potentials of the same $m_{\mathcal H}$ columns. Then, at every input flag,
+\begin{equation}
+ \mathsf K_{\mathrm{blk}}\,e_E\ \le\ \tfrac12\,\Lambda^{b_{\mathcal H}}\,e_E .\tag{2}
+\end{equation}
+\end{statement}
+\begin{proof}
+Write $\Sigma_{\mathcal I}$ for the logarithm of the stretch $\norm{be_\theta}$ of the area-preserving quotient map $b$ of the $m_{\mathcal H}$ tested columns at the angle $\theta$ of the incoming flag, as in \nref{q-gap}, proof steps $\langle1\rangle1$--$\langle1\rangle2$.
+\step{1}{1} On the event $\abs{\Sigma_{\mathcal I}}\le4\mathcal H$ the part of $\mathsf K_{\mathrm{blk}}e_E$ with $\varkappa_{\mathcal I}$ replaced by its bound $1$ is at most $\tfrac18\Lambda^{b_{\mathcal H}}e_E$, uniformly in the initial flag.
+\pf Dropping $\varkappa_{\mathcal I}\le1$, the kernel of the $m_{\mathcal H}$ tested columns evaluated at $e_E$ is at most $\lambda(E)^{m_{\mathcal H}}e_E/8$. Indeed the \emph{endpoint} Fourier estimate of \nref{q-gap}, proof step $\langle1\rangle2$, majorizes the indicator of $\abs{\Sigma_{\mathcal I}}\le4\mathcal H$ by $4\sinc^2(\Sigma_{\mathcal I}/(8\mathcal H))$; the triangular Fourier density of the squared sinc has maximum $4\mathcal H$ and support $[-1/(4\mathcal H),1/(4\mathcal H)]$. Its precise multiplier bound after division by the ground-state kernel normalization is
+\[
+ \lambda(E)^{m_{\mathcal H}}\,16\mathcal H\int_{\R}e^{-j_{\mathcal H}a_0v_\nu t^2/4}\,\mathrm dt
+ =\lambda(E)^{m_{\mathcal H}}\,32\mathcal H\sqrt{\frac{\pi}{j_{\mathcal H}a_0v_\nu}}\ \le\ \tfrac18\lambda(E)^{m_{\mathcal H}},
+\]
+since $a_0v_\nu>0$ and $j_{\mathcal H}$ is as in (1). Only the endpoint displacement is used. Applying $\mathcal V_E^{k_s}$ to the free columns contributes $\lambda(E)^{k_s}$. Finally $\lambda(E)\le\Lambda$.
+\step{1}{2} On the complementary event $\abs{\Sigma_{\mathcal I}}>4\mathcal H$, for each fixed tested word and each initial passive plane,
+\begin{equation}
+ \int_{\abs\Sigma>4\mathcal H}e^{-\Sigma}\,\mathrm d\theta/\pi
+ =2\int_{\Sigma>4\mathcal H}e^{-\Sigma}\,\mathrm d\theta/\pi\ \le\ 2e^{-4\mathcal H}.\tag{3}
+\end{equation}
+\step{2}{1} Smooth the input before drawing the tested columns.
+\pf By \nref{q-rate} (7), the prefix $\mathcal V_E^{k_s}$ applied to a nonnegative function is bounded by $B_s$ times its invariant-flag integral $\int\cdot\,\mathrm d\omega$. The tested word is fresh and independent of the prefix. Bound the outgoing eigenfunction by its maximum $\max e_E$. For each fixed tested word and each initial passive plane the input line is then uniform.
+\step{2}{2} The law of $\Sigma$.
+\pf Let $b$ be the two-dimensional quotient product, of determinant one in orthonormal frames, $\Sigma=\log\norm{be_\theta}$ and $\phi=b\cdot\theta$. The outgoing angle has Jacobian $e^{-2\Sigma}$; the inverse product has log stretch $-\Sigma$ at $\phi$, and $e^{-\Sigma}\mathrm d\theta=e^{\Sigma}\mathrm d\phi$. The singular values of $b$ and of $b^{-1}$ are the same unordered pair, so the push-forward of the finite measure $e^{-\Sigma}\mathrm d\theta/\pi$ by $\Sigma$ is symmetric. Hence both tails cost at most $2e^{-4\mathcal H}$, which is (3).
+\step{2}{3} The test is held fixed.
+\pf The multiplier $\varkappa_{\mathcal I}(E,\zeta)$ depends on the word and the deterministic complex energy $E+\ii\zeta$ alone, so it can be held fixed in this angular integral, even though its correlation with the real product can be arbitrary. The averaging order is essential: $\varkappa_{\mathcal I}$ and the real product are functions of the same word throughout.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} On the event $\abs{\Sigma_{\mathcal I}}>4\mathcal H$ the part of $\mathsf K_{\mathrm{blk}}e_E$ is at most $4B_sR_sD_{\mathrm c}^{k_s}C_Te^{-\mathcal H}\,\Lambda^{b_{\mathcal H}}e_E\le\tfrac14\Lambda^{b_{\mathcal H}}e_E$.
+\pf For $h/\zeta\le e^{\mathcal H}$ (the hypothesis $\zeta\ge he^{-\mathcal H}$), \nref{ts-transmission} (2) gives $\varkappa_{\mathcal I}\le2e^{3\mathcal H}\norm{\mathsf t_{\mathcal I}}$ (see the remark Reading, item (iii)). After the angular integration (3) of step $\langle1\rangle2$ use the unweighted expectation of the word from \nref{ts-transmission} (a), $\E\norm{\mathsf t_{\mathcal I}(E+\ii\zeta)}\le C_T\Lambda^{m_{\mathcal H}}$, and divide by $\Lambda^{k_s+m_{\mathcal H}}e_E$: with $\max e_E/\min e_E\le R_s$ and $\Lambda^{-k_s}\le D_{\mathrm c}^{k_s}$ (since $\Lambda\ge D_{\mathrm c}^{-1}$), the large-displacement part divided by $\Lambda^{b_{\mathcal H}}e_E$ is at most $B_sR_sD_{\mathrm c}^{k_s}\cdot2e^{3\mathcal H}C_T\cdot2e^{-4\mathcal H}=4B_sR_sD_{\mathrm c}^{k_s}C_Te^{-\mathcal H}$. This is at most $1/4$ since $\mathcal H\ge H_{\mathrm c}$.
+\step{1}{4} (2).
+\pf The two parts of steps $\langle1\rangle1$ and $\langle1\rangle3$ sum, in the normalization $\Lambda^{b_{\mathcal H}}e_E$, to at most $1/8+1/4=3/8\le1/2$. In particular there is no replacement of the true width-dependent quantity by a frozen current in this argument.
+\qedstep{1}
+\pf Step $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The sources say ``leave the first $k_s$ free; in the following $m_{\mathcal H}$ columns multiply the real path integrand by $L_I(E,\zeta)$'' and call the result ``this nonnegative block kernel''. The transcriber reads the block kernel as the $b_{\mathcal H}$-fold composition of the kernel $\mathcal V_E$ of \nref{q-rate} (3) in which the weight $\varkappa_{\mathcal I}$ multiplies the integrand, the first $k_s$ columns in the order of propagation from the input flag being the free ones; this is how steps $\langle1\rangle1$ and $\langle2\rangle1$ use it (the free prefix smooths the input flag of the tested columns, and $\mathcal V_E^{k_s}e_E=\lambda(E)^{k_s}e_E$). (ii) The tested columns $\mathcal I$ lie strictly inside the interval of fresh columns, which is what \nref{ts-transmission} (b) requires; consecutive blocks are separated by the $k_s\ge1$ free columns. (iii) Step $\langle1\rangle3$ writes $\varkappa_{\mathcal I}\le2e^{3\mathcal H}\norm{\mathsf t_{\mathcal I}}$; the sources state it as ``(4) gives $L_I\le2e^{3H}\norm{t_I}$'' for $h/\zeta\le e^{\mathcal H}$ and the transcriber has not recomputed the constant $2e^{3\mathcal H}$. The inequality is used exactly as the sources state it. (iv) $\Sigma_{\mathcal I}$ is the quantity $S=\log\norm{be_\theta}$ of the report's proof, where $b$ is the quotient product of the tested word. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The estimate is uniform over $\abs E\le K_0$, over all initial flags and over all $\zeta\ge he^{-\mathcal H}$; it is a bound on a positive kernel acting on the eigenfunction, not a bound on the physical resolvent. The constants depend on $W$ and $h$. It is used in \nref{ts-abel} at the tested interval of each block.
+\end{remark}
+\begin{remark}
+\emph{Check.} With $j_{\mathcal H}\ge2^{16}\pi(1+\mathcal H)^2/(a_0v_\nu)$, $32\mathcal H\sqrt{\pi/(j_{\mathcal H}a_0v_\nu)}\le32\mathcal H/(2^8(1+\mathcal H))\le1/8$; the author's script reproduces $32/\sqrt{2^{16}}=1/8$ independently. These are constant checks and do not test (2).
+\end{remark}

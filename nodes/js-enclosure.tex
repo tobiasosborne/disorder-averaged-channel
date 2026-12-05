@@ -1,0 +1,105 @@
+\nodehead{js-enclosure}{Sharper finite-distance plateau bound and spatial-rate enclosure of width below fifty}{accepted}{\nref{jc-enclosure}, \nref{b-upper}, \nref{b-inputs}, \nref{sr-window}, \nref{r-floor}, \nref{a-abel-rate}, \nref{a-width}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies divided by $\sigma$}
+\provenance{REPORT36 \S3 (statement, steps $\langle1\rangle1$ to $\langle1\rangle6$, displays (3.1) to (3.5)) and \S4 step $\langle1\rangle1$; \S1 item 1}{REVIEW36 \S1 (``Finite-distance estimate'', steps $\langle1\rangle1$ to $\langle1\rangle6$) and \S2 step $\langle1\rangle1$ (``Abel endpoint''), verdict table items 1 (line 7): ``\textbf{CORRECT}. The new central-energy contraction is at most $4/9$. The unrounded Abel floor gives the proposed right endpoint''; accepted statement 1 (REVIEW36 \S9)}{closed-form arithmetic of the referee and the author: $(2k+1)!\ge6^kk!$; $\sinh x/x\le\ee^{x^2/6}$; $D/\ell\le1.000002$; $2.002\,\ee^{26/40}<3.9$; $4(2m+3)^2\ee^{-\ell/2}<1$; $2\delta+4/\sqrt\pi<2.4$; $2.4h^{2s}/\base^2=(2.4\pi/8)\ee^{24/\sqrt\ell}\ell^{-2}<\ell^{-2}$; $\delta^{-2}=\ell^3/144$; $(\base\ee^\theta)^{m+2}=\ell^{-41/40}$; $64/144=4/9$; $13/(40\cdot3000)-0.99/300<-1/400$; $8.01\varsigma+647/3000+1.01+1<9\varsigma$ for $\varsigma>16$; the author's script \texttt{theory/large\_t/scratch36/check.py} and the referee's \texttt{theory/large\_t/review36\_scratch/check.py} (rational inequalities, finite cut geometry, a two-cut identity by exact rational inversion on a clipped two-dimensional patch; identities and constants only); no sampling}
+\begin{statement}
+Fix $\ell\ge10^7$ and put $h=\ee^{-\ell}$, $\varsigma=\log\ell$, $M=1/\sqrt{2\pi}$, $\base=4Mh\ell$, $m=\lfloor\ell/40\rfloor$, $s_0=1-\ell^{-2}$, $\delta=12\ell^{-3/2}$, $s=1-\delta$,
+\begin{gather*}
+ \theta=-\log\base-\frac{41\varsigma}{40(m+2)},\qquad
+ \theta_+=-\log\base+\frac{9\varsigma}\ell,\qquad
+ \Upsilon_\ast=\frac{4.8}{\delta}(2m+3)^2\ee^{\theta(m+1)},\\
+ \vartheta=-\log\base+\frac{20\varsigma}\ell,\qquad j=\Bigl\lfloor\frac\ell{100\varsigma}\Bigr\rfloor,\\
+ B=2+8Mh^{s_0}\bigl[16\ell^2(2j+3)^2\ee^{\vartheta(j+1)}\bigr]\ee^{\vartheta}\bigl(4h+\sqrt{2\vartheta}\bigr),\qquad
+ C=16Mh^s\ee^{\theta}\,\Upsilon_\ast+B .
+\end{gather*}
+($B$ is the constant of \nref{sr-window} (a) and $\vartheta$ its exponent; $s_0$ is the $s$ of \nref{sr-window}; $m$ is $\lfloor\ell/40\rfloor$ as in \nref{jc-enclosure}; here $s=1-\delta$ is a different number from the $s$ of \nref{jc-enclosure}.) Let $Q_d=Q_d(\infty)$ be the half-plane plateau, $r_-\le r_+$ the lower and upper limits of $-d^{-1}\log Q_d(\infty)$ on the plane, $r^{\mathrm A}_0=\inf_{\eta>0}r^{\mathrm A}(h,\eta)$, $c_-$ the constant of \nref{r-floor} (1) and $\eta=\tfrac12\ee^{-10\ell^{3/2}}$ the Abel width of \nref{r-floor} (2).
+
+\textbf{(a) (Finite-distance bound.)} For every integer $d\ge1$, in every finite open square and on the plane,
+\begin{equation*}
+ Q_d\ \le\ C\,(1+\sqrt d)\,\ee^{-\theta d}. \tag{1}
+\end{equation*}
+Moreover $\theta>\ell/2$.
+
+\textbf{(b) (Enclosure.)} On the plane at this fixed $h$,
+\begin{equation*}
+ \theta\ \le\ r_-\ \le\ r_+\ \le\ r^{\mathrm A}_0\ \le\ \theta_+,\qquad \theta_+-\theta\ <\ 50\,\frac{\log\ell}\ell . \tag{2}
+\end{equation*}
+
+\textbf{(c) (Abel floor at the right endpoint.)} For every integer $d\ge1$, on the full lattice at the Abel width $\eta$,
+\begin{equation*}
+ Q^{\mathrm A}_d(\eta)\ \ge\ c_-\,\ee^{-\theta_+d}. \tag{3}
+\end{equation*}
+\end{statement}
+\begin{proof}
+\step{1}{1} The block and its long paths; the bad moment at exponent $s$.
+\pf Translate the starting site to zero. Use the sets $T_j=\{z:\ \abs z_\infty\le j,\ \abs z_1\le j+1\}$, $j=m,m+1$, and intersect them with the current finite induced graph. Every neighbour of $T_m$ belongs to $T_{m+1}$. An exiting edge starts either at distance at least $m+1$ in the $1$-norm or at one of the four axial tips at distance $m$. Each tip has only one outgoing edge. At a tip the only possible length-$m$ path is straight. Deletions can remove this path.
+
+Fix $E\in I=[-2,2]$. For a straight landing use precisely the good event of \nref{jc-enclosure}, step $\langle2\rangle1$ of step $\langle1\rangle2$, on the present graph, and otherwise take the bad event to be everything. Write $G$ for the resolvent of the inner block. At exponent $s_0$,
+\begin{equation*}
+ \E\bigl[\abs{G_{0u}}^{s_0};\ {\rm bad}\bigr]\ \le\ \base^m\,\ee^{-\ell/300}. \tag{4}
+\end{equation*}
+For an axial tip this is \nref{jc-enclosure} (4) applied to a deterministic clipped square (the ambient graph can be intersected with $T_m$ first). For the new diagonal parts of the boundary, every path has length at least $m+1$. For clarity, the estimate before switching exponents there is at most $4\ell(8\ee\ell h)^{m+1}$, by the geometric depleted-path sum in step $\langle2\rangle2$ of that node at $1-1/\ell$. Take both exception sets to be the whole probability space. The switch in step $\langle1\rangle1$ of \nref{jc-enclosure} applies to any two sites of this block since $N\le(2m+1)^2$ and its proof has no endpoint condition. Inserting the displayed long-path sum gives exactly the long-path and additive terms of its (4). This verifies (4) also at exits interior to the old square.
+
+Set $p=s/s_0$. Jensen gives $\E[\abs{G_{0u}}^s;\ {\rm bad}]\le(\base^me^{-\ell/300})^p$. Here $p\ge0.99$, $1-p\le13\ell^{-3/2}$, and $0<-\log\base<\ell$. Consequently the new relative bound is
+\begin{equation*}
+ \base^{-m}\,\E\bigl[\abs{G_{0u}}^s;\ {\rm bad}\bigr]\ \le\ \exp\bigl(13\sqrt\ell/40-0.99\,\ell/300\bigr)\ \le\ \ee^{-\ell/400}. \tag{5}
+\end{equation*}
+The last comparison follows from $\sqrt\ell\ge3000$.
+\step{1}{2} The terminal pole on the straight segment.
+\pf At a good axial landing use the triangular tridiagonal change of variables of \nref{jc-enclosure}, step $\langle1\rangle3$. Its bounds are on the Jacobian, Gaussian density ratios and $\abs{\log\Delta_m}$ itself, so the same factor $2$ bounds their product with $\abs{\Delta_m}^s$ for $0<s<1$. Its image has all $\abs{w_i}\le\ell$. We keep this cutoff for the last diagonal as well. In the chain chart of \nref{b-upper}, step 6, set $r_i=\pm\ee^{y_i}$, $1\le i\le m$, and $D=\log(4\ell/h)$. After bounding the first $m$ Gaussian densities by $M$, the weight on each sign sheet is $\ee^{\delta\sum y_i}$ times
+\[
+ \mathcal J(y_m)=\int_{\abs w\le\ell}\rho(w)\,\abs{w-E-h/r_m}^{-s}\,\dd w .
+\]
+The prefactor after summing signs by a maximum is $2(2Mh)^m$, including the triangular comparison. This uses the Jacobian $h^m\abs{\prod r_i}$ and the endpoint cofactor $\abs{\prod r_i}^{-1}\abs{w-E-h/r_m}^{-1}$. Splitting the scalar integral at distance one gives $\mathcal J\le1+2M/\delta\le\delta^{-1}$. For $y_m<-D$ we have $\abs{h/r_m}>4\ell$, hence $\abs{w-E-h/r_m}\ge\abs{h/r_m}/2$. In particular
+\[
+ \int_{-\infty}^{-D}\ee^{\delta y}\,\mathcal J(y)\,\dd y\ \le\ (2/h)^s\ee^{-D}\ \le\ 1 .
+\]
+The cancellation $s+\delta=1$ is the reason to keep the last diagonal in this calculation.
+\step{1}{3} Integration of all the ratios: the first-cut sum.
+\pf Put $g_{\rm f}=\int_{-D}^D\ee^{\delta y}\,\dd y=2D\sinh(\delta D)/(\delta D)$. The constraints $\abs{r_i+1/r_{i-1}}\le2\ell/h$ (no reciprocal for $i=1$) yield the disjoint reciprocal pairs of \nref{b-upper}, step 7. Specifically, a nonterminal escape below $-D$ must pair with the next positive log, and an escape above $D$ with the preceding negative log. The two magnitudes in inverse/direct order differ by at most $2\ell/h$, both exceed $2\ell/h$, and their ratio is in $[1/2,2]$. For either escape the integral in the two logarithms is at most $16$: the log-area estimate in that step is independent of the exponent, and the weight is at most $2^\delta\le2$. The signs of the paired logs enforce disjointness. If the last log is paired, use $\mathcal J\le\delta^{-1}$. If it is free, its central part plus tail costs at most $\delta^{-1}g_{\rm f}+1$ by step $\langle1\rangle2$. Dropping all other constraints on free coordinates and summing over at most $\binom mj$ choices for $j$ pair starts gives the following good-axial bound relative to $\base^m$:
+\begin{equation*}
+ 2\delta^{-1}\bigl(1+\delta/g_{\rm f}\bigr)
+ \Bigl[\frac{g_{\rm f}}{2\ell}\bigl(1+16/g_{\rm f}^2\bigr)\Bigr]^m
+ <3.9\,\delta^{-1}\ell^{1/40}. \tag{6}
+\end{equation*}
+Indeed $(2k+1)!\ge6^kk!$ by induction, so $\sinh x/x\le\ee^{x^2/6}$. Here $D/\ell\le1.000002$ since $\log(4\ell)/\ell$ decreases, and $g_{\rm f}\ge2\ell$. The log of the bracket is at most
+\[
+ \bigl[\varsigma+\log4+24(1.000002)^2+4/\ell\bigr]/\ell\ \le\ (\varsigma+26)/\ell .
+\]
+Now $m\le\ell/40$, $1+\delta/g_{\rm f}<1.001$ and $2.002\,\ee^{26/40}<3.9$. In particular the sum of the inner-block moments over \emph{all first exit edges} is at most $16\delta^{-1}\ell^{1/40}\base^m$. Four good contributions cost at most $15.6$ in those units. The bad contributions cost at most $4(2m+1)^2\ee^{-\ell/400}<0.4$ even before division by $\delta^{-1}\ell^{1/40}$. The last inequality follows from $2\log\ell+1<\ell/400$ on this range.
+\step{1}{4} Counting exits at their actual horizontal displacement.
+\pf Use the signed weight $\ee^{\theta(y_1-x_1)}$ from a source $x$, multiplying exactly across a cut. We have $\theta>\ell/2$, since $\log(4M\ell)\le\varsigma+1$, $41\varsigma/[40(m+2)]<41\varsigma/\ell$, and $(\varsigma+1+41\varsigma/\ell)/\ell<1/2$ for $\ell\ge10^7$. On the second exit cut, the maximal displacement from the source is $m+2$. Only the three rightward edges from $(m+1,y)$, $\abs y\le1$, can attain it. There are at most $4(2m+3)^2$ other edges, each losing a factor at least $\ee^{-\theta}$. Thus the weighted second-edge count is at most $4\ee^{\theta(m+2)}$, since $4(2m+3)^2\ee^{-\ell/2}<1$. This bound is uniform under clipping. The signed weight suffices for a half-plane.
+\step{1}{5} Contraction on every finite induced graph.
+\pf For an endpoint outside the outer block the two resolvent identities of \nref{b-upper} (b) apply to these nested cuts: the summands are $h^2G^{\rm in}_{xu}G^\Omega_{u'w}G^{\rm out}_{w'y}$, with $u',w$ in the intermediate layer and the outer inverse on the complement of the second block. At the two middle sites condition on their difference and average the common Gaussian mean. The two real Schur eigenvalues cost at most $2(1+2\sqrt2M/\delta)\le2.4/\delta$ by subadditivity, since the mean density is bounded by $\sqrt2M$. At coincident sites one pole costs less. The same unconditional bound applies to each local entry. The outer and inner factors use disjoint independent variables after this uniform integration. Subadditivity of the $s$-power, steps $\langle1\rangle3$ and $\langle1\rangle4$, and the exact signed weight then bound the coefficient of the outer weighted susceptibility by
+\begin{equation*}
+ 16\delta^{-1}\ell^{1/40}\cdot4\cdot
+ \frac{2.4\,h^{2s}}{\delta\,\base^2}\,(\base\ee^\theta)^{m+2}
+ \ \le\ \frac{64}{144}\,\ell^{1+1/40}(\base\ee^\theta)^{m+2}\ =\ \frac49 . \tag{7}
+\end{equation*}
+Here $2.4h^{2s}/\base^2=(2.4\pi/8)\ee^{24/\sqrt\ell}\ell^{-2}<\ell^{-2}$. The local terms have sum at most $(2.4/\delta)(2m+3)^2\ee^{\theta(m+1)}$. Induction on the number of sites therefore bounds $\sum_y\ee^{\theta(y_1-x_1)}\E\abs{G^\Omega_{xy}}^s$ by $\Upsilon_\ast=(4.8/\delta)(2m+3)^2\ee^{\theta(m+1)}$ on $I$.
+\step{1}{6} Integrate the central and exterior energies.
+\pf In the deleted-source expression of \nref{b-inputs} (b) use the susceptibility just proved from each of the at most four neighbours. The half-plane density on $I$ is bounded by $4Mh^s\ee^\theta\,\Upsilon_\ast\,\ee^{-\theta d}$. For $\abs E>2$ use the already integrated \nref{sr-window} (a), whose exponent $\vartheta=-\log\base+20\varsigma/\ell$ exceeds $\theta$. In particular there is no need to change the fractional exponent at exterior energies. Explicitly, with $j$, $B$ and $C$ as in the statement, the four-unit integration interval and the exterior bound give
+\[
+ Q_d\ \le\ C(1+\sqrt d)\ee^{-\theta d}
+\]
+which is (1). This holds first on every finite open square. For fixed $d$, the error in \nref{b-inputs} (c) tends to zero as the square radius tends to infinity: use its cutoff $4h+\sqrt{\text{radius}}$, so the first term decays exponentially and the other is a polynomial times a decaying geometric power. This proves (1) on the plane.
+\step{1}{7} The enclosure from the unrounded Abel floor.
+\pf The proof of \nref{r-floor}, step 4, bounds the loss in the logarithm of its per-step base relative to $\base$ by
+\[
+ 647\ell^{-3/2}-\log(1-8\varsigma/\ell)-\log(1-1/\ell)+1/\ell .
+\]
+Here the final $1/\ell$ bounds its four shell, height and minor errors together. For $\ell\ge10^7$, $8\varsigma/\ell<1/50000$, and $-\log(1-z)\le z/(1-z)$. Thus the loss times $\ell$ is at most $8.01\varsigma+647/3000+1.01+1<9\varsigma$ since $\varsigma>16$. The original first inequality of \nref{r-floor} (2) gives $Q^{\mathrm A}_d(\eta)\ge c_-\ee^{-\theta_+d}$ at its unchanged $\eta=\ee^{-10\ell^{3/2}}/2$, which is (3). Apply the existence at this width in \nref{a-abel-rate} (d), then the ordering in \nref{a-width} and (1). This gives $\theta\le r_-\le r_+\le r^{\mathrm A}_0\le\theta_+$. Since $m+2>\ell/40$, the width $\theta_+-\theta=41\varsigma/[40(m+2)]+9\varsigma/\ell$ is strictly less than $(41+9)\varsigma/\ell$. This is (2).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ prove (1) and $\theta>\ell/2$ (step $\langle1\rangle4$); step $\langle1\rangle7$ proves (3) and (2).
+\end{proof}
+\begin{remark}
+\emph{Referee's audit (REVIEW36 \S1, steps $\langle1\rangle1$ to $\langle1\rangle6$, and \S2 step $\langle1\rangle1$).} The referee confirms the report's constants and adds the following. (i) At a tip apply \nref{jc-enclosure} steps $\langle1\rangle2$ and $\langle1\rangle3$ to the square of radius $m$ clipped by the deterministic ambient graph intersected with $T_m$; deleting sites can only remove paths from the path counts. At a non-tip apply \nref{b-inputs} (a) at $1-\ell^{-1}$, with scalar cost at most $2\ell$ and $h^{1-\ell^{-1}}=\ee h$, giving $4\ell(8\ee\ell h)^{m+1}$ since $8\ee\ell h<1/2$. The switch in \nref{jc-enclosure} step $\langle1\rangle1$ has scale $N\le(2m+1)^2\le\ell^2$ and $\ell(m+1)\le\ell^2/16$; its multiplier $100\ell^2\ee^{16(m+1)}$ and additive error $\ell^{14}\ee^{-2\ell(m+1)}$, divided by $\base^m$, give at most $\ell^{10}\ee^{19(m+1)}\ee^{-\ell+2\varsigma}+\ell^{14}\ee^{-\ell(m+1)}$, two of the terms bounded in \nref{jc-enclosure} (4). (ii) For $p=s/s_0$ one has $1-p=(12\ell^{-3/2}-\ell^{-2})/(1-\ell^{-2})\le13\ell^{-3/2}$ and $\base<1$; the numerical comparison in (5) is $13/(40\cdot3000)-0.99/300<-1/400$. (iii) Terminal integral: $2M<4/5$ and $\delta<1/5$ give $\mathcal J\le1+2M/\delta\le1/\delta$; the pole shift has modulus greater than $4\ell$ and $\abs{w_m-E}\le\ell+2\le2\ell$, so $\mathcal J(y)\le(2/h)^s\ee^{sy}$ for $y<-D$ and the weighted tail is $2^sh^{1-s}/(4\ell)\le1$. (iv) Pairing: a magnitude greater than $4\ell/h$ can cancel only a magnitude greater than $2\ell/h$ of opposite sign; the first log cannot positively escape; with $\beta=2\ell/h$ the log-area on each branch is at most $\int_2^\infty\log((x+1)/(x-1))\,\dd x/x\le\int_2^\infty4\,\dd x/x^2=2$, so the allowance $16$ per pair is valid; for $j$ pairs the free coordinates cost at most $g_{\rm f}^{m-2j}\delta^{-1}(1+\delta/g_{\rm f})$. Since $D=\ell+\varsigma+\log4$, $D/\ell\le1.000002$ and $(\delta D)^2/6=24(D/\ell)^2/\ell$. All bad contributions cost at most $4(2m+1)^2\ee^{-\ell/400}\base^m<0.4\,\base^m$ since $4(2m+1)^2\le\ell^2$. (v) Second cut: $\theta>\ell-\varsigma-1-41\varsigma/\ell>\ell/2$ using $m+2>\ell/40$ and $\log(4M)<1$. (vi) Induction: the first identity writes $G^\Omega_{xy}=h\sum_{u,u'}G^{\rm in}_{xu}G^\Omega_{u'y}$ and the second $G^\Omega_{u'y}=h\sum_{w,w'}G^\Omega_{u'w}G^{\rm out}_{w'y}$; the two middle sites are outside the inner block and inside the outer block; $2(1+2\sqrt2M/\delta)\le2.4/\delta$ since $2\delta+4/\sqrt\pi<2.4$. In (7), $24/\sqrt\ell<0.008$ and $\pi<22/7$ suffice for the first inequality, $\delta^{-2}=\ell^3/144$ and $(\base\ee^\theta)^{m+2}=\ell^{-41/40}$, so the coefficient is at most $64/144=4/9$. The local cost is $\Upsilon_\ast/2$ and $\Upsilon_\ast/2+(4/9)\Upsilon_\ast<\Upsilon_\ast$ closes the induction, including graphs with no nonlocal contribution. (vii) Energies: for $\abs E>2$ the integrated estimate of \nref{sr-window} (a) is on the same induced graph, with $s_0$, $j=\lfloor\ell/(100\varsigma)\rfloor$ and $\vartheta>\theta$; for $R_{\rm box}\to\infty$ the static error of \nref{b-inputs} (c) at cutoff $4h+\sqrt{R_{\rm box}}$ consists of $4\ee^{-R_{\rm box}/2}$ and a fixed-$h$ polynomial factor times $(8\sqrt h)^{R_{\rm box}/2}$. (viii) Endpoint: the $1/\ell$ in the loss covers the remaining deletion, Gaussian-density, minor/gradient and height terms after the explicit shell loss $647\ell^{-3/2}$; $h<20/237$ is what \nref{a-width} (a), (d) require for $r_-\le r_+\le r^{\mathrm A}_0\le r^{\mathrm A}(h,\eta)$; the upper bound on the plateau gives $\theta\le r_-$; the distance limit uses the same positive width at every $d$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes the dependency on \nref{jc-enclosure} by step numbers (``step 2.1'', ``step 2.2'', ``step 1'', ``step 3'', ``(4)''); the node cites them as the corresponding steps $\langle2\rangle1$, $\langle2\rangle2$ of $\langle1\rangle2$, $\langle1\rangle1$, $\langle1\rangle3$ and display (4) of \nref{jc-enclosure}. This reading is the transcriber's and does not strengthen the statement. (ii) In step $\langle1\rangle5$ the report's ``steps 3--4'' are read as steps $\langle1\rangle3$ and $\langle1\rangle4$ of this proof (the first-cut sum and the second-cut count); the reading is the transcriber's. (iii) The statement gives $B$ with the explicit bracket $16\ell^2(2j+3)^2\ee^{\vartheta(j+1)}$ of the report (the product $4C_0(2j+3)^2\ee^{\vartheta(j+1)}$ of \nref{sr-window} at $C_0=4\ell^2$); the identification of $B$ with the $B$ of \nref{sr-window} (a) is the referee's (REVIEW36 \S9 item 1). (iv) The assertions $\theta>\ell/2$ and (3) are proof steps of the report and the referee (steps $\langle1\rangle4$ and $\langle1\rangle7$) and are listed as parts of the statement because later nodes use them; they are not new claims.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The range is $\ell\ge10^7$. All distances are taken to infinity at the chosen fixed disorder. The node proves $\theta\le r_-\le r_+$; $r_-=r_+$ is not claimed and the equality with $r^{\mathrm A}_0$ is open (\nref{js-open}). The bound (1) is uniform in the finite graph. The width is strictly below $50\log\ell/\ell$, compared with $232\log\ell/\ell$ in \nref{jc-enclosure}; both endpoints improve those of that node on the common disorder range (REVIEW36 \S7). The finite-distance prefactor has changed. The much higher disorder threshold of \nref{b-upper} is irrelevant to the steps used (REVIEW36 \S7).
+\end{remark}
+\begin{remark}
+\emph{Check.} The inequalities listed under \emph{Checks} are exact arithmetic; the scripts check rational inequalities, finite cut geometry (both clipped cuts at small radii) and a two-cut identity on a clipped two-dimensional patch. The geometric and Schur arguments apply at their stated ranges independently of these checks. No disorder sampling was used (REPORT36 \S8; REVIEW36 \S8).
+\end{remark}

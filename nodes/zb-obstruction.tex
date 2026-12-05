@@ -1,0 +1,79 @@
+\nodehead{zb-obstruction}{Failure of the buffered block test on small centred squares}{accepted}{\nref{zb-buffered}, \nref{z-obstruction}, dictionary}
+\units{$\sigma$-units ($h=J/\sigma$, $w=\sigma/J$); energy $E=0$}
+\provenance{REPORT42 \S1 item 4; \S3.3 steps $\langle1\rangle3$ to $\langle1\rangle7$ with display (4); \S4 (the table of lower bounds, columns 1 to 4, and the scalar script)}{REVIEW42 verdict row 4 ``CORRECT'' (``Strict failures of this score, uniform over the fractional exponent at the listed ratios''); \S3 (``Steps 3--5'', ``Steps 6--7'' and the table); accepted statement 4}{interval arithmetic with directed rounding, every printed number a lower bound rounded down, no sampling: \texttt{theory/large\_t/scratch42/constants.py}, output \texttt{constants.out}; the referee reran it and the entire scalar output matches byte for byte, including the block upper bounds, the all-exponent recurrence, the three undepleted-plaquette checks and the centred multipliers (see the remark \emph{Check})}
+\begin{statement}
+Let $J,\sigma,H,h=J/\sigma,M,G_D,c_s,C_s$ and the score $\mathfrak b_s(S,E)$ be as in \nref{zb-buffered}, $w=\sigma/J=1/h$, $K_\gamma(z)=\int_0^\infty\ee^{-z\cosh v}\cosh(\gamma v)\,\dd v$. For $N\ge1$ put
+\[
+ D_{\rm c}=2MhK_0(h^2),\qquad B_{\rm c}^2=\bigl(2Mh\cdot h^2K_1(h^2)\bigr)^2\sum_{j=1}^N\frac{4^{j-1}((j-1)!)^2}{(2j)!}, \tag{1}
+\]
+and $a_0=1$, $a_1=D_{\rm c}$, $a_j=D_{\rm c}a_{j-1}+B_{\rm c}^2a_{j-2}$ for $j\ge2$ (all depending on $h$ and $N$). Let $0<s<1$ and $h>0$.
+
+\textbf{(a) A lower recurrence.} For every integer $r\ge1$ and every $N\ge1$,
+\[
+ \mathfrak b_s(B_r,0)\ge(8r+12)(h^sc_s)^2a_r. \tag{2}
+\]
+
+\textbf{(b) Singleton and corner plaquette.} $\mathfrak b_s(B_0,0)\ge48(h^sc_s)^2$. For the $2\times2$ template $S=\{o,o+e_1,o+e_2,o+e_1+e_2\}$ (a $2\times2$ block entered at a corner) $\mathfrak b_s(S,0)\ge32(h^sc_s)^2$.
+
+\textbf{(c) The undepleted plaquette.} Let $a=2/5$ and suppose $a>2h$. The term of (1) of \nref{zb-buffered} with $D=S$ the whole $2\times2$ plaquette entered at a corner satisfies, at $E=0$,
+\[
+ h^{2s}C_s\,\abs{\partial_{\rm e}S^+}\sum_{\substack{(u,u')\in\partial_{\rm e}S\\u\in S}}\E\abs{G_S(o,u;0)}^s\ge32(h^sc_s)^2(1-2Ma)^3\exp\Bigl[-\tfrac12\bigl(2h^2/(a-2h)\bigr)^2\Bigr]. \tag{3}
+\]
+At $w=10.1$, $11.13$, $11.249903$ the right side is at least $2.748199$, $2.445471$, $2.413608$ respectively, for all $0<s<1$. In particular the undepleted plaquette term alone exceeds one at these three ratios.
+
+\textbf{(d) Numerical lower bounds.} At each of the nine values $w=\sigma/J$ of the table, for every $0<s<1$, every integer $r$ with $0\le r\le r_{\max}$ (the radii excluded) satisfies $\mathfrak b_s(B_r,0)\ge\ell_1$ ($\ell_1$ the column ``least score lower'') and the corner-entry $2\times2$ template satisfies $\mathfrak b_s(S,0)\ge\ell_2$ ($\ell_2$ the last column); all numbers are lower bounds rounded down, $\ell_1$ is the least lower endpoint over $0\le r\le r_{\max}$ after minimizing the lower bound over the exponents, and $\ell_1,\ell_2>1$ in every row:
+\begin{center}{\footnotesize\begin{tabular}{r|c|r|r}
+$w$ & radii excluded $0\le r\le r_{\max}$ & $\ell_1$ least score lower & $\ell_2$ $2\times2$ score lower\\\hline
+$2.309$ & $0$--$19$ & $1.125043$ & $30.945787$\\
+$4$ & $0$--$9$ & $1.060906$ & $22.661041$\\
+$6$ & $0$--$4$ & $1.593634$ & $15.664681$\\
+$8$ & $0$--$3$ & $1.130836$ & $11.495014$\\
+$10.1$ & $0$--$2$ & $1.129915$ & $8.748776$\\
+$10.50$ & $0$--$2$ & $1.028626$ & $8.345768$\\
+$10.60$ & $0$--$2$ & $1.005183$ & $8.249726$\\
+$11.13$ & $0$--$1$ & $1.717908$ & $7.769302$\\
+$11.249903$ & $0$--$1$ & $1.684472$ & $7.666869$
+\end{tabular}}\end{center}
+Consequently, at $E=0$, no $q<1$ majorizes $\mathfrak b_s(S,0)$ for any of these templates and any $0<s<1$: the buffered criterion of \nref{zb-buffered} cannot be applied with a centred square of these radii, nor with the corner $2\times2$ template, at these disorders. In particular at $w=2.309,\ 10.1,\ 11.13$ it fails for the centred squares through radii $19,\ 2,\ 1$ respectively, and for the corner $2\times2$ template at all three.
+\end{statement}
+\begin{proof}
+\step{1}{1} A centred kernel gives a lower bound for each square radius.
+\pf Define
+\[
+ (\mathcal K_sg)(b)=h^s\int_{\R}\rho(b+u)\abs u^{-s}g(h^2/u)\,\dd u. \tag{4}
+\]
+For $S=B_r$, $r\ge1$, retain as $D$ just the straight segment of $r+1$ sites from $o$ to $(r,0)$, and attach all external sites of a finite patch large enough for both cuts. The endpoint of that segment has an outward bond. At $E=0$ the expected Green moment between its endpoints equals $c_s(\mathcal K_s^r\mathfrak d_s)(0)$. In fact eliminating a chain from the far endpoint toward the root gives the product of reciprocal pivots multiplied by $h^r$, by recursive Schur complementation of the endpoint. The starting shift is zero; each next shift is $h^2/u$ after integrating the just-exposed pivot $u$; root averaging gives the last factor $c_s\mathfrak d_s$. This single depleted restriction is a witness in the maximum in (1) of \nref{zb-buffered}. (Referee: successive leaf elimination gives exactly $c_s(\mathcal K_s^r\mathfrak d_s)(0)$ for its end-to-end moment, with a bare $h^s$ at each use of $\mathcal K_s$.)
+\step{1}{2} A finite compression gives a uniform lower bound over exponents.
+\pf In the nonnegative basis $\varphi_i(b)=b^{2i}\ee^{-b^2/2}/\sqrt{(2i)!}$, the centred operator dominates its compression to $0\le i,j\le N$ by the even power series of $\cosh(bu)$. Its matrix entries, with the coefficient of $\varphi_i$ in $\mathcal K_s\varphi_j$, are
+\[
+ (\mathsf N_\eta)_{ij}=\frac{2Mh\,h^{2i+2j}K_{i-j+\eta}(h^2)}{\sqrt{(2i)!\,(2j)!}},\qquad\eta=(1-s)/2. \tag{5}
+\]
+Here $K_\gamma(z)=\int_0^\infty\ee^{-z\cosh v}\cosh(\gamma v)\,\dd v$. This is the compression of \nref{z-obstruction} (equation (2) there, with the operator written $\mathcal K$ and $\mathsf N_\eta$), obtained by $u=h\ee^{v/2}$ on $u>0$; it applies also to the finite powers used here. Since $\mathfrak d_s\ge\varphi_0$, evaluation at zero gives $(\mathcal K_s^r\mathfrak d_s)(0)\ge(\mathsf N_\eta^r)_{00}$. For each pair of opposite tilts the geometric mean of the corresponding entries bounds $\mathsf N_0$ from above by integral Cauchy--Schwarz. Multiply along each closed index sequence from $0$ to $0$, and apply Cauchy--Schwarz to their sum. The two opposite-tilt sums coincide by transposition; thus $(\mathsf N_\eta^r)_{00}\ge(\mathsf N_0^r)_{00}$, including odd $r$. (Referee: pairing the Gaussian on even nonnegative basis functions and substituting $u=h\ee^{v/2}$ gives the coefficients displayed, including the factor $2Mh$ and the order $i-j+(1-s)/2$; dropping terms is a pointwise lower bound; a second Cauchy--Schwarz on closed index paths, paired by reversing each path, gives the zero-tilt lower bound on $(\mathsf N_\eta^r)_{00}$ for every $r$.)
+\step{1}{3} The explicit lower recurrence and the witnesses at $r=0$ and for the plaquette.
+\pf Retain in $\mathsf N_0$ only the first row and first column. Call the central diagonal $D_{\rm c}=2MhK_0(h^2)$. The squared norm of its entries off that diagonal is bounded below by
+\[
+ B_{\rm c}^2=\bigl(2Mh\,h^2K_1(h^2)\bigr)^2\sum_{j=1}^N\frac{4^{j-1}((j-1)!)^2}{(2j)!}. \tag{6}
+\]
+This uses $K_{j+1}=K_{j-1}+(2j/h^2)K_j$ from integration by parts as in \nref{z-obstruction}. Closed walks in the retained matrix are concatenations of central self-edges and out-and-back pairs. Hence with $a_0=1$, $a_1=D_{\rm c}$, $a_j=D_{\rm c}a_{j-1}+B_{\rm c}^2a_{j-2}$ the real score obeys (2); here $C_s\ge c_s$ has been used. At $r=0$ the sharper lower bound $48(h^sc_s)^2$ uses the four inner exits of the singleton. For a $2\times2$ block entered at a corner use $D=\{o\}$, two inner exits and sixteen outer exits, giving at least $32(h^sc_s)^2$. These dimer- and short-chain calculations enter only as exact witnesses inside the depleted-volume criterion. They give no inference about the lattice dynamics of a small patch. (Referee: the Bessel recurrence of \nref{z-obstruction} yields $B_{\rm c}^2$ and its two-term recurrence; the single exit at the segment endpoint proves (2); a singleton depletion of a singleton square or of a corner-entry plaquette gives the factors $4\cdot12$ and $2\cdot16$ respectively.)
+\step{1}{4} Numerical evaluation of (2).
+\pf The quantity $c_s$ is log-convex by H\"older and $c_s\ge1=c_0$ by Jensen applied to $v^2$ of mean one. Convexity of $\log c_s$ with the minimum at zero implies that $c_s$ increases. For $h<1$ the product of the left-end $c_s$ and the right-end $h^s$ gives a lower bound on every interval of an exponent grid. Use $500$ intervals, $N=256$, a right-endpoint lower sum for $K_0$ on $[0,10]$ of mesh $1/2000$, and
+\[
+ h^2K_1(h^2)\ge\ee^{-h^2}\bigl(1-\ee^{-h}\bigr)+\ee^{-h-h^3/2}. \tag{7}
+\]
+The latter follows by writing the integral as $\int_0^\infty\ee^{-\sqrt{y^2+h^4}}\,\dd y$ by $y=h^2\sinh v$, and upper bounding the square root by $y+h^2$ below $h$ and by $y+h^3/2$ above it. The table of the statement gives the resulting bounds for all $s$ at each of its listed disorders. It brackets the block size from below at those ratios; the upper bound of the node on sufficient radii brackets it from above wherever the signed certificate applies (see the remark \emph{Scope}). (Referee: opposite endpoints of the exponent cells give a uniform lower bound on $h^sc_s$, including cells incident to $0$ and $1$; the positive decreasing $K_0$ right sum omits a positive tail; the split integral for $h^2K_1$ uses $\sqrt{y^2+h^4}\le y+h^2$ for $y\le h$ and $\le y+h^3/2$ for $y\ge h$.)
+\step{1}{5} An undepleted plaquette also fails around the new threshold.
+\pf At $E=0$ on the full $2\times2$ plaquette with corner entry, condition on the other three sites. On the event $\min_{i\ne o}\abs{v_i}\ge a$, $a=2/5>2h$, a Neumann expansion about the diagonal bounds the norm of the three-site cavity inverse by $(a-2h)^{-1}$, since its adjacency has degree at most two. The root shift has magnitude at most $2h^2/(a-2h)$ because the root has two neighbours. Its conditional diagonal moment is at least $c_s\exp[-(2h^2/(a-2h))^2/2]$ by $\mathfrak d_s\ge\varphi_0$. The event has probability at least $(1-2Ma)^3$ by independence and the uniform density cap. Retaining just the two corner exits at the root and all sixteen outer exits yields the lower bound (3) on the full-plaquette term of (1) of \nref{zb-buffered}. The script rounds it down to $2.748199,\ 2.445471,\ 2.413608$ at $10.1,\ 11.13,\ 11.249903$, respectively, for all $s$. Hence taking the undepleted plaquette alone would still leave this particular test above one at those ratios. (Referee: this separate event argument is used only where $2/5>2h$.)
+\step{1}{6} The statement.
+\pf The score $\mathfrak b_s(S,0)$ is a maximum over depletions, so each witness is a lower bound for it: steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a) and (b), step $\langle1\rangle5$ gives (c), step $\langle1\rangle4$ gives (d) and the table. A $q<1$ majorizing $\mathfrak b_s(S,E)$ at every real $E$ would in particular majorize it at $E=0$, where the lower bounds of the table exceed one.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The obstruction concerns the buffered two-cut test of \nref{zb-buffered} itself, with its depletion supremum, its collar constant $C_s$ and a centred square or the corner $2\times2$ template as the block: it says that this test, applied to these blocks at $E=0$, gives a score above one for every exponent $0<s<1$. It is an obstruction of a method, not a statement about the model: it says nothing about whether localisation holds at any of the listed values of $\sigma/J$, nor about larger blocks (for which the sufficient radii of \nref{zb-radii} apply at and above the thresholds of \nref{zb-threshold}), nor about the lattice dynamics of a small patch. The dimer and short-chain computations are exact witnesses inside the depleted-volume criterion, not evidence about the lattice. The same lower bounds also say that a refinement of the integration inside the $2\times2$ block cannot give contraction at the tested ratios, because the depletion supremum already contains a failing explicit term (REPORT42 \S5, second item). The lower bounds are uniform in $s$ and are bounds on the score at $E=0$ only.
+\end{remark}
+\begin{remark}
+\emph{Check.} Every number of the table and of (c) is a lower bound by directed rounding (script \texttt{constants.py}); no sampling is involved. The referee reran the author's command (\texttt{python3 theory/large\_t/scratch42/constants.py}, under \texttt{nice -n 10}, single-thread libraries) and the entire scalar output matches byte for byte, including the block upper bounds, the all-exponent recurrence, the three undepleted checks and the centred multipliers (\texttt{review42\_scratch/constants.out}). No second independent program was written for these numbers; the referee read the argument of each step (REVIEW42 \S3). The lower recurrence (2) and the compression (5) are inequalities; the bounds on the three-site cavity inverse and the event probability of step $\langle1\rangle5$ are analytic.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report says that the segment of $r+1$ sites runs ``from $o$ to $(r,0)$'' and that one attaches ``all external sites of a finite patch large enough for both cuts''; the transcriber reads $D$ as the straight segment $\{(j,0):0\le j\le r\}$ inside the template $B_r$ and keeps the report's words for the patch. (ii) The report writes ``$\mathcal T_s$'' for the operator (4); it is written $\mathcal K_s$ here (rename table). (iii) In (b) the report's ``$2\times2$ block entered at a corner'' is read as the template $S$ of four sites with $o$ one of its corners and $o\in S\subseteq B_1$, $\abs{\partial_{\rm e}S^+}=16$, with two inner exits at $o$. (iv) In (d) the column of the report named ``Radii excluded, centered squares'' is read as the range $0\le r\le r_{\max}$ of centred squares $B_r$, and its column ``Least score lower'' as the referee describes it. None of these readings strengthens the statement.
+\end{remark}

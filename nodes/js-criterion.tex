@@ -1,0 +1,54 @@
+\nodehead{js-criterion}{Exterior-integral criterion: if one conditional mass bound held, joining would be summable}{accepted}{\nref{js-scale}, \nref{jc-coupling}, \nref{sr-resampling}, \nref{jc-criterion}, \nref{sr-window}, \nref{sr-criterion}, dictionary}
+\units{$\sigma$-units: energies in $I=[-2,2]$ are divided by $\sigma$; $q_n$ is the squared-mark density of the original square of radius $n^2$ (\nref{sr-window})}
+\provenance{REPORT36 \S5 step $\langle1\rangle4$ (display (5.5) and the conclusion after it), \S10; \S1 item 4}{REVIEW36 \S3 step $\langle1\rangle4$ (second half, from ``For every row of the original square''), verdict table item 4 (line 10): ``\textbf{CORRECT} as a conditional implication. The joining conclusion and rate follow from (5.5). The mass bound (5.5) is \textbf{NOT PROVED}, even at doubling''; accepted statement 4 (REVIEW36 \S9)}{closed forms: $80\cdot2=160$; $UV/(U+V)\ge1/2$ for $U,V\ge1$; the two geometric sums $\sum_j2^{j(\alpha-1)}=1/(1-2^{\alpha-1})$, $\sum_j2^{-j}=2$; $\log2048$ from \nref{jc-criterion}; no sampling}
+\begin{statement}
+\textbf{This is a conditional implication. Its hypothesis (1), the lower bound for the exterior integral, is NOT PROVED: it is an open estimate, even at $b=2$. Nothing here asserts that (1) holds, that the joining ratio has a summable loss, or that the lattice spatial rate exists.}
+
+\textbf{Setting.} Fix $\ell\ge10^7$, $h=\ee^{-\ell}$, $I=[-2,2]$ in $\sigma$-units, $0\le\alpha<1$; $q_n$, $n_0$ and the original squares as in \nref{sr-window}; $r_-\le r_+$ the lower and upper limits of $-n^{-1}\log Q_n$ ($Q_n=Q_n(\infty)$) as in \nref{sr-criterion}; $R_I(n,b)=\int_Iq_{bn}\big/\int_Iq_n^b$. For $b\in\{2,3\}$ and $n\ge1$ use the capped mark $W_{\rm mark}$ of \nref{js-scale} (3) in the setting of \nref{jc-coupling} (c) (the original Gaussian square $\square_{bn}$, the uniform seam row, the cap $\abs g\le n^{\alpha/2}$) and, at each exterior $e$ (the energy $E\in I$, the row and the potentials of $\mathsf F_0$), $m_e=\E_eW_{\rm mark}$, $\mathsf H_e=\operatorname{ess\,sup}_eW_{\rm mark}$ over the fresh potentials and $\mathsf A_{\rm rat}$ as in \nref{js-scale}; the integrand $m_e\mathsf A_{\rm rat}(m_e/\mathsf H_e)^{16}$ is zero when $m_e=0$. Let $\lambda$ be the joint measure of the exterior: Lebesgue measure $\dd E$ on $I$, times the uniform law of the seam row, times the Gaussian law of the potentials of $\mathsf F_0$.
+
+\emph{Hypothesis (NOT PROVED; an open estimate).} There are $A_1\ge0$ and an integer $n_\ast\ge n_0$ such that for $b=2,3$ and every integer $n\ge n_\ast$
+\begin{equation*}
+ \int m_e\,\mathsf A_{\rm rat}\,(m_e/\mathsf H_e)^{16}\,\dd\lambda\ \ge\ \ee^{-A_1n^\alpha}\int_Iq_n^b . \tag{1}
+\end{equation*}
+
+\textbf{(Implication.)} If (1) holds, then for $b=2,3$ and every integer $n\ge n_\ast$
+\begin{equation*}
+ R_I(n,b)\ \ge\ \frac{h}{160\cdot16^4\cdot24^{16}}\;\ee^{-(A_1+17/8)n^\alpha}, \tag{2}
+\end{equation*}
+and the lattice spatial rate exists, $r_-=r_+$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The integral lower estimate before the tilt.
+\pf For every row of the original square the left port has horizontal coordinate $\lfloor bn/2\rfloor$, the source lies on the left of the cut and all landings are on the right, as required by \nref{sr-resampling} (1); its constant is $1/(40\cdot16^4)$. With $U=\norm p^2$, $V=\norm z^2$ one has $UV/(U+V)\ge1/2$, since $U,V\ge1$. The cap gives $\ee^{-17g^2/8}\ge\ee^{-17n^\alpha/8}$ on $\{\abs g\le n^{\alpha/2}\}$. This is exactly the estimate of \nref{jc-coupling} step $\langle1\rangle7$ before introducing the tilt: for $b=2,3$,
+\[
+ \int_Iq_{bn}\ \ge\ \frac{\ee^{-17n^\alpha/8}}{80\cdot16^4}\int\E_e\bigl(W_{\rm mark}\abs g\bigr)\,\dd\lambda ,
+\]
+where Fubini applies to the nonnegative functions.
+\step{1}{2} Insertion of the weighted bound and of the hypothesis.
+\pf By \nref{js-scale} (4), $\E_e(W_{\rm mark}\abs g)\ge\frac{h}{2\cdot24^{16}}\,m_e\mathsf A_{\rm rat}(m_e/\mathsf H_e)^{16}$ at every exterior. Integrating against $\lambda$ and using (1),
+\[
+ \int\E_e\bigl(W_{\rm mark}\abs g\bigr)\,\dd\lambda\ \ge\ \frac{h}{2\cdot24^{16}}\,\ee^{-A_1n^\alpha}\int_Iq_n^b .
+\]
+\step{1}{3} The joining ratio (2).
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give $\int_Iq_{bn}\ge\frac{h}{160\cdot16^4\cdot24^{16}}\ee^{-(A_1+17/8)n^\alpha}\int_Iq_n^b$, with $80\cdot2=160$. The derivation uses the cap only for $\ee^{-17g^2/8}$, and \nref{js-scale} (4) for the single factor $\abs g$. Division by $\int_Iq_n^b>0$ gives (2).
+\step{1}{4} Existence of the rate.
+\pf Put $c_0=\log\bigl(160\cdot16^4\cdot24^{16}/h\bigr)\ (>0)$ and $U(n)=(A_1+17/8)n^\alpha+c_0\ge0$. By (2), $R_I(n,b)\ge\ee^{-U(n)}$ for $b=2,3$ and $n\ge n_\ast\ge n_0$, which is the hypothesis (2) of \nref{jc-criterion}. The prefactor costs a fixed additive constant in the logarithm. With $\mathcal D(k)$ of \nref{jc-criterion} (1), each term $(U(v)+\log2048)/v=(A_1+17/8)v^{\alpha-1}+(c_0+\log2048)/v$ is nonincreasing in $v$, so the supremum is attained at $v=2^jk$ and, for $k\ge n_\ast$, the dyadic sum equals
+\[
+ \mathcal D(k)=\frac{(A_1+17/8)\,k^{\alpha-1}}{2\bigl(1-2^{\alpha-1}\bigr)}+\frac{c_0+\log2048}{k},
+\]
+which tends to $0$ as $k\to\infty$, also for $\alpha=0$. Hence \nref{jc-criterion} (a) applies to both scales and gives $r_-=r_+$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (2); step $\langle1\rangle4$ gives $r_-=r_+$.
+\end{proof}
+\begin{remark}
+\emph{Not proved.} The hypothesis (1) is \emph{not proved}, not in the report and not by the referee: REVIEW36 verdict table item 4 (line 10): ``The mass bound (5.5) is \textbf{NOT PROVED}, even at doubling''. The report states that no lower bound (5.5) is assumed elsewhere in it. Hence the conclusions (2) and $r_-=r_+$ must not be used elsewhere as results.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The integrand of (1) is an integral over exteriors of the product of the conditional mean, the conditional scale and the sixteenth power of the ratio mean-to-supremum of the capped mark; it can discard exteriors with poor local control, and uses the conditional scale $\mathsf A_{\rm rat}$ of \nref{js-scale} in place of the matrix-norm term of \nref{jc-coupling} (3). It is a new sufficient hypothesis for the same joining criterion \nref{jc-criterion} (REVIEW36 \S7). Conditional relative entropy can also be bounded by $\log(\mathsf H_e/m_e)$ wherever $m_e>0$ (\nref{js-scale}); the estimate (4) there keeps the averaging outside the loss and can use only a portion of the exterior mass. The author's suggestion for testing (1) and the author's odds are recorded as the author's in \nref{js-open}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The measure $\lambda$ is the one the report describes as ``exterior Gaussians, uniform seam row and Lebesgue energy on $I$''; its normalisation (probability for the row and the Gaussians, Lebesgue for the energy) is that of the base measure of \nref{jc-coupling} (c) and is the transcriber's reading, consistent with step $\langle1\rangle1$. The exterior of the report is the potentials of $\mathsf F_0$ with the energy and the row; the fresh potentials are those of $N_1$ (\nref{js-scale}). (ii) The report writes the integrand to be zero when $m_e=0$ (REVIEW36 \S9 item 4). (iii) Positivity of $\int_Iq_n^b$ follows from strict positivity of the continuous density $q_n$ (\nref{sr-window} (c)). (iv) The evaluation of $\mathcal D(k)$ in step $\langle1\rangle4$ is the referee's (REVIEW36 \S3 step $\langle1\rangle4$); $c_0>0$ because $h\le1$ and the numerical factor exceeds one. These readings do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} The constants $80\cdot2=160$ and the geometric sums are exact arithmetic; no sampling.
+\end{remark}

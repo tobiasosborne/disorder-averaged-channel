@@ -1,0 +1,70 @@
+\nodehead{js-scale}{Conditional coupling scale under three-site resampling: both tails and a weighted lower bound}{accepted}{\nref{jc-coupling}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, real energy $E$ divided by $\sigma$; $0<h\le1$, $\abs E\le2$}
+\provenance{REPORT36 \S5 (statement, steps $\langle1\rangle1$ to $\langle1\rangle4$ up to the paragraph before (5.5)), displays (5.1) to (5.4); \S1 item 3}{REVIEW36 \S3 steps $\langle1\rangle1$ to $\langle1\rangle4$ (``Conditional coupling and weighted criterion'', up to the sentence before ``For every row of the original square''), verdict table item 3 (line 9): ``\textbf{CORRECT}. Both tails, the entropy bound, and the conditional weighted estimate hold''; accepted statement 3 (REVIEW36 \S9)}{closed forms: $1+2M/(1-1/8)<2$; $2Mze^{-z^2/8}/(1-1/8)<2$ from $\max ze^{-z^2/8}=2\ee^{-1/2}$; $4^3$ and $(2^3)^{1/16}<2$; $\sqrt{2\cdot4^3}<12$; $H_e\cdot12\epsilon^{1/16}=m_e/2$ at $\epsilon=(m_e/(24H_e))^{16}$; no sampling}
+\begin{statement}
+\textbf{Setting.} That of \nref{jc-coupling}: $\widetilde H=\diag(v)-hA$ with independent standard Gaussian potentials, $0<h\le1$, $E$ a deterministic real energy with $\abs E\le2$, $\Gamma$ a finite induced subgraph of $\Z^2$, $u_1,u_2$ two adjacent sites of $\Gamma$ (the ports), $D=\Gamma\setminus\{u_1,u_2\}$, $N_1=\{x\in D:x\sim u_1\}$ with $k=\abs{N_1}\le3$ (the \emph{fresh} sites), $\mathsf F_0=D\setminus N_1$, $K$ the Schur matrix on $N_1$, $g=h+B_1^TG_DB_2$ the two-port deletion coupling, and $X=\diag(v_{N_1})-K$, $\beta_0$ the reduced second-port source of \nref{jc-coupling} (step $\langle1\rangle1$), so that $g/h=\mathcal P/\mathfrak d_0$ with
+\[
+ \mathcal P=\det\bigl(X+\beta_0\one^T\bigr),\qquad \mathfrak d_0=\det X .
+\]
+Both are polynomials in the $k$ fresh potentials $v_{N_1}$; they are monic and multiaffine (degree at most one in each variable), so their coefficient norms are positive. For a polynomial $\mathsf P_1$ in the fresh variables let $\mathsf c(\mathsf P_1)$ be its largest absolute monomial coefficient (the empty case $k=0$ uses two unit polynomials), and put
+\[
+ \mathsf A_{\rm rat}=\frac{\mathsf c(\mathcal P)}{\mathsf c(\mathfrak d_0)} .
+\]
+\emph{Conditioning.} The row, the energy and the whole remaining exterior (the potentials of $\mathsf F_0$) are fixed; write $e$ for this exterior, and $\Prob_e,\E_e$ for the conditional Gaussian law and expectation over the $k$ fresh potentials. The statements hold at almost every exterior for which the Schur data exist, and concern the joint uncut graph.
+
+\textbf{(a) (Both tails.)} For $0<\epsilon<1$,
+\begin{equation*}
+ \Prob_e\bigl(\abs g/h\le\epsilon\,\mathsf A_{\rm rat}\bigr)\le12\,\epsilon^{1/16},\qquad
+ \Prob_e\bigl(\abs g/h\ge\mathsf A_{\rm rat}/\epsilon\bigr)\le12\,\epsilon^{1/16}. \tag{1}
+\end{equation*}
+
+\textbf{(b) (Entropy version.)} Let $\mu$ be any absolutely continuous changed law of \nref{jc-coupling} (b) and $D_{\rm loc}$ as defined there. Then (the expectation being allowed to be $+\infty$)
+\begin{equation*}
+ \E_\mu\log^+\bigl(h/\abs g\bigr)\ \le\ 16\,D_{\rm loc}+16\log13+\E_\mu\log^+\bigl(1/\mathsf A_{\rm rat}\bigr). \tag{2}
+\end{equation*}
+
+\textbf{(c) (Weighted lower bound.)} In the setting of \nref{jc-coupling} (c) (the original square of radius $(bn)^2$, $b=2,3$, row $y$, cap exponent $0\le\alpha<1$), let
+\begin{equation*}
+ \begin{aligned}
+ W_{\rm mark}&=\rho(\varpi_1)\rho(\varpi_2)\,
+ \frac{\abs{p_a}^2}{\norm p^2}\,\frac{\norm{\one_Sz}^2}{\norm z^2}\,
+ \one_{\{\abs g\le n^{\alpha/2}\}},\\
+ m_e&=\E_eW_{\rm mark},\qquad \mathsf H_e=\operatorname*{ess\,sup}_eW_{\rm mark},
+ \end{aligned} \tag{3}
+\end{equation*}
+the essential supremum being over the fresh potentials only, so that $0\le m_e\le\mathsf H_e\le M^2$. Then
+\begin{equation*}
+ \E_e\bigl(W_{\rm mark}\abs g\bigr)\ \ge\ \frac{h}{2\cdot24^{16}}\;m_e\,\mathsf A_{\rm rat}\,\bigl(m_e/\mathsf H_e\bigr)^{16}, \tag{4}
+\end{equation*}
+with right side zero when $m_e=0$. Moreover, wherever $m_e>0$ the conditional relative entropy of the tilt with density $W_{\rm mark}/m_e$ with respect to the conditional Gaussian law is at most $\log(\mathsf H_e/m_e)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} A centred comparison for affine Gaussian functions.
+\pf Let $p_0=1/8$, $V$ a standard Gaussian, $a,b$ real with $\max(\abs a,\abs b)>0$. Then $\E\abs{aV+b}^{-p_0}\le4\max(\abs a,\abs b)^{-p_0}$. If $\abs a\ge\abs b$, factor out $a$ and split the integral at distance one from the pole, giving $1+2M/(1-p_0)<2$. For $0<\abs a<\abs b$ set $z=\abs{b/a}>1$ and multiply the expectation by $\abs b^{p_0}$. At distance at least $z/2$ from the pole the integrand is at most $2^{p_0}$. At smaller distance the density is at most $M\ee^{-z^2/8}$, and integration of the power gives at most $2Mz\ee^{-z^2/8}/(1-p_0)$. Its maximum is less than $2$ since $z\ee^{-z^2/8}\le2\ee^{-1/2}$. Constant functions satisfy the bound directly.
+\step{1}{2} Uniform normalised polynomial moments.
+\pf For any nonzero multiaffine $\mathsf P_1$ in $k\le3$ independent standard Gaussians,
+\[
+ \E\bigl|\mathsf P_1/\mathsf c(\mathsf P_1)\bigr|^{-1/8}\le4^k,\qquad
+ \E\bigl|\mathsf P_1/\mathsf c(\mathsf P_1)\bigr|^{1/8}\le2 .
+\]
+Follow a monomial of maximum coefficient in a fixed order of the variables. At each step write the current polynomial as $aV+b$ and integrate in $V$. The preceding bound is at most four times the negative power of whichever coefficient polynomial ($a$ or $b$) retains that monomial after removal of the variable. This polynomial is nonzero almost surely: a nonzero polynomial has a null zero set under independent Gaussians by induction and Fubini. Iteration terminates at the selected coefficient. For the positive power the squared norm is the sum of squared coefficients because the square-free monomials are orthonormal. Jensen thus gives an upper bound $(2^k)^{1/16}<2$.
+\step{1}{3} The two tails (1).
+\pf The rank-one determinant identity of \nref{jc-coupling}, step $\langle1\rangle1$, says $g/h=\mathcal P/\mathfrak d_0$. By Cauchy--Schwarz and step $\langle1\rangle2$, both conditional moments of order $+1/16$ and $-1/16$ of $\abs g/(h\mathsf A_{\rm rat})$ are at most $\sqrt{2\cdot64}<12$. Markov gives (1).
+\step{1}{4} The entropy version (2).
+\pf With $D_{\rm loc}$ defined exactly as in \nref{jc-coupling} (b), split the positive logarithm into the two scale factors, apply conditional Jensen to the logarithm of $Y=\max(1,h\mathsf A_{\rm rat}/\abs g)^{1/16}$ divided by the conditional density of the tilt, and average. Its untilted conditional expectation $\E_eY$ is at most $13$. For a conditional tilt density $f$, Jensen gives $\E_e f\log Y\le\E_e f\log f+\log\E_eY$; it applies first to bounded truncations of $\log Y$, then by monotone convergence. The factor involving $\mathsf A_{\rm rat}$ contributes $\E_\mu\log^+(1/\mathsf A_{\rm rat})$; multiplication by $16$ and the $\mu$-average of the conditioning of \nref{jc-coupling} (b) give (2). Truncation permits an infinite right side.
+\step{1}{5} The capped weight (4).
+\pf The mark and row law agree with \nref{jc-coupling} (c) and use only potentials of the doubly deleted graph. The quantities $m_e$, $\mathsf H_e$ can be taken measurable, for instance $\{\mathsf H_e>r\}=\{\Prob_e(W_{\rm mark}>r)>0\}$ for rational $r$. If $m_e>0$, choose $\epsilon=(m_e/(24\mathsf H_e))^{16}$ in (1). The small-coupling event $\{\abs g/h\le\epsilon\mathsf A_{\rm rat}\}$ can then carry at most $\mathsf H_e\cdot12\epsilon^{1/16}=m_e/2$ of the conditional mark. On its complement $\abs g\ge h\epsilon\mathsf A_{\rm rat}$, and the remaining mark is at least $m_e/2$. Multiplying by this minimum coupling yields (4) with prefactor $h/(2\cdot24^{16})$. When $m_e=0$ the convention gives zero.
+\step{1}{6} The entropy bound.
+\pf Where $m_e>0$ the tilt has density $W_{\rm mark}/m_e$ with respect to $\Prob_e$. Integrating $\log(W_{\rm mark}/m_e)$ against $W_{\rm mark}/m_e$ and using $W_{\rm mark}\le\mathsf H_e$ bounds its relative entropy by $\log(\mathsf H_e/m_e)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ prove (a); step $\langle1\rangle4$ proves (b); steps $\langle1\rangle5$ and $\langle1\rangle6$ prove (c).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The statement fixes the setting of \nref{jc-coupling} for the report's phrase ``the doubly deleted graph and the further deletion of $k\le3$ neighbours from \texttt{jc-coupling}''; the fresh variables are the potentials on $N_1$, the exterior is the potentials of $\mathsf F_0$ together with the energy and the row, as in REVIEW36 \S9 item 3. The reading is the transcriber's. (ii) Part (c) states (4) at the exterior $e$, as the report does; the exterior, row and energy are those over which the criterion of \nref{js-criterion} integrates. (iii) The report's $W$ is written $W_{\rm mark}$ and its $t$ is written $\epsilon$ (as in REVIEW36 \S9 item 3); see \texttt{consolidation/rename/js.md}.
+\end{remark}
+\begin{remark}
+\emph{Scope.} All claims concern the joint uncut graph. A large common factor in the two coefficient norms cancels in $\mathsf A_{\rm rat}$. On a bridge with no alternative route $g=h$ and the two coefficient lists coincide, even in the presence of a pole of $K$ (when the port edge is a bridge the neighbour sets of the ports lie in disjoint components of the deleted graph, so $g=h$ and $\mathcal P=\mathfrak d_0$; REVIEW36 \S3 step $\langle1\rangle2$). Formula (2) replaces the norm penalty of \nref{jc-coupling} (3) by a ratio sensitive to the numerator; the right side of (2) may be infinite. Estimate (4) keeps the averaging outside the loss and can use only a portion of the exterior mass. The mass bound that would make it useful is not proved here (\nref{js-criterion}, \nref{js-open}).
+\end{remark}
+\begin{remark}
+\emph{Check.} The constants are closed-form arithmetic. The referee's script reproduced the rational inequalities; the polynomial moment bounds are analytic (REVIEW36 \S8). No sampling.
+\end{remark}

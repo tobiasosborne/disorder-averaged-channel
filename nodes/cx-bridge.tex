@@ -1,0 +1,64 @@
+\nodehead{cx-bridge}{Expected range of a Gaussian bridge with its Spitzer constant}{accepted}{none}
+\units{dimensionless: the increments have variance $v>0$ in arbitrary units; no lattice, no energy and no time are involved}
+\provenance{REPORT37 \S4, ``PROVED, check on the Gaussian iid bridge'', display (17) and its proof}{REVIEW37 verdict row ``Additional theorem (17)'' ``CORRECT'' (``Expected range for an iid Gaussian increment bridge, with explicit remainder''); section ``Gaussian check, numerics and provenance'', first paragraph; accepted statement 6 (section ``Statements eligible for acceptance'': ``This calculation is self-contained'')}{identity check only: the referee verified the cyclic identity on all $3279$ blocks of lengths $1$ through $7$ on a chosen three-element alphabet, by exact arithmetic (remark \emph{Check}); the estimates are analytic}
+\begin{statement}
+Let $v>0$ and $n\ge2$ an integer. Let $X_1,\dots,X_n$ be independent $N(0,v)$ random variables, $S_0=0$, $S_j=X_1+\dots+X_j$, and condition on $S_n=0$ (the Gaussian bridge). Then the expected range of the bridge is
+\begin{multline}
+ \E\Bigl[\max_{0\le j\le n}S_j-\min_{0\le j\le n}S_j\ \Big|\ S_n=0\Bigr]
+ =\sqrt{\frac{2v}{\pi}}\sum_{k=1}^{n-1}\sqrt{\frac{n-k}{nk}}\\
+ =\sqrt{\frac{\pi vn}{2}}+\sqrt{\frac{2v}{\pi}}\,\zeta(1/2)+e_n,\qquad\abs{e_n}\le6\sqrt{v/n}, \tag{1}
+\end{multline}
+where $\zeta(1/2)$ is the value of the Riemann zeta function at $1/2$, equivalently the convergent sum of $j^{-1/2}-2(\sqrt j-\sqrt{j-1})$ over $j\ge1$.
+\end{statement}
+\begin{proof}
+Local letters: $e_n$ of (1) is the final remainder; the report's $e_n$ for the singular sum of step $\langle1\rangle4$ is written $e'_n$ here.
+\step{1}{1} A deterministic block: the last increases of the cyclic rotations sum to $s_+$ (REPORT37 \S4; REVIEW37, first paragraph). Consider a deterministic block of $k$ increments with total $s$. Sum the last increase of the running maximum over its $k$ cyclic rotations.
+\step{2}{1} The case $s\le0$.
+\pf If $s\le0$, every last increase vanishes.
+\step{2}{2} The case $s>0$.
+\pf If $s>0$, extend the partial sums to all integer times by $S_{i+k}=S_i+s$. The past maximum preceding $i$ is the maximum over the last $k$ vertices. The last increase over the rotation ending at $i$ is the increase of this past maximum at $i$. Summing those increases over one period gives $s$. (REVIEW37: the periodically lifted path grows by $s$ every period and its past maximum immediately before each vertex is realised in the preceding period; the last increases of its cyclic rotations are the increments of that past maximum, summing to $s$.)
+\qedstep{1}
+\pf The sum over the $k$ rotations equals $s_+=\max(s,0)$.
+\step{1}{2} Exchangeability and the finite sum (REPORT37 \S4).
+\step{2}{1} The expected last increase.
+\pf The conditional Gaussian block law of the first $k$ increments given $S_n=0$ is exchangeable, so its expected last increase is $\E[(S_k)_+\mid S_n=0]/k$ (by step $\langle1\rangle1$).
+\step{2}{2} The variance.
+\pf The conditional Gaussian variance of $S_k$ given $S_n=0$ is $vk(n-k)/n$, by subtracting $kS_n/n$ from $S_k$ (REVIEW37: $S_k\mid S_n=0$ has variance $vk(n-k)/n$).
+\step{2}{3} The finite sum.
+\pf Sum over $k$ and use symmetry to double the mean maximum. Thus the answer is
+\[
+ \sqrt{2v/\pi}\sum_{k=1}^{n-1}\sqrt{\frac{n-k}{nk}},
+\]
+the first equality of (1) (REVIEW37: summing the expected last increases and doubling by sign symmetry proves the finite sum preceding (1)).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The regular part (REPORT37 \S4). Write $x^{-1/2}\sqrt{1-x}=x^{-1/2}+r(x)$ on $(0,1]$.
+\step{2}{1} The function $r$.
+\pf The difference $r$ extends continuously to zero and is nonincreasing from $0$ to $-1$, as seen by writing $r(x)=-\sqrt x/(1+\sqrt{1-x})$.
+\step{2}{2} The Riemann sum.
+\pf Its Riemann sum differs from $n$ times its integral by at most $2$ (REVIEW37: its unscaled Riemann sum has error at most $2$).
+\step{2}{3} The integral.
+\pf The integral of $x^{-1/2}\sqrt{1-x}$ is $\pi/2$ by $x=\sin^2t$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} The singular term (REPORT37 \S4). $\sum_{k=1}^{n-1}k^{-1/2}=2\sqrt n+\zeta(1/2)+e'_n$, where $\abs{e'_n}\le3/\sqrt{n-1}$ for $n\ge2$.
+\step{2}{1} The value $\zeta(1/2)$.
+\pf $\zeta(1/2)$ is equivalently the convergent sum of $j^{-1/2}-2(\sqrt j-\sqrt{j-1})$ over $j\ge1$.
+\step{2}{2} The tail.
+\pf Its tail is bounded by $\tfrac12\sum_{j\ge n}(j-1)^{-3/2}$, and replacing $2\sqrt{n-1}$ by $2\sqrt n$ costs at most $1/\sqrt{n-1}$. (REVIEW37: the singular sum has error at most $3/\sqrt{n-1}$ after subtracting $2\sqrt n+\zeta(1/2)$, by the telescoping tail.)
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{5} The estimate (1) (REPORT37 \S4; REVIEW37).
+\pf Steps $\langle1\rangle3$ and $\langle1\rangle4$ with step $\langle1\rangle2$ give (1): the integral $\pi/2$ gives the leading term $\sqrt{\pi vn/2}$ and $\zeta(1/2)$ the constant term. The resulting error is at most $\sqrt{2v/\pi}\,(2/\sqrt n+3/\sqrt{n-1})\le6\sqrt{v/n}$ for $n\ge2$ (REVIEW37). These estimates give (1) with remainder at most $6\sqrt{v/n}$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} This is a check of the \emph{convention} for a Spitzer constant, used by the report only to fix the displacement of the expected range. It concerns the \emph{mean} range of a bridge with independent identically distributed Gaussian increments. The tilted angular bridge of the chain has dependent increments, endpoint factors and killing; the rotation proof therefore supplies no Spitzer constant for the physical marked walk (REPORT37 \S4; REVIEW37: ``The angular tilted bridge has dependent increments, endpoint factors and killing''). Nothing in the node refers to a lattice, and it is not evidence about the lattice.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script verified the cyclic identity of step $\langle1\rangle1$ on all $3279$ blocks of lengths $1$ through $7$ on a chosen three-element alphabet, in exact arithmetic (REVIEW37 ``Gaussian check, numerics and provenance''). This is an identity check on small blocks of a deterministic identity, not evidence about the asymptotics; the asymptotic estimate (1) is proved analytically above.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes (17) with remainder $O(\sqrt{v/n})$; the explicit remainder $6\sqrt{v/n}$ and the range $n\ge2$ are the referee's (accepted statement 6). (ii) The step ``sum over $k$'' of step $\langle1\rangle2$, $\langle2\rangle3$ is read as follows: the expected last increases of the running maximum of the first $k$ increments, summed over $k=1,\dots,n-1$ (the term $k=n$ vanishes since $S_n=0$), give the expected maximum, the increases of the running maximum telescoping from $0$ to its final value; the report says only ``sum over $k$''. This is the transcriber's reading and does not strengthen the statement. (iii) The maximum and the minimum are over $0\le j\le n$ with $S_0=0$; the report does not write the index range.
+\end{remark}

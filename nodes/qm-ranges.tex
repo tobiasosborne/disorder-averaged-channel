@@ -1,0 +1,53 @@
+\nodehead{qm-ranges}{Complementary square-root ranges meet in a line; no operator domination}{accepted}{\nref{qa-kernel}, \nref{qc-row}}
+\units{physical units for $a=hs$ in step $\langle1\rangle3$; the statement holds for all $h,s>0$, $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window)}
+\provenance{REPORT39 \S3 F, steps $\langle1\rangle1$ to $\langle1\rangle3$, display (15); summary item 6}{REVIEW39 summary table item 6 (F): ``CORRECT'': whole-plane complementary square-root ranges for one use and receiver order at every finite block length; audit F.1 to F.3 (lines 115--121); accepted statement 6 (lines 166--172)}{the referee's exact finite-algebra check: a complex orthogonal pair in a finite quotient by the bond line gave exactly one common range direction (\texttt{theory/large\_t/review39\_scratch/independent.py}); the infinite-plane statements rest on the analytic arguments; no sampling}
+\begin{statement}
+\emph{\textbf{Which channel and what is not claimed.} The objects are the receiver and the full complementary (environment) states of the bond channel of the \emph{whole plane}, with the field (and, for a window, the time fraction) as the complement. The statement is about square-root ranges and about operator domination. It does \textbf{not} determine the closed-support overlap $\Tr[(I-\supp\mathfrak e_\alpha)\mathfrak e_\beta]$ that enters the coefficient of \texttt{qa-rare}, and it fixes no sign of any difference of Holevo informations or of any coherent information; the sign of the unassisted capacity at late finite times stays open (\texttt{qm-open}). The complementary range statement is for \emph{one use}.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$, $H=-JA+\sigma\diag(v)$, $\widetilde H=H/\sigma=\diag(v)-hA$, with \emph{every} $h,s>0$ and either time law (instant, $z=1$; ordinary window, time fraction $z$ uniform in $(0,1]$, independent in each independent use). Let $S=\{(0,0),(1,0)\}$, $\mathsf R=\C^S$, $\mathsf B=\ell^2(\Z^2)$. For $x\in\Z^2$, $i\in S$ put
+\[
+ f_{xi}(v,z)=\langle x\rvert\ee^{-\ii zs\widetilde H(v)}\lvert i\rangle ,
+\]
+a vector of the field space (with the time space $z\in(0,1]$ for a window; $z=1$ at an instant), and let $\alpha,\beta\in\C^S$ be an orthonormal pair of bond inputs. Let $\mathscr A_\alpha:\mathsf B\to\{\text{field (and time) space}\}$ be the Hilbert--Schmidt operator defined on site vectors by $\mathscr A_\alpha\lvert x\rangle=\sum_{i\in S}\alpha_if_{xi}$, and $\mathfrak e_\alpha=\mathscr A_\alpha\mathscr A_\alpha^\ast$ the complementary state of the input $\alpha$ in the full-field dilation (and likewise $\mathfrak e_\beta$). Then:
+\begin{enumerate}
+\item[(a)] (Range intersection, one use.)
+\begin{equation*}
+ \operatorname{Ran}\mathfrak e_\alpha^{1/2}\cap\operatorname{Ran}\mathfrak e_\beta^{1/2}=\C\sum_{i,j\in S}\alpha_i\beta_jf_{ji}.\tag{1}
+\end{equation*}
+The line on the right is nonzero (one-dimensional). Its coefficients in (1) are bilinear in $\alpha,\beta$, also for complex codewords.
+\item[(b)] (Complementary order, one use.) There is no finite $C$ with $\mathfrak e_\beta\preceq C\,\mathfrak e_\alpha$, and none with $\mathfrak e_\alpha\preceq C\,\mathfrak e_\beta$.
+\item[(c)] (Receiver order, every finite block length.) For every $k\ge1$ independent plane uses and every orthonormal pair $\alpha,\beta$ of pure block inputs in $(\C^S)^{\otimes k}$ (entangled across the uses allowed), let $\mathcal N^{\otimes k}(\lvert\alpha\rangle\langle\alpha\rvert)$ and $\mathcal N^{\otimes k}(\lvert\beta\rangle\langle\beta\rvert)$ be the two receiver states on $\mathsf B^{\otimes k}$ (the full receiver, uncompressed). There is no finite $C$ with $\mathcal N^{\otimes k}(\lvert\beta\rangle\langle\beta\rvert)\preceq C\,\mathcal N^{\otimes k}(\lvert\alpha\rangle\langle\alpha\rvert)$, and none with the roles exchanged.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): solve the range intersection using the exact kernel.
+\step{2}{1} Ranges.
+\pf $\mathfrak e_\alpha=\mathscr A_\alpha\mathscr A_\alpha^\ast$. Polar decomposition gives equality of the possibly nonclosed ranges $\operatorname{Ran}\mathscr A_\alpha=\operatorname{Ran}\mathfrak e_\alpha^{1/2}$: the partial isometry in $\mathscr A_\alpha=\mathfrak e_\alpha^{1/2}U$ has final space the support of $\mathfrak e_\alpha$ (and $\mathfrak e_\alpha^{1/2}=\mathscr A_\alpha U^\ast$). The same holds for $\beta$.
+\step{2}{2} The common map and its kernel.
+\pf For the common map $\mathscr A:e_i\otimes\lvert x\rangle\mapsto f_{xi}$ the Gram operator is twice the transpose of the normalised Choi operator in the site basis (the Hilbert--Schmidt norm of $\mathscr A$ is $\sqrt2$ by column normalisation). Its kernel is therefore the real antisymmetric line, by \nref{qa-kernel}\,(a).
+\step{2}{3} The equation.
+\pf An equality $\mathscr A_\alpha u=\mathscr A_\beta v$ ($u,v\in\mathsf B$) requires $\alpha\otimes u-\beta\otimes v$ to belong to that line. In the bond coordinates the line is also spanned by $\alpha\otimes\beta-\beta\otimes\alpha$, since $\alpha,\beta$ form a basis of the core (the determinant is nonzero). Comparing the two reference components gives $u=c_0\beta$, $v=c_0\alpha$ for a scalar $c_0$.
+\step{2}{4} The common vector.
+\pf The resulting vector in the field space, $c_0\sum_{i,j\in S}\alpha_i\beta_jf_{ji}$, does not vanish for $c_0\ne0$, since the product $\alpha\otimes\beta$ is outside the kernel (a nonzero simple tensor cannot be antisymmetric here). This proves (1).
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} (b): complementary order is excluded.
+\pf If $\mathfrak e_\beta\preceq C\mathfrak e_\alpha$ for finite $C$, then $\norm{\mathscr A_\beta^\ast y}\le\sqrt C\norm{\mathscr A_\alpha^\ast y}$ for all field vectors $y$. The rule $\mathscr A_\alpha^\ast y\mapsto\mathscr A_\beta^\ast y$ therefore extends to a bounded map on the closure of the first range and by zero on its orthogonal complement. Taking adjoints implies $\operatorname{Ran}\mathscr A_\beta\subset\operatorname{Ran}\mathscr A_\alpha$. But $\mathscr A_\beta$ is injective by the exact Choi kernel, since $\beta\otimes u$ for nonzero $u$ cannot be antisymmetric; it has infinite-dimensional range, contrary to (1) (which makes $\operatorname{Ran}\mathscr A_\beta\cap\operatorname{Ran}\mathscr A_\alpha$ a line). Exchanging $\alpha$ and $\beta$ excludes the other inequality.
+\step{1}{3} (c): receiver order is excluded by a far-row projection.
+\step{2}{1} The row and the ideal isometry.
+\pf At the horizontal row of \nref{qc-row}, the two launches (the two sites of $S$, with $l_0=0$) have the same distance $L$ to the row. Let $a=hs$, $c_L=(\ii a)^L/L!$, $\varkappa=1$ (instant) or $\varkappa=1/(2L+1)$ (window), and $e_L$ the single-column error of \nref{qc-row}\,(1) at $l_0=0$. After division by $c_L\sqrt\varkappa$, the field and time purification map of the row is within $\sqrt2\,e_L$ in operator norm of the ideal isometry $V^{(0)}_L$ that maps $e_i$ to $\psi_i\otimes(z^L/\sqrt\varkappa)$. Indeed the single-column errors are at most $e_L$ in the tilted law of \nref{qc-row}\,(b), equivalently in the original law with this normalisation, and there are two columns. The $\psi_i$ are orthogonal by the clean line unitarity.
+\step{2}{2} $k$ uses.
+\pf The $k$-fold map differs from the $k$-fold ideal map by at most $\epsilon_L=(1+\sqrt2\,e_L)^k-1$, by telescope and $\norm{V^{(0)}_L}=1$.
+\step{2}{3} The test.
+\pf On the row tensor block, take the rank-one receiver test given by the ideal encoded receiver vector of the second block codeword $\beta$. The expectation divided by $(\abs{c_L}^2\varkappa)^k$ is at most $\epsilon_L^2$ on the first input $\alpha$, and at least $(1-\epsilon_L)_+^2$ on the second. Since $e_L\to0$ as $L\to\infty$ at fixed $h,s$ (and $k$), $\epsilon_L\to0$ and the ratio of the two expectations is unbounded, so $\mathcal N^{\otimes k}(\lvert\beta\rangle\langle\beta\rvert)\preceq C\,\mathcal N^{\otimes k}(\lvert\alpha\rangle\langle\alpha\rvert)$ fails for every finite $C$. The opposite test (the ideal encoded vector of the first codeword) exchanges the two inputs. The actual row is part of the uncompressed receiver and the expectation has not been renormalised by success on either codeword.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf (a) by step $\langle1\rangle1$; (b) by step $\langle1\rangle2$; (c) by step $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The range statement (a) is for one use; the complementary non-domination (b) is for one use, and the node does not claim a complementary statement on $k$ uses. (ii) The closed complementary support in \texttt{qa-rare} cannot be replaced by the square-root range of (1): even though receiver and environment operator domination both fail, neither non-domination proves a sign for the difference of their Holevo informations (report \S5). Nothing here determines $\Tr[(I-\supp\mathfrak e_\alpha)\mathfrak e_\beta]$ in \texttt{qa-rare}, which involves a closed subspace (REVIEW39 F.2). (iii) The test in (c) is a bounded effect on the plane receiver; no conditional success channel and no postselected rate occurs (REVIEW39 F.3).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes $A_\alpha$, $A$ for $\mathscr A_\alpha$, $\mathscr A$ (\texttt{consolidation/rename/qm.md}). (ii) The referee's statement 6 says ``the same two order failures hold on the full receiver of any $k\ge1$ independent plane uses''; the report's summary says ``both receiver and complementary states of the pair fail mutual finite operator domination'' and its statement of F says ``the same absence of operator domination holds for the two receiver states, even for an orthonormal pair of entangled block inputs at any fixed block length''. The transcriber reads ``the same two order failures'' as the two directions of non-domination for the \emph{receiver} states on $k$ uses, which is what the proof in step $\langle1\rangle3$ treats, and records (c) accordingly. (iii) The report's statement of the line is in terms of $f_{xi}=(v,z\mapsto\langle x\rvert\ee^{-\ii zs\widetilde H(v)}\lvert i\rangle)$ with $z=1$ at an instant, as here. (iv) In step $\langle1\rangle3$ the transcriber writes out the ratio statement of the report (``their ratio excludes domination by any finite constant''): an expectation at most $\epsilon_L^2$ on one input and at least $(1-\epsilon_L)_+^2$ on the other, both divided by $(\abs{c_L}^2\varkappa)^k$. (v) The range of the receiver in (c) is the full plane receiver $\mathsf B^{\otimes k}$; the row of \nref{qc-row} is a subspace of it.
+\end{remark}

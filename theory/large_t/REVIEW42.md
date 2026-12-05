@@ -77,3 +77,82 @@ On the joint grid in potentials and energy the total operator variation is at mo
 | 11.13 | 0–1 | 1.717908 | 7.769302 | .971774 |
 | 11.249903 | 0–1 | 1.684472 | 7.666869 | .965241 |
 
+## 4. Two-pivot formula and grouped obstruction
+
+**§3.4, step 1.** With \(x\) deleted, solve the two remaining rows first for the \(l\) variable and then the \(j\) variable. This gives \(g_j=(r_j+N_0 r_l/u)/p\), and the \(l\)-entry of that solution is \(r_l/u+N_0g_j/u\). Inserting these in the \(x\)-row yields the stated numerator. The quadratic response of the two-row inverse to the link \((K,L_0)\) is \(L_0^2/u+(K+L_0N_0/u)^2/p\), giving the stated shift. These are symbolic rational identities, also checked by direct inversion in the referee scratch. The identity \(\mathcal N_x=\sum_{j\sim x}hG^{(x)}_{jy}\) holds before eliminating the sea. Apply the signed allocation inequality there, then to the numerator on the graph with \(x\) deleted. Since the factors are nonnegative, the two inequalities can be composed pointwise before integrating. The chosen summand has the two multipliers of (5). The change \((v_l,v_j)\mapsto(u,p)\) has Jacobian one away from the zero-probability poles. Division by \(|r_l|^s\) is on nonzero summands; when the allocated second summand vanishes its contribution is zero. A path reaching the source at \(j\) terminates after the first hop. The argument uses the real-energy finite-graph identity in `h-criterion`. `c-endpoint` is analogous Schur algebra at positive width.
+
+**Steps 2–3.** Taking the two direct links \(h\) and setting the bypass and first two source terms to zero gives both multipliers one and exactly \(\mathcal T_s^2 f\). A straight path and a leaf beyond the last site give the specified centered example. The scalar obstruction assumes the supersolution inequality on every input shift for the centered word; no positive probability at a single prescribed shift is needed. Positivity, \(f(0)=1\) and \(f\ge\varphi_0\) give \(A_m^j\ge(A_0^{mj})_{00}\) by the closed-path comparison. In the retained symmetric star matrix the top eigenvector has nonzero first component. Its eigenvalue on the center/normalized-row plane is at least \(\lambda_{\rm c}=(D_{\rm c}+\sqrt{D_{\rm c}^2+4B_{\rm c}^2})/2\). Taking even \(j\) removes all sign cancellations in the spectral sum; \(mj\)-th roots give \(A_m^{1/m}\ge\lambda_{\rm c}\). Since \(N_{mj}^{1/(mj)}\to\mu\), a constant group-weight susceptibility cannot converge when \(\mu A_m^{1/m}>1\). Jensen supplies the true-walk lower multiplier. A transfer with path-dependent outgoing weights would have to prove a new iteration inequality on reachable states.
+
+## 5. Energy resolution and repair
+
+**§3.5, step 1.** For \(|E|>8h\) and at most \(n\) block sites, each moment is at most \((|E|/2-4h)^{-s}+C_p^{s/p}(2ne^{-E^2/8})^{1-s/p}\). This follows by bounding the inverse norm on the Gaussian cutoff event and applying Hölder on its complement. Multiplication by \(F=h^{2s}C_s|\partial_{\rm e}S^+|\,|\partial_{\rm e}S|\) bounds the score, uniformly in depletions. This tends to zero at both ends of the energy axis.
+
+For clarity, the substitution \(\varepsilon=|E-E'|^{1/3}\) in the report requires \(\Delta=|E-E'|\le1\). Use \(n=|S|\), \(\chi=1-s/p\). If \(0<\Delta\le1\), outside the event \(\operatorname{dist}(E,\operatorname{spec}\widetilde H_D)\le2\Delta^{1/3}\), the two inverse norms are at most \(\Delta^{-1/3}\). Subtracting the inverses and taking the fractional power costs at most \(\Delta^{s/3}\). The exceptional probability is bounded by \(4Mn\Delta^{1/3}\). By Hölder the two exceptional moments cost at most \(2 C_p^{s/p}(4Mn)^\chi\Delta^{\chi/3}\) together. Take the maximum over the same finite family at both energies and sum with the boundary multiplicities. This gives
+\[
+ |b_s(S,E)-b_s(S,E')|\le
+ F\{\Delta^{s/3}+2C_p^{s/p}(4Mn)^\chi\Delta^{\chi/3}\}.
+\]
+Use zero at \(\Delta=0\) and the uniform bound \(2F C_s\) at \(\Delta>1\). This proves the claimed continuity and the finite-subcover conclusion for strict contraction of possibly different templates on a compact set.
+
+**Step 2, passage to infinite volume.** Equation (6) follows at fixed \(s\) by applying the root Hölder bound to the entire bounded set \(I\) and splitting the energy integral according to the certified templates. For a finite union of intervals the endpoint masses at the root vanish almost surely by the averaged density bound, so the energy-projected vector converges strongly at fixed \(t\). For general bounded Borel \(I\), choose compactly supported continuous \(g_j\) with \(\|g_j-\mathbf1_I\|_{L^2(dE)}\to0\). In every square and in infinite volume the expected squared norm of \((g_j-\mathbf1_I)(\widetilde H)\delta_o\) is at most \(M\|g_j-\mathbf1_I\|_2^2\), by the root averaging bound proved above (it passes to the infinite-volume measure first against continuous test functions). At fixed \(j,t\), continuous functional calculus on the core-convergent restrictions gives strong convergence for \(e^{-it\sigma E}g_j(E)\); dominated convergence then gives mean-square convergence. The triangle inequality and \(j\to\infty\) finish the projection limit, with the exterior projection a contraction. This proves (6) on the infinite lattice for the stated energy sets. With different exponents use Minkowski across the finitely many bands. For a bound on total escape the bands must cover the retained window; use the Gaussian high-energy tail for its complement. An untreated set contributes at most \(M\) times its Lebesgue measure to the expected root mass.
+
+**Step 3.** Let \(0<g\in L^1(I)\) almost everywhere on a band of positive measure and \(a_*=\operatorname{ess\,inf}_I a\) finite. The upper bound \(e^{-da_*}\int g\) and, for every \(\eta>0\), the lower bound \(e^{-d(a_*+\eta)}\int_{\{a\le a_*+\eta\}}g\) give
+\[
+ \lim_{d\to\infty}-d^{-1}\log\int_I g(E)e^{-da(E)}\,dE=a_*.
+\]
+Only the exponential rate of the positive envelope is determined. A single exceptional energy of measure zero has no effect on the essential infimum.
+
+## Computation, dependencies and improvement
+
+All author certificate commands from REPORT42 §4 were rerun under `nice -n 10` with single-thread numerical libraries and bytecode generation disabled. The two pivot outputs match all saved integer fields. The entire scalar output matches byte for byte, including the block upper bounds, the all-exponent recurrence, the three undepleted checks and the centered multipliers. Both seeded benchmark commands reproduce every displayed statistic apart from timings. The fit command reproduces the saved output exactly. It gives \(446\)–\(464\) at \(s=.8\) and \(501\)–\(518\) at \(s=.65\), at \(E=0\) for the full-box term. The \(s=.8\), \(r=96\) largest-sample share is .20823. No sample enters items 1–6.
+
+The independent checker also completed at \(11.110\). Its required loss is at most .6452421, its attained loss at least .6452444, on 833 rectangles. Its tilted product lies strictly between .99997379612 and .99997379613. The original and independent programs certify different lower sums for the same continuous inequality.
+
+Referee commands, from the project root, after setting `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1` in the environment:
+
+```sh
+nice -n 10 python3 -B theory/large_t/review42_scratch/independent.py 11110
+nice -n 10 python3 -B theory/large_t/review42_scratch/independent.py 11135
+nice -n 10 python3 -B theory/large_t/review42_scratch/identities.py
+```
+
+[Pivot at 11.110](review42_scratch/pivot11110.out) · [Pivot at 11.135](review42_scratch/pivot11135.out) · [Scalar certificates](review42_scratch/constants.out) · [Independent program](review42_scratch/independent.py) · [Independent 11.110 run](review42_scratch/independent11110.out) · [Independent 11.135 run](review42_scratch/independent11135.out) · [Exact algebra checks](review42_scratch/identities.py) · [Sample run](review42_scratch/benchmark.out) · [Large-square sample run](review42_scratch/benchmark-large.out) · [Fitted radii](review42_scratch/fit_benchmark.out)
+
+I checked the cited numerical results and proof ingredients against the node files and their DAG statuses. `h-criterion`, `z-threshold`, `s-rate`, `s-remainder`, `s-series` and `z-obstruction` are accepted, `z-walk` and `h-certificate` checked. The project improvement on 11.249903 is .139903 with Tomar or .114903 with Couronné, from the new pivot and walk count. The collar upper sizes are consequences of these signed estimates. The two-cut method has a literature precedent in Aizenman–Schenker–Friedrich–Hundertmark; REPORT42 supplies its own elementary Gaussian conditional estimate, geometry and explicit dynamical constants. The new grouped obstruction extends the centered compression of `z-obstruction` and uses Jensen's lower bound to reach 10.60. `h-bands` provides context for the energy split. The conjecture `k-two-pivot` and the comparison `k-weak-tail` are unused as premises. [Two-cut literature](https://arxiv.org/pdf/math-ph/9910022)
+
+## Statements that may enter the record as accepted
+
+Use \(H=-JA+\sigma\operatorname{diag}(v)\) on \(\ell^2(\mathbb Z^2)\), \(J,\sigma>0\), nearest-neighbour hopping, independent standard normal variables, \(h=J/\sigma\), \(w=1/h\), \(M=1/\sqrt{2\pi}\). Write \(B_R=\{|x|_\infty\le R\}\), \(d=R+1\), \(P_R(t)=\mathbb E\|\mathbf1_{B_R^c}e^{-itH}\delta_o\|^2\), and \(G_D=(H_D/\sigma-E)^{-1}\).
+
+1. **Signed confinement.** If \(\mu\le2.6586513\) and \(w\ge11.110\), or if \(\mu\le2.662343\) and \(w\ge11.135\), then for every integer \(R\ge0\),
+   \[
+     \sup_{t\in\mathbb R}P_R(t)\le(4+e^{80027})\, .999975^{d/2}.
+   \]
+   \(H\) is almost surely of pure point spectral type. Tomar v2, Theorem 1.1, supplies the first hypothesis; Couronné's introductory theorem in arXiv v2 and published abstract supply the second. Earlier nodes: `h-criterion`, `z-threshold` (paired-loss proof), `s-rate`, `s-remainder`, `s-series`.
+2. **Buffered criterion.** Let \(0<s<1\), \(c_s=\mathbb E|v|^{-s}\), \(C_s=2^{1-s/2}c_s\), and \(o\in S\subseteq B_r\) a finite template. Set \(S^+=S\cup\{x:\operatorname{dist}_1(x,S)=1\}\) and use directed outgoing bonds for \(\partial_e\). Define
+   \[
+   b_s(S,E)=h^{2s}C_s|\partial_e S^+|\max_{o\in D\subseteq S}
+        \sum_{(u,u')\in\partial_e S,\ u\in D}\mathbb E|G_D(o,u;E)|^s.
+   \]
+   If \(b_s(S,E)\le q<1\) for all real \(E\), \(q>0\), then with \(\nu=q^{1/(r+2)}\),
+   \[
+   \sup_{t\in\mathbb R}P_R(t)\le
+   \left[4+\frac{16M(4h+1)h^s C_s(2r+3)^2}{q(1-q)}\right]\nu^{d/2}.
+   \]
+   \(H\) is almost surely pure point. Earlier nodes: `s-rate`, `s-remainder`, `s-series`.
+3. **Sufficient radii and block integration.** Under either input and disorder half-line in statement 1, all \(B_r\), \(r\ge10^{10}\), satisfy \(b_{11/12}\le1/2\) at every energy. For \(w\) at least \(11.26,12,16,21\), respectively, \(r=200000,3000,600,300\) suffices with \(s=12/13\). For an \(n\)-site restriction, \(s<p<1,\ \chi=1-s/p,\ 2a\le\varepsilon\), the rational midpoint scheme at rational hopping encloses each moment with one-sided errors at most
+   \[
+   C_p^{s/p}[(2ne^{-L^2/2})^\chi+(6Mn\varepsilon)^\chi]+(2a/\varepsilon^2)^s+\epsilon_{\rm arithmetic}.
+   \]
+   It uses \(\lceil L/a\rceil^n\) potential cells for an equal minimal partition, cubic matrix-arithmetic cost per cell, and up to \(2^{|S|-1}\) depletions. Parameters and scalar errors can be chosen for any requested precision; the computable-real extension is given above. Uses statements 1–2 and the path bound in `h-criterion`, `z-threshold` and `z-walk` for the four further radii.
+4. **Block obstruction.** At \(E=0\), for every \(0<s<1\), the buffered score exceeds one on centered squares for all the radii in the nine-row exclusion table above and on the corner-entry \(2\times2\) plaquette at every listed disorder. In particular at \(w=2.309,10.1,11.13\) it fails through radii \(19,2,1\), respectively. The undepleted plaquette term alone exceeds one at \(10.1,11.13,11.249903\). The lower recurrence is REPORT42 (4) with the singleton bound \(48(h^sc_s)^2\); the nine-row table supplies uniform numerical constants. Uses the score in statement 2 and the centered finite compression and Bessel bounds in `z-obstruction`.
+5. **Grouped centered-word obstruction.** For any integer \(m\ge1\), \(0<s<1\), and scalar \(\mathfrak d_s\le f\le1\) with \(\mathcal T_s^m f\le A_m f\) at every shift, the per-edge factor is at least \(A_m^{1/m}\ge\lambda_{\rm c}\) with \(\lambda_{\rm c}\) given in §4 above and \(D_{\rm c},B_{\rm c}\) as in REPORT42 §3.3 step 5. With Jensen's bound and \(N=256\), \(\mu A_m^{1/m}\ge1.032330\) at \(10.1\) and \(\ge1.001896\) at \(10.60\). Hence grouping any fixed number of pivots under these hypotheses cannot give a summable constant-weight walk expansion there. The conditioned two-hop contribution before imposing the universal test is REPORT42 (5), with the terminal convention in §4 above. Earlier nodes: `h-criterion`, `z-obstruction`.
+6. **Energy-resolved criterion.** For any fixed finite template, \(0<s<p<1\), the all-depletion score tends to zero as \(|E|\to\infty\) and obeys the explicit modulus in §5. On a bounded Borel set \(I\) covered by finitely many certified bands with a common \(s\) and per-band \(b_s(S(E),E)\le q(E)<1,\ q(E)>0\), the infinite-lattice mean square escape for the energy-projected initial vector obeys, at every \(t\),
+   \[
+   \mathbb E\|\mathbf1_{B_R^c}e^{-itH}\mathbf1_I(H/\sigma)\delta_o\|^2
+   \le M\int_I \frac{4h^s C_s(2r(E)+3)^2}{q(E)(1-q(E))}
+             q(E)^{d/(r(E)+2)}\,dE.
+   \]
+   Different exponents on finitely many bands give the Minkowski sum of the individual square-root bounds before squaring. A positive integrable envelope with rates \(a(E)\ge0\) and essentially positive weight has logarithmic rate \(\operatorname{ess\,inf}_I a\), including zero. Uses statement 2 and the proof of `s-rate` (a) with root averaging in `s-remainder`.
+
+Item 7 may be recorded as sampled numerics. The proposed contracting state-dependent transfer and the sufficient radius of a directly integrated benchmark box remain open.

@@ -83,8 +83,8 @@ if __name__ == "__main__":
     parser.add_argument("--vector",action="store_true")
     args = parser.parse_args()
     if args.vector:
-        for l,n in [(12,48),(20,32)]:
+        for l,n in [(12,48),(20,32),(20,48)]:
             run(l,n,SIGMA,True)
     else:
-        for l,n,sigma in [(4,128,SIGMA),(12,128,SIGMA),(20,96,SIGMA),(12,64,6.),(12,64,12.)]:
+        for l,n,sigma in [(4,128,SIGMA),(12,128,SIGMA),(20,96,SIGMA),(20,128,SIGMA),(12,64,6.),(12,64,12.)]:
             run(l,n,sigma,False)

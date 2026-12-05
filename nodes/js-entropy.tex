@@ -1,0 +1,81 @@
+\nodehead{js-entropy}{Bounded Schur norm does not control the conditional entropy of the capped two-port mark}{accepted}{\nref{jc-coupling}, \nref{sr-resampling}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energy $E=0$, $0<h\le1/8$}
+\provenance{REPORT36 \S7.1 (statement and steps $\langle1\rangle1$ to $\langle1\rangle3$, including the quantitative open-set version in step $\langle1\rangle3$); \S1 item 6}{REVIEW36 \S6 (``Full repair of the bounded-Schur-norm counterexample'', steps $\langle1\rangle1$ to $\langle1\rangle4$), verdict table item 6 (line 12): ``\textbf{CORRECT AFTER REPAIR}. The bounded-norm obstruction holds on an open set. Section 6 below supplies the quantitative response estimate throughout that set and completes the entropy calculation''; accepted statement 6 (REVIEW36 \S9)}{exact identities: the pivots $1/u,u^2,1$; $G_0e_y=(1,h/u^2,h^2/u)^T$ and $(G_0)_{z'z'}=u+h^2+h^4/u^2$ at the centre (the author's script \texttt{theory/large\_t/scratch36/check.py} verifies the six-site Schur formulas symbolically; the referee's \texttt{theory/large\_t/review36\_scratch/check.py} checks both port shifts and the response bounds at a perturbed exterior with $(G_0)_{yy}=3/2$); closed forms: $\tfrac{h^2}2(\tfrac{h^2u}3-4h)\ge\tfrac{h^4u}8$ for $u\ge48/h$; $s\ge h^2u/3$ for $u\ge9$; $\log\Lambda\le\sqrt\Lambda/2$ for $\Lambda\ge256$; local identities and constants only, no sampling and no lattice asymptotics}
+\begin{statement}
+\textbf{Setting (a finite local counterexample; no large-distance assertion).} Fix $0<h\le1/8$ and $E=0$. Let $\Gamma=\{0,1,2\}\times\{0,1\}$ be the full open rectangle with all edges retained, the ports $u_1=(0,0)$, $u_2=(1,0)$ (the bottom sites in columns $0$ and $1$), the source $a=x=(0,1)$, which is the only neighbour of $u_1$ in $D=\Gamma\setminus\{u_1,u_2\}$ and hence the only \emph{fresh} site ($k=1$), and the detector $S$ the whole last column $\{2\}\times\{0,1\}$. The remaining sites of $D$, the \emph{exterior}, are $y=(1,1)$, $\hat y=(2,1)$, $z'=(2,0)$, in that order; $G_0=(\widetilde H_{\{y,\hat y,z'\}}-E)^{-1}$ is their inverse. Let $v$ be the standard Gaussian potential at $x$. The data $g$, $\varpi_1,\varpi_2$, $p$, $z$ are those of \nref{sr-resampling} for these ports, and the capped mark is
+\[
+ W_{\rm mark}=\rho(\varpi_1)\rho(\varpi_2)\,\frac{\abs{p_a}^2}{\norm p^2}\,\frac{\norm{\one_Sz}^2}{\norm z^2}\,\one_{\{\abs g\le1\}}
+\]
+(the mark of \nref{jc-coupling} (c) with cap $\abs g\le1$). For a configuration of the exterior potentials, the conditional law of $v$ with density $W_{\rm mark}/m_e$ relative to the standard Gaussian law, $m_e=\E_eW_{\rm mark}$ (the \emph{conditional capped-mark law}), has a relative entropy with respect to the standard Gaussian. Put
+\[
+ K=h^2(G_0)_{yy},\qquad \mathsf b=h^2\bigl[(G_0)_{yy}+(G_0)_{yz'}\bigr],\qquad
+ \mathsf s=h^2(e_y+e_{z'})^TG_0(e_y+e_{z'}),
+\]
+\[
+ a'_h=\frac{\ee^{-2}\rho(2)\rho(4/h)h^4}{32},\qquad
+ \Lambda_0(a)=\max\bigl\{256,\ 4[\log(4M/a)]^2\bigr\},
+\]
+with $M=1/\sqrt{2\pi}$ ($\Lambda_0(a'_h)$ is the report's $d''_0$).
+
+\textbf{Claim.} For every $u\ge\max\{16/h^4,\ 8\Lambda_0(a'_h)/h^4\}$ let $\mathcal O_u$ be the set of exterior potentials for which $G_0$ exists and
+\begin{equation*}
+ \tfrac12<(G_0)_{yy}<2,\quad \norm{G_0e_y}<2,\quad
+ \tfrac{h^2}2<\mathsf b<2h^2,\quad \abs{(G_0)_{z'y}}<1,\quad (G_0)_{z'z'}>u/2 . \tag{1}
+\end{equation*}
+Then $\mathcal O_u$ is open, contains the explicit centre $(v_y,v_{\hat y},v_{z'})=(1+h^2/u^2,\ u^2+h^2u,\ 1/u)$ and so has positive Gaussian probability. On $\mathcal O_u$ one has $h^2/2<\norm K<2h^2$ and the relative entropy of the conditional capped-mark law of $v$ is at least
+\begin{equation*}
+ \tfrac14\log\bigl(h^4u/8\bigr)-\log2 . \tag{2}
+\end{equation*}
+Consequently no locally bounded function of $\norm K$ alone can bound the conditional entropy of the actual capped two-port mark uniformly over the exteriors, even for one fresh Gaussian and fixed $0<h\le1/8$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Centre and open set.
+\pf For $u\ge16/h^4$, the three exterior potentials at the centre are $1+h^2/u^2$, $u^2+h^2u$, $1/u$. In elimination order $z',\hat y,y$ the pivots are $1/u,u^2,1$. Back substitution gives
+\[
+ G_0e_y=(1,\ h/u^2,\ h^2/u)^\top,\qquad
+ (G_0)_{z'z'}=u+h^2u^2\bigl(1/u^2+h^2/u^4\bigr)=u+h^2+h^4/u^2 .
+\]
+The centre satisfies all strict inequalities (1) (there $K=h^2$, $h^2\le\mathsf b\le2h^2$ and $\mathsf s\ge h^2u$), so the open set has positive Gaussian probability. On $\mathcal O_u$, $h^2/2<\norm K<2h^2$ and $\mathsf s\ge h^2(u/2-3/2)\ge h^2u/3$, as $u\ge9$.
+\step{1}{2} Exact response and cap bounds.
+\pf Let $l=\mathsf b/(v-K)$. The off-diagonal blocks between $x$ and the exterior are $-he_y$ and its transpose, while the two port sources on the deleted graph are $he_x$ and $h(e_y+e_{z'})$. Solving these block equations gives the two deleted responses (coordinates $x$ first)
+\[
+ w_1=(hl/\mathsf b)\bigl(1,\ hG_0e_y\bigr),\qquad
+ w_2=\bigl(l,\ hG_0[(1+l)e_y+e_{z'}]\bigr).
+\]
+Appending the fixed port components gives $p,z$ of \nref{sr-resampling}. The port shifts at $E=0$ are $\varpi_1=h^2l/\mathsf b$ and $\varpi_2=\mathsf s+\mathsf bl$, and $g=h(1+l)$. Thus the cap is exactly $l_0\le l\le l_0+2/h$, with $l_0=-1-1/h$, and $\abs{1+l}\le1/h$ throughout. In particular the $y$ coordinate of the second response obeys
+\[
+ \abs{(w_2)_y}\le h\abs{(G_0)_{yz'}}+h\abs{1+l}\abs{(G_0)_{yy}}<h+2<3
+\]
+on the open set. The $z'$ coordinate satisfies $\abs{(w_2)_{z'}}\ge hu/2-1\ge hu/3$. These estimates use the cap on $1+l$ directly in the response. Thus the squared norm of $z$ off the detector is at most $1+4/h^2+9$, counting the second port, $x$, and $y$. With $u\ge16/h^4$, $(hu/3)^2\ge1+4/h^2+9$ (multiply by $h^6$ and use $h\le1/8$). The detector intensity ratio $\norm{\one_Sz}^2/\norm z^2$ is at least $1/2$. The source intensity ratio equals $\bigl[1+(\mathsf b/(hl))^2+h^2\norm{G_0e_y}^2\bigr]^{-1}$, which is at least $1/2$ whenever $\abs l\ge1/h$ because $4h^4+4h^2<1$.
+\step{1}{3} Conditional mean.
+\pf Let $\Lambda=\mathsf b(\mathsf s+\mathsf bl_0)$ (the report's $d'$). Since $\abs{\mathsf bl_0}\le4h$, throughout the open set
+\[
+ \Lambda\ \ge\ \frac{h^2}2\Bigl(\frac{h^2u}3-4h\Bigr)\ \ge\ \frac{h^4u}8
+\]
+using $u\ge48/h$, which follows from $u\ge16/h^4$. At the centre the corresponding bound is $\Lambda\ge h^4u/2$. Divide the mark by $\rho(\mathsf s+\mathsf bl_0)>0$. Its second Gaussian density factor $\rho(\varpi_2)$ becomes $\ee^{-\Lambda(l-l_0)-\mathsf b^2(l-l_0)^2/2}$. On $[l_0,l_0+1/\Lambda]$, for $\Lambda\ge256$ this factor is at least $\ee^{-2}$ and $1/h\le\abs l\le2/h$. Also $\abs{h^2l/\mathsf b}\le4/h$, $\abs{K+\mathsf b/l}\le2h^2+2h^3\le2$, and
+\[
+ \rho(K+\mathsf b/l)\,\frac{\mathsf b}{l^2}\ \ge\ \rho(2)\,\frac{h^4}8 .
+\]
+This is the original local Gaussian mass per unit $l$ on that interval. Both intensity ratios are at least $1/2$ there by step $\langle1\rangle2$, and the first density is at least $\rho(4/h)$. The normalised-by-$\rho(\mathsf s+\mathsf bl_0)$ mean of the mark is consequently at least $a'_h/\Lambda$, with $a'_h=\ee^{-2}\rho(2)\rho(4/h)h^4/32$.
+\step{1}{4} Entropy.
+\pf Set $a=a'_h$ and assume $\Lambda\ge\Lambda_0(a)$. On the part of the cap where $l-l_0\ge1/\sqrt\Lambda$, the rescaled second density factor is at most $\ee^{-\sqrt\Lambda}$, the first density is at most $M$, and the intensities are at most one. Dividing by the rescaled mean from step $\langle1\rangle3$ gives tilted probability at most $M\Lambda\ee^{-\sqrt\Lambda}/a\le1/4$. The last inequality uses $\log\Lambda\le\sqrt\Lambda/2$ for $\Lambda\ge256$ and $\sqrt\Lambda/2\ge\log(4M/a)$. Thus $[l_0,l_0+1/\sqrt\Lambda]$ has tilted probability $p\ge3/4$. Its original Gaussian probability $q$ is at most $2Mh^4/\sqrt\Lambda\le1/\sqrt\Lambda$, since $\abs l\ge1/h$ on the interval. Integrating the relative entropy separately on this event and its complement by Jensen bounds it below by $p\log(1/q)-\log2$, which is at least $\tfrac14\log\Lambda-\log2$. For $u\ge\max\{16/h^4,\ 8\Lambda_0(a'_h)/h^4\}$ one has $\Lambda\ge h^4u/8\ge\Lambda_0(a'_h)$ on the whole open set, which gives (2).
+\step{1}{5} The conclusion about $\norm K$.
+\pf The norm $\norm K=h^2(G_0)_{yy}$ lies in the fixed bounded interval $(h^2/2,2h^2)$ with positive lower endpoint on $\mathcal O_u$, for every admissible $u$, while (2) tends to infinity with $u$. Consequently a locally bounded function of that norm alone cannot bound the conditional entropy, even almost surely over the exterior for this fixed graph and energy.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ prove (1) and (2) on $\mathcal O_u$; step $\langle1\rangle5$ gives the consequence.
+\end{proof}
+\begin{remark}
+\emph{Repair (REVIEW36 \S6; the node follows the referee's repaired statement and proof).} The report states the obstruction first at the explicit centres ($K=h^2$ exactly, $u\ge\max(16/h^4,2d'_0/h^4)$, constant $a_h=\ee^{-2}\rho(2)\rho(2/h)h^4/16$, $\Lambda\ge h^4u/2$) and then only sketches the quantitative open-set version (its step $\langle1\rangle3$). The referee rewrote it as a full repair: it supplies the response estimates throughout the open set (step $\langle1\rangle2$), the lower bound $\Lambda\ge h^4u/8$ using $u\ge48/h$, the constant $a'_h$ with $\rho(4/h)$ in place of $\rho(2/h)$ and $\rho(2)h^4/8$ in place of $\rho(2)h^4/4$ for the Gaussian mass per unit $l$, and the entropy computation with the threshold $\Lambda_0(a'_h)$ (the report's $d''_0$, with the threshold $u\ge\max(16/h^4,8d''_0/h^4)$). The statement and the steps above are the referee's. The verdict is ``\textbf{CORRECT AFTER REPAIR}''.
+\end{remark}
+\begin{remark}
+\emph{Centre.} At the explicit centres, where $\norm K=h^2$ exactly, $\mathsf b\ge h^2$ allows $\abs{h^2l/\mathsf b}\le2/h$ and Gaussian mass per unit $l$ at least $\rho(2)h^4/4$, which verifies the report's centre constant $a_h=\ee^{-2}\rho(2)\rho(2/h)h^4/16$; with $\Lambda_0(a_h)$ in place of $\Lambda_0(a'_h)$, $u\ge\max\{16/h^4,2\Lambda_0(a_h)/h^4\}$ gives at the centre the same entropy bound with $\Lambda\ge h^4u/2$ (REVIEW36 \S6 steps $\langle1\rangle3$, $\langle1\rangle4$). This centre statement is not part of the accepted statement 6, which is the open set.
+\end{remark}
+\begin{remark}
+\emph{Scope.} This is a local counterexample on a fixed two-dimensional rectangle at $E=0$ with one fresh Gaussian; it makes no large-distance assertion, and the six-site rectangle is a counterexample to a bound in terms of $\norm K$ alone and is not evidence about the lattice. Its total marked mass after averaging over exteriors is a separate issue (REPORT36 \S7.1 step $\langle1\rangle3$); neither this nor \nref{js-cap} estimates its share of the original distant plateau (REVIEW36 \S7). The large shift of the \emph{second} port, inside its Gaussian density, is essential here. The example is distinct from the conditional-coupling floor example of \nref{jc-rectangle}. The report's \S9 notes that \nref{js-scale} measures both the relative sizes of the determinant coefficients and the concentration of the actual capped weight.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The ports, the source and the detector are those of the report's \S7.1 step $\langle1\rangle1$ and of REVIEW36 \S6 (``the ports are the bottom sites in columns $0$ and $1$; the source is $x=(0,1)$; the detector is column $2$''); the mark is that of \nref{jc-coupling} (c) with $n^{\alpha/2}=1$, which the report calls ``the cap $\abs g\le1$''. The reading is the transcriber's. (ii) ``The relative entropy of the actual conditional capped-mark law'' is read as the relative entropy of the density $W_{\rm mark}/m_e$ with respect to the standard Gaussian law of $v$, as for $D_{\rm loc}$ in \nref{jc-coupling} (b). (iii) The condition ``where the inverse exists'' is read as: the exterior potentials for which $\widetilde H_{\{y,\hat y,z'\}}$ is invertible. (iv) The report's primes $b'$, $s'$ are written $\mathsf b$, $\mathsf s$ and its $d'$ is written $\Lambda$ (the referee's letter); see \texttt{consolidation/rename/js.md}. These readings do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} The centre identities (pivots $1/u,u^2,1$; $G_0e_y$; $(G_0)_{z'z'}$) are exact; the referee's script checked the port shifts and the response bounds at a perturbed exterior with $(G_0)_{yy}=3/2$. These are checks of identities and constants on a six-site system; they are not evidence about the lattice. No sampling.
+\end{remark}

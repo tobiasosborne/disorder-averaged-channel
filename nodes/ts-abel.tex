@@ -1,0 +1,100 @@
+\nodehead{ts-abel}{Boxed Abel fraction and energy-cell fraction both tend to zero on the early side}{accepted}{\nref{ts-transmission}, \nref{ts-contraction}, \nref{q-rate}, \nref{q-reduction}, \nref{q-crossing}, \nref{q-gap}, \nref{tp-energy}, \nref{tp-criteria}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies, widths and $\zeta=2\eta$ divided by $\sigma$; $u=\sigma t$ dimensionless time, $S=\sigma T$, $JT=hS$}
+\provenance{REPORT41 \S2 (display (3)), \S3.4 (displays (8), (9), (10)), \S3.5 steps $\langle1\rangle1$ to $\langle1\rangle3$ (display (12)); summary items 2 and 3}{REVIEW41 verdict rows 2 (``CORRECT'': ``The true Abel and cell fractions themselves tend to zero uniformly over the two stated width ranges. Their normalisation is the physical boxed plateau'') and 4, proof audit $\langle1\rangle4$ and $\langle1\rangle5$ (first part), accepted statement 2; the referee writes the undivided estimate (R1)}{referee's \texttt{theory/large\_t/review41\_scratch/check\_review41.py}: exact rational complex Liouville solve on a width-two rectangle against the marked-energy spectral row sum (identity (7)), the cell kernel, the tilted Gaussian coefficient; author's \texttt{check41.py} as in \texttt{ts-transmission}. Identities and constants on finite systems; the distance claims use the analytic estimates, no sampled quantity}
+\begin{statement}
+Let $W\ge2$ be an integer, $h>0$, launch and landing rows arbitrary, energies in $\sigma$-units. Let $\mathcal B_d=[-d^2,d^2]\times[1,W]$ be the box with open ends and open transverse edges, $N=(2d^2+1)W$, $b_j(x)=u_j(o)u_j(x)$ for the real normalized eigenvectors of $\widetilde H_{\mathcal B_d}$, and $P_{\mathrm{box}}$, $p_{\mathrm{box}}$, $\bar p_{\mathrm{box}}$, $Q^{\mathrm A}_{\mathrm{box}}$, $\mathcal C_d$, $\varepsilon_d$, $\mathrm{Ex}_d$ those of \nref{tp-criteria} (targets $x\in\mathcal B_d$, $x_1\ge d$). Use $\Lambda$, $K_0$, $B_s$, $R_s$, $D_{\mathrm c}$, $k$, $k_s$, $C_3$, $\mathsf a_\ast$, $q_0$ (of \nref{ts-transmission}), $M=(2\pi)^{-1/2}$, $H_{\mathrm c}$, $j_{\mathcal H}$, $m_{\mathcal H}$, $b_{\mathcal H}$ of \nref{ts-contraction}, $\mathsf F_{\mathrm{poly}}$, $\mathsf A_d$, $n_{\mathrm{floor}}$ (the $n$ of \nref{q-crossing} (a): $n-1=(2m+2)k$) of \nref{q-crossing}, and $B_\nu$, $H_-=\sqrt{d/(1000kB_\nu\log\mathsf A_d)}$ of \nref{q-gap} (1). For $\mathcal H\ge H_{\mathrm c}$ put
+\begin{equation}
+ j(d,\mathcal H)=\Bigl\lfloor\frac{d-1-k_s}{b_{\mathcal H}}\Bigr\rfloor,\quad
+ C_A=\frac{2K_0Wh\pi\mathsf a_\ast^2C_3}{1-\Lambda},\quad
+ U_d^{\mathrm{tail}}=\frac{2dMq_0^d}{1-q_0}+2e^{-(K_0+d-4h)^2/2},\tag{1}
+\end{equation}
+\begin{equation}
+ D_d(\mathcal H)=C_A\frac{\Lambda^{d-1}}{\mathsf F_{\mathrm{poly}}}\,2^{-j(d,\mathcal H)}+N\sqrt{U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}} .\tag{2}
+\end{equation}
+\textbf{Floor hypotheses (F):} $d\ge2$, $d-1\ge k_s$, $d^2\ge n_{\mathrm{floor}}+1$, $n_{\mathrm{floor}}-1\ge2k_s$.
+\begin{enumerate}
+\item[(a)] (Abel fraction at every height.) Under (F), for every $\mathcal H\ge H_{\mathrm c}$, uniformly in $2\eta\ge he^{-\mathcal H}$ and in the launch and landing rows,
+\begin{equation}
+ Q^{\mathrm A}_{\mathrm{box}}(\eta)\ \le\ C_A\Lambda^{d-1}2^{-j(d,\mathcal H)}+N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}},\qquad
+ \frac{Q^{\mathrm A}_{\mathrm{box}}(\eta)}{P_{\mathrm{box}}}\ \le\ D_d(\mathcal H).\tag{3}
+\end{equation}
+\item[(b)] (The early scale.) Let $S_{\max}=e^{2H_-}/h$ and assume the size tests
+\begin{equation}
+ \textbf{(S):}\quad\begin{gathered}d\ge2,\quad d^2\ge W,\quad d^2\ge n_{\mathrm{floor}}+1,\quad n_{\mathrm{floor}}-1\ge2k_s,\quad d-1-k_s\ge d/2,\\ H_-\ge1,\quad 2H_-\ge H_{\mathrm c},\quad k_s\le kB_\nu H_-^2 .\end{gathered}\tag{4}
+\end{equation}
+Then (F) holds, $j(d,2H_-)\ge100\log\mathsf A_d-1$ and
+\[
+ D_d(2H_-)\ \le\ 2C_A\mathsf A_d^{\,1-100\log2}+N\sqrt{U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}}.
+\]
+At fixed $W,h$, $D_d(2H_-)\to0$ as $d\to\infty$ along integers satisfying (S).
+\item[(c)] (The two early hypotheses of \nref{tp-criteria}.) Under (S):
+\begin{equation}
+ \frac{\bar p_{\mathrm{box}}(S)}{P_{\mathrm{box}}}\le e\,D_d(2H_-)\quad(0<S\le S_{\max}),\qquad
+ \mathrm{Ex}_d\le D_d(2H_-),\tag{5}
+\end{equation}
+\begin{equation}
+ \varepsilon_d\ \le\ \sup_{\mathsf w\ge he^{-H_-}}\mathcal C_d(\mathsf w)\ \le\ \frac4\pi\Bigl[e\,D_d(2H_-)+Ne^{-H_-}\Bigr].\tag{6}
+\end{equation}
+Here $\varepsilon_d$ and $\mathrm{Ex}_d$ are exactly the positive-part suprema of \nref{tp-criteria} (3) and (5), with its barred-time, energy-cell and mark conventions. At fixed $W,h$, along integers satisfying (S), $Ne^{-H_-}\to0$, hence $\varepsilon_d\to0$ and $\mathrm{Ex}_d\to0$: the estimates (3) and (5) of \nref{tp-criteria} hold.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} The signed row identity. For $\zeta=2\eta>0$,
+\begin{equation}
+ Q^{\mathrm A}_{\mathrm{box}}(\eta)=\E\sum_{x,j}b_j(x)\,\zeta\,\Im G_{xo}(E_j+\ii\zeta),\tag{7}
+\end{equation}
+the sum over targets $x\in\mathcal B_d$, $x_1\ge d$ and levels $j$ of the box, $G=(\widetilde H_{\mathcal B_d}-z)^{-1}$.
+\pf Expand the finite-box time probability in the real eigenvectors and integrate each cosine at exponential time rate $\zeta=2\eta$: $\zeta\int_0^\infty e^{-\zeta u}\cos(\Delta u)\,\mathrm du=\zeta^2/(\Delta^2+\zeta^2)$. This is the signed row identity of \nref{q-reduction}, proof step $\langle1\rangle1$, with its rate parameter renamed $\zeta$. Indeed the $k$-th term on the right of (7) has the second factor $b_k\zeta^2/[(E_k-E_j)^2+\zeta^2]$, because for the resolvent convention $(\widetilde H-z)^{-1}$ the imaginary part of its $k$-th eigenvalue term at $z=E_j+\ii\zeta$ is $b_k\zeta/[(E_j-E_k)^2+\zeta^2]$.
+\step{1}{2} Rows with $\abs{E_j}>K_0$ contribute at most $N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}}$ in absolute value to $Q^{\mathrm A}_{\mathrm{box}}(\eta)$, under (F).
+\pf For $\abs{E_j}>K_0$ the squared mass is at most $U_d^{\mathrm{tail}}$ by \nref{tp-energy} (c) (its estimate for this very box and squared-mark law; the hypotheses (F) and $d-1\ge k_s$ are sufficient also for its off-band calculation, which comes from \nref{q-rate}, proof step $\langle1\rangle11$, independently of its in-band requirement $d\ge k_s+2$). For each time and landing split the two amplitude factors of $p_{\mathrm{box}}(u)$, restricting just one to these rows. The square of each factor is at most $N$ times the corresponding sum of squared marks. Apply Cauchy--Schwarz in the exponential time law, the disorder and the sum over landings: the absolute value of the signed contribution of this group of rows is at most $N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}}$.
+\step{1}{3} For $\abs{E_j}\le K_0$, and for an in-band landing $x_1=n$ ($n\ge d$), (7) is majorized by the absolute-mark integrand with the clipped multipliers on the tested intervals.
+\step{2}{1} The majorization.
+\pf By \nref{ts-transmission} (b), with $\zeta=2\eta$, each absolute row is at most $\abs{b_j(x)}\prod_{\mathcal I}\varkappa_{\mathcal I}(E_j,\zeta)$ for every family of strictly interior intervals of the $n-1$ interior columns separated by at least one unused column; from the launch end of the $n-1$ interior columns use $\lfloor(n-1-k_s)/b_{\mathcal H}\rfloor$ blocks of \nref{ts-contraction}, each tested on its $m_{\mathcal H}$ columns after $k_s$ free ones, leaving at least $k_s$ final columns to smooth the terminal field. There is at least one unused column between tested intervals ($k_s\ge1$). The upper bound is therefore a sum of the positive marks $\abs{b_j(x)}P_{\mathcal I}(E_j)$, $P_{\mathcal I}(E)=\prod_{\mathcal I}\varkappa_{\mathcal I}(E,\zeta)$.
+\step{2}{2} The change of variables.
+\pf At fixed $E$ these test functions depend only on interior potentials. The exact two-port change of variables \nref{q-rate} (a) (proof steps $\langle1\rangle1$ to $\langle1\rangle3$) therefore represents this integrand by the \emph{absolute-mark} transfer, with the multipliers on precisely the same words: the change of variable for $v_x$ cancels $\abs{u_j(x)}^2$ and evaluates the test at the integration energy $E$; the remaining integration at $v_o=h\tan\theta$ gives (1) of that node with the same test. Neither integration moves the arguments of the multipliers away from $E$, nor assigns an independent copy of the potentials to the positive-height factor. Null charts are assigned the value zero (\nref{q-rate} (a), proof steps $\langle1\rangle1$--$\langle1\rangle3$). Conditioning on the exteriors and both passive endpoint columns leaves all $n-1$ interior Gaussian columns independent.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} The tested absolute-mark density per landing at $x_1=n$ is at most $h\pi\mathsf a_\ast^2C_3\Lambda^{n-1}2^{-\lfloor(n-1-k_s)/b_{\mathcal H}\rfloor}$, uniformly in $\mathcal H\ge H_{\mathrm c}$ and $\zeta\ge he^{-\mathcal H}$, also conditional on the outside data wherever the port charts are defined.
+\pf The terminal field has fibre $L^2(\mathrm d\theta/\pi)$ norm at most $\mathsf a_\ast$ by unitarity of the join and port chart (\nref{q-rate}, proof step $\langle1\rangle3$); its integral is at most $\mathsf a_\ast$ ($L^1(\omega)\le\mathsf a_\ast$). The last $k_s$ unrestricted columns smooth it to at most $B_s\mathsf a_\ast$ by \nref{q-rate} (7) and Cauchy--Schwarz. Bound this constant by $B_s\mathsf a_\ast e_E/\min e_E$, apply the remaining untested column kernels and (2) of \nref{ts-contraction} to the tested kernels in pullback order, then use $\max e_E/\min e_E\le R_s$. The left port density, transported through its chart, preserves its fibre $L^2$ norm and its positive input has integral at most $\mathsf a_\ast$. The power $\Lambda^{n-1-k_s}$ is at most $D_{\mathrm c}^{k_s}\Lambda^{n-1}$ (since $\Lambda^{-k_s}\le D_{\mathrm c}^{k_s}$), and $C_3=(1+B_s)R_sD_{\mathrm c}^{k_s}$ covers all constants. Including $h\pi$ from the physical port integral (change to normalized angle), the density is at most the stated bound. The singular charts have zero measure (\nref{q-rate} (a)).
+\step{1}{5} (3).
+\pf Integrate the bound of step $\langle1\rangle4$ over the band length $2K_0$, sum over the at most $W$ landings per column, and sum the geometric series over $n\ge d$ (the exponent $\lfloor(n-1-k_s)/b_{\mathcal H}\rfloor$ is nondecreasing in $n$): $2K_0Wh\pi\mathsf a_\ast^2C_3\Lambda^{d-1}2^{-j(d,\mathcal H)}/(1-\Lambda)=C_A\Lambda^{d-1}2^{-j(d,\mathcal H)}$. Add the off-band rows of step $\langle1\rangle2$. This is the first estimate in (3), uniform in the indicated height $2\eta\ge he^{-\mathcal H}$ and in all rows. Dividing by $P_{\mathrm{box}}\ge\mathsf F_{\mathrm{poly}}$ (\nref{q-crossing} (a)) gives $D_d(\mathcal H)$: the second term becomes $N\sqrt{U_d^{\mathrm{tail}}P_{\mathrm{box}}}/P_{\mathrm{box}}\le N\sqrt{U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}}$. This proves (a).
+\step{1}{6} (b): $j(d,2H_-)\ge100\log\mathsf A_d-1$ and the bound on $D_d(2H_-)$.
+\pf Under (S), $\mathcal H=2H_-\ge1$ and $j_{\mathcal H}\le B_\nu\mathcal H^2$ by \nref{q-gap} (1) at $\mathcal H\ge1$ ($(1+\mathcal H)^2\le4\mathcal H^2$ and the ceiling costs at most $\mathcal H^2$). Hence $m_{\mathcal H}=kj_{\mathcal H}\le4kB_\nu H_-^2$ and, with $k_s\le kB_\nu H_-^2$, $b_{\mathcal H}\le5kB_\nu H_-^2$. Since $d-1-k_s\ge d/2$ and $H_-^2=d/(1000kB_\nu\log\mathsf A_d)$, $j(d,2H_-)\ge\lfloor100\log\mathsf A_d\rfloor\ge100\log\mathsf A_d-1$. As $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}\le\mathsf A_d$, the band term of (2) is at most $C_A\mathsf A_d\cdot2\cdot2^{-100\log\mathsf A_d}=2C_A\mathsf A_d^{1-100\log2}$.
+\step{1}{7} (b): $D_d(2H_-)\to0$ along (S) at fixed $W,h$.
+\pf $\mathsf A_d\ge d+2\to\infty$ and $1-100\log2<0$, so the band term tends to zero. In the second term, $N$ and $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}$ (and $1/\mathsf F_{\mathrm{poly}}\le\mathrm{poly}(d)\Lambda^{-d}$) have polynomial growth (\nref{q-crossing} (a)), $q_0<\Lambda/2$ (\nref{ts-transmission} (a)), and the other exponential in $U_d^{\mathrm{tail}}$ is Gaussian in $d$.
+\step{1}{8} (c), first part of (5): for $0<S\le S_{\max}$, $\bar p_{\mathrm{box}}(S)\le e\,Q^{\mathrm A}_{\mathrm{box}}(1/(2S))$, hence $\bar p_{\mathrm{box}}(S)/P_{\mathrm{box}}\le eD_d(2H_-)$.
+\pf By positivity of $p_{\mathrm{box}}$ retain only the times $u\le S$ in the Abel clock of mean $S$ (rate $\zeta=1/S$, $\eta=1/(2S)$): $\zeta\int_0^\infty e^{-\zeta u}p_{\mathrm{box}}\ge S^{-1}e^{-1}\int_0^Sp_{\mathrm{box}}$. For $S\le S_{\max}$, $2\eta=1/S\ge he^{-2H_-}$, so (a) applies with $\mathcal H=2H_-\ge H_{\mathrm c}$.
+\step{1}{9} (c), second part of (5): $\mathrm{Ex}_d\le D_d(2H_-)$.
+\pf The range $\eta\ge(h/2)e^{-H_-}$ of the supremum $\mathrm{Ex}_d$ of \nref{tp-criteria} (5) lies in $2\eta\ge he^{-2H_-}$. The Abel excess of \nref{tp-criteria} (5) is the positive part of $Q^{\mathrm A}_{\mathrm{box}}(\eta)/P_{\mathrm{box}}$ minus the integrated frozen fraction $\E_{\mathrm{mark}}[(1+(\eta/c(E_j))^2)^{-1/2}]$ at the same $\eta$; the subtracted term is nonnegative, so $\mathrm{Ex}_d\le\sup_\eta Q^{\mathrm A}_{\mathrm{box}}(\eta)/P_{\mathrm{box}}\le D_d(2H_-)$ by (3).
+\step{1}{10} (c), (6).
+\step{2}{1} Set $\varsigma(u)=\min(1,4/(\mathsf wu)^2)$ and $\mathsf B_{\mathrm{cum}}(u)=\int_0^up_{\mathrm{box}}(v)\,\mathrm dv/P_{\mathrm{box}}$. Then $\mathsf B_{\mathrm{cum}}(u)\le eD_d(2H_-)u$ for $u\le S_{\max}$.
+\pf This is step $\langle1\rangle8$ in integrated form: $\bar p_{\mathrm{box}}(u)\le eD_d(2H_-)P_{\mathrm{box}}$ for $0<u\le S_{\max}$.
+\step{2}{2} $\int_0^{S_{\max}}\varsigma\,\mathrm d\mathsf B_{\mathrm{cum}}\le eD_d(2H_-)\int_0^{S_{\max}}\varsigma\,\mathrm du$.
+\pf The cell identity of \nref{tp-criteria} (a), (2), with all signed terms retained, uses the time kernel $(\mathsf w/\pi)\sinc^2(\mathsf wu/2)$, majorized by $(\mathsf w/\pi)\varsigma(u)$. Integrate by parts against the nonincreasing $\varsigma$:
+\[
+ \int_0^{S_{\max}}\varsigma\,\mathrm d\mathsf B_{\mathrm{cum}}\le eD_d(2H_-)\Bigl[S_{\max}\varsigma(S_{\max})-\int_0^{S_{\max}}u\,\mathrm d\varsigma(u)\Bigr]=eD_d(2H_-)\int_0^{S_{\max}}\varsigma\,\mathrm du .
+\]
+\step{2}{3} The tail beyond $S_{\max}$.
+\pf The instantaneous bound $p_{\mathrm{box}}\le NP_{\mathrm{box}}$ (Cauchy--Schwarz on the eigenfunction sum) gives, after multiplication by $\mathsf w/\pi$, a tail of at most $4N/(\pi\mathsf wS_{\max})$. For every $\mathsf w\ge he^{-H_-}$, $\mathsf wS_{\max}\ge e^{H_-}$.
+\step{2}{4} Conclusion.
+\pf The integral of $\varsigma$ over $[0,\infty)$ is $4/\mathsf w$. By the cell identity
+\[
+ \mathcal C_d(\mathsf w)=\frac{\mathsf w}{\pi P_{\mathrm{box}}}\int_0^\infty\sinc^2(\mathsf wu/2)\,p_{\mathrm{box}}(u)\,\mathrm du
+\]
+the part of $\mathcal C_d(\mathsf w)$ from $[0,S_{\max}]$ is at most $(\mathsf w/\pi)eD_d(2H_-)(4/\mathsf w)=(4/\pi)eD_d(2H_-)$, and the tail at most $(4/\pi)Ne^{-H_-}$. Since $\mathcal C_d(\mathsf w)-\Prob_{\mathrm{mark}}\{c(E_j)\ge\mathsf w\}\le\mathcal C_d(\mathsf w)$ (the squared-mark probability is nonnegative) the estimate applies to the positive part and the supremum of $\varepsilon_d$ exactly as printed. Neither proof requires a pointwise comparison of currents or a sign assumption about a neighbouring level.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{11} $Ne^{-H_-}\to0$ along (S).
+\pf $N$ has polynomial growth and $H_-^{-1}=O_{W,h}(\sqrt{\log(d+1)/d})$ (\nref{q-gap} (b)), so $H_-$ grows faster than $\log N$. With step $\langle1\rangle7$ this gives $\varepsilon_d\to0$ and $\mathrm{Ex}_d\to0$.
+\qedstep{1}
+\pf Step $\langle1\rangle5$ gives (a); steps $\langle1\rangle6$ and $\langle1\rangle7$ give (b); steps $\langle1\rangle8$ to $\langle1\rangle11$ give (c). The hypotheses (F) are contained in (S).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The sources write ``Assume the floor hypotheses in \S3.5'' and ``for $d-1\ge k_s$''. The transcriber reads them as the list (F): the two floor conditions $d^2\ge n_{\mathrm{floor}}+1$, $n_{\mathrm{floor}}-1\ge2k_s$ of \nref{q-crossing} (a), with $d\ge2$ and $d-1\ge k_s$, as in the referee's accepted statement 2. (ii) The tests (S) are the seven size conditions displayed in the report's (11) after the definitions of $\mathsf f_1,\mathsf f_2$ ($d^2\ge W$, $d^2\ge n_{\mathrm{floor}}+1$, $n_{\mathrm{floor}}-1\ge2k_s$, $d-1-k_s\ge d/2$, $H_-\ge1$, $2H_-\ge H_{\mathrm c}$, $k_s\le kB_\nu H_-^2$) together with $d\ge2$, which the referee's accepted statements 1 and 2 add; no condition of (11) is dropped. The conditions ``$\mathsf f_2<1$ and $(eD_d(2H_-)+\mathsf f_1)/(1-\mathsf f_2)<f$'' are not part of (11) but of the statement of \S3.5; they belong to \nref{ts-crossing} (a). (iii) ``The hypotheses of (S) hold at all large $d$'' is not part of this statement; an explicit onset after which they all hold is \nref{ts-crossing} (b). The limits are therefore stated along integers satisfying (S). (iv) $\varepsilon_d$ is bounded by the cell supremum because the subtracted probability is nonnegative, as the sources state. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Everything is at fixed $W$ and $h$; the onset depends on $W,h$ through the quoted constants and is not uniform in the width. The bound (3) is for the boxed true Abel fraction, normalized by the physical boxed plateau $P_{\mathrm{box}}$; it is not an estimate of the full-strip fraction (that comparison costs the confinement errors of \nref{q-confinement} (5), see \nref{ts-crossing}). At $\mathcal H=c\sqrt d$ the number of tested blocks in (3) stays bounded as $d$ grows, against the ratio $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}$, so (3) gives no estimate at that scale (see \nref{ts-open}).
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script compares an exact rational complex Liouville solve on a width-two rectangle with the marked-energy spectral row sum (identity (7)) and checks the cell kernel and the tilted Gaussian coefficient; these are identity and constant checks on one finite system and do not test (3), (5) or (6) as inequalities in $d$.
+\end{remark}

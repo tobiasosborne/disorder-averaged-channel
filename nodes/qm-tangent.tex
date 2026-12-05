@@ -1,0 +1,55 @@
+\nodehead{qm-tangent}{Closed tangent cone of the plane plateau in the fixed-reference slice}{accepted}{\nref{qa-tests}, \nref{qa-kernel}, \nref{qa-rectangle}}
+\units{$\sigma$-units for the scaled time $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window), $h=J/\sigma$}
+\provenance{REPORT39 \S3 A, steps $\langle1\rangle1$, $\langle1\rangle2$; summary item 1}{REVIEW39 summary table item 1 (A): ``CORRECT''; \S``Audit of the numbered proof steps'' A.1, A.2 (lines 23--27); accepted statement 1 (line 151)}{none computed; no sampling}
+\begin{statement}
+\emph{This node is a closure statement about directions at the plateau of the plane channel. \textbf{It gives no positive step size along any direction:} it does not say that any segment from the plateau $\Gamma_\infty$ towards $\Gamma_s$, or towards any other state, lies in the set of extendible states. It does not decide antidegradability of the bond channel of the plane.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$, $H=-JA+\sigma\diag(v)$, with $0<h\le2^{-64}$ and either time law (instant $s=\sigma\abs t$, ordinary window $s=\sigma T$). Let $S=\{(0,0),(1,0)\}$, $\mathsf R=\C^S$, $\mathsf B=\ell^2(\Z^2)$ and $\mathsf B'$ a copy. Let $\Gamma_s$ be the normalised reference-first Choi state of the plane channel $\mathcal N_s=\Phi_t\rvert_S$ (resp.\ $\bar\Phi_T\rvert_S$) on $\mathsf R\otimes\mathsf B$ and $\Gamma_\infty$ that of the plane plateau $\Phi_\infty\rvert_S$ (\nref{qa-rectangle}, \nref{qa-tests}). Let $\lvert\mathsf{as}\rangle=(\lvert0,1\rangle-\lvert1,0\rangle)/\sqrt2$ (reference first), $\mathscr W=\lvert\mathsf{as}\rangle^\perp\subset\mathsf R\otimes\mathsf B$ with projection $\one_{\mathscr W}$. Let $\mathscr F$ be the free-reference face of \nref{qa-tests}\,(c): the set of states $\gamma$ on $\mathsf R\otimes\mathsf B$ supported in $\mathscr W$ ($\gamma=\one_{\mathscr W}\gamma\one_{\mathscr W}$) that are the common marginal of a positive receiver-swap invariant extension on $\mathsf R\otimes\mathsf B\otimes\mathsf B'$ supported in the common kernel of the two bond antisymmetric projections (two-extendible states with the bond kernel imposed); the reference marginal is free. Let
+\[
+ \mathscr F_{\rm tp}=\{\gamma\in\mathscr F:\ \Tr_{\mathsf B}\gamma=I/2\}
+\]
+be its fixed-reference slice (``trace preserving'': the reference marginal of the Choi state of a channel is $I/2$). Then the closure in trace norm
+\[
+ \mathscr T=\overline{\{b(\gamma-\Gamma_\infty):\ b\ge0,\ \gamma\in\mathscr F_{\rm tp}\}}^{\,\norm\cdot_1}
+\]
+is exactly the space
+\[
+ \mathscr T=\{X=X^\ast\ \text{trace class}:\ \one_{\mathscr W}X\one_{\mathscr W}=X,\ \Tr_{\mathsf B}X=0\}.
+\]
+Moreover $\Gamma_s-\Gamma_\infty\in\mathscr T$ for either time law and every $s>0$ (at this $h$); that is, the physical finite-time correction is a tangent direction of the fixed-reference slice.
+\end{statement}
+\begin{proof}
+\step{1}{1} A free-reference radial direction can be repaired with controlled cost.
+\step{2}{1} The data.
+\pf Take $X=b(\gamma-\Gamma_\infty)$ with $b>0$ and $\gamma\in\mathscr F$ (free reference), and put $\Xi=\Tr_{\mathsf B}\gamma-I/2$. Since $\Gamma_\infty$ has reference marginal $I/2$ and $\Tr\gamma=1$, $\Xi$ is a traceless Hermitian $2\times2$ matrix, and $\Tr_{\mathsf B}X=b\,\Xi$. Choose an exterior blank unit vector $x_\flat\perp\ell^2(S)$ in $\mathsf B$.
+\step{2}{2} The case $\Xi\ne0$.
+\pf Put $a=2\norm\Xi_\infty$, $\lambda=a/(1+a)$ and $\kappa=I/2-\Xi/a$. This is a state, because $\Xi$ is traceless and $-\norm\Xi_\infty I\le\Xi\le\norm\Xi_\infty I$. The state $\kappa\otimes\lvert x_\flat\rangle\langle x_\flat\rvert$ lies in $\mathscr F$, by preparing the same blank on both receivers. The convex combination
+\begin{equation*}
+ \gamma'=(1-\lambda)\gamma+\lambda\,\kappa\otimes\lvert x_\flat\rangle\langle x_\flat\rvert \tag{1}
+\end{equation*}
+lies in $\mathscr F$ and has reference marginal $I/2$ (the new reference error is $(1-\lambda)\Xi-\lambda\Xi/a=0$). It satisfies
+\[
+ \norm{b(\gamma'-\Gamma_\infty)-X}_1\le2b\lambda\le4\norm{\Tr_{\mathsf B}X}_\infty .
+\]
+\step{2}{3} The case $\Xi=0$.
+\pf Use $\gamma'=\gamma$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$ every free-reference radial direction is within $4\norm{\Tr_{\mathsf B}X}_\infty$ in trace norm of a direction $b(\gamma'-\Gamma_\infty)$ with $\gamma'\in\mathscr F_{\rm tp}$.
+\step{1}{2} The repaired cone is dense in the stated linear space, and the converse inclusion.
+\step{2}{1} Density.
+\pf Let $X$ be Hermitian, trace class, $X=\one_{\mathscr W}X\one_{\mathscr W}$ with $\Tr_{\mathsf B}X=0$. Then $X$ is traceless, so by \nref{qa-tests}\,(c) it is a trace-norm limit of free-reference radial directions $X_j$. The norm of $\Tr_{\mathsf B}X_j$ tends to zero by trace-norm contractivity of the partial trace on Hermitian operators. Step $\langle1\rangle1$ gives physical radial directions (with $\gamma'\in\mathscr F_{\rm tp}$) tending to $X$.
+\step{2}{2} The converse inclusion.
+\pf Every element $b(\gamma-\Gamma_\infty)$ with $\gamma\in\mathscr F_{\rm tp}$ is Hermitian, trace class, supported in $\mathscr W$ (both $\gamma$ and $\Gamma_\infty$ are, by \nref{qa-tests}\,(b)) and has reference trace $b(I/2-I/2)=0$. Both defining linear conditions are closed in trace norm, so $\mathscr T$ is contained in the stated space.
+\step{2}{3} The finite-time correction.
+\pf $\Gamma_s-\Gamma_\infty$ has zero reference trace (both reference marginals are $I/2$) and is supported in $\mathscr W$ by \nref{qa-kernel}\,(a) (the kernel of $\Gamma_s$ is $\lvert\mathsf{as}\rangle$) and \nref{qa-tests}\,(b) (the kernel of $\Gamma_\infty$). The difference therefore belongs to the stated space, hence to $\mathscr T$ by step $\langle2\rangle1$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$. This answers the first-order problem in the fixed-reference slice. It gives approximation of a derivative by radial directions, without giving a positive step size along that derivative.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is a closure statement. The report: ``It gives approximation of a derivative by radial directions, without giving a positive step size along that derivative''; the referee: ``This concerns the \emph{closure} of the radial cone. It provides no length for an actual segment along $\Gamma_s-\Gamma_\infty$'' (REVIEW39 A.2). In particular the node does not say that $\Gamma_\infty+\epsilon(\Gamma_s-\Gamma_\infty)$ is two-extendible for any $\epsilon>0$, and it gives no neighbourhood of the plateau consisting of extendible states: report \S5 records that exact bond kernel and small trace-norm perturbation about the plateau do not give a sufficient neighbourhood (comparison channels of \texttt{qa-neighbourhood}), and that membership in the closure does not provide an extension of a given finite correction. The channel concerned is the bond channel of the whole plane; no rectangle-plus-flag compression is used (for the compressed channel \nref{qa-rectangle}\,(c) does give a Hilbert--Schmidt ball of positive radius $r_m$).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report calls $\mathscr F$ ``the trace-one, free-reference face of plane two-extendible states supported in $\mathscr W$''; the transcriber reads it as the face of \nref{qa-tests}\,(c) (two-extendible states with the bond kernel imposed, reference marginal free, supported in $\mathscr W$); the referee (REVIEW39 ``Conventions and inputs'') writes that the support constraint means support \emph{contained} in $\mathscr W$ and that requiring the kernel to be exactly $\mathbb C\lvert\mathsf{as}\rangle$ for every feasible point would change the optimisation sets. The reading does not strengthen the statement. (ii) The report writes $\mathscr C$, $\mathscr C_{\rm tp}$, $a_-$, $P_{\mathscr W}$, $D$ for $\mathscr F$, $\mathscr F_{\rm tp}$, $\lvert\mathsf{as}\rangle$, $\one_{\mathscr W}$, $\Xi$ (\texttt{consolidation/rename/qm.md}). (iii) The report's step $\langle1\rangle2$ is ``the finite-time Choi correction has zero reference trace and the same support by \texttt{qa-kernel} (a) and \texttt{qa-tests} (b)''; step $\langle2\rangle3$ above writes this out and (as the report does) does not claim $\Gamma_s\in\mathscr F_{\rm tp}$. (iv) The range $0<h\le2^{-64}$ is that of \nref{qa-tests}; \nref{qa-kernel} holds for all $h,s>0$.
+\end{remark}

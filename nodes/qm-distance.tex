@@ -1,0 +1,116 @@
+\nodehead{qm-distance}{Trace-norm distance to the extendible set, with a certified integral test}{accepted}{\nref{qm-blocks}, \nref{qa-criterion}, \nref{qc-reduction}, \nref{qa-rectangle}, \nref{d-hopping}}
+\units{$\sigma$-units for the scaled time $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window), $h=J/\sigma$}
+\provenance{REPORT39 \S3 C, steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (6) to (9); summary item 3}{REVIEW39 summary table item 3 (C): ``CORRECT AFTER REPAIR of the effectiveness qualifier''; audit C.1 to C.5 and ``repair to summary 3'' (lines 46--65); accepted statement 3 (line 155)}{the simplex moments used in C.3 were checked exactly by the referee: two distinct returning two-hop paths gave paired simplex moments $1/4,1/18,1/48$ at powers $0,1,2$ before the Gaussian Taylor coefficient, and a window integral $1/432$ at power $2$ (\texttt{theory/large\_t/review39\_scratch/independent.py}); no SDP was solved and nothing was sampled; the author's script \texttt{theory/large\_t/scratch39/check\_exact.py} reproduced selected paired-path Gaussian and time coefficients in exact rational arithmetic}
+\begin{statement}
+\emph{\textbf{Which channel and which quantity.} $\mathfrak d_h(s)$ is the trace-norm distance, for the bond channel of the \emph{whole plane}, from its Choi state to the set of extendible states of the plane. $\mathfrak d_{h,m}(s)$ is the corresponding distance for the \emph{rectangle-plus-flag compression} $\mathcal Z_m\mathcal N_s$ of \nref{qa-rectangle}, an auxiliary channel; the $\mathfrak d_{h,m}$ are finite semidefinite programs that approximate $\mathfrak d_h$ from below. The statement does not say that any distance is zero or positive at any large time: whether $\mathfrak d_h(s)=0$ for all large $s$ (eventual antidegradability of the plane channel) is open (\texttt{qm-open}). The exact zero test of the integral (4) is not provided.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$, $H=-JA+\sigma\diag(v)$, with $h>0$ and either time law (instant, $s=\sigma\abs t$; ordinary window, $s=\sigma T$, with an independent uniform time fraction $z$ in each independent use; an instant has $z=1$). Let $S$, $\mathsf R$, $\mathsf B$, $\mathsf B'$, $\Gamma_s$, $\lvert\mathsf{as}\rangle$, $\mathscr W$, $\Lambda_m$, $q_m=1-\Tr(I\otimes P_{\Lambda_m})\Gamma_s(I\otimes P_{\Lambda_m})$ be as in \nref{qm-blocks}, and $\mathscr F_{\rm tp}$ the set of states $\gamma$ on $\mathsf R\otimes\mathsf B$ with reference marginal $\Tr_{\mathsf B}\gamma=I/2$ that are the common marginal of a positive receiver-swap invariant extension supported in the common kernel $\mathscr S$ of the two bond antisymmetric projections (\nref{qc-reduction}; the bond kernel is imposed). Let
+\[
+ \mathfrak d_h(s)=\inf_{\gamma\in\mathscr F_{\rm tp}}\norm{\Gamma_s-\gamma}_1 ,
+\]
+the full trace norm. Let $\Gamma_{s,m}$ be the normalised Choi state of $\mathcal Z_m\mathcal N_s$ on $\mathsf R\otimes\mathsf B_m$ (\nref{qa-rectangle}), $\mathscr F_{{\rm tp},m}$ the corresponding finite set (states on $\mathsf R\otimes\mathsf B_m$ with reference marginal $I/2$ that are the common marginal of a positive swap-invariant extension supported in the kernel $\mathscr S_m$ of the two bond projections on $\mathsf R\otimes\mathsf B_m\otimes\mathsf B_m'$), and $\mathfrak d_{h,m}(s)=\inf_{\gamma\in\mathscr F_{{\rm tp},m}}\norm{\Gamma_{s,m}-\gamma}_1$. For $x\ge0$ put $\mathfrak R_m(x)=\sum_{n>m}x^n/n!$. Then:
+\begin{enumerate}
+\item[(a)] (Truncation.) For all $h,s>0$ and both laws, with $x=4hs$,
+\begin{equation*}
+ 0\le\mathfrak d_{h,m}(s)\nearrow\mathfrak d_h(s)\ (m\to\infty),\qquad 0\le\mathfrak d_h(s)-\mathfrak d_{h,m}(s)\le2\sqrt{q_m}+q_m,\tag{1}
+\end{equation*}
+\begin{equation*}
+ q_m\le\min\bigl(1,\mathfrak R_m(x)^2\bigr),\qquad
+ \mathfrak R_m(x)\le\frac{x^{m+1}}{(m+1)!}\,\frac1{1-x/(m+2)}\quad(m+2>x).\tag{2}
+\end{equation*}
+In particular (1) has explicit uniform accuracy on every finite time interval.
+\item[(b)] (Antidegradability.) The plane channel $\mathcal N_s$ is antidegradable if and only if $\mathfrak d_h(s)=0$.
+\item[(c)] (Rational data.) For rational $h,s$ the entries of the Choi data of $\Gamma_{s,m}$ have rational approximations as follows. Cut each ordered hopping series at order $n_{\rm hop}$, and each Gaussian factor of a path pair at the Taylor polynomial of degree $n_{\rm G}$ (coefficients rational, complex). The resulting finite data $\widetilde\Gamma$ are complex rational (Hermitian, not necessarily positive), computed with no numerical quadrature, and their trace-norm distance to the data of the flagged finite SDP is at most
+\begin{equation*}
+ 2\mathfrak R(2+\mathfrak R)+(4n^2+4n)B_{\rm entry},\qquad \mathfrak R=\mathfrak R_{n_{\rm hop}}(x),\quad n=\abs{\Lambda_m},\tag{3}
+\end{equation*}
+\[
+ B_{\rm entry}=\tfrac12\Bigl(\sum_{j=0}^{n_{\rm hop}}\frac{x^j}{j!}\Bigr)^2\frac{s^{2(n_{\rm G}+1)}}{(n_{\rm G}+1)!},
+\]
+which can be made arbitrarily small by $n_{\rm hop},n_{\rm G}$; for a finite time interval take its upper endpoint for both.
+\item[(d)] (Certified finite distance.) For rational $h,s$, rational Hermitian data $\widetilde\Gamma$ as in (c) and $0<\epsilon<1$ there is a finite deterministic procedure, with exact arithmetic on rational numbers and no dependence on solver tolerances, that outputs a rational number differing from the distance of $\widetilde\Gamma$ to $\mathscr F_{{\rm tp},m}$ by at most $\epsilon$; since the distance is $1$-Lipschitz in the target, it differs from $\mathfrak d_{h,m}(s)$ by at most $\epsilon$ plus the trace-norm error (3). This is a finiteness argument with explicit refinement, not a complexity estimate.
+\item[(e)] (Time modulus.) For every $h>0$, $\mathfrak d_h$ is Lipschitz in $s$ with constant $2\sqrt{1+4h^2}$ for instants and $\sqrt{1+4h^2}$ for windows. In addition, for every fixed $s>0$ and every $h,h'>0$, $\abs{\mathfrak d_h(s)-\mathfrak d_{h'}(s)}\le8s\abs{h-h'}$ for either law.
+\item[(f)] (Terminal-time integral.) Let $0<h\le2^{-64}$ (real) and let $s_0\ge1$ be an integer. Put
+\begin{equation*}
+ \mathcal I_h(s_0)=\int_0^\infty\ee^{-u}\,\mathfrak d_h(s_0+u)\,\dd u\ \ge0.\tag{4}
+\end{equation*}
+Then $\mathcal I_h(s_0)=0$ if and only if $\mathfrak d_h(s)=0$ for every real $s\ge s_0$ (the endpoint included), and this holds if and only if inequality (1) of \nref{qa-criterion} holds with the same $s_0$.
+\item[(g)] (Effective approximation of the integral.) Let $0<h\le2^{-64}$ be rational, or supplied by certified arbitrarily accurate rational approximations, and $s_0\ge1$ an integer. For every $0<\epsilon<1$ a deterministic procedure outputs a rational number within $\epsilon$ of $\mathcal I_h(s_0)$. In particular any strictly positive value of $\mathcal I_h(s_0)$ is certified once a lower enclosure exceeds zero. The procedure does not decide whether $\mathcal I_h(s_0)=0$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a), the truncation estimate (1): embedding the flag bounds the error.
+\step{2}{1} Monotonicity.
+\pf Applying the rectangle-plus-flag map on both receivers of an extension preserves the reference marginal and the bond kernel, and contracts trace distance. The finite distances are therefore nondecreasing in $m$ (a further compression takes a larger flagged target to a smaller one) and bounded by the plane distance.
+\step{2}{2} Embedding.
+\pf Embed a finite optimiser and its extension into the plane by sending the flag to one site outside the rectangle. This preserves the extension and the kernel. The embedded target consists of the principal block $\Gamma^{\circ}_m$ of \nref{qm-blocks} and a positive reference/flag block of trace $q_m$.
+\step{2}{3} The error.
+\pf The purification estimate of \nref{qm-blocks}, step $\langle2\rangle1$ of step $\langle1\rangle2$ ($\norm{\Gamma^{\circ}_m-\Gamma_s}_1\le2\sqrt{q_m}$), together with the triangle inequality for the extra block of trace $q_m$, bounds the distance of the embedded target to $\Gamma_s$ by $2\sqrt{q_m}+q_m$. This proves (1).
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{2} (b) and the closedness of the plane comparator set.
+\pf The plane extendible set is trace-norm closed: along a convergent sequence of its marginals, apply the uniform finite-cut and subsequence argument of \nref{qm-blocks}, step $\langle1\rangle2$. The zero-distance assertion follows: $\mathfrak d_h(s)=0$ if and only if $\Gamma_s\in\mathscr F_{\rm tp}$, which by \nref{qc-reduction}\,(a) (Choi reconstruction) is antidegradability of $\mathcal N_s$. The finite distance is an SDP with variables the positive extension and two positive operators that give $\Gamma_{s,m}-\mathcal L(Y)$ as their difference; minimising the sum of their traces gives the trace norm, because the positive and negative parts attain that sum, and the triangle inequality gives the lower bound for any decomposition.
+\step{1}{3} (a), the factorial bound (2).
+\pf Put $x=4hs$. By \nref{d-hopping}, step $\langle1\rangle1$, the norm contribution of all ordered single-column paths with more than $m$ hops is bounded by $\mathfrak R_m(x)=\sum_{n>m}x^n/n!$ (at order $j$ the cost is at most $(4hs)^j/j!$, also for each window fraction). Every shorter path from $S$ lands in the rectangle. This applies before field and time averaging, hence $q_m\le\min(1,\mathfrak R_m(x)^2)$ (the outside Choi mass is the mean of the two single-column probabilities, each bounded by the squared tail norm). The second bound in (2) follows by summing the geometric majorant: the denominator bounds every subsequent ratio by $x/(m+2)$.
+\step{1}{4} (c): rational Choi coefficients with an explicit error.
+\step{2}{1} The coefficients.
+\pf Fix rational $h,s$. A pair of paths with $p,q$ hops has prefactor $(\ii hs)^p(-\ii hs)^q/2$, before multiplying by $z^{p+q}$ for the time fraction. Let $u_x,u'_x$ be the sums of the path dwell fractions at $x$ on the two simplices (each dwell vector is a probability vector). Gaussian integration gives
+\[
+ \ee^{-s^2z^2\mathsf d_{\rm pr}},\qquad\mathsf d_{\rm pr}=\tfrac12\sum_x(u_x-u'_x)^2\in[0,1].
+\]
+For the Taylor term of order $j$ the time factor after integrating the window is $1/(p+q+2j+1)$, and is one at an instant. Each polynomial monomial on the $p$-simplex with exponents $a_0,\ldots,a_p$ integrates to $\prod_ia_i!/(p+\sum_ia_i)!$: successively integrate one variable over the remaining mass using the beta integral with integer exponents, which is $a!\,b!/(a+b+1)!$ by integration by parts. The same applies to the $q$-simplex (the simplex volumes are already in this formula). Summing paths therefore produces complex rational coefficients, with no numerical oscillatory quadrature. Hermiticity is preserved by exchanging the two paths.
+\step{2}{2} The hopping error.
+\pf The full Choi error from the hopping cut is at most $\mathfrak R(2+\mathfrak R)$, by comparing the two joint Choi vectors before tracing the field.
+\step{2}{3} The Gaussian error.
+\pf For the Gaussian replacement each kept entry incurs an error bounded by $B_{\rm entry}$ of (3). The Taylor remainder bound uses the absolute value at most one of each derivative of $\ee^{-u}$ for $u\ge0$; the path count at order $j$ is at most $4^j$. Let $n=\abs{\Lambda_m}$. For the flagged coefficient use $I/2$ minus the sum of the $n$ reference blocks of the kept diagonal. The entrywise error sum is at most $\bigl((2n)^2+4n\bigr)B_{\rm entry}$ (the kept entries contribute at most $4n^2B_{\rm entry}$ and the flag entries at most $4nB_{\rm entry}$), an upper bound on the trace norm.
+\step{2}{4} The flag prescription.
+\pf For the hopping error this flag prescription agrees with compressing the truncated Choi matrix except for replacing its reference marginal, an adjustment of trace norm at most the hopping error itself (another $\mathfrak R(2+\mathfrak R)$).
+\qedstep{2}
+\pf Thus twice the hopping error plus the entrywise error bounds the finite SDP data in trace norm, which is (3). For fixed $s$ both losses can be made arbitrarily small.
+\step{1}{5} (d): effective approximation of the finite distance.
+\step{2}{1} Reduction to the target.
+\pf The value of the distance changes by at most the trace-norm error in its target matrix, by the triangle inequality. We give a finite rational procedure to approximate the value on rational data, independent of SDP solver tolerances.
+\step{2}{2} Rational parametrisation.
+\pf Represent the Hermitian extension variables in rational ambient coordinates, imposing their support, swap and reference constraints as affine equalities with rational coefficients. The common kernel projector has rational entries, since its constraints are equalities of site-coordinate entries.
+\step{2}{3} A strictly positive centre.
+\pf The extension $\Theta_0=I_{\mathscr S_m}/\dim\mathscr S_m$ is strictly positive on that kernel and satisfies the reference constraint. Indeed simultaneous qubit unitaries on the reference and on the two receiver cores preserve both kernel conditions, while acting trivially on the other receiver sites. This invariance forces its reference marginal to be scalar.
+\step{2}{4} Mixing.
+\pf For a prescribed error $0<\epsilon<1$, mixing any feasible point with $\Theta_0$ with weight $\epsilon/8$ costs at most $\epsilon/4$ in trace norm and gives eigenvalues at least $\epsilon/(8\dim\mathscr S_m)$ on the kernel.
+\step{2}{5} The mesh.
+\pf Gaussian elimination parameterises the affine equalities by free coordinates among the original entries, which lie in $[-1,1]$ for a state. Enumerate a rational mesh on this cube fine enough that rounding moves the ambient operator by trace norm at most $\min\bigl(\epsilon/4,\epsilon/(16\dim\mathscr S_m)\bigr)$; such a mesh is explicit using the sum of the entrywise absolute values of the basis matrices in the affine parameterisation (a per-coordinate mesh error at most $\epsilon/[16\dim\mathscr S_m(1+\sum_i\sum_{pq}\abs{(T_i)_{pq}})]$ suffices, with a rational upper bound in the denominator, for affine rational basis matrices $T_i$; a mesh including both endpoints suffices). Positivity on the kernel is preserved by this rounding, and rounding stays feasible, including in ambient null directions, by the affine constraints.
+\step{2}{6} Evaluation and minimum.
+\pf Keep the feasible candidates, using exact positivity tests on rational Hermitian matrices, and evaluate their marginal trace norms to error $\epsilon/4$ by isolating the real roots of the rational characteristic polynomials. For example, positivity can be tested by all principal minors, and Sturm sequences with a square-free factorisation give the eigenvalues with multiplicity to any prescribed rational intervals. The minimum over the mesh then determines the distance to error at most $\epsilon$ (the total error is less than $\epsilon$, including the $\epsilon/4$ for evaluating each norm).
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle6$; with (c) this gives (d).
+\step{1}{6} (e): a time modulus.
+\step{2}{1} Instants.
+\pf Spectral calculus gives $\norm{(\ee^{-\ii s\widetilde H}-\ee^{-\ii s'\widetilde H})\lvert i\rangle}\le\abs{s-s'}\,\norm{\widetilde H\lvert i\rangle}$. The expected square of $\norm{\widetilde H\lvert i\rangle}$ is $1+4h^2$ for each launch $i$. Take the root mean square on a Bell test, then bound the Choi trace distance by twice the vector distance: $\norm{\Gamma_s-\Gamma_{s'}}_1\le2\sqrt{1+4h^2}\,\abs{s-s'}$. Since $\mathscr F_{\rm tp}$ does not depend on $s$ (nor on $h$), $\mathfrak d_h$ is Lipschitz with this constant.
+\step{2}{2} Windows.
+\pf Apply the same bound at the times $zs,zs'$ and integrate $z\in[0,1]$ (the trace-distance bound at fraction $z$ is $2\sqrt{1+4h^2}\,z\abs{s-s'}$): the constant is $\sqrt{1+4h^2}$.
+\step{2}{3} Dependence on $h$.
+\pf At fixed $s$, Duhamel's formula for the bounded difference of the two hopping terms gives a sample-unitary norm difference at most $4s\abs{h-h'}$. Thus the Choi states, and consequently their distances to the same fixed comparator set, differ by at most $8s\abs{h-h'}$, for either law.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{7} (f): the integral test.
+\pf By (e) the integrand of (4) is continuous and nonnegative, so $\mathcal I_h(s_0)=0$ exactly if the integrand vanishes at every $u\ge0$, that is, $\mathfrak d_h(s)=0$ for all real $s\ge s_0$ (the endpoint included). By (1) and (b), $\mathfrak d_h(s)=0$ if and only if $\mathcal N_s$ is antidegradable. By \nref{qa-criterion}\,(b)--(c) (with $u_0=s_0$ an integer $\ge1$), antidegradability for every real $s\ge s_0$ is equivalent to inequality (1) there with the same $s_0$.
+\step{1}{8} (g): effective approximation of the integral.
+\step{2}{1} Budgets.
+\pf Given $0<\epsilon<1$ choose an integer $U$ with $2\ee^{-U}<\epsilon/5$. On the part past $U$ the integral is at most $2\ee^{-U}$, since any distance between states is at most two. On $[0,U]$ use a rational $h'$ with $8(s_0+U)\abs{h-h'}<\epsilon/5$ (by (e); if $h$ is rational take $h'=h$), and a mesh width $\Delta$ with $2\sqrt{1+4(h')^2}\Delta<\epsilon/5$: a quadrature mesh of width $\Delta$ with the weight $\ee^{-u}$ integrated on each interval incurs an error at most $2\sqrt{1+4(h')^2}\,\Delta$ from time sampling.
+\step{2}{2} Distances at the mesh points.
+\pf Evaluate the distances at rational mesh points for $h'$ to error $<\epsilon/5$ using (1)--(3) and (d): first choose $m$ uniformly up to $s_0+U$ (one spatial cutoff valid up to $s_0+U$), then the two expansion cutoffs for that $m$, then the finite SDP tolerance.
+\step{2}{3} The weights.
+\pf The mesh weights are differences of two real exponentials at rational arguments. Approximate them to total absolute error $<\epsilon/15$ using the exponential Taylor remainder, and clip the distance approximations to $[0,2]$.
+\qedstep{2}
+\pf The five error budgets sum to less than $\epsilon$. This proves effectiveness given the specified input representation of $h$. A strictly positive value of $\mathcal I_h(s_0)$ is detected by a positive lower enclosure. Eventual vanishing requires more than such enclosures at individual $s_0$.
+\qedstep{1}
+\pf (a) by steps $\langle1\rangle1$ and $\langle1\rangle3$; (b) by step $\langle1\rangle2$; (c) by step $\langle1\rangle4$; (d) by step $\langle1\rangle5$; (e) by step $\langle1\rangle6$; (f) by step $\langle1\rangle7$; (g) by step $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} The report's summary (item 3) says that the coefficients have rational approximations ``at rational $h,s$'' and that the integral (4) has ``continuous, effectively approximable integrand'' for every real $h$ in the range. REVIEW39 (C.5 and repair to summary 3) requires the qualification that effective approximation needs $h$ supplied as a rational, or by certified arbitrarily accurate rational approximations, and gives the argument that extends the rational case (the Duhamel bound $8s\abs{h-h'}$ and the error budgets of step $\langle1\rangle8$). Statement (g) is the repaired statement: the node asserts certified approximation of $\mathcal I_h(s_0)$ only for rational $h$ or for $h$ given by certified rational approximations, and (f) holds for every real $h$ in the range because ``the zero equivalence itself requires no computability hypothesis on $h$'' (REVIEW39). The referee adds the precise reading of ``effectively approximable'': the integral has a one-dimensional \emph{domain}; its integrand still contains an optimisation, and the exact zero decision is open.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) Statements (a)--(f) hold for the channel and set named in the statement; (d) and (g) concern approximation of values, not the sign of anything at late times. (ii) The report's explicit remark that a strictly positive value is certified once a lower enclosure exceeds zero is part of (g); in the referee's words (REVIEW39 C.5, last paragraph) ``at a fixed computable time and disorder ratio, a strict positive distance is eventually detected by a positive lower bound''; the node proves this for $\mathcal I_h(s_0)$ in (g) and does not claim a bound on how long the detection takes. (iii) The positivity of the finite-data rational approximation $\widetilde\Gamma$ is not claimed (REVIEW39 C.3: ``The rational approximation is a Hermitian target for the distance calculation and need not itself be positive''). (iv) The range $h\le2^{-64}$ is needed only in (f), (g), through \nref{qa-criterion}; (a)--(e) hold for all $h>0$ (REVIEW39 accepted statement 3: ``At all $h,s>0$'').
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes $\mathfrak d(s)$, $\mathfrak d_m(s)$, $R_m(x)$, $d_{\rm pair}$, $\mathcal C_{\rm tp}$, $K_{m,\rm flag}$ for $\mathfrak d_h(s)$, $\mathfrak d_{h,m}(s)$, $\mathfrak R_m(x)$, $\mathsf d_{\rm pr}$, $\mathscr F_{\rm tp}$, $\mathscr S_m$ (\texttt{consolidation/rename/qm.md}). (ii) The report describes $\mathfrak d_m$ as ``the same distance after the rectangle-plus-flag compression, with the corresponding finite extendible set''; the transcriber's reading is the set $\mathscr F_{{\rm tp},m}$ defined in the statement (fixed reference $I/2$, bond kernel $\mathscr S_m$ on the flagged receiver, equal-marginal extension), as in REVIEW39 C.1 (``The comparator set has trace one, fixed reference $I/2$, the bond kernel constraint and an equal-marginal extension''). (iii) In (c) the report states the total entrywise bound as $((2n)^2+4n)B_{\rm entry}$ and the hopping losses as ``twice the hopping error''; the referee writes $2R(2+R)+(4n^2+4n)B$; these are the same. (iv) In step $\langle2\rangle5$ of step $\langle1\rangle5$ the report gives the mesh condition as trace-norm movement at most $\min(\epsilon/4,\epsilon/(16\dim))$; the referee gives the per-coordinate bound; both are written. (v) In step $\langle2\rangle1$ of step $\langle1\rangle4$ the report's ``$p,q$ hops'' pair prefactor has the factor $\tfrac12$; it is transcribed as written. (vi) The Lipschitz constants of (e) are asserted for every $h>0$: the report derives them for $\mathfrak d(s)$ (stated for $0<h\le2^{-64}$ only in the definition of (4)), and the referee's accepted statement gives them without a restriction on $h$.
+\end{remark}

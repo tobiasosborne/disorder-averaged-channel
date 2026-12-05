@@ -1,0 +1,115 @@
+\nodehead{qm-impurity}{Impurity bound for coherent information of arbitrary finite-block inputs}{accepted}{\nref{qa-rectangle}, \nref{qa-tests}, \nref{d-structure}, \nref{j-definitions}, \nref{qa-rare}}
+\units{$\sigma$-units for the scaled time $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window), $h=J/\sigma$}
+\provenance{REPORT39 \S3 E, steps $\langle1\rangle1$ to $\langle1\rangle6$, displays (12) to (14); summary item 5}{REVIEW39 summary table item 5 (E): ``CORRECT'': whole-plane plateau and evolving independent-use blocks, using finite-square plateau comparators; audit E.1 to E.6 (lines 79--113); accepted statement 5 (lines 159--164)}{the plateau frame and coefficient in (1)--(3), the pair determinant difference and the ordered-pair sum for a rank-two reference filter on two uses were reproduced exactly by the author's script and by the referee (\texttt{theory/large\_t/review39\_scratch/independent.py}); the constants are explicit expressions of $h$ and of the Gaussian density and were not evaluated numerically; no sampling}
+\begin{statement}
+\emph{\textbf{Which channel.} The conclusion concerns the \emph{whole-plane} bond channel $\mathcal N_s$ (the original plane channel, uncompressed) and the plane plateau $\Phi_\infty\rvert_S$. Steps $\langle1\rangle1$ to $\langle1\rangle4$ of the proof concern an \emph{auxiliary} object, the plateau of a finite Dirichlet square containing the bond and its collar; its plateau is transferred to the plane in step $\langle1\rangle5$ by \nref{qa-rectangle}\,(b). The statement is an upper bound on the coherent information and a necessary condition for it to be positive. It does \textbf{not} bound the regularised unassisted capacity $Q$ from above or decide its sign at late finite times: positivity of $I_c$ is excluded only for inputs of impurity bounded below, and for block lengths growing at most logarithmically in $s$ at fixed $h$ (the range of (d)), not over the supremum of all block lengths and inputs in \nref{j-definitions}\,(d). The coefficient $\beta_h$ is extremely small.}
+
+Work in the Gaussian model of the dictionary on $\Z^2$ with $0<h\le2^{-64}$ and either time law (instant $s=\sigma\abs t$, ordinary window $s=\sigma T$), $S=\{(0,0),(1,0)\}$, $\rho(x)=M\ee^{-x^2/2}$. Put $\eta_0=1/40$, $g_0=h/64$, $\delta_0=g_0\eta_0/128$, $\mathsf n_\partial=6$, $w=4h\mathsf n_\partial(32\mathsf n_\partial)^2=24h(192)^2$ and
+\begin{equation*}
+ \begin{split}
+ \mathsf V_\partial&=2+4h+4hw+512h(1+w)/\eta_0+16h^2/\delta_0,\\
+ p_\ast&=\tfrac12\rho(\mathsf V_\partial+1)^6\,(2\delta_0)\,\rho(16h+\delta_0+2)^2,\\
+ \beta_h&=9p_\ast/3200 .
+ \end{split}\tag{1}
+\end{equation*}
+Let $C_h,e_J$ be the constants of \nref{qa-rectangle}\,(2) (used without modification), $\mathsf f_D(b)=2b\log D+(1+b)\log(1+b)-b\log b$, $k\ge1$ the number of independent uses (each with a fresh field and, for a window, a fresh time fraction), $D=2^k$, and $\omega$ any state on $(\C^S)^{\otimes k}$ (entangled, rank-deficient or complex inputs allowed), with impurity $1-\Tr\omega^2$. Entropies and informations are in nats. Then $\beta_h>0$ and:
+\begin{enumerate}
+\item[(a)] (Plateau.) For the plane plateau channel $\Phi_\infty\rvert_S$ (a channel by \nref{d-structure}\,(b) at this $h$),
+\begin{equation*}
+ I_c\bigl((\Phi_\infty\rvert_S)^{\otimes k},\omega\bigr)\le-\tfrac12\beta_h^k\,(1-\Tr\omega^2).\tag{2}
+\end{equation*}
+\item[(b)] (Evolving plane.) For the plane channel $\mathcal N_s$ of either time law and $s\ge2$,
+\begin{equation*}
+ I_c(\mathcal N_s^{\otimes k},\omega)\le-\tfrac12\beta_h^k\,(1-\Tr\omega^2)
+ +\mathsf f_D\bigl(\min\{1,\,DkC_hs^{-e_J/2}/2\}\bigr).\tag{3}
+\end{equation*}
+\item[(c)] (Bounded-below impurity.) Let $r>0$, $\zeta=\beta_h^kr/2$ and $b_{\rm ent}=\min\bigl\{1/2,\,[\zeta/(2(2\log D+3))]^2\bigr\}$. For every $\omega$ with $1-\Tr\omega^2\ge r$ the right side of (3) is at most $-\zeta/2$ once $s\ge\max\{2,\,(DkC_h/(2b_{\rm ent}))^{2/e_J}\}$.
+\item[(d)] (Necessary condition for positive coherent information.) If $s\ge2$ and $I_c(\mathcal N_s^{\otimes k},\omega)>0$ then
+\begin{equation*}
+ 1-\Tr\omega^2<2(2k\log2+3)\sqrt{kC_h/2}\,(\sqrt2/\beta_h)^k\,s^{-e_J/4}.\tag{4}
+\end{equation*}
+For $1\le k\le e_J\log s/[8\log(\sqrt2/\beta_h)]$ the right side of (4) is at most $2(2k\log2+3)\sqrt{kC_h/2}\,s^{-e_J/8}$. Hence at fixed $h$, positive finite-block coherent information in this range of block lengths requires the impurity to tend to zero uniformly in $k$ as $s\to\infty$. ``Bounded impurity'' in the report's summary is to be read as impurity \emph{bounded below by a positive constant} (as in (c)).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} A two-element frame gives two disjoint classes of plateau eigenvectors (auxiliary Dirichlet square).
+\step{2}{1} The frame and the count.
+\pf Use $f_0=(2,1)/\sqrt5$, $f_1=(1,2)/\sqrt5$, zero-padded outside $S$. Work first with a finite Dirichlet square containing $S$ and its six exterior neighbours. For each $i=0,1$, the Gaussian expected \emph{count} of its normalised real eigenvectors within $\eta_0$ of $f_i$, with sign chosen towards $f_i$, is at least $p_\ast$. To see this, apply the marked-energy chart in \nref{qa-rectangle}, steps $\langle2\rangle1$ to $\langle2\rangle4$ of $\langle1\rangle2$, with connected prescribed set $S$ of two sites and collar of six sites. Those steps use the connected-set quadratic form and exterior response for any such core.
+\step{2}{2} The core.
+\pf In their notation the gap bound is $g_0$, and $0\le v_j^\ast\le16h$ because the coordinate ratio of each $f_i$ is at most two. (For $f_0$ the isolated potential pair is $(h/2,2h)$, reversed for the other mark; the isolated matrix has determinant zero and trace $5h/2$, so its gap is at least $g_0=h/64$.) The core eigenvector, signed toward $f_i$, is within $\sqrt2\,2\delta_0/(g_0-2\delta_0)$ of $f_i$ by the eigenvector bound in $\langle2\rangle3$ of that proof.
+\step{2}{3} The exterior and the collar.
+\pf The good-exterior probability is at least $1/2$ (at most $24$ relevant columns, each half moment at most $4$ and cutoff $192^2$). The collar floor $\mathsf V_\partial$ makes the Schur correction at most $\delta_0$ and the outside-to-core norm at most $(1+w)4h/(512h(1+w)/\eta_0)\le\eta_0/128$.
+\step{2}{4} The distance to $f_i$.
+\pf Normalising the extension costs at most twice its outside-to-core norm in vector distance, so the resulting whole eigenvector is within $\sqrt2\,2\delta_0/(g_0-2\delta_0)+2\eta_0/128<\eta_0$ of $f_i$.
+\step{2}{5} Integration.
+\pf The marked-energy integration has Jacobian at least one, uses $E\in[0,1]$, core relative potential volume $2\delta_0$, and the two density bounds in (1). The count bound follows without a local tensor-overlap factor, since the mark used here is membership in the stated class.
+\step{2}{6} Disjointness.
+\pf The classes are disjoint even up to sign, since $\min\norm{f_0\pm f_1}=\sqrt{2/5}>2\eta_0$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle6$.
+\step{1}{2} Extract measures of the same mass and control their frame.
+\step{2}{1} Measures.
+\pf In each class scale down the expected eigenvector count measure to mass $p_\ast$, writing it as $p_\ast\mu_i$ with $\mu_i$ a probability measure. The plateau channel of this square is the averaged rank-one ensemble by \nref{d-structure}\,(a)--(b) (the sum over eigenprojections), so the retained classes give a positive subensemble of that channel (signing and thinning the two disjoint count measures; the spectrum is almost surely simple).
+\step{2}{2} The frame.
+\pf If $u\in\supp\mu_i$, the difference of the outer products of $P_Su$ and $f_i$ is bounded in operator norm by $2\eta_0$, by their vector distance and norms at most one. Since $\sum_i\lvert f_i\rangle\langle f_i\rvert$ has eigenvalues $1\pm4/5$, the summed restricted frame of the two measures is at least $(1/5-4\eta_0)I=I/10$.
+\step{2}{3} The overlaps.
+\pf For $u\in\supp\mu_i$, $v\in\supp\mu_j$, their real signed inner product is at least $4/5-2\eta_0=3/4$ (also for two draws in the same class).
+\step{2}{4} Independent uses.
+\pf For $k$ independent calls the $D$ tensor product measures therefore have summed restricted frame at least $10^{-k}I$, and every pair of full receiver product eigenvectors drawn from these measures has overlap of modulus at least $(3/4)^k$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{3} Two overlapping receiver vectors force conditional entropy.
+\step{2}{1} The product vectors.
+\pf Purify $\omega$ with the canonical $D$-dimensional reference. A real product eigenvector $u$ contributes the pure product vector $a\otimes u$, with $a=\sqrt{\omega^{\mathsf T}}P_{S^{\otimes k}}u$, to the joint output ensemble. For another such $v$ write $b=\sqrt{\omega^{\mathsf T}}P_{S^{\otimes k}}v$, $c=\abs{\langle u,v\rangle}$, and $\mathsf g=\norm a^2\norm b^2-\abs{\langle a,b\rangle}^2\ge0$.
+\step{2}{2} The pair determinants.
+\pf Consider the positive sum of the two pure product outer products. Its trace is $\mathsf N=\norm a^2+\norm b^2\le2$. When $\mathsf N>0$, the two eigenvalues on the spans of the corresponding vectors, padded with zero if necessary, are obtained from the corresponding two-by-two Gram matrices, counting a zero if their rank is one. The receiver determinant (of the normalised matrix) is $x_{\mathsf B}=\norm a^2\norm b^2(1-c^2)/\mathsf N^2$, and the joint determinant is $x_{\mathsf B}+c^2\mathsf g/\mathsf N^2$.
+\step{2}{3} The entropy of a two-by-two matrix.
+\pf The entropy of a trace-one two-by-two positive matrix of determinant $x$ is $G(x)=H_2\bigl((1-\sqrt{1-4x})/2\bigr)$. On $0<x<1/4$, $G'(x)=\log\bigl((1+\sqrt{1-4x})/(1-\sqrt{1-4x})\bigr)/\sqrt{1-4x}\ge2$, by integrating $2/(1-z^2)\ge2$ from zero to $z=\sqrt{1-4x}$. Continuity covers both endpoints.
+\step{2}{4} The conditional entropy of the pair.
+\pf Hence the conditional entropy of this pair multiplied by its trace is at least $2c^2\mathsf g/\mathsf N\ge c^2\mathsf g$. If $\mathsf N=0$ the bound is zero on both sides.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$; this uses the conditional entropy of the reference given the receiver, fixing the sign in $I_c=-H(\mathsf R^{\otimes k}\mid\mathsf B^{\otimes k})$.
+\step{1}{4} Sum over pairs to obtain the plateau bound (auxiliary square).
+\step{2}{1} The pair decomposition.
+\pf Write $\mu^{(k)}_a$, $1\le a\le D$, for the product measures of step $\langle1\rangle2$. Their joint output subensemble after purification enters with common coefficient $p_\ast^k$. Express this subensemble as the sum over all ordered pairs of independent draws from $\mu^{(k)}_a,\mu^{(k)}_b$, contributing the two product terms of step $\langle1\rangle3$ with coefficient $p_\ast^k/(2D)$. Every single term then has its original coefficient by summing the other index.
+\step{2}{2} The remainder.
+\pf The remaining plateau ensemble is separable, so its conditional entropy is nonnegative by concavity of conditional entropy and the zero value on pure product states. Concavity follows by adding a classical mixture label and using nonnegativity of conditional mutual information when that label is discarded, as in the entropy inputs of \nref{qa-rare}. Apply the same concavity to the decomposition into pairs and the remainder. For a finite square, this applies also to the measures used here by finite-dimensional approximation and continuity of conditional entropy.
+\step{2}{3} The reference frame.
+\pf If $G_{\rm ref}$ is the sum of the expected outer products of the reference vectors from the $D$ probability measures, then the sum over ordered pairs of their expected $\mathsf g$ is $(\Tr G_{\rm ref})^2-\Tr G_{\rm ref}^2$, by independence. Step $\langle1\rangle2$ gives $G_{\rm ref}\succeq10^{-k}\omega^{\mathsf T}$, so every eigenvalue in decreasing order dominates the corresponding eigenvalue of $10^{-k}\omega^{\mathsf T}$ by the min-max principle. Summing products of distinct eigenvalues gives a bound $100^{-k}(1-\Tr\omega^2)$.
+\step{2}{4} The entropy.
+\pf The entropy of the original plateau output conditioned on the receiver thus satisfies
+\[
+ H(\mathsf R^{\otimes k}\mid\mathsf B^{\otimes k})\ \ge\ \frac{p_\ast^k}{2D}\,(9/16)^k\,100^{-k}(1-\Tr\omega^2)=\tfrac12\beta_h^k(1-\Tr\omega^2),
+\]
+using $c^2\ge(3/4)^{2k}=(9/16)^k$ from step $\langle1\rangle2$. The count and entropy estimates are uniform over all surrounding squares containing the collar.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$: for the auxiliary square plateau, $I_c\le-\tfrac12\beta_h^k(1-\Tr\omega^2)$.
+\step{1}{5} Transfer to the evolving plane and to its plateau.
+\step{2}{1} The comparison.
+\pf By \nref{qa-rectangle}\,(b), the uncompressed plane Choi state at $s\ge2$ and the embedded plateau of the specified growing square differ in full trace norm by at most $C_hs^{-e_J/2}$. The square contains the bond and its collar since its number of extra layers is at least one.
+\step{2}{2} Blocks and the reference filter.
+\pf Tensor telescoping changes the bound to $kC_hs^{-e_J/2}$, since each state factor has trace norm one. A purification of $\omega$ is obtained from the normalised $D$-dimensional Bell vector by a reference filter of norm at most $\sqrt D$, so the joint trace distance is at most $DkC_hs^{-e_J/2}$.
+\step{2}{3} Continuity.
+\pf The finite-reference continuity estimate of \nref{j-definitions}\,(g)(i) (half-distance at most $DkC_hs^{-e_J/2}/2$, reference dimension $D$) gives (3) and the stated time threshold in (c).
+\step{2}{4} The plateau.
+\pf The embedded square plateau Choi states converge in trace norm to $\Gamma_\infty$ by \nref{qa-tests}, proof step $\langle1\rangle1$, for the same growing squares. For each fixed $k$ the preceding telescope and filter therefore also transfer the plateau bound, which gives (2) (the last term of (3) removed). No measurement of the actual plane receiver is used in the transfer. The finite-time bound at growing $k$ uses the explicit telescope, without an interchange of limits.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$ with step $\langle1\rangle4$: (2) and (3).
+\step{1}{6} An explicit range of growing block lengths; (c) and (d).
+\step{2}{1} Part (c).
+\pf Let $1-\Tr\omega^2\ge r$. Then the first term of (3) is at most $-\zeta$. For $s\ge\max\{2,(DkC_h/(2b_{\rm ent}))^{2/e_J}\}$ the argument of $\mathsf f_D$ in (3) is at most $b_{\rm ent}$, so the entropy loss is at most $\zeta/2$ (by $\mathsf f_D(b)\le(2\log D+3)\sqrt b$ and the definition of $b_{\rm ent}$), hence the right side of (3) is at most $-\zeta/2$.
+\step{2}{2} Part (d), first assertion.
+\pf Positivity in (3) implies (4).
+\step{2}{3} Part (d), second assertion.
+\pf For $1\le k\le e_J\log s/[8\log(\sqrt2/\beta_h)]$ the exponential factor satisfies $(\sqrt2/\beta_h)^k\le s^{e_J/8}$, so the right side of (4) is at most $2(2k\log2+3)\sqrt{kC_h/2}\,s^{-e_J/8}$. This constrains a class of block lengths and inputs growing with time. It does not bound the sign over the supremum of all block lengths in \nref{j-definitions}\,(d). The remaining polynomial in $k$ times $s^{-e_J/8}$ tends to zero uniformly in that range at fixed $h$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\qedstep{1}
+\pf (a) and (b) by step $\langle1\rangle5$ (with $\langle1\rangle1$ to $\langle1\rangle4$); (c) and (d) by step $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The bound (3) is uniform over inputs, including rank-deficient entangled inputs; the proof uses no lower bound on the smallest eigenvalue of $\omega$ (REVIEW39 E.4: ``No lower bound on the smallest input eigenvalue enters the proof''). (ii) The proof uses two different auxiliary constructions, to be distinguished from the flag of \nref{qa-rectangle} and from the success and erasure channels of \texttt{qc-conditioned}: the finite Dirichlet square of \nref{qa-rectangle}\,(b) (used in steps $\langle1\rangle1$ to $\langle1\rangle4$ and compared with the plane in step $\langle1\rangle5$). (iii) The node concerns $0<h\le2^{-64}$, and positive finite-block coherent information is not excluded outside the stated impurity and block-length ranges; the node does not bound $Q$. (iv) Relation to earlier results (REVIEW39, novelty): the node extends the one-use, lower-eigenvalue obstruction of \texttt{qc-mixed} to arbitrary finite blocks, including singular mixed inputs, over $h\le2^{-64}$; the coefficient is very small and does not improve the order-$rh\log(1/h)$ one-use bound of \texttt{qc-mixed} in that node's regime. (v) The report writes ``excludes positive coherent information at bounded impurity for some block lengths growing logarithmically in $s$''; the referee's reading, recorded in (d), is that the impurity is bounded \emph{below} by a positive constant.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report writes $b_\partial$, $V_\partial$, $f_D$, $g$, $G_{\rm ref}$ for $\mathsf n_\partial$, $\mathsf V_\partial$, $\mathsf f_D$, $\mathsf g$, $G_{\rm ref}$; and $N$ for the pair trace, written $\mathsf N$ here (\texttt{consolidation/rename/qm.md}). (ii) The report calls step $\langle1\rangle1$ ``the marked-energy chart in \texttt{qa-rectangle}, steps $\langle2\rangle1$--$\langle2\rangle4$ of $\langle1\rangle2$''; these are the steps of the proof of \nref{qa-rectangle}\,(3) there, and the transcriber reads ``the eigenvector bound in $\langle2\rangle3$'' as step $\langle2\rangle3$ of the same proof. (iii) In (a) the transcriber writes the plateau channel as $\Phi_\infty\rvert_S$ of the plane; the report says ``at the plane plateau the same bound holds with the last term removed''. (iv) In step $\langle2\rangle1$ of step $\langle1\rangle6$ the report only says that (13) is at most $-\zeta/2$ once $s\ge\max\{\ldots\}$; the use of $\mathsf f_D(b)\le(2\log D+3)\sqrt b$ (the entropy modulus bound of \nref{j-definitions}\,(g)(i) written out in \texttt{qm-early}) and of the definition of $b_{\rm ent}$ is the transcriber's reading of how that threshold is obtained. (v) The report's step ``Positivity in (13) implies (14)'' is transcribed as written; the passage from (3) to (4) uses $\mathsf f_D(b)\le(2\log D+3)\sqrt b$ for $b\le1$ and $\sqrt D=(\sqrt2)^k$, $2\log D=2k\log2$; this reading is the transcriber's and does not strengthen the statement. (vi) The count of ``relevant columns'' ($24$) and the cutoff $192^2$ are the referee's accounting of the exterior probability (REVIEW39 E.1).
+\end{remark}

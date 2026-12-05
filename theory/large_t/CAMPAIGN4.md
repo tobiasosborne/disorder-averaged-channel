@@ -71,3 +71,33 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
   holds exactly what must be remembered. BRIEF46 (minimal sufficient statistic in time and in space; Hankel
   rank; what may be forgotten) launched (sol, 6641fad8). The owner model's sketch S1 to S5 in the brief is
   unrefereed.
+- 2026-12-05. EXP3 landed (sol; numerics, no referee): sampled Schmidt spectra at the benchmark; anchored entropy
+  flat in the cut length to W = 41, growing as the height narrows (0.09 to 6.2 bits for eta/J = 1 to 0.01) and
+  slowly in time; high-accuracy ranks at the sample cap; the exterior depends on fields far along the seam;
+  local basis 20778 fixed Hermite / 624 squeezed / 120 empirical levels at Jt = 64; a product-dictionary
+  contraction on B_12 within 0.0011 of sampled diagonalisation. Row n-exp3; Sonnet transcription launched.
+- 2026-12-05. REPORT45 landed (astra): stationary phase. Only the trivial stationary point on the physical
+  contour at positive width; matched paths have a continuum of dwell profiles with zero modes; the independent
+  one-hop rate REFUTED (factor 2/sqrt 3 at two hops); a localised profile at energy -8J on a 43^2 patch; the bare
+  saddle overpredicts at eta = J; mean-dwell frame lowers the ancilla occupation (32.5 to 18.8, sampled), the
+  localised frame raises it (328.1). Referee: sol (b456637c).
+- 2026-12-05. Audits js, ko done (no difference of a constant or hypothesis; js-cap: one sentence moved out of
+  the statement; ko: twelve wording corrections). x-pl-ko-open: draft -> open after REVIEW40 (STATUS_CHANGES).
+- 2026-12-05. REVIEW43 (sol, one round): items 1, 3, 5 to 8 CORRECT; 2 and 4 CORRECT AFTER REPAIR (a uniform
+  finite-dimensional estimate for arbitrary superpositions of dwell vectors is false; the squeezed bound is for
+  the evolved state); 9 correct as an estimate; 10 NOT PROVED. The referee reproduced the four Abel endpoints
+  and the four grid counts in exact rational arithmetic. Rows tn-* (11); Sonnet transcription launched.
+- 2026-12-05. REVIEW45 (sol, one round): all ten items correct, 3, 4, 9 after repair (uniqueness of the
+  stationary body is on the original contour only; a localised one-loop escape prediction NOT PROVED; the
+  Hölder hypothesis of the gap law NOT PROVED). Rows sp-* (12); Sonnet transcription launched.
+- 2026-12-05. REPORT46 landed (sol): the minimal state of the pair walk is (x, x', D) (proved, set level); the
+  owner model's bit count corrected; exact closure only when the future imbalance vanishes; the boundary
+  matrix as the spatial statistic with equal-energy positivity; sufficient patch radii 28, 167, 1456 at
+  JT = 7, 70, 700 (estimate). Referee: astra (11a3d229).
+- 2026-12-05. The owner (in conversation): a fast-multipole analogue; moment representations for larger times;
+  different quadrature rules per level. BRIEF47 launched (astra, e8b570f4). The sketch F1 to F5 in the brief
+  is the owner model's and is unrefereed.
+- 2026-12-05. Transcriptions cx, zb, qm, ts, n-exp3 landed; audits zb, qm, ts, n-exp3 done (no difference of a
+  constant or hypothesis in zb, qm, ts; n-exp3: two class-A corrections, a misread rank and one sentence of a
+  derivation that was stronger than the report). dag check: 384 nodes, 0 errors before the tn and sp rows.
+  Supplied passages collected for one supplemental referee pass (REVIEW_T6) once cx, tn, sp are audited.

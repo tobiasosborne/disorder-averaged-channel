@@ -44,3 +44,43 @@ for a in [1,.1,.01,.001]:
     # conventional dense transfer estimate, unit cost for scalar arithmetic
     work = math.log10(441*nE*W**2)+(2*W+3)*logD
     print(a,L,N,K,nE,'%.4g'%B,m,*(f'{v:.4g}' for v in [loc,logD,logchi,work,order]))
+print('time-network local basis: a, L, V, number of uniform nodes, Hermite sufficient levels')
+for a in [1,.1,.01,.001]:
+    T = 7/a
+    N = (2*math.ceil(3*T+10)+1)**2
+    V = math.sqrt(2*math.log(16*N/.001))
+    nodes = 2*math.ceil(V*(2.309*T+V)/(2*math.pi))+1
+    herm = math.ceil(math.e*(2.309*T)**2+2*math.log(2000))
+    print(a,math.ceil(3*T+10),round(V,4),nodes,herm)
+
+# Certify the integer local dimensions separately from the cost estimates.
+# Fixed rational upper bounds for V* are validated using the exp series.
+def exp_lower(x, terms=160):
+    value = term = F(1)
+    for k in range(1, terms+1):
+        term *= x/k
+        value += term
+    return value
+
+def atan_bracket(x, terms=20):
+    partial = sum((-1)**k * x**(2*k+1)/(2*k+1) for k in range(terms))
+    following = partial + (-1)**terms * x**(2*terms+1)/(2*terms+1)
+    return min(partial, following), max(partial, following)
+
+a5 = atan_bracket(F(1,5))
+a239 = atan_bracket(F(1,239))
+pi_lower = 16*a5[0]-4*a239[1]  # Machin's identity
+e_upper = exp_lower(F(1),30) + F(2,math.factorial(31))
+log_upper = F('7.600903')
+assert exp_lower(log_upper) > 2000
+cases = [(7, '5.99441', 45, 726), (70, '6.612',357,71029),
+         (700,'7.26315',3755,7101325), (7000,'7.87056',40515,710130944)]
+for T, bound, grid, herm in cases:
+    N = (2*(3*T+10)+1)**2
+    v = F(bound)
+    while exp_lower(v*v/2) < 16000*N:
+        v += F(1,10**5)
+    freq = F('2.309')*T
+    assert 2*math.ceil(v*(v+freq)/(2*pi_lower))+1 <= grid
+    assert e_upper*freq**2+2*log_upper <= herm
+    print('certified time-basis upper counts at JT',T,':',grid,herm)

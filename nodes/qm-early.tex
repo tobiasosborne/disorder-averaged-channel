@@ -1,0 +1,62 @@
+\nodehead{qm-early}{Early-time obstruction and a joint-parameter lower bound on the capacity}{accepted}{\nref{qm-blocks}, \nref{j-zero}, \nref{j-definitions}}
+\units{$\sigma$-units for the scaled time $s=\sigma\abs t$ (instant) or $s=\sigma T$ (ordinary window), $h=J/\sigma$}
+\provenance{REPORT39 \S3 D, steps $\langle1\rangle1$ to $\langle1\rangle3$; summary item 4}{REVIEW39 summary table item 4 (D): ``CORRECT''; audit D.1 to D.3 (lines 67--77); accepted statement 4 (line 157)}{none computed for these inequalities; the author's script \texttt{theory/large\_t/scratch39/check\_exact.py} reproduced the Bell bound and the early witness inequalities and the referee confirmed the restricted Bell spectrum $0,0,2/3,2/3$ by a full occupation-basis calculation (\texttt{theory/large\_t/review39\_scratch/independent.py}); exact algebra, no sampling}
+\begin{statement}
+\emph{\textbf{Which channel, and what is not claimed.} All comparisons concern the bond channel of the \emph{uncompressed} plane (no flag), and the test used is the principal-block test of \nref{qm-blocks} at $m=0$ (the unflagged block on the bond), a necessary condition for plane antidegradability. The statement is made \textbf{at one disorder ratio $h=2^{-64}$ for $0<s\le1/2$}, or \textbf{at pairs $(h,s)$ for which $h$ is small compared with a power of $g_s$, so that $h$ decreases as $s$ increases}. It does not give a lower bound on $Q$ at any large scaled time $s$ at a fixed $h$, it does not say that the plane channel fails to be antidegradable at late finite times, and it decides neither eventual antidegradability nor the sign of the regularised unassisted capacity at late finite times (\texttt{qm-open}).}
+
+Work in the Gaussian model of the dictionary on $\Z^2$, $H=-JA+\sigma\diag(v)$, with either time law (instant $s=\sigma\abs t$, ordinary window $s=\sigma T$). Let $S=\{(0,0),(1,0)\}$, $\mathsf R=\C^S$, $\mathsf B=\ell^2(\Z^2)$, $\mathcal N_s$ the plane channel and $\Gamma_s$ its normalised reference-first Choi state, and $m=0$ in the notation of \nref{qm-blocks}: $\Lambda_0=S$, $\Gamma^{\circ}_0=(I\otimes P_{\Lambda_0})\Gamma_s(I\otimes P_{\Lambda_0})$, $q_0=1-\Tr\Gamma^{\circ}_0$, $b_0$ and $\mathsf w_0=1-2q_0-b_0$ the quantities of (1) there. Put
+\[
+ g_s=\ee^{-s^2}\ \text{(instant)},\qquad g_s=s^{-1}\int_0^s\ee^{-u^2}\,\dd u\ \text{(window)},
+\]
+the zero-hopping dephasing coherence of \nref{j-zero}. Let $\phi=(\lvert00\rangle+\lvert11\rangle)/\sqrt2\in\mathsf R\otimes\ell^2(S)$ (reference first). Let $I_c(\mathcal N_s,I/2)$ be the coherent information at the uniform input, nats per use, and $Q$ the regularised unassisted quantum capacity (\nref{j-definitions}\,(d)). Then:
+\begin{enumerate}
+\item[(a)] (Bell bound.) For all $h,s>0$, $b_0\le3\bigl(1-\langle\phi,\Gamma_s\phi\rangle\bigr)$.
+\item[(b)] (Plane estimate with no box approximation.) For all $h,s>0$ and both laws,
+\begin{equation*}
+ b_0\le\tfrac32(1-g_s)+24hs,\qquad q_0\le16h^2s^2 .\tag{1}
+\end{equation*}
+\item[(c)] (Early-time obstruction at $h=2^{-64}$.) Let $h=2^{-64}$ and $0<s\le1/2$. For each time law, $b_0\le3/8+12h$ and $q_0\le4h^2$; consequently $\mathsf w_0\ge5/8-12h-8h^2>0$, the plane channel fails the principal-block test at $m=0$ of \nref{qm-blocks}, and by \nref{qm-blocks}\,(b) the plane channel is not antidegradable at these $(h,s)$.
+\item[(d)] (Joint-parameter lower bound on $Q$.) Let $h,s>0$ satisfy $1600\,hs\le g_s^4$. Then the plane channel has
+\begin{equation*}
+ Q(\mathcal N_s)\ \ge\ I_c(\mathcal N_s,I/2)\ \ge\ g_s^2/4\quad\text{nats per use.}\tag{2}
+\end{equation*}
+\item[(e)] (Examples; no common threshold.) For $s\ge1$ the condition of (d) holds at every $0<h\le\ee^{-4s^2}/(1600s)$ for instants, and at every $0<h\le\ee^{-4}/(1600s^5)$ for windows. Thus arbitrarily large scaled times with positive $Q$ occur when $h$ is allowed to decrease with $s$; the bound on $h$ decreases with $s$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): a Bell observable bounds the principal extension trace.
+\step{2}{1} The top eigenvalue.
+\pf At $m=0$, $\mathscr S^{\circ}_0=\operatorname{Sym}^3\C^2$. The top eigenvalue of the compression of $\lvert\phi\rangle\langle\phi\rvert_{\mathsf R\mathsf B}\otimes I$ to $\mathscr S^{\circ}_0$ is $2/3$ (also the pure core case of \texttt{qa-rank-one}). To compute it, symmetrise $\phi\otimes y$ for $y\in\C^2$. The three placements of $y$ have squared norm $\norm y^2$ and every cross inner product equals $\norm y^2/2$. Their mean has squared norm $2\norm y^2/3$, giving the norm of the compressed projector.
+\step{2}{2} The bound.
+\pf For any feasible $Y$ in \nref{qm-blocks} (1) at $m=0$, $\Tr\bigl[(I-\lvert\phi\rangle\langle\phi\rvert)\mathcal L(Y)\bigr]\ge\Tr Y/3$ (by step $\langle2\rangle1$ and $\Tr\mathcal L(Y)=\Tr Y$). Domination of $\mathcal L(Y)$ by $\Gamma^{\circ}_0$ gives $\Tr Y/3\le\Tr\Gamma^{\circ}_0-\langle\phi,\Gamma_s\phi\rangle\le1-\langle\phi,\Gamma_s\phi\rangle$. Maximising over $Y$: $b_0\le3(1-\langle\phi,\Gamma_s\phi\rangle)$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{2} (b) and (c): a plane estimate with no box approximation.
+\step{2}{1} Zero hopping.
+\pf At zero hopping the Bell expectation is $(1+g_s)/2$, by the Gaussian dephasing formula of \nref{j-zero}.
+\step{2}{2} Perturbation in the hopping.
+\pf Duhamel's formula for the bounded hopping perturbation (norm of the plane adjacency at most $4$) gives the operator norm bound $4hs$ between the sample unitaries at hopping $h$ and zero (for a window, at each time fraction). The normalised Choi full trace distance between hopping $h$ and zero is at most $8hs$, by the two-vector estimate and averaging, also for the window. The escape probability from the bond on either site input is at most $(4hs)^2$ since the zero-hopping vector stays on that site. Hence $\langle\phi,\Gamma_s\phi\rangle\ge(1+g_s)/2-8hs$ and $q_0\le16h^2s^2$, and (a) gives $b_0\le\tfrac32(1-g_s)+24hs$: this is (1).
+\step{2}{3} The range $0<s\le1/2$.
+\pf For $s\le1/2$, $g_s\ge\ee^{-s^2}\ge1-s^2\ge3/4$ (for a window $g_s\ge\ee^{-s^2}$ because the integrand is at least $\ee^{-s^2}$), so by (1) $b_0\le3/8+12h$ (using $24hs\le12h$) and $q_0\le4h^2$. At $h=2^{-64}$ these give $\mathsf w_0=1-2q_0-b_0\ge5/8-12\cdot2^{-64}-8\cdot2^{-128}>0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$; the last assertion of (c) is \nref{qm-blocks}\,(b). The test uses an unnormalised principal block of a trace-one plane Choi state; its strict violation applies to the whole plane.
+\step{1}{3} (d), (e): coherent information near zero hopping.
+\step{2}{1} The zero-hopping value.
+\pf At the uniform input the zero-hopping value is $\log2-H_2\bigl((1-g_s)/2\bigr)\ge g_s^2/2$ (\nref{j-zero}). Its derivative as a function of $g_s\in[0,1)$ is $\tfrac12\log\frac{1+g_s}{1-g_s}=\operatorname{arctanh}g_s\ge g_s$, and the value is zero at $g_s=0$.
+\step{2}{2} The entropy modulus.
+\pf For a half-distance $b\le1$ the entropy modulus of \nref{j-definitions}\,(g)(i) is $\mathsf f_n(b)=2b\log n+(1+b)\log(1+b)-b\log b\le(2\log n+3)\sqrt b$, using $(1+b)\log(1+b)\le2b$ and $-b\log b\le\sqrt b$. Here (with $n=2$) the half-distance between the Choi states at hopping $h$ and zero is at most $\min(1,4hs)$ (step $\langle1\rangle2$, $\langle2\rangle2$), so the loss is at most $2(2\log2+3)\sqrt{hs}<10\sqrt{hs}$.
+\step{2}{3} The lower bound.
+\pf Under $1600\,hs\le g_s^4$ the loss is at most $g_s^2/4$, which gives $I_c(\mathcal N_s,I/2)\ge g_s^2/2-g_s^2/4=g_s^2/4$. \nref{j-definitions}\,(d) gives the same lower bound for $Q$ (take $k=1$ in the supremum). This is (2).
+\step{2}{4} The examples.
+\pf For $s\ge1$ and instants $g_s^4=\ee^{-4s^2}$, so $1600hs\le g_s^4$ holds for $0<h\le\ee^{-4s^2}/(1600s)$. For windows $g_s\ge\ee^{-1}/s$ (integrate over $[0,1]$), so the condition holds for $0<h\le\ee^{-4}/(1600s^5)$.
+\qedstep{2}
+\pf By steps $\langle2\rangle1$ to $\langle2\rangle4$. This rules out a common terminal threshold of positive $Q$ uniform down to $h=0$; the bound on $h$ decreases with $s$.
+\qedstep{1}
+\pf (a) by step $\langle1\rangle1$; (b), (c) by step $\langle1\rangle2$; (d), (e) by step $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The range of (c) is the single value $h=2^{-64}$ and $0<s\le1/2$; (d) holds only where $h\le g_s^4/(1600s)$, which at a fixed $h$ fails for all large $s$ (here $g_s\to0$). The node therefore says nothing about late finite times at a fixed $h$. The conclusion of (c) is non-antidegradability of the plane channel at early times; this does not refute eventual antidegradability. The qualitative persistence at fixed finite time as hopping tends to zero already follows from \nref{j-zero} and continuity (REVIEW39, novelty; compare \texttt{j-small} for instants); the node gives explicit constants and a statement for both laws, and the range of (d) is stated jointly in $(h,s)$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report states the Duhamel consequences only as ``the normalised Choi full trace distance is at most $8hs$'' and ``escape probability at most $(4hs)^2$'', and the conclusion for $s\le1/2$; the intermediate inequalities (1) are the referee's (REVIEW39 D.2: ``$b_0\le3(1-g_s)/2+24hs$, $q_0\le16h^2s^2$''), whose form the node follows; the passage from the Choi distance $8hs$ to the Bell expectation in step $\langle2\rangle2$ of step $\langle1\rangle2$ uses that a Bell expectation differs by at most the full trace-norm distance, which is the referee's accounting (``costs at most $8hs$ in full Choi norm''). (ii) The report writes ``$I_c\ge g_s^2/4$''; the node writes $I_c(\mathcal N_s,I/2)$, the coherent information at the uniform input, as in the referee's statement. (iii) The report states (c) as ``the plane channel fails the principal-block SDP criterion already at $m=0$''; the transcriber adds the consequence ``not antidegradable'' from \nref{qm-blocks}\,(b), following the report's section B (``A positive $w_m$ is a certificate of failure of whole-plane antidegradability'') and the referee (D.2: ``Its strict violation applies to the whole plane''; accepted statement 2: ``A positive finite defect certifies failure''); the accepted statement 4 itself says only that the plane channel fails the $m=0$ necessary test. (iv) The quantifier ``for all $h,s>0$'' in (a) and (b) is the transcriber's: neither the report nor the referee restricts $h$ or $s$ in D.1 and in the Duhamel estimates of D.2 (the operator norm of the adjacency is $4$ for every $h$); the referee's accepted statement 4 states only the consequences at $h=2^{-64}$, $0<s\le1/2$ and under $1600hs\le g_s^4$, which are (c), (d). (c)--(e) are stated only in the accepted ranges. (v) The report writes $K_0$, $C_0$ for $\mathscr S^{\circ}_0$, $\Gamma^{\circ}_0$.
+\end{remark}

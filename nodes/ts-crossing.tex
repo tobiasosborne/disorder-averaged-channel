@@ -1,0 +1,92 @@
+\nodehead{ts-crossing}{Physical lower first crossing at fixed width: the early scale $2H_-$ and the exponent one half}{accepted}{\nref{ts-abel}, \nref{ts-contraction}, \nref{ts-transmission}, \nref{q-rate}, \nref{q-gap}, \nref{q-crossing}, \nref{q-confinement}, dictionary}
+\units{$\sigma$-units: $\widetilde H=\diag(v)-hA$, energies divided by $\sigma$; $S=\sigma T$, $JT=hS$}
+\provenance{REPORT41 \S1 item 1 (display (1)), \S2, \S3.5 (displays (11), (12), (13), (14)); summary items 1 and 2}{REVIEW41 verdict row 1 (``CORRECT'': ``The strict lower bound holds from the closed-form onset (14). The upper bound and its distance tests come from \texttt{q-crossing} (c)''), proof audit $\langle1\rangle5$ including the ``Audit of the explicit onset'' (the closed form of $\mathsf a_\sharp,p_\sharp$ is the referee's), accepted statement 1 (``Physical lower first crossing'')}{no numerical check bears on the asymptotic statement; the referee's \texttt{review41\_scratch/check\_review41.py} checks the cell kernel and the cut constants used in \texttt{ts-abel}; the arithmetic of the onset (14) was audited by hand by the referee; no sampled quantity}
+\begin{statement}
+Let $W\ge2$ be an integer, $h>0$, $0<f<1$, the launch row arbitrary, energies in $\sigma$-units. Let $\mathsf A_d$, $\mathsf F_{\mathrm{poly}}$, $n_{\mathrm{floor}}$, $\Lambda$, $k$, $k_s$, $H_+$ be those of \nref{q-crossing} (a), (c), \nref{q-rate} (b), (c); $B_\nu$ and $H_-=\sqrt{d/(1000kB_\nu\log\mathsf A_d)}$ those of \nref{q-gap} (1); $H_{\mathrm c}$ that of \nref{ts-contraction} (1); $D_d(\cdot)$ and the size tests \textbf{(S)} those of \nref{ts-abel} (2), (4); $T_f(d)$ the first $T$ with $f_{W,d}(T)=f$ (\nref{q-confinement}). Put $\mathcal H=2H_-$, $S_{\max}=e^{2H_-}/h$ and, with $\beta$, $U$ of \nref{q-confinement} (2) and $C$ the constant of \nref{q-confinement} for $m_0=W$ and the box $[-d^2,d^2]\times[1,W]$,
+\begin{equation}
+ \mathsf f_1=\frac{8hS_{\max}\sqrt U\,e^{-\beta d^2/2}}{\mathsf F_{\mathrm{poly}}},\qquad
+ \mathsf f_2=\frac{C\,e^{-\beta d^2/8}}{\mathsf F_{\mathrm{poly}}}.\tag{1}
+\end{equation}
+\begin{enumerate}
+\item[(a)] (Finite test.) Let $d$ satisfy (S). If $\mathsf f_2<1$ and $\bigl(eD_d(2H_-)+\mathsf f_1\bigr)/(1-\mathsf f_2)<f$, then the full ordinary plateau fraction satisfies $f_{W,d}(S/\sigma)<f$ for all $0<S\le S_{\max}$, so that $T_f(d)>S_{\max}/\sigma$ and $\log(JT_f(d))>2H_-$.
+\item[(b)] (Explicit onset.) Put $X=d+1$, $M=(2\pi)^{-1/2}$, $q_0$ as in \nref{ts-transmission} (1), and, with $D_1$, $\mathsf p_{\mathrm S}$, $\mathsf s_\nu$, $\mathsf a_p$, $p_W$, $t_0$, $B_0$, $D_p$, $\epsilon_W$, $D_W$, $\mathsf a_\ast$, $C_3$, $R_s$ as in \nref{q-crossing} (a),
+\begin{gather}
+ \begin{aligned}
+ c_p&=\frac{4(2D_1+3)}{\mathsf p_{\mathrm S}^2}, &
+ c_{\mathrm{abs}}&=\frac{12c_p}{\mathsf a_p^2\mathsf s_\nu^2p_W},\\
+ c_{\mathrm{cut}}&=2+\bigl[2(4k+3)\mathsf a_\ast^2C_3^2D_Wc_{\mathrm{abs}}\bigr]^{1/\epsilon_W}, &
+ c_B&=e^{B_0/t_0}\bigl[8R_sc_p/\mathsf p_{\mathrm S}\bigr]^{1/t_0},\\
+ c_{\mathrm{lift}}&=(1+c_{\mathrm{cut}})e^{3B_0+1}c_B, &
+ c_{\mathrm{den}}&=4k+3+2h^2\bigl[192(1+M)W\bigr]^2
+ \end{aligned}\notag\\
+ c_F=\frac{24D_p^2e^{2B_0+1}\sqrt{3W}\,c_{\mathrm{abs}}c_{\mathrm{lift}}^2c_{\mathrm{den}}}{2e^{-1/2}h\pi}\,\Lambda^{-(4k+1)},\notag\\
+ p_\sharp=7+\frac6{\epsilon_W}+\frac4{t_0},\quad \mathsf a_\sharp=3+3W+c_F,\tag{2}
+\end{gather}
+so that $\mathsf A_d\le\mathsf a_\sharp X^{p_\sharp}$ (step $\langle1\rangle1$ below). Put
+\begin{equation}
+ \begin{aligned}
+ \mathsf L_0&=\sqrt{2000kB_\nu(\log\mathsf a_\sharp+p_\sharp)},\qquad
+ B_1=\max\bigl(1,H_{\mathrm c},\sqrt{k_s/(kB_\nu)}\bigr),\\
+ C_D&=2+\frac{2M}{1-q_0},\qquad
+ C_\ast=1+2eC_A+3eW\sqrt{\mathsf a_\sharp C_D}+8\mathsf a_\sharp\sqrt U+\mathsf a_\sharp C,
+ \end{aligned}\tag{3}
+\end{equation}
+with $C_A$ of \nref{ts-abel} (1), and
+\begin{multline}
+ d_0=2+\Bigl\lceil\max\Bigl\{64,\ W,\ 4k+4,\ 2k_s+4,\ (\mathsf L_0B_1)^4,\ \frac{8[2+\log(2/\Lambda)]}\beta,\\
+ 2\log(2/\Lambda),\ \frac{32(p_\sharp+3)^2}{(\log2)^2},\ \frac{4C_\ast}f\Bigr\}\Bigr\rceil .\tag{4}
+\end{multline}
+Then every integer $d\ge d_0$ satisfies (S), $\mathsf f_2<f/4$, $eD_d(2H_-)+\mathsf f_1+\mathsf f_2\le C_\ast/X<f/4$, the hypotheses of (a) hold, and $\log(JT_f(d))>2H_-$. Moreover, for $d\ge d_0$, $X^{1/4}/\mathsf L_0\le H_-\le\sqrt d$ and
+\[
+ 2H_-\ \ge\ \frac{2}{\bigl[1000kB_\nu(p_\sharp+\log\mathsf a_\sharp/\log2)\bigr]^{1/2}}\sqrt{\frac d{\log(d+1)}} .
+\]
+The constants depend on $W$, $h$ and $f$ (through $4C_\ast/f$ only) and not on the launch row.
+\item[(c)] (Two-sided bound and exponent.) For every fixed $f\in(0,1)$, uniformly in the launch row, eventually in $d$
+\begin{equation*}
+ 2H_-(d)\ <\ \log\bigl(JT_f(d)\bigr)\ \le\ \log h+34H_+(d),\qquad
+ \lim_{d\to\infty}\frac{\log\log(JT_f(d))}{\log d}=\frac12 .
+\end{equation*}
+The upper bound is \nref{q-crossing} (c); $H_+=O_{W,h}(\sqrt{d\log(d+1)})$ and $2H_-\ge c\sqrt{d/\log(d+1)}$ for a constant $c=c(W,h)>0$. The sharp scale $\sqrt d$ is \emph{not} proved: the two sides of the bound differ by a factor of order $\log(d+1)$ (REVIEW41, verdict row 6; \nref{ts-open}).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} $\mathsf A_d\le\mathsf a_\sharp X^{p_\sharp}$ with $\mathsf a_\sharp,p_\sharp$ of (2).
+\pf The referee's audit of the monomial prescription of the report. First $m\le X$, $n_{\mathrm{floor}}+1\le(4k+3)X$, $N\le3WX^2$ and $0\le n_{\mathrm{floor}}-d\le4k+1$ (\nref{q-crossing} (a): $n-1=(2m+2)k$, $m=\max(1,\lceil(d-1)/(2k)\rceil)$). Then, in succession, $p_m^{-1}\le c_pX$, $\mathsf b_{\mathrm{abs}}^{-1}\le c_{\mathrm{abs}}X^2$, $\mathsf b_{\mathrm{cut}}^{-1}\le c_{\mathrm{cut}}X^{3/\epsilon_W}$, $e^{B_m}\le c_BX^{2/t_0}$ and $K_{\mathrm{lift}}\le c_{\mathrm{lift}}X^{3/\epsilon_W+2/t_0}$. The factor $n_{\mathrm{floor}}+1+2h^2D_{\mathrm{ext}}^2$ is at most $c_{\mathrm{den}}X^4$ ($D_{\mathrm{ext}}=64(1+M)N$) and $\sqrt N\le\sqrt{3W}X$. Once the exponential powers in the floor of \nref{q-crossing} (1) cancel (using \nref{q-crossing} (a) and replacing $\Lambda^{d-n_{\mathrm{floor}}}$ by $\Lambda^{-(4k+1)}$), these inequalities give $\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}\le c_FX^{p_\sharp}$, hence $\mathsf A_d=2+d+N+\Lambda^{d-1}/\mathsf F_{\mathrm{poly}}\le\mathsf a_\sharp X^{p_\sharp}$. A choice of maximizer $E_\ast$ enters only through the floor, and the same choice must be used for $\mathsf A_d$, $H_-$ and $H_+$.
+\step{1}{2} (a): the normalized full numerator is at most the boxed one plus $\mathsf f_1P_{\mathrm{box}}$, and the full plateau is at least $(1-\mathsf f_2)P_{\mathrm{box}}$.
+\pf Apply \nref{q-confinement} (2) and (5) with $m_0=W$, the full-width box $V_L$ of longitudinal radius $L=d^2$ ($d^2\ge W$), and the projection on $x_1\ge d$ extended by zero on the box. Throughout $0<S\le S_{\max}$ the ordinary-window difference is at most $4hS\sqrt Ue^{-\beta d^2/2}\le8hS_{\max}\sqrt Ue^{-\beta d^2/2}\le\mathsf f_1P_{\mathrm{box}}$ (the report's $8hS_{\max}$ allowance bounds the available $4hS$ cut bound at every shorter time; $P_{\mathrm{box}}\ge\mathsf F_{\mathrm{poly}}$ by \nref{q-crossing} (1)). The plateau difference is at most $Ce^{-\beta d^2/8}\le\mathsf f_2P_{\mathrm{box}}$, so the full plateau $Q_{W,d}(\infty)$ is at least $(1-\mathsf f_2)P_{\mathrm{box}}$.
+\step{1}{3} (a).
+\pf By \nref{ts-abel} (5) (under (S)), $\bar p_{\mathrm{box}}(S)\le eD_d(2H_-)P_{\mathrm{box}}$ for $0<S\le S_{\max}$. With step $\langle1\rangle2$ the ratio $f_{W,d}(S/\sigma)$ is at most $(eD_d(2H_-)+\mathsf f_1)/(1-\mathsf f_2)<f$ for every $0<S\le S_{\max}$: this is a statement about every time through the horizon, without assuming that the fraction is monotone. By continuity and the existence statement of \nref{q-confinement} (e), $T_f(d)>S_{\max}/\sigma$, so $\log(JT_f(d))>\log(hS_{\max})=2H_-$.
+\step{1}{4} For $d\ge d_0$: $X^{1/4}/\mathsf L_0\le H_-\le\sqrt d$.
+\pf $\log X\le\sqrt X$ and $\log\mathsf A_d\le\log\mathsf a_\sharp+p_\sharp\log X\le(\log\mathsf a_\sharp+p_\sharp)\sqrt X$ by step $\langle1\rangle1$; $d\ge X/2$. Hence $H_-^2\ge\sqrt X/\mathsf L_0^2$. Also $H_-\le\sqrt d$ since $k\ge1$, $B_\nu\ge1$ and $\mathsf A_d\ge d+2$.
+\step{1}{5} For $d\ge d_0$ the size tests (S) hold.
+\pf They follow from $d\ge W$, $4k+4$, $2k_s+4$, $n_{\mathrm{floor}}\ge d$ (with $d\le n_{\mathrm{floor}}\le d+4k+1$) and $H_-\ge B_1$; the last holds because $H_-\ge X^{1/4}/\mathsf L_0\ge B_1$ by step $\langle1\rangle4$ and $d\ge(\mathsf L_0B_1)^4$.
+\step{1}{6} The error terms at $d\ge d_0$: $eD_d(2H_-)+\mathsf f_1+\mathsf f_2\le C_\ast/X$.
+\step{2}{1} $\mathsf F_{\mathrm{poly}}^{-1}\le\mathsf a_\sharp X^{p_\sharp}\Lambda^{-d}$, and $e^{-(K_0+d-4h)^2/2}\le e^{-d^2/2}\le(\Lambda/2)^d$.
+\pf Step $\langle1\rangle1$ gives $\mathsf F_{\mathrm{poly}}^{-1}\le c_FX^{p_\sharp}\Lambda^{-(d-1)}\le\mathsf a_\sharp X^{p_\sharp}\Lambda^{-d}$ ($\Lambda<1$); the Gaussian bound uses $d\ge2\log(2/\Lambda)$ and $K_0>4h$. Hence $U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}\le\mathsf a_\sharp C_DX^{p_\sharp+1}2^{-d}$, using $q_0<\Lambda/2$ (\nref{ts-transmission} (a)).
+\step{2}{2} The cut errors: $\Lambda^{-d}e^{-\beta d^2/8}\le2^{-d}$ and $\Lambda^{-d}e^{2\sqrt d-\beta d^2/2}\le2^{-d}$.
+\pf By $d\ge8[2+\log(2/\Lambda)]/\beta$ and $2\sqrt d\le2d$ (the second with $e^{2H_-}\le e^{2\sqrt d}$ for the dynamic cut $S_{\max}$). So $\mathsf f_2\le\mathsf a_\sharp CX^{p_\sharp}2^{-d}$ and $\mathsf f_1\le8\mathsf a_\sharp\sqrt UX^{p_\sharp}2^{-d}$.
+\step{2}{3} $X^{p_\sharp+3}\le2^{d/4}$ and $2^{-d/4}\le X^{-1}$.
+\pf $\log X\le\sqrt{2d}$ gives the first at $d\ge32(p_\sharp+3)^2/(\log2)^2$. The second holds for $d\ge64$ by evaluation at $64$ and differentiation. Here $p_\sharp+3\ge(p_\sharp+5)/2$, the degree of the term with $N\sqrt{U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}}$.
+\step{2}{4} Conclusion.
+\pf By \nref{ts-abel} (b) with step $\langle1\rangle5$, the band term of $D_d(2H_-)$ is at most $2C_A\mathsf A_d^{1-100\log2}\le2C_A/X$, since $\mathsf A_d\ge X$; the term $N\sqrt{U_d^{\mathrm{tail}}/\mathsf F_{\mathrm{poly}}}$ is at most $3W\sqrt{\mathsf a_\sharp C_D}X^{(p_\sharp+5)/2}2^{-d/2}$ by steps $\langle2\rangle1$, $N\le3WX^2$, and is at most $3W\sqrt{\mathsf a_\sharp C_D}/X$ by step $\langle2\rangle3$. With steps $\langle2\rangle2$ and $\langle2\rangle3$ this gives $eD_d(2H_-)+\mathsf f_1+\mathsf f_2\le C_\ast/X$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{7} (b).
+\pf For $d\ge d_0$, $X>d\ge4C_\ast/f$, so $C_\ast/X<f/4$ by (4). Then $\mathsf f_2<f/4<1$ and $(eD_d(2H_-)+\mathsf f_1)/(1-\mathsf f_2)<(f/4)/(1-f/4)<f$, so (a) applies (step $\langle1\rangle5$ gives (S)): $\log(JT_f(d))>2H_-$ with room. The bound $H_-\ge X^{1/4}/\mathsf L_0$ and $H_-\le\sqrt d$ is step $\langle1\rangle4$. Finally $\log\mathsf A_d\le\log\mathsf a_\sharp+p_\sharp\log X\le(p_\sharp+\log\mathsf a_\sharp/\log2)\log X$ (as $X\ge2$), so $H_-\ge[d/(1000kB_\nu(p_\sharp+\log\mathsf a_\sharp/\log2)\log(d+1))]^{1/2}$, which is the displayed coefficient for $2H_-$. The constants of (2)--(4) do not involve the launch row.
+\step{1}{8} (c).
+\pf The lower bound is (b) and the upper bound is \nref{q-crossing} (c) (finite tests in its proof steps $\langle1\rangle8$ and $\langle1\rangle10$--$\langle1\rangle11$ with $\mathcal H=H_+$), eventually in $d$, with an implicit constant uniform over the finitely many launch rows. Taking logarithms in $c_1\sqrt{d/\log(d+1)}\le\log(JT_f(d))\le\log h+34H_+(d)$, where $c_1=2[1000kB_\nu(p_\sharp+\log\mathsf a_\sharp/\log2)]^{-1/2}$ is the coefficient of (b) and $H_+=O_{W,h}(\sqrt{d\log(d+1)})$, gives $\log\log(JT_f(d))/\log d\to1/2$.
+\qedstep{1}
+\pf Steps $\langle1\rangle3$ (a), $\langle1\rangle7$ (b) and $\langle1\rangle8$ (c).
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The sources write $L=d^2$, $F=\mathsf F_{\mathrm{poly}}$, $A=\mathsf A_d$ and ``$C$ is for $m_0=W$''; the transcriber has written these out. (ii) The sources define the onset (13)--(14) through ``$a,p$ with $\mathsf A_d\le aX^p$ by the explicit monomial prescription''; the accepted statement 1 says ``with $a,p$ as specified at $\langle1\rangle5$ above'', and the referee's closed form (2) is that specification; the transcriber has called these constants $\mathsf a_\sharp,p_\sharp$ (rename table). (iii) ``Eventually'' in (c) refers to $d\ge d_0$ for the lower bound and to the $d$ of \nref{q-crossing} (c) for the upper bound; no explicit onset for the upper bound is claimed here. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} The conclusions of steps $\langle1\rangle3$ and $\langle1\rangle8$ are printed in the sources: $T_f>S_{\max}/\sigma$ and $\log(JT_f)>2H_-$ in REPORT41 \S3.5 statement (line 149) and REVIEW41 line 86; the limit of $\log\log(JT_f)/\log d$ in REPORT41 line 181 (``Together with \texttt{q-crossing} (c) this proves the limit claimed in \S1'') and REVIEW41 line 108 (``Together with $H_+=O_{W,h}(\sqrt{d\log(d+1)})$ this proves the claimed limit''). What is supplied are two connecting lines: (i) in step $\langle1\rangle3$, ``$\log(JT_f(d))>\log(hS_{\max})=2H_-$'', which uses $JT=hS$ (REVIEW41 line 18) and $S_{\max}=e^{2H_-}/h$ (REPORT41 line 140); (ii) in step $\langle1\rangle8$, the sentence ``Taking logarithms in $c_1\sqrt{d/\log(d+1)}\le\log(JT_f(d))\le\log h+34H_+(d)$ \dots gives $\log\log(JT_f(d))/\log d\to1/2$'', which uses only the two printed bounds. In step $\langle1\rangle5$ the sources (REPORT41 line 181, REVIEW41 line 103) list the quantities from which (S) follows (the referee: $d\ge W,4k+4,2k_s+4$, $n_{\mathrm{floor}}\ge d$, $H_-\ge B_1$) without writing out each test; the clause ``the last holds because $H_-\ge X^{1/4}/\mathsf L_0\ge B_1$ \dots'' is the transcriber's, from $H_-\ge X^{1/4}/\mathsf L_0$ and $d\ge(\mathsf L_0B_1)^4$.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The lower bound $\log(JT_f(d))>2H_-$ with $2H_-$ at least of order $\sqrt{d/\log(d+1)}$ (and at most of that order, since $\mathsf A_d\ge d+2$; this half is not printed in the sources) and the upper bound $\log h+34H_+$ with $H_+\asymp\sqrt{d\log(d+1)}$ differ by a factor of order $\log(d+1)$. \textbf{The sharp scale $\sqrt d$ is not proved}, and the lower bound is $2H_-$, not $c\sqrt d$: see \nref{ts-open}. The estimates are at fixed $W$, $h$ and $f$; the onset $d_0$ depends on $f$ through $4C_\ast/f$ and on $W,h$ through the quoted constants, and (4) is not an onset for the upper bound. The estimates use the prescribed box $[-d^2,d^2]\times[1,W]$ and give no quantified growing-width or disorder-uniform asymptotic. The prior physical lower bound (\nref{q-confinement} (e)) was ballistic in $JT$. \nref{ch-crossing} and \nref{ch-profile} address width one.
+\end{remark}
+\begin{remark}
+\emph{Check.} No numerical computation tests this node; the referee audited the arithmetic of (4) by hand (the elementary bounds $\log X\le\sqrt X$, $\log X\le\sqrt{2d}$, $2^{-d/4}\le X^{-1}$ at $d\ge64$). The identity and constant checks of \nref{ts-transmission}, \nref{ts-contraction} and \nref{ts-abel} do not test the onset.
+\end{remark}

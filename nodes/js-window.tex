@@ -1,0 +1,31 @@
+\nodehead{js-window}{Original-square joining with an explicit linear loss in the improved enclosure}{accepted}{\nref{js-enclosure}, \nref{sr-window}, \nref{r-floor}, \nref{y-certified}, dictionary}
+\units{$\sigma$-units: energies in $I=[-2,2]$ are divided by $\sigma$; $q_k$ is the squared-mark density of the original square of radius $k^2$ (\nref{sr-window})}
+\provenance{REPORT36 \S4 (statement, display (4.1), step $\langle1\rangle2$); \S1 item 2}{REVIEW36 \S2 step $\langle1\rangle2$ (``Joining and the source of the exponential cost''), verdict table item 2 (line 8): ``\textbf{CORRECT}. The original-square ratio has the stated prefactor and linear loss''; accepted statement 2 (REVIEW36 \S9)}{closed forms: $4\cdot2\cdot128=1024$; the constants of \nref{js-enclosure}; the quotient proof of \nref{jc-window} reproduced by the referee with the new constants; no sampling}
+\begin{statement}
+Let $\ell\ge10^7$ and let $h$, $M$, $\theta$, $\theta_+$, $C$ be as in \nref{js-enclosure}. Let $I=[-2,2]$, $c_-$ the constant of \nref{r-floor} (1), $q_k$ the continuous squared-mark density of \nref{sr-window} on the original Gaussian square of radius $k^2$ with detector $\{x_1\ge k\}$ and source $o$, $n_1$ the threshold of \nref{sr-window} (d), $v_n=1+2M(2n^2+1)$ and $R_I(n,b)=\int_Iq_{bn}\big/\int_Iq_n^b$. For every integer $n\ge n_1$ and $b=2,3$,
+\begin{equation*}
+ R_I(n,b)\ \ge\
+ \frac{c_-\,\ee^{-bn(\theta_+-\theta)}}
+ {1024\,(bn)^2\,v_n^{\,b-1}\,C^b\,(1+\sqrt n)^b}, \tag{1}
+\end{equation*}
+the power in the denominator integral being taken at one common energy and only then integrated, as in \nref{sr-window} (e).
+\end{statement}
+\begin{proof}
+\step{1}{1} The floor at $bn$.
+\pf By \nref{js-enclosure} (3), $Q^{\mathrm A}_d(\eta)\ge c_-\ee^{-\theta_+d}$ at the Abel width $\eta=\tfrac12\ee^{-10\ell^{3/2}}$ for every integer $d\ge1$. For all $d\ge1$, \nref{y-certified} (c), (d) give $Q_d\ge Q^{\mathrm A}_d(\eta)/(128d^2)$, because $h$ lies in its certified range $0<h\le20/237$. Hence $Q_{bn}\ge c_-\ee^{-\theta_+bn}/[128(bn)^2]$.
+\step{1}{2} The joining quotient.
+\pf In the unchanged original squares, \nref{sr-window} (d) at $bn\ge n_1$ gives $\int_Iq_{bn}\ge Q_{bn}/4$. Part (e) of \nref{sr-window} at $n\ge n_1$ gives $\int_Iq_n^b\le2v_n^{b-1}Q_n^b$. The denominator is positive. Therefore $R_I(n,b)\ge Q_{bn}/(8v_n^{b-1}Q_n^b)$.
+\step{1}{3} Insertion of the floor and of the finite-distance bound.
+\pf Insert the floor of step $\langle1\rangle1$ at $bn$ and \nref{js-enclosure} (1) at $n$, $Q_n^b\le C^b(1+\sqrt n)^b\ee^{-\theta bn}$. Since $4\cdot2\cdot128=1024$, their ratio gives precisely (1).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope (the loss is linear, not summable).} All multiplicative costs outside the exponential factor are polynomial in $n$ at fixed $h$ (the constants may depend on $h$); the report adds that there is no sum over seam rows in this calculation. At fixed $h$ the logarithmic cost of the other factors is $O_h(\log n)$, so the cost supplied by (1), divided by $n$, tends to $b(\theta_+-\theta)>0$ (REVIEW36 \S2 step $\langle1\rangle2$). Taking this logarithmic cost in \nref{jc-criterion} (1) makes the dyadic series of that criterion diverge, even after the narrower enclosure; each tail supremum in \nref{jc-criterion} (1) is then bounded below by a positive constant. The extensive cost in this proof is the difference of two one-length exponents; the coefficient comes from comparing the floor at $bn$ with the upper bound at $n$. The improvement over \nref{jc-window} (a) is the asymptotic linear-loss coefficient at fixed $h$ (REVIEW36 \S7). The report's text on the improved upper bound, namely that it uses a cut having only three forward exits at the maximal displacement and a chain estimate retaining the last potential even on the terminal logarithmic tail, concerns \nref{js-enclosure} (REPORT36 \S1 item 2).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes ``the plateau comparison of \texttt{y-certified} (c,d) used in \texttt{jc-window}, step 2 of (a)'' for the floor of step $\langle1\rangle1$ and ``\texttt{sr-window} (d,e)'' for step $\langle1\rangle2$; the node writes the two inequalities used (the conversion $D_d\le128d^2$ of \nref{y-certified} (c), (d), and the bounds $\int_Iq_{bn}\ge Q_{bn}/4$, $\int_Iq_n^b\le2v_n^{b-1}Q_n^b$ of \nref{sr-window} (d), (e)) as the referee records them (REVIEW36 \S2 step $\langle1\rangle2$). The reading is the transcriber's and does not strengthen the statement. The threshold $n_1$ is that of \nref{sr-window} (d); $bn\ge n_1$ holds since $b\ge2$.
+\end{remark}
+\begin{remark}
+\emph{Check.} The constant $1024=4\cdot2\cdot128$ is arithmetic; the referee reproduced the quotient proof of \nref{jc-window} with the new constants (REVIEW36 \S7). No sampling.
+\end{remark}
