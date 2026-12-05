@@ -38,3 +38,13 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
 - 2026-12-05. The owner (in conversation): the benchmark is a data-structure problem; a tensor-network method
   (PEPS / MERA). BRIEF43 (structure, truncation theorem; astra), BRIEF44 (measure the bond: EXP3; sol), LIT4
   (Sonnet) launched. Task-id prefix for launches from here: command%3Amcp%3A43cd9d03-4a96-424c-8107-8bdccc3d41dc.
+- 2026-12-05. REPORT42 (sol), REPORT39 (sol), REPORT37 (sol) landed; referees astra (022842bb, c02b5fbc, 71c094e2;
+  prefix 43cd9d03). REPORT42: thresholds 11.110 / 11.135 resting on published walk bounds; the block test cannot
+  contract at the benchmark for radius <= 19 (sampled estimate: radius 450 to 520 would be needed).
+- 2026-12-05. LIT4_tensor.md (Sonnet; abstracts and snippets, no full text): ancilla purification of disorder with
+  MPS/iPEPS is known (Paredes-Verstraete-Cirac 2005; Andraschko-Enss-Sirker 2014; Hubig-Cirac 2019;
+  Kshetrimayum-Goihl-Eisert 2020, 2D, interacting, discrete disorder, short times); DMRG on the 1D superspin
+  chain (Marston-Tsai 1999); exact-average influence matrices (Sonner-Lerose-Abanin). Not found: the 2D
+  single-particle average by a tensor network; continuous Gaussian ancillas; an MPS law of the boundary Green
+  matrix; a 2D contraction of the supersymmetric/replica theory; a certificate. About 20 entries are snippet
+  level and need checking before any of them is cited in the paper.
