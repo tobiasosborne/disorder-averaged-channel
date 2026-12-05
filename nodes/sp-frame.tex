@@ -1,0 +1,53 @@
+\nodehead{sp-frame}{Displaced and squeezed Hermite frame: Poisson occupation and the exact joint mean}{accepted}{dictionary}
+\units{physical units: $\sigma$ the disorder strength, $t\ge0$ a time, $s_x$ and $\mu_x$ times; $\eta$ the physical Abel clock rate where it appears}
+\provenance{REPORT45 \S3 F (steps $\langle1\rangle1$ to $\langle1\rangle3$), displays (11), (12), summary item 7 (the identities)}{REVIEW45 \S6 (steps $\langle1\rangle5$ to $\langle1\rangle7$), verdict row 7 ``CORRECT for the identities and bounds. NUMERICS for the occupations'' (``Include the sample count with each quotation of occupations or derived dimensions.''); accepted statement 7 (\S9)}{identities and bounds proved by hand and verified in the referee's text; the sampled occupations belong to \nref{sp-numerics} and are not part of this node; see the remark \emph{Scope}}
+\begin{statement}
+Let $\sigma>0$ and $t\ge0$. In $L^2(\mu)$, $\mu$ the standard Gaussian law of the variable $v_x$ of one site $x$, put $a_x=\partial_{v_x}$ and $a_x^\dagger=v_x-\partial_{v_x}$; $\mathbf 1$ is the vacuum. For a real number $s_x$ put $a_c=a_x+\ii\sigma s_x$.
+
+\medskip\noindent(a) \emph{One history.} A single dwell $l_x$ acts by $\ee^{-\ii\sigma l_xv_x}$ on the vacuum. In the frame $a_c$ it has the number distribution $\mathrm{Pois}\bigl(\sigma^2(l_x-s_x)^2\bigr)$, the number basis being $\ee^{-\ii\sigma s_xv_x}\operatorname{He}_n(v_x)/\sqrt{n!}$. For all histories $0\le l_x\le t$ the extremal mean number is $\sigma^2\max(s_x,t-s_x)^2$; for a real saddle ray with $s_x=t\abs{u_x}^2$ it is $(\sigma t)^2\max(\abs{u_x}^2,1-\abs{u_x}^2)^2$, and the constant reference $s_x=t/2$ minimizes this worst case at a single site. For a history with $\abs{l_x-s_x}\le1/\sigma$ the mean is at most one and the Poisson tail from level $6$, at mean one, is at most $\ee^{-1}\cdot7/(6\cdot6!)<10^{-3}$, so six levels (levels $0,\dots,5$) suffice for a discarded weight below $10^{-3}$. This is a per-history statement; signed amplitudes cannot be added as Poisson probabilities.
+
+\medskip\noindent(b) \emph{The actual joint state.} Let $H(v)=-JA+\sigma\diag(v)$ on a finite patch or on $\Z^2$, $U_s(v)=\ee^{-\ii sH(v)}$, $\Psi(v)=U_t(v)\delta_o$, $K_x(t)=\int_0^tU_s(v)^*n_xU_s(v)\,\dd s$ with $n_x=\lvert x\rangle\langle x\rvert$, and $\mu_x=\int_0^tp_u(x)\,\dd u$ with $p_u(x)=\E\abs{\langle x,U_u(v)\delta_o\rangle}^2$. Then $\partial_{v_x}\Psi=-\ii\sigma U_tK_x(t)\delta_o$, of norm at most $\sigma t$, and the exact mean number in the frame $a_c$ is
+\begin{equation}
+ n(s_x)=\sigma^2\E\norm{(K_x(t)-s_x)\delta_o}^2=n(\mu_x)+\sigma^2(s_x-\mu_x)^2 , \tag{1}
+\end{equation}
+with $\E\langle\delta_o,K_x\delta_o\rangle=\mu_x$, $0\le K_x\le tI$ and $n(\mu_x)\le\sigma^2\mu_x(t-\mu_x)$.
+
+\medskip\noindent(c) \emph{The squeezed frame.} Put $a_{c,r}=\cosh r\,a_c+\sinh r\,a_c^\dagger$, $X=a_c+a_c^\dagger=v_x$, $Y=(a_c-a_c^\dagger)/\ii$. For the joint state of (b) the squeezed mean number is exactly $\sinh^2r+\ee^{-2r}n(s_x)$, including interference, with minimum $(\sqrt{1+4n(s_x)}-1)/2$ at $\ee^{4r}=1+4n(s_x)$. Keeping the first $D\ge1$ levels $0,\dots,D-1$ of the squeezed number basis discards a squared norm of at most
+\begin{equation}
+ \frac{\sqrt{1+4n(s_x)}-1}{2D} . \tag{2}
+\end{equation}
+Substituting an upper bound for $n(s_x)$, and the squeeze designed for that bound, preserves the corresponding bound; in particular with $s_x=t/2$, $n(t/2)\le(\sigma t/2)^2$, so that a dimension linear in $\sigma t$ suffices for a fixed discarded weight. For an Abel mixture with clock rate $\eta$ and $0<\delta<1$ put $T=\log(1/\delta)/\eta$, take the fixed centre $s_x=T/2$ and the squeeze designed for the bound $(\sigma T/2)^2$ on $t\le T$: the discarded weight is at most $\delta+(\sqrt{1+(\sigma T)^2}-1)/(2D)$. For simultaneous projections on several sites, the commuting projections cost at most the sum of the squared tails; when truncations are applied at successive times in a dynamics the discarded \emph{vector norms} add. These are one-site form identities and projection bounds.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a).
+\pf $\ee^{-\ii\sigma lv}$ is normalized and is an eigenvector of $a_c=a+\ii\sigma s$ with eigenvalue $-\ii\sigma(l-s)$ ($a=\partial_v$ acts as $-\ii\sigma l$ on it); the number recursion for the eigenvector of the annihilation operator gives the Poisson coefficients with mean $\sigma^2(l-s)^2$. The normalized Hermite basis multiplied by $\ee^{-\ii\sigma sv}$ is the corresponding number basis. For $0\le l\le t$ the quantity $(l-s)^2$ is maximal at an end point, giving $\max(s,t-s)^2$; the midpoint $s=t/2$ minimizes this worst case at one site. For a history constrained by $\abs{l-s}\le1/\sigma$ the mean is at most one; at mean one the tail from level $6$ is at most $\ee^{-1}\cdot7/(6\cdot6!)<10^{-3}$. This verifies the six-level sufficiency without using sampled histories.
+\step{1}{2} Part (b).
+\step{2}{1} $\partial_{v_x}\Psi=-\ii\sigma U_tK_x(t)\delta_o$ and $\norm{\partial_{v_x}\Psi}\le\sigma t$.
+\pf A bounded rank-one variation of $U_t$ by Duhamel: $\partial_{v_x}U_t=-\ii\sigma U_t\int_0^tU_s^*n_xU_s\,\dd s$. The bound $\norm{K_x}\le t$ gives $\sigma t$ and the Gaussian annihilation form domain. This applies also on the lattice, by the bounded rank-one variation of the self-adjoint Hamiltonian.
+\step{2}{2} The identity (1).
+\pf The displaced mean number is $\sigma^2\E\norm{(K_x-s_x)\delta_o}^2$, since $U_t$ is an isometry and $a_c\Psi=(\partial_{v_x}+\ii\sigma s_x)\Psi$. Here $\E\langle\delta_o,K_x\delta_o\rangle=\int_0^t\E\abs{\langle x,U_s\delta_o\rangle}^2\dd s=\mu_x$. Completing the square, $\E\norm{(K_x-s_x)\delta_o}^2=\E\norm{(K_x-\mu_x)\delta_o}^2+(s_x-\mu_x)^2$; this is (1). Since $0\le K_x\le tI$, $\langle\delta_o,K_x^2\delta_o\rangle\le t\langle\delta_o,K_x\delta_o\rangle$, so $n(\mu_x)\le\sigma^2\mu_x(t-\mu_x)$. This holds for the full coherent joint state.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Part (c).
+\step{2}{1} $\langle X^2\rangle=1$ exactly.
+\pf Conservation of the field marginal: $\norm{U_t(v)\delta_o}^2=1$ for every $v$, so the $v_x$ marginal of the joint state is the original Gaussian and $X=v_x$ has $\langle X^2\rangle=1$.
+\step{2}{2} The squeezed mean is exactly $\sinh^2r+\ee^{-2r}n(s_x)$.
+\pf $X^2+Y^2=4a_c^\dagger a_c+2$. Under $a_c\mapsto a_{c,r}$ the quadratures become $\ee^rX$ and $\ee^{-r}Y$, so the number identity gives the squeezed mean $\sinh^2r+\ee^{-2r}n(s_x)$, including interference. Its minimum, at $\ee^{4r}=1+4n(s_x)$, is $(\sqrt{1+4n(s_x)}-1)/2$.
+\step{2}{3} The bound (2).
+\pf The squeezed number basis exists by unitary dilation of the single oscillator after passing to Lebesgue measure and shifting by the phase displacement. Keeping its levels $0,\dots,D-1$ costs squared norm at most the squeezed mean divided by $D$, by the number-operator inequality $\mathbf 1_{\mathsf N\ge D}\le\mathsf N/D$, with $\mathsf N$ the squeezed number operator. Using an upper bound on the unsqueezed occupation and its associated squeeze preserves the corresponding bound. With $s=t/2$, $\norm{K_x-t/2}\le t/2$ gives $n\le(\sigma t/2)^2$, by the spectrum of $K_x$.
+\step{2}{4} The Abel mixture and the projections.
+\pf For an Abel mixture and $0<\delta<1$ use $T=\log(1/\delta)/\eta$, the fixed centre $s=T/2$ and the squeeze for the bound $(\sigma T/2)^2$ on $t\le T$; the times $t>T$ carry the clock weight $\delta$; the bound is $\delta+(\sqrt{1+(\sigma T)^2}-1)/(2D)$. This is a one-site projection certificate. Commuting simultaneous site projections cost at most the sum of their squared tails (the commuting projection union bound), and successive vector errors in a dynamics telescope cost the sum of the discarded vector norms.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The proof takes no result from REPORT43 (the report says that (1) agrees with the dwell operator of the concurrent REPORT43 \S4; the referee: ``REPORT43 has a concurrent dwell-operator calculation, but this proof takes no result from it''); no earlier node is used (REVIEW45 \S9, statement 7). The identities and bounds are one-site form identities and projection bounds; they do not measure the intersite Schmidt ranks or the actual required dimension of a truncation (REVIEW45 \S6 step $\langle1\rangle7$: ``They do not measure the intersite Schmidt ranks or a truncation's actual required dimension''). The occupations computed on sampled patches, and the single-history Poisson-quantile table, are in \nref{sp-numerics}; they are sample estimates, not dimension certificates for the exact state.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} The following sentences of REPORT45 \S3 F are not among the accepted statements: that propagation through multiple truncation times requires adding the discarded vector norms \emph{as in BRIEF43}, and that a change of basis at each site preserves intersite Schmidt ranks before truncation. The sentence of step $\langle1\rangle1$, ``At the saddle dwell one state suffices'', is the case $l_x=s_x$ of (a) (mean zero).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report parametrizes the displacement by $c=\sigma s_x$ and writes $n(c)=n(c_{\mathrm{opt}})+\sigma^2(s_x-\mu_x)^2$, $c_{\mathrm{opt}}=\sigma\mu_x$ (its display (11)); the referee writes $n(s_x)=n(\mu_x)+\sigma^2(s_x-\mu_x)^2$; the node uses the referee's notation. (ii) The squeezed number operator is written $\mathsf N$ because $N$ is the number of sites of a patch. (iii) The report's ``single-site midpoint reference'' is $s_x=t/2$. (iv) In (a), that the tail bound at mean one gives the same bound for every mean at most one (monotonicity of the Poisson tail in its mean) is the transcriber's reading of the sentence ``For a history constrained by $\abs{l-s}\le1/\sigma$ the mean is at most one. At mean one, the tail from level $6$ is at most\ldots''. (v) That $p_u(x)=\E\abs{\langle x,U_u(v)\delta_o\rangle}^2$ is the averaged population of the dictionary is the transcriber's identification of the report's $p_u(x)$.
+\end{remark}

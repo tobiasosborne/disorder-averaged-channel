@@ -19,3 +19,9 @@ No computation: the referee read the proof (lines 52 to 54), including the exist
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- ZB1 (step ⟨1⟩4, the explicit K, A and the prefactor): CORRECT. No change.

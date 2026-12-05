@@ -1,0 +1,65 @@
+\nodehead{tn-time}{Recovering the escape curve in time: Gaussian smoothing and real-rate inversion}{accepted}{\nref{tn-graded}, \nref{tn-certificate}, \nref{tn-dilation}, dictionary}
+\units{physical units; $a$ is a frequency scale, $K$ an energy cutoff; $\eta$ is the physical rate of the exponential clock, $b$ the resolvent height, $\eta=2b$ (this $\eta$ is not the dictionary's width, which equals $b/\sigma$)}
+\provenance{REPORT43 \S6 steps $\langle1\rangle1$ to $\langle1\rangle3$, displays (19), (20); summary item 7}{REVIEW43 \S6 and verdict row 7, ``\textbf{CORRECT}'' (``Uniform reconstruction on bounded time intervals, with explicit amplification of Abel input errors''); accepted statement 7}{none; the proofs are analytic and the referee computed no number}
+\begin{statement}
+\emph{Setting.} $H=-JA+\sigma\diag(v)$ on a patch of $\Z^2$ or on the plane, $J,\sigma>0$, independent standard Gaussians, launch $o$, $G(z)=(H-z)^{-1}$, $U(t)=\ee^{-\ii tH}$, $S_2=\sigma^2+4J^2$, $R\ge0$, $P_R(t)=\E\norm{\mathcal Q_R U(t)o}^2$ the escape probability (with $\mathcal Q_R$ the projection onto the sites outside $B_R$), and $\mathcal A_R(\eta)=\eta\int_0^\infty\ee^{-\eta t}P_R(t)\,\dd t$ the Abel average at the physical clock rate $\eta$ (\nref{tn-dilation}).
+
+\textbf{(a) Smoothing and reconstruction.} Fix $b>0$ (rate $2b$), $T>0$, a frequency scale $a>0$, a cutoff $K>0$ and $n_E$ equal midpoint cells of $[-K,K]$ with midpoints $E_j$, $\Delta=2K/n_E$. Put $k_a(s)=a\,\ee^{-a^2s^2/2}/\sqrt{2\pi}$, $c_t=\int_0^\infty k_a(t-u)\ee^{-bu}\,\dd u$ and $c_\ast=\exp[-1/2-b(T+1/a)]/\sqrt{2\pi}$. Then $c_t\ge c_\ast$ for $0\le t\le T$. The reconstruction is
+\begin{equation*}
+ \Psi(t)=\frac{-\ii}{2\pi c_t}\int_{-K}^K\ee^{-\ii Et}\,\ee^{-E^2/(2a^2)}\,G(E+\ii b)o\,\dd E, \tag{1}
+\end{equation*}
+and its midpoint sum is $\Psi_\Delta(t)=\sum_jw_jG(E_j+\ii b)o$ with $w_j=-\ii\Delta\,\ee^{-\ii E_jt-E_j^2/(2a^2)}/(2\pi c_t)$. For $0\le t\le T$ (including $t=0$), on a patch or on the plane, in the disorder-averaged Hilbert norm $\bigl(\E\norm{\cdot}^2\bigr)^{1/2}$,
+\[
+ \norm{\Psi(t)-U(t)o}\le\frac{\sqrt{S_2}\sqrt{2/\pi}}{a\,c_\ast}+\frac{a^2\ee^{-K^2/(2a^2)}}{\pi Kb\,c_\ast},\qquad
+ \norm{\Psi_\Delta(t)-U(t)o}\le u_\ast,
+\]
+\begin{equation*}
+ u_\ast=\frac{\sqrt{S_2}\sqrt{2/\pi}}{a\,c_\ast}+\frac{a^2\ee^{-K^2/(2a^2)}}{\pi Kb\,c_\ast}+\frac{K\Delta}{2\pi c_\ast}\Bigl[\frac{T+K/a^2}{b}+\frac1{b^2}\Bigr]. \tag{2}
+\end{equation*}
+
+\textbf{(b) The escape from the reconstruction.} The retention probability computed from $\Psi_\Delta(t)$ (the squared norm projected onto $I=B_R$) differs from the exact one by at most $2u_\ast+u_\ast^2$ in probability. It is a double sum $\sum_{j,k}w_j\bar w_k\sum_{x\in I}F_x(E_j+\ii b,E_k+\ii b)$ of the network of \nref{tn-graded} at unequal energies. The total charge of a computation is: $2u_\ast+u_\ast^2$, plus $\sum_{j,k,x\in I}\abs{w_jw_k}(\delta+D_{\mathrm{row},x,j,k})$ (the local error $\delta$ and row error of \nref{tn-certificate} for the entry $(x,j,k)$), plus, if a patch is used, the finite-time patch part of \nref{tn-certificate} (5), plus arithmetic error. Here $\sum_j\abs{w_j}\le K/(\pi c_\ast)$ uniformly on the time interval, and the charge is uniform in $t\le T$. Arbitrarily small error follows by choosing $a$ large, then $K$ large, then the mesh sufficiently fine and the rows sufficiently accurate.
+
+\textbf{(c) Real-rate inversion.} For $t>0$ put $t_0=t/\log2$, $B_m=\int_0^1y^m(1-y)^m\,\dd y=(m!)^2/(2m+1)!$ and, for an integer $m\ge0$,
+\begin{equation*}
+ \Upsilon_m(t)=B_m^{-1}\sum_{j=0}^m(-1)^j\binom mj\frac{\mathcal A_R((m+j+1)/t_0)}{m+j+1}. \tag{3}
+\end{equation*}
+Then
+\[
+ \abs{\Upsilon_m(t)-P_R(t)}\le\frac{16Jt_0}{\sqrt{2m+3}}+\frac4{2m+3},
+\]
+and the bias is uniform on $0<t\le T$ with $T/\log2$ in place of $t_0$ in the bound. At $t=0$ the escape is exactly $0$ for $R\ge0$. If the Abel inputs $\mathcal A_R((m+j+1)/t_0)$ have errors $e_j(t)$ the bound is increased by $B_m^{-1}\sum_{j=0}^m\binom mj\abs{e_j(t)}/(m+j+1)$; uniformity in $t$ needs such error control at all the requested rates $(m+j+1)\log2/t$.
+
+\textbf{(d) Amplification.} For a common bound $\abs{e_j}\le e$ the worst-case multiplier $B_m^{-1}\sum_j\binom mj/(m+j+1)$ of $e$ lies between $2^m\binom{2m}m$ and $\frac{2m+1}{m+1}2^m\binom{2m}m$; the smaller is at least $8^m/(2m+1)$. Hence the amplification factor of the input error is at least $8^m/(2m+1)$: the inversion is very ill conditioned.
+\end{statement}
+\begin{proof}
+\step{1}{1} $c_t\ge c_\ast$ on $0\le t\le T$.
+\pf $c_t$ is the normalised Gaussian convolution on $[0,\infty)$; integrating from $t$ to $t+1/a$, where $k_a(t-u)\ge a\ee^{-1/2}/\sqrt{2\pi}$ and $\ee^{-bu}\ge\ee^{-b(T+1/a)}$, gives $c_t\ge\ee^{-1/2-b(T+1/a)}/\sqrt{2\pi}=c_\ast$. This proves uniformity including $t=0$.
+\step{1}{2} The uncut integral and the first error.
+\pf By the Gaussian transform and $G(E+\ii b)o=\ii\int_0^\infty\ee^{(\ii E-b)u}U(u)o\,\dd u$ the uncut energy integral of (1) is $\int_0^\infty k_a(t-u)\ee^{-bu}U(u)o\,\dd u/c_t$. The spectral theorem gives $\norm{(U(u)-U(t))o}\le\abs{u-t}\norm{Ho}$; the first absolute moment of $k_a$ is $\sqrt{2/\pi}/a$, and $(\E\norm{Ho}^2)^{1/2}\le\sqrt{S_2}$ on every patch and on the plane. Dividing by $c_\ast$ gives the distance $\sqrt{S_2}\sqrt{2/\pi}/(ac_\ast)$ from $U(t)o$.
+\step{1}{3} The energy cut.
+\pf The resolvent norm $\norm G\le1/b$ and the one-dimensional Gaussian tail bound give the added error at most $a^2\ee^{-K^2/(2a^2)}/(\pi Kb\,c_\ast)$.
+\step{1}{4} The midpoint mesh.
+\pf The derivative of the integrand of (1) before normalisation is bounded in norm by $(T+K/a^2)/b+1/b^2$ ($\partial_EG=G^2$, $\norm G\le1/b$); the maximal half-cell distance gives the midpoint error at most $K\Delta[(T+K/a^2)/b+1/b^2]/(2\pi c_\ast)$ in vector norm. Let $u_\ast$ be the sum of the three vector errors; this is (2).
+\step{1}{5} Part (b).
+\pf The retention probability from the discretised (1) costs at most $2u_\ast+u_\ast^2$ in probability. Its squared norm projected to $I$ is precisely a double sum of the network (1) of \nref{tn-graded} with the weights $w_j\bar w_k$. Adding the weighted entry errors, the finite-time part of \nref{tn-certificate} (5) if a patch is used, and the arithmetic error gives a uniform certificate for the curve using the same two-dimensional network at unequal energies. The sum $\sum_j\abs{w_j}\le K/(\pi c_\ast)$ since $\sum_j\Delta\ee^{-E_j^2/(2a^2)}/(2\pi c_t)\le2K/(2\pi c_\ast)$. The normalised Gaussian convolution avoids an unregulated double Fourier inversion. The plane patch charge is uniform in $t\le T$.
+\step{1}{6} The identity behind (3).
+\pf Changing variables $y=\ee^{-u/t_0}$, $\mathcal A_R((m+j+1)/t_0)/(m+j+1)=\int_0^1y^{m+j}P_R(-t_0\log y)\,\dd y$. The alternating sum gives $\Upsilon_m(t)=\E\,P_R(-t_0\log Y)$ for $Y$ with the beta density $y^m(1-y)^m/B_m$.
+\step{1}{7} The bias bound.
+\pf Integration by parts (factorial moments) gives mean $1/2$ and variance $1/[4(2m+3)]$ of $Y$. On $[1/4,3/4]$ the time displacement $\abs{-t_0\log Y-t}=t_0\abs{\log(2Y)}$ is at most $4t_0\abs{Y-1/2}$; the escape is $8J$-Lipschitz in time by the bounded hopping commutator ($\norm{[H,\one_{B_R}]}\le8J$, \nref{tn-certificate} step $\langle1\rangle11$), so on this interval the error is at most $32Jt_0\,\E\abs{Y-1/2}\le16Jt_0/\sqrt{2m+3}$ (Cauchy--Schwarz with the standard deviation $1/(2\sqrt{2m+3})$). Outside $[1/4,3/4]$ use unit error and Chebyshev: the probability is at most $16\cdot\frac1{4(2m+3)}=4/(2m+3)$. For the uniform statement replace $t_0$ by $T/\log2$. At $t=0$ the escape from $B_R$ of the particle launched at $o\in B_R$ is exactly zero.
+\step{1}{8} Input errors and amplification.
+\pf The weights of the alternating sum are $B_m^{-1}\binom mj/(m+j+1)$; the input errors $e_j$ add $B_m^{-1}\sum_j\binom mj\abs{e_j}/(m+j+1)$. For a common bound $e$, bound the denominators $m+1\le m+j+1\le2m+1$ and use $\sum_j\binom mj=2^m$ and $B_m^{-1}=(2m+1)\binom{2m}m$: the multiplier lies between $(2m+1)\binom{2m}m2^m/(2m+1)=2^m\binom{2m}m$ and $(2m+1)\binom{2m}m2^m/(m+1)$. Since $\binom{2m}m\ge4^m/(2m+1)$, the smaller is at least $8^m/(2m+1)$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a), step $\langle1\rangle5$ gives (b), steps $\langle1\rangle6$, $\langle1\rangle7$ give (c), step $\langle1\rangle8$ gives (d).
+\end{proof}
+\begin{remark}
+\emph{Obstruction (in the report and confirmed by the referee; not in the list of accepted statements).} Four fixed positive clock rates (the report's ``widths'') cannot determine a general smooth probability curve: take five smooth bumps of disjoint compact time supports, find a nonzero vector in the nullspace of their four Abel integrals, and add a small multiple of the resulting combination to a smooth curve equal to $1/2$ on their supports. REVIEW43 \S6: ``The five-bump construction proves the four-data obstruction on general smooth probability curves, with no inference about nonidentifiability within the specified Gaussian Hamiltonian family.'' This is an obstruction to inference from four data alone, without a model-specific estimate.
+\end{remark}
+\begin{remark}
+\emph{Scope.} All errors are explicit and absolute; no relative error is claimed. The reconstruction bound (2) is in vector norm for $t\le T$ at fixed $b$, $a$, $K$, $\Delta$; making $a$ large forces $K$ large and the mesh fine. The inversion (3) ``can be very ill conditioned'' (report); (d) records the explicit amplification. Nothing here is a statement at zero height or for $t>T$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The referee's statement 7 writes ``(19) gives vector error on $0\le t\le T$ at most $u_\ast$'' where $u_\ast$ contains the mesh term; the statement above separates the error of the continuous reconstruction from that of the midpoint sum $\Psi_\Delta$, as the report does (steps $\langle1\rangle1$, $\langle1\rangle2$). $\Psi$ and $\Psi_\Delta$ are the transcriber's names ($\Psi$ is the report's $V$). (ii) The inputs $\mathcal A_R(\cdot)$ of (3) are Abel averages at the clock rates $(m+j+1)/t_0$; this is the convention $\eta=2b$ of the head. (iii) ``Worst-case multiplier'' in (d) is read as $B_m^{-1}\sum_j\binom mj/(m+j+1)$, the sum of the absolute weights in the added error term, as in the referee's phrase ``for common input error $e$ its worst-case multiplier lies between \dots''. (iv) In (b), the finite-time patch part is read as the term $4\sqrt2(JT)^{L+1}/(L+1)!$ of $D_{\mathrm{box}}$ in \nref{tn-certificate} (5), the weighted per-entry charges having weights $\abs{w_jw_k}$ in place of $b\Delta/\pi$. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle1$: the elementary lower bound for $k_a$ and $\ee^{-bu}$ on $[t,t+1/a]$ writes out the report's ``by integrating from $t$ to $t+1/a$''; step $\langle1\rangle7$: the inequality $\abs{\log(2Y)}\le4\abs{Y-1/2}$ on $[1/4,3/4]$ (it is the report's ``the time displacement is at most $4t_0\abs{Y-1/2}$''), the factor $32Jt_0\E\abs{Y-1/2}$ and its evaluation with the standard deviation, and the Chebyshev arithmetic $16\cdot\frac1{4(2m+3)}$; step $\langle1\rangle8$: the two-sided bound of the multiplier is the referee's, spelled out. No constant is changed.
+\end{remark}

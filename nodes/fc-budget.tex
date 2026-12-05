@@ -1,0 +1,81 @@
+\nodehead{fc-budget}{Current budget: six new correctors and nine sinc trading pairs}{checked}{\nref{ft-certificate}, \nref{ft-enclosure}, \nref{k-moment}, \nref{z-finite-time}, dictionary}
+\units{$J$-units, as in \nref{ft-certificate}: $z=J\abs t$ is the dimensionless time (not an energy), $w=\sigma/J=2309/1000$, every time derivative is with respect to the time in units of $1/J$, and $H$ stands for $H/J$ wherever a generator is written; $m$, $\mathsf a$, $\mathsf b_0$, $\mathsf A$, $\mathsf B$ are dimensionless}
+\provenance{REPORT38 \S1 item 2, \S3.1 step $\langle1\rangle1$ (the six lines, the table of \S3.1) and step $\langle2\rangle1$ ``Trading the two costs'' (the inequality of the pairs, $F$ as the minimum of 216 lines); \S4 (current.out, sinc.out)}{REVIEW38 \S1 steps $\langle1\rangle1$ and $\langle1\rangle2$ (domain and spectral inequality, exact costs, the table and the eight new pairs), verdict row 4 ``CORRECT'' (largest prefix, six correctors); statement for the record 2 (``Checked, current budgets''), \S7}{exact integer and rational arithmetic, no sampling: the referee reproduced the six lines by the author's verifier and by an independent computation of the left and right columns (\texttt{independent\_current.py}, output \texttt{independent-current.out}) and verified the eight sinc pairs by exact multiplication (\texttt{independent\_aux.py}); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The infinite square lattice, $H=\sigma\,\diag(v)-JA$ with independent standard Gaussians $v_x$, $J>0$, $w=\sigma/J=2309/1000$, launch $\delta_o$, $z=J\abs t$, and $\mathfrak M_2(z)=\sum_xx_1^2p_t(x)$ with $t=z/J$ (the dictionary's averaged population $p_t$). As in \nref{ft-certificate} (e), $\mathcal I=\ii[H/J,X_1]$ is the horizontal current and $\mathsf G=[H/J,\cdot\,]$ the commutator generator, acting on the covariant trace Hilbert space with its norm $\norm\cdot$; the common phase $\ii$ is suppressed, which preserves every norm. A \emph{finite corrector} $\mathsf b$ is a finite linear combination of unnormalised probabilists' Hermite products; a \emph{key} is a displacement $r$ together with a sorted multiset of Gaussian sites, and the squared basis norm of a key is the product of the multiplicity factorials. A finite corrector lies in the domain of $\mathsf G$.
+
+\textbf{(a) Nine trading pairs.} Let $(\mathsf A,\mathsf B)$ be $(1,12)$ or one of the eight pairs
+\[
+ \begin{aligned}
+ &(1.45216313,\,6),\ (1.20533761,\,7),\ (1.09711576,\,8),\ (1.04318122,\,9),\\
+ &(1.01586169,\,10),\ (1.00343005,\,11),\ (1.00086053,\,11.5),\ (1.00027030,\,11.75).
+ \end{aligned}\tag{1}
+\]
+Then $\sinc^2x\,\bigl(\mathsf A^{-1}+4x^2/\mathsf B\bigr)\le1$ for every real $x$.
+
+\textbf{(b) The pointwise inequality.} For every finite corrector $\mathsf b$, every $z\ge0$ and every pair of (a),
+\[
+ \mathfrak M_2(z)\le\mathsf Az^2\norm{\mathcal I-\mathsf G\mathsf b}^2+\mathsf B\norm{\mathsf b}^2 .\tag{2}
+\]
+The pair $(1,12)$ is the inequality of \nref{ft-certificate} (e), display (10).
+
+\textbf{(c) Six new correctors.} For the six frozen correctors labelled $7,12,16,20,28,32$ (the files of the author's directory; coefficients are integers divided by $10^{14}$) the following numbers, rounded upward in units of $10^{-12}$, satisfy $\mathsf a\ge\norm{\mathcal I-\mathsf G\mathsf b}^2$ and $\mathsf b_0\ge12\norm{\mathsf b}^2$:
+\begin{center}{\footnotesize\begin{tabular}{rrrr}
+corrector & nonzero keys & $10^{12}\mathsf a$ & $10^{12}\mathsf b_0$\\\hline
+$7$ & $53980$ & $654812071405$ & $1405620890971$\\
+$12$ & $69481$ & $604790253706$ & $1814193224320$\\
+$16$ & $53982$ & $599582692342$ & $1967752802075$\\
+$20$ & $219625$ & $534242511654$ & $2397832777687$\\
+$28$ & $69815$ & $573211285579$ & $2362108308037$\\
+$32$ & $53982$ & $580929625278$ & $2372752816117$
+\end{tabular}}\end{center}
+
+\textbf{(d) The budget.} Let $\mathsf f_{216}(m)$ be the minimum, over the $24$ pairs $(\mathsf a,\mathsf b_0)$ (the six of (c) and the eighteen of \nref{ft-certificate} (e), each the pair of upper bounds $\mathsf a\ge\norm{\mathcal I-\mathsf G\mathsf b}^2$, $\mathsf b_0\ge12\norm{\mathsf b}^2$ for one fixed finite corrector $\mathsf b$, separately rounded upward) and over the nine pairs $(\mathsf A,\mathsf B)$ of (a), of the $216$ lines
+\[
+ \mathsf A\mathsf a\,m+(\mathsf B/12)\,\mathsf b_0 .\tag{3}
+\]
+Then for every set of times on which the mean of $z^2$ is $m$, including a time cell on which the evolution is paused at an earlier target time (with $z^2$ the hypothetical unpaused time), the mean of $\mathfrak M_2(z)$ over that set is at most $\mathsf f_{216}(m)$. The pointwise version, $\mathfrak M_2(z)\le\mathsf f_{216}(z^2)$, is the case $m=z^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The inequality (2) holds for every pair of (a) whose scalar inequality holds. [REVIEW38 \S1 $\langle1\rangle1$.]
+\step{2}{1} Spectral setting and domain.
+\pf The instantaneous divided difference in the proof of \nref{k-moment} (a), step $\langle2\rangle2$, is the kernel $z^2\sinc^2(zL/2)$ in $J$-units, where $L$ is the self-adjoint difference of the strongly commuting left and right actions of $H/J$ in the covariant trace Hilbert space (the time-averaged kernel of \nref{k-moment} would give a different inequality). A finite range column with finitely many finite Hermite products is in the domain of $L$, because on either side the hopping has a finite sum and multiplication by a Gaussian variable gives a finite polynomial of finite Gaussian norm; this is the domain argument of \nref{ft-certificate} (e), step $\langle2\rangle1$ of step $\langle1\rangle15$, and it covers each of the six correctors. Removing the common phase $\ii$ from source and corrector preserves the norms.
+\step{2}{2} Weighted Cauchy--Schwarz in the spectral representation.
+\pf Write $\mathcal I=(\mathcal I-\omega\mathsf b)+\omega\mathsf b$ in the spectral representation of $\mathsf G$, with spectral variable $\omega$, and apply weighted Cauchy--Schwarz with the weights $\mathsf Az^2$ and $\mathsf B$ on the two squared terms. Multiplication by $z^2\sinc^2(z\omega/2)$ leaves the scalar factor $\sinc^2x\,(\mathsf A^{-1}+4x^2/\mathsf B)$ with $x=z\omega/2$. If this factor is at most one, integration over the spectral measure gives (2).
+\step{2}{3} The case $z=0$ and the pair $(1,12)$.
+\pf At $z=0$ the inequality (2) holds directly. The pair $(1,12)$ is the budget inequality of \nref{ft-certificate} (e), display (10), obtained from the sinc majorant $\sinc^2x\le1/(1+x^2/3)$ of \nref{z-finite-time} (b), step $\langle1\rangle4$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$, and the scalar inequality of step $\langle1\rangle2$ for the eight new pairs.
+\step{1}{2} The scalar inequality of (a) holds for the eight pairs of (1). [REPORT38 \S3.1 $\langle2\rangle1$; REVIEW38 \S1 $\langle1\rangle1$.]
+\step{2}{1} Put $u=x^2$. For $u\le4$, $0\le\sinc x\le1-u/6+u^2/120$, so $\sinc^2x\le f(u)=(1-u/6+u^2/120)^2$, and $f$ decreases on $[0,4]$.
+\pf For $\abs x\le2$ the alternating series of $\sinc$ and the nonnegativity of $\sinc$ on $[-2,2]$ give the upper polynomial. The positive expression that is squared decreases there.
+\step{2}{2} The interval test for $u\le4$.
+\pf In each interval $[i/4096,(i+1)/4096]$ of the mesh covering $[0,4]$ the checker bounds $1/f(u)-4u/\mathsf B$ below by $1/f(i/4096)-4(i+1)/(4096\,\mathsf B)$ (lower endpoint in $1/f$, upper endpoint in the subtracted term). The minimum of all these lower bounds is positive; its reciprocal is rounded upward to give $\mathsf A$, so that $\mathsf A^{-1}\le1/f(u)-4u/\mathsf B$, that is $f(u)(\mathsf A^{-1}+4u/\mathsf B)\le1$, on $[0,4]$. For example $(\mathsf A,\mathsf B)=(1.01586169,10)$ passes.
+\step{2}{3} The case $u\ge4$.
+\pf $\sin^2x\le1$ gives $\sinc^2x\,(\mathsf A^{-1}+4x^2/\mathsf B)\le1/(\mathsf Au)+4/\mathsf B$, which is at most one for $u\ge4$ when $\mathsf A^{-1}\le4(1-4/\mathsf B)$, that is when $1/(4\mathsf A)+4/\mathsf B\le1$ (checked at $u=4$).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ cover $\abs x\le2$ and $\abs x\ge2$.
+\step{1}{3} The six lines of (c). [REVIEW38 \S1 $\langle1\rangle2$; REPORT38 \S3.1 $\langle1\rangle1$.]
+\pf Use the unnormalised probabilists' Hermites. A key is a displacement $r$ and a sorted multiset of Gaussian sites; its squared basis norm is the product of the multiplicity factorials. Left hopping moves $r$; right hopping also translates every mark. The potential difference is $w(v_r-v_o)$: at the endpoints $0$ and $r$ the two potential terms of $\mathsf G$ are $wv_r$ and $-wv_o$, and multiplication by a normal variable raises with coefficient one and lowers with coefficient its multiplicity. These are precisely the four signed pairs of hopping updates and the two signed potential updates in \texttt{current.py:action}, with $\mathsf G$ scaled by $1000$ (right hopping is the $+1000$ update, left hopping the $-1000$ update); the source $\mathcal I$ has the coefficients $+1,-1$ at the two horizontal neighbours. Apply the full action to the stored corrector (coefficients are integers divided by $10^{14}$), take the difference of the left and the right columns, coalesce equal keys, and sum the squared coefficients with their basis norms; no projection of the residual is taken. Rounding upward in units of $10^{-12}$ gives the upper bounds $\mathsf a\ge\norm{\mathcal I-\mathsf G\mathsf b}^2$ and $\mathsf b_0\ge12\norm{\mathsf b}^2$ of the table in (c).
+\step{1}{4} The budget (d). [REPORT38 \S3.1 $\langle1\rangle1$, last paragraph, and $\langle2\rangle1$; REVIEW38 \S1 $\langle1\rangle2$, last paragraph.]
+\step{2}{1} Each of the $216$ lines is an upper bound for the mean of $\mathfrak M_2$ on a set of times with mean $m$ of $z^2$.
+\pf By (2), $\mathfrak M_2(z)\le\mathsf A\mathsf a\,z^2+(\mathsf B/12)\mathsf b_0$ for the pair $(\mathsf a,\mathsf b_0)$ of one finite corrector, because $\norm{\mathcal I-\mathsf G\mathsf b}^2\le\mathsf a$ and $12\norm{\mathsf b}^2\le\mathsf b_0$. Averaging over the set of times, the line (3) bounds the mean.
+\step{2}{2} Pausing.
+\pf Every slope $\mathsf A\mathsf a$ is nonnegative. If the evolution is stopped at an earlier target time $z_0$, the actual moment at a later model time $v$ is $\mathfrak M_2(z_0)$, which by (2) is at most the line at $z_0^2$, hence at most the same line at the hypothetical unpaused time $v^2$. Averaging gives the line at the mean of the hypothetical $z^2$.
+\step{2}{3} The minimum.
+\pf Each line bounds the mean separately; hence so does their minimum $\mathsf f_{216}(m)$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ give (d); (a) is step $\langle1\rangle2$ together with the case $(1,12)$ of step $\langle1\rangle1$, (b) is step $\langle1\rangle1$, (c) is step $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Check.} REVIEW38 \S1 $\langle1\rangle2$: ``The six lines below were reproduced by the author's verifier and by independently computing the left and right columns separately, subtracting and then evaluating the exact factorial-weighted quadratic norms.'' The independent script is \texttt{independent\_current.py} (\texttt{theory/large\_t/review38\_scratch/}); its output \texttt{independent-current.out} lists, for each of the six corrector files, the number of nonzero keys and the two integers of the table (c), which agree digit for digit with the table. For the eight pairs of (1) the independent script \texttt{independent\_aux.py} prints ``eight sinc pairs verified by exact multiplication''; the interval test of step $\langle1\rangle2$ is the author's checker (\texttt{sinc38.py}, \texttt{sinc.out}), which the scalar replay of the author's script \texttt{replay38.sh} (REVIEW38 \S7) passed together with ``the reported current lines and sinc envelope''. What was \emph{not} recomputed by the referee: the eighteen earlier lines, which are those \emph{checked} in \nref{ft-enclosure} and \nref{ft-certificate} (e) and are taken from there (REVIEW38 \S1 $\langle1\rangle2$: ``Adjoin the eighteen checked lines''); the mathematics of (2) was read, not computed. The floating-point search that proposed the correctors is not part of any inequality.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) $\mathsf f_{216}$ is a minimum of $216$ lines; it does not contain the scalar Gram term $2m-m^2\mathfrak a_1^2/(m\mathfrak a_2+12\mathfrak a_3)$ of the function $\mathsf f$ of \nref{ft-certificate} (e); REPORT38 \S3.1 $\langle2\rangle1$ and the statement for the record (REVIEW38) define the new function as the minimum of the $216$ lines only. (ii) The eighteen earlier pairs $(\mathsf a,\mathsf b_0)$ are named by the reports (\texttt{scratch30/currentpoly.out}) and are not printed in this node. (iii) The statement concerns the instantaneous coordinate second moment $\mathfrak M_2$ at the benchmark $w=2309/1000$ on the infinite lattice; it is a budget (an upper bound for a mean), not an estimate of $\mathfrak M_2$.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The phrase ``mean squared $J$-time $m$'' and the case of an evolution paused at an earlier target are read as in \nref{ft-certificate} (e) (``any time set on which the mean of $z^2$ is $m$ (also when the dynamics is held fixed after a target time, with $z^2$ the hypothetical unpaused time)''); REVIEW38 statement 2 says ``any time cell with hypothetical mean squared $J$-time $m$, including evolution paused at any earlier target''. The reading is the transcriber's; it adds no hypothesis.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle2\rangle1$ of step $\langle1\rangle4$ and step $\langle2\rangle2$ of step $\langle1\rangle4$ spell out, for the line (3), the averaging and the pausing that REVIEW38 \S1 $\langle1\rangle2$ states in two sentences (``Average one fixed line at a time and take their minimum $F(m)$ after averaging. Each slope is nonnegative, so with an evolution stopped at a target $z$, the same line at the hypothetical unpaused time still bounds the actual moment''). The step $\langle2\rangle3$ of step $\langle1\rangle2$ restates the report's condition ``$A^{-1}\le4(1-4/B)$'' as the condition $1/(4\mathsf A)+4/\mathsf B\le1$ of the referee. The weighted Cauchy--Schwarz of step $\langle2\rangle2$ of step $\langle1\rangle1$ is the referee's.
+\end{remark}

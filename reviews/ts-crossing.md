@@ -21,3 +21,9 @@ Referee (lines 145-154): scripts check the cell kernel and the cut constants use
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- TS1 (steps ⟨1⟩3, ⟨1⟩8): CORRECT. TS3: the matching upper bound 2H_-(d) ≤ 2(1000kB_ν)^{-1/2}√(d/log(d+1)) for d ≥ d_0 is true (from 𝖠_d ≥ d+2) and was added to (c) with its proof line in step ⟨1⟩7, in the referee's words; the Scope remark was reworded accordingly.

@@ -1,0 +1,74 @@
+\nodehead{sp-escape}{Realization-wise Abel escape bound from a diagonal test operator}{checked}{dictionary}
+\units{physical units: $J$ the hopping, $\eta$ the physical Abel clock rate (the resolvent height is $\eta/2$), $d=R+1$; no assumption on $\sigma$}
+\provenance{REPORT45 \S3 A (steps $\langle1\rangle1$, $\langle1\rangle2$), display (1), summary item 1, \S4.5 (the integer check of the ceiling)}{REVIEW45 \S1 (steps $\langle1\rangle1$ to $\langle1\rangle3$), verdict row 1 ``CORRECT'' (``Bound for each real diagonal, at physical killing rate $\eta$. The exponent improves the existing universal fixed-width lower bound on the inverse rate.''); accepted statement 1 (\S9)}{the ceiling $4[(\sqrt{17}-1)/4]^{22}$ at $d=11$, $\eta=J$ was bounded by the referee by rational bounds on $\sqrt{17}$ (see the remark \emph{Check}); no sampling}
+\begin{statement}
+Let $J>0$ and $\eta>0$, where $\eta$ is the physical Abel clock rate: for a real diagonal potential $V$ on $\Lambda$ and $H=-JA+\diag(V)$ on $\ell^2(\Lambda)$ put
+\[
+ P^{v}_R(t)=\sum_{x\in\Lambda,\ \abs x_\infty>R}\abs{\langle x,\ee^{-\ii tH}\delta_o\rangle}^2,\qquad
+ A^{v}_R(\eta)=\eta\int_0^\infty\ee^{-\eta t}P^{v}_R(t)\,\dd t ,
+\]
+where $\Lambda$ is the square lattice $\Z^2$ or a finite open induced patch of it containing the launch site $o$, and the superscript $v$ marks the value in one realization (for the Gaussian model $V=\sigma v$; here $V$ is an \emph{arbitrary} real diagonal). Let $d=R+1\ge1$ be an integer, and write $\theta=\operatorname{arsinh}\bigl(\eta/(4J)\bigr)$. Then:
+
+\medskip\noindent(a) \emph{Single coordinate.} For each coordinate $i\in\{1,2\}$, the clock average of the population with $\abs{x_i}\ge d$ (both sides) is at most $2\ee^{-2d\theta}$.
+
+\medskip\noindent(b) \emph{The bound.} For every real diagonal potential, on $\Z^2$ or on a finite open induced patch containing $o$,
+\begin{equation}
+ 0\le A^{v}_{d-1}(\eta)\le\min\bigl\{1,\ 4\exp[-2d\operatorname{arsinh}(\eta/(4J))]\bigr\}. \tag{1}
+\end{equation}
+
+\medskip\noindent(c) \emph{A number.} For $d=11$ and $\eta=J$ the uncapped right side is $4[(\sqrt{17}-1)/4]^{22}$; it lies strictly between $0.01728410$ and $0.01728412$. Hence $A^{v}_{10}(J)\in[0,0.017285]$ for every real diagonal, and the error of the midpoint $0.0086425$ of this interval is at most $0.0086425<0.008643$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The operator inequality $\eta f-\ii[H,f]\ge\eta D$ holds, for the multiplier $f$ of the first coordinate defined below, for every real diagonal $V$, on $\Lambda$ and on every induced patch (and the same for the second coordinate).
+\step{2}{1} Put $s=\theta=\operatorname{arsinh}(\eta/(4J))$, $r=\ee^{2s}$, and for the first coordinate $j$ of a site
+\[
+ f_j=2r^{\min(\abs j,d)-d},\qquad g_j=r^{-\min(\abs j,d)/2},\qquad D_j=\mathbf 1_{\abs j\ge d},
+\]
+the multiplication operators by these functions of the first coordinate alone.
+\pf This is the definition of the multiplier of the report.
+\step{2}{2} The commutator $[H,f]$ has hopping entries of absolute value $J\abs{f_k-f_j}$ on horizontal edges and vanishes on vertical and diagonal entries; the diagonal $V$ commutes with $f$.
+\pf $f$ is diagonal and depends on the first coordinate only.
+\step{2}{3} It suffices that, at every site with first coordinate $j$,
+\[
+ \sum_{k=j\pm1}J\abs{f_k-f_j}\,\frac{g_k}{g_j}\le\eta\,(f_j-D_j).
+\]
+\pf For each undirected edge use $2\abs{a_ja_k}\le(g_k/g_j)\abs{a_j}^2+(g_j/g_k)\abs{a_k}^2$ in the quadratic form of $\ii[H,f]$. Deleting edges (an induced patch) deletes terms on the left and preserves the bound.
+\step{2}{4} The row bound of step $\langle2\rangle3$ holds in the three ranges of $\abs j$.
+\step{3}{1} At $0\le\abs j<d$ each of the (at most two) neighbours costs $Jf_j(r-1)/\sqrt r=\eta f_j/2$, including both outward neighbours at $j=0$.
+\pf An outward neighbour has $f_k=rf_j$, $g_k/g_j=r^{-1/2}$; an inward neighbour has $f_k=f_j/r$, $g_k/g_j=r^{1/2}$; both give $Jf_j(r-1)/\sqrt r$, and $(r-1)/\sqrt r=2\sinh s=\eta/(2J)$. The total is at most $\eta f_j=\eta(f_j-D_j)$ because $D_j=0$.
+\step{3}{2} At $\abs j=d$ only the inward edge costs, namely $\eta f_j/2=\eta(f_j-1)$.
+\pf $f_j=2$ and the outward neighbour has $f_k=f_j$.
+\step{3}{3} At $\abs j>d$ the cost is zero.
+\pf $f$ is constant there.
+\qedstep{3}
+\pf The three cases cover every $j$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$ with the weighted inequality of step $\langle2\rangle3$.
+\qedstep{1}
+\pf Step $\langle2\rangle4$.
+\step{1}{2} The bounds (a), (b), (c) hold.
+\step{2}{1} Write $U_t=\ee^{-\ii tH}$. For a particle started at $o$, $\dd\langle f\rangle_t/\dd t=\langle\ii[H,f]\rangle_t$, hence by step $\langle1\rangle1$ the derivative of $\ee^{-\eta t}\langle f\rangle_t$ is at most $-\eta\ee^{-\eta t}\langle D\rangle_t$.
+\pf $\dd\langle f\rangle_t/\dd t=\langle\ii[H,f]\rangle_t$ for $U_t$ the unitary group of $H$; multiply the inequality of step $\langle1\rangle1$ by $\ee^{-\eta t}$.
+\step{2}{2} $\eta\int_0^\infty\ee^{-\eta t}\langle D\rangle_t\,\dd t\le f_0=2r^{-d}=2\ee^{-2d\theta}$.
+\pf Integrate step $\langle2\rangle1$ and use the boundedness of $f$. On the infinite lattice $f$ preserves the domain of the diagonal operator and its hopping commutator is bounded, so the derivative and the integral are legitimate starting at $\delta_o$. This is the one-coordinate (two-sided) bound (a).
+\step{2}{3} The bound (1).
+\pf Repeat for the second coordinate. The square exterior $\{\abs x_\infty\ge d\}$ is the union of $\{\abs{x_1}\ge d\}$ and $\{\abs{x_2}\ge d\}$, so the union bound gives $A^v_{d-1}(\eta)\le4\ee^{-2d\theta}$. Normalization supplies the cap one; nonnegativity is that of a probability.
+\step{2}{4} The number of (c).
+\pf For $\eta=J$, $d=11$: $\theta=\operatorname{arsinh}(1/4)=\log\bigl((1+\sqrt{17})/4\bigr)$, and $\ee^{-2d\theta}=[(\sqrt{17}-1)/4]^{22}$ since $(\sqrt{17}+1)(\sqrt{17}-1)=16$. The uncapped right side $4[(\sqrt{17}-1)/4]^{22}$ is strictly between $0.01728410$ and $0.01728412$ (integer check, see the remark \emph{Check}). The interval $[0,0.017285]$ has midpoint $0.0086425$ and half-length $0.0086425$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$. This estimate uses the Abel clock throughout.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The bound holds for each realization, without averaging the static diagonal potential and without any assumption on $\sigma$; the referee states: ``There is no assumption on $\sigma$.'' The proof uses no earlier node (REVIEW45 \S9, statement 1: ``Earlier nodes used: none''). It is a diagonal observable certificate of Combes--Thomas type with the Abel clock built into the operator inequality (REVIEW45 \S1 step $\langle1\rangle3$). The factor $4$ is for the square tail at finite distance; the exponents compare as $d\to\infty$.
+\end{remark}
+\begin{remark}
+\emph{Comparison (not part of the statement).} In the dictionary's width $y=\eta/(2\sigma)$ and $h=J/\sigma$, the earlier inverse-rate lower endpoint of \nref{a-slab} (b) and \nref{a-abel-rate} (d) is $2\log(1+y/(8h))=2\log(1+\eta/(16J))$. The endpoint $2\operatorname{arsinh}(\eta/(4J))=2\operatorname{arsinh}(y/(2h))$ of (1) is strictly larger for $\eta>0$, since $\ee^{\operatorname{arsinh}x}=\sqrt{1+x^2}+x>1+x/4$ for $x>0$ (REVIEW45 \S1 step $\langle1\rangle3$). The referee notes that the one-coordinate argument also applies to the longitudinal direction of the open strips of \texttt{q-abel} (b) and improves the universal lower endpoint there, while the strip spectral-radius identity and the existence of the plane rate are prior results. The nodes \texttt{s-rate}, \texttt{s-cesaro}, \texttt{b-upper}, \texttt{b-lower} and \texttt{b-bracket} address disorder-dependent localization, time averages or the plateau in their ranges; \texttt{b-shell} uses a small resolvent height in a plateau proof; the new lower bound vanishes at zero width and supplies no improvement to those plateau exponents (REVIEW45 \S1 step $\langle1\rangle3$).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) ``Two-sided'' in (a) is the transcriber's reading of the referee's phrase ``the two-sided one-coordinate bound $2r^{-d}$'' as: both $x_1\ge d$ and $x_1\le-d$ are counted. (ii) The potential is written $V$ and the realization $v$ of the model corresponds to $V=\sigma v$; the report writes $A^v_{d-1}$ without introducing $V$ in this section. (iii) That $\Lambda$ is an \emph{induced} open patch containing $o$ is the referee's wording (``a finite open induced patch containing $o$''); the report writes ``an open patch containing the launch''.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee (REVIEW45 \S1 step $\langle1\rangle2$): ``the uncapped ceiling $4[(\sqrt{17}-1)/4]^{22}$ is strictly between $0.01728410$ and $0.01728412$, checked by rational bounds on $\sqrt{17}$. The reported interval $[0,0.017285]$ and its midpoint error $0.0086425<0.008643$ are valid.'' The operator inequality of step $\langle1\rangle1$ is an inequality proved by hand; it was not computed.
+\end{remark}

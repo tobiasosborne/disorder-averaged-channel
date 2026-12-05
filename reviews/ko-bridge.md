@@ -26,3 +26,9 @@ REVIEW40 verdict table, row 4 (line 10): "**CORRECT AFTER REPAIR**. **(d) FALSE*
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- KO2 ((e), the countable exceptional set): CORRECT. No change.

@@ -1,0 +1,46 @@
+\nodehead{sp-rare}{Optimal Gaussian cost of a rare spectral-level event on a patch}{accepted}{dictionary}
+\units{physical units: $J$, $\sigma$ and the level $b$ in the same energy unit; the potential is $V=\sigma v$}
+\provenance{REPORT45 \S3 D step $\langle1\rangle5$, display (9), summary item 8}{REVIEW45 \S4 step $\langle1\rangle7$, verdict row 8 ``CORRECT'' (``Finite-patch minimum Gaussian cost and tail bounds for the additional one-level event.''); accepted statement 8 (\S9)}{closed-form arguments written out in REVIEW45 \S4 step $\langle1\rangle7$; no computation and no sampling}
+\begin{statement}
+\textbf{This is a statement about an additional, rare event, not about the escape.} The constraint $\lambda_{\min}(H)\le-b$ is an additional hypothesis imposed on the potential; the results below concern the Gaussian cost and the probability of that event only.
+
+Let $J,\sigma>0$ and let $\Lambda$ be a connected finite patch of $N$ sites with adjacency matrix $A$, $H_0=-JA$, $H=H_0+\diag(V)$, $V=\sigma v$ with $v$ a vector of $N$ independent standard Gaussians (so that, for the potential, a Gaussian cost is measured in the Euclidean norm $\norm V$). Let $b>4J$ and $\lambda_{\min}(H)$ the lowest eigenvalue. Put
+\begin{equation}
+ I_b=\min_{\norm u_2=1}\frac{\bigl(b+\langle u,H_0u\rangle\bigr)^2}{\sum_x\abs{u_x}^4}. \tag{1}
+\end{equation}
+Then:
+
+\medskip\noindent(a) $I_b$ is the squared minimum Euclidean norm of a real potential $V$ for which $\lambda_{\min}(H_0+\diag V)\le-b$, that is, the squared distance from $0$ of the event $\{\lambda_{\min}\le-b\}$ in potential space; the minimum in (1) is attained.
+
+\medskip\noindent(b) Let $\Phi_{\mathrm N}$ be the standard normal distribution function and $\chi_N$ the Euclidean norm of $N$ independent standard normals. Then
+\[
+ \Phi_{\mathrm N}\bigl(-\sqrt{I_b}/\sigma\bigr)\ \le\ \Prob\{\lambda_{\min}(H)\le-b\}\ \le\ \Prob\{\chi_N\ge\sqrt{I_b}/\sigma\}.
+\]
+At fixed $N$, as $a=\sqrt{I_b}/\sigma\to\infty$, both bounds have logarithm $-a^2/2+O_N(\log a)$, so that $\log\Prob\{\lambda_{\min}(H)\le-b\}=-I_b/(2\sigma^2)+O_N\bigl(\log(\sqrt{I_b}/\sigma)\bigr)$; explicitly, for $a\ge1$ the upper tail is at most $a^{N-2}\ee^{-a^2/2}\int_0^\infty(1+s)^{N-1}\ee^{-s}\dd s\big/\bigl(2^{N/2-1}\Gamma(N/2)\bigr)$, and the scalar tail is at least $\ee^{-(a+1/a)^2/2}/(a\sqrt{2\pi})$.
+
+\medskip\noindent(c) A minimizing potential $V$ has ground energy exactly $-b$, and a minimizing $u$ may be taken strictly positive; with $\alpha=\bigl(b+\langle u,H_0u\rangle\bigr)/\sum_x\abs{u_x}^4>0$ the minimizing potential is $V_x=-\alpha\abs{u_x}^2$ and $w=\sqrt\alpha\,u$ solves the focusing cubic equation
+\[
+ (b-JA)w-w^3=0
+\]
+in physical energy units. The inverse participation ratio of the minimizing ray satisfies $\sum_x\abs{u_x}^4\ge(1-4J/b)^2$, and $I_b\le b^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The event is a union of half-spaces and $I_b$ is its squared distance from $0$.
+\pf By Rayleigh's principle $\lambda_{\min}(H)\le-b$ if and only if there is a unit vector $u$ with $\langle u,Hu\rangle\le-b$, that is, $\sum_xV_x\abs{u_x}^2\le-b-\langle u,H_0u\rangle$: the event is the union over $u$ of the half-spaces of $V$ of this form. Each has strictly positive offset $b+\langle u,H_0u\rangle\ge b-4J>0$. The squared distance of such a half-space from zero is the displayed quotient, by Cauchy--Schwarz (orthogonal projection of $0$ onto the half-space; the normal vector is $(\abs{u_x}^2)_x$, of squared norm $\sum_x\abs{u_x}^4$). Compactness of the unit sphere (the denominator is at least $1/N$) gives a minimizing $u$.
+\step{1}{2} The probability bounds.
+\pf The half-space of a minimizing $u$ has distance $\sqrt{I_b}$, so in the standard Gaussian coordinates $v=V/\sigma$ its probability is $\Phi_{\mathrm N}(-\sqrt{I_b}/\sigma)$; it lies in the event, which gives the lower bound. Every point of the event has norm at least $\sqrt{I_b}$, so the event lies in the exterior of the distance ball and the probability is at most $\Prob\{\chi_N\ge\sqrt{I_b}/\sigma\}$.
+\step{1}{3} The minimizer.
+\pf At a minimum-norm potential its ground energy equals $-b$: if it were strictly smaller, continuity along a scaling of $V$ towards zero would attain $-b$ at a smaller norm. The minimizing trial ray is a ground ray since its Rayleigh quotient is $-b$; by irreducibility of the connected hopping (the simple ground-state argument: shift the negative Hamiltonian to a nonnegative irreducible matrix and use Perron--Frobenius) choose the strictly positive normalized version. At contact $V_x=-\alpha\abs{u_x}^2$ with $\alpha=(b+\langle u,H_0u\rangle)/\sum\abs{u_x}^4>0$. Then $(H_0+\diag V)u=-bu$ reads $(b-JA)u-\alpha u^3=0$ and $w=\sqrt\alpha\,u$ solves $(b-JA)w-w^3=0$.
+\step{1}{4} The bounds $I_b\le b^2$ and $\sum_x\abs{u_x}^4\ge(1-4J/b)^2$.
+\pf A one-site trial vector ($u=\delta_x$, $\langle u,H_0u\rangle=0$, $\sum\abs{u_y}^4=1$) gives $I_b\le b^2$. For the minimizing ray the numerator satisfies $b+\langle u,H_0u\rangle\ge b-4J$, so $\sum_x\abs{u_x}^4=(b+\langle u,H_0u\rangle)^2/I_b\ge(b-4J)^2/b^2$.
+\step{1}{5} The logarithmic asymptotics.
+\pf Let $a=\sqrt{I_b}/\sigma$. For the upper tail write $r=a+s/a$, $s\ge0$, in the radial integral of $r^{N-1}\ee^{-r^2/2}$: for $a\ge1$, $r^{N-1}\le a^{N-1}(1+s)^{N-1}$ and $\ee^{-r^2/2}\le\ee^{-a^2/2}\ee^{-s}$, giving the stated upper bound. The lower tail is at least $\ee^{-(a+1/a)^2/2}/(a\sqrt{2\pi})$ by integration of the scalar density on $[a,a+1/a]$. Both logarithms are $-a^2/2+O_N(\log a)$ at fixed $N$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle5$. No earlier node is needed (REVIEW45 \S9, statement 8).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The level constraint $\lambda_{\min}(H)\le-b$ is an additional \emph{physical hypothesis}; the theorem is a finite-dimensional optimal-fluctuation statement for this imposed event, and is not a statement about the escape or the transport of the model. Global minimization of (1) by the particular centre branch of \nref{sp-cubic} (energy $-8J$) is unverified; neither the global minimality of the $-8J$ root nor a small probability for the minimum of a large patch at fixed $b,\sigma$ follows (REVIEW45 \S4 step $\langle1\rangle7$). The statement is at fixed $N$ with the constants depending on $N$ ($O_N$). The report adds, for historical context, that the continuum density-of-states tail also has a Gaussian optimal-fluctuation calculation, citing the abstract only: Yaida, \emph{Instanton Calculus of Lifshitz Tails}, arXiv:1205.0005; nothing of it is used.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The simple ground-state argument is the one that the report uses in its section C (compare \nref{sp-stationary} (f)); it is reproduced in step $\langle1\rangle3$ and not cited. (ii) The report writes the minimum (9) over $\norm u_2=1$ without saying whether $u$ is real or complex ($\abs{u_x}$ is written); the node leaves this open and, in step $\langle1\rangle3$, takes the minimizer strictly positive as the report and referee do. (iii) The report says ``the minimizing IPR is at least $(1-4J/b)^2$'', where the inverse participation ratio of the unit ray $u$ is $\sum_x\abs{u_x}^4$. (iv) The report's ``Rescaling it by the square root of that positive proportionality constant gives (7) with $A$ replaced by $JA$'' is the cubic of \nref{sp-cubic} (1) in physical units; the node writes the equation $(b-JA)w-w^3=0$ as the referee does. (v) In (b) the standard Gaussian coordinates are $v=V/\sigma$, as in the model $V=\sigma v$.
+\end{remark}

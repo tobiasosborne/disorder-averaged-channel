@@ -1,0 +1,50 @@
+\nodehead{tn-dilation}{Gaussian dilation with conserved site coordinates and a local circuit}{accepted}{dictionary}
+\units{physical units; $\eta$ is the physical rate of the exponential clock, $b$ the resolvent height, $\eta=2b$ (this $\eta$ is not the dictionary's width, which equals $b/\sigma$)}
+\provenance{REPORT43 \S2 steps $\langle1\rangle1$ to $\langle1\rangle3$, display (1); summary item 1}{REVIEW43 \S1 and verdict row 1, ``\textbf{CORRECT}'' (``The local dilation and circuit converge, and $\log_2N$ bounds the particle--field entropy''); accepted statement 1}{none (an analytic proof; no computation enters)}
+\begin{statement}
+\emph{Setting.} Let $\Lambda$ be a finite patch of $\Z^2$ with $N$ sites and open boundary, or the plane $\Z^2$; $H=-JA+\sigma\diag(v)$ with $J,\sigma>0$ and $v_y$ independent standard Gaussians, launch at $o$. On a patch put $L^2(\mu)=\bigotimes_yL^2(\rho(v_y)\,\dd v_y)$ with reference vector $\one$; on the plane use the product probability space, equivalently the incomplete tensor product with the reference vector $\one$. The one-particle space is the one-excitation subspace of occupation qubits $n_y$, with the operators $S^\pm_y$, and
+\[
+ \mathcal H=-J\sum_{y\sim j}^{\mathrm{unordered}}\bigl(S_y^+S_j^-+S_j^+S_y^-\bigr)+\sigma\sum_yn_yv_y
+\]
+(the dilation Hamiltonian). For $R\ge0$ let $\mathcal Q_R$ be the projection onto the sites of $\Lambda$ outside $B_R$ and $P_R(t)=\E\norm{\mathcal Q_R\ee^{-\ii tH}o}^2$ the escape probability (of the patch, or of the plane). For a clock rate $\eta>0$ put $\mathcal A_R(\eta)=\eta\int_0^\infty\ee^{-\eta t}P_R(t)\,\dd t$ (the Abel average at the physical rate $\eta$; $\eta=2b$).
+
+\textbf{(a) Conservation.} The diagonal part of $\mathcal H$ is a real multiplication operator on the joint site/field space on its maximal domain, self-adjoint; the hopping is a bounded self-adjoint perturbation of norm at most $4J$. Multiplication by any bounded function of any field coordinate commutes with the fibrewise propagator. Hence every site-coordinate spectral projection, including those of the unbounded coordinates, is strongly conserved.
+
+\textbf{(b) Product reference and averaged state.} The initial vector is the product of the occupation string with a particle at $o$ and the reference vector $\one$ in every field factor. In the fibre $v$ the component at $x$ after time $t$ is $U_{xo}(t;v)$, $U=\ee^{-\ii tH}$. The partial trace over the field is the averaged state, with kernel $\E[U_{xo}\overline{U_{yo}}]$. The escape $P_R(t)$ is the sum of the squared component norms outside $B_R$, equivalently the expectation of the product of the empty-site (vacancy) projections on $B_R$ in the one-particle sector.
+
+\textbf{(c) Entropy.} On an $N$-site patch the particle--field entropy of a joint vector with $N$ particle components is at most $\log_2N$. This bounds the entropy of the particle register only.
+
+\textbf{(d) The circuit.} For a time slice of size $s$ the gates are the field-copy kernel $\delta_\mu(v'-v)\delta_{nn'}\ee^{-\ii s\sigma nv}$ and four successive matching layers (horizontal even, horizontal odd, vertical even, vertical odd); on an edge the hopping gate is the identity on $00,11$ and $\cos(Js)I+\ii\sin(Js)X$ on $01,10$. Contracting ket and conjugate bra, identifying the two final field coordinates at each site, a trajectory pair has the site tensor
+\begin{equation*}
+ \exp\bigl[-\sigma^2(l_y-l'_y)^2/2\bigr], \tag{1}
+\end{equation*}
+where $l_y,l'_y$ are the dwell times at $y$ of ket and bra (the occupied diagonal layers times $s$). On a finite patch, for $s=t/n\to0$ the circuit converges on each fibre to $U(t;v)o$; on the plane the circuit converges and the limit is the plane evolution, uniformly in the number of slices on compact time intervals. The same holds for the probabilities after integration against the normalised clock $\eta\ee^{-\eta t}\dd t$: the circuit limit commutes with the Abel average $\mathcal A_R(\eta)$ (domination by one), and no absolute walk sum at infinite time is required.
+\end{statement}
+\begin{proof}
+\step{1}{1} The dilation is self-adjoint and conserves every site-coordinate spectral projection.
+\pf The diagonal is real multiplication on the joint site/field space on its maximal domain. The hopping is a bounded self-adjoint perturbation of norm at most $4J$ (the adjacency matrix has row and column sums at most $4$). Multiplication by any bounded function of any field coordinate commutes with the fibrewise propagator. This proves strong conservation, including for the spectral projections of the unbounded coordinates.
+\step{1}{2} Product reference, averaged state, escape.
+\pf The initial occupation string is occupied only at $o$ and all field factors equal $\one$. In the fibre $v$ the component at $x$ after time $t$ is $U_{xo}(t;v)$. Taking the field partial trace therefore gives the averaged state. Escape is the sum of squared component norms outside $B_R$, or the expectation of the product of empty-site projections on $B_R$. The Schmidt rank between particle and field is bounded by the dimension of the particle space; this gives the entropy assertion (c). On the plane a finite effective support does not by itself give an exact rank bound.
+\step{1}{3} The paired site factor is (1).
+\pf In the slice circuit all field phases $\ee^{-\ii s\sigma nv}$ commute, and the Gaussian characteristic function evaluates their product: a trajectory pair with dwell times $l_y,l'_y$ carries the phase $\ee^{-\ii\sigma(l_y-l'_y)v_y}$, whose Gaussian mean is (1).
+\step{1}{4} Convergence of the circuit on a finite patch.
+\pf At $s=t/n\to0$ each finite-field fibre converges by the product formula for bounded matrices: a one-step error quadratic in $s$, telescoped $n$ times. Unit norms permit dominated convergence over the field. Equivalently, the hopping Dyson series has simplex volume $t^k/k!$, at most $4^k$ walks of length $k$ and coefficient $(\ii J)^k$; it gives continuous dwell times and converges absolutely for finite $t$.
+\step{1}{5} Convergence on the plane.
+\pf Expand all $4n_t$ matching gates in powers of the hopping, keeping the diagonal gates unitary. The sum of the norms at degree $k$ is at most $(4Jt)^k/k!$, by multiplying the scalar exponential majorants. On the plane and on $B_L$ the terms agree through degree $L$ on the launch column. Hence their difference is at most twice the sum of the remaining terms, uniformly in the number of slices on compact time intervals; the same comparison applies to the time-ordered hopping series. Taking the finite-volume product-formula limit and then enlarging the box gives the plane circuit limit.
+\step{1}{6} The clock average.
+\pf The probabilities are bounded by one; this permits averaging over the field and the integral against the positive normalised measure $\eta\ee^{-\eta t}\dd t$ to give $\mathcal A_R(\eta)$. The interchange of that integral with the finite-time limit is by domination by one.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$ give (a) to (d).
+\end{proof}
+\begin{remark}
+\emph{Scope.} The entropy bound (c) concerns the particle register (REPORT43 summary item 1). Convergence on the plane is stated for compact time intervals and for the normalised clock; nothing is claimed about an infinite-time absolute walk sum. No earlier node is needed (REVIEW43 statement 1).
+\end{remark}
+\begin{remark}
+\emph{Comparison.} The dilation of the averaged channel on the field space with the vacuum $\one$ is also the subject of \texttt{d-memory} (accepted); the proof above does not use it. The joint Gaussian Hilbert space also appears in \texttt{ft-certificate}, as the referee notes (REVIEW43 \S1).
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} In step $\langle1\rangle3$ the sentence ``a trajectory pair with dwell times $l_y,l'_y$ carries the phase $\ee^{-\ii\sigma(l_y-l'_y)v_y}$, whose Gaussian mean is (1)'' writes out the evaluation of the characteristic function that the report states in one sentence (``all field phases commute and the Gaussian characteristic function evaluates their product''); the sign convention of the ket and bra phases is the transcriber's.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report also notes, before step $\langle1\rangle1$: ``In flat Lebesgue coordinates on a patch the reference wavefunction is $\sqrt{\dd\mu/\dd v}$''; this is the reference vector $\one$ written in flat coordinates, and nothing above uses it. (i) The report's phrase ``the local circuit converges on the plane and under the normalised clock'' is written above as convergence uniform in the number of slices on compact time intervals, followed by the interchange with the clock average; this is the content of step 3 of the report and of REVIEW43 \S1, and does not add a rate. (ii) The projection $\mathcal Q_R$ and the symbol $\mathcal A_R(\eta)$ are the transcriber's names (the report writes $A_R$ for the Abel average and the product of vacancy projections for escape); the definition $\mathcal A_R(\eta)=\eta\int_0^\infty\ee^{-\eta t}P_R(t)\dd t$ is that of REVIEW43 statement 8 and REPORT43 \S8.
+\end{remark}

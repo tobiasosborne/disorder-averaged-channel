@@ -22,3 +22,9 @@ The referee read the proof (lines 76 to 82). The closed-form normalisation (cons
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- CX2: the reading ‖g‖_{C^{1/8}} = ‖g‖_∞ + [g]_{1/8} and the assembly of (2) are correct. CORRECT AFTER REPAIR: step ⟨1⟩4 sub-step 3 identified 𝒴_0 g/(4g) with 𝗄_E + δ_+(E), which is false by ½ log 2; replaced by the referee's text (centering the solution of the corrector equation). The statement, including the intercept (3), is unchanged. CX3 ((a), evenness on |ϑ| < R_c): CORRECT.

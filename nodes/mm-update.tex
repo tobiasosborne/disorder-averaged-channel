@@ -1,0 +1,48 @@
+\nodehead{mm-update}{Complex Gaussian tilt and weighted generator of the pair walk}{accepted}{\nref{mm-register}, dictionary}
+\units{physical units}
+\provenance{REPORT46 \S3 steps $\langle1\rangle4$, $\langle1\rangle5$, display (3), \S1 item 2}{REVIEW46 \S1 step 3, verdict row 2 ``CORRECT'' (``Normalized complex Gaussian tilt, weighted generator and independent exponential stopping.''), accepted statement 2}{none computed; the proofs are analytic}
+\begin{statement}
+\emph{Setting.} As in \nref{mm-register}: a connected finite simple graph or $\Z^2$ with degree bound $\Delta$, $J,\sigma>0$, $H=-JA+\sigma\diag(v)$, $v_x$ independent standard Gaussians with law $\mu$ (the standard product Gaussian), $U_v(t)=\ee^{-\ii tH}$. For a finitely supported real vector $D$ put $\mathfrak w(D)=\ee^{-\sigma^2\norm D_2^2/2}$. A pair state is $(p,q,D)$, with head positions $p$ (ket) and $q$ (bra); $\beta_{pq}=e_p-e_q$.
+
+\smallskip\noindent\textbf{(a) The normalised tilt.} For finitely supported $D$ let $\dd\mu_D=\ee^{-\ii\sigma v\cdot D}\,\dd\mu/\mathfrak w(D)$ (a complex measure with complex density, on the finitely many coordinates in the support of $D$). It has mass one and mean $-\ii\sigma D$. In one coordinate, for a density $\varphi$, $\varphi(v)\ee^{-\ii\sigma vD}=\varphi(v+\ii\sigma D)\ee^{-\sigma^2D^2/2}$ as an identity on the real contour; the multidimensional identity is the product of the finitely many factors.
+
+\smallskip\noindent\textbf{(b) Scalar update.} For a dwell increment $e$, multiplying the normalised tilt $\mu_D$ by $\ee^{-\ii\sigma v\cdot e}$ and taking its mass gives $\mathfrak w(D+e)/\mathfrak w(D)$; dividing by that mass gives $\mu_{D+e}$. The scalar of a history therefore multiplies by $\mathfrak w(D+e)/\mathfrak w(D)$ at a dwell increment $e$, and by $\ii J$ (ket) or $-\ii J$ (bra) at a hop.
+
+\smallskip\noindent\textbf{(c) The weighted generator.} For a hold of length $u$ the weighted transport is $\mathfrak w(D+u\beta_{pq})/\mathfrak w(D)$ times translation of $D$ by $u\beta_{pq}$. On smooth cylinder tests $f$ (bounded smooth cylinder tests with bounded derivatives), the mass-weighted backward generator is
+\begin{equation}
+ \begin{split}
+ \mathcal Lf(p,q,D)={}&\beta_{pq}\cdot\nabla_Df-\sigma^2D\cdot\beta_{pq}\,f\\
+ &+\ii J\sum_{p'\sim p}f(p',q,D)-\ii J\sum_{q'\sim q}f(p,q',D).
+ \end{split}\tag{1}
+\end{equation}
+Equivalently (1) is the conjugation by $\mathfrak w$ of ordinary transport, $\mathfrak w^{-1}(\beta_{pq}\cdot\nabla_D)\mathfrak w$, plus the signed hopping sums. If the initial support satisfies $\norm D_1\le2s$, it propagates inside $\norm D_1\le2(s+u)$ in time $u$. There is no compensating Poisson jump rate in (1).
+
+\smallskip\noindent\textbf{(d) Exponential clock.} For a clock of rate $\eta>0$ the weighted killed generator is $\mathcal L-\eta$; terminal evaluation is integrated against the rate $\eta$. For a diagonal escape test, first sum the series at each time and then integrate. At fixed $v$ the evolution on density matrices is unitary conjugation and the probability lies in $[0,1]$; a prefix-wise terminal matrix element is bounded by $1/\mathfrak w(D)$ after normalisation by the tilt. These bounds give a finite integral for every $\eta>0$. Term-by-term absolute integration of the crude walk bound (of order $\ee^{2\Delta Jt}$) is available for $\eta>2\Delta J$; the proof uses no such interchange below that rate.
+
+\smallskip\noindent\textbf{(e) Not a probability evolution.} The density of the normalised tilt is complex in general, the term $-\sigma^2D\cdot\beta_{pq}$ of (1) is real and changes sign with the imbalance, and the hopping amplitudes $\pm\ii J$ are imaginary on the two branches. The pair evolution (1) is therefore a \emph{weighted linear process with complex weights, not a probability evolution}; a classical jump-process representation would have to carry complex weights. At fixed $v$ the evolution $U_v\otimes\overline{U_v}$ is a local linear evolution on positions.
+\end{statement}
+\begin{proof}
+\step{1}{1} The tilt has mass one and mean $-\ii\sigma D$.
+\pf In one coordinate $\E\,\ee^{-\ii\sigma vD}=\ee^{-\sigma^2D^2/2}$, so the normalised tilt has mass one. The mean is $-\ii\sigma D$ by differentiation of the characteristic function. The displayed identity: with $\varphi(v)=(2\pi)^{-1/2}\ee^{-v^2/2}$, $\varphi(v+\ii\sigma D)\ee^{-\sigma^2D^2/2}=(2\pi)^{-1/2}\ee^{-v^2/2-\ii\sigma vD}$ (the cross term of the square), which is $\varphi(v)\ee^{-\ii\sigma vD}$. The multidimensional identity is the product of the finitely many factors.
+\step{1}{2} Scalar update (b).
+\pf Multiplying the normalised tilt by $\ee^{-\ii\sigma v\cdot e}$ gives the measure $\ee^{-\ii\sigma v\cdot(D+e)}\dd\mu/\mathfrak w(D)$, whose mass is $\mathfrak w(D+e)/\mathfrak w(D)$. Dividing by that mass gives $\mu_{D+e}$. The scalar multiplies by this ratio, and by $\ii J$ or $-\ii J$ for a hop of the ket or of the bra.
+\step{1}{3} The hold transport.
+\pf During a hold of length $u$ the ket dwells at $p$ and the bra at $q$, so $D\mapsto D+u\beta_{pq}$ and, by step $\langle1\rangle2$ with $e=u\beta_{pq}$, the scalar multiplies by $\mathfrak w(D+u\beta_{pq})/\mathfrak w(D)$.
+\step{1}{4} The generator (1).
+\pf The mass-weighted backward generator is the derivative at $u=0$ of the hold transport together with the off-diagonal derivatives of the time simplex. The derivative of $\mathfrak w(D+u\beta)/\mathfrak w(D)$ at zero is $-\sigma^2D\cdot\beta_{pq}$ and the derivative of the translation is $\beta_{pq}\cdot\nabla_D$; this is the first line of (1). The sums are the off-diagonal derivatives of the time simplex: a hop of the ket to $p'\sim p$ carries the factor $\ii J$, a hop of the bra to $q'\sim q$ the factor $-\ii J$. Equivalently (1) is the conjugation by $\mathfrak w$ of ordinary transport plus the signed hopping sums.
+\step{1}{5} Justification on bounded windows.
+\pf On bounded time windows the initial support $\norm D_1\le2s$ propagates inside $\norm D_1\le2(s+u)$, so the construction and the differentiation are justified by the uniform absolute simplex sum (the bound $\ee^{2\Delta Jt}$ of \nref{mm-register} (a)) there. The real multiplication term of (1) changes sign with the imbalance and the hopping amplitudes are imaginary. With $v$ fixed, $U_v\otimes\overline{U_v}$ is a local linear evolution on positions; a classical jump-process representation would have to include complex weights. This gives (e).
+\step{1}{6} Part (d).
+\pf For the Abel average a surviving history has an independent remaining exponential clock; the weight $\ee^{-\eta u}$ gives the generator $\mathcal L-\eta$ and the terminal evaluation is integrated against $\eta\,\dd u$. For a diagonal escape test, first sum the series at each time and then integrate. At fixed $v$ the evolution on density matrices is unitary conjugation, so the probability is in $[0,1]$, and a prefix-wise terminal matrix element is bounded by $1/\mathfrak w(D)$ after normalisation by the tilt; these bounds give a finite integral for every $\eta>0$. Term-by-term absolute integration of the crude walk bound is available for $\eta>2\Delta J$, and the proof uses no such interchange below that rate.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) ``Smooth cylinder tests'' are read, with REVIEW46 \S1 step 3 (``a signed evolution on regular tests (for example bounded smooth cylinder tests with bounded derivatives)''), as bounded smooth functions of finitely many coordinates of $D$ with bounded derivatives. (ii) REVIEW46 \S1 step 3 writes the hopping part of the generator as $\ii J\sum_{p'\sim p}T_{p\to p'}-\ii J\sum_{q'\sim q}T_{q\to q'}$ with $T_{p\to p'}$ the head moves; the node's (1) is the report's form with $f$ evaluated at the new position. (iii) The report writes the mean of the tilt as $-\ii\sigma D$ ``by differentiation of the characteristic function''; the node's step $\langle1\rangle1$ is that sentence. (iv) REVIEW46 \S1 step 3 ends with ``One need not integrate the absolute simplex series when $\eta\le2\Delta J$''; REPORT46 \S3 step $\langle1\rangle5$ says that term-by-term absolute integration of the crude walk bound is available for $\eta>2\Delta J$ and that the proof uses no such interchange below that rate; the node states the report's wording. These readings are the transcriber's and do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Two one-line verifications are written out in the proof and are in neither REPORT46 nor REVIEW46: the expansion of the square in the identity $\varphi(v+\ii\sigma D)\ee^{-\sigma^2D^2/2}=\varphi(v)\ee^{-\ii\sigma vD}$ (step $\langle1\rangle1$, for the standard Gaussian $\varphi$), and the derivative $-\sigma^2D\cdot\beta_{pq}$ of $\mathfrak w(D+u\beta_{pq})/\mathfrak w(D)$ at $u=0$ (step $\langle1\rangle4$). The report states the results of both.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The node uses the Gaussian factor of \nref{mm-register} but is self-contained (REVIEW46, statement 2: ``Uses item 1's Gaussian factor. No additional earlier node.''). It makes no claim about the classification of registers (that is \nref{mm-register}) nor about the rank of the Gaussian influence kernel (that is \nref{mm-spectrum}).
+\end{remark}

@@ -19,3 +19,9 @@ Line 82: the identities of step 1 "are symbolic rational identities, also checke
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- ZB2 ((b), (c), strictness from `in-saw2` (iii)): CORRECT. No change.

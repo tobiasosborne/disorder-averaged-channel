@@ -1,0 +1,74 @@
+\nodehead{tn-endpoints}{Certified Abel intervals for the escape at four clock rates}{checked}{\nref{ft-enclosure}, \nref{z-finite-time}, dictionary}
+\units{$J$-units: $a=\eta/J$ and $s=J\abs t$ dimensionless, $\sigma/J=w=2309/1000$; $\eta$ is the physical rate of the exponential clock of the Abel average and $b=\eta/2$ the resolvent height (this $\eta$ is not the dictionary's width, which equals $b/\sigma$)}
+\provenance{REPORT43 \S8 ``Evaluated certificate'', step $\langle1\rangle1$, the table of four intervals and the paragraph after it; summary item 8; \S8 ``Reproduction''}{REVIEW43 \S7 (``Exact benchmark integration, \S8 step 1'') and verdict row 8, ``\textbf{CORRECT}'' (``All four endpoints reproduced exactly at the stated \textbf{clock rates}. The first is at height $J/2$''); accepted statement 8}{exact rational arithmetic reproduced by the referee (all eight endpoints, with two-sided exact brackets, by an independent script \texttt{theory/large\_t/review43\_scratch/exact\_checks.py}; the author's \texttt{theory/large\_t/scratch43/check.py} replayed); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The infinite square lattice $\Z^2$, $H=\sigma\diag(v)-JA$ with independent standard Gaussians, $\sigma/J=w=2309/1000$, launch $o$, $R=10$, $P_{10}(t)=\E\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2$. For a clock rate $\eta>0$ (resolvent height $b=\eta/2$) let
+\[
+ \mathcal A_{10}(\eta)=\eta\int_0^\infty\ee^{-\eta t}P_{10}(t)\,\dd t
+\]
+be the Abel average of the escape at the physical clock rate $\eta$.
+
+\textbf{(a) The envelope.} Let $s_1<\dots<s_{17}$ be the horizons and $U_1<\dots<U_{17}$ the upper endpoints of the table (for $i\le3$ the entries of \nref{z-finite-time} (b) at $z_\ast=1,2,3$; for $4\le i\le17$ the fourteen entries of \nref{ft-enclosure} (a)),
+\begin{center}{\footnotesize\begin{tabular}{rll@{\qquad}rll}
+$i$ & $s_i$ & $U_i$ & $i$ & $s_i$ & $U_i$\\\hline
+$1$ & $1$ & $2.28\cdot10^{-15}$ & $10$ & $4.85$ & $.019650379$\\
+$2$ & $2$ & $6.92711118\cdot10^{-9}$ & $11$ & $5$ & $.030186561$\\
+$3$ & $3$ & $.00002956604256144$ & $12$ & $5.5$ & $.102032213$\\
+$4$ & $4.25$ & $.002902765$ & $13$ & $6$ & $.244507900$\\
+$5$ & $4.44$ & $.005559749$ & $14$ & $6.5$ & $.419919402$\\
+$6$ & $4.5$ & $.006673598$ & $15$ & $7$ & $.538707043$\\
+$7$ & $4.6$ & $.009113702$ & $16$ & $8$ & $.715595742$\\
+$8$ & $4.629085$ & $.009999983$ & $17$ & $9$ & $.914480496$\\
+$9$ & $4.75$ & $.014569692$ & &&
+\end{tabular}}\end{center}
+so that $P_{10}(t)\le U_i$ for $J\abs t\le s_i$; let $U_{18}=.999944565749$ be the all-time ceiling of \nref{z-finite-time} (b). With $a=\eta/J$,
+\begin{equation*}
+ \mathcal A_{10}(\eta)\le U_1+\sum_{i=1}^{17}(U_{i+1}-U_i)\,\ee^{-as_i},\qquad\text{all coefficients }U_{i+1}-U_i>0 . \tag{1}
+\end{equation*}
+
+\textbf{(b) The four intervals at clock rates.} Rounded upward at $10^{-9}$, with the trivial lower endpoint zero, $\mathcal A_{10}(\eta)\in[0,U]$ with
+\begin{center}\begin{tabular}{rrr}
+clock rate $\eta/J$ & resolvent height $b/J$ & certified interval\\\hline
+$1$ & $0.5$ & $[0,\,0.002323478]$\\
+$0.1$ & $0.05$ & $[0,\,0.515253234]$\\
+$0.01$ & $0.005$ & $[0,\,0.935186860]$\\
+$0.001$ & $0.0005$ & $[0,\,0.993265433]$
+\end{tabular}\end{center}
+At rate $J$ the midpoint $0.001161739$ has error at most $0.001161739$.
+
+\textbf{(c) The same four numbers read as resolvent heights (separate and labelled).} If the arguments $J,0.1J,0.01J,0.001J$ are read as resolvent \emph{heights} $b$, the clock rates are $\eta=2b=2J,0.2J,0.02J,0.002J$, and the same exact calculation gives the upper endpoints
+\begin{center}\begin{tabular}{rrr}
+resolvent height $b/J$ & clock rate $\eta/J$ & upper endpoint (lower endpoint $0$)\\\hline
+$1$ & $2$ & $0.000017371$\\
+$0.1$ & $0.2$ & $0.269269831$\\
+$0.01$ & $0.02$ & $0.874750270$\\
+$0.001$ & $0.002$ & $0.986632353$
+\end{tabular}\end{center}
+These four values are not those of (b); they answer a different question (twice the rate).
+
+\textbf{(d) A cheaper bound.} Using only $P_{10}\le0.002902765$ through $s=4.25$ and $P_{10}\le1$ afterwards, the upper endpoint at rate $J$ is below $0.018$, hence the radius about the midpoint of the resulting interval is below $0.009$.
+\end{statement}
+\begin{proof}
+\step{1}{1} $P_{10}(t)\le\overline U(t)$, the step function equal to $U_i$ on $s_{i-1}<J\abs t\le s_i$ ($s_0=0$) and to $U_{18}$ for $J\abs t>s_{17}$.
+\pf Each $U_i$ bounds $P_{10}(t)$ for all $J\abs t\le s_i$ (\nref{z-finite-time} (b) for $i\le3$, \nref{ft-enclosure} (a) for $4\le i\le17$, both as upper bounds for the supremum over $J\abs t\le s_i$), and $U_{18}$ bounds it for all times (\nref{z-finite-time} (b), the all-time ceiling of \texttt{z-retention} (f)).
+\step{1}{2} The clock integral of the step envelope is the right side of (1).
+\pf $\eta\int_0^\infty\ee^{-\eta t}\overline U(t)\,\dd t=\sum_{i=1}^{17}U_i\bigl(\ee^{-as_{i-1}}-\ee^{-as_i}\bigr)+U_{18}\ee^{-as_{17}}$; collecting the coefficient of each $\ee^{-as_i}$ (summation by parts) gives $U_1+\sum_{i=1}^{17}(U_{i+1}-U_i)\ee^{-as_i}$. The coefficients $U_{i+1}-U_i$ are positive because the endpoints increase. Since $0\le P_{10}\le\overline U$ the bound (1) follows, with the trivial lower endpoint $0$.
+\step{1}{3} Evaluation.
+\pf Replace each $\ee^{-y}$, $y=as_i\ge0$, by $1/\sum_{j=0}^{70}y^j/j!$, an upper bound for non-negative $y$ (coefficients being positive, this is a one-sided bound). All the inputs are rational (exact decimals) and all endpoint arithmetic uses integers and fractions. Rounding upward at $10^{-9}$ gives the intervals of (b) at $a=1,\ 1/10,\ 1/100,\ 1/1000$ and, at $a=2,\ 1/5,\ 1/50,\ 1/500$, the endpoints of (c).
+\step{1}{4} The midpoint and the cheaper bound.
+\pf At $a=1$ the interval $[0,0.002323478]$ has midpoint and radius $0.001161739$. For (d): with $P_{10}\le0.002902765$ on $[0,4.25]$ and $\le1$ afterwards the same integral is at most $0.002902765+(1-0.002902765)\ee^{-4.25}<0.018$ (the report: ``already gives radius below $0.009$ about the midpoint''; the referee: ``an upper endpoint below $0.018$, hence a midpoint radius below $0.009$'').
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (a), (b) and (c); step $\langle1\rangle4$ gives the last sentence of (b) and (d).
+\end{proof}
+\begin{remark}
+\emph{Check (exact rational arithmetic).} The referee reproduced all eight endpoints. His script \texttt{theory/large\_t/review43\_scratch/exact\_checks.py} parses the recorded decimals from \nref{z-finite-time} and \nref{ft-enclosure} (seventeen horizons, asserting monotonicity), and bounds each $\ee^{-y}$ \emph{from both sides} with alternating Taylor polynomials of degrees $23$ and $24$ at $y/32$, raised to the $32$nd power, in Python fractions; the envelope is thereby bracketed to the stated resolution, and both methods (the author's reciprocal of the degree-$70$ polynomial and the referee's two-sided bracket) agree to the upward billionth. Its output (\texttt{exact\_checks.out}) is: clock rate $1$, height $1/2$: upper $0.002323478$, bracket at scale $10^{15}$ $[2323477190537,\,2323477190538]$; rate $1/10$, height $1/20$: $0.515253234$, $[515253233547336,\,515253233547337]$; rate $1/100$, height $1/200$: $0.935186860$, $[935186859263084,\,935186859263085]$; rate $1/1000$, height $1/2000$: $0.993265433$, $[993265432294363,\,993265432294364]$; and for (c): rate $2$, height $1$: $0.000017371$, $[17370590725,\,17370590726]$; rate $1/5$, height $1/10$: $0.269269831$, $[269269830769432,\,269269830769433]$; rate $1/50$, height $1/100$: $0.874750270$, $[874750269769626,\,874750269769627]$; rate $1/500$, height $1/1000$: $0.986632353$, $[986632352230246,\,986632352230247]$; and ``Cheaper bound $<0.018$ at rate $J$, using only $tJ=4.25$ and $1$''. The author's script \texttt{theory/large\_t/scratch43/check.py} (replayed by the referee) prints the first four as rational Abel upper bounds in billionths. The scripts check the arithmetic of (1) given the recorded decimals of the inputs; the inputs themselves are the results of \nref{z-finite-time} and \nref{ft-enclosure}, checked there. No sampling enters, and no tensor network is evaluated.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The intervals are for the infinite lattice at $\sigma/J=2309/1000$ and $R=10$ only. At the three narrower clock rates the intervals are wide ($[0,0.515253234]$ and so on): the certificate uses time information only through $s=9$, including the coarser certified bounds after $4.629085$, and ``it does not evaluate a tensor network'' (report). The certified intervals at rates $0.1J$, $0.01J$, $0.001J$ are not $0.01$-accurate.
+\end{remark}
+\begin{remark}
+\emph{Convention.} $\eta$ is the physical clock rate and $b=\eta/2$ the resolvent height; (b) is at clock rates $J,0.1J,0.01J,0.001J$, so the first interval is at height $J/2$ (REVIEW43 verdict row 8). The referee notes: ``The record's dimensionless width here is $b/\sigma$. If the record lists the physical \textbf{heights} $J,0.1J,0.01J,0.001J$, the same exact calculation at twice the respective rates yields upper endpoints \dots with lower endpoints zero''; these are the values of (c).
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} The summation by parts of step $\langle1\rangle2$ and the evaluation $0.002902765+(1-0.002902765)\ee^{-4.25}<0.018$ in step $\langle1\rangle4$ write out the report's display and the referee's sentence; the identification of $U_1,U_2,U_3$ with the entries of the table of \nref{z-finite-time} (b) at $z_\ast=1,2,3$ and of $U_4,\dots,U_{17}$ with the fourteen entries of \nref{ft-enclosure} (a) is the report's (``Use the exact decimal values in those nodes'') and the referee's (``14 interval suprema from $Jt=4.25$ through $9$''). No constant is changed.
+\end{remark}

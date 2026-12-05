@@ -1,0 +1,77 @@
+\nodehead{fm-positivity}{No positive mixture representation of the factored escape}{checked}{dictionary}
+\units{$J=1$ units in the arithmetic ($z=J\abs t$); $y=z^2$ and $x$ are dimensionless; in (c) the variable $y=(J/\lambda)^2$ uses the physical clock rate $\lambda$ (an inverse time; the resolvent height is $b=\lambda/2$)}
+\provenance{REPORT47 \S6 steps $\langle1\rangle7$ (including the displays of the clock-averaged variance and of the remainder) and $\langle1\rangle5$ (the stay entry); summary item 4 (the obstructions)}{REVIEW47 \S4 steps $\langle1\rangle7$ to $\langle1\rangle9$; verdict row 4 ``CORRECT'': ``the three positivity obstructions reproduced''; \S9 accepted statement 5 (``Checked, positivity obstructions after factoring'')}{the five exact coefficients through degree $30$ were reproduced exactly by the referee's independent degree-$30$ program, and the two variances and the negative square were reproduced from them in exact rational arithmetic; see \texttt{reviews/fm-positivity.md}}
+\begin{statement}
+\emph{Setting.} The infinite square lattice, $H=-JA+\sigma\,\diag(v)$ with independent standard Gaussians, $\sigma/J=2309/1000$, launch $o$, $B=B_{10}$, $m=\abs B=441$, $P_{10}(t)=\E\norm{\one_{B^c}\ee^{-\ii tH}\delta_o}^2$, $z=J\abs t$, $y=z^2$. The coefficients $c_d$ ($d=22,24,\dots,30$) are those of the expansion
+\[
+ P_{10}(t)=\sum_{d=22,24,\dots,30}c_d\,z^d+\mathsf R,\qquad\abs{\mathsf R}\le21\,K_{32}\,z^{32}/32!,\quad K_{32}=\prod_{j=1}^{32}\bigl(8+4(\sigma/J)\sqrt j\bigr),
+\]
+valid on the whole real axis, with the exact rational values (in $J=1$ units, $\sigma=2309/1000$)
+\begin{gather*}
+c_{22}=\frac1{398337730560000}=\frac4{(11!)^2},\qquad c_{24}=-\frac{250688873}{186422057902080000000000},\\
+c_{26}=\frac{5838133118443237}{15422188426444800000000000000000},\\
+c_{28}=-\frac{222307523631393233092783}{3028146697532436480000000000000000000000},\\
+c_{30}=\frac{72093239767879499271542062996837}{6628007491558996967424000000000000000000000000000},
+\end{gather*}
+so that $c_{24}/c_{22}=-23/144-(11/156)(2309/1000)^2$.
+
+\textbf{(a) Squared time, Laplace.} Let $f(y)=P_{10}(\sqrt y/J)/(c_{22}y^{11})$. There is no nonnegative Borel measure $\nu$ on $[0,\infty)$ and no $\delta>0$ with $f(y)=\int\ee^{-yx}\dd\nu(x)$ for all $0<y<\delta$. If there were, $\nu$ would have mass one and finite moments $m_i=(-1)^i\,i!\,c_{22+2i}/c_{22}$, $i\le4$, and
+\begin{gather*}
+ \int\bigl(x^2-\tfrac{19}{20}x+\tfrac6{29}\bigr)^2\dd\nu(x)=-\frac{104473221152208093292021178700083}{583064097033600000000000000000000000},\\
+ \text{which is }<-0.000179 .
+\end{gather*}
+
+\textbf{(b) Squared time, Stieltjes.} There is no nonnegative Borel measure $\nu$ on $[0,\infty)$ and no $\delta>0$ with $f(y)=\int(1+yx)^{-1}\dd\nu(x)$ for all $0<y<\delta$. If there were, $\nu$ would have mass one, mean $a_1=-c_{24}/c_{22}$ and second moment $a_2=c_{26}/c_{22}$, and
+\[
+ a_2-a_1^2=-\frac{1043621529158593589}{7665840000000000000}<-0.136 .
+\]
+
+\textbf{(c) Abel escape in inverse squared width, Stieltjes.} Let $\mathcal A_{10}(\lambda)=\lambda\int_0^\infty\ee^{-\lambda t}P_{10}(t)\dd t$ be the Abel escape at the clock rate $\lambda$, $y=(J/\lambda)^2$, and $f_{\rm A}(y)=\mathcal A_{10}(\lambda)/(c_{22}\,22!\,y^{11})$. There is no nonnegative Borel measure $\nu$ on $[0,\infty)$ and no $\delta>0$ with $f_{\rm A}(y)=\int(1+yx)^{-1}\dd\nu(x)$ for all $0<y<\delta$ (equivalently, no representation $a_0+b_0/y+\int_0^\infty(y+t)^{-1}\dd\zeta(t)$ with $a_0,b_0\ge0$ and a positive measure $\zeta$ near $y=0^+$). If there were, $\nu$ would have mass $u_0=1$, mean $u_1$ and second moment $u_2$ with $u_i=(-1)^i(22+2i)!\,c_{22+2i}/(22!\,c_{22})$, and
+\[
+ u_2-u_1^2=-\frac{177405113808353917979}{5323500000000000}<0 . \tag{2}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} The pair representation of $1-P_{10}$ and the real-axis Taylor remainder.
+\pf Let $L=H\otimes I-I\otimes H^{\mathsf T}$ fibrewise over the common Gaussian field on the pair-field Hilbert space, $\Omega_o=\lvert oo,1\rangle$ (the constant $1$ in the Gaussian vacuum), $\mathsf d_B=\sum_{y\in B}\lvert yy,1\rangle$. By fibre evolution $\ee^{-\ii tL}=\ee^{-\ii tH}\otimes\ee^{\ii tH^{\mathsf T}}$, so $\langle\mathsf d_B,\ee^{-\ii tL}\Omega_o\rangle=\sum_{y\in B}\E\abs{\langle y,\ee^{-\ii tH}o\rangle}^2=1-P_{10}(t)$ (real, and even in $t$ since $H$ is real). Every finite power of $L$ on $\Omega_o$ is a finite sum of finitely supported pair states times Gaussian polynomials, so $\Omega_o$ is in the domain of every power. On total normalized Hermite degree $\le j-1$ one field multiplication has norm at most $\sqrt j+\sqrt{j-1}$ (separately bound the raising and lowering maps in the normalized basis); for every fixed pair of head positions there are at most two noncancelling fields ($\sigma(v_x-v_{x'})$, diagonal in the pair labels); the hopping part has norm at most $8J$. Hence $\norm{(L/J)^{32}\Omega_o}\le K_{32}=\prod_{j=1}^{32}(8+4(\sigma/J)\sqrt j)$, and with $\norm{\mathsf d_B}=21$ the $32$-nd derivative of $1-P_{10}$ in the time $Jt$ is bounded by $21K_{32}$. Taylor's formula through degree $31$ with this uniform derivative bound gives the remainder $21K_{32}z^{32}/32!$ on the whole real axis.
+\step{1}{2} The coefficients $c_d$, $d\le30$.
+\pf (By the fibre expansion, the same as the exterior expansion below.) Write $\psi(t)=\sum_p(-\ii t)^pH^po/p!$; then $\norm{\Pi\psi}^2=\sum_{p,q}t^{p+q}\,i^{\,q-p}\langle\Pi H^qo,\Pi H^po\rangle/(p!q!)$ for an orthogonal projection $\Pi$, with $i^{q-p}=(-1)^{(p+q)/2-p}$ for $p+q=n$ even (the odd orders cancel by evenness). In the half-plane $x_1\ge11$ every contributing leg has at least $11$ hops (the launch is at distance $0$), hence any leg at total order $n\le30$ has length at most $19$. The exterior $B^c$ is the union of four half-planes at distance $11$, images of $\{x_1\ge11\}$ under the reflections and the exchange of coordinates, which preserve the launch and the law of the disorder; double coverage (a site in two of them) requires at least $22$ hops on \emph{each} leg, so the factor $4$ is exact through degree $30$. At step $j$ propagate $(1000H/J)^jo$ in the single-particle Hermite basis (unnormalized probabilists' Hermite polynomials, squared norm $\prod_x\beta_x!$, $v\mathrm{He}_k=\mathrm{He}_{k+1}+k\mathrm{He}_{k-1}$) and discard the sites $x_1<11-(19-j)$, which cannot reach the half-plane within the remaining hops. Each hop contributes $-1000$, and the potential terms raise or lower the Hermite index with the coefficients $2309$ and $2309\beta_x$. At total order $n$ multiply the restricted vectors at the lengths $p$ and $n-p$ in the Hermite inner product, weight by $(-1)^{n/2-p}/[1000^np!(n-p)!]$, sum over the ordered lengths $11\le p\le n-11$, and multiply by four. This gives the five rationals of the \emph{Setting} (for $n=22$ only $p=11$ contributes, the straight path, whence $c_{22}=4/(11!)^2$; $c_{24}/c_{22}=-23/144-(11/156)(2309/1000)^2$). The rationals were reproduced in exact arithmetic by two independent programs.
+\step{1}{3} The expansions of $f$ and $f_{\rm A}$.
+\pf By steps $\langle1\rangle1$ and $\langle1\rangle2$, $P_{10}=\sum_{d=22,\dots,30}c_dz^d+\mathsf R$ with $\abs{\mathsf R}\le21K_{32}z^{32}/32!$. Hence as $y\downarrow0$
+\[
+ f(y)=\sum_{i=0}^4\frac{c_{22+2i}}{c_{22}}\,y^i+O(y^5).
+\]
+For the clock average, substitute $t=\mathsf v/\lambda$ in the normalized clock integral: the exponential clock integrates the monomial $(Jt)^d$ to $d!\,(J/\lambda)^d=d!\,y^{d/2}$, and $\lambda\int_0^\infty\ee^{-\lambda t}\abs{Jt}^{32}\dd t/32!=y^{16}$, so
+\begin{gather*}
+ \mathcal A_{10}(\lambda)=\sum_{d=22,\dots,30}d!\,c_d\,y^{d/2}+\mathsf R_{\rm A},\qquad\abs{\mathsf R_{\rm A}}\le21K_{32}\,y^{16},\\
+ f_{\rm A}(y)=\sum_{i=0}^4(-1)^iu_i\,y^i+O(y^5),
+\end{gather*}
+with $u_i=(-1)^i(22+2i)!\,c_{22+2i}/(22!\,c_{22})$, because the remainder is $O(y^{16-11})$.
+\step{1}{4} Part (a).
+\pf Suppose $f(y)=\int\ee^{-yx}\dd\nu(x)$ for $0<y<\delta$. Since $f(0^+)=1$ (step $\langle1\rangle3$), $\nu$ has mass one (monotone convergence). For a positive Laplace mixture the moments follow by forward differences at zero: the $i$-th signed difference of $f$ divided by the mesh size $\mathsf h^i$ integrates $((1-\ee^{-\mathsf hx})/\mathsf h)^i\ge0$, which increases to $x^i$ as $\mathsf h\downarrow0$, so $\int x^i\dd\nu=\lim(-1)^i\Delta_{\mathsf h}^if(0)/\mathsf h^i=(-1)^ii!\,c_{22+2i}/c_{22}=m_i$ for $i\le4$ by the expansion of step $\langle1\rangle3$ (the limit of $\Delta_{\mathsf h}^if(0)/\mathsf h^i$ is $i!$ times the coefficient of $y^i$). The quadratic form of the squared polynomial $(x^2-\frac{19}{20}x+\frac6{29})^2=x^4-\frac{19}{10}x^3+(\frac{361}{400}+\frac{12}{29})x^2-\frac{57}{145}x+\frac{36}{841}$ in the moments is, by exact rational arithmetic with the five coefficients of the \emph{Setting},
+\[
+ -\frac{104473221152208093292021178700083}{583064097033600000000000000000000000}<-0.000179 .
+\]
+A nonnegative measure cannot integrate a square to a negative number, a contradiction. The contradiction persists if the representation is only required near $y=0^+$.
+\step{1}{5} Part (b).
+\pf Suppose $f(y)=\int(1+yx)^{-1}\dd\nu(x)$ for $0<y<\delta$. Then $\nu$ has mass one, and successively subtracting the constant and the linear term and applying monotone convergence to $x^i/(1+yx)$ identifies the mean and the second moment: $(1-f(y))/y=\int x/(1+yx)\dd\nu\uparrow\int x\dd\nu=a_1$, and $(f(y)-1+a_1y)/y^2=\int x^2/(1+yx)\dd\nu\uparrow\int x^2\dd\nu=a_2$. By step $\langle1\rangle3$, $a_i=(-1)^ic_{22+2i}/c_{22}$ for $i=1,2$. By exact rational arithmetic $a_2-a_1^2=-1043621529158593589/7665840000000000000<-0.136$, which is impossible since a variance of a probability measure is nonnegative.
+\step{1}{6} Part (c).
+\pf The argument of step $\langle1\rangle5$ applies to $f_{\rm A}$. By step $\langle1\rangle3$ the coefficient of $y^i$ in $f_{\rm A}$ is $(-1)^iu_i$ for $i\le4$, with $u_0=1$. A positive Stieltjes mixture $\int(1+yx)^{-1}\dd\nu$ has the coefficient $(-1)^i\int x^i\dd\nu$ of $y^i$; so $\nu$ would have mass one, mean $u_1$ and second moment $u_2$, identified as in step $\langle1\rangle5$ (monotone convergence of $x^i/(1+yx)$). By exact rational arithmetic with the five coefficients of the \emph{Setting}, $u_2-u_1^2=-177405113808353917979/5323500000000000<0$, impossible for a probability measure. The equivalence with the class $a_0+b_0/y+\int_0^\infty(y+t)^{-1}\dd\zeta(t)$: finiteness of $f_{\rm A}$ at $0^+$ forces $b_0=0$ and $\int t^{-1}\dd\zeta(t)<\infty$, and the change of variables $x=1/t$ with the measure $\dd\zeta(t)/t$, together with an atom of mass $a_0$ at zero, gives the class tested.
+\qedstep{1}
+\pf (a) is step $\langle1\rangle4$, (b) step $\langle1\rangle5$, (c) step $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} None required (verdict ``CORRECT''); the referee's wording of the identification of the moments by forward differences (part (a)) and of the equivalent class $a_0+b_0/y+\int_0^\infty(y+t)^{-1}\dd\zeta(t)$ (part (c)) is followed.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} REPORT47 \S6 step $\langle1\rangle7$ writes $P_{10}(t)=\sum_{d=22,24,\dots,38}c_dz^d+O(z^{40})$ with nine nonzero rationals taken from the unrefereed REPORT38 \S3.5; the node uses only $c_{22},\dots,c_{30}$ and the remainder after degree $31$, which the referee reproduced independently (``The derivation and arithmetic of this test use no unrefereed statement from REPORT38 and check neither the subsequent coefficients nor its claimed time horizon''). The five exact rationals are those of the author's \texttt{escape30.log}; the referee's replay log is identical. Nothing in the node depends on REPORT38.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The three obstructions concern the \emph{factored} observables $P_{10}(\sqrt y/J)/(c_{22}y^{11})$ (squared time) and $\mathcal A_{10}/(c_{22}\,22!\,y^{11})$ (inverse squared width); they hold on any right neighbourhood of $y=0^+$. They are separate from the positive return Abel transform of \texttt{fm-return} and from the signed escape Abel formula (REVIEW45 statement 10, \texttt{sp-gap}), and the unfactored time observable is treated in \texttt{ft-positivity}. They make no claim about a positive Laplace mixture for $\mathcal A_{10}/(c_{22}\,22!\,y^{11})$, about signed rational approximation, or about other normalizations; the forward interpolation of \texttt{fm-ladder} requires neither property. The escape coefficients alone give signed gap moments; they do not supply the two positive component sequences needed for (4) of \texttt{fm-return}.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact rational arithmetic: the five coefficients, the Laplace square, the Stieltjes variance $a_2-a_1^2$ and the clock-averaged variance $u_2-u_1^2$ (REVIEW47 \S4 steps $\langle1\rangle7$ to $\langle1\rangle9$). The transcriber recomputed the three quoted numbers from the five coefficients with Python \texttt{fractions} and obtained the stated values exactly (and $c_{24}/c_{22}=-23/144-(11/156)(2309/1000)^2$), and the decimal values $-0.00017918$, $-0.13614$; this is not the referee's check. Not recomputed: the five coefficients themselves (reproduced by the author's program and, per REVIEW47, by an independent replay).
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle2$: the sign $i^{q-p}=(-1)^{n/2-p}$ and the assembly $c_n=4\sum_p(-1)^{n/2-p}\langle\cdot,\cdot\rangle/[1000^np!(n-p)!]$ are written out from the report's sentence (``multiply the restricted vectors at lengths $p,n-p$ in the Hermite inner product, weighted by $(-1)^{n/2-p}/[1000^np!(n-p)!]$ and sum over ordered lengths. Multiply by four''); the statement $c_{22}=4/(11!)^2$ from the single straight path is the transcriber's check of the report's value. Step $\langle1\rangle4$: the identification of $\int x^i\dd\nu$ with the limit of the signed differences is the referee's one sentence, expanded by the transcriber (the identity $\sum_k(-1)^{i-k}\binom ik\ee^{-k\mathsf hx}=(\ee^{-\mathsf hx}-1)^i$ is not printed in the sources). \emph{Reading.} The letter $\xi$ of the referee's class $a+b/y+\int_0^\infty(y+t)^{-1}\dd\xi(t)$ is written $\zeta$ and the constants $a_0,b_0$ ($\xi$ is reserved in the dictionary, and $a,b$ are used elsewhere); the symbols $\mathsf v$, $\beta_x$ and $\mathrm{He}$ are the transcriber's notation (see \texttt{consolidation/rename/fm.md}).
+\end{remark}

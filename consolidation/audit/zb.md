@@ -162,3 +162,12 @@ Corrections by severity: A 0; B 1 (correction 3); C 9 (corrections 1, 2, 4, 5, 6
   project results, not inputs. The statement of `zb-threshold` names, for each threshold, the input it rests
   on, and says that 11.110 rests on a preprint.
 - The item numbers of the `zb` rows in `NODEMAP.md` corrected to the report's seven items.
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| ZB1 | `zb-buffered` step ⟨1⟩4 | CORRECT | nothing |
+| ZB2 | `zb-grouped` (b), (c) | CORRECT | nothing |

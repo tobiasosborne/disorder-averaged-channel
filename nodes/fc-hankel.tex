@@ -1,0 +1,45 @@
+\nodehead{fc-hankel}{No positive Laplace or Stieltjes representation of the escape in squared time}{checked}{\nref{fc-taylor}, dictionary}
+\units{$J$-units, as in \nref{fc-taylor}: $z=J\abs t$ is the dimensionless time (not an energy), $s=z^2$, $w=\sigma/J=2309/1000$; $y$ is the integration variable of the representations and carries the unit of $1/s$}
+\provenance{REPORT38 \S1 item 7 (``REFUTED'') and \S3.5 step $\langle1\rangle6$ (``A test of Pad\'e bracketing'')}{REVIEW38 \S4 step $\langle1\rangle3$ (``Precise Hankel obstructions''), verdict row 8 ``CORRECT'' (``Positive Laplace and Stieltjes representations refuted''); statement for the record 6 (``Checked, moment obstructions'')}{exact fractions from the nine coefficients of \nref{fc-taylor}: the referee computed the determinants and the quadratic form in exact arithmetic (\texttt{independent\_taylor.py}, output \texttt{independent-taylor.out} lines ``Laplace principal minors'', ``Laplace tested square'', ``Stieltjes determinant''); see the remark \emph{Check}}
+\begin{statement}
+\emph{This statement is about two integral representations of a normalised function of $s=z^2$, not about the model.} It rules out these two representations on a right neighbourhood of $s=0$; it says nothing about other kernels, signed measures, transformations or auxiliary positive functions.
+
+\emph{Setting.} As in \nref{fc-taylor}, $P_{10}(t)=\sum_nc_nz^n$ at the benchmark $w=2309/1000$ on the infinite square lattice, with $c_{22}=4/(11!)^2$. For $s>0$ put
+\[
+ f(s)=\frac{P_{10}(\sqrt s/J)}{c_{22}\,s^{11}}=\sum_{i\ge0}\beta_is^i,\qquad f(0)=1,\tag{1}
+\]
+the power series being that of the nine coefficients of \nref{fc-taylor} (a) and their continuation ($\beta_i=c_{22+2i}/c_{22}$); $f$ is analytic on a neighbourhood of $s=0$.
+
+\textbf{(a) No positive Laplace representation.} There is no positive Borel measure $\mu$ on $[0,\infty)$ and no $s_0>0$ such that $f(s)=\int\ee^{-sy}\,\dd\mu(y)$ for all $0<s<s_0$.
+
+\textbf{(b) No positive Stieltjes representation.} There is no positive Borel measure $\mu$ on $[0,\infty)$ and no $s_0>0$ such that $f(s)=\int(1+sy)^{-1}\,\dd\mu(y)$ for all $0<s<s_0$.
+
+\textbf{(c) The exact numbers.} With $m_i=(-1)^ii!\,\beta_i$ and $n_i=(-1)^i\beta_i$, the $2\times2$ determinant $m_0m_2-m_1^2$ equals $\mathsf N_2/\mathsf D_2>0$, the $3\times3$ determinant of $H=(m_{i+j})_{0\le i,j\le2}$ equals $-\mathsf N_3/\mathsf D_3<0$, the quadratic form $\sum_{i,j}p_ip_jm_{i+j}$ of the polynomial $\mathsf r(y)=y^2-19y/20+6/29$ (coefficients $p_0=6/29$, $p_1=-19/20$, $p_2=1$) equals $-\mathsf N_{\mathsf r}/\mathsf D_{\mathsf r}<-0.000179$, and $n_0n_2-n_1^2=-\mathsf N_{\mathrm S}/\mathsf D_{\mathrm S}<-0.136$, where (a line break inside a string of digits is not a hyphen and carries no sign)
+\begin{align*}
+ \mathsf N_2&=112328828293167337, & \mathsf D_2&=7665840000000000000,\\
+ \mathsf N_{\mathrm S}&=1043621529158593589, & \mathsf D_{\mathrm S}&=7665840000000000000,
+\end{align*}
+and
+\begin{center}{\footnotesize\raggedright\begin{tabular}{r p{3.7cm} p{5.1cm}}
+ & numerator & denominator\\\hline
+$\mathsf N_3$, $\mathsf D_3$ & 3510997403\allowbreak 3010991466\allowbreak 0063757909\allowbreak 1134170032\allowbreak 8020208973\allowbreak 301 & 1336053145\allowbreak 0162766688\allowbreak 0000000000\allowbreak 0000000000\allowbreak 0000000000\allowbreak 000000000 \\
+$\mathsf N_{\mathsf r}$, $\mathsf D_{\mathsf r}$ & 1044732211\allowbreak 5220809329\allowbreak 2021178700\allowbreak 083 & 5830640970\allowbreak 3360000000\allowbreak 0000000000\allowbreak 000000 
+\end{tabular}}\end{center}
+These contradictions already arise from the coefficients through degrees $30$ (for the Laplace test) and $26$ (for the Stieltjes test).
+\end{statement}
+\begin{proof}
+\step{1}{1} If $f(s)=\int\ee^{-sy}\dd\mu(y)$ on $(0,s_0)$, then $\mu$ has total mass $1$ and finite moments $\int y^i\dd\mu=m_i$. [REPORT38 \S3.5 $\langle1\rangle6$; REVIEW38 \S4 $\langle1\rangle3$.]
+\pf For $s>0$ differentiation under the integral is justified by exponential domination (domination at a smaller positive $s$). As $s\downarrow0$, monotone convergence identifies the finite derivatives with moments: $\int y^i\ee^{-sy}\dd\mu(y)\uparrow\int y^i\dd\mu(y)$ and $(-1)^if^{(i)}(s)\to(-1)^ii!\,\beta_i$, which is $m_i$ because $f$ is analytic at $0$ with Taylor coefficients $\beta_i$ ($P_{10}$ is the restriction of an entire function with $c_n=0$ for $n<22$, \nref{fc-taylor} (a), so $f$ is analytic at $0$). For $i=0$ the mass is $f(0)=1$.
+\step{1}{2} The Laplace representation is impossible. [REVIEW38 \S4 $\langle1\rangle3$.]
+\pf The $3\times3$ unshifted Hankel matrix $H=(m_{i+j})_{0\le i,j\le2}$ must be positive semidefinite, by integrating polynomial squares: $\sum p_ip_jm_{i+j}=\int(\sum_ip_iy^i)^2\dd\mu\ge0$. Its leading $2\times2$ determinant is $\mathsf N_2/\mathsf D_2>0$, while $\det H=-\mathsf N_3/\mathsf D_3<0$, which contradicts positive semidefiniteness. Equivalently, with the polynomial $\mathsf r(y)=y^2-19y/20+6/29$ the quadratic form is $-\mathsf N_{\mathsf r}/\mathsf D_{\mathsf r}<-0.000179$, a negative value of $\int\mathsf r^2\dd\mu$. The exact summations use the coefficients of \nref{fc-taylor} (a) through degree $30$. This proves (a).
+\step{1}{3} The Stieltjes representation is impossible. [REVIEW38 \S4 $\langle1\rangle3$.]
+\pf If $f(s)=\int(1+sy)^{-1}\dd\mu(y)$ on $(0,s_0)$, the derivatives at positive $s$, divided by $(-1)^ii!$, are $\int y^i(1+sy)^{-i-1}\dd\mu(y)$. Use domination on compact subintervals of positive $s$ and monotone convergence towards $s=0$: the resulting moments are $n_i=(-1)^i\beta_i$, and the mass is one. The measure is positive, so the unshifted $2\times2$ matrix $(n_{i+j})_{0\le i,j\le1}$ is positive semidefinite (integrate $(p_0+p_1y)^2$), and its determinant $n_0n_2-n_1^2$ is nonnegative, whereas it equals $-\mathsf N_{\mathrm S}/\mathsf D_{\mathrm S}<-0.136$. The coefficients used are those through degree $26$. This proves (b).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$; (c) lists the exact numbers of steps $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Check.} REVIEW38 \S4 $\langle1\rangle3$ gives the exact numbers of (c) and the proof above. The independent script \texttt{independent\_taylor.py} (output \texttt{independent-taylor.out}) prints the lines ``Laplace principal minors'' (the $2\times2$ and the $3\times3$ determinant of (c)), ``Laplace tested square'' (the quadratic form of $\mathsf r$) and ``Stieltjes determinant'', and the fractions printed there agree digit for digit with those of (c). The input of these computations are the first five coefficients of \nref{fc-taylor}, which the referee computed independently in ordinary Gaussian monomials (degrees $22$ to $30$); the Stieltjes test needs only the first three. What was not recomputed: the analyticity and moment arguments of steps $\langle1\rangle1$ and $\langle1\rangle3$ were read, not computed. A transcriber's check (not part of the record): the same fractions are obtained from the coefficients of the table of \nref{fc-taylor} (a) by exact rational arithmetic.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The obstructions concern the normalised function $f$ of $s=z^2$ at this benchmark, on a right neighbourhood of $s=0$ (``even for small $s>0$''). They invalidate an appeal to positive-measure quadrature or Stieltjes Pad\'e bracketing for these exact representations. ``Moment estimates with other kernels, signed measures, transformations or auxiliary positive functions remain outside these tests'' (REVIEW38). (ii) The conventional positive Stieltjes form $a+b/s+\int(s+r)^{-1}\dd\nu(r)$, $a,b\ge0$, $r>0$, is covered (REVIEW38 \S4 $\langle1\rangle3$): finite $f(0)$ forces $b=0$ and $\int r^{-1}\dd\nu(r)<\infty$; push $r^{-1}\dd\nu(r)$ forward by $y=1/r$ and add $a\delta_0$ to obtain the form of (b). This is a remark of the referee and is not part of the statement. (iii) The cosine and one-minus-cosine representations of the unfactored escape in raw time are the subject of \texttt{ft-positivity}, which is a comparison here: ``They go beyond \texttt{ft-positivity}, which considered the unfactored escape'' (REPORT38). (iv) The statement uses the exact coefficients of \nref{fc-taylor}; it is not an asymptotic statement from a small system.
+\end{remark}

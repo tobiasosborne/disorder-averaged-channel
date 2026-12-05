@@ -116,3 +116,13 @@ Cases left: 5 (Unresolved 1 to 5), none of class A.
   ⟨1⟩3, ⟨1⟩8: sent with the supplied passages of the other campaign-4 transcriptions to one supplemental
   referee pass (`REVIEW_T6`).
 - Unresolved 4, 5: no action.
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| TS1 | `ts-crossing` steps ⟨1⟩3, ⟨1⟩8 | CORRECT | nothing |
+| TS2 | `ts-abel` step ⟨1⟩11 | CORRECT | nothing |
+| TS3 | `ts-crossing` (c) | CORRECT; the upper half is true | the referee's two-sided display for 2H_- added to (c), its one-line proof to step ⟨1⟩7, the Scope remark reworded. The statement of an accepted node gained an inequality on a referee's word: see `STATUS_CHANGES.md`. |

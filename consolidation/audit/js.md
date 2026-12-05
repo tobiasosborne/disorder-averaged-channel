@@ -115,3 +115,14 @@ Corrections by severity: A 0; B 0; C 5 (js-window sentence deleted; js-criterion
   supplied passages of the other campaign-4 transcriptions to one supplemental referee pass (`REVIEW_T6`).
 - Unresolved 4, 5, 7: left as they are (a phrase of `r-floor`; local symbols declared in `rename/js.md`; the
   node follows the referee's accepted statement 4).
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| JS1 | `js-criterion` step 4 | CORRECT | nothing |
+| JS2 | `js-cap` step 2 | CORRECT | nothing |
+| JS3 | `js-entropy` step 3 | CORRECT | nothing |
+| JS4 | `js-cap`, the remark *Not refereed* and part (b) | the consequence is true; (b) corrected | the remark now carries the referee's wording and says that it was refereed; in (b) "the three fresh sites" replaced by the referee's clause with k = \|N_1\| ≤ 3 (an outermost seam row has two fresh sites). The statement of an accepted node changed by this correction: see `STATUS_CHANGES.md`. |

@@ -1,0 +1,91 @@
+\nodehead{fm-tree}{Product-law merge of boundary responses and its error propagation}{accepted}{\nref{a-slab}}
+\units{physical units: $J$, $\sigma$, energies $E$ and heights $b$ in physical units; $b>0$ is a resolvent height, $\lambda=2b$ is the physical Abel clock rate}
+\provenance{REPORT47 \S3 (summary item 1), steps $\langle1\rangle1$ to $\langle1\rangle5$, displays (1), (2) and (2a); the remark on marked crossings at the end of $\langle1\rangle5$}{REVIEW47 \S1 steps $\langle1\rangle1$ to $\langle1\rangle5$; verdict row 1 ``CORRECT'': ``The joint product-law merge, sup-norm closure estimate, transport estimate and load readout hold on physical block responses''; \S9 accepted statement 1}{none computed; the proofs are algebraic identities and estimates (the referee reports no script for this node)}
+\begin{statement}
+\emph{Setting.} $H=-JA+\sigma\,\diag(v)$ on a finite open patch of the square lattice, $J,\sigma>0$, the $v_x$ independent standard Gaussians. A \emph{block} is a set of sites with the Hamiltonian $H$ restricted to it (open boundary). Two disjoint blocks have independent fields, also when their laws coincide by translation. A finite list of shifts $z_1,\dots,z_p$ is given, each $z_k=E_k\pm\ii b_k$ with $b_k\ge b>0$ (a retarded shift has $+$, an advanced shift is the conjugate; the height $b$ is a resolvent height and the physical Abel clock rate of a shift of height $b$ is $2b$). For a block with a set $S$ of retained sites, the \emph{response} is the list of compressions to $S$ of $(H_{\rm block}-z_k)^{-1}$; the advanced response is the adjoint of the retarded one, with no second draw. The retained set contains the endpoints of the links of the current and of all future joins and the source and landing sites requested above the block (a repeated site is retained once). All shifts and all marks of a block are functions of the \emph{same} draw of the fields inside the block.
+
+\emph{Merge.} Let $\mathcal H_0$ be the direct sum of the Hamiltonians of the children, $\iota$ the isometric inclusion of the union of the retained coordinates of the children into the sum of the children's spaces, $V$ the operator on these coordinates that inserts the physical seam hoppings ($\norm V=J$ for a straight matching), and for a shift $z$
+\[
+ g=\iota^*(\mathcal H_0-z)^{-1}\iota,\qquad g_V=\iota^*(\mathcal H_0+\iota V\iota^*-z)^{-1}\iota .
+\]
+The parent response before restriction to the parent's retained set is $g_V$.
+
+\textbf{(a) Merge map and law.} $g_V=\mathcal F_V(g)$ with
+\[
+ \mathcal F_V(g)=(I+gV)^{-1}g,\qquad \norm{g_V}\le1/b. \tag{1}
+\]
+The parent law is the pushforward $(\mathcal F_V)_\#\bigotimes_i\mu_i$ of the product of the children's joint laws $\mu_i$ (of the whole response lists, over all shifts and marks), followed by restriction to the parent's retained set.
+
+\textbf{(b) Lipschitz bound.} For two such inputs $g,g'$ (physical responses),
+\[
+ g_V-g'_V=(I+gV)^{-1}(g-g')(I+Vg')^{-1},\qquad
+ \norm{g_V-g'_V}\le(1+\norm V/b)^2\norm{g-g'} ,
+\]
+the norm on a list or on a direct sum being the maximum of the component operator norms (all shifts of height at least $b$); compression to a retained subset does not increase the norm. For a matching seam the constant is $(1+J/b)^2$.
+
+\textbf{(c) Positive recombination.} Let $f_1=1,f_2,\dots,f_m$ be real functions on a finite list of candidate points carrying a probability vector. There is a probability vector supported on at most $m$ of the candidates with the same integrals of $f_1,\dots,f_m$. A binary node forms at most $n^2$ candidates from two children of $n$ nodes each.
+
+\textbf{(d) Sup-norm charge.} At a parent node let $e$ be the supremum, over the unit ball of its real test space for the sup norm on the union of the supports of the exact and of the numerical states, of the integration error of its numerical law; $e_i$ the same for child $i$. Suppose every parent test $f$ of the unit ball has a $p\in\bigotimes_i\mathcal T_i$ ($\mathcal T_i$ the test space of child $i$) with $\norm{f\circ\mathcal F_V-p}_\infty\le a$ on the product of the supports of exact and numerical children (the \emph{pullback defect} is at most $a$), and let $r$ be the recompression residual on the parent unit ball against the product of the \emph{numerical} children after merging. Then
+\[
+ e\le r+2a+(1+a)\sum_ie_i . \tag{2}
+\]
+Along a tree, every local charge $r+2a$ and every leaf error is multiplied by the product of $1+a$ over its strict ancestors, and the charges are summed over \emph{nodes}, including repeated occurrences of a cached law. In particular exact closure and exact leaves give an exact root. The same proof works with arbitrarily small extra slack for an infimum defect.
+
+\textbf{(e) Wasserstein charge.} For physical boundary matrices let $w$ be the $1$-Wasserstein distance for the operator norm (infimum over couplings of the mean norm difference). At a join,
+\[
+ w_{\rm parent}\le r_{\rm transport}+(1+\norm V/b)^2\sum_iw_i,
+\]
+where $r_{\rm transport}$ is the distance from the newly pushed numerical product to its recompressed law. Each local transport charge is multiplied by the product of the Lipschitz constants of its strict ancestors.
+
+\textbf{(f) Exterior load at the final cut.} Let $C$ be a fixed coupling of a source-free exterior to the retained source core, $\Sigma=C\,g_{\rm ext}C^*$, and $w_\Sigma$ the Wasserstein distance between the laws of two loads $\Sigma,\Sigma'$ (coupled with the same core continuation, independent of the exterior). For the unit source $o$ and the core Hamiltonian $\mathcal H_{\rm c}$ put $u=(\mathcal H_{\rm c}-z-\Sigma)^{-1}o$ and the total exterior intensity $u^*(\Im\Sigma)u/b$. Then $w_\Sigma\le\norm C^2w_{\rm ext}$ for a common $C$ and
+\[
+ \bigl|\E\,u^*(\Im\Sigma)u/b-\E\,u'^*(\Im\Sigma')u'/b\bigr|\le(b^{-3}+2\norm C^2b^{-5})\,w_\Sigma . \tag{3}
+\]
+
+\textbf{(g) Escape readout.} For a retarded shift $z=E+\ii b$ on a finite patch, $\Im G_{oo}=b\norm{Go}^2$ ($G=(H-z)^{-1}$), so retaining $o$ and $B_R$ gives $\norm{\one_{B_R^c}Go}^2=\Im G_{oo}/b-\norm{\one_{B_R}Go}^2$; and the Abel average of the escape at the clock rate $\lambda=2b$ is
+\[
+ \mathcal A_R(\lambda)=\frac b\pi\int_{\R}\norm{\one_{B_R^c}G(E+\ii b)o}^2\,\dd E .
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} The identity (1) and the bound $\norm{g_V}\le1/b$.
+\pf Write $G_c=(\mathcal H_0+\iota V\iota^*-z)^{-1}$ and $G_0=(\mathcal H_0-z)^{-1}$. The resolvent identity gives $G_c=G_0-G_0\iota V\iota^*G_c=G_0-G_c\iota V\iota^*G_0$; compressing with $\iota^*$ on the left and $\iota$ on the right gives $g_V=g-gVg_V=g-g_VVg$. Hence $(I+gV)g_V=g$, and $(I+gV)(I-g_VV)=I+gV-(g_V+gVg_V)V=I$, $(I-g_VV)(I+gV)=I+(g-g_VVg)V-g_VV=I$. So $I+gV$ is invertible in finite dimension with $(I+gV)^{-1}=I-g_VV$, and $g_V=(I+gV)^{-1}g$. At a shift of height at least $b$, $\norm{(\mathcal H-z)^{-1}}\le1/b$, and $\norm\iota=1$, so $\norm{g_V}\le1/b$.
+\step{1}{2} The difference formula and the Lipschitz bound (b).
+\pf By step $\langle1\rangle1$, $(I+gV)^{-1}g=g(I+Vg)^{-1}$, and
+\[
+ (I+gV)^{-1}\bigl[g(I+Vg')-(I+gV)g'\bigr](I+Vg')^{-1}=(I+gV)^{-1}(g-g')(I+Vg')^{-1},
+\]
+which equals $(I+gV)^{-1}g-g'(I+Vg')^{-1}=g_V-g'_V$. Each inverse is $I-g_VV$ resp. $I-g'_VV$ with $\norm{g_V}\le1/b$, hence has norm at most $1+\norm V/b$. Compression to a subset has norm at most one. For a straight matching $\norm V=J$. The input norm on a direct sum, and on a list of shifts, is the maximum of the component norms (use the least height).
+\step{1}{3} The law of the parent (a).
+\pf The response list of a child is a measurable function of the fields \emph{inside} the child. The parent response is $\mathcal F_V$ of the list of children's responses, with the restriction to the retained set. The children have independent fields, so the exact parent law is the pushforward of the product of the children's joint laws. At two different shifts the two matrices inside a child use the same fields; at conjugate shifts the advanced matrix is the adjoint of the retarded one, without a second draw.
+\step{1}{4} The charge (2) and its propagation (d).
+\pf Let $\mu=\bigotimes_i\mu_i$ and $\tilde\mu=\bigotimes_i\tilde\mu_i$ be the products of the exact and of the numerical child laws, both probability measures, and let $\tilde\nu$ be the recompressed numerical parent law. For a unit test $f$ and its $p$,
+\begin{align*}
+\int f\,\dd(\mathcal F_V)_\#\mu-\int f\,\dd\tilde\nu&=\Bigl[\int(f\circ\mathcal F_V-p)\dd\mu\Bigr]+\Bigl[\int p\,\dd\mu-\int p\,\dd\tilde\mu\Bigr]\\
+&\quad+\Bigl[\int(p-f\circ\mathcal F_V)\dd\tilde\mu\Bigr]+\Bigl[\int f\,\dd(\mathcal F_V)_\#\tilde\mu-\int f\,\dd\tilde\nu\Bigr].
+\end{align*}
+The first and third brackets are at most $a$ each, because both products have mass one and the supports are those on which the defect is measured; the fourth is at most $r$. For the second, replace the factors one at a time (telescoping): the $i$-th term integrates all variables but the $i$-th against the exact or the numerical probability laws of the other children and gives an element of $\mathcal T_i$ of sup norm at most $\norm p_\infty\le1+a$, whence the term is at most $(1+a)e_i$ (the unit balls are taken on the union of both supports). Summing gives (2). Applying (2) from the root down, each local charge $r+2a$ and each leaf error appears multiplied by the factors $1+a$ of the strict ancestors, once for each node (a cached law that occurs several times is counted with its multiplicity). If all $r,a$ and leaf errors vanish the root is exact. An infimum defect is handled by taking $a$ slightly larger than the infimum.
+\step{1}{5} Positive recombination (c).
+\pf Each candidate gives the vector $(f_1,\dots,f_m)$, with first coordinate $1$, so these vectors lie in an affine hyperplane of dimension at most $m-1$. If more than $m$ weights are positive the corresponding $m+1$ or more vectors are linearly dependent. Take a dependence $\sum c_jx_j=0$; its coefficients sum to zero because the first coordinate is $1$, so at least one is positive. Subtract $s$ times it from the weights, with $s>0$ the smallest ratio of a positive weight to its positive coefficient. No weight becomes negative, the mass (first coordinate) and all integrals are preserved, and at least one weight vanishes. The process terminates with at most $m$ positive weights. A binary node with children of $n$ nodes each has $n\cdot n$ candidate pairs. Equal copied laws use independent product indices.
+\step{1}{6} The Wasserstein charge (e).
+\pf Couple corresponding children independently. At a join the mean norm of the direct-sum difference is at most the sum of the mean child distances, since a maximum is at most a sum. By (b), applied to each coupled pair, the pushed pair has mean distance at most $(1+\norm V/b)^2\sum_iw_i$. Take near-optimal couplings and let their slack tend to zero. Add the distance $r_{\rm transport}$ from the pushed numerical product to its recompressed law by the triangle inequality, which holds by conditioning on the intermediate draw. Multiplying each local transport charge by the Lipschitz constants of its strict ancestors gives the statement.
+\step{1}{7} The load estimate (f).
+\pf With a common fixed $C$ one has $\norm{\Sigma-\Sigma'}\le\norm C^2\norm{g_{\rm ext}-g'_{\rm ext}}$, whence $w_\Sigma\le\norm C^2w_{\rm ext}$. For a physical exterior $\Im\Sigma\succeq0$ and $\norm\Sigma,\norm{\Sigma'}\le\norm C^2/b$. Since $\Im(\mathcal H_{\rm c}-z-\Sigma)\preceq-b$, $\norm u\le1/b$ and likewise $\norm{u'}\le1/b$. From $u-u'=(\mathcal H_{\rm c}-z-\Sigma)^{-1}(\Sigma-\Sigma')(\mathcal H_{\rm c}-z-\Sigma')^{-1}o$, $\norm{u-u'}\le b^{-2}\norm{\Sigma-\Sigma'}$. Change first the middle matrix and then the two vectors in $u^*(\Im\Sigma)u/b$, using $\norm{\Im(\Sigma-\Sigma')}\le\norm{\Sigma-\Sigma'}$ and $\norm{\Im\Sigma'}\le\norm C^2/b$:
+\[
+ \tfrac1b\bigl|u^*\Im\Sigma\,u-u'^*\Im\Sigma'\,u'\bigr|\le\tfrac1b\Bigl[b^{-2}+\tfrac{\norm C^2}b\cdot\tfrac2b\cdot b^{-2}\Bigr]\norm{\Sigma-\Sigma'}=(b^{-3}+2\norm C^2b^{-5})\norm{\Sigma-\Sigma'}.
+\]
+Both bounds hold automatically for physical witness atoms. Taking the expectation over the coupling and the infimum over couplings gives (3).
+\step{1}{8} The escape readout (g).
+\pf For the retarded resolvent $\Im\langle o,Go\rangle=b\norm{Go}^2$, so $\norm{\one_{B_R^c}Go}^2=\norm{Go}^2-\norm{\one_{B_R}Go}^2=\Im G_{oo}/b-\norm{\one_{B_R}Go}^2$. The Plancherel identity \nref{a-slab} (a), (3), in the physical normalization (rescale $H\to H/\sigma$, $E\to E/\sigma$, $\eta=b/\sigma$, $u=\sigma t$), reads $(b/\pi)\int\norm{\mathcal PG(E+\ii b)e}^2\dd E=2b\int_0^\infty\ee^{-2bt}\norm{\mathcal P\ee^{-\ii tH}e}^2\dd t$ for every orthogonal projection $\mathcal P$ and unit vector $e$; with $\mathcal P=\one_{B_R^c}$ and $e=o$ the right side is $\lambda\int_0^\infty\ee^{-\lambda t}P_R(t)\dd t$ at $\lambda=2b$ for the disorder average.
+\qedstep{1}
+\pf (a) is steps $\langle1\rangle1$ and $\langle1\rangle3$, (b) step $\langle1\rangle2$, (c) step $\langle1\rangle5$, (d) step $\langle1\rangle4$, (e) step $\langle1\rangle6$, (f) step $\langle1\rangle7$, (g) step $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} The formalization of $e$, $e_i$, $r$ and $a$ in (d) (exact and numerical laws, the two products, the recompressed law $\tilde\nu$) is the transcriber's rendering of the report's sentences ``write $e$ for the supremum of the integration error on its real test space's sup-norm unit ball \dots Let $r$ be the recompression residual on the parent unit ball against the product of the numerical children after merging''; the displayed decomposition in step $\langle1\rangle4$ is the telescoping that the report and the referee describe in words. It does not strengthen the statement. In (e) and (f) ``mean'' means expectation under the coupling.
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle5$ (positive recombination): the report says ``subtract a multiple of that dependence, with sign chosen to have a positive component and scale the smallest positive weight-to-component ratio''; the sentence that the coefficients of the dependence sum to zero because the first test is the constant $1$ is the transcriber's connecting line (the referee writes ``a dependence among more than $m$ test vectors has zero sum in its constant coordinate''). Step $\langle1\rangle7$: the displayed arithmetic that turns the two changes into $(b^{-3}+2\norm C^2b^{-5})$ is written out by the transcriber from the report's sentences (``Change the middle matrix first and then the two vectors, using dissipativity and $\norm\Sigma,\norm{\Sigma'}\le\norm C^2/b$''); the constant is the report's and the referee's. Step $\langle1\rangle8$: the rescaling that turns \nref{a-slab} (a), stated in $\sigma$-units with $\eta=b/\sigma$, into the physical form is the transcriber's; the referee only says that the conversion to the physical clock uses \nref{a-slab} (a).
+\end{remark}
+\begin{remark}
+\emph{Scope.} Finite open patches only. With positive laws the pushforward is contractive in the dual sup norm (total variation with no factor $1/2$) and a product difference costs at most the sum of its marginal differences; total variation alone cannot control a continuous-to-discrete approximation at high accuracy, and the sup-norm statement (d) needs the pullback defect $a$, which is a hypothesis and is not estimated here. Exactness for a finite set of tests gives no small $r_{\rm transport}$, and the experiment of \texttt{fm-numerics} does not certify one. Adjacent children have no increasing separation parameter, and a localisation length gives no uniform sensitivity estimate. For a marked source-side crossing at equal energy the positive measure is $\E[aa^*\one_{\{g\in\,\cdot\,\}}]$ on the unmarked matrix $g$ with transmitted column $a$; its total matrix mass need not be one, and only the joint law of the underlying sample descriptors has mass one. At unequal energies there is no corresponding positivity of the marks (the unequal-energy mark product is generally a complex cross form). \emph{Comparisons, not used in the proofs:} \texttt{tn-cut} (a, b) (Schur data of a matching cut at one energy), \texttt{mm-spatial} (a, f) (the load estimate (3), transcribed there from REVIEW46 statement 6); the new content here is the multilevel test-space and transport error propagation.
+\end{remark}

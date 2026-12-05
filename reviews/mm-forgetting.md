@@ -1,0 +1,25 @@
+# mm-forgetting
+
+## Verdict
+
+Verdict table row 5 (REVIEW46 line 11): "5 | CORRECT AFTER REPAIR | Closure, resolution and depth bounds stand. The proposition refuted by the example is unconditional depth suppression. Exact cancellation itself is true." Section 4 (lines 100 to 135): item 1 (line 102, "Section 5, step 1": exact closure and the resampling bound), item 2 (line 108, "Step 2": the envelopes, including the exponential bound (14)), item 3 (line 114, the rms bounds (15) with their dependencies), item 5 (line 133, "Step 5": the depth bound (17b), with the "Repair to the FALSE label" at line 135). Item 4 (resolution and patch, lines 124 to 131) is in mm-cutoffs. Accepted statement 5 (line 193): "Accept the zero-future-imbalance factorization, conditional resampling bound (13), spatial envelopes (14)-(15), resolution errors (16a,b), patch comparison (17a) and guarded depth bound (17b) under 4's hypotheses. Unconditional word-level depth suppression is false, with exact cancellation on one lattice edge. Earlier bounds used are x-am-strong (c),(h) for the time-growing bound, z-threshold (c) and zb-threshold (a),(b) for their stated uniform envelopes and walk hypotheses. The factorial alternative uses ft-positivity (a) or its reproduced proof. The tilted propagation, grid estimates and (17a) are proved at arbitrary disorder without a localization input. The thresholds themselves are inherited."
+
+## Repairs
+
+One repair (line 135, "Repair to the FALSE label"): "The false assertion is that a large past depth forces a small final Gaussian factor uniformly over unrestricted future durations." The referee replaces the report's word (swap of the heads by simultaneous hops) by a word with strictly separated hop times: both heads at a on an edge {a,b}, the bra to b at epsilon in (0,s), past difference (s - epsilon)(e_a - e_b); at the cut hold for epsilon, move the ket to b, hold the coincident pair for kappa > 0, move the bra to a, wait s, move the ket back to a and wait; the suffix contributes (epsilon - s)(e_a - e_b), the final factor is one for arbitrarily large s, and nearby hop times give a positive-measure set with factor arbitrarily close to one. It is a word-level obstruction and supplies no lower bound for a signed sum of omitted amplitudes. Applied in the node: statement part (e) (which also carries the referee's sentence that this is a word-level obstruction supplying no lower bound for a signed sum of omitted amplitudes), proof step <1>9, and the remark "Repair". The guarded depth bound (17b) holds when the remaining time is at most u_0 < Lambda.
+
+## Gaps
+
+(i) None of the uniform spatial alternatives covers sigma/J = 2.309: the thresholds are 11.249903 (z-threshold, unconditional), 11.135 (zb-threshold with the published walk bound) and 11.110 (zb-threshold with the preprint bound); the first envelope (x-am-strong) grows with time; "The record provides neither strong-disorder envelope at sigma/J = 2.309" (line 122). (ii) The integrated error (13) grows with the remaining time u; a bound uniform in u is not available (REPORT46 section 10 item 3, recorded in mm-open). (iii) The bounds are for the unnormalised prefix response with hop factors stripped; summing over prefixes needs a signed contraction estimate or the absolute weight bound e^{2 Delta J s} (line 106). (iv) The thresholds and the walk-bound inputs are inherited; the transfer of the node proofs of z-threshold and zb-threshold to finite induced patches is the referee's and the report's statement (line 122). (v) The node places the resolution bounds (16a), (16b) and the patch bound (17a) in mm-cutoffs although accepted statement 5 (line 193) lists them with the forgetting bounds; the statement of mm-forgetting points to mm-cutoffs and the statement of mm-cutoffs points back. The depth display kept here is (17b).
+
+## Checked
+
+Nothing was recomputed for this node. The referee verified the constants of the second and third envelopes by writing them out (line 114 to 122: gamma = 12/13, c, alpha, nu, U_z, and the rationale R = r - 1 giving the exponent r/4) and read the proofs of (13), (14), (17b). The inputs were reproduced in their own nodes (z-threshold, zb-threshold).
+
+## Scope of this record
+
+The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6c (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6c.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below. MM4: CORRECT. The remark headed ``Not refereed'' (the word of (e) against (d)) now reads ``Refereed in REVIEW_T6c (item MM4): correct'', with the referee's text: with $w>0$ the final coincident hold the suffix duration is $u=\varepsilon+\kappa+s+w>s$, the largest single-cell imbalance at the cut is $s-\varepsilon<u$, so (d) would require $u\le u_0<\Lambda<|D_x|$, impossible. It stays a remark, outside the statements. Statement and proof unchanged. Status unchanged (accepted).

@@ -19,3 +19,9 @@ The referee reran `theory/large_t/scratch39/check_exact.py` (it checked the earl
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- QM2: (a) and (b) are true for all h, s > 0 (the referee rederived both). The opening scope sentence of the statement was replaced by the referee's: (a), (b) for all h, s > 0; (c) at h = 2^{-64}, 0 < s ≤ 1/2; (d), (e) under 1600hs ≤ g_s^4.

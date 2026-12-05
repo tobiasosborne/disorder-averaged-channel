@@ -22,3 +22,9 @@ None required. The node states the exterior measure lambda (energy, uniform seam
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- JS1 (step 4, the monotonicity supplied in transcription): CORRECT. No change.

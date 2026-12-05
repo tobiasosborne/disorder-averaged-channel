@@ -1,0 +1,70 @@
+\nodehead{fc-floor}{Coherent lower bounds on the escape for times four to sixteen and beyond}{checked}{\nref{ft-certificate}, \nref{fc-curve}, \nref{z-retention}, \nref{z-table}, dictionary}
+\units{$J$-units, as in \nref{ft-certificate}: $z=J\abs t$ is the dimensionless time (not an energy), $w=\sigma/J=2309/1000$, every residence time is in units of $1/J$; $\varphi$ is a positive number (the tilt), not the eigenvalue $\lambda(\tau)$ of the dictionary}
+\provenance{REPORT38 \S1 item 4 and \S3.4 steps $\langle1\rangle1$ to $\langle1\rangle6$ (the Gaussian test, the counting, the reduction to one integral, the remainders, the directed evaluation, the closed form at later times); \S4 (\texttt{floor19.out}, \texttt{farloop.out})}{REVIEW38 \S3 steps $\langle1\rangle1$ to $\langle1\rangle3$, verdict row 6 ``CORRECT'' (``Coherent lower bounds $10^{-61}$ and $10^{-928}$''); statement for the record 4 (``Checked, coherent floor'')}{exact integer, rational and directed-rounding arithmetic: the referee replayed the Gaussian grid on $[4,6]$ as submitted and the smaller $\varphi=21$ grid (reproducing $10^{-68}$), and independently, with rational exponential bounds and geometric tails, verified $4(193209\cdot10^{-21})^2e^{-19^2/w^2}\ge10^{-61}$, $\mathfrak b(6,16,104)>35852/10^6$ with probability at least $10^{-928}$, and $\mathfrak b>1/40$ for $\varphi=8z+12$ (\texttt{independent\_aux.py}); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The infinite square lattice, $H=\sigma\,\diag(v)-JA$ with independent standard Gaussians $v_x$, $w=\sigma/J=2309/1000$, launch $\delta_o$, $z=J\abs t$, $P_{10}(t)=\E\norm{\one_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2$, $d_\ast=11$. For an integer $n\ge0$ let $\mathcal N_0(u)$ and $\mathcal N_{d_\ast}(u)$ be the generating series by length of the nearest-neighbour walks from $o$ to $o$ and from $o$ to $(d_\ast,0)$. For $0<a\le T$ and $\varphi>13$ put
+\[
+ \mathfrak b(a,T,\varphi)=2-\frac{w^2d_\ast(d_\ast+1)}{\varphi^2}-\frac{d_\ast}{\varphi a}
+ -\frac{\exp\bigl[4T/(\varphi(1-16/\varphi^2))\bigr]}{1-169/\varphi^2}.\tag{1}
+\]
+
+\textbf{(a) The floor on $[4,6]$.} For all $4\le z\le6$, $10^{-61}\le P_{10}(t)\le0.198652972$. The upper endpoint is the row through six of \nref{fc-curve} (1).
+
+\textbf{(b) The floor on $[6,16]$.} For all $6\le z\le16$, $10^{-928}\le P_{10}(t)\le0.999944565749$. The upper endpoint is the all-time ceiling of \nref{z-retention} (f), as tabulated in \nref{z-table}.
+
+\textbf{(c) The closed form.} For $0<a\le z\le T$ and $\varphi>13$,
+\[
+ P_{10}(t)\ge4\,\ee^{-\varphi^2/w^2}\varphi^{-22}\bigl[\mathfrak b(a,T,\varphi)\bigr]_+^2 .\tag{2}
+\]
+In particular, for every $z\ge6$ (take $a=T=z$ and $\varphi=8z+12$),
+\[
+ P_{10}(t)\ge\frac{\exp[-(8z+12)^2/w^2]}{400\,(8z+12)^{22}} .\tag{3}
+\]
+All statements hold for both signs of $t$ ($H$ is real).
+\end{statement}
+\begin{proof}
+\step{1}{1} The test vector and the Gaussian expectation of the phase. [REPORT38 \S3.4 $\langle1\rangle1$; REVIEW38 \S3 $\langle1\rangle1$.]
+\pf Fix the target $(d_\ast,0)$. For real $\vartheta$, the squared modulus of the mean of the target amplitude multiplied by $\exp(\ii\vartheta v_o)$ bounds the expected squared modulus of the amplitude from below by Cauchy--Schwarz, because the test $\exp(\ii\vartheta v_o)$ has norm one in $L^2$ for every real $\vartheta$; hence $\vartheta$ may depend on the target time. Use $\vartheta=wz+\varphi/w$ and nonnegative time. For a path with total residence $z-y$ at the origin and residence times $l_x$ elsewhere ($y=\sum_{x\ne o}l_x$ the total residence away from the origin), the Gaussian expectation of the combined phase is exactly
+\[
+ \ee^{-\varphi^2/(2w^2)}\,
+ \ee^{-\varphi y-w^2(y^2+\sum_{x\ne o}l_x^2)/2}.\tag{4}
+\]
+This follows by completing the square in the characteristic function at the origin and multiplying the independent characteristic functions at all other sites. The bounded-hopping (Dyson) expansion around the unbounded diagonal is absolutely summable in norm, majorized by $\exp(4z)$, so expectation and time integration can be exchanged. Each $n$-hop path contributes $\ii^n$ times this nonnegative integral. The lattice is bipartite, so after removing $\ii^{d_\ast}$ all contributions are real with sign $(-1)^{(n-d_\ast)/2}$. Time reversal preserves the site probabilities since $H$ is real. The four landing sites $(\pm d_\ast,0)$, $(0,\pm d_\ast)$ are disjoint, exterior to $B_{10}$ and related by symmetry, so $P_{10}\ge4\times$ (the bound for one of them).
+\step{1}{2} Counting returns exactly. [REPORT38 $\langle1\rangle2$.]
+\pf In an indeterminate $u$ the coefficients of $\mathcal N_0$ and $\mathcal N_{d_\ast}$ at admissible parity are $\binom n{n/2}^2$ and $\binom n{(n+d_\ast)/2}^2$ respectively, and zero at inadmissible lengths: the two diagonal coordinates $x_1+x_2$, $x_1-x_2$ each take a sign step, and every pair of sign steps is a lattice edge. Decomposition at the first return gives the first-return series $\mathcal F=1-1/\mathcal N_0$. Decomposition into a sequence of returns and a final nonreturning part gives $\mathcal D=\mathcal N_{d_\ast}/\mathcal N_0$. Thus $c_{nk}=[u^n]\mathcal F^k\mathcal D$ counts the paths with exactly $k$ returns to the origin and a final landing at the chosen target. The recursions of \texttt{floor38.py} compute these coefficients through $n=150$ and verify that summing over $k$ recovers $\mathcal N_{d_\ast}$.
+\step{1}{3} Reduction to one integral. [REPORT38 $\langle1\rangle3$; REVIEW38 \S3 $\langle1\rangle2$.]
+\pf There are $k+1$ dwell segments at the origin and $q=n-k$ elsewhere. Summing the simplexes at fixed total away-time $y$ gives the weight
+\[
+ \frac{(z-y)^ky^{q-1}}{k!\,(q-1)!}\,\dd y,\qquad 0<y<z,\tag{5}
+\]
+(integrate the $k+1$ coordinates of total $z-y$ and the $q$ of total $y$, eliminating the last coordinate of each group). Conditional on $y$, the normalised non-origin times at distinct sites have Dirichlet parameters $\alpha_i$ equal to the numbers of segments at these sites; the uniform segment simplex has all parameters one. Put $\mathfrak S=\sum_{x\ne o}(l_x/y)^2$. Simplex integration gives $\E\mathfrak S=\sum_i\alpha_i(\alpha_i+1)/(q(q+1))$. At least $d_\ast$ different non-origin sites are visited, one for each first crossing of a new positive column. Moving a unit from a smaller non-singleton parameter to a larger one increases the numerator, and merging parameters also increases it. Its maximum subject to these constraints is attained by $(q-d_\ast+1,1,\dots,1)$ of length $d_\ast$. Set
+\[
+ \mathfrak h_+=\frac{(q-d_\ast+1)(q-d_\ast+2)+2(d_\ast-1)}{q(q+1)},\qquad\mathfrak h_-=1/q .\tag{6}
+\]
+On a positive path Jensen gives $\E\ee^{-w^2y^2\mathfrak S/2}\ge\ee^{-w^2y^2\mathfrak h_+/2}$. On a negative path $\mathfrak S\ge1/q$ by Cauchy--Schwarz, so replacing $\mathfrak S$ by $\mathfrak h_-$ gives an upper bound on the magnitude. All paths of the same $n$ and $k$ therefore use the same bounding exponential $\ee^{-\varphi y-\gamma_\pm y^2}$, $\gamma_\pm=w^2(1+\mathfrak h_\pm)/2$.
+\step{1}{4} Remainders. [REPORT38 $\langle1\rangle4$.]
+\pf Integrate the signed terms through $n=35$ on $[0,4]$. Drop the positive terms on $[4,z]$. For the negative terms there use $(z-y)^k\le6^k$, omit the quadratic exponential and integrate up to infinity. Integration by parts gives the additional bound, per path,
+\[
+ (6^k/k!)\,\varphi^{-q}\ee^{-4\varphi}\sum_{i=0}^{q-1}(4\varphi)^i/i! .\tag{7}
+\]
+For $35<n\le150$ retain only the negative terms and bound their entire integrals by $(6^k/k!)\varphi^{-q}$. For $n>150$ the scaled integrand before the common coherent factor is at most one, so the sum of absolute contributions is at most $24^{151}/[151!\,(1-24/152)]$ by the geometric ratio test.
+\step{1}{5} Directed evaluation, the floor $10^{-61}$ on $[4,6]$. [REPORT38 $\langle1\rangle5$; REVIEW38 \S3 $\langle1\rangle2$.]
+\pf Take $\varphi=19$. Expand $(z-y)^k=\sum_{j=0}^k\binom kj(z-4)^j(4-y)^{k-j}$ on $[0,4]$. Enclose the integrals of these nonnegative coefficients on a mesh of width $1/2048$, using endpoint bounds for each monotone factor $y^{q-1}$, $(4-y)^{k-j}$ and $\ee^{-\varphi y-\gamma_\pm y^2}$ separately. The checker divides the exact rational exponent at $80$ decimal digits, takes both adjacent decimal numbers, evaluates correctly rounded decimal exponentials and expands each by one further representable number. It rounds outwards again when converting to integers in units of $10^{-64}$. All polynomial products, sums and tail charges then use integers or fractions. For the resulting signed coefficient lower polynomial, take the lower endpoint of every monomial on each of $256$ equal cells in $z-4$. Subtract the tails of step $\langle1\rangle4$. The aligned amplitude after division by the coherent factor $\ee^{-\varphi^2/(2w^2)}$ is at least $193209\cdot10^{-21}$ throughout $4\le z\le6$. Using the full lower fraction before display, squaring, multiplying by $\ee^{-\varphi^2/w^2}$ and adding the four disjoint symmetry-related sites gives $4(193209\cdot10^{-21})^2\ee^{-19^2/w^2}\ge10^{-61}$ (rounded down to a power of ten). Time reversal preserves site probabilities since $H$ is real.
+\step{1}{6} The closed form (2). [REPORT38 $\langle1\rangle6$; REVIEW38 \S3 $\langle1\rangle3$.]
+\step{2}{1} The straight path.
+\pf The straight path has no return and $q=d_\ast$. After multiplying its integral by $\varphi^{d_\ast}$ the total away time has Gamma shape $d_\ast$ and rate $\varphi$ before truncation. Lower its Gaussian weight by $1-w^2y^2$, since $\mathfrak S\le1$. The dropped unweighted Gamma probability above $z$ is at most $d_\ast/(\varphi a)$ by Markov, and the full quadratic loss is at most $w^2d_\ast(d_\ast+1)/\varphi^2$. This gives the lower estimate $1-w^2\cdot132/\varphi^2-11/(\varphi a)$ (REVIEW38) for the scaled straight path, since $d_\ast(d_\ast+1)=132$.
+\step{2}{2} The other paths.
+\pf For the other paths use $T^k\varphi^{-(n-k)}/k!$ as the absolute integral. The sum of this majorant over \emph{all} paths is $\mathcal D(1/\varphi)\exp[\varphi T\mathcal F(1/\varphi)]$ by step $\langle1\rangle2$. Subtract the straight path's majorant $\varphi^{-d_\ast}$ before charging the others. Since $\mathcal F(u)\le\mathcal N_0(u)-1\le4u^2/(1-16u^2)$ and $\mathcal D(u)\le\mathcal N_{d_\ast}(u)\le u^{d_\ast}/(1-169u^2)$ for $0<u<1/13$, this gives the displayed bracket (1). The first coefficient ratio bound follows from the central binomial ratio at successive even lengths, which is at most four before squaring. For the second, the ratio before squaring is $(d_\ast+2k+2)(d_\ast+2k+1)/[(k+1)(d_\ast+k+1)]\le d_\ast+2=13$; on clearing denominators the difference is $(d_\ast-2)k^2+(d_\ast^2-2)k\ge0$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ give (2), with the factor $4\ee^{-\varphi^2/w^2}\varphi^{-22}$ of step $\langle1\rangle1$ (the squared coherent factor and the four sites) and $\varphi^{d_\ast}$ squared.
+\step{1}{7} The two later floors. [REPORT38 $\langle1\rangle6$, last paragraph; REVIEW38 \S3 $\langle1\rangle3$.]
+\pf For all $6\le z\le16$ take $a=6$, $T=16$ and $\varphi=104$: independently, with rational positive exponential series and geometric tails, $\mathfrak b(6,16,104)>35852/10^6$ (REVIEW38), and (2) gives $P_{10}(t)\ge10^{-928}$; the upper bound $0.999944565749$ is the all-time ceiling of \nref{z-retention} (f), tabulated in \nref{z-table}. For every $z\ge6$ take $a=T=z$ and $\varphi=8z+12$. Then $\varphi\ge60$ and $z/\varphi\le1/8$; inserting these two inequalities in the bracket gives $\mathfrak b>1/40$ by rational comparison and an outward exponential bound in \texttt{farloop.py}. Thus (2) gives $P_{10}(t)\ge4\ee^{-(8z+12)^2/w^2}(8z+12)^{-22}/1600$, which is (3).
+\qedstep{1}
+\pf Step $\langle1\rangle5$ and the upper endpoint of \nref{fc-curve} give (a); step $\langle1\rangle7$ gives (b) and (3); step $\langle1\rangle6$ gives (2).
+\end{proof}
+\begin{remark}
+\emph{Check.} REVIEW38 \S3 $\langle1\rangle2$: ``Independently using rational exponential bounds I checked that this displayed lower amplitude gives $4(193209\cdot10^{-21})^2\ee^{-19^2/w^2}\ge10^{-61}$. The factor four counts four disjoint sites by reflection and coordinate interchange''; \S3 $\langle1\rangle3$: ``Independently with rational positive exponential series and geometric tails I get $\mathfrak b(6,16,104)>35852/10^6$ and probability at least $10^{-928}$. For $a=T=z\ge6$, $\varphi=8z+12$, the rational comparison \dots{} gives $\mathfrak b>1/40$''; the output \texttt{independent-aux.out} reads ``closed floor 35852 >= 1e-928'', ``later-time bracket >= 1/40'' and ``rounded amplitude 193209e-21 suffices for 1e-61''. REVIEW38 \S7: ``The Gaussian grid on $[4,6]$ was replayed as submitted. The independent probability calculation there starts from the displayed certified lower amplitude and checks the final comparison to $10^{-61}$''; the smaller grid ($\varphi=21$, half the mesh density) was run, ``matching $10^{-68}$ on $[4,6]$'' (the author's \texttt{floor.out}: amplitude $124487\cdot10^{-21}$, probability at least $10^{-68}$). What the referee did \emph{not} recompute independently: the amplitude $193209\cdot10^{-21}$ itself (the signed-polynomial evaluation of steps $\langle1\rangle3$ to $\langle1\rangle5$, a replay of the author's \texttt{floor38.py}, whose output \texttt{floor19.out} reads ``floor 4 6 19 2048 35 amplitude units 1e-21 193209 probability >= 10\^{}- 61''); the counting of step $\langle1\rangle2$ beyond the replay.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The lower function (3) ``decreases to zero'' (REPORT38): it is a floor at each time, not a time-uniform floor. The lower bounds hold at the benchmark $w=2309/1000$ on the infinite lattice. The earlier lower endpoints of \nref{ft-enclosure} are comparisons: (a) improves the previous uniform floor $10^{-608}$ on $[4.44,6]$ to $10^{-61}$ on $[4,6]$ (REVIEW38, ``Novelty and comparison'').
+\end{remark}

@@ -21,3 +21,9 @@ Referee (lines 145-154): `review41_scratch/check_review41.py` compares an exact 
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- TS2 (step ⟨1⟩11, the use of `q-gap` (b)): CORRECT. No change.

@@ -1,0 +1,83 @@
+\nodehead{mm-register}{Minimal register of labelled timed pair histories}{accepted}{dictionary}
+\units{physical units}
+\provenance{REPORT46 \S3 (steps $\langle1\rangle1$ to $\langle1\rangle6$, displays (1), (2)), \S1 item 1}{REVIEW46 \S1 (steps 1 to 4), verdict row 1 ``CORRECT'' (``Projective equivalence for labelled, timed suffixes. The summed channel has a separate linear observation map.''), accepted statement 1}{none computed; the proofs are analytic}
+\begin{statement}
+\emph{Setting.} Let $G$ be a connected finite simple undirected graph or $\Z^2$, with degree bound $\Delta$ ($\Delta=4$ on $\Z^2$), $A$ its adjacency, $J,\sigma>0$, $H=-JA+\sigma\diag(v)$ with $v_x$ independent standard Gaussians, $U_v(t)=\ee^{-\ii tH}$. For a finitely supported real vector $D$ put
+\[
+ \mathfrak w(D)=\ee^{-\sigma^2\norm D_2^2/2}.
+\]
+A \emph{labelled, timed pair history} consists of two labelled nearest-neighbour paths, the ket path and the bra path, each with its starting site, its hop times and its terminal position. At a cut time $s>0$ the history has two head positions $p$ (ket) and $q$ (bra) and a \emph{past dwell difference} $D=l-l'$, where $l$ ($l'$) is the vector of times spent at each site by the ket (bra) path up to $s$. A \emph{future word} is a pair of labelled paths started at $(p,q)$ with remaining duration $u$ and dwell vectors of total mass $u$ each; $\mathsf d_{\rm f}$ denotes its dwell difference, $k$ and $k'$ its hop numbers of ket and bra. A prefix is \emph{nonzero} if some legal future word has nonzero weight. The weight of a future word after a prefix is the residual weight
+\begin{equation}
+ W_{\rm past}\,(\ii J)^k(-\ii J)^{k'}\,\mathfrak w(D+\mathsf d_{\rm f}),\tag{1}
+\end{equation}
+where $W_{\rm past}$ is the product of the past hop factors; illegal words have weight zero. Two nonzero prefixes are \emph{equivalent} if their legal future words agree and one nonzero scalar, independent of the word, relates their weights; the terminal test may resolve the two final positions. A \emph{register} is a function of the prefix that is constant exactly on equivalence classes (``up to one scalar'').
+
+\smallskip\noindent\textbf{(a) The past difference.} For a finite word, $D$ has finite support, $\sum_xD_x=0$ and $\norm D_1\le2s$. The series of the pair expansion is absolutely bounded by $\ee^{2\Delta Jt}$ on bounded time intervals, and (1) holds.
+
+\smallskip\noindent\textbf{(b) Restricted language.} Fix common positions $(p,q)$ and a common nonempty set $\mathcal D$ of allowable future dwell differences. Then two prefixes with past differences $D,D'$ are equivalent if and only if
+\begin{equation}
+ D-D'\ \perp\ \operatorname{span}\{\mathsf d_{\rm f}-\mathsf d'_{\rm f}:\ \mathsf d_{\rm f},\mathsf d'_{\rm f}\in\mathcal D\}.\tag{2}
+\end{equation}
+If the scalar is kept as part of the state (``literal equality''), equality of the weights at one reference word is required in addition. A prefix with zero residual language is a single zero state.
+
+\smallskip\noindent\textbf{(c) Hop caps and free ends.} Fix a duration $u>0$, hop caps $k,k'$ for the ket and the bra, free terminal positions, and let $V_p,V_q$ be the graph balls of radii $k,k'$ about the heads. Then $D\sim D'$ if and only if $D-D'$ is constant on $V_p$ and constant on $V_q$ (the two constants are equal if the balls intersect; each ball gives one additive constant). If the same caps and free ends are available at two distinct positive durations (one proportionality factor for both), the two constants are equal. Fixed destinations or timed restrictions are covered by (b) directly. At $u=0$ the slope information is absent.
+
+\smallskip\noindent\textbf{(d) Unrestricted hopping.} Let the heads start in the same connected component, with no cap on the number of hops, and let $u>0$ be any fixed remaining duration (also with a common prescribed terminal vertex). Then the equivalence classes are exactly the triples $(p,q,D)$: for equal head positions, $D\sim D'$ if and only if $D=D'$; different ordered head positions are distinguished by a legal labelled word with the corresponding starting sites. If the heads start in distinct components, (2) is applied separately on each component, the constants being fixed by the past branch masses $s$ and $-s$. The statement excludes $\sigma=0$ (the imbalance disappears from the residual) and $J=0$ (only the allowed holding words are futures).
+
+\smallskip\noindent\textbf{(e) Exponential stopping.} If the history is stopped by an independent exponential clock of rate $\eta>0$, the factor $\eta\ee^{-\eta u}$ at a known horizon $u>0$ is positive and the same for all prefixes; the classifications (b) to (d) hold unchanged for time-resolved stopped words.
+
+\smallskip\noindent\textbf{(f) The summed output (labelled part).} The statement (a) to (e) is at the level of labelled, timed pair histories up to one scalar. It is a different experiment from the summed channel. For a finite connected graph with at least two sites define, for $u>0$ and a normalised register $(p,q,D)$,
+\begin{equation}
+ R_u(p,q,D)=\mathfrak w(D)^{-1}\,\E\bigl[\ee^{-\ii\sigma v\cdot D}\,U_v(u)\,\lvert p\rangle\langle q\rvert\,U_v(u)^*\bigr].\tag{3}
+\end{equation}
+Then for every $u>0$ and every zero-sum finitely supported $D$,
+\begin{equation}
+ \sum_pR_u(p,p,D)=I,\tag{4}
+\end{equation}
+so that the summed output, with the entire output matrix at all future times, has a nontrivial linear null relation: for any two different feasible interior differences $D,D'$ ($\norm D_1<2s$, realised at the same $s>0$ from one launch) $\sum_pR_u(p,p,D)=I=\sum_pR_u(p,p,D')$ identically. \emph{Hence the classification of (b) to (e) does not give the linear dimension of the memory of the summed channel.} The minimum linear dimension of the memory of the averaged channel for an uncontrolled launch is \emph{not proved} here (it is left open); in the referee's words (REVIEW46 \S1 step 4): ``Minimal linear dimension of the uncontrolled channel is \textbf{NOT PROVED} by the time quotient or by the window ranks.'' In particular the statement must not be read as ``the averaged channel needs exactly $(p,q,D)$''.
+\end{statement}
+\begin{proof}
+\step{1}{1} Formula (1) and the bound $\ee^{2\Delta Jt}$.
+\pf A hopping expansion gives the residual weight. For a single branch, expand by Duhamel around the diagonal: the $m$-hop integrand is the product of $(\pm\ii J)^m$ and the site phases on its $m+1$ dwell intervals; the time simplex has volume $t^m/m!$ and at most $\Delta^m$ paths are possible from a start. The pair series is absolutely bounded by $\ee^{2\Delta Jt}$ on bounded intervals, including for fixed detector projectors diagonal in position. Independence of the $v_x$ and the Gaussian characteristic function $\E\,\ee^{-\ii\sigma v\cdot x}=\mathfrak w(x)$ applied to the total dwell difference $D+\mathsf d_{\rm f}$ give (1). (This reproves the two-branch specialisation of the walk formula of the earlier node $\texttt{x-am-strong}$ (a); see the remark.)
+\step{1}{2} Properties of $D$.
+\pf A head entering a cell adds at rate $+1$ for the ket and $-1$ for the bra. Each of the two occupation vectors has nonnegative entries of sum $s$. Their difference has zero sum, and its positive and negative masses are both at most $s$, so $\norm D_1\le2s$; a finite word has finite support. With step $\langle1\rangle1$ this is part (a).
+\step{1}{3} Part (b).
+\pf The ratio of the weights (1) of two prefixes at a legal word is a constant (independent of the word) times $\ee^{-\sigma^2(D-D')\cdot\mathsf d_{\rm f}}$. This ratio is independent of the word if and only if $(D-D')\cdot\mathsf d_{\rm f}$ is constant on $\mathcal D$, because the real exponential is injective; that is (2). For literal equality with the scalar included, equality at one reference $\mathsf d_{\rm f}$ is also required. A zero residual language collapses to a single zero state.
+\step{1}{4} Part (c): the separating tests.
+\step{2}{1} The tests $u(e_i-e_j)$.
+\pf Fix $u>0$, caps $k,k'$ and free terminal positions. For each vertex $i\in V_p$ the ket can spend $u-\varepsilon$ there after spending a total of at most $\varepsilon$ on a route to it; the analogous statement holds for $V_q$ and the bra. In the closure, $\mathcal D$ therefore contains $u(e_i-e_j)$ for every $i\in V_p$, $j\in V_q$, and each actual $\mathsf d_{\rm f}$ is supported on those balls with the two branch masses $u$.
+\step{2}{2} Constants on the balls.
+\pf By (2), $D-D'$ is orthogonal to the differences $u(e_i-e_j)-u(e_{i'}-e_{j'})$ of the limits; hence $D-D'$ is constant separately on each ball, and conversely, for $D-D'$ equal to $c_p$ on $V_p$ and $c_q$ on $V_q$, the product with every actual $\mathsf d_{\rm f}$ is $u(c_p-c_q)$, a constant. Where the balls intersect, the two constants coincide because both equal the value of $D-D'$ at a common site.
+\step{2}{3} Two durations.
+\pf If a stopping duration can vary over a nontrivial interval that includes two distinct positive times, comparing the limiting $u(e_i-e_j)$ for the two times (one proportionality factor for both) also forces the two constants to be equal. Fixed destinations or timed restrictions are covered by (2) directly. At $u=0$ the slope information is absent (the affinely varying part is empty).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{5} Part (d): unrestricted hopping.
+\step{2}{1} Balls replaced by the component.
+\pf With no hop cap, routes have finitely many hops and no minimum time per hop, so for \emph{every} $u>0$ the two balls of step $\langle1\rangle4$ may be replaced by the entire common connected component. If a common prescribed terminal vertex is required, append routes from the two chosen dwell sites to that vertex, using another $O(\varepsilon)$ time. On a connected patch a nonempty escape set therefore still permits these path tests.
+\step{2}{2} The common constant is zero.
+\pf Comparing $u(e_i-e_j)$ to the zero limit $u(e_i-e_i)$ shows that $D-D'$ is constant on the component. On a finite component $\sum(D-D')=0$ fixes this constant at zero; on an infinite component finite support fixes it at zero. Hence $D=D'$.
+\step{2}{3} Open-simplex values.
+\pf The equality of open-simplex values which defines equivalence implies equality in all these limits by continuity, so the separating tests can be taken with strictly positive dwells.
+\step{2}{4} Heads.
+\pf Different ordered head positions are distinguished by a legal labelled word with the corresponding starting sites. If the heads start in distinct components, apply (2) separately to each component, using the fixed past branch masses $s$ and $-s$ to fix the two constants.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$; the classes are exactly $(p,q,D)$.
+\step{1}{6} Part (e).
+\pf For the Abel average a surviving history has an independent remaining exponential clock. The factor $\eta\ee^{-\eta u}$ at a known horizon $u>0$ is positive and identical for all prefixes, so it leaves the ratio of weights, hence (2) and the classes of (b) to (d), unchanged.
+\step{1}{7} Formula (4).
+\pf By (3), $\sum_pR_u(p,p,D)=\mathfrak w(D)^{-1}\E[\ee^{-\ii\sigma v\cdot D}U_v(u)(\sum_p\lvert p\rangle\langle p\rvert)U_v(u)^*]$. Since $\sum_p\lvert p\rangle\langle p\rvert=I$ and $U_v(u)$ is unitary, this is $\mathfrak w(D)^{-1}\E[\ee^{-\ii\sigma v\cdot D}]\,I=I$ by the Gaussian characteristic function.
+\step{1}{8} The null relation on actual word states.
+\pf The individual registers $(p,p,D)$ with $\norm D_1<2s$ can occur at the same $s>0$ from one launch: take $\norm D_1<2s$, add a strictly positive common occupancy of total mass $s-\norm D_1/2$ to the positive and the negative part of $D$, and take routes visiting every site and ending at $p$; divide each site's occupancy positively among its visits. By step $\langle1\rangle7$, $\sum_pR_u(p,p,D)=I=\sum_pR_u(p,p,D')$ for two different such $D,D'$. This is an exact linear dependence on the span of actual word states. It asserts neither pairwise indistinguishability for the full matrix nor the rank on the span reached by a specific uncontrolled launch.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The theorem is about labelled prefixes up to one scalar, in the sense of a Myhill--Nerode quotient of the labelled word language of weighted futures (a weighted continuation equivalence). It makes no claim that a single scalar observation after summing all futures separates histories (REPORT46 \S3 step $\langle1\rangle6$). For example, on a reflection-symmetric square, reflected prefixes have the same integrated normalised escape residual at all $u$, since the dressing depends on the Gaussian product law and the detector is invariant under the reflection; the labelled paths themselves separate such prefixes. At just one width, after summing and integrating every suffix, a single scalar per prefix is sufficient for that one query. (REVIEW46 \S1 step 4: ``For a fixed reflection-invariant scalar escape detector even individual reflected histories can have identical summed outputs, by Gaussian invariance.'') (ii) REVIEW46 \S1 step 1 requires that a history-dependent budget (for example a hop count) be fixed in the comparison or included in the continuation rule. (iii) For one integrated scalar query its value is a sufficient response coordinate. (iv) The open questions about the linear dimension are recorded in \nref{mm-open}, which depends on nothing here. (v) For linear combinations of registers the observable quotient is by the joint null space of the requested matrix elements of the maps (3) for the allowed $u$, or of their requested time integrals (REVIEW46 \S1 step 4); this null space is not computed.
+\end{remark}
+\begin{remark}
+\emph{Earlier nodes.} The occupation factor in (1) is the two-branch case of the walk formula of $\texttt{x-am-strong}$ (a); the referee says it is rederived here (REVIEW46, statement 1: ``Earlier node for the occupation factor: x-am-strong (a), also rederived. e-cone (a),(b) is precedent for fixed-word occupation integrals. The separation and the distinction between the two experiments go beyond those formulas.''). The node proves what it uses and cites the earlier nodes only here.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The terms ``prefix'', ``legal'', ``register'' and ``nonzero prefix'' are made precise in the statement from REPORT46 \S3 (statement paragraph) and REVIEW46 \S1 step 1 (``Two nonzero residual functions are equivalent if one nonzero scalar relates their weights for all legal labelled continuations and their legal supports agree''); the definition of $W_{\rm past}$ as the product of the past hop factors is the report's. (ii) The set of ``feasible interior differences'' in (f) is read as the zero-sum finitely supported vectors $D$ with $\norm D_1<2s$ that are realised by a pair of histories of elapsed time $s$, in the construction of step $\langle1\rangle8$ (REVIEW46 \S1 step 4); the node proves (4) for every zero-sum $D$ and uses feasibility only for the statement about word states. These readings are the transcriber's and do not strengthen the statement.
+\end{remark}

@@ -87,3 +87,12 @@ Left: 3 (Unresolved 1 to 3).
   transcriptions to one supplemental referee pass (`REVIEW_T6`).
 - Unresolved 3 (`ko-inner` (c), the clause "whenever the ordinary limit of (b) holds"): left; it is implied by
   the hypothesis of (c) and is marked as a Reading.
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| KO1 | `ko-inner` step ⟨1⟩9 sub-step 4 | CORRECT | nothing |
+| KO2 | `ko-bridge` (e) | CORRECT | nothing |

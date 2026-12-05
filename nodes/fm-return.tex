@@ -1,0 +1,105 @@
+\nodehead{fm-return}{Exact Abel return brackets and clock-rearranged escape bounds}{checked}{\nref{p-gap-measure}, \nref{p-pointwise}, \nref{tn-endpoints}, \nref{ft-enclosure}, \nref{z-finite-time}}
+\units{$J=1$ in the table and in the bounds; every rate $\lambda$ is a physical \emph{clock rate} (an inverse time), the corresponding resolvent height is $b=\lambda/2$; gaps $\omega$ and $L$ are in physical units, and $s=\lambda^2$}
+\provenance{REPORT47 \S6, steps $\langle1\rangle1$ to $\langle1\rangle6$, displays (7) to (10), table of \S6 and \S10 first bullet; summary item 4}{REVIEW47 \S4 steps $\langle1\rangle1$ to $\langle1\rangle6$; verdict row 4 ``CORRECT'': ``Exact return brackets and the three positivity obstructions reproduced. The clock rearrangement holds, and direct integration of the same certified envelope gives a sharper bound''; \S9 accepted statement 4 (``Checked, return and escape moments'')}{exact rational and integer arithmetic reproduced by the referee with an independent program (independent return moments, bordered determinant ratios in fractions) and an independent exact clock integration; see \texttt{reviews/fm-return.md}}
+\begin{statement}
+\emph{Setting.} The infinite square lattice, $H=-JA+\sigma\,\diag(v)$ with independent standard Gaussians, $\sigma/J=2309/1000$ (written $\sigma=2309/1000$ in $J=1$ units), launch $o$, $R=10$, $B=B_{10}$, $m=\abs B=441$. $P_{10}(t)=\E\norm{\one_{B^c}\ee^{-\ii tH}\delta_o}^2$. For a clock rate $\lambda>0$ the \emph{Abel return} is $\mathcal A^{\rm ret}(\lambda)=\lambda\int_0^\infty\ee^{-\lambda t}\,\E\abs{\langle o,\ee^{-\ii tH}o\rangle}^2\dd t$ and the \emph{Abel escape} is $\mathcal A_{10}(\lambda)=\lambda\int_0^\infty\ee^{-\lambda t}P_{10}(t)\dd t$. Let $L=H\otimes I-I\otimes H^{\mathsf T}$, fibrewise over the common Gaussian field, on the pair-field Hilbert space; $\Omega_o=\lvert oo,1\rangle$ (pair position $oo$, Gaussian vacuum $=$ the constant $1$); $\mu$ the law of $x=\omega^2$, $\omega$ distributed as the spectral law of $L$ in $\Omega_o$; $\mu_k=\int x^k\dd\mu=\norm{L^k\Omega_o}^2$ (so $\mu_0=1$); $s=\lambda^2$.
+
+\textbf{(a) The positive law.} $L$ is self-adjoint on the maximal domain of its diagonal multiplication part (real diagonal multiplication plus hopping of norm at most $8J$), $\Omega_o$ lies in the domain of every power of $L$, the spectral law of $L$ in $\Omega_o$ is a symmetric probability law whose cosine transform is the return probability $\E\abs{\langle o,\ee^{-\ii tH}o\rangle}^2$, $\mu$ is a probability measure on $[0,\infty)$, and
+\[
+ \mathcal A^{\rm ret}(\lambda)=\mathcal F(s)=\int\frac{s}{s+x}\,\dd\mu(x),\qquad s=\lambda^2. \tag{1}
+\]
+The atom of the gap law at zero equals the return plateau (\nref{p-gap-measure} (c), with the conversion from $\sigma$-units; the equality with the pointwise limit of the return is \nref{p-pointwise}); that atom is not needed to be strictly positive.
+
+\textbf{(b) Gauss and zero-Radau bracket.} For a positive measure $\nu$ on $[0,\infty)$ with moments $\nu_j$ and $n\ge1$ put $\mathfrak b_i=\nu_i$, $\mathsf N_{ij}=s\nu_{i+j}+\nu_{i+j+1}$ ($0\le i,j<n$) and $D_0=0$,
+\[
+ D_n(\nu)=\mathfrak b^{\mathsf T}\mathsf N^{-1}\mathfrak b=\max_{\deg\mathcal P<n}\int\bigl[2\mathcal P-(s+x)\mathcal P^2\bigr]\dd\nu\le\int\frac{\dd\nu}{s+x}. \tag{2}
+\]
+(On a Gram quotient use the inverse on the range.) If the moments $\mu_0,\dots,\mu_{\mathsf d_m}$ in the squared gap (degree $\mathsf d_m$, that is, gap moments through order $2\mathsf d_m$) are available, with $n=\lfloor(\mathsf d_m+1)/2\rfloor$, $l=\lfloor\mathsf d_m/2\rfloor$,
+\[
+ s\,D_n(\mu)\le\mathcal F(s)\le\mu_0-D_l(x\,\dd\mu). \tag{3}
+\]
+$D_n(\nu)$ is the value of the $n$-node Gauss rule; the upper rule is the zero-Radau rule: the Gauss weights of $x\,\dd\nu$ divided by their positive nodes, with the remaining mass at zero; its weight at zero is nonnegative and need not equal the true atom.
+
+\textbf{(c) The benchmark brackets (exact).} At $\sigma/J=2309/1000$ and the clock rates $\lambda/J=1,0.3,0.1$ the endpoints below are the outward roundings (down for lower, up for upper) to integers in millionths of the rational numbers (3), computed in exact rational arithmetic; the first column is the available degree $\mathsf d_m$ in the squared gap.
+\begin{center}\small\begin{tabular}{r|lll}
+$\mathsf d_m$ & $\lambda=1$ & $\lambda=0.3$ & $\lambda=0.1$\\\hline
+1 & [111111,1000000] & [11124,1000000] & [1248,1000000]\\
+3 & [179766,755075] & [19586,748056] & [2217,747419]\\
+5 & [228569,647158] & [26928,630233] & [3075,628664]\\
+7 & [264844,588173] & [33541,561675] & [3866,559168]\\
+9 & [292659,551665] & [39631,516539] & [4610,513153]\\
+11 & [314418,527046] & [45300,484216] & [5318,480014]\\
+13 & [331734,509421] & [50619,459676] & [5999,454714]\\
+14 & [331734,496239] & [50619,440237] & [5999,434563]
+\end{tabular}\end{center}
+In particular at gap order $28$ ($\mathsf d_m=14$; the lower rule uses order $26$, the upper order $28$) the Abel return lies in
+\[
+ [0.331734,\,0.496239],\qquad[0.050619,\,0.440237],\qquad[0.005999,\,0.434563]
+\]
+at the clock rates $J$, $0.3J$, $0.1J$ respectively. The first squared-gap moments are $\mu_1=8$ and $\mu_2=168+16(2309/1000)^2$ in $J=1$ units. The successive variational spaces give nesting of the brackets; no convergence rate is inferred.
+
+\textbf{(d) Stay in $B$ and escape.} Let $\mathsf d_B=\sum_{y\in B}\lvert yy,1\rangle$, $u_B=\mathsf d_B/\sqrt m$. The Abel escape is $\mathcal A_{10}(\lambda)=1-\mathcal F_{\rm stay}(s)$ with $\mathcal F_{\rm stay}=\mathcal F_+-\mathcal F_-$, where $\mathcal F_\pm$ are the Abel transforms (1) of the two positive spectral measures of $L$ in $u_B\pm\Omega_o$, each scaled by $\sqrt m/4$; their masses are $(\sqrt m+1)/2=11$ and $(\sqrt m-1)/2=10$. The stay law is a difference of two positive measures, of total variation at most $21$, and the escape law of total variation at most $22$. If $[\mathsf L_\pm,\mathsf U_\pm]$ are the brackets (3) for these unnormalized positive parts, then
+\[
+ \max(0,1-\mathsf U_++\mathsf L_-)\le\mathcal A_{10}(\lambda)\le\min(1,1-\mathsf L_++\mathsf U_-). \tag{4}
+\]
+
+\textbf{(e) Clock rearrangement.} If $a\in[0,1]$ and $\mathcal A_{10}(J)\le a$, then $0\le\mathcal A_{10}(\alpha J)\le a^\alpha$ for every $\alpha\in(0,1)$. With $a=0.002323478$, the bound of \nref{tn-endpoints} (b) at the clock rate $J$, one gets $\mathcal A_{10}(0.3J)\le0.162122$ (because $(162122/10^6)^{10}>a^3$); with the same input the three escape intervals at the clock rates $J$, $0.3J$, $0.1J$ have lower endpoint $0$ and upper endpoints $0.002323478$, $0.162122$, $0.515253234$ (the first and third from \nref{tn-endpoints} (b)).
+
+\textbf{(f) The envelope integral at rate $0.3J$.} Let $s_i,\mathsf U_i$ ($1\le i\le17$) be the horizons and upper endpoints of \nref{tn-endpoints} (a) (for $i\le3$ the entries of \nref{z-finite-time} (b) at $z_*=1,2,3$, for $4\le i\le17$ the fourteen entries of \nref{ft-enclosure} (a)), and $\mathsf U_{18}=.999944565749$ the all-time ceiling of \nref{z-finite-time} (b):
+\begin{center}{\footnotesize\begin{tabular}{rll@{\qquad}rll}
+$i$ & $s_i$ & $\mathsf U_i$ & $i$ & $s_i$ & $\mathsf U_i$\\\hline
+$1$ & $1$ & $2.28\cdot10^{-15}$ & $10$ & $4.85$ & $.019650379$\\
+$2$ & $2$ & $6.92711118\cdot10^{-9}$ & $11$ & $5$ & $.030186561$\\
+$3$ & $3$ & $.00002956604256144$ & $12$ & $5.5$ & $.102032213$\\
+$4$ & $4.25$ & $.002902765$ & $13$ & $6$ & $.244507900$\\
+$5$ & $4.44$ & $.005559749$ & $14$ & $6.5$ & $.419919402$\\
+$6$ & $4.5$ & $.006673598$ & $15$ & $7$ & $.538707043$\\
+$7$ & $4.6$ & $.009113702$ & $16$ & $8$ & $.715595742$\\
+$8$ & $4.629085$ & $.009999983$ & $17$ & $9$ & $.914480496$\\
+$9$ & $4.75$ & $.014569692$ & &&
+\end{tabular}}\end{center}
+(with $s_8=4.629085=925817/200000$). Then, with $\mathrm e^{-\alpha s_i}$ replaced by $1/\sum_{j=0}^{70}(\alpha s_i)^j/j!$ and the rational sum rounded up to the billionth,
+\[
+ \mathcal A_{10}(0.3J)\le\mathsf U_1+\sum_{i=1}^{17}(\mathsf U_{i+1}-\mathsf U_i)\,\mathrm e^{-0.3\,s_i}\le0.142633454 , \tag{5}
+\]
+with lower endpoint $0$. The same computation at $\alpha=1$ and $\alpha=0.1$ reproduces $0.002323478$ and $0.515253234$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): the positive law.
+\pf By fibre evolution $\ee^{-\ii tL}=\ee^{-\ii tH}\otimes\ee^{\ii tH^{\mathsf T}}$ fibrewise, so for the pair $\lvert oo\rangle$ the entry $\langle\Omega_o,\ee^{-\ii tL}\Omega_o\rangle=\E\bigl[\langle o,\ee^{-\ii tH}o\rangle\overline{\langle o,\ee^{-\ii tH}o\rangle}\bigr]$ ($H$ real symmetric), the return probability: the equal initial and final unit vector make it the Fourier transform of a positive probability law of $L$. On the common Gaussian field the pair diagonal of $L$ is real multiplication, self-adjoint on its maximal domain, and the hopping part is bounded by $8J$. The Gaussian vacuum is the constant $1$. Every finite power of $L$ on $\Omega_o$ is a finite sum of finitely supported pair states times Gaussian polynomials, so $\Omega_o$ lies in the domain of every power and $\mu_k=\norm{L^k\Omega_o}^2$ is a genuine spectral moment. Real symmetry makes the population observable even, so the gap law is symmetric; pushing forward by $x=\omega^2$ gives $\mu$. The elementary Laplace integral $\lambda\int_0^\infty\ee^{-\lambda t}\cos(\omega t)\dd t=\lambda^2/(\lambda^2+\omega^2)$ gives (1). The atom at zero of the law and the off-zero density are those of \nref{p-gap-measure} (c) (converted from $\sigma$-units to physical gap units); the identification of the plateau with the pointwise limit of the return follows also from \nref{p-pointwise}. A strictly positive infinite-volume atom is not used.
+\step{1}{2} Part (b): the bracket (2), (3).
+\step{2}{1} The value $D_n(\nu)$ and the inequality.
+\pf For $\deg\mathcal P<n$, completing the square, $2\mathcal P-(s+x)\mathcal P^2=1/(s+x)-(s+x)\bigl(\mathcal P-1/(s+x)\bigr)^2\le1/(s+x)$, so the integral is at most $\int(s+x)^{-1}\dd\nu$. Maximizing over the coefficients of $\mathcal P$ (a quadratic form with matrix $\mathsf N$ and linear term $\mathfrak b$) gives $\mathfrak b^{\mathsf T}\mathsf N^{-1}\mathfrak b$; on a singular finite support use the Gram quotient. The maximizing functional is a polynomial of degree at most $2n-1$ in $x$ times $1$, so it is integrated exactly by the $n$-node Gauss rule of $\nu$; interpolating $1/(s+x)$ on the nodes attains the Gauss value, which shows that $D_n$ is the Gauss value. $D_0=0$.
+\step{2}{2} The lower bound.
+\pf $\mathcal F(s)=\int s/(s+x)\dd\mu\ge sD_n(\mu)$ with $n=\lfloor(\mathsf d_m+1)/2\rfloor$ requires the moments $\mu_0,\dots,\mu_{2n-1}$.
+\step{2}{3} The upper bound.
+\pf $s/(s+x)=1-x/(s+x)$, so $\mathcal F(s)=\mu_0-\int x/(s+x)\dd\mu\le\mu_0-D_l(x\,\dd\mu)$, $l=\lfloor\mathsf d_m/2\rfloor$, by (2) applied to the positive measure $x\,\dd\mu$, whose moments $\mu_{j+1}$ are needed through $j=2l-1$. For the upper rule, divide the Gauss weights of $x\,\dd\mu$ by their positive nodes and add the remaining mass at zero. Exactness for polynomials through degree $2l$ follows by subtracting the constant and dividing by $x$. The weight at zero is nonnegative: integrate the square of the polynomial of degree $l$ that equals $1$ at zero and vanishes at the other nodes (the nonnegative weight in the case of an exact finite support). This proves zero-Radau without assuming that its zero weight equals the true atom.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} The exact moments $\mu_k$.
+\pf Use the unnormalized probabilists' Hermite polynomials $\mathrm{He}_\beta$ (multi-index $\beta$ over the sites of the field), with squared norm $\prod_y\beta_y!$ and multiplication $v\,\mathrm{He}_j=\mathrm{He}_{j+1}+j\,\mathrm{He}_{j-1}$ (from the generating function $\exp(vt-t^2/2)$ and its Gaussian covariance $\ee^{tu}$). Propagate $\Omega_o$ under the integer operator $1000L/J$: each of the four hops of the first head contributes $-1000$ and each of the four hops of the second head $+1000$, and at distinct heads the field difference $2309(v_x-v_y)$ acts by the recurrence. Summing the squared integer coefficients with the Hermite norm and dividing by $1000^{2k}$ gives $\mu_k$ in $J=1$ units. Only sites within $k$ steps occur. To reduce the size group the basis labels by the eight square symmetries and the interchange of the two heads: a transformed coefficient differs by $(-1)^k$ under interchange (swapping sends $L\to-L$); store the coefficient at the lexicographically chosen representative times the orbit size; apply all outgoing transitions at a representative and map each target back with its sign at degree $k+1$; a target fixed by a symmetry of negative character has zero coefficient and is omitted; for the norm divide the squared stored total by the orbit size $16/\abs{\mathrm{Stab}}$ before multiplying by the Hermite weight. All totals use arbitrary-precision integers. At depth $14$ the map held $14{,}744{,}011$ keys including cancellations. The first ten moments of the squared gap agree between the grouped and ungrouped programs, and $\mu_1=8$, $\mu_2=168+16(2309/1000)^2$ agree with the unrestricted Hermite recursion, the orbit recursion and the low-order lattice check.
+\step{1}{4} The table.
+\pf Solve (2) in rational arithmetic (Gauss values by bordered determinant ratios in fractions) for the three values of $s=\lambda^2$ and each degree, apply (3), and round the lower endpoints down and the upper endpoints up to millionths. At $\mathsf d_m=1$ the one-node Gauss rule gives $s/(s+8)$, the first lower entry. The final rational endpoints of the independent referee program agree exactly with the replay before rounding.
+\step{1}{5} Part (d): stay and polarization.
+\pf Since $\langle\Omega_o,\mathsf d_B\rangle=1$ ($o\in B$), the real stay entry is $\sqrt m\,\Re\langle u_B,\ee^{-\ii tL}\Omega_o\rangle$, equal to the real cosine entry by evenness for a real Hamiltonian. Polarization gives the difference of the spectral measures of $L$ in $u_B+\Omega_o$ and in $u_B-\Omega_o$, scaled by $\sqrt m/4$; their masses are $\sqrt m(2\pm2/\sqrt m)/4=(\sqrt m\pm1)/2$, that is $11$ and $10$ for $m=441$. So the stay law has total variation at most $\sqrt m=21$ and, adding the unit atom at zero ($\delta_0$) of the constant $1$, the escape law at most $1+\sqrt m=22$. Every polarized moment is a norm of a polynomial in $L$ applied to a finite vector, accessible by step $\langle1\rangle3$ (for the cross form and the norm form on $\mathsf d_B$ the pairs at displacement $x$ occur with the multiplicity $(21-\abs{x_1})_+(21-\abs{x_2})_+$ by translation invariance, and the cross form with $\Omega_o$ is $\sum_{r\in B}c_k(r)$ for $c_k(r)=\langle rr,1\vert L^{2k}\vert oo,1\rangle$). Since $\mathcal A_{10}=1-\mathcal F_++\mathcal F_-$ and $\mathcal F_\pm\in[\mathsf L_\pm,\mathsf U_\pm]$, (4) follows. The argument for (3) uses positivity of the input law and does not apply to the signed escape directly.
+\step{1}{6} Part (e): the clock rearrangement.
+\pf Put $\mathsf u=\ee^{-Jt}$ and $\mathsf p(\mathsf u)=P_{10}(-\log\mathsf u/J)\in[0,1]$. Then $\int_0^1\mathsf p\,\dd\mathsf u=\mathcal A_{10}(J)\le a$ and for $0<\alpha<1$, $\mathcal A_{10}(\alpha J)=\int_0^1\alpha\mathsf u^{\alpha-1}\mathsf p(\mathsf u)\dd\mathsf u$. The weight $\alpha\mathsf u^{\alpha-1}$ is decreasing; subtract $\one_{[0,a]}$. For $a>0$, with $w_\alpha(\mathsf u)=\alpha\mathsf u^{\alpha-1}$, $\int w_\alpha(\mathsf p-\one_{[0,a]})=\int(w_\alpha-w_\alpha(a))(\mathsf p-\one_{[0,a]})+w_\alpha(a)\bigl(\int\mathsf p-a\bigr)$; in the first integral both factors have opposite signs ($\mathsf u<a$: $w_\alpha-w_\alpha(a)\ge0$, $\mathsf p-1\le0$; $\mathsf u>a$: $w_\alpha-w_\alpha(a)\le0$, $\mathsf p\ge0$), and the second term is at most $0$; hence $\mathcal A_{10}(\alpha J)\le\int w_\alpha\one_{[0,a]}=a^\alpha$. The case $a=0$ follows directly. Taking $a=0.002323478$, $a^{0.3}\le0.162122$ is equivalent to $(162122/10^6)^{10}>a^3$, which is an exact rational comparison (true).
+\step{1}{7} Part (f): the envelope integral.
+\pf By \nref{tn-endpoints} (a) with $\eta=0.3J$ (clock rate), $\mathcal A_{10}(\eta)\le\mathsf U_1+\sum_{i=1}^{17}(\mathsf U_{i+1}-\mathsf U_i)\mathrm e^{-\eta s_i/J}$ for the entries of the table (all increments are positive), where $P_{10}(t)\le\mathsf U_i$ for $J\abs t\le s_i$ (\nref{z-finite-time} (b), \nref{ft-enclosure} (a)) and $P_{10}\le\mathsf U_{18}$ for all times. Replace each exponential by $1/\sum_{j=0}^{70}(\alpha s_i)^j/j!$, an upper bound by positivity of the omitted Taylor terms, sum the resulting rationals exactly and round up to the billionth. The same computation at $\alpha=1,0.1$ gives $0.002323478$, $0.515253234$ of \nref{tn-endpoints} (b); at $\alpha=0.3$ it gives $0.142633454$. The lower endpoint $0$ is valid.
+\step{1}{8} The three escape intervals of (e).
+\pf By steps $\langle1\rangle6$ and $\langle1\rangle7$, together with \nref{tn-endpoints} (b) for the endpoints at $J$ and $0.1J$; the lower endpoint $0$ is valid at every rate since $P_{10}\ge0$.
+\qedstep{1}
+\pf (a) is step $\langle1\rangle1$, (b) step $\langle1\rangle2$, (c) steps $\langle1\rangle3$ and $\langle1\rangle4$, (d) step $\langle1\rangle5$, (e) steps $\langle1\rangle6$ and $\langle1\rangle8$, (f) step $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+\emph{Repair.} None required. The sharper bound $\mathcal A_{10}(0.3J)\le0.142633454$ in (f) is \emph{the referee's}, not the report's: REPORT47 \S6 step $\langle1\rangle6$ gives $\mathcal A_{10}(0.3J)\le0.162122$ by the clock rearrangement (e); REVIEW47 \S4 step $\langle1\rangle6$ observes that the same certified step envelope of \nref{tn-endpoints} (a), integrated directly at the rate $0.3J$, gives $0.142633454$ (script \texttt{review47\_scratch/clock\_envelope.py}). The inputs are those of (f): the three short-time ceilings $2.28\cdot10^{-15}$, $6.92711118\cdot10^{-9}$, $.00002956604256144$ at $s=1,2,3$ and the all-time ceiling $.999944565749$ of \nref{z-finite-time} (b), and the fourteen increasing horizons and upward bounds of \nref{ft-enclosure} (a); the exponentials are bounded above by $1/\sum_{j\le70}$ (positivity) and the rational sum rounded up to the billionth.
+\end{remark}
+\begin{remark}
+\emph{Not refereed.} (i) The report's sentence that, by discarding all other stay sites, the escape is at most $1-s\,D_n(\mu_{\rm return})$, whose values at the last order are $0.668266$, $0.949381$, $0.994001$ at the three rates, is not listed by the referee; it is weaker than (e). (ii) The report's statement that the unrounded gaps at degree $14$ are below $0.165$, $0.390$, $0.429$ follows from the table. (iii) The report's statement of ``Precisely, $\mathcal F(s)/s$ is Stieltjes in $s$, and $\mathcal F$ itself is a positive Stieltjes mixture in $1/s$'' is not used. (iv) The report's closing remarks of step $\langle1\rangle5$ (REVIEW43 statement 8 gives sharper upper bounds $0.002323478$ and $0.515253234$; the obstructions of \texttt{ft-positivity} exclude a direct positive cosine or positive $1-\cos$ law for the escape; positivity of the state at each time does not restore either representation) are comparisons.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact: the table of (c) at degree $14$ was reproduced by the referee's independent program (different site packing, divided Hermite basis $\mathrm{He}_\beta/\beta!$ with squared norm $1/\beta!$, maximal rather than minimal orbit representative, signed orbit weights, exact division by the target orbit size) and exact rational bordered-determinant solves, with all rational endpoints equal to the replay before rounding; the earlier rows, $\mu_1=8$, $\mu_2=168+16(2309/1000)^2$ were reproduced by the replay. Exact: the clock bounds $0.002323478$, $0.515253234$, $0.142633454$, and the comparison $(162122/10^6)^{10}>a^3$ ($a=0.002323478$; the transcriber checked also that $(162121/10^6)^{10}<a^3$, so $0.162122$ is the smallest six-digit bound of this form). Not recomputed by the referee: the raw polarized enclosures of the signed escape (the referee ``reproduces the reported broad polarized intervals'': $[-3.104,3.302]$, $[-6.744,7.560]$, $[-7.405,8.381]$ at the three rates, all of which contain $[0,1]$, so (4) gives only the trivial bracket $[0,1]$ at this order), and the first ten grouped/ungrouped moments, which are the author's.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The brackets (c) concern the \emph{return}, on the infinite lattice at the one benchmark; they narrow slowly at small widths and no rate is inferred. The escape bounds of (e) and (f) are at most $0.002323478$, $0.162122$ (and $0.142633454$), $0.515253234$; at the clock rate $0.1J$ the escape bound remains weak. The escape is not a positive law (\texttt{ft-positivity}); (4) uses a difference of two positive laws and gives only trivial brackets at the available order. All numbers are in $J=1$ units with $\lambda$ a clock rate; read as resolvent heights they would be at twice the rate (see \nref{tn-endpoints} (c)). \emph{Comparisons, not used:} \texttt{fm-positivity} for the factored escape, \texttt{tn-time}, REPORT38.
+\end{remark}

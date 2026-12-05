@@ -1,0 +1,48 @@
+\nodehead{tn-cut}{Boundary data across a cut: the Schur formula and transfer identifications}{accepted}{\nref{u-transfer}, \nref{ch-local}, \nref{q-rate}, dictionary}
+\units{physical units, except that the real-energy recursion of part (c) is in disorder units ($\sigma$-units, $h=J/\sigma$); $b$ is the resolvent height, $\eta=2b$ the physical rate of the corresponding exponential clock (this $\eta$ is not the dictionary's width, which equals $b/\sigma$)}
+\provenance{REPORT43 \S5 steps $\langle1\rangle1$ to $\langle1\rangle3$ (``Schur identity and chain transfer''), display (17); summary item 5}{REVIEW43 \S5 first paragraph and verdict row 5, ``\textbf{CORRECT}'' (``Two boundary matrices and two vectors give the cross-cut marked entry. The symplectic group dimension gives no complexity lower bound''); accepted statement 5}{none; the Schur identity is a direct algebraic computation and no number is computed}
+\begin{statement}
+\emph{Setting.} A finite rectangle of $\Z^2$ with open boundary and $H=-JA+\sigma\diag(v)$, $J,\sigma>0$, independent standard Gaussian $v$; $G(z)=(H-z)^{-1}$ for $z=E+\ii b$ in the upper half-plane. The rectangle is cut across $W$ matching links into a left part containing $o$ and a right part containing $x$ (opposite-side marks). Let $G_L$, $G_R$ be the two insulated resolvents (the cut links removed), $\Xi_L$, $\Xi_R$ the coordinate restrictions to the facing sites (each maps to $\C^W$, identifying the facing sites), $g_L=\Xi_LG_L\Xi_L^*$, $g_R=\Xi_RG_R\Xi_R^*$ their boundary compressions, and
+\[
+ \beta_L=\Xi_LG_Lo,\qquad a_R=\Xi_RG_Rx .
+\]
+
+\textbf{(a) The cross-cut marked entry.} At every $z$ with $\Im z=b>0$,
+\begin{equation*}
+ G_{xo}=J\,a_R^{\,t}\,\bigl(I-J^2g_Lg_R\bigr)^{-1}\beta_L . \tag{1}
+\end{equation*}
+The data across the cut are the two boundary matrices $g_L,g_R$ and the two marked vectors $\beta_L,a_R$. For a general cut insert the actual rectangular hopping map at both occurrences.
+
+\textbf{(b) Two energies.} For the product of two resolvents at different energies the pair of boundary data must have its \emph{joint} law on each half; the two halves, having independent disorder, may be drawn independently of each other.
+
+\textbf{(c) The chain.} On adding a site to a chain the new last diagonal entry is $g_{\mathrm{new}}=(\sigma v-z-J^2g_{\mathrm{old}})^{-1}$ and the propagated marked entry acquires the factor $Jg_{\mathrm{new}}$. At a real energy $E$ in disorder units the eigenfunction recursion is $(u_{j+1},u_j)=((v_j-E)u_j/h-u_{j-1},u_j)$, which gives the projective ratio recursion $x_{j+1}=(v_j-E)/h-1/x_j$ for $x_j=u_j/u_{j-1}$, with transition density $h\rho(E+h/x_j+hx_{j+1})$. The reciprocal change of variable coupled to the half-density weight $1/\abs x$ gives the interior factors of \nref{u-transfer} (d, f); that node gives the endpoint terms and the additional normalisation weight $W$ for squared marks. In angle and log-length coordinates each matrix sends the angle to its projective image and adds $\log\norm{\mathsf Ae_\theta}$ to the length coordinate; the cylinder-walk definition of \nref{ch-local} uses the tilted and Doob-transformed angular kernel and its killing factors. These marked transfers originate from the same recurrence. Even at width one, the unweighted law of one complex diagonal entry alone does not propagate arbitrary marks.
+
+\textbf{(d) The strip.} On a strip the Riccati step replaces the scalar denominator by the new row Hamiltonian minus $(zI+J^2g_{\mathrm{old}})$ and then takes a matrix inverse. At $b>0$ the boundary matrix is complex symmetric with positive imaginary part (by $\Im G=bG^*G$); its ambient real dimension is $W(W+1)$. The real symplectic transfer group of dimension $W(2W+1)$ of \nref{q-rate} (a) is that of a \emph{different object}, a full real-energy transfer matrix acting on real quotient flags; a single random row depends on only $W$ Gaussian inputs. The boundary vectors of (1) are also needed, including on the chain when the marks are in the interior. Direct gridding of many independent matrix coordinates can be expensive, but the group dimension gives neither full support of this positive-height law nor an exponential lower bound on algorithms: none of these dimensions implies a computational lower bound.
+\end{statement}
+\begin{proof}
+\step{1}{1} The forced solution satisfies $u_L=G_L(o+J\Xi_L^*\Xi_Ru_R)$ and $u_R=JG_R\Xi_R^*\Xi_Lu_L$.
+\pf Let $u=G(z)o=(H-z)^{-1}o$. The hopping across the cut has the matrix $-J$ on the matching links, so on the left part $(H_L-z)u_L-J\Xi_L^*\Xi_Ru_R=o$ and on the right part $(H_R-z)u_R-J\Xi_R^*\Xi_Lu_L=0$ (no source on the right); solving with $G_L$, $G_R$ gives the two equations.
+\step{1}{2} Elimination of the right component.
+\pf Put $w=\Xi_Lu_L$. Then $\Xi_Ru_R=Jg_Rw$, and $w=\Xi_LG_Lo+J\Xi_LG_L\Xi_L^*\Xi_Ru_R=\beta_L+J^2g_Lg_Rw$, so $(I-J^2g_Lg_R)w=\beta_L$.
+\step{1}{3} Invertibility.
+\pf A nonzero vector in the kernel of $I-J^2g_Lg_R$ would reconstruct a nonzero homogeneous solution of $(H-z)u=0$; this is impossible in the upper half-plane, since $H$ is self-adjoint. Hence $w=(I-J^2g_Lg_R)^{-1}\beta_L$.
+\step{1}{4} Formula (1).
+\pf The marked component is $G_{xo}=u_R(x)=J\,x^tG_R\Xi_R^*w=J\,(\Xi_RG_Rx)^tw$, using the transpose and the complex symmetry of $G_R$ ($H_R$ is real symmetric). With step $\langle1\rangle3$ this is (1). For a general cut the same derivation with the actual rectangular hopping map in place of $J\Xi^*\Xi$ at both occurrences gives the corresponding formula.
+\step{1}{5} Part (b).
+\pf The product of two resolvents at different energies is a function of the same disorder; across the cut it depends on the pair of boundary data at both energies, each half's data being a function of that half's disorder only. The joint law of the pair of data on each half is therefore needed, and the independent halves can be drawn independently.
+\step{1}{6} Chain recursion.
+\pf Eliminating the old block gives $g_{\mathrm{new}}=(\sigma v-z-J^2g_{\mathrm{old}})^{-1}$, and the marked entry propagated to the new site acquires the factor $Jg_{\mathrm{new}}$. At real energy in disorder units the eigenfunction equation $(v_j-E)u_j-h(u_{j+1}+u_{j-1})=0$ gives $u_{j+1}=(v_j-E)u_j/h-u_{j-1}$, hence the ratio recursion $x_{j+1}=(v_j-E)/h-1/x_j$. The slope map $y=(v-E)/h-1/x$ has the density $h\rho(E+h/x+hy)$ of $y$ given $x$. The extra half-density $1/\abs x$ in \nref{u-transfer} (d, f) comes from the factorisation $\mathcal I\mathcal R_E\mathcal C$ of that node, with the endpoint factors and $W$ for squared marks as in that node; \nref{ch-local} uses the angular tilt, the Doob transform, the log-length increment and the soft killing of its real-energy cylinder.
+\step{1}{7} The strip.
+\pf The Riccati step $g_{\mathrm{new}}=(H_{\mathrm{row}}-(zI+J^2g_{\mathrm{old}}))^{-1}$ is a matrix inverse. At $b>0$ the cavity matrix is complex symmetric with positive imaginary part by $\Im G=bG^*G$, so its ambient real dimension is that of the complex symmetric $W\times W$ matrices, $W(W+1)$. The real symplectic Lie algebra has one unrestricted $W\times W$ block and two symmetric blocks, hence dimension $W(2W+1)$; the transfer of \nref{q-rate} (a) acts on real quotient flags of this group and is a different object. None of these dimensions implies a computational lower bound.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (a), step $\langle1\rangle5$ gives (b), step $\langle1\rangle6$ gives (c), step $\langle1\rangle7$ gives (d).
+\end{proof}
+\begin{remark}
+\emph{Scope.} Only the Schur identity (a) is proved in this node from first principles; the identifications in (c) and (d) of the interior factors, tilted kernels and the group dimension are attributed to the nodes named (\nref{u-transfer} (d, f), \nref{ch-local}, \nref{q-rate} (a)) and are not re-derived (REVIEW43 statement 5: ``The Schur identity is direct''). No complexity lower bound follows from any dimension quoted; and nothing about the Schmidt spectrum along a row of the graded integral is claimed (see \nref{tn-schmidt}).
+\end{remark}
+\begin{remark}
+\emph{Supplied in transcription.} Step $\langle1\rangle1$ (the sign of the hopping terms and the written form of the two equations with $\Xi_L^*\Xi_R$) and step $\langle1\rangle2$ (the computation of $w$) write out the report's sentence ``Substitution gives (17), using transpose from complex symmetry''; step $\langle1\rangle5$ is the report's sentence on the joint law with the reason (independent disorder on the two halves) stated. In (c) the phrase ``$\mathcal I\mathcal R_E\mathcal C$'' is the referee's, quoted without definition from \nref{u-transfer}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's $P_L$, $P_R^\partial$, $b_L$ are $\Xi_L$, $\Xi_R$, $\beta_L$ here. (ii) $g_i$ is read as the compression $\Xi_iG_i\Xi_i^*$ ($i=L,R$) of the insulated resolvent to the facing sites. (iii) ``Opposite-side marks'' is read as $o$ on the left of the cut and $x$ on the right. (iv) The report's phrase ``the new row Hamiltonian minus $zI+J^2g_{\mathrm{old}}$'' is read as minus the sum $zI+J^2g_{\mathrm{old}}$, as in the scalar formula of (c). None of these readings strengthens the statement.
+\end{remark}

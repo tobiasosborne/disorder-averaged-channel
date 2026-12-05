@@ -1,0 +1,58 @@
+\nodehead{sp-gaussian}{Rigorous excess of the bare Gaussian value at the benchmark width}{checked}{\nref{z-finite-time}, \nref{ft-enclosure}, dictionary}
+\units{$J$-units on the infinite square lattice: $\sigma/J=2309/1000$, clock rate $\eta=J$ (resolvent height $\eta/2=J/2$), $u=Jt$}
+\provenance{REPORT45 \S4.1 (steps $\langle1\rangle1$, $\langle1\rangle2$), summary item 5 (the proved part)}{REVIEW45 \S5 (steps $\langle1\rangle1$ to $\langle1\rangle3$), verdict row 5 ``CORRECT for the enclosure. NUMERICS for the finite-patch estimates'' (``The infinite-lattice discrepancy is rigorously $>0.00051439$, and the independent check gives $>0.00051440$.''); accepted statement 5 (\S9)}{exact integer and rational arithmetic: the referee's independent integer Taylor integration of the clean value (\texttt{exact\_checks.py}, rational arithmetic) and the exact rational evaluation of the upper bound from the endpoints of \nref{z-finite-time} (b) and \nref{ft-enclosure} (a); no sampling; see the remark \emph{Check}}
+\begin{statement}
+Work on the infinite square lattice $\Z^2$ with $H=-JA+\sigma\diag(v)$, $v_x$ independent standard Gaussians, launch $o$, $R=10$ (so $d=R+1=11$), $\sigma/J=2309/1000$. Let $P_{10}(t)=\E\norm{\mathbf 1_{B_{10}^c}\ee^{-\ii tH}\delta_o}^2$ and, for the physical Abel clock rate $\eta=J$ (the resolvent height is $\eta/2$), $A_{10}(J)=\eta\int_0^\infty\ee^{-\eta t}P_{10}(t)\,\dd t=\int_0^\infty\ee^{-u}P_{10}(u/J)\,\dd u$. Let $A^{(0)}_{10}(J)$ be the same quantity for $\sigma=0$ (the clean value, which is the bare quadratic approximation of the marked integral, \texttt{sp-stationary} (c)). In $J$-units the clean escape at time $t$ is
+\begin{equation}
+ P^{(0)}_{10}(t)=1-\Bigl[\mathcal B_0(2t)^2+2\sum_{j=1}^{10}\mathcal B_j(2t)^2\Bigr]^2 , \tag{1}
+\end{equation}
+with $\mathcal B_j$ the Bessel function of the first kind. Then
+\begin{equation}
+ \begin{aligned}
+ 0.00283788560720&<A^{(0)}_{10}(J)<0.00283788766836,\\
+ A_{10}(J)&<0.00232348403167,
+ \end{aligned} \tag{2}
+\end{equation}
+and therefore
+\[
+ A^{(0)}_{10}(J)-A_{10}(J)>0.00051440 ,
+\]
+a fortiori $>0.00051439$. The inputs for the upper bound on $A_{10}(J)$ are the upper endpoints of \nref{z-finite-time} (b) at $Jt=1,2,3$ and the fourteen upper endpoints of \nref{ft-enclosure} (a) at the horizons $4.25,4.44,4.5,4.6,4.629085,4.75,4.85,5,5.5,6,6.5,7,8,9$, together with the trivial bound one beyond $9$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The clean escape is (1).
+\pf On the infinite clean lattice the Fourier symbol separates in the two coordinates. In $J$-units the one-dimensional amplitude at $j$ is $\ii^j\mathcal B_j(2t)$, by expanding $\ee^{\ii t(\ee^{\ii k}+\ee^{-\ii k})}$ in its Fourier series $\ee^{2\ii t\cos k}=\sum_j\ii^j\mathcal B_j(2t)\ee^{\ii jk}$. The one-coordinate retention in $\{\abs{x_i}\le10\}$ is $\mathcal B_0(2t)^2+2\sum_{j=1}^{10}\mathcal B_j(2t)^2$, and the square retention is its square. The bare Gaussian calculation is exactly the clean result by \texttt{sp-stationary} (c) (REVIEW45 \S5 step $\langle1\rangle1$); this identification is a comparison and is not used in the proof of (1) or (2).
+\step{1}{2} The enclosure of $A^{(0)}_{10}(J)$ in (2).
+\step{2}{1} The method: Taylor integration of $\ee^{-t}P^{(0)}_{10}(t)$ on $[0,20]$ to degree $640$, in rational arithmetic, with an error and a tail bound.
+\pf At rate $1$ integrate $\ee^{-t}P^{(0)}_{10}(t)$ on $[0,20]$ by its Taylor polynomial through degree $640$. In the coefficient convention $a_nt^n/n!$ the Bessel coefficients are $(-1)^{(n-j)/2}\binom{n}{(n-j)/2}$ for $n\ge j$ of the matching parity and zero otherwise; products are binomial convolutions. Each real-time derivative of order $k$ of the probability has bound $8^k$, by $k$ commutators with $\norm{H_0/J}\le4$ and a projection of norm one (the order $k=0$ is the trivial probability bound). The derivative of order $k$ of the weighted integrand is therefore bounded by $9^k$ for $t\ge0$, by the binomial rule. Taylor's theorem bounds the integrated error by $20(180)^{641}/641!$. The omitted positive tail $\int_{20}^\infty$ is at most $\ee^{-20}$; the script uses $\ee^{-20}\le[\sum_{j=0}^{99}20^j/j!]^{-1}$. The report's rational computation gives $0.00283788<A^{(0)}_{10}(J)<0.00283790$.
+\step{2}{2} The sharper enclosure of (2).
+\pf The referee recomputed with the single-coordinate characteristic function $\mathcal B_0(4u\sin(\theta/2))$, since the momentum integral for that function averages $\exp[2\ii u(\cos(k+\theta)-\cos k)]$. The $u^{2k}$ term is $(-1)^k(2-\ee^{\ii\theta}-\ee^{-\ii\theta})^k/(k!)^2$; the $j$-th Fourier coefficient of the last power is $(-1)^j\binom{2k}{k+j}$, by the binomial theorem applied to $(1-\ee^{\ii\theta})^k(1-\ee^{-\ii\theta})^k$. Summing over $\abs j>10$ gives the axial exterior coefficient $p$; one squares the axial retention, or uses $2p-p^2$ for the axial exterior. This is an independent integer coefficient calculation. With rational Taylor integration and error bounds it gives $0.00283788560720<A^{(0)}_{10}(J)<0.00283788766836$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} The upper bound $A_{10}(J)<0.00232348403167$.
+\step{2}{1} A step majorant.
+\pf Let $T_1<\dots<T_{17}$ be the horizons $1,2,3$ and the fourteen horizons of the statement, $U_i$ the corresponding upper endpoints, namely $U_1=2.28\cdot10^{-15}$, $U_2=6.92711118\cdot10^{-9}$, $U_3=0.00002956604256144$ (\nref{z-finite-time} (b)) and $U_4,\dots,U_{17}$ the fourteen entries of \nref{ft-enclosure} (a), all at $\sigma/J=2.309$; put $U_{18}=1$. For $u=Jt$ the endpoints hold on the entire indicated initial time intervals $0\le u\le T_i$ (as required for a step majorant), and $P_{10}\le1$ beyond $T_{17}=9$. With the clock measure $\ee^{-u}\dd u$ (since $\eta=J$) this gives, by summation by parts for increasing $U_i$,
+\[
+ A_{10}(J)\le U_1+\sum_{i=1}^{17}(U_{i+1}-U_i)\ee^{-T_i}.
+\]
+\step{2}{2} Replace each exponential by its truncated series.
+\pf Since the increments $U_{i+1}-U_i$ are positive and $\ee^{T}\ge\sum_{j=0}^{70}T^j/j!$, the right side is at most $U_1+\sum_{i=1}^{17}(U_{i+1}-U_i)\big/\sum_{j=0}^{70}T_i^j/j!$. Evaluated in exact rational arithmetic this is $<0.00232348403167$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$. Only \nref{z-finite-time} (b) and \nref{ft-enclosure} (a) enter the upper enclosure.
+\step{1}{4} The excess.
+\pf Subtracting the upper bound of step $\langle1\rangle3$ from the lower end of the enclosure of step $\langle1\rangle2$: $0.00283788560720-0.00232348403167=0.00051440157553>0.00051440$, hence also $>0.00051439$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is about the infinite lattice at the one benchmark ratio $\sigma/J=2309/1000$ and the one clock rate $\eta=J$ (resolvent height $J/2$; the referee: ``The rate-height conversion is the one in \S3.1, so at rate $J$ the clean spectral pair has height $J/2$''). It is a sampling-free error certificate of the bare Gaussian model at this width, stronger at this benchmark and width than the diagonal-observable bound of \nref{sp-escape}: the certificate shows that the bare Gaussian value $A^{(0)}_{10}(J)$ exceeds the true value by more than $0.00051440$. It says nothing about the two narrower widths $\eta/J=0.1,0.01$. It establishes an actual lattice error of the Gaussian approximation even though the stronger sampled discrepancy on a patch (\nref{sp-numerics}) pertains to a patch.
+\end{remark}
+\begin{remark}
+\emph{Check.} What was reproduced, and by whom (REVIEW45 \S5 and \S8): the referee's independent checks are in \texttt{exact\_checks.py}, run as \texttt{python3 -B exact\_checks.py} from \texttt{theory/large\_t/review45\_scratch} (\S8: ``The independent clean coefficient and benchmark upper endpoint calculations are in exact\_checks.py''); the referee used the single-coordinate characteristic function of step $\langle2\rangle2$ above in place of the report's convolution of Bessel coefficients, and ``The exact table used is in exact\_checks.py'' for the upper endpoints. The clean integral and the upper endpoint sum are inequalities proved in exact rational arithmetic, not floating-point values. The identity (1) and the bounds $8^k$, $9^k$ on derivatives are proved by hand in steps $\langle1\rangle1$, $\langle2\rangle1$ of the node. The report's own check gave the coarser enclosure $0.00283788<A^{(0)}_{10}(J)<0.00283790$ and $A_{10}(J)<0.00232349$ (REPORT45 \S4.1), whence the excess $>0.00051439$ advertised; the referee's independent evaluation gives $>0.00051440$.
+\end{remark}
+\begin{remark}
+\emph{Not used.} REPORT45 \S4.1 step $\langle1\rangle2$ mentions that the concurrent REPORT43 \S8 integrates the finite-time upper endpoints and gives $A_{10}(J)\le0.002323478$; the referee: ``The concurrently written REPORT43 item 8 has no status as a proved input'' (REVIEW45 \S5 step $\langle1\rangle3$). No result of REPORT43 enters this node.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) ``Rate $1$'' (REPORT45 \S4.1) is $\eta=J=1$ in $J$-units. (ii) The report writes the Bessel functions as $J_j$; the node writes $\mathcal B_j$ because $J$ is the hopping. (iii) The subscript $18$ of $U_{18}=1$ and the labelling $T_1,\dots,T_{17}$ are the referee's (``for increasing $U_i$ and final $U_{18}=1$''). (iv) The enclosure in (2) for the clean value is the referee's; the report's enclosure is the coarser one in step $\langle2\rangle1$.
+\end{remark}

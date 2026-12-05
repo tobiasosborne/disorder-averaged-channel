@@ -110,3 +110,79 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
   positive Laplace and Stieltjes representations in squared time excluded after removing the leading zero;
   a positive column-conditioning recursion (0.00985 through 3.734); width 0.01 at six remains open.
   Referee: sol (06becce9). The author of REPORT47 was told of items 7 and 8.
+- 2026-12-05. REPORT47 landed (astra): the fast-multipole analogue. The tree merge is an identity with an
+  error-propagation bound (proved). Tested on a 16^2 patch (R = 1; sampled): plain sampling beat all three
+  recombination rules in all 27 comparisons. The raw reflection series has no uniform rate; moment spaces of
+  10^70 to 10^228 dimensions; Gauss and Gauss–Radau bounds for the Abel return from exact moments are wide at
+  small rates; the ladder of widths works forward and its inversion to instantaneous values is unstable. No
+  new benchmark horizon. Referee: sol (92cabb97).
+- 2026-12-05. Transcriptions mm (8 nodes), tn (11), sp (12) landed; dag check 415 nodes, 0 errors. Sonnet
+  audits mm, tn, sp launched; each tabulates the passages supplied in transcription. NODEMAP rows mm-forgetting,
+  mm-cutoffs, tn-grid corrected (item numbers). Dictionary: entry "Abel average of the escape at a clock rate"
+  added, with the warning that the nodes tn, sp, mm write eta for the clock rate and b for the height
+  (eta = 2b).
+- 2026-12-05. Supplemental referee pass T6 (brief REFEREE_T6.md; one pass, no second round). Part a (astra,
+  ce60ed80): the passages supplied in transcription for js, ko, qm, ts, zb, cx. Part b (tn, sp, mm) follows
+  their audits.
+- 2026-12-05. paper/campaign4.tex drafted (the section "The fourth campaign"); not yet input by paper.tex, and
+  no ledger part yet.
+- 2026-12-05. BRIEF48 launched (sol, 98ec4b2a): a tensor-train evolution of the dilated state in time with an
+  a posteriori residual error, proposed in REPORT43 and REPORT46 and not yet run. In the time domain the
+  dilation is unitary, so truncation errors add without amplification; the question is whether the bond
+  grows more slowly in time than the orbit basis of the certified curve. The sketch T1 to T4 in the brief is
+  the owner model's and is unrefereed.
+- 2026-12-05. REVIEW_T6a (astra; one pass): fifteen of sixteen items correct, one correct after repair. Three
+  statements changed on the referee's word (js-cap (b): k = |N_1| ≤ 3 fresh sites, not three; ts-crossing (c):
+  the upper half of the bound for the early scale added; qm-early: the scope sentence); cx-tilt: an
+  intermediate identity that omitted (1/2) log 2 replaced, statement unchanged. STATUS_CHANGES row.
+- 2026-12-05. Audits mm (3 A, 5 B, 23 C), tn (0 A, 7 B, 15 C), sp (11 small corrections) done; owner's decisions
+  appended. sp-escape: accepted -> checked on REVIEW45 section 1 step 2 (STATUS_CHANGES). Dictionary: known
+  departures of the tn and sp nodes listed. Supplemental passes T6b (sol, 0c79f164: tn, sp) and T6c (astra, 199b216b: mm)
+  launched; one pass each.
+- 2026-12-05. REVIEW38 (sol, one round): all ten items correct, item 10 after repair; all four benchmark
+  ceilings checked (the largest replay rebuilt all cells on 13,681,815 active Hermite orbits byte for byte; an
+  independent rational postprocessor reproduced all 26 endpoint rows). Width 0.01 through J|t| = 4.700; 0.0243
+  through 5; 0.0999 through 5.5915; 0.1987 through 6. Rows fc-* (9); Sonnet transcription launched.
+- 2026-12-05. REVIEW47 (sol, one round): items 1, 2, 4, 5, 7 correct, 3 after repair, 6 numerics reproduced;
+  the referee sharpened A_10(0.3J) to ≤ 0.142633454. Rows fm-* (9); Sonnet transcription launched.
+- 2026-12-05. The owner (in conversation): "what happened to the peps/mera approach"; then: "i dont like
+  snakes, might work for a bit, but is wrong shape. The true 2d tensor network approach I could imagine
+  working: build a PEPS with bond dimension varying as a function of distance from the initial particle
+  location: we need larger bond dim near origin, product should work far outside the particle location.
+  Contraction scheme is radial (diamond) outward from initial particle location, so boundary MPO gets bigger
+  and bigger, but bond dim drops". BRIEF49 (astra, 317f8a7e: the two-dimensional network contracted; a tree
+  with truncation chosen by its environment) and BRIEF50 (sol, 39371179: collective Gaussian modes of the
+  field as disentanglers) launched; ADDENDUM48_49.md (the radial network; the owner model's reading R1 to R7,
+  unrefereed) sent to the authors of REPORT48 and REPORT49 as a change of direction.
+- 2026-12-05. The owner (in conversation): "I want to investigate coupling from the past exact sampling
+  approaches. It would be amazing if we could get coupling from the past exact sampling working. Both for the
+  disorder realisation and for the pair walk." BRIEF51 launched (astra, 5de45ab6); the sketch C1 to C5 in the
+  brief (the infinite exterior as the past; nested Weyl discs as the bounding set; retrospective sampling;
+  Abel averaging as regeneration under resets; the sign structure of the averaged pair walk and the tilted
+  field law) is the owner model's and is unrefereed. Sonnet literature sweep launched (LIT_cftp.md).
+- 2026-12-05. REVIEW_T6c (astra; one pass; mm): MM1 correct after repair (mm-spatial (c)(iii) gains the field
+  pullback; (a): the insulated resolvents are complex symmetric), MM2 correct (a proof step corrected), MM3
+  correct after repair (a parenthesis), MM4 to MM6 correct. A Sonnet agent applies the repairs.
+- 2026-12-05. REVIEW_T6c repairs applied to mm-spatial (statement completed; q-abel becomes a dependency), mm-spectrum, mm-cutoffs, mm-forgetting; STATUS_CHANGES row.
+- 2026-12-05. LIT_cftp.md (Sonnet sweep; thin: six abstracts opened): no prior use of coupling from the past,
+  perfect simulation, retrospective sampling or randomised truncation for random Schrödinger operators found;
+  no explicit hyperbolic contraction rate for the lattice Schur map found. The author of REPORT51 was sent
+  the note and asked for a minorisation (multigamma coupling) for true coalescence.
+- 2026-12-05. REVIEW_T6b (sol; one pass; tn, sp): all items correct, five after repair. Statements that
+  change: tn-bases (a) (the Chebyshev bound is for s > 0), sp-stationary (f) (a connected finite patch; the
+  counting-density claim fails on disconnected patches; a remark's claim false at N = 1), sp-words (b), (d)
+  (the Gaussian cost named). The exact replay confirmed all four cubic witnesses at b = 8 − iγ. A Sonnet
+  agent applies the repairs.
+- 2026-12-05. REVIEW_T6b repairs applied (tn-graded, tn-bases, tn-grid, sp-stationary, sp-cubic, sp-words); tn-bases gains the dependency s-rate; STATUS_CHANGES row. The supplemental pass T6 is complete (parts a, b, c).
+- 2026-12-05. REPORT48 landed (sol): the tensor-train evolution in time, organised by diamond shells. PROVED
+  (unrefereed): the residual certificate with coefficient defects and jumps; patch radii 15, 17, 18 through
+  Jt = 6, 7, 8 at probability error 10^{-3}; a factorial bound for the weight beyond the first Schmidt term
+  across a diamond cut (rank-one exterior at r = 30, 37, 48 through Jt = 4.7, 6, 8); FALSE: the exterior vacuum
+  is not in general an exact Schmidt vector. NUMERICS: the implementation lost error control at the first
+  mesh point of the full-patch run (vacuous bound at Jt = 6); the only reliable spectra are at Jt = 0.5 and 1
+  on B_7 (ring ranks 6, 16, 18, 13 at squared discard 10^{-3} for rings 0 to 3 at Jt = 1; more than 128 terms
+  at 10^{-9} on ring 1). Growth against the orbit basis unresolved. Note of the owner model: a ring cut crosses
+  8r + 4 bonds, so a ring rank χ only forces a bond dimension D ≥ χ^{1/(8r+4)}, which is below 2 for every
+  measured value; the shell-ordered train is not the owner's PEPS (the author says the same), and REPORT49 is
+  the test of that. Referee: astra (b32606bd).
+- 2026-12-05. Transcription fc (9 nodes, REPORT38) landed; NODEMAP rows fc-curve, fc-budget corrected (26 rows in the checker's table, 18 printed; the count of sinc pairs). Sonnet audit launched.

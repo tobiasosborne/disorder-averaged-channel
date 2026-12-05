@@ -21,3 +21,9 @@ None required to the claim. The scalar-mean proof of b-upper step 9 is reproduce
 ## Scope of this record
 
 The referee read the source report, not the node file; the node file is a transcription that has not been refereed separately.
+
+## REVIEW_T6a (2026-12-05)
+
+Supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass). The referee read the node file for the items below.
+
+- JS2 (step 2): CORRECT. JS4: the consequence that the report draws from the statement is true (the referee gives the ordinary Wegner tail P(‖K‖ > 2+4h+144h²t) ≤ 144·4√2 M/t that coexists with the lower bound); the remark formerly headed *Not refereed* now carries the referee's wording. Part (b) corrected: "the three fresh sites" was false at an outermost seam row (two fresh sites); it now reads k = |N_1| ≤ 3, in the referee's words.

@@ -1,0 +1,151 @@
+\nodehead{mm-spectrum}{Spectrum of the Gaussian influence kernel and exact signed address count}{accepted}{\nref{mm-register}, dictionary}
+\units{both: dimensionless windows $a_i=\sigma T_i$ (scaled coordinates), with the physical tolerance $\epsilon\sqrt{2\pi}/\sigma$ stated}
+\provenance{REPORT46 \S4 steps $\langle1\rangle1$ to $\langle1\rangle6$, displays (4) to (9), \S1 item 3; \S8 check 1}{REVIEW46 \S2 (steps 1 to 3), verdict row 3 ``CORRECT'' (``Gaussian influence operator with specified Lebesgue measures, two distinct spectral limits, joint-domain bounds and exact signed grid count.''), accepted statement 3}{exact integers: the referee's \texttt{review46\_scratch/independent.py} checks the signed count against direct enumeration for $1\le N\le5$, $0\le m\le4$, obtains the larger counts as exact integers and prints the displayed logarithms in floating point (output in \texttt{independent.out}); the report's own script reproduces (9) for $N=2,3,4$, $m\le4$}
+\begin{statement}
+\emph{Conventions.} Lebesgue measures in physical dwell time; $a_i=\sigma T_i>0$ ($i=1,2$) the dimensionless dwell bounds, $a=\min(a_1,a_2)$. After reflecting the input dwell the cross kernel is $\ee^{-\abs{x-y}^2/2}$ in the scaled coordinate $x=\sigma\cdot(\text{dwell})$; $\varsigma_1\ge\varsigma_2\ge\dots$ are the singular values of the \emph{influence operator} (the restricted convolution) on the stated windows, in the dimensionless convention (in physical Lebesgue measures they are divided by $\sigma$). For $0<\epsilon<1$ the rank $r_\epsilon$ is the number of singular values strictly above $\epsilon\sqrt{2\pi}$ (in dimension $n$: strictly above $\epsilon(2\pi)^{n/2}$); in physical Lebesgue measures this is the operator tolerance $\epsilon\sqrt{2\pi}/\sigma$. All statements concern the Lebesgue influence operator, not the walk measure.
+
+\smallskip\noindent\textbf{(a) One dimension: two-sided singular-value bounds.} On the windows $[-a_1,a_1]$, $[-a_2,a_2]$ and for all $k\ge1$,
+\begin{equation}
+ \sqrt{2\pi}\exp\!\Bigl[-\frac12\Bigl(\frac{\pi k}{2a}\Bigr)^2\Bigr]\le\varsigma_k\le\sqrt{2\pi}.\tag{1}
+\end{equation}
+
+\smallskip\noindent\textbf{(b) One dimension: rank, with explicit constants.} For $0<\theta<\epsilon<1$ put $r=\sqrt{2\log(4/\theta)}$ and $P=2(a+r)$. Then
+\begin{equation}
+ \max\Bigl(0,\Bigl\lceil\frac{2a}{\pi}\sqrt{2\log(1/\epsilon)}\Bigr\rceil-1\Bigr)\le r_\epsilon\le1+2\Bigl\lfloor\frac{P}{2\pi}\sqrt{2\log(1/(\epsilon-\theta))}\Bigr\rfloor.\tag{2}
+\end{equation}
+
+\smallskip\noindent\textbf{(c) Large-window regime (asymptotic in $a=\sigma\min(T_1,T_2)\to\infty$ at fixed tolerance).} At fixed $0<\epsilon<1$, as $a\to\infty$ (with no bound on the ratio of the two windows),
+\[
+ \frac{r_\epsilon}{(2a/\pi)\sqrt{2\log(1/\epsilon)}}\to1 ,
+\]
+that is, the per-site rank is asymptotic to $(2/\pi)\,\sigma\min(T_1,T_2)\sqrt{2\log(1/\epsilon)}$ at the fixed operator tolerance $\epsilon\sqrt{2\pi}/\sigma$. The same limit holds for $\epsilon\to0$ if $a/\sqrt{\log(1/\epsilon)}\to\infty$, and for a tolerance relative to $\varsigma_1$ (by (1)).
+
+\smallskip\noindent\textbf{(d) Fixed windows: a different regime.} For all nontrivial windows the rank is infinite, and at fixed windows the small-error rank has order
+\[
+ \bigl[\log(1/\epsilon)/\log\log(1/\epsilon)\bigr]^n\qquad(n=1\ \text{in the one-dimensional case; fixed } n,\ \epsilon\downarrow0).
+\]
+This is not the large-window law of (c): the two are separate two-sided regimes (the lower bound used is (5) below, with $r_*=a$, $\varpi_m=m$, $L_*=a_1a_2$, $V_i=2a_i$ in one dimension).
+
+\smallskip\noindent\textbf{(e) Joint domain and joint bounds.} Let $G$ be a connected finite graph with $N$ sites, $n=N-1$. For $s>0$ the closure of the set of reachable scaled past dwell differences at fixed endpoints is
+\[
+ \mathcal K_{\sigma s}=\{x\in\R^N:\ \mathbf1^{\mathsf t}x=0,\ \norm x_1\le2\sigma s\},
+\]
+and $\mathcal K_a=\{x:\mathbf1^{\mathsf t}x=0,\ \norm x_1\le2a\}$ carries the induced Euclidean measure (orthonormal coordinates in the zero-sum hyperplane). For $N=1$ the domain is a point and the kernel has rank one. Let $n\ge1$ and put, with $a_1,a_2$ the two window parameters,
+\[
+ r_*=\frac{2\min(a_1,a_2)}{\sqrt{Nn}},\qquad L_*=2a_1a_2,\qquad \varpi_m=\binom{m+n-1}{n}\ (m\ge1),\qquad V_i=\abs{\mathcal K_{a_i}}.
+\]
+The volume is $\abs{\mathcal K_a}=\sqrt N\binom{2n}{n}a^n/n!$ and $V_i\le(2\sqrt2a_i)^n$. The two windows contain the common cube $[-r_*,r_*]^n$ and each window lies in the ball of radius $\sqrt2a_i$. The joint singular values satisfy
+\begin{equation}
+ \begin{split}
+ \varsigma_k&\le(2\pi)^{n/2},\\
+ \varsigma_{\varpi_m+1}&\le\sqrt{V_1V_2}\,\ee^{L_*}\frac{L_*^m}{m!},\\
+ \varsigma_{k^n}&\ge(2\pi)^{n/2}\exp\!\Bigl[-\frac n2\Bigl(\frac{\pi k}{2r_*}\Bigr)^2\Bigr].
+ \end{split}\tag{3}
+\end{equation}
+With $a=\min(a_1,a_2)$, $0<\theta<\epsilon<1$, $r_n=\sqrt{2\log(4n/\theta)}$, $P_n=2(\sqrt2a+r_n)$ and $r_\epsilon$ counted with the normalisation $(2\pi)^{n/2}$,
+\begin{equation}
+ r_\epsilon\le\Bigl(1+2\Bigl\lfloor\frac{P_n}{2\pi}\sqrt{2\log(1/(\epsilon-\theta))}\Bigr\rfloor\Bigr)^n,\tag{4}
+\end{equation}
+so that, for fixed $n$ and $\epsilon$, the rank is of order $a^n$ as both windows grow, with the explicit constants of (3) and (4). Finally, for every $r_*>0$ such that the cube $[-r_*,r_*]^n$ is contained in both windows (in particular for $r_*$ as above) and every $m\ge1$,
+\begin{equation}
+ \varsigma_{\varpi_m}\ \ge\ \frac{\ee^{-nr_*^2}}{(m-1)!\,\varpi_m\,[(2m-1)/(2r_*)]^n\,[3\max(1,r_*^{-1})]^{2(m-1)}}.\tag{5}
+\end{equation}
+
+\smallskip\noindent\textbf{(f) The exact signed address count.} Let $N\ge1$, $m\ge0$ integers, $s=m\delta$. A single branch with $m$ units has $B(m)=\binom{m+N-1}{N-1}$ histograms. The number $\mathfrak C_N(m)$ of distinct differences of two histograms (zero-sum integer vectors of positive mass $j\le m$) is
+\begin{equation}
+ \mathfrak C_N(m)=1+\sum_{j=1}^m\ \sum_{\substack{p,q\ge1\\ p+q\le N\\ p,q\le j}}\binom Np\binom{N-p}q\binom{j-1}{p-1}\binom{j-1}{q-1},\tag{6}
+\end{equation}
+and equivalently
+\begin{equation}
+ \mathfrak C_N(m)=\sum_{i=0}^{\min(m,N-1)}(-1)^i\binom{N-1}{i}B(m-i)^2.\tag{7}
+\end{equation}
+Also $B(m)\le\mathfrak C_N(m)\le B(m)^2$, $\mathfrak C_N(1)=1+N(N-1)$, $\mathfrak C_1(m)=1$, and for $N\ge2m>0$, $\mathfrak C_N(m)\ge\binom Nm\binom{N-m}m$. An ideal dense index uses $\lceil\log_2\mathfrak C_N(m)\rceil$ bits, plus the two positions and a weight if stored individually. These are counts of the unconstrained grids; a hopping and time discretisation can realise a subset. \emph{Neither this count nor the bounds (1) to (5) is a Hilbert-space rank bound or a precision theorem for the averaged channel.}
+
+\smallskip\noindent\textbf{(g) Numbers at $N=317$ (the report's coarse mesh).} For $N=317$, $J=1$, $\sigma=2.309$ and the report's coarse convention $m=\operatorname{round}(\sigma t)$ ($\delta=t/m$):
+\begin{center}{\footnotesize\begin{tabular}{rrrrr}
+$t$ & $m$ & $\log_2\mathfrak C_N(m)$ & bits, $D$ & bits, $D$ and heads\\\hline
+6 & 14 & 159.909547 & 160 & 177\\
+64 & 148 & 768.281716 & 769 & 785\\
+1000 & 2309 & 1984.400760 & 1985 & 2002
+\end{tabular}}\end{center}
+The last column is the dense product address $N^2\mathfrak C_N(m)$; ceilings were found by integer bit lengths. These measure uniform address sets before launch, graph or step restrictions; they exclude coefficient precision and \emph{carry no probability-accuracy guarantee}: no integer-grid theorem picks this mesh as an accuracy threshold.
+\end{statement}
+\begin{proof}
+\step{1}{1} The upper bound $\varsigma_k\le\sqrt{2\pi}$ in (1).
+\pf The Fourier multiplier of the whole-line convolution with $\ee^{-z^2/2}$ is $\sqrt{2\pi}\ee^{-k_{\rm F}^2/2}$, where $k_{\rm F}$ is the Fourier frequency; its supremum is $\sqrt{2\pi}$ and the restricted operator has norm at most that. With Lebesgue measures in physical dwell time the singular values must be divided by $\sigma$; in the dimensionless convention the bounds are as in (1).
+\step{1}{2} The lower bound in (1).
+\step{2}{1} Compression to $[-a,a]$.
+\pf Compress both sides to $[-a,a]$, where the operator is positive self-adjoint by the Fourier multiplier formula. Compression cannot increase singular values, as follows by compressing any rank-$(k-1)$ approximant in the operator-norm characterisation of $\varsigma_k$.
+\step{2}{2} Test functions.
+\pf Use the first $k$ Dirichlet sine waves on $[-a,a]$, extended by zero. Every unit vector in their span has Fourier second moment at most $(\pi k/(2a))^2$, by the derivative norm and Plancherel.
+\step{2}{3} Jensen.
+\pf Jensen on $\ee^{-x/2}$ gives the quadratic-form bound $\sqrt{2\pi}\exp[-\frac12(\pi k/(2a))^2]$ on that span.
+\qedstep{1}
+\pf The variational characterisation of the eigenvalues gives the lower bound for the compression (step $\langle2\rangle1$ to $\langle2\rangle3$), hence for $\varsigma_k$.
+\step{1}{3} The rank bounds (2).
+\step{2}{1} Lower count.
+\pf The lower count is the set of $k$ where the lower bound of (1) is strictly above $\epsilon\sqrt{2\pi}$, that is $k<(2a/\pi)\sqrt{2\log(1/\epsilon)}$; this gives the left side of (2).
+\step{2}{2} Crop.
+\pf Transpose if necessary so that the input interval is the shorter one. Crop the output to $[-(a+r),a+r]$. The discarded operator has uniform absolute row and column integral bounds $I_r=\int_{\abs z\ge r}\ee^{-z^2/2}\dd z$, since $x-y$ lies outside $(-r,r)$. Cauchy--Schwarz with the kernel as weight (Schur test), followed by integration, gives operator norm at most $I_r$.
+\step{2}{3} Periodise.
+\pf On the cropped rectangle add all periodic images of the Gaussian with period $P=2(a+r)$. The discarded image integrals in each row or column are bounded by $I_r$ as well, because the translated intervals are disjoint up to endpoints and all image differences have modulus at least $r$. Thus the total error is at most $2I_r\le4\sqrt{2\pi}\ee^{-r^2/2}=\theta\sqrt{2\pi}$ for $r=\sqrt{2\log(4/\theta)}$.
+\step{2}{4} The torus operator.
+\pf The operators on the period are diagonal in Fourier exponentials, with multipliers $\sqrt{2\pi}\ee^{-(2\pi j/P)^2/2}$ by integration over the tiled real line. Restricting input and output contracts the tail bound. The number of multipliers strictly above $(\epsilon-\theta)\sqrt{2\pi}$ is counted on the right of (2): the indices $j$ with $(2\pi j/P)^2<2\log(1/(\epsilon-\theta))$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$: a singular value above $\epsilon\sqrt{2\pi}$ of the true operator corresponds to one above $(\epsilon-\theta)\sqrt{2\pi}$ of the periodised restricted operator, whose number is bounded by the Fourier count.
+\step{1}{4} The asymptotics (c).
+\pf At fixed $\epsilon$, let $a\to\infty$ and choose $\theta=\epsilon\ee^{-\sqrt a}$; then (2) gives $r_\epsilon/a\to(2/\pi)\sqrt{2\log(1/\epsilon)}$. For $\epsilon\to0$ and $a/\sqrt{\log(1/\epsilon)}\to\infty$ the same leading equivalence follows with $\theta=\epsilon/2$. A tolerance relative to $\varsigma_1$ has the same large-window limit by (1). No bound on the ratio of the longer to the shorter window is used (REVIEW46 \S2 step 1).
+\step{1}{5} The joint domain.
+\pf The joint domain is exactly the closure of the reachable $D$'s at fixed endpoints on any connected finite graph with $s>0$, after scaling by $\sigma$. Each $x\in\mathcal K_{\sigma s}$ is the difference of two nonnegative vectors of total mass $\sigma s$: start from its two disjoint signed parts and add the same remainder mass to both. For each branch pick a finite route from its start to its end through all sites carrying nonzero dwell. Allocate the proposed dwell masses on the visits and put the rest of the hop intervals in an arbitrarily short segment of the total time, adjusting the target dwell proportionally. This gives convergence to $x$, with no size bound on the number of hops. Conversely every reachable $D$ has zero sum and $\norm D_1\le2\sigma s$ (\nref{mm-register} (a) in scaled form). Thus $\mathcal K_a$ is the appropriate uniform dwell domain. For $N=1$ this domain is a point and the kernel has rank one.
+\step{1}{6} Volume and inclusions.
+\step{2}{1} The volume.
+\pf In the sector of $p$ positive entries and $N-p$ negative ones, eliminate a negative coordinate by the zero-sum law, which gives Jacobian $\sqrt N$ in the hyperplane. If the positive entries have mass $l$, the coordinate volume element for them is $l^{p-1}\dd l/(p-1)!$ by scaling their simplex. The other $N-p-1$ negative coordinates form a simplex of volume $l^{N-p-1}/(N-p-1)!$. Integrating up to $a$, summing over the choices of the positive support and using $\sum_p\binom Np\binom{N-2}{p-1}=\binom{2N-2}{N-1}$ gives $\abs{\mathcal K_a}=\sqrt N\binom{2n}na^n/n!$ (REVIEW46 \S2 step 2: the sector density at mass $l$ is $\sqrt Nl^{n-1}/[(p-1)!(N-p-1)!]$ and Vandermonde's identity completes the sum).
+\step{2}{2} The cube and the ball.
+\pf The two windows contain the common cube $[-r_*,r_*]^n$ since $\norm x_1\le\sqrt N\norm x_2$ (Cauchy--Schwarz). Each window lies in the ball of radius $\sqrt2a_i$, since the squares of the two signed vectors, each of $\ell^1$-mass at most $a_i$, sum to at most $2a_i^2$; hence in the cube of half-side $\sqrt2a_i$, of volume $(2\sqrt2a_i)^n$, so $V_i\le(2\sqrt2a_i)^n$.
+\step{1}{7} The first two bounds of (3).
+\pf The first is the full Fourier multiplier $(2\pi)^{n/2}$. For the second, expand $\ee^{x\cdot y}$ between its separate factors $\ee^{-\norm x_2^2/2}$ and $\ee^{-\norm y_2^2/2}$ (the cross kernel is $\ee^{-\norm{x-y}_2^2/2}$ after the reflection of the input), retaining exactly the monomials of total degree $<m$. The retained operator has rank at most $\varpi_m$. Taylor's bound gives the uniform remainder $\ee^{L_*}L_*^m/m!$ of the omitted terms and its Hilbert--Schmidt norm bounds its operator norm; with the two volumes this gives $\varsigma_{\varpi_m+1}\le\sqrt{V_1V_2}\ee^{L_*}L_*^m/m!$.
+\step{1}{8} The third bound of (3).
+\pf Compress to the two common cubes. Products of the first $k$ Dirichlet sine waves in each variable have dimension $k^n$ and give $\norm{\nabla f}_2^2\le n(\pi k/(2r_*))^2\norm f_2^2$. Apply the Jensen argument of step $\langle1\rangle2$ with the $n$-dimensional multiplier $(2\pi)^{n/2}\ee^{-\norm k_{\rm F}^2/2}$. For tensor product windows the kernel factors and its singular values are products; on $\mathcal K_a$ the sum and size constraints couple the coordinates, so the product spectrum is for a different operator.
+\step{1}{9} The rank bound (4).
+\pf Use the normalisation $(2\pi)^{n/2}$ in the definition of $r_\epsilon$. The input is inside the cube of half-side $\sqrt2a$. Crop the output to the cube of half-side $\sqrt2a+r_n$ and periodise in each coordinate with period $P_n$. In the row and column estimates of step $\langle1\rangle3$ each discarded integration domain lies in $\{\norm z_\infty\ge r_n\}$; the domains for different period images are disjoint up to cell boundaries. Each of the two error norms is bounded by the Gaussian integral there, $\le(2\pi)^{n/2}2n\ee^{-r_n^2/2}$ (a union bound over the $n$ coordinate tails). On the torus the multiplier is $(2\pi)^{n/2}\ee^{-\norm{2\pi j/P_n}_2^2/2}$, and keeping the displayed cube of integer frequencies proves (4). Equations (3) and (4) give order $a^n$ for fixed $n,\epsilon$ as both windows grow.
+\step{1}{10} The factorial lower bound (5) and part (d).
+\step{2}{1} Reduction to a Gram operator.
+\pf Compress to the common cube and drop all terms of degree $\ge m$ in the positive kernel expansion, preserving a positive-semidefinite lower bound. The retained operator is the Gram operator of the columns $\ee^{-\norm x^2/2}x^\alpha/\sqrt{\alpha!}$, $\abs\alpha<m$. Its $\varpi_m$ nonzero eigenvalues are those of the matrix Gramian.
+\step{2}{2} Legendre expansion.
+\pf For a unit coefficient vector $c_\alpha$ set $p=\sum c_\alpha x^\alpha/\sqrt{\alpha!}$ and expand $p$ in products of normalised Legendre polynomials of total degree $<m$ on the cube, with coefficients $b_\alpha$. For a degree-$j$ Legendre polynomial on $[-1,1]$ the sum of absolute coefficients is $\le3^j$: the bound starts at degrees zero and one and the three-term recurrence bounds the next sum by $2S_j+S_{j-1}$. Orthogonality and the normalisation $\int_{-1}^1P_j^2=2/(2j+1)$ follow by integrating the Rodrigues formula $P_j=(2^jj!)^{-1}(\partial_x)^j(x^2-1)^j$ against lower monomials and against $P_j$.
+\step{2}{3} The three factors.
+\pf After rescaling and normalising, the coefficient sums of the product polynomials are at most $[(2m-1)/(2r_*)]^{n/2}[3\max(1,r_*^{-1})]^{m-1}$. Multiplying monomial coefficients by $\sqrt{\alpha!}$ costs at most $\sqrt{(m-1)!}$. Thus the Euclidean norm of $c$ is at most the product of those three bounds times $\sqrt{\varpi_m}\norm b_2$.
+\step{2}{4} Conclusion.
+\pf Put $B^2=(m-1)!\,\varpi_m[(2m-1)/(2r_*)]^n[3\max(1,r_*^{-1})]^{2(m-1)}$. For a unit coefficient vector $c$, sub-step 3 gives $1\le B\norm p_{L^2(Q)}$. Thus the retained column Gramian $G_m$ satisfies
+\[
+c^*G_mc=\int_Q\ee^{-\norm x^2}\abs{p(x)}^2\dd x\ \ge\ \ee^{-nr_*^2}\norm p_{L^2(Q)}^2\ \ge\ \ee^{-nr_*^2}/B^2 .
+\]
+Its least eigenvalue bounds the $\varpi_m$-th singular value of the full operator from below, by positivity on the cube and contraction under compression. This proves (5). (Corrected after REVIEW\_T6c, item MM2: the earlier sentence divided the quadratic form by the square of the product of the three factors and applied the Gramian bound and the norm bound out of order. Display (5) holds for every $r_*>0$ with $Q=[-r_*,r_*]^n$ inside both windows.) In one dimension the same argument holds with $r_*=a$, $\varpi_m=m$, and (3) with $L_*=a_1a_2$, $V_i=2a_i$. It proves infinite rank for all nontrivial windows. At fixed windows, the logarithms of the factorial factors in (3) and (5) are $m\log m+O(m+\log\varpi_m)$, by bounding $\sum_{j\le m}\log j$ between its lower and upper integrals; hence the small-error rank is of order $[\log(1/\epsilon)/\log\log(1/\epsilon)]^n$ for fixed $n$. This proves the separate two-sided regimes without importing an asymptotic spectral theorem.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{11} The exact count (6) and (7).
+\pf With $s=m\delta$, a single branch with $m$ units has $\binom{m+N-1}{N-1}$ histograms by inserting $N-1$ dividers. A zero-sum integer vector occurs as a difference of two histograms exactly when its positive mass $j\le m$: choose disjoint signed supports of sizes $p,q$ and write $j$ as a positive composition in each; adding $m-j$ units at the same site to both branches realises the difference. This gives (6). For (7): put $C(-1)=0$; subtracting the coordinatewise minimum from an ordered pair of histograms leaves the disjoint signed parts and an arbitrary common histogram, hence $B(m)^2=\sum_{j=0}^m[C(j)-C(j-1)]B(m-j)$, and generating functions give $C(m)=\sum_{i=0}^{\min(m,N-1)}(-1)^i\binom{N-1}iB(m-i)^2$ (REVIEW46 \S2 item 3 (headed ``Step 6'')). This also gives $\mathfrak C_N(1)=1+N(N-1)$ (the ordered pair of distinct signed sites). Fixing the negative histogram injects $B(m)$ distinct vectors, while the ordered pairs give the upper bound $B(m)^2$. For $N\ge2m>0$ the term $j=p=q=m$ gives $\binom Nm\binom{N-m}m$ (all-singleton signed supports). For $N=1$ the count is one for all $m$.
+\step{1}{12} The table of (g).
+\pf The values are (7) evaluated at $N=317$ and the integers $m=14,148,2309$, with ceilings by integer bit lengths; the last column is $(317^2\mathfrak C_N(m)-1)$ bit-length (dense product address). The single-histogram logarithms are $80.381888$, $414.455059$, $1387.058640$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle12$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The bounds (1) to (5) concern the Lebesgue influence operator on the stated dwell sets, measured in operator norm. A singular value of the influence kernel need not be a singular value of a full process tensor with positions, dwell measures from the hopping and a launch state; the latter can have additional singular parts on faces or atoms and complex weights (REPORT46 \S4 statement; REVIEW46 \S2 step 2: ``The walk measure has face contributions, including atoms, and signed hopping contractions''). (ii) Part (c) is a statement at fixed tolerance as $a\to\infty$ (and the $\epsilon\to0$ variant), not at fixed windows; part (d) is the fixed-window regime with its own order. They are not the same law and must not be combined. (iii) The counts (6), (7) and the bits of (g) are counts of unconstrained signed grids, not rank bounds and not precision statements (REPORT46 \S4 step $\langle1\rangle6$: ``Neither grid count is a Hilbert-space rank bound or a precision theorem'').
+\end{remark}
+\begin{remark}
+\emph{Correction of the binomial count.} The binomial count quoted in the report's sketch S3 counts one histogram, that is the number $B(m)$ of a single branch with $m$ units; the signed difference of two branches is counted by (6) and (7) (REPORT46 \S1 item 3: ``the quoted binomial counts just one histogram''; REVIEW46 \S2 item 3 (headed ``Step 6'')). For $N=317$ the single-histogram logarithms are $80.381888$, $414.455059$, $1387.058640$ bits against $159.909547$, $768.281716$, $1984.400760$ bits for the signed count at the same $m$.
+\end{remark}
+\begin{remark}
+\emph{Scope (prolate).} The Gaussian eigenfunctions on an equal window diagonalise the positive restricted \emph{reflected} Gaussian convolution (the input reflection is undone for the sum kernel); for unequal windows the left and right singular functions of the rectangular operator are used (two Gramians). They are not the usual prolate functions, which diagonalise the sharp frequency-cut sinc kernel on an interval (DLMF \S30.15(ii), Eq.\ 30.15.3, read at the formula and Fourier-transform level; the referee checked the sharp frequency-cut integral equation at the formula level). The report shows that the Gaussian kernel fails the differential commutation for every real $c$: with $L_x=-\partial_x[(a^2-x^2)\partial_x]+c^2x^2$ and $k(x-y)=\ee^{-(x-y)^2/2}$,
+\[
+ (L_x-L_y)k=(x^2-y^2)\bigl[(x-y)^2-3+c^2\bigr]k .
+\]
+If the two operators shared the complete interval eigenbasis of $L$ with regular endpoints, they would commute on compactly supported smooth tests, and integration by parts in $y$ on such tests would force the displayed kernel to vanish. Hence no ordinary prolate basis diagonalises this convolution; the sine and periodic Fourier modes in the proof are comparison functions. This is a remark and no part of the statement (REVIEW46 \S2 step 1).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) In (e) the symbol $V_i$ is read as the Lebesgue (induced Euclidean) volume of the window $\mathcal K_{a_i}$, as in REVIEW46 \S2 step 2 ($V_i=\sqrt N\binom{2n}na_i^n/n!$) and REPORT46 \S4 step $\langle1\rangle4$ (``$V_i$ the Lebesgue volume of its window''); the report's $V_i\le(2\sqrt2a_i)^n$ is kept as an inequality. (ii) In (e), (3) and (5) the radius $r_*$ is the one printed in the report, $r_*=2\min(a_1,a_2)/\sqrt{Nn}$; REPORT46 allows any $r_*>0$ with the common cube contained in the windows in (5). Display (3) uses the exhibited radius $2\min(a_1,a_2)/\sqrt{Nn}$; display (5) permits every positive radius of a common centered cube (corrected after REVIEW\_T6c, item MM2). (iii) The index $k^n$ in the third line of (3) is read as the dimension of the space of products of the first $k$ sine waves in each of $n$ variables. (iv) The equivalence of (6) and (7) is the referee's (REVIEW46 \S2 item 3 (headed ``Step 6''), which writes (6) as $C_N(m)$); (7) is stated with $B(m)=\binom{m+N-1}{N-1}$. (v) In (c) the sentence ``no bound on the ratio of the longer to the shorter window'' is the referee's. (vi) The mesh $m=\operatorname{round}(\sigma t)$ of (g) is the report's heuristic ``$1/\sigma$ dwell resolution'' (REPORT46 \S7 step $\langle1\rangle3$: ``Equation (16b) gives no useful probability tolerance at that spacing''). These readings are the transcriber's and do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Check.} The report's script enumerates all zero-sum signed integer vectors for $N=2,3,4$, $m=0,\dots,4$ and reproduces (6), and checks $\mathfrak C_N(1)=1+N(N-1)$ and the value one at $N=1$ (REPORT46 \S8 check 1). The closed-form checks of the one-site Fourier multiplier $\sqrt{2\pi}\ee^{-k_{\rm F}^2/2}$, the equal-window diagonal trace integral $2a$, and the zero-sum volume at $N=2$ ($2\sqrt2a$, the length of the allowed difference segment) are exact (REPORT46 \S8 check 2). The referee's \texttt{independent.py} verifies (7) against direct enumeration for $1\le N\le5$, $0\le m\le4$ and evaluates the table of (g) with exact integers; only the displayed logarithms are floating point. The bounds (1) to (5) are inequalities proved analytically and were not computed.
+\end{remark}

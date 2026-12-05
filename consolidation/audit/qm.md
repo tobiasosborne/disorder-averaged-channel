@@ -149,3 +149,12 @@ The `source` column of `consolidation/dagrows/qm.md` is not affected: it says "s
 - Unresolved 3: `dag.md` is reassembled from the corrected `dagrows/qm.md`.
 - Unresolved 4: the item numbers of the `qm` rows in `NODEMAP.md` corrected to the report's seven items.
 - Unresolved 5: no action.
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| QM1 | `qm-vacuum` step 1.1 | CORRECT | nothing |
+| QM2 | `qm-early` (a), (b) for all h, s > 0 | CORRECT | the opening scope sentence of the statement replaced by the referee's (it had named only the restricted ranges, which belong to (c), (d), (e)); no inequality changed |

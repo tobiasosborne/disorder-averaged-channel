@@ -146,3 +146,13 @@ After the corrections: `nodes/test.sh cx` prints COMPILED (43 pages; no missing 
   nothing.
 - Unresolved 5: the auditor's choice stands (`cx-open` lists `cx-endpoint` and `cf-boundary`).
 - Unresolved 6, 7, 8: no action.
+
+## After REVIEW_T6a (2026-12-05)
+
+The supplemental referee report `theory/large_t/REVIEW_T6a.md` (gpt-6.2-astra; one pass, no second round) ruled on the passages of this prefix that the transcription had supplied or that the audit left unresolved. Statuses are unchanged. The repaired node files have not been refereed again.
+
+| item | node | verdict | what was done |
+|---|---|---|---|
+| CX1 | `cx-onset` step ⟨1⟩4 ⟨2⟩6 | CORRECT | nothing |
+| CX2 | `cx-tilt` (c) | CORRECT AFTER REPAIR | the norm reading and the assembly of (2) are correct; in step ⟨1⟩4 sub-step 3 the transcription identified 𝒴_0 g/(4g) with 𝗄_E + δ_+(E), which omits ½ log 2; the passage is replaced by the referee's text. The stated intercept (3) is unchanged. |
+| CX3 | `cx-tilt` (a) | CORRECT | nothing |
