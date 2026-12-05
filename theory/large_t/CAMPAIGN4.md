@@ -101,3 +101,12 @@ Prefixes reserved: js=36, cx=37, fc=38, qm=39, ko=40, ts=41, zb=42.
   constant or hypothesis in zb, qm, ts; n-exp3: two class-A corrections, a misread rank and one sentence of a
   derivation that was stronger than the report). dag check: 384 nodes, 0 errors before the tn and sp rows.
   Supplied passages collected for one supplemental referee pass (REVIEW_T6) once cx, tn, sp are audited.
+- 2026-12-05. Audit cx done (no difference of a constant or hypothesis). REVIEW46 (astra, one round): all
+  seven items correct, 4 to 6 after repair; the set-level minimality does not give the linear dimension (a
+  linear null relation for the summed output); the owner model's bit count corrected to 160, 769, 1985 bits at
+  t = 6, 64, 1000 (coarse mesh, no accuracy guarantee). Rows mm-* (8); Sonnet transcription launched.
+- 2026-12-05. REPORT38 landed (astra): certified width 0.01 through J|t| = 4.700 (from 4.629085); upper bounds
+  0.0243 through 5, 0.0999 through 5.5915, 0.1987 through 6; exact Taylor coefficients through degree 38;
+  positive Laplace and Stieltjes representations in squared time excluded after removing the leading zero;
+  a positive column-conditioning recursion (0.00985 through 3.734); width 0.01 at six remains open.
+  Referee: sol (06becce9). The author of REPORT47 was told of items 7 and 8.
