@@ -116,7 +116,7 @@
 \def\ps@built{not stamped}\def\ps@counts{}
 \InputIfFileExists{build-info.tex}{}{}
 \newcommand\slug{{\railsize\color{muted}built \ps@built\ \textperiodcentered\ \ps@counts\ %
-  \textperiodcentered\ written and refereed by AI models; no human check}}
+  \textperiodcentered\ written and refereed by AI models}}
 
 % running head: one hairline, short title left, division right; foot: slug and folio
 \def\ps@shorttitle{}\def\ps@division{}
