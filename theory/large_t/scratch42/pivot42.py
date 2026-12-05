@@ -1,10 +1,13 @@
 """Outward integer lower sums for the signed pivot. All coordinates fixed point.
-Usage: python3 pivot14.py sigma_thousandths lambda_millionths U_hundredths m N mu mean
+Derived from scratch14/pivot14.py (outward integer verifier).
+Usage: python3 pivot42.py sigma_thousandths lambda_millionths U_hundredths m N mu mean [radial_step]
 """
 import sys,time
 import numpy as np
 from functools import lru_cache
 from mpmath import iv
+from fractions import Fraction
+from gaussian import gamma_small
 start=time.monotonic()
 sig,li,ui,m,N=map(int,sys.argv[1:6])
 iv.dps=35
@@ -12,13 +15,16 @@ I=iv.mpf
 unit=10**9
 zu=10**5
 par=10**6
+radial_step = int(sys.argv[8]) if len(sys.argv)>8 else 100
+assert radial_step in (25, 100)
+cap_step = radial_step // 2
 def down(x):return int((x*unit).a)-1
 def up(x):return int((x*unit).b)+1
 s=1-1/I(m)
 U=I(ui)/100
 D=2*U/(m+1)
 lam=I(li)/10**6
-cs=2**(-s/2)*iv.gamma((1-s)/2)/iv.sqrt(iv.pi)
+cs=2**(-s/2)*gamma_small(Fraction(1, 2*m))/iv.sqrt(iv.pi)
 M=1/iv.sqrt(2*iv.pi)
 if len(sys.argv)>7:
  assert sys.argv[7]=="mean"
@@ -44,7 +50,7 @@ def dup(z):
  t=x*x/2;p=coef[-1]
  for a in reversed(coef[:-1]):p=p*t+a
  return iv.exp(-t)*(p+2*t**181/iv.factorial(181))
-zs=list(range(0,12*zu+1,100))
+zs=list(range(0,12*zu+1,radial_step))
 while zs[-1]<10**17:zs.append(zs[-1]*101//100)
 g=[]
 for i,x in enumerate(zs):
@@ -56,10 +62,10 @@ assert 0<=min(g)<=max(g)<=unit
 grid=np.array(zs,dtype=np.int64);gv=np.array(g,dtype=np.int64)
 def lookup(x):return gv[np.searchsorted(grid,x,side="right")-1]
 need=up(1-lam)
-for j in range(0,4*zu,50):
+for j in range(0,4*zu,cap_step):
  x=dup(j)-lam
- if x<0:break
- b=I(j+50)/zu
+ if x.b<0:break
+ b=I(j+cap_step)/zu
  need=max(need,up(x*iv.exp(b*b/2+D*b)))
 else:raise ArithmeticError("cap")
 mass0=M*U**(1-s)*m/cs
@@ -70,7 +76,7 @@ weights=np.array(weights,dtype=np.int64)
 assert int(sum(map(int,weights)))*2*unit<2**63
 cap=10**15
 @lru_cache(1024)
-def H(K):return max(0,down(2*(1-max(I('.5'),(I(K)/par)**s))))
+def H(K):return max(0,down(2*(1-max(I('.5'),((I(K)/par)**s).b))))
 @lru_cache(1024)
 def small(K):
  return down((1-(I(K)/par)**s)*(2*I(int(sum(weights)))/unit-mass0*iv.exp(-s)))
@@ -138,4 +144,4 @@ def check(k,K,y,Y,depth=0):
   mid=(y+Y)//2
   check(k,K,y,mid,depth+1);check(k,K,mid,Y,depth+1)
 check(0,par,0,None)
-print('parameters',sig,li,ui,m,N,'unit',unit,'required_upper',need,'loss_lower',worst,'leaves',leaves,'q_upper',up(q),'seconds',round(time.monotonic()-start,2))
+print('parameters',sig,li,ui,m,N,'unit',unit,'required_upper',need,'loss_lower',worst,'leaves',leaves,'q_upper',up(q),'radial_step',radial_step,'seconds',round(time.monotonic()-start,2))
