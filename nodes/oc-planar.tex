@@ -1,0 +1,161 @@
+\nodehead{oc-planar}{Quantitative decrease of the jump density forced by planar geometry}{accepted}{\nref{oc-ports}, \nref{oc-cells}, \nref{oc-tiles}, \nref{oc-screening}, \nref{oc-jumps}}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J\in[2,3]$, $\abs E\le4096$); lengths in lattice sites}
+\provenance{REPORT56 section 7 (lines 384 to 511): Proposition 10 with displays (16) to (23), Corollary 11 with the scale list (24)}{REVIEW56 section 1, component row Proposition 10 and Corollary 11 (CORRECT: all 8 steps checked; uniformity in $N$ and $E$, the $N$-free estimates of step $\langle1\rangle7$ and the identification of the true system in step $\langle1\rangle8$ verified); section 2 question 4; REVIEW56b section 5 item 4; no repair required (REVIEW56 section 4)}{exact symbolic identities on small patches by the referee's programs; the inequalities were read; no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Setting (section 7 of the report).} Use fixed parameters
+\[
+ u_*=10^{-2000},\quad M_0=2^{D_*^{20}},\quad
+ a_*=2^{-M_0^{1000}},\qquad \delta_*=a_*^4 .
+\]
+For the tile assignment of \nref{oc-tiles} (section~4 of REPORT56), use disjoint slots of lengths $2^{-L_j^3/2}$ in the independent unit interval, in increasing order of $j$. Within a slot accept on its initial segment of the required conditional length. Step 1 of Lemma 5 (\nref{oc-tiles}) justifies this implementation.
+Here $d_n^\circ$ is the density of squared jumps of \nref{oc-jumps} (display (11)), $\mathscr B_n$ and $S_n^\circ$ are the scales (9) of \nref{oc-screening}, $L_j=2^jL_0$ with $L_0=10^{10^{13}}$ is the barrier height of \nref{oc-cells}, $b_n=L_n^{-10}$ is as in \nref{oc-tiles}, and $D_*=\mathscr B_0^{100}$ is the constant of Corollary 9 (\nref{oc-jumps}), for which $0\le d_n^\circ\le D_*$. As in the report, all statements are uniform in $w\in[2,3]$ and $\abs E\le4096$.
+
+\textbf{(a) Proposition 10.} If $n\ge0,\ L_n\ge\delta_*^{-1}$, $m>n,\ L_m\ge S_n^\circ M_0^{1000}$, then
+\[
+ d_n^\circ\ge u_*\quad\Longrightarrow\quad d_m^\circ<d_n^\circ-\delta_* .           \tag{16}
+\]
+
+\textbf{(b) Corollary 11 (a bounded list of scales).} Define integers by
+\[
+ n_0=\delta_*^{-1},\qquad n_{j+1}=S_{n_j}^\circ M_0^{1000},\qquad
+ j_*=2D_*/\delta_* .                                                            \tag{24}
+\]
+For every $|E|\le4096,\ w\in[2,3]$, at least one of the indices $n=n_j,\ 0\le j<j_*$ has $d_n^\circ<u_*$. For this choice set $m=n_{j+1}$ and $r=L_m^{100}$. Always $r\le r_*:=L_{n_{j_*}}^{100}$.
+\end{statement}
+\begin{proof}
+\noindent\textbf{Part (a), proof of Proposition 10.}
+\step{1}{1} Fix such a pair and write $r=L_m^{100}, \mathsf H_*=M_0^2r$.
+\pf Use a finite square of side $N$ a multiple of $\mathsf H_*$ with $N\ge100 S_m^\circ \mathsf H_*^{10}$, tiled by squares of side $\mathsf H_*$, called large squares. Their centers $c_D$ use the integer site at half the side from the lower left. Align the 64-grid, so no small tile straddles two large squares. Start at stage $n$ and pass to $m$ only in the gaps, the small tiles whose root location has distance strictly between $r$ and $\mathsf H_*/3$ from its large center. Denote the intermediate matrix with no artificial ports by $S'$. In each large square $D$ let ${\mathcal{P}}_D$ be the absence of all uniform draws in slots with indices at least $m$. Its failure probability is at most $2\mathsf H_*^2\,2^{-L_m^3/2}<r^{-10}$, since $M_0\le L_m$. On ${\mathcal{P}}_D$ the gap has no ports, and no small tile of $D$ has a surviving port upon completion of the complementary pass. These events inspect no hidden real shift of a port being closed. In fact any label below $m$ forces its slot test to pass the absence requirement automatically, so that for a still active such label the event uses only other tiles.
+\step{1}{2} Choose a uniformly random large square $D$, independently.
+\pf Write $c_0=c_D,\ {\mathcal{P}}={\mathcal{P}}_D$, and $I_c$ for the intermediate root ports in radius $r$ there. Use two-component affine data $f(i)=i$, $\mathsf F_\nu(i)=(i_\nu-c_{0,\nu})/r$ on ports, also writing $\mathsf F_\nu$ for the corresponding diagonal, $\mathsf F_{I,\nu}=\one_{I_c} \mathsf F_\nu$. Define the real first variation
+\[
+ \mathfrak H_c^0=\sum_{\nu=1}^2\operatorname{tr} \mathsf F_{I,\nu}(\mathsf F_\nu-S'\mathsf F_\nu S'^*).
+\]
+Assume towards contradiction $d_n^\circ\ge u_*$, $d_n^\circ-d_m^\circ\le\delta_*$. We claim
+\[
+ \E[\one_{\mathcal{P}}|\mathfrak H_c^0|]\le a_* .                                        \tag{17}
+\]
+To prove this choose simultaneously in every large square its own sign of $\mathfrak H_{c,D}^0$ and define site data
+\[
+ \psi(i)=-\one_{{\mathcal{P}}_D}\operatorname{sgn}(\mathfrak H_{c,D}^0)\,
+         (i-c_D)\min(1,(2-|i-c_D|_\infty/r)_+).
+\]
+The nearest-neighbor increments of $\psi$ are at most 5 by the product rule and vanishing near seams, so the Euclidean Lipschitz bound is 10. On the intermediate ports the adjustment is exactly the signed affine change on the inner sets on ${\mathcal{P}}_D$. On the final ports it vanishes. The sign depends only on the intermediate open matrix. These data are admissible in (8) on the complementary pass. For $0<\mathsf t'<1$, symmetry and unitarity give
+\[
+ N^{-2}\E{\mathcal{E}}_{S'}(f+\mathsf t'\psi)
+ =N^{-2}\E({\mathcal{E}}_{S'}(f)+\mathsf t'^2{\mathcal{E}}_{S'}(\psi))
+     -2\mathsf t'M_0^{-4}\E\one_{\mathcal{P}}|\mathfrak H_c^0|.
+\]
+Indeed the cross term is twice the pairing of $\psi$ with $f-|S'|_{\mathrm{ent}}^2 f$ for the entrywise squared matrix, whose rows have sum one. First use (8) on the gaps for $f$, then on the complement for $f+\mathsf t'\psi$, with $c_f\le11$. Use ${\mathcal{E}}_{S'}(\psi)\le100{\mathcal{E}}_{S'}(f)$, (12), (15) and $\sum\omega_D^2/N^2\le10^4$ for the small tiles. They give
+\[
+ 2\mathsf t'M_0^{-4}\E\one_{\mathcal{P}}|\mathfrak H_c^0|
+ \le \delta_*+10^{10}(1+D_*)(b_n+\mathsf t'^2).
+\]
+Take $\mathsf t'=a_*^2$ and $b_n\le \delta_*^{10}$. This proves (17).
+\step{1}{3} Add artificial ports on every site of the annulus
+\[
+ {\mathcal{C}}=\{M_0 r\le|i-c_0|_\infty\le2M_0 r\},\qquad
+ \lambda=M_0^{10}/r .
+\]
+\pf In the augmented intermediate system let the blocks of $S$ be $D',T_c,B_c$ as in (1), with $B_c$ on the new ports. The root sets are unchanged. Write $K=\|T_c\|_2^2$. We have $\lambda\le\min(L_m^{-32},r^{-1/2})$. Use the same first pass with these probes and the voltage of (14). On ${\mathcal{P}}$, the intermediate energy is $K$, since all roots have voltage zero. The radius $M_0^2r/4$ support fits in $D$ with clearance at least $4\mathscr B_n$ also at an edge square. The sum of squared small-tile oscillations is bounded by $10^7 M_0^4$ by counting the sites within $\mathsf H_*+100$ and using the Lipschitz bound $2/r$. Thus (8) and (14) imply
+\[
+ \E[\one_{\mathcal{P}} K]\le
+ 10^{10}(1+D_*)/\log M_0+10^{12} M_0^4(\mathscr B_n^{-2}+b_n)(1+D_*)
+ \le 10^{-20000}.                                                              \tag{18}
+\]
+The strong separation here uses $D_*\ge 10^{10^6}$, $\log M_0=D_*^{20}\log2$, and $L_n\ge\delta_*^{-1}$.
+\step{1}{4} The augmented intermediate system satisfies the following estimate for transmission across the retained walls.
+\[
+ \E\sum_{\substack{a\ {\mathrm{root}}\\|a-c_0|_\infty\ge100 \mathsf H_*}}
+ \sum_{j\in{\mathcal{C}}} |\mathsf F(a)|_2^2 |S_{aj}|^2\le 1/100.                              \tag{19}
+\]
+\pf Here and below $\mathsf F(a)$ denotes the pair of affine values. We give details to ensure uniformity in $N$. For any large square centered at $c$, the belt from $1.4\mathsf H_*$ to $1.6\mathsf H_*$ about $c$ lies in intact walls wherever physically present, with buffer at least $\mathsf H_*/20$ to gaps after rounding. At an attaining coordinate the distance to the nearest grid center coordinate is at least $0.4\mathsf H_*$, whereas the gap ends at $\mathsf H_*/3$. Call the square successful if every crossing of this belt costs at least $\mathsf H_* /(100Q)$ on intact good-good edges of the belt. The proof of Lemma 7 (\nref{oc-screening}) step 3 on its middle half gives failure probability at most $2^{-\mathsf H_* /(100Q)}$: the erased path has at least $\mathsf H_* /(20Q)$ vertices and one sums at most $10^6(1+\mathsf H_*)^2$ geometric bounds. This test is supported within $3\mathsf H_*$ of $c$ and succeeds vacuously if no crossing exists. It uses no artificial-mask randomness.
+
+Take any path from a site of ${\mathcal{C}}$ to a site at radius $s'\ge100\mathsf H_*$. Loop erase its sequence of large squares, obtaining $k\ge s'/(2\mathsf H_*)$ distinct squares starting at $D$. Outside an event of probability at most $2^{-s'/(10^7Q)}$, every such sequence has at most $k/4$ failures. Indeed the 400-color count of Lemma 7 now bounds the sum by
+$\sum_{k\ge s'/(2\mathsf H_*)}400\,16^k\,2^{-k \mathsf H_* /(160000Q)}$,
+giving the assertion. For each of its successful squares whose center is at distance $>2\mathsf H_*$ from the destination, the original path visits that square and must subsequently cross its belt. Discarding at most 25 near the destination leaves at least $k/4$ such squares for $k\ge50$. A color class contains at least $k/1600$ of them, with disjoint belts. The path therefore costs at least $s'/(4\cdot10^5 Q)$. Use Lemma 7 step 1 on all intact wall costs and unitarity on failure. Since $D_2\ge(10^6 QD_1)^{100}$ and $\mathsf H_*\ge S_n^\circ$, the expected squared entry is at most $\ee^{-s'/D_2}$. Summing at most $10^4(s')^5 \ee^{-s'/D_2}$ per radius (including all source sites) gives (19) by the tail estimate of Lemma 8 (\nref{oc-jumps}). This proof includes a large square touching the physical boundary.
+\step{1}{5} There is an event ${\mathcal{G}}$ of probability at least $1/2$, contained in ${\mathcal{P}}$, on which
+\[
+ \begin{gathered}
+ K\le10^{-10000},\\
+ 10^{-2003}\le
+ \mathsf J_c:=\tfrac12\sum_{a,j\in I_c}|D'_{aj}|^2 |\mathsf F(a)-\mathsf F(j)|_2^2
+ \le M_0,\\
+ \|\mathsf F_\nu T_c\|_2\le M_0^3 .
+ \end{gathered}\tag{20}
+\]
+\pf Indeed (18) gives the first except with probability $10^{-10000}$ on ${\mathcal{P}}$. Lemma 8(b) in the deep square gives the lower bound except with probability 0.01, since the deep neighborhoods are wholly intact. For the upper bound extend $\mathsf F$ from $I_c$ by the same radial cutoff as in step 2, without the sign or indicator. It has support radius $2r$ and Euclidean Lipschitz bound $10/r$. Apply (13) with radius $2r$ (the probe strength is at most $(2r)^{-1/2}$), and (8) with sum of squared oscillations at most $10^9$ (at most $(4r+201)^2$ tiles of oscillation at most $1000/r$). The expected internal contribution is bounded by $10^{13}(1+D_*)$, giving exceptional probability at most 0.01. In (19) the far weighted squared norm is at most 1 except with probability 0.01, and the near squared norm is at most $10^4M_0^4 K$. Including the slot error proves the asserted probability.
+\step{1}{6} A deterministic cutoff comparison will also be used later.
+\pf For a solution matrix $\Psi=GY_{\mathrm{sources}}$ and a site multiplier $\varphi$ with nearest-neighbor differences at most $a'$, assume both endpoints of every changing edge have an artificial port of strength $\lambda$. Write $Y_{\mathrm{belt}}$ for those artificial columns, or any larger set of such columns. The commutator residual $[-A,\varphi]\Psi$ equals $Y_{\mathrm{belt}}C'$ with
+\[
+ \|C'\|_2\le(4a'/\lambda)\|Y_{\mathrm{belt}}^{\mathsf t}\Psi\|_2 .                       \tag{21}
+\]
+Indeed divide each changed-edge coefficient by the two square-root strengths and bound the operator norm by row and column sums. The absorbed correction has norm at most $\|C'\|_2$ by Lemma 1 (\nref{oc-ports}). This works also after right multiplication of the source columns and when correcting in a different system agreeing on the support of the cutoff including changing edges.
+
+On ${\mathcal{P}}$ put $\mathsf J_c'=I_c^c$ among the root ports. All $\mathsf J_c'$ ports are beyond the annulus. Use sources $\mathsf J_c'$ with identity or $\mathsf F_\nu|_{\mathsf J_c'}$ on the right, and a cutoff one inside $M_0r$, zero from $2M_0r$ on, linear in between. The cutoff kills the original sources. By (21), symmetry and (20), on ${\mathcal{G}}$ we have for both components
+\[
+ \|D'_{I_c \mathsf J_c'}\|_2+\|D'_{I_c \mathsf J_c'}\mathsf F_\nu|_{\mathsf J_c'}\|_2
+ \le4(\sqrt K+M_0^3)/(M_0r\lambda)\le M_0^{-7}.                                  \tag{22}
+\]
+\step{1}{7} Form the analytic function
+\[
+ \mathfrak h_c(z)=\sum_{\nu=1}^2\operatorname{tr}\mathsf F_{I,\nu}
+ \big[\mathsf F_\nu\det S(z)- S(z)\mathsf F_\nu\operatorname{adj} S(z)\big],
+\]
+where $S(z)$ closes the artificial ports by (1). On the circle its modulus is that of $\mathfrak H_c(z)$, the real expression for $\mathfrak H_c^0$ with $S'$ replaced by $S(z)$, by unitarity. On ${\mathcal{G}}$,
+\[
+ |\mathfrak h_c(0)|\ge10^{-2005},\qquad \int |\mathfrak H_c(z)|^{1/4}\,dm(z)\le M_0^{10}               \tag{23}
+\]
+for normalised circle measure $m$.
+\step{2}{1} We have $D'D'^*=I_{\mathrm{id}}-T_cT_c^*$, hence $|\det D'|\ge\sqrt{1-K}$ by multiplying $1-\lambda_j$ over eigenvalues of $T_cT_c^*$, and $\|(D')^{-1}-D'^*\|_{\mathrm{tr}}\le K/\sqrt{1-K}$.
+\pf In $\mathfrak h_c(0)/\det D'$, replacing the internal block of the inverse by the adjoint costs at most $4K$ by $\|\mathsf F_{I,\nu}\|\le1$. The internal expression then equals
+\[
+ \mathsf J_c+\sum_{a\in I_c}|\mathsf F(a)|_2^2\big(1-\sum_{j\in I_c}|D'_{aj}|^2\big).
+\]
+This follows by expanding the square and using symmetry. The added term lies between 0 and $2(K+M_0^{-14})$. The external trace has modulus at most $2M_0^{-7}(M_0^{-7}+2K)$ by (22) and the inverse-adjoint difference. This proves the lower bound and also bounds the expression with $D',D'^*$ throughout by $2M_0$ in modulus.
+\step{2}{2} Write $\Delta=S(z)-D'$.
+\pf In $\mathfrak H_c(z)$ the two linear terms for each component are conjugates with trace coefficient $T_c^{\mathsf t}\mathsf F_\nu D'^* \mathsf F_{I,\nu}T_c$, of trace norm at most $M_0^3\sqrt K$ by the Hilbert--Schmidt product inequality. Lemma 2 (\nref{oc-ports}) applies, since $|z|=1$. The quadratic term is bounded by $\|\mathsf F_{I,\nu}\Delta\|_2\|\Delta \mathsf F_\nu\|_2$. The sandwich scales of Lemma 2 are at most $K,\sqrt K M_0^3$, respectively. Cauchy--Schwarz with moments $1/2$ and subadditivity at exponent $1/4$, including the constant from step 1, give the second bound of (23).
+\qedstep{2}
+\pf Substeps $\langle2\rangle1$ and $\langle2\rangle2$ give the two assertions of (23).
+\step{1}{8} The common closing shift of the $q_i$ on ${\mathcal{C}}$ is $\lambda u$, with $u$ standard Cauchy under $m$.
+\pf On ${\mathcal{P}}$, recomputing the labels after this shift gives exactly $\mathfrak H_c(z)=\mathfrak H_c^0(q+\lambda u\one_{\mathcal{C}})$ using the same acceptance uniforms. Every affected tile lies wholly in the gap and no higher slot was drawn there. The gap uses true values throughout in the intermediate system on this event, and all other tiles are disjoint. The event itself is unchanged. For $|u|\le M_0^{100}$ the $L^2$ norm of the shifted density relative to the true one is
+\[
+ \exp\big(|{\mathcal{C}}|\lambda^2 u^2/(2w^2)\big)\le\exp(M_0^{224}),
+\]
+by completing the square and $|{\mathcal{C}}|\le25 M_0^2r^2$. The choice of test square is independent. For $b=10^{-40000}$, by (17), Markov and Cauchy--Schwarz the joint probability of ${\mathcal{G}}$ and $|\mathfrak H_c(z)|>b$ under circle and original randomness is at most
+$M_0^{-100}+\exp(M_0^{224})\sqrt{a_*/b}\le2 M_0^{-100}$,
+where the first term bounds the Cauchy tail. Consequently
+\[
+ \E \one_{\mathcal{G}}\int |\mathfrak H_c(z)|^{1/8}\,dm
+ \le b^{1/8}+M_0^5\sqrt{2M_0^{-100}}<10^{-1000}.
+\]
+Yet the left side is at least $\tfrac12(10^{-2005})^{1/8}$ by (23) and submean for $|\mathfrak h_c|^{1/8}$. For clarity, if $\mathfrak h_c$ is rational and regular on the closed disk, $(|\mathfrak h_c|^2+\varepsilon)^{p/2}$ has Laplacian $2p|\mathfrak h_c'|^2(|\mathfrak h_c|^2+\varepsilon)^{p/2-2}(\varepsilon+(p/2)|\mathfrak h_c|^2)\ge0$. Its circular mean is nondecreasing by integration over concentric disks, and one can let $\varepsilon$ decrease to zero. Lemma 1 supplies regularity. This contradiction proves (16).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle8$: under the assumption $d_n^\circ\ge u_*$, $d_n^\circ-d_m^\circ\le\delta_*$ of step $\langle1\rangle2$, step $\langle1\rangle8$ ends with a contradiction (``This contradiction proves (16).'').
+
+\medskip\noindent\textbf{Part (b), proof of Corollary 11.}
+\step{1}{1} Each pair satisfies the scale ordering of Proposition 10, since $L_k\ge k$ for all integers $k\ge0$.
+\pf If none of the starting indices worked, summing (16) would force a negative density by (15). The deterministic recursion (24) involves only finitely many integer operations. No numerical evaluation of any $d_n^\circ$, and no common winning index for different energies, is required.
+\qedstep{1}
+\pf Step $\langle1\rangle1$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} In section 7 the report writes $d_n^\circ$, $\mathscr B_n$, $S_n^\circ$, $L_j$, $b_n$ and $D_*$ without redefinition: they are those of its sections 3, 4, 5 and 6, and $D_*=\mathscr B_0^{100}$ is from Corollary 9. The sentence beginning ``Here $d_n^\circ$ is'' in the statement above is the transcriber's pointer to the nodes that define them; it adds no hypothesis. The report's summary (display of inputs to the rate) writes $n_0=2^{4M_0^{1000}}$ and $j_*=2D_*n_0$; with $a_*=2^{-M_0^{1000}}$ and $\delta_*=a_*^4=2^{-4M_0^{1000}}$ this is the same number as $n_0=\delta_*^{-1}$ and $j_*=2D_*/\delta_*$ of (24) (the transcriber's arithmetic check).
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) Proposition 10 is a statement about the numbers $d_n^\circ$, $d_m^\circ$ of \nref{oc-jumps} for scales $L_n\ge\delta_*^{-1}$ and $L_m\ge S_n^\circ M_0^{1000}$; the parameters are the fixed ones of the setting, the estimates inside the proof are uniform in the side $N$ of the finite square (REVIEW56 question 4, lines 125 to 128) and in $E$ and $w$. (ii) Corollary 11 gives, for each $\abs E\le4096$ and $w\in[2,3]$, at least one index $n=n_j$, $0\le j<j_*$, with $d_n^\circ<u_*$ and the pair $(n,m=n_{j+1})$ with $r=L_m^{100}\le r_*:=L_{n_{j_*}}^{100}$; the winning index may depend on the energy, and the report notes that no numerical evaluation of any $d_n^\circ$ and no common winning index for different energies is required. $r_*$ is an explicit finite integer given by the recursion (24) and the displayed parameters. (iii) REVIEW56b (round 2, lines 14 to 28) finds that for the magnetic Hamiltonian $H_\phi$, $\phi\notin\pi\Z$, steps $\langle1\rangle2$, $\langle1\rangle3$, $\langle1\rangle5$ of Proposition 10 and Corollary 11 fail in an essential way (they rest on \nref{oc-tiles}, display (8), and \nref{oc-jumps}, display (15), hence on step $\langle1\rangle3$ of \nref{oc-ports} (a)); the analytic and algebraic parts (steps $\langle1\rangle7$ and $\langle1\rangle8$ after symmetrising $\mathfrak H_c^0$) survive for $H_\phi$ after modification. This node states nothing for $H_\phi$. (iv) REVIEW56 question 1 (lines 56 to 58) records, as the referee's reading, that the argument uses the planar geometry at three places where $r^{d-2}=1$: display (14) of \nref{oc-jumps} (hence (18) of step $\langle1\rangle3$), the Gaussian shift exponent of step $\langle1\rangle8$, and the domination step of the rectangle contraction of the neighbouring section; in $\Z^3$ they fail. This node states only the planar case.
+\end{remark}
+\begin{remark}
+\emph{Check.} Exact symbolic identities on small patches, by the referee's programs \texttt{review56\_gemini\_scratch/verify\_identities.py} and \texttt{verify\_extra.py} (run with \texttt{nice -n 10 python3 -B <path>}; no sampling): in exact \texttt{sympy} on a $3\times3$ and a $4\times2$ patch, the internal trace identity of substep $\langle2\rangle1$, $h_c(z)=\det S(z)\,H_c(z)$ with $\abs{\det S(z)}=1$ on the circle, and the commutator identity (21); and the first-variation cross-term identity $\mathcal E_{S'}(f+t'\psi)=\mathcal E_{S'}(f)+(t')^2\mathcal E_{S'}(\psi)-2t'r^2\sum_D\one_{\mathcal P_D}\abs{H^0_{c,D}}$ of step $\langle1\rangle2$ (REVIEW56 lines 200 and 207; the report's normalised form is the displayed equation of step $\langle1\rangle2$ with the factor $M_0^{-4}$). These small patches are checks of formulas and of code, not evidence about the lattice. The inequalities of the proof were checked by reading: REVIEW56 question 4 (lines 124 to 138) records the checks of (15), of the uniformity in $N$ and $E$ (steps $\langle1\rangle4$, $\langle1\rangle7$), of the two-sided bound (20) (with the probabilities $10^{-10000}$, $0.99$, $0.01$, $0.01$ and $\mathbb P(\mathcal P^c)<r^{-10}$ summing to $\mathbb P(\mathcal G)\ge1/2$), of the lower bound in (23) ($\abs{h_c(0)}\ge10^{-2005}$), of the subharmonicity argument ($\Delta(\abs{h_c}^2+\varepsilon)^{p/2}=2p\abs{h_c'}^2(\abs{h_c}^2+\varepsilon)^{p/2-2}(\varepsilon+\tfrac p2\abs{h_c}^2)\ge0$ with $p=1/8$, giving $\mathbb E\one_{\mathcal G}\int\abs{H_c}^{1/8}\,dm\ge\tfrac12(10^{-2005})^{1/8}>10^{-252}$ against the upper bound $<10^{-1000}$), and of the identification of the probe-free first variation in step $\langle1\rangle8$. REVIEW56b section 5 item 4 (line 196) repeats the audit of steps $\langle1\rangle2$, $\langle1\rangle7$, $\langle1\rangle8$: on every nearest-neighbour edge $\abs{\psi(u)-\psi(v)}_2\le1+2\sqrt2<5$, hence the Lipschitz constant $10$, $\mathcal E_{S'}(\psi)\le100\,\mathcal E_{S'}(f)$ and $c_f\le11$; every factor in step $\langle1\rangle7$ is independent of $N$; $\mathcal P_D$ depends only on the uniforms, so $H_c(z)=H_c^0(q+\lambda u\one_{\mathcal C_D})$ on $\mathcal P_D$.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} The report (its section 14) names the unrefereed manuscript OpenAI, \emph{Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder}, dated September 23, 2026, as the source of the scattering energy, the projected boundary weight, the derivative test for a small root response, the comparison along thinnings, the observation method, the planar first variation, the analytic determinant test and the annular contraction. The author states that the relevant sections of the repository PDF were read directly (Lemmas 3.1 to 3.5, section 4.1, Proposition 5.1 and sections 5.2 to 5.6, Propositions 6.1 and 6.2, Theorem 7.3 and Lemma 7.4, Lemma 8.1 and Proposition 8.2, Proposition 9.1 with its proof, Theorem 10.1 with its annular argument) and that the manuscript was used ``as an unverified source of ideas'': the arguments needed are given in the report, and the author did not verify that manuscript's uniform-disorder theorem or use it as an input. REVIEW56 section 3 (line 221) finds the report's attribution of ideas to the unrefereed 2026 manuscripts, used strictly as inspiration with every required step proved from scratch, accurate; REVIEW56 line 8 says that no unrefereed preprint was used as an input.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} The report (section 14) cites S. Barez, \emph{Exponential dynamical localization for the two-dimensional Anderson model with Gaussian-smoothed disorder}, Hexagon 2612.00422v1, December 4, 2026, as read in part (Lemma 4 and the discussion of Proposition 6 in its section 4, plus the project's literature note for the statement of its Theorem 1 and status); it suggested constant artificial strengths and common translations for a full-support law. The Gaussian translation estimates used in the report are derived directly; Theorem 1 and Proposition 6 of that manuscript are unverified and neither is assumed, and its Lean repository was not run.
+\end{remark}
+\begin{remark}
+\emph{Notation.} The report's $H_c^0$, $H_{c,D}^0$, $H_c(z)$ (first variations) and $h_c(z)$ (the analytic function of step $\langle1\rangle7$) are written $\mathfrak H_c^0$, $\mathfrak H_{c,D}^0$, $\mathfrak H_c(z)$ and $\mathfrak h_c(z)$, and the side $H_*=M_0^2r$ of the large squares is written $\mathsf H_*$, because $H$ and $h$ are reserved. $J_c$ and $J_c'$ (the internal jump sum of (20) and the complement set of root ports) are written $\mathsf J_c$, $\mathsf J_c'$, and the parameter $t'$ of step $\langle1\rangle2$ is written $\mathsf t'$, because $J$ and $t$ are reserved. $\mathsf F_\nu$, $\mathsf F(a)$ are the report's sans-serif affine data (not the bridge-range law $F$). $M_0=2^{D_*^{20}}$, $a_*$, $\delta_*$, $u_*$ are numbers; the letter $M_0$ is kept (it is subscripted and is not the reserved $M$). $S'$ is the intermediate scattering matrix of step $\langle1\rangle1$ (not the abbreviation $S'=S_n^\circ$ of \nref{oc-jumps}); $K=\norm{T_c}_2^2$, $\Delta=S(z)-D'$ and $m$ (the normalised circle measure of (23), not the stage $m$) are local. $r=L_m^{100}$ is a radius, $D$ a large square (not a block of $S$ except in $D'$), $\mathcal P$, $\mathcal G$ events. See \texttt{consolidation/rename/oc.md}.
+\end{remark}

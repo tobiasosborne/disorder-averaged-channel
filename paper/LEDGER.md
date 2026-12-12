@@ -70,7 +70,8 @@ other than the count sentences were not read again.
 | J | 133 | 14 | 0 | 117 | 2 |
 | K | 115 | 8 | 0 | 107 | 0 |
 | L | 180 | 7 | 0 | 171 | 2 |
-| all | 1867 | 125 | 16 | 1701 | 25 |
+| M | 2 | 0 | 0 | 2 | 0 |
+| all | 1869 | 125 | 16 | 1703 | 25 |
 
 # Part A: title page, abstract, introduction, open problems (paper.tex, open.tex)
 
@@ -2774,4 +2775,13 @@ Levels of reading are those of the entries of `paper/references.tex` (the tag in
 | "in the other ten groups the audits found no new mathematics among the supplied steps" | other groups | consolidation/audit/{fc,fm,tt,rp,cg,cp,dg,fb,df,wp}.md "Supplied passages" and "Owner's decisions" | file | project record | supported | The ten groups not read by T6 are fc, fm, tt, rp, cg, cp, dg, fb, df, wp. |
 | "The prose of the fourth campaign was read against the node files by three further agents, which wrote the parts J, K and L" | ledger | paper/ledger/J.md, K.md; this file | file | project record | supported | Parts J and K exist; L is this file. |
 
+
+# Part M: the opening of the division on the magnetic field (paper.tex), added on 12 December 2026
+
+## 1. paper.tex, opening of the division "A magnetic field"
+
+| where | assertion | support | place | status | verdict | note |
+|---|---|---|---|---|---|---|
+| "These results concern the square lattice with a flux φ through every plaquette" | the results of the division are for the Hamiltonian with flux | group M of dag.md (prefixes mf, mp, md, mc, me, mk, mt, mw, and el-field); dictionary section "The lattice in a magnetic field" | statement | project record | supported | scope statement, no mathematical claim; the transcriptions of group M have not been audited (consolidation/audit/PENDING5.md) |
+| "where one of them is used with a field, the result that uses it says which of its statements carry over and proves it" | a zero-field result used with a field is transferred with proof in the node that uses it | mf-estimates, mf-confinement, mf-windows, mc-diamond, mc-times (accepted or checked: the transfer is proved there); mc-transfers, mc-fibres (draft: a transfer is claimed and not proved, and the nodes say so) | statement | project record | supported | holds for the accepted nodes only; the two draft nodes are the exception and are marked draft in the paper |
 

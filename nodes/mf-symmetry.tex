@@ -1,0 +1,46 @@
+\nodehead{mf-symmetry}{Evenness in time and flux, square symmetry and vanishing plateau currents}{accepted}{\nref{mf-estimates}, dictionary}
+\units{physical units ($J,\sigma$, time $t$); the currents are in units of $J$ times a rate}
+\provenance{REPORT57 \S1 (conventions, table of the magnetic conventions, and \S1A, statement and steps $\langle1\rangle1$, $\langle1\rangle2$) and summary item 1 (first sentences)}{REVIEW57 \S2.1 row 1 ``CORRECT''; \S3 paragraph ``\S1 Symmetries and currents: correct'' (``1A $\langle1\rangle1$'' line 64, ``1A $\langle1\rangle2$'' line 66); statement A1 of \S7 (line 210, the final wording)}{\texttt{theory/large\_t/review57\_scratch/symmetry\_check.py} (deterministic, per sample): on a $5\times5$ patch with $\phi=2\pi/3$, $\sigma=2.3$, $t=1.7$ the identities (i) to (iii) of step $\langle1\rangle1$ hold to rounding, the continuity residual is $1.2\cdot10^{-10}$, the plateau currents of $v$ and $-v$ cancel to $3\cdot10^{-17}$ while the largest single-sample plateau current is $0.035$ (REVIEW57 line 70). A check of identities, not a proof}
+\begin{statement}
+Let $J,\sigma>0$, $\phi\in\R$, and let $\Lambda$ be $\Z^2$ or an induced patch of $\Z^2$ with the flux restricted from the plane. Let $H_\phi=-JA_\phi+\sigma\diag(v)$ on $\ell^2(\Lambda)$ with $A_\phi$ the Landau-gauge hopping of the dictionary and $v_x$ independent standard Gaussians (a symmetric law). Let $p_t(x;\phi)$ be the population, $\Pi_{xo}(\phi)$ the plateau of \nref{mf-estimates} (1), $\mathcal P_o=\lvert o\rangle\langle o\rvert$, $B(t)=B_\phi(t)=\Phi_t(\mathcal P_o)$, and for neighbours $i\sim j$ the current $j_{i\to j}(t)=-2J\,\im[a_{ji}B(t)_{ij}]$ (the bond current of the dictionary). Then:
+
+\textbf{(a)} $p_t(x;\phi)=p_{-t}(x;\phi)=p_t(x;-\phi)$ and $\Pi_{xo}(\phi)=\Pi_{xo}(-\phi)$.
+
+\textbf{(b)} On the plane, $p_t(\cdot\,;\phi)$ is invariant under the eight symmetries of the square fixing $o$.
+
+\textbf{(c)} $\dot p_t(j)=\sum_{i\sim j}j_{i\to j}(t)$; the current $j_{i\to j}(t)$ is odd in $t$ and even in $\phi$ (the phases $a_{ji}$ being those of the Landau gauge of the flux written).
+
+\textbf{(d)} Let $\Psi(\mathcal P_o)=\E\sum_E\Sp_{\{E\}}\mathcal P_o\Sp_{\{E\}}$ be the plateau of $B$ in the sense of the atomic formula of \nref{mf-estimates} (a) (its entries are $\E\sum_E\ip x{\Sp_{\{E\}}o}\overline{\ip y{\Sp_{\{E\}}o}}$). It has zero entries between sites of opposite parity, so every plateau bond current $-2J\,\im[a_{ji}\Psi(\mathcal P_o)_{ij}]$ vanishes, at every $\sigma>0$.
+
+All of this concerns ensemble means (averages over the disorder); it fails for a single sample of the disorder.
+\end{statement}
+\begin{proof}
+\step{1}{1} Three identities: with $S_{xx}=(-1)^{x_1+x_2}$, (i) $H_\phi(-v)=-S\,H_\phi(v)\,S$; (ii) $\overline{H_\phi(v)}=H_{-\phi}(v)$ in the Landau gauge; hence (iii) $B_\phi(-t)=S\,B_\phi(t)\,S$ and $B_{-\phi}(t)=\overline{B_\phi(-t)}$. These imply both population identities of (a) for $p_t$.
+\pf $S$ anticommutes with $A_\phi$ on every induced patch of $\Z^2$ (the lattice is bipartite) and commutes with the diagonal, which gives (i). Complex conjugation sends $H_\phi(v)$ to $H_{-\phi}(v)$ in the displayed gauge, which is (ii). The law of $v$ is symmetric, which turns (i), (ii) into the identities of (iii) for the averaged state $B$. The population identities follow from (iii) (the report: ``these imply both population identities''). The hypotheses are: Gaussian (symmetric) law, any induced patch or the plane, flux restricted from the plane.
+\step{1}{2} $\Pi_{xo}(\phi)=\Pi_{xo}(-\phi)$, and the plateau part of (a).
+\pf For the plateau use the atomic formula of \nref{mf-estimates} (a), which is unchanged by time reversal of the averaging window. Thus $\Pi_{xo}(\phi)$ is the limit of the ordinary window averages of $p_t(x;\phi)$, and these coincide with those of $p_t(x;-\phi)$ by step $\langle1\rangle1$.
+\step{1}{3} Part (c): the equation $\dot p_t(j)=\sum_{i\sim j}j_{i\to j}(t)$ with the stated sign, and the parities of $j$.
+\step{2}{1} The equation.
+\pf The diagonal commutator equation gives $\dot p_t(j)=\sum_{i\sim j}j_{i\to j}$, with the sign above. For example $B(t)_{oj}=-\ii Jt\,\overline{a_{jo}}+o(t)$ on an initial bond, which gives $j_{o\to j}=2J^2t>0$. Only the finite hopping row enters the diagonal derivative, so averaging is legitimate.
+\step{2}{2} Oddness in $t$ and evenness in $\phi$.
+\pf Insert the identities of step $\langle1\rangle1$ on opposite parities: the entries of $B(t)$ between sites of opposite parity are odd in $t$ by (iii), and neighbouring sites have opposite parity; the second identity of (iii) gives evenness in $\phi$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} Part (b): square symmetry on the plane.
+\pf Any square rotation preserves the flux and any reflection reverses it. Link configurations of equal flux on the plane differ by a site gauge, by integrating their quotient along paths and filling closed walks with plaquettes. Populations are gauge invariant. Together with the evenness in $\phi$ of step $\langle1\rangle1$ this gives the full symmetry of $p_t(\cdot\,;\phi)$ under the eight symmetries of the square that fix $o$.
+\step{1}{5} Part (d): the plateau currents vanish.
+\pf The plateau uses the atomic formula of \nref{mf-estimates} (a), which is unchanged by time reversal of the averaging window. The entries of $B(t)$ between sites of opposite parity are odd in $t$, so they vanish in the atomic (plateau) limit, which is invariant under reversal of the window. Hence the opposite-parity entries of $\Psi(\mathcal P_o)$ are exactly zero. Neighbouring sites have opposite parity, so every plateau bond current vanishes, at every disorder strength.
+\step{1}{6} The statements are about ensemble means.
+\pf The argument asserts nothing samplewise (the report: ``this argument does not assert samplewise vanishing''); the referee: evenness in the flux is an ensemble statement and fails per sample.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The statement defines the plateau $\Psi(\mathcal P_o)$ of $B$ by the atomic formula that the report names (``the atomic formula in \S2''); that the ordinary windows of $B(t)$ converge entrywise to it, also off the diagonal, is statement A9 of the referee (node \nref{mc-channel}) and is not used here. (ii) In step $\langle1\rangle2$ the unpacking ``the plateau is the limit of the ordinary window averages of $p_t$ and these coincide'' is the transcriber's reading of the report's sentence ``use the atomic formula in \S2, which is unchanged by time reversal of the averaging window''; it does not strengthen it. (iii) In (c) the evenness of the current in $\phi$ compares the Landau gauge at $\phi$ and at $-\phi$, as in step $\langle1\rangle1$ (ii); the current is gauge invariant.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report adds to \S1A statements that statement A1 of the referee does not list and that are therefore not in the statement above: (i) that the same argument proves covariance of the directed bond pattern under all these symmetries fixing $o$ (on a patch only for symmetries preserving it); (ii) that a circulation on a reflection-symmetric circuit about the launch is zero, and that the moment obtained by summing $(i_1j_2-i_2j_1)\,j_{i\to j}$ over unoriented bonds is zero by reflection, with convergence at finite time by the factorial bound of \nref{mf-launch} (on an asymmetric patch this reflection conclusion need not apply); (iii) that there is in particular no mean orbital moment from these currents. REVIEW57 \S3 (line 66) finds the circulation statement correct when restricted to reflection-symmetric circuits and says that on an asymmetric patch only the vanishing of each plateau bond current survives. The statement is for the plane or an induced patch; the square symmetry (b) is for the plane only; the referee's \S3 (line 64) writes the hypotheses as: Gaussian (symmetric) law, any induced patch or the plane, flux restricted from the plane.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee's script \texttt{symmetry\_check.py} (deterministic, per sample, $5\times5$ patch, $\phi=2\pi/3$, $\sigma=2.3$, $t=1.7$) verified the identities of step $\langle1\rangle1$ to rounding, the continuity equation with residual $1.2\cdot10^{-10}$, and that the plateau currents of $v$ and $-v$ cancel to $3\cdot10^{-17}$ while the largest single-sample plateau current is $0.035$; this last number shows the ensemble nature of (d). The sign of the current was checked by $B_{oj}=-\ii Jt\,\bar a_{jo}+o(t)$, which gives $j_{o\to j}=2J^2t>0$ (REVIEW57 line 66). These are identity checks on one patch and one parameter set; they are not a proof.
+\end{remark}

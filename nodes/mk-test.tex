@@ -1,0 +1,88 @@
+\nodehead{mk-test}{A finite-distance test of the marker: a localised family cannot span a band of nonzero marker}{checked}{\nref{me-spectral}, \nref{mk-marker}, dictionary}
+\units{hopping units; the statement is a statement about covariant operators on the plane and does not involve $K$, $\lambda$ or $t$}
+\provenance{REPORT58 \S5A, display (5.1), steps $\langle1\rangle1$ to $\langle1\rangle4$, and \S5B (step $\langle1\rangle1$)}{REVIEW58 \S2 (\S5A, 5B: ``correct''), \S4 (rerun table), verdict table row 2a ``CORRECT''; statement A8 of \S6 (``reproduced: $20\pi(.124)^2<1$, $3\pi/83+.01<.124$''); no repair}{the constants $20\pi(.124)^2=.9661<1$ and $3\pi/83+.01=.12355<.124$ recomputed by the referee; trilinear bounds tested on random finite matrices (a check of algebra); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} The trace per lattice site $\mathcal T$ is that of \nref{me-spectral} (dictionary), extended to operators with extra finite label fibres at the sites and with an auxiliary uniformly shifted periodic tiling independent of the potential: all operators in this statement are covariant under translations, including translation of this auxiliary randomness. $P$ is a projection on the physical lattice $\ell^2(\Z^2)$ (magnetically covariant, as in \nref{mk-marker}), extended by zero to the labels, which obeys the envelope of \nref{mk-marker}
+\[
+ \E\abs{P(x,y)}\le C\,\ee^{-w\abs{x-y}_1},\qquad C\ge1,\ w>0,
+\]
+and has $\abs{\mathfrak c(P)}\ge1$. Put
+\[
+ R_0(C,w)=\max\Bigl(1,\Bigl\lceil\frac4w\log\frac{100\sqrt{24C}}{(1-\ee^{-w/2})^2}\Bigr\rceil\Bigr).
+\]
+$Q$ is a diagonal projection on the labels and $W=PWQ$ is a contraction from labels to sites. For integers $m,R$ (local here: $R$ is not the escape radius) put
+\[
+ \mathcal L_W=\mathcal T(Q-W^*W),\qquad
+ \mathcal E_W=\E\sum_{\beta\text{ at }o}\ \sum_{\abs x_\infty>m}\abs{W(x,\beta)}^2 .
+\]
+
+\textbf{(a) The test.} For integers $m\ge R\ge R_0(C,w)$,
+\[
+ \frac1{(83m)^2}\ \le\ \mathcal T(P)-\mathcal T(Q)+4\mathcal L_W+2\pi^2\mathcal E_W .\tag{1}
+\]
+
+\textbf{(b) Isometric case.} If $W^*W=Q$, the right-hand side of (1) can be replaced by $\mathcal T(P)-\mathcal T(Q)+(\pi^2/2)\mathcal E_W$.
+\end{statement}
+\begin{proof}
+\step{1}{1} A bounded finite-range approximation $\mathcal A=S_mW$ of $W$, with $\norm{\mathcal A}\le3$, $\norm{\mathcal A-W}_2^2\le\mathcal E_W$ ($\norm B_2^2=\mathcal T(B^*B)$), $\norm{\partial_j\mathcal A}\le6m$, $\norm{\partial_jS_RP}\le6R$, and $\norm{\partial_j(P-S_RP)}_2\le.01$.
+\pf Let $S_m$ act on matrix entries by the product in the two coordinates of the multiplier $2(1-\abs n/(2m))_+-(1-\abs n/m)_+$. This is one through $m$, decreases linearly to zero at $2m$ and lies in $[0,1]$. Its operator norm as a map on bounded operators is at most three. In one variable this trapezoid is the cross-correlation of two interval indicators of lengths $3m$ and $m$ centred together, divided by $m$. The Fourier kernel therefore has normalised $L^1$ norm at most $\sqrt3$ by Parseval and Cauchy--Schwarz. Average conjugations by coordinate phases with the product kernel. Thus $\mathcal A=S_mW$ has norm at most three and $\norm{\mathcal A-W}_2^2\le\mathcal E_W$.
+
+For a matrix with coordinate range $n>0$ its commutator norm in that coordinate is at most $n$ times its norm. Indeed on $[-1,1]$ use
+\[
+ x=\frac8{\pi^2}\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}\sin\bigl((2j+1)\pi x/2\bigr).
+\]
+This is the Fourier series of the odd period-four triangular wave equal to $x$ on $[-1,1]$, reflected at one. Integration on its two linear pieces gives the coefficients, absolute convergence and uniqueness give equality, and evaluation at one gives absolute coefficient sum one. Substitute coordinate difference divided by $n$ into each entry. Each sine multiplier is the difference of two phase conjugations divided by $2\ii$ and costs at most one. Range zero gives zero. In particular $\norm{\partial_j\mathcal A}\le6m$ and $\norm{\partial_jS_RP}\le6R$.
+
+For $P$ itself the error in the derivative in trace norm of order two is at most
+\[
+ \Bigl(4C\sum_{n>R}n^3\ee^{-wn}\Bigr)^{1/2}
+ \le\frac{\sqrt{24C}}{(1-\ee^{-w/2})^2}\,\ee^{-wR/4}\le.01 .
+\]
+Use the $4n$ sites at Manhattan distance $n$ and $n^3\le6\binom{n+2}{3}$. Thus no bounded-commutator hypothesis on $P$ is required.
+\step{1}{2} Rotation of labels: with $\mathsf U(B)=\exp((\pi/2)(B-B^*))$ for a rectangular operator $B$ extended by zero to the direct sum, and $Q'=\mathsf U(\mathcal A)Q\,\mathsf U(\mathcal A)^*$, one has $\norm{\partial_jQ'}\le3\pi m$, $\mathfrak c(Q')=0$ and $\norm{P-Q'}_2^2\le\mathcal T(P)-\mathcal T(Q)+4\mathcal L_W+2\pi^2\mathcal E_W$.
+\pf Indeed use the derivation $\ii\partial_j$ (phase differentiation) in differentiating the exponential by Duhamel. The off-diagonal skew generator derivative has norm $(\pi/2)\norm{\partial_j\mathcal A}$. Differentiation of the rotated projection is a commutator with the logarithmic derivative of the unitary, costing at most the latter norm since only the two off-diagonal blocks across the projection remain. For the marker use the frame $B'=\mathsf U(\mathcal A)Q$, with $B'^*B'=Q$. With $\nabla_j=\ii\partial_j$, the curvature trace for $Q'$ up to its scalar prefactor is
+\[
+ \mathcal T\bigl((\nabla_1B')^*(1-Q')\nabla_2B'-(\nabla_2B')^*(1-Q')\nabla_1B'\bigr).
+\]
+This follows by differentiating $Q'B'=B'$ and using cyclicity. The identity part vanishes by integration by parts and commuting derivations, since $\mathcal T(\nabla_jZ)=0$. The $Q'$ part is a trace of a commutator because $(\nabla_jB')^*B'=-B'^*\nabla_jB'$. All these bounded derivatives exist by norm differentiation of the exponential series for the finite-range generator.
+\step{2}{1} The distance: $\norm{P-Q'}_2^2\le\mathcal T(P)-\mathcal T(Q)+4\mathcal L_W+2\pi^2\mathcal E_W$.
+\pf For the distance, $\norm{(1-P)\mathsf U(W)Q}_2^2\le\mathcal L_W$. The site component belongs to $P$ and the label component is $\cos((\pi/2)\sqrt{W^*W})Q$ by the series. Use $\sin(\pi x/2)\ge x$ for $0\le x\le1$. By Duhamel and trace cyclicity, $\norm{\mathsf U(W)-\mathsf U(\mathcal A)}_2^2\le(\pi^2/2)\norm{W-\mathcal A}_2^2$, the two off-diagonal blocks giving the factor two. Finally $\norm{P-Q'}_2^2=\mathcal T(P)-\mathcal T(Q)+2\norm{(1-P)\mathsf U(\mathcal A)Q}_2^2$. The squared triangle inequality gives the result.
+\qedstep{2}
+\pf The two paragraphs above and step $\langle2\rangle1$.
+\step{1}{3} Quadratic cancellation: write $\mathsf D=P-Q'$, $\varepsilon=\norm{\mathsf D}_2$, $\mathsf h=3\pi m\varepsilon+.01$, and $\Omega(B_0,B_1,B_2)=\mathcal T\bigl(B_0(\partial_1B_1\,\partial_2B_2-\partial_2B_1\,\partial_1B_2)\bigr)$. Then $\Omega$ is cyclic, and for $\Xi_1,\Xi_2$ derivatives of $P$ or $Q'$: $\abs{\mathcal T(\mathsf D\Xi_1\Xi_2)}\le\mathsf h^2$ when $\Xi_1,\Xi_2$ are both derivatives of $P$ or both of $Q'$, and $\abs{\mathcal T(\mathsf D\Xi_1\Xi_2)}\le3\mathsf h^2$ when one is a derivative of $P$ and the other of $Q'$.
+\pf The trilinear expression $\Omega$ is cyclic by integration by parts and commutation of derivatives. For factors chosen from $P,Q',\mathsf D$ this follows first with $P$ replaced by $S_lP$ as $l\to\infty$ and then by passage to the limit. The derivatives converge in the trace Hilbert space by the exponential bound and the factors are uniformly bounded, converging in trace norm of order two. To pass an undifferentiated difference against two order-two derivatives, approximate each derivative in order two by a bounded truncation and use Cauchy--Schwarz first on the errors. This argument also justifies the differentiated projection identities by the product rule (or differentiate the phase action in order two by dominated convergence on matrix elements).
+\step{2}{1} Pure terms.
+\pf For any one of the four derivatives $\Xi_1$ of $P,Q'$, $\norm{\mathsf D\Xi_1}_2,\norm{\Xi_1\mathsf D}_2\le\mathsf h$ by step 1 (of the report's \S5A, step 3, as written there) and $\norm{\mathsf D}\le1$ (the difference lies in $[-1,1]$ in operator order). $\mathsf G=2P-1$ anticommutes with derivatives of $P$ and satisfies $\{\mathsf G,\mathsf D\}=2\mathsf D^2$, $\{\mathsf G,\partial_jQ'\}=2\{\mathsf D,\partial_jQ'\}$, where braces mean anticommutator. For derivatives $\Xi_1,\Xi_2$ both of $P$, insert $\mathsf G^2=1$ cyclically into $\mathcal T(\mathsf D\Xi_1\Xi_2)$. Anticommuting through all three factors leaves minus the original and the term with $2\mathsf D^2$. Hence its modulus is at most $\mathsf h^2$ by Cauchy--Schwarz. The same holds for two derivatives of $Q'$ using $2Q'-1$ and $-2\mathsf D^2$.
+\step{2}{2} Mixed terms.
+\pf For $\Xi_1$ a derivative of $P$ and $\Xi_2$ one of $Q'$ the calculation is
+\[
+ 2\mathcal T(\mathsf D\Xi_1\Xi_2)=
+ 2\mathcal T(\mathsf D^2\Xi_1\Xi_2\mathsf G)+
+ 2\mathcal T\bigl(\mathsf D\Xi_1\{\mathsf D,\Xi_2\}\mathsf G\bigr).
+\]
+The second trace after removing its coefficient is at most $2\mathsf h^2$. For the first, cyclically pair $\mathsf D\Xi_1$ with $\Xi_2\mathsf G\mathsf D$ and use $\mathsf G\mathsf D=-\mathsf D(2Q'-1)$. It costs at most $\mathsf h^2$. This last relation also justifies the pure estimates. Thus the mixed bound is $3\mathsf h^2$.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} If $\varepsilon\le1/(83m)$ then $1\le\abs{\mathfrak c(P)-\mathfrak c(Q')}<1$; hence $\varepsilon>1/(83m)$, and (1) holds.
+\pf Telescope the marker difference, cycling $\mathsf D$ to first position in each term. The three types just bounded give
+\[
+ 1\le\abs{\mathfrak c(P)-\mathfrak c(Q')}\le2\pi\cdot2(1+3+1)\,\mathsf h^2.
+\]
+At $\varepsilon\le1/(83m)$ the last side is at most $20\pi(.124)^2<1$. Here $3\pi/83+.01<.124$. This proves (1).
+\step{1}{5} Part (b).
+\pf Now $(1-P)\mathsf U(W)Q=0$. In the Duhamel formula for $(\mathsf U(\mathcal A)-\mathsf U(W))Q$ the right-hand factor at angle $v\in[0,\pi/2]$ is $\cos(v)Q+\sin(v)W$. Acting on it with $(\mathcal A-W)-(\mathcal A-W)^*$ gives orthogonal site and label parts with combined squared order-two norm at most $(\cos^2v+\sin^2v)\norm{\mathcal A-W}_2^2$ since $W$ is a contraction. The left factor is unitary. Thus $\norm{(1-P)\mathsf U(\mathcal A)Q}_2\le(\pi/2)\sqrt{\mathcal E_W}$. Insert this directly in the distance identity of step $\langle2\rangle1$ of step $\langle1\rangle2$ and retain the same lower estimate.
+\qedstep{1}
+\pf By step $\langle1\rangle4$, $\varepsilon>1/(83m)$; by step $\langle1\rangle2$, $\varepsilon^2\le\mathcal T(P)-\mathcal T(Q)+4\mathcal L_W+2\pi^2\mathcal E_W$, which is (1); step $\langle1\rangle5$ gives (b) by the replacement of the bound on $\varepsilon^2$ in step $\langle1\rangle2$ (distance identity $\norm{P-Q'}_2^2=\mathcal T(P)-\mathcal T(Q)+2\norm{(1-P)\mathsf U(\mathcal A)Q}_2^2$ with $\norm{(1-P)\mathsf U(\mathcal A)Q}_2^2\le(\pi^2/4)\mathcal E_W$).
+\end{proof}
+\begin{remark}
+\emph{Report sentences not in the referee's statement A8, and a reading.} In step $\langle2\rangle1$ of step $\langle1\rangle3$ the report writes ``by step 1 and $\norm{\mathsf D}\le1$''; the transcriber keeps the words and reads ``step 1'' as the bounds of steps $\langle1\rangle1$ and $\langle1\rangle2$ of this node (the error $.01$ of the derivative of $P$ and $\norm{\partial_jQ'}\le3\pi m$), which is how $\mathsf h=3\pi m\varepsilon+.01$ arises; this is a reading and it does not strengthen the statement. After (5.1) the report says: ``In particular a basis of sharply localised vectors cannot span the band even approximately to arbitrary mean precision at fixed scale. No infinite-volume enumeration of such a basis is a hypothesis.'' In step $\langle1\rangle4$ the transcriber's closing line of the qed step (that $\varepsilon>1/(83m)$ gives (1) through the bound of step $\langle1\rangle2$) is the logical form of the report's ``This proves (5.1)'' and adds no estimate; in (b) the factor $\pi^2/2$ arises as $2\cdot\pi^2/4$ from the distance identity, as the report's ``retain the same lower estimate'' says.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (1) is a statement about covariant operators and finite-range approximations at the scale $m$, in the plane. The marker enters only through $\abs{\mathfrak c(P)}\ge1$; the covariance (including that of the auxiliary tiling) is used for cyclicity of the trace per site (\nref{me-spectral}). The symbols $R$, $m$ are integers local to this node; the letters $\mathcal A$, $\mathsf h$, $\mathsf G$, $\mathsf D$, $\Xi_j$, $\mathsf U(\cdot)$ replace the report's $A'$, $H'$, $G'$, $D$, $A_j$, $U(\cdot)$ (see \texttt{consolidation/rename/mk.md}).
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW58 \S2 (\S5A, 5B) and \S4: the referee re-derived ``The multiplier $2(1-\abs n/2m)_+-(1-\abs n/m)_+$ is exactly $(1/m)\cdot\#\{k\in I:k+n\in J\}$ for integer intervals of lengths $3m$ and $m$ centred together, so its Schur norm is $\le\sqrt3$ per coordinate and $\le3$ for the product'' and the commutator bound through the triangular wave (coefficient sum one); the truncation error $(4C\sum_{n>R}n^3\ee^{-wn})^{1/2}\le\sqrt{24C}\,\ee^{-wR/4}/(1-\ee^{-w/2})^2\le.01$ for $R\ge R_0(C,w)$; $\norm{\partial_jQ'}\le3\pi m$; $\mathfrak c(Q')=0$ by the global frame; the distance identity; $\norm{\mathsf U(W)-\mathsf U(\mathcal A)}_2^2\le(\pi^2/2)\mathcal E_W$; the identities $\{\mathsf G,\mathsf D\}=2\mathsf D^2$, $\mathsf G\mathsf D=-\mathsf D(2Q'-1)$; and ``$\abs{\mathfrak c(P)-\mathfrak c(Q')}\le20\pi(\mathsf h)^2$; $3\pi/83+.01=.12355<.124$; $20\pi(.124)^2=.9661<1$''. Reproduced: the two constants $20\pi(.124)^2<1$ and $3\pi/83+.01<.124$ (A8 of REVIEW58). Independent test of the three trilinear bounds on random finite matrices (\texttt{ref\_algebra2.py}, 2000 cases, largest ratios $0.870$, $0.726$, $0.215$, all $\le1$) and of the rotation identities of the proof (\texttt{ref\_algebra.py}, identities to $7\cdot10^{-15}$): these are SAMPLED checks of algebra on finite matrices, ``a check of the algebra''; they are not part of the proof and are not evidence about the lattice. A Bloch computation of the tail of an actual localised family (\texttt{ref\_wannier.py}, floating) gave $m^2\mathcal E_W\approx.07$ to $.16$ against the lower bound $2/(\pi^2\,83^2)=2.9\cdot10^{-5}$ of (b), also a check and not a proof.
+\end{remark}
+\begin{remark}
+\emph{Context and attributions, as the referee's account.} REVIEW58 \S5 (``This is a statement about what I know and what I fetched, not a literature search''): the closest prior results on the implication ``localised basis implies zero marker'' are Monaco, Panati, Pisante and Teufel (arXiv:1612.09552, cited by the report at abstract level): in the periodic case a nonzero Chern number forces an infinite second moment of any composite Wannier basis; and Lu and Stubbs (arXiv:2107.10699, abstract fetched by the referee, not cited by the report): in non-periodic gapped systems a basis with finite $2+\epsilon$ moment forces the Chern marker to vanish. The referee records that (1) and its consequences in \texttt{mk-escape} go further in three ways that the referee has not seen elsewhere: an explicit inequality at a finite distance; no assumption that a basis, or even eigenvectors, exist (the tiling and the two-site bound replace it); and a conclusion for the disorder-averaged plateau of a site launch.
+\end{remark}

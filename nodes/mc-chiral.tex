@@ -1,0 +1,57 @@
+\nodehead{mc-chiral}{Transported diagonal-step coherence of a site launch at second order}{accepted}{\nref{mf-estimates}, \nref{mc-diamond}, \nref{mc-channel}, dictionary}
+\units{physical units, $h=J/\sigma\le2^{-64}$; energies in the integrals of the proof are in $\sigma$-units}
+\provenance{REPORT57 \S7C, display (7.3) (here (1)), steps $\langle1\rangle2$ to $\langle1\rangle5$ (and the introductory paragraph)}{REVIEW57 \S3 (``7C'': $\langle1\rangle1$, (7.3) and $\langle1\rangle5$ found correct); verdict row 3c ``CORRECT''; statement A11 of \S7 (the final wording)}{recomputed by the referee: $\int\rho\mathcal A^2=(\pi^2/3)\int\rho^3=\pi/(6\sqrt3)=0.302299894\ldots$ against a quadrature of the principal value, $0.30229989404$ (referee script \texttt{formula\_checks.py} [F]; deterministic quadrature, not a certificate); the error constants of the centre argument and of the detuning strip, by hand (see the remark \emph{Check})}
+\begin{statement}
+\emph{Setting.} The plane with flux $\phi$ (any $\phi$), $h=J/\sigma\le2^{-64}$, $\ell=\log(1/h)$, $\Psi$ the plateau operation of \nref{mc-channel} (i), $\mathcal P_o=\lvert o\rangle\langle o\rvert$. Let $a=e_1$, $b=e_2$, $c=e_1+e_2$ and $t_{ab}=a_{ac}a_{cb}$, the transport from $b$ through $c$ to $a$ (link phases $a_{ji}$ of the dictionary). Then
+\begin{equation*}
+ \bar t_{ab}\,\Psi(\mathcal P_o)_{ab}=\ee^{\ii\phi}\,\frac{\pi}{6\sqrt3}\,h^2+\varepsilon,\qquad\lvert\varepsilon\rvert\le10^{30}(1+\ell)^4h^{2.1}, \tag{1}
+\end{equation*}
+with $\Psi(\mathcal P_o)_{ab}=\langle a\rvert\Psi(\mathcal P_o)\lvert b\rangle$. Moreover, apply to the output of the site launch the quadrature test on the pair $a,b$ of \nref{mc-diamond} (e) (a binary test whose effect is $(I+\ee^{-\ii\vartheta}E_{ba}+\ee^{\ii\vartheta}E_{ab})/2$ on that pair, in the frame transported through $c$, so that the coherence read is the left side of (1)). Its acceptance probabilities separate by $\dfrac{\pi}{3\sqrt3}h^2\lvert\sin\phi\rvert$ for the pair of fluxes $(\phi,-\phi)$ and by $\dfrac{\pi}{3\sqrt3}h^2\lvert\sin(\phi/2)\rvert$ for $(\phi,0)$, each within $2\cdot10^{30}(1+\ell)^4h^{2.1}$. This is not a bond current (\nref{mf-symmetry}; the plateau bond currents vanish).
+\end{statement}
+\begin{proof}
+\step{1}{1} Reduction to the box of radius 40 and removal of marks near the energy; the centre argument.
+\pf To prove (1) take the radius-40 box using \S~2A (\nref{mf-estimates}) on normalised superpositions of $a,b$, costing at most $4(4h^4+1000K_*h^{10})$ by polarisation. Gauge the two launch bonds to one. Cut energies at $K_*$ with cost $2h^4$ by H\"older. Remove any mark with some site outside $\{o,a,b\}$ within $h^{1/4}$ of $E$. Use the centre argument of 7B (\nref{mc-diamond}) on the product $|u_o|^2|u_a||u_b|$ with $s=.95,c_s\le21$. For a centre in the triple keep the other two factors and pay the extra site probability $2M h^{1/4}$ independently, summing over at most $81^2$ sites. For a centre outside it keep all three factors and drop the event. Including the energy interval and all centres, this costs at most $10^{16}(1+K_*)h^{2.15}$. This estimate is on the full two-dimensional patch.
+
+\step{1}{2} The averaged integrand at a marked energy: the exact formulas, and the tiny-detuning strip.
+\pf At fixed marked $E$ average the root potential. Put $u=v_a-E,v=v_b-E$, $D_2=\mathrm{diag}(u,v)$. For the vector with root coordinate one write $r$ for the coordinates on $a,b$ and $q$ for all remaining coordinates. The two other launch neighbours also couple to the root. Thus the exact formulas to use are
+\[
+ r=(D_2-h^2 K)^{-1}\big[h(1,1)^t+h^2 k\big],\quad \|k\|\le32h^{-1/4},\quad
+ \|q\|\le8h^{3/4}(1+\|r\|).
+\]
+The averaged integrand is $\rho(E+\zeta)r_a\bar r_b/(1+\|r\|^2+\|q\|^2)$, $|\zeta|\le4h(\|r\|+\|q\|)$ by the root equation. If either detuning has modulus $\le h^{1.1}$ the normalised product is bounded by $\min(1,4h/|\text{other detuning}|)$ by the site equation on a unit vector. Integrating gives at most $40h^{2.1}(1+\ell)$ per energy for either the exact or the bare expression.
+
+\step{2}{1} The exact formula is replaced by the bare expression with an error that fits (1).
+\pf Otherwise $\|r\|\le4h^{-.1}$ by inversion and each coordinate equals $h/u$ or $h/v$ with relative error $\le200h^{.65}$ by its equation. The denominator then differs relatively from $1+h^2/u^2+h^2/v^2$ by at most $2000h^{.65}$ and $|\zeta|\le32h^{.9}$. Replacing by the bare expression therefore costs $\le10^6 h^{2.65}(1+\ell)^2$ per energy by integrating the two reciprocal absolute values with these cutoffs. Removing the sea restriction in the bare integral costs at most $10^7h^{2.25}(1+\ell)^2$ off the tiny intervals, by the independent site bound. The bare tails in $E$ are bounded by $2h^4$ using the density at the root and a normalised product at most one. These errors fit (1).
+
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the preceding paragraph of step $\langle1\rangle2$.
+
+\step{1}{3} The bare integral, its limit $h^2\int\rho\mathcal A^2=h^2\pi/(6\sqrt3)$ and the plaquette phase.
+\pf The bare integral divided by $h^2$ is
+\[
+ \int\rho(E)\rho(E+u)\rho(E+v)
+ \frac{uv}{u^2v^2+h^2(u^2+v^2)}\,dE\,du\,dv .
+\]
+On the positive quadrant replace each shifted density by its odd difference using the two sign sums. Its quotient by the variable has absolute integral at most four, bounded by two below one. Removing the regularisation now costs $\le 16\sqrt h+32h$ by splitting either variable at $\sqrt h$. The limit is $\int\rho(E) \mathcal{A}(E)^2\,dE$ with $\mathcal{A}=\mathrm{PV}\int\rho(E+u)\,du/u$. For $m(z)=\int\rho(v)/(v-z)\,dv$, $\int_{\mathbb{R}} m(E+i\eta)^3\,dE=0$ for $\eta>0$ by closing above (on the arc use the Gaussian tail for $|v|>|z|/2$ and $1/\eta$ there). The boundary value is $\mathcal{A}+i\pi\rho$, by subtracting $\rho(E)$ on $|u|<1$ and the Poisson formula. Passage under the integral follows from boundedness on compact intervals and $|m(E+i\eta)|\le 100/(1+|E|)$ for $0<\eta\le1$ by the same subtraction, splitting also at $|u|=|E|/2$ and using Gaussian decay. The imaginary part gives $\int\rho\mathcal{A}^2=(\pi^2/3)\int\rho^3=\pi/(6\sqrt3)$. Restore the two launch links and divide by $t_{ab}$, leaving the positive plaquette phase in (1).
+
+\step{1}{4} The separations of the acceptance probabilities.
+\pf With the binary quadrature above on $a,b$ in the alternate-path reference, the probability separations are
+\[
+ \frac{\pi}{3\sqrt3}h^2|\sin\phi| \quad(\phi,-\phi),\qquad
+ \frac{\pi}{3\sqrt3}h^2|\sin(\phi/2)| \quad(\phi,0),
+\]
+within twice the error of (1). The first uses the imaginary quadrature. The second uses the direction of $e^{i\phi}-1$. These cover the blind spots of the coherent first-order test, except where the fields themselves agree. This is an achievable bias, with no second-order optimality assertion. A test of population alone can also see $\pi$ versus zero at order $h^2$ by (5.3).
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ give (1) with the error collected in steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle2\rangle1$ of step $\langle1\rangle2$ and the cost $16\sqrt h+32h$ of step $\langle1\rangle3$; step $\langle1\rangle4$ gives the separations.
+
+\end{proof}
+\begin{remark}
+\emph{Reading.} (a) The report writes the test as measuring ``$1/2+\Re(\ee^{-\ii\vartheta}B_{ji})$'' for the effect $(I+\ee^{-\ii\vartheta}E_{ij}+\ee^{\ii\vartheta}E_{ji})/2$ (\nref{mc-diamond} (e)); the node uses the pair in the order $(b,a)$ so that the coherence read is $\Psi(\mathcal P_o)_{ab}$ transported by $\bar t_{ab}$. The orientation does not change the separation at the optimal $\vartheta$, which is the modulus of the difference of the two transported coherences. This is the transcriber's reading. (b) ``In the frame transported through $c$'' is the report's ``alternate-path reference''. (c) The symbol $A$ of the report's $\mathrm{PV}\int\rho(E+u)\,\dd u/u$ is written $\mathcal A$ in step $\langle1\rangle3$ because $A$ is the adjacency operator of the dictionary.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report's own wording: ``This is an achievable bias, with no second-order optimality assertion''; the separation is for the stated test only. The report adds, outside A11: ``In particular the imaginary part is odd in field, positive to this order for $0<\phi<\pi$ with this orientation. It is an interferometric observable. It is \emph{not} a circulating nearest-neighbour current'', ``These cover the blind spots of the coherent first-order test, except where the fields themselves agree'' and ``A test of population alone can also see $\pi$ versus zero at order $h^2$ by (5.3)''; the last sentence rests on the unrefereed population law (\nref{md-law}) and is not part of the statement. The order-$h$ signal of the report's step $\langle1\rangle1$ is the corollary (e) of \nref{mc-diamond}.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee reproduced the constants of the proof: with $s=.95$, $c_{.95}=16.0\le21$, the centre argument gives about $8\cdot10^7K_\ast h^{2.15}$ against the stated $10^{16}(1+K_\ast)h^{2.15}$; the tiny-detuning strip gives about $2h^{2.1}(1+\ell)$ per energy against the stated $40$; $\lVert k\rVert\le32h^{-1/4}$ and $\lVert q\rVert\le8h^{3/4}(1+\lVert r\rVert)$ on the good sea (resolvent of the sea of norm at most $2h^{-1/4}$); the stated $10^{30}(1+\ell)^4h^{2.1}$ has many orders of slack (REVIEW57 \S3, 7C). The integral $\int\rho\mathcal A^2$ was reproduced by quadrature of the principal value (value $0.30229989404$ against $\pi/(6\sqrt3)=0.302299894\ldots$): a deterministic quadrature, an identity check, not a certificate.
+\end{remark}

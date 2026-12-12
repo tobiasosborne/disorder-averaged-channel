@@ -1,0 +1,60 @@
+\nodehead{mw-short}{Floors on escape at short and intermediate distances}{checked}{\nref{me-spectral}, \nref{me-moments}}
+\units{units of $J$ ($K=H_\phi/J$, $u=Jt$, $\lambda=\sigma/J$)}
+\provenance{REPORT58 \S10B (lines 751 to 787), summary item 1 (``At $1\le R\le1/(375\lambda)$ there is also a $10^{-4}$ floor'')}{REVIEW58 \S2 (``\S10A, 10B --- correct'', line 328 to 336: ``Re-derived''), verdict table row 1b (``CORRECT''), statement A18 of \S6 (lines 580 to 583), no repair}{referee re-derived $v_2\ge6(1/36+2/289)=.2082>.45^2$ (numerically $v_2=.2803$), $(.45-.1)/(2+1.112/R)\ge.1125>.11$ at $u=30R$, $\lambda u\le.08$, $P_R(\infty)\ge(.03/3)^2=10^{-4}$; floating formula checks \texttt{ref\_clean.py} (the cubic, the determinant and $v_2$, consistent)}
+\begin{statement}
+Flux $\alpha=\pm1/3$, plane, $0<\lambda=\sigma/J\le.206$, $\Delta=(3-\sqrt3)/2$ the half-width of the clean gap, $q'=(\lambda/\Delta)^2$, $B_R=\{\abs x_\infty\le R\}$, $P_R(\infty)=1-\sum_{B_R}\Pi_{xo}$. Then
+\[
+ P_0(\infty)\ge1-\left(\sqrt{(1-q')/3}+\sqrt{2q'/3}\right)^2,\qquad
+ P_R(\infty)\ge10^{-4}\quad(1\le R\le1/(375\lambda)), \tag{1}
+\]
+and, for every integer $R\ge1$ and every time $t$, with $S'=\{x:\abs{x_2}>3R\}$,
+\[
+ \sqrt{p_t(S')}\le3\sqrt{P_R(\infty)}, \tag{2}
+\]
+where $p_t(S')=\sum_{x\in S'}p_t(x)$. The second range of (1) is nonempty only at sufficiently small disorder. These bounds are independent of the marker constants.
+\end{statement}
+\begin{proof}
+\step{1}{1} The first assertion of (1).
+\pf Assign each atomic eigenvector $f$ to the nearest clean band to its energy $E$ (break ties by the lower band), with projection $P'$. Then $\norm{(1-P')f}^2\le\lambda^2\norm{Vf}^2/\Delta^2$ since every other band is at distance at least $\Delta$. The mean sum with weights $\abs{f(o)}^2$ is at most $q'$ by nonnegative transport from $x$ to $y$ of $\sum_f\abs{f(x)}^2v_y^2\abs{f(y)}^2$ and $\sum_f\abs{f(o)}^2\le1$. Use $P'(o,o)=1/3$ for every band. Split $f(o)$ into its two projected parts in the norm with these weights and expectation. By Minkowski this bounds $\sqrt{\Pi_{oo}}$ by $\sqrt{(1-q'')/3}+\sqrt{2q''/3}$, where $q''\le q'$ is the actual mean complementary squared norm with those weights. The expression increases up to $2/3$, and $q'<2/3$. This gives the first assertion.
+\step{1}{2} (Transfer a finite-time test to the plateau.) For every $R\ge1$, with $S'=\{\abs{x_2}>3R\}$, (2) holds.
+\step{2}{1} A contraction $W$ and a truncation $W'$.
+\pf For each sample take the matrix $W_{x,(y,E)}=\mathsf P_{\{E\}}(x,y)$ with a label for each atom at each site. This is a contraction with $WW^*=\mathsf P_{\rm pp}$. Multiply it by the entry multiplier in the vertical displacement $x_2-y_2$ equal to one for modulus at most $R$, zero from $2R$, linear between. The resulting $W'$ has norm at most $\sqrt3$. Indeed the multiplier is the convolution on integers of two interval indicators of lengths $3R$ and $R$ with centres aligned after reflection, divided by $R$. Its Fourier kernel has normalised $L^1$ norm at most $\sqrt3$ by Parseval and Cauchy--Schwarz. The mean squared row norm of $W-W'$ at zero is at most $L'=\sum_{x\notin B_R}\Pi_{xo}$. Its mean squared column sum at site zero over all energy labels has the same bound, by entry symmetry. All these traces are finite by the projection identity. Measurability is as in \S2B of the report (\nref{me-moments}), with translations permuting the atom labels.
+\step{2}{2} The decomposition of the pure point evolution.
+\pf Let $D_u$ multiply each label by $\ee^{-\ii uE}$. The pp evolution is $WD_uW^*$. Use a second truncation $W''$ by the sharp indicator of vertical displacement of modulus at most $R$. The same squared error $L'$ applies and its norm is finite by summing $2R+1$ single diagonals in that coordinate. Write
+\[
+ WD_uW^*=(W-W')D_uW^*+W'D_u(W-W'')^*+W'D_uW''^* .
+\]
+\step{2}{3} The three terms.
+\pf The last term vanishes from the launch to $S'$. For the first take the mean squared row norm at zero, at most $L'$ by contraction, and translate to the mean squared column norm. For the second apply $\norm{W'}\le\sqrt3$ directly to the launch column, giving $3L'$. The squared norm of the continuous evolution on the launch has mean equal to the defect $d_{\rm c}$. Thus the left side in (2) is at most $(1+\sqrt3)\sqrt{L'}+\sqrt{d_{\rm c}}\le3\sqrt{L'+d_{\rm c}}$ by Cauchy--Schwarz. This proves (2).
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$, with $P_R(\infty)=L'+d_{\rm c}$ ($d_{\rm c}=1-\sum_x\Pi_{xo}$ the defect).
+\step{1}{3} (A clean ballistic test.) With $\mathsf N_2=6\sin(3k_2)(3K_{\rm f}^2-6)^{-1}$ on the clean fibres of the infinite plane at flux $1/3$ and $\nu_2=\mathcal T(\mathsf N_2^2)$: $\norm{\mathsf N_2}\le2$, $\nu_2\ge6(1/6^2+2/17^2)>.45^2$, $\norm{\partial_{k_2}\mathsf N_2}\le15$, and, for $\mathsf U_0=\ee^{-\ii uK_0}$ and $u>0$,
+\[
+ \norm{\chi_{S'}\mathsf U_0\delta_o}\ge
+             \frac{\sqrt{\nu_2}-3R/u}{2+15/(u\sqrt{\nu_2})}. \tag{3}
+\]
+\step{2}{1} The operator $\mathsf N_2$ and its bounds.
+\pf On the clean fibres let $\mathsf N_2=6\sin(3k_2)(3K_{\rm f}^2-6)^{-1}$ and $\nu_2=\mathcal T(\mathsf N_2^2)$. This operator commutes with the fibre and gives the derivatives of its three levels by the cubic. Thus $\norm{\mathsf N_2}\le2$ by the norm of the fibre derivative. Moreover
+\[
+ \nu_2\ge6(1/6^2+2/17^2)>.45^2,\qquad
+ \norm{\partial_{k_2}\mathsf N_2}\le15 .
+\]
+Use the upper bounds $6,17,17$ on $\abs{p'}$ on the central and two outer bands, then average the sine square. For the derivative use $\norm{(3K_{\rm f}^2-6)^{-1}}\le.23$ by the band edges, giving $18\cdot.23+6(.23)^2\cdot12\cdot2.733<15$.
+\step{2}{2} The clean column.
+\pf Put $\mathsf U_0=\ee^{-\ii uK_0}$, and let $Y$ be the multiplication by the second coordinate. In the trace inner product, $\langle\mathsf U_0\mathsf N_2,[Y,\mathsf U_0]\rangle_2=u\nu_2$ by Duhamel and fibre trace cyclicity, since the band diagonals of $\partial_{k_2}K_{\rm f}$ are the level derivatives. These clean operators are magnetically covariant since the sine is a combination of translations by three and the other factors are functions of $K_0$. Thus this is a single-column inner product. On $\abs{x_2}\le3R$ its modulus costs at most $3R\sqrt{\nu_2}$ and on the rest move $Y$ to the first factor, using $\norm{[Y,\mathsf U_0\mathsf N_2]}_2\le2u\sqrt{\nu_2}+15$ for $u>0$. Hence (3).
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{4} The second assertion of (1).
+\pf The disordered column differs in root mean square by at most $\lambda u$, by Duhamel and $\E\norm{V\mathsf U_0(u')\delta_o}^2=1$. For unbounded diagonals first truncate in magnitude, use the same second moment upper bound and then take strong resolvent limits. At $u=30R$ the clean bound exceeds $.11$ and $\lambda u\le.08$ on the stated range. Now (2) proves the second assertion of (1). This argument uses a Bloch calculation for the infinite lattice and no finite-system extrapolation.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Identities and arithmetic: REVIEW58 \S2 (10A, 10B): ``$v_2\ge6(1/36+2/289)=.2082>.45^2$ (numerically $v_2=.2803$); at $u=30R$, $(.45-.1)/(2+1.112/R)\ge.1125>.11$; $\lambda u\le.08$; so $P_R(\infty)\ge(.03/3)^2=10^{-4}$. Re-derived.'' and the total in (2) as $(1+\sqrt3)\sqrt{L'}+\sqrt{d_{\rm c}}\le2.91\sqrt{L'+d_{\rm c}}$ (the report writes $3$). \texttt{ref\_clean.py} (floating, formula checks, REVIEW58 \S4): the cubic, the determinant and $v_2$ ``all consistent''. These are formulas checked; no sampled lattice evidence is used. Programs: from the directory \texttt{theory/large\_t/review58\_scratch/}, \texttt{nice -n 10 python3 ref\_clean.py}. The two bounds of (1) and (2) do not use the marker constants or the programs of \S3 of the report.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's $V_2'$, $v_2$ and $U_0$ are written $\mathsf N_2$, $\nu_2$, $\mathsf U_0$ (\texttt{consolidation/rename/mw.md}). (ii) In step $\langle2\rangle3$ the defect $d_{\rm c}$ is $1-\sum_x\Pi_{xo}=1-\mathcal T(\mathsf P_{\rm pp})$ (the report: ``The squared norm of the continuous evolution on the launch has mean equal to the defect $d_{\rm c}$''); that $P_R(\infty)=L'+d_{\rm c}$ is the identity $P_R(\infty)=1-\sum_{B_R}\Pi_{xo}$. (iii) The cubic $p(E)=E^3-6E$ of the fibre and its band data are those of \S3A of the report; the node uses them only as in step $\langle2\rangle1$. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is for $\alpha=\pm1/3$ and $0<\lambda\le.206$ on the infinite plane; the floor $10^{-4}$ is for fixed $R$ in the stated range only, and gives no decay exponent. The test of (3) uses a Bloch calculation for the infinite lattice.
+\end{remark}

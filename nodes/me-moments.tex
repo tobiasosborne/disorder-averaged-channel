@@ -1,0 +1,62 @@
+\nodehead{me-moments}{From fractional-moment bounds to spectral statements}{accepted}{\nref{me-spectral}}
+\units{$J$-units: $K=H_\phi/J=K_0+\lambda V$, energies $E,\gamma$ and heights $\eta$ in units of $J$, $\lambda=\sigma/J>0$ unless stated}
+\provenance{REPORT58 \S2B (statement, displays (2.5), (2.6), steps $\langle1\rangle1$ to $\langle1\rangle4$ with sub-steps $\langle2\rangle1$ to $\langle2\rangle3$ of step 2)}{REVIEW58 \S2 (\S2B): ``correct'' (steps 1 and 2 re-derived in full; the measurable enumeration of atoms in step 3 ``standard; read, no independent write-up''); \S6 statement A3 (final wording), ``Uses: A1''}{none (analytic)}
+\begin{statement}
+\emph{Setting.} Let $\phi\in\R$, $K_0=K_{\phi,0}=-A_\phi$, $K=K_\phi=K_0+\lambda V$, $V=\diag(v)$, $v_x$ independent standard Gaussians, $G=(K-z)^{-1}$, $M=(2\pi)^{-1/2}$, $s=2/3$ (the index $\phi$ is dropped on $K$ in this node). $\Sp_I$, $\Sp_{\mathrm{pp}}$, $\omega_{xy}$, $\mu_y$ are as in \nref{me-spectral}; $\abs{\omega_{xy}}$ is the total variation measure of $\omega_{xy}$ and $\Sp_\gamma=\Sp_{(-\infty,\gamma)}$ (the cut projection). Say that the \emph{fractional-moment bound} holds at $z$ with constants $B\ge1$, $0<w\le.1$ if
+\[
+ \sum_x\ee^{w\abs{x-y}_1}\,\E\abs{G_{xy}(z)}^s\le B\quad\text{for every }y\in\Z^2. \tag{1}
+\]
+This is the bound (2) of \nref{me-gap}.
+
+\textbf{(a) A cut.} Let $\gamma\in\R$ with $\Sp_{\{\gamma\}}=0$ almost surely (for $\lambda>0$ this holds for every fixed $\gamma$ by \nref{me-spectral} (d)), and let (1) hold at $z=\gamma+\ii\eta$ for all real $\eta\ne0$. Then
+\[
+ \E\abs{\Sp_\gamma(x,y)}\le (B+4)\ee^{-w\abs{x-y}_1}. \tag{2}
+\]
+\textbf{(b) A set of energies.} Let $\lambda>0$, let $I\subset\R$ be a Borel set, and let (1) hold at $z=E+\ii\eta$ for all $E\in I$ and all real $\eta\ne0$. Then almost surely $\Sp_I=\Sp_I\Sp_{\mathrm{pp}}$, and for $I$ of finite length $\abs I$
+\[
+ \E\abs{\omega_{xy}}(I)\le 2M\lambda^{-1/3}\,\abs I\,B\,\ee^{-w\abs{x-y}_1}. \tag{3}
+\]
+\textbf{(c) Simplicity.} At every flux and every $\lambda>0$, almost surely every eigenvalue of $K$ is simple.
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (a): (2).
+\pf By scalar spectral calculus the symmetric integral of $G(\gamma+\ii\eta)$ in $\eta$ from $-L'$ to $L'$ tends strongly to $\pi(1-2\Sp_\gamma)$, the scalar integrals being bounded by $\pi$. At $0<\abs\eta\le1$ use $\abs\eta^{s-1}\E\abs{G_{xy}}^s$. At $\abs\eta\ge1$ use the folded conjugation at exponent $.1$ with $4(\ee^{.1}-1)<1/2$, and subtract the diagonal resolvent of $\lambda V$. The conjugated difference has norm at most $8\ee^{.1}/\abs\eta^2$ by the resolvent identity. This proves (2) off the diagonal by integration, since $1/(\pi s)<1$ and $8\ee^{.1}/\pi<4$. On the diagonal use one.
+\step{1}{2} \textbf{Point spectrum is a conclusion.} Almost surely $\Sp_I=\Sp_I\Sp_{\mathrm{pp}}$ in part (b).
+\pf Remove site $y$ and write $K$ in blocks with lower left column $-b_y$, complementary operator $K^{(y)}$. Then
+\[
+ w_y(z)=(K^{(y)}-z)^{-1}b_y,\quad
+ \zeta(z)=z+b_y^*w_y(z),\qquad G_{\cdot y}(z)=(1,w_y(z))/(\lambda v_y-\zeta(z)).
+\]
+For almost every $E\in I$ and almost every exterior, $w_y(E+\ii\eta)$ has a strong limit as $\eta\downarrow0$ and $\zeta(E)$ is real. Here is a justification avoiding any interchange of real-energy and box limits.
+\step{2}{1} In a bounded energy interval $[-b,b]$ the integrals of $\abs{\zeta(E+\ii\eta)}^{1/2}$ are uniformly bounded for $0<\eta<1$.
+\pf Indeed $f(z)=\re\sqrt{-\ii\zeta(z)}$ is positive harmonic, at least $\abs\zeta^{1/2}/\sqrt2$. At $2\ii$ it dominates the Poisson integral of its values on the line of height $\eta$. For this inequality map that half-plane to the disk centred at the image of $2\ii$, use the mean on circles tending to the boundary and Fatou, with boundary density $(2-\eta)/[\pi(E^2+(2-\eta)^2)]$. Since $\norm{b_y}\le2$, $f(2\ii)\le2$. Thus the integral is at most $2\sqrt2\pi(b^2+4)$.
+\step{2}{2} For almost every $E\in I$ and almost every exterior, $w_y(E+\ii\eta)$ has a strong limit as $\eta\downarrow0$.
+\pf Apply Fatou to $\abs\zeta^{1/2}+\norm{G_{\cdot y}}^s$ along $\eta=1/n$, integrating in energy in $I\cap[-b,b]$ and in the field. Step $\langle2\rangle1$ and (1) give almost everywhere a subsequence on which both terms are bounded. Hence $\norm{w_y}$ is bounded along it. Its square is the integral of $((a-E)^2+\eta^2)^{-1}$ in the complementary spectral measure of $b_y$. Monotone convergence and then dominated convergence give the asserted strong limit for all $\eta\downarrow0$, with real scalar pairing. The conclusion depends only on the exterior. Exhaust in $b$.
+\step{2}{3} The spectral measure $\mu_y$ is carried by eigenvalues, almost surely.
+\pf Conditional spectral averaging from \nref{me-spectral} (d) excludes this exceptional null set from $\mu_y$ almost surely. Where the limit exists, if $\lambda v_y\ne\zeta(E)$ then $\int\abs{a-E}^{-2}\dd\mu_y(a)<\infty$ by the same norm argument. For any finite measure the set where this integral is finite has measure zero. Indeed on a bounded region where the integral is at most $n$, cover by intervals of length $r$, each that meets the set having measure at most $nr^2$, and send $r$ to zero. At equality the limiting vector $(1,w_y(E))$ solves the eigenvalue equation, by closedness. Thus the measure is carried by eigenvalues. Take the intersection over sites.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} \textbf{Simplicity and measurability.} Part (c).
+\pf At any coupling $\lambda>0$, for fixed exterior the cyclic subspace of $\delta_y$ is independent of $v_y$, since the nonreal resolvent columns are scalar multiples as the diagonal varies. Their closed span is the cyclic space by spectral calculus, or by uniqueness of the Poisson transforms of the cross measures. Its orthogonal complement reduces every one of these operators, with fixed restriction there. The countable set of eigenvalues of that restriction has zero $\mu_y$ mass almost surely by conditional averaging. Each eigenvalue visible at $y$ is simple in the cyclic subspace by cyclicity. Intersecting over the countable set of sites proves simplicity everywhere in the point spectrum. For measurability take a fixed mixture of site measures with strictly positive summable weights of sum one. Every jump occurs at some quantile with rational probability strictly inside the jump. Enumerate these quantiles, testing the jumps by limits of interval masses and omitting repetitions. This lists all atoms measurably. This construction applies also to the fixed restrictions by projecting the countable site family off the cyclic space (Gram--Schmidt on a countable dense list of resolvent columns). Matrix elements of singleton projections follow by shrinking intervals. Normalised nonzero columns therefore give measurable vectors if required.
+\step{1}{4} \textbf{Variation.} Part (b): (3).
+\pf Conditional averaging gives the more precise density $\rho(\zeta(E)/\lambda)/\lambda$ on the regular part of $I$ in step $\langle1\rangle2$. Indeed the conditional Poisson densities are convolutions with the density of $\lambda v_y$, evaluated at $\re\zeta$ with width $\im\zeta$, bounded by $M/\lambda$. They converge to that value at regular energies. To identify the limit even on a Borel subset, the averaged measure already has bounded density by \nref{me-spectral} (d), so its Poisson densities converge locally in $L^1$ (approximate by continuous compactly supported functions and bound the tails), hence along a subsequence almost everywhere. At visible atoms $\psi_E(x)/\psi_E(y)$ is the $x$ component $b_x(E)$ of $(1,w_y(E))$ by simplicity. On the part where this ratio has modulus at most one, bound $\abs{\psi_E(x)\psi_E(y)}$ by $\abs{\psi_E(y)}^2\abs{b_x(E)}^s$. For the reverse inequality of moduli interchange $x,y$. The first bound costs at most
+\[
+ \int_I M\lambda^{s-1}\,\E\left[\abs{b_x(E)}^s\,
+          \E_{v_y}\abs{\lambda v_y-\zeta(E)}^{-s}\right]\dd E .
+\]
+Indeed Jensen gives the required lower bound on the inner average by $(\lambda^2+\zeta(E)^2)^{-s/2}$ and $\ee^{-a^2/2}(1+a^2)^{s/2}\le1$. Fatou in the full disorder and energy variables bounds the integral after its prefactor by $\abs I\,B\,\ee^{-w\abs{x-y}_1}$ using the Schur formula at positive height. Atoms invisible at either endpoint contribute zero. This proves (3).
+\qedstep{1}
+\pf Parts (a), (b) and (c) are steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle4$, and step $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The report's ``a single cut $\gamma$ with no fixed atom'' is read as: $\Sp_{\{\gamma\}}=0$ almost surely. REVIEW58 \S3 remark 4 asks the node to say which cut projection is meant: a cut projection is $\Sp_{(-\infty,\gamma]}$ or $\Sp_{(-\infty,\gamma)}$; the two agree almost surely under this condition, and the node writes $\Sp_\gamma=\Sp_{(-\infty,\gamma)}$. (ii) In step $\langle1\rangle4$ the symbol $\psi_E$ is the normalised eigenvector at the eigenvalue $E$ (the report writes $u_E$); ``visible at $y$'' is read as $\psi_E(y)\ne0$. The statement of the referee's A3 has ``almost surely every eigenvalue of $K$ is simple'' for every $\lambda>0$ and flux, as transcribed in (c). Neither reading strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The hypothesis (1) is a hypothesis of the statement: this node proves no bound of the form (1); \nref{me-gap} proves it at energies at clean distance $\delta$ from $\operatorname{spec}K_0$ for $\lambda\le\lambda_g(\delta)$, and \nref{me-certificate} at the cuts $\pm(1+\sqrt3)/2$ for $\alpha=\pm1/3$. In (b) the constants are those of (1) uniform in $E\in I$; $\Sp_I=\Sp_I\Sp_{\mathrm{pp}}$ says that the spectral measure of $K$ in $I$ is pure point; it says nothing about the point spectrum outside $I$. The consequence recorded in the report after (3) --- that the variation controls any bounded spectral test of supremum norm one supported in $I$, and in particular the atomic population there --- and the remark that the bounds ``apply on the plane itself'' are not part of the referee's final wording; they are consequences of (3) and of the setting. No bound for $\lambda=0$ is claimed in (b).
+\end{remark}
+\begin{remark}
+\emph{Classical ingredients} (REVIEW58 \S5; the referee asks the nodes to name them). The referee lists, as classical and reproved in place without a name: fractional moments (Aizenman--Molchanov), the Combes--Thomas conjugation, the Simon--Wolff criterion (named by the referee for step $\langle1\rangle2$, where point spectrum is obtained as a conclusion from (1)) and rank-one simplicity (step $\langle1\rangle3$). The report proves each of these in place without citing it; the referee says that, since each is proved in the report, ``nothing is missing mathematically''. Names and attributions are those of the referee; they were not checked against the original papers by the writer of this node.
+\end{remark}
+\begin{remark}
+\emph{Check.} None by computation. The referee re-derived in full: (2) off the diagonal (the bounds $\abs G\le\abs\eta^{s-1}\abs G^s$ on $\abs\eta\le1$ giving $B/(\pi s)$ and, on $\abs\eta\ge1$, the off-diagonal entries of $G-(\lambda V-z)^{-1}$ with conjugated norm $\le8\ee^{.1}/\eta^2$, contributing $8\ee^{.1}/\pi<2.82<4$); step 2 with sub-steps $\langle2\rangle1$ to $\langle2\rangle3$ (positive harmonic minorant, $f(2\ii)\le2$ from $\norm{b_y}\le2$, Fatou, covering argument, and the closedness at $\lambda v_y=\zeta(E)$); the density $\rho(\zeta(E)/\lambda)/\lambda$ from $\mu_y(\{E\})=1/\zeta'(E)$, $\ee^{-a^2/2}(1+a^2)^{s/2}\le1$ and Fatou in step 4. The measurable enumeration of atoms through rational quantiles (step 3) is called ``standard; read, no independent write-up''.
+\end{remark}

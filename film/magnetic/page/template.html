@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather and climate of a charged particle</title>
+<style>
+/*FONTS*/
+.sheet { background: #EDF1EE; color: #161514; padding: 16px; border-radius: var(--radius, 6px); font-family: "Old Standard TT", Georgia, serif;
+  font-size: 17px; line-height: 1.45; max-width: 1240px; margin: 0 auto; box-sizing: border-box; }
+.sheet * { box-sizing: border-box; }
+@media (min-width: 900px) { .sheet { padding: 44px 56px 40px; } }
+h1 { font-weight: 400; font-size: clamp(34px, 5.2vw, 64px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.005em; }
+h2 { font-weight: 400; font-size: clamp(24px, 3vw, 34px); margin: 0; line-height: 1.15; }
+h2 i { font-size: 0.6em; color: #55504A; margin-right: 0.5em; }
+.lead { font-style: italic; font-size: clamp(17px, 1.7vw, 21px); max-width: 46em; margin: 0 0 10px; }
+.mono { font-family: "Cutive Mono", ui-monospace, monospace; font-size: 12.5px; color: #55504A; letter-spacing: 0.01em; line-height: 1.5; }
+section { margin-top: 44px; border-top: 2px solid #161514; padding-top: 14px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.time { font-weight: 700; font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sub { font-style: italic; margin: 6px 0 12px; max-width: 52em; }
+.row { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; margin: 8px 0; font-size: 15.5px; }
+.row label { display: inline-flex; align-items: center; gap: 8px; }
+.row .cap { color: #55504A; font-style: italic; }
+button { font: inherit; font-size: 15.5px; color: #161514; background: none; border: 0; border-bottom: 1px solid #A8644A; padding: 1px 0; margin: 0; cursor: pointer; }
+button:hover { border-bottom-color: #161514; }
+button.on { font-weight: 700; border-bottom: 2px solid #161514; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #A8644A; outline-offset: 3px; }
+select { font: inherit; font-size: 15.5px; color: #161514; background: #EDF1EE; border: 0; border-bottom: 1px solid #A8644A; padding: 1px 2px; }
+input[type=range] { accent-color: #161514; width: 150px; }
+.val { font-variant-numeric: tabular-nums; min-width: 6.5em; }
+.plate { margin: 12px 0 6px; line-height: 0; }
+.plate canvas { display: block; max-width: 100%; }
+#live canvas { cursor: crosshair; }
+.cols { display: grid; grid-template-columns: 1fr; gap: 10px 40px; margin-top: 14px; }
+@media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+.key h3 { font-size: 16px; margin: 0 0 6px; }
+.key p { margin: 0 0 8px; font-size: 15px; }
+.key svg { vertical-align: middle; margin-right: 8px; }
+.tones { display: inline-flex; vertical-align: middle; margin-right: 8px; }
+.tones span { width: 22px; height: 12px; display: inline-block; }
+footer { margin-top: 44px; border-top: 2px solid #161514; padding-top: 12px; }
+footer p { margin: 0 0 8px; font-size: 15px; max-width: 60em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <h1>Weather and climate<br>of a charged particle</h1>
+  <p class="lead">One particle on a square lattice, in a magnetic field and a random potential. Weather is what it does in one potential: this page computes it as you watch. Climate is the average over all potentials, the output of the disorder-averaged channel: it was estimated beforehand from thousands of potentials, with its error, and is replayed here.</p>
+  <p class="mono">H = &minus;J A + disorder. A: hopping to the four neighbours, with a fixed magnetic flux through every plaquette. Disorder: an independent Gaussian energy on every site. EVERYTHING HERE IS SAMPLED, NOT A THEOREM.</p>
+</header>
+
+<section>
+  <div class="head"><h2><i>I.</i>Weather: one potential</h2><div class="time" id="live-time">time 0 / J</div></div>
+  <p class="sub">A packet is launched and the Schr&ouml;dinger equation is solved in the page, exactly to rounding, on a patch of 97 by 57 sites. Click the chart to launch somewhere else.</p>
+  <div class="row"><span class="cap">launch</span>
+    <button data-preset="hall">Hall drift: a push</button><button data-preset="orbit">Orbit: a kick</button><button data-preset="coast">Coast: at the wall</button>
+    <span class="cap">drawn as</span><button data-live-style="chart">weather chart</button><button data-live-style="wind">wind map</button></div>
+  <div class="row">
+    <label><span class="cap">flux per plaquette</span><select id="flux"><option value="64">1/64</option><option value="32">1/32</option><option value="16">1/16</option><option value="8">1/8</option></select></label>
+    <label><span class="cap">field points</span><button id="sign">out of the page</button></label>
+    <label><span class="cap">disorder</span><input type="range" id="sigma" min="0" max="1.5" step="0.05"><span class="val" id="sigma-v"></span></label>
+    <label><span class="cap">force, up the page</span><input type="range" id="force" min="0" max="0.1" step="0.005"><span class="val" id="force-v"></span></label></div>
+  <div class="row"><button id="play">pause</button><button id="relaunch">launch again</button><button id="newpot">another potential</button>
+    <label><span class="cap">speed</span><select id="speed"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select><span class="cap">units of time a frame</span></label></div>
+  <div class="plate" id="live"></div>
+  <p class="mono" id="live-note"></p>
+  <div class="cols key">
+    <div><h3>How to read the chart</h3>
+      <p><svg width="46" height="20" viewBox="0 0 46 20"><g stroke="#161514" stroke-width="1" fill="none"><path d="M40 14H8M8 14l-3.1-5.4M11.2 14l-3.1-5.4M14.4 14l-1.6-2.8"/><circle cx="40" cy="14" r="2" fill="#EDF1EE"/></g></svg>Current of probability at a site. It flows from the feathers to the circle. A full feather is one decade above 10<sup>&minus;5</sup> per unit time, a short one half a decade: this barb says two and a half.</p>
+      <p><span class="tones"><span style="background:#C6DDBD"></span><span style="background:#A9CDA1"></span><span style="background:#88BA85"></span><span style="background:#63A46A"></span><span style="background:#3E8B50"></span></span>Probability at a site, one tone per decade from 10<sup>&minus;5</sup> to 1.</p>
+      <p><b style="font-family:'Abril Fatface',serif;font-weight:400">20</b>&ensp;Isobar: the energy of the packet at that place, in hundredths of J (the potential smoothed over the packet, less the work of the force). H and L mark its highs and lows.</p></div>
+    <div><h3>What to look for</h3>
+      <p>The packet does not roll downhill. It drifts along the isobars, keeping the high ground on one hand, as the wind keeps low pressure on its left on a turning Earth: the mathematics is the same. Pushed up the page, it goes across: the Hall drift. Turn the field over and it goes the other way.</p>
+      <p>Closed isobars round an H or an L hold what enters them. At the wall there are no closed isobars to hold anything: the flow there is one-way.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2><i>II.</i>Climate: the disorder-averaged channel</h2><div class="time" id="clim-time"></div></div>
+  <p class="sub" id="clim-note">Reading the recorded runs.</p>
+  <div class="row"><span class="cap">recording</span>
+    <button data-scene="hall">Hall drift</button><button data-scene="hallm">Field reversed</button><button data-scene="orbit">Orbit</button><button data-scene="coast">Coast</button>
+    <span class="cap">drawn as</span><button data-clim-style="wind">wind map</button><button data-clim-style="chart">weather chart</button></div>
+  <div class="row"><button id="cplay">pause</button><label><span class="cap">time</span><input type="range" id="scrub" min="0" max="100" step="1" value="0" style="width:min(420px,60vw)"></label></div>
+  <div class="plate" id="clim"></div>
+  <p class="mono" id="clim-foot"></p>
+  <div class="cols key">
+    <div><h3>How to read the wind map</h3>
+      <p>Each streak is a point carried by the mean current of probability. The faster it runs, the larger the current, on a scale of decades; where the current is below the floor nothing moves. Nothing is drawn either where the average current is not resolved: less than three standard errors of the estimate.</p>
+      <p><svg width="46" height="12" viewBox="0 0 46 12"><path d="M2 6H44" stroke="#C4527A" stroke-width="1.6"/></svg>Lines of equal mean probability, one per decade.</p></div>
+    <div><h3>As a chart</h3>
+      <p><span class="tones"><span style="background:#F1D3D6"></span><span style="background:#EBBAC3"></span><span style="background:#E39DAF"></span><span style="background:#D87B98"></span><span style="background:#C4527A"></span></span>Mean probability at a site, one tone per decade, with its lines of equal probability; barbs are the mean current, read as above.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Each frame is computed, not illustrated. Part I: Chebyshev propagation of the lattice Schr&ouml;dinger equation in this page. Part II: the same method, run beforehand for thousands of potentials, taken in pairs v and &minus;v, and averaged, with the standard error kept at every site and time; the page replays every third recorded time.</p>
+  <p>The charts follow the surface analyses of the U.S. Weather Bureau, 1940; the wind maps follow Fernanda Vi&eacute;gas and Martin Wattenberg, <i>Wind Map</i>, 2012.</p>
+  <p class="mono">SAMPLED, NOT A THEOREM. Finite open patches; in part II the average is an estimate from /*NPOT*/ potentials a run, not a closed form. Source: film/magnetic/ (sim_mag.py, chan.c, page/).</p>
+</footer>
+</div>
+<script type="application/json" id="meta">/*META*/</script>
+<script type="text/plain" id="blob">/*BLOB*/</script>
+<script>
+/*SIM*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,4 +1,50 @@
-# North star: the certified localisation plateau at intermediate disorder
+# North star
+
+> **Decision of 2026-12-12: the north star is now the averaged channel in a magnetic field.** Set by the project's
+> owner ("magnetic field: ... that is our new north star. Let us now make that our new focus. We are interested in
+> the averaged channel, in 2d, now in the presence of a magnetic field"; the statement and the ladder below were
+> proposed by the owner model and agreed by the owner the same day). The zero-field target of 2026-12-04 follows
+> unchanged under its own heading; it is no longer the goal, and its ladder and rules are kept because the record
+> refers to them.
+
+## The magnetic north star
+
+**Model.** `H = −J·A_φ + σ·diag(v)` on ℤ², `v_x` independent standard Gaussians, `A_φ` the nearest-neighbour hopping
+matrix with flux `φ` through every plaquette (Peierls phases; in the Landau gauge `⟨x+e₁|A_φ|x⟩ = 1`,
+`⟨x+e₂|A_φ|x⟩ = e^{iφx₁}`, and the adjoint entries), `α = φ/2π` flux quanta per plaquette. The object is the averaged
+channel `Φ_t(ρ) = E[e^{−itH} ρ e^{itH}]`, as before. **Benchmark cell (fixed 2026-12-12): flux `α = 1/3`, disorder
+`σ/J = 0.2`.** The value was recommended by the author of `theory/large_t/REPORT58.md` (its summary, item 4, and
+section 11), is the one used in `REPORT59.md` and `REPORT60.md`, and was agreed by the owner the same day. It lies inside the range `0 < σ/J ≤ 0.206` in which the lower
+bound on the escape of REPORT58 holds (refereed: `theory/large_t/REVIEW58.md`, statement A10), and inside its first
+certified strip (`σ/J ≤ 0.201`, onset radius 55000). Up to which disorder non-localised energies survive is not
+known (`theory/large_t/LIT6_magnetic.md`); the benchmark does not depend on that.
+
+**Statement.**
+
+> For the averaged channel at a fixed flux and weak Gaussian disorder: prove that the far tail of the plateau is a
+> power law in the distance, with certified two-sided bounds on its exponent.
+
+The expectation behind it (physics, not a result of this project): at isolated critical energies the localisation
+length diverges with an exponent `ν`, a site launch contains all energies, so the averaged population beyond distance
+`d` should fall like `d^{−1/ν}` and not exponentially, and the averaged second moment should grow like `t^{1−1/(2ν)}`.
+The exponent would be the critical exponent of the quantum Hall transition read off the averaged channel; its value
+is disputed in the numerical literature.
+
+**The ladder.** A prover takes one rung at a time, in order.
+
+| rung | task |
+|---|---|
+| 1 | Strong disorder with a flux: which results of the record hold with a field, and the flux dependence of the plateau, of the time law, of the confinement certificate and of the long-time channel; the handedness of the averaged state (currents) |
+| 2 | A theorem that at weak disorder on the lattice the averaged channel is not exponentially confined (a lower bound on the averaged tails or moments) |
+| 3 | The edge: on a half-plane, the averaged channel of a launch near the edge, its direction of flow and what is quantised |
+| 4 | **North star**: the power law of the far tail of the plateau, with two-sided bounds on its exponent |
+
+All rules of `CLAUDE.md` hold: Gaussian disorder only, explicit constants, no asymptotics from tiny systems, sampling
+is never a certificate, every report is refereed by a different model (the referee is chosen by the owner).
+
+---
+
+# The zero-field north star of 2026-12-04 (history): the certified localisation plateau at intermediate disorder
 
 Formulated on 2026-12-04 from the 29 benchmark calculations in `bench/` and the 681-entry literature database in
 `litdb/`. Supporting numbers: `bench/FRONTIER.md` (per-cell frontier), `bench/METHODS_TABLE.md` (per-method verdicts),

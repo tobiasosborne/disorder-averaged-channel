@@ -1,0 +1,78 @@
+\nodehead{oc-jumps}{Local density of squared jumps and its comparison across stages}{accepted}{\nref{oc-ports}, \nref{oc-interface}, \nref{oc-cells}, \nref{oc-tiles}, \nref{oc-screening}}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J\in[2,3]$, $\abs E\le4096$); lengths in lattice sites}
+\provenance{REPORT56 section 6 (lines 331 to 382): Lemma 8 with displays (11) to (14), Corollary 9 with display (15)}{REVIEW56 section 1, component row Lemma 8 and Corollary 9 (CORRECT: wide and narrow cases checked; planar logarithmic cutoff (14) verified); section 2 questions 1 and 4; no repair required (REVIEW56 section 4)}{none (the referee read the proofs analytically); no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Setting (section 6 of the report).} For the wide square tiling on the whole plane define a \textbf{finite} number $d_n^\circ$. In the square of radius $2\mathscr B_n$ about a tile center, keep whole tiles of the same grid, use stage $n$, no artificial probes, open physical boundary. At the central tile take the expectation of
+\[
+ X_i=\frac1{2\cdot64^2}\sum_{a:\ |i-a|_\infty\le\mathscr B_n/2}
+                         |S_{ai}|^2 |a-i|_2^2 .                                      \tag{11}
+\]
+Here $i$ is the central root port (read zero if absent), $a$ ranges over root ports, and locations are used in the formula. Thus $d_n^\circ=\E X_i$. Translate the same experiment keeping the field and the label uniforms to obtain a local random variable at any bulk tile center. Below write $B'=\mathscr B_n,\ S'=S_n^\circ$. All statements are uniform in $w,E$ in the stated ranges.
+
+\textbf{(a), (b), (c) Lemma 8 (localisation of the auxiliary calculation).} Let $r\ge S'$, $0\le\lambda\le r^{-1/2}$, on a rectangle of longer side at least $r$. For the full stage $n$ the following hold.
+
+(a) At every physical site $i$ the expected sum over all ports there and all destinations of $|S_{ai}|^2 |a-i|_2^2/2$ is at most $(B')^3$. At sites at least $4B'$ from all physical sides the expected sum is at most $64^2 d_n^\circ$ times the tile-center indicator, plus $(B')^{-10}$. At a bulk center the truncated root-to-root contribution divided by $64^2$ differs from (11) in mean absolute value by at most $(B')^{-20}$. The latter comparison also works when only this fixed neighborhood is intact through radius $2B'$, with arbitrary permitted changes beyond it.
+
+(b) In a square of side $N\ge S'$ divisible by 64 with whole tiles, no probes and affine data $f(i)=i\in\R^2$,
+\[
+ \left|N^{-2}\E{\mathcal{E}}_S(f)-d_n^\circ\right|\le (B')^{-2}.                \tag{12}
+\]
+In the deep interior of a square of radius $r$ where the stage is intact, possibly with the stated probes, the sum of the directed jumps from roots in radius $r/4$ to roots within distance $B'/2$ of each of them, weighted by $|a-i|_2^2/(2r^2)$, is at least $d_n^\circ/100$ with probability at least $0.99$, provided $d_n^\circ\ge10^{-2000}$.
+
+(c) For scalar or vector data supported in a square of radius $r$ of Euclidean Lipschitz constant $K/r$ (distances on the lattice), the full-stage mean energy is at most
+\[
+ 10^7 K^2(d_n^\circ+(B')^{-2}).                                                 \tag{13}
+\]
+In a wide square let $M_0\ge 100$, $r\ge S'M_0^{100}$, and assume the square of radius $M_0^2r/4+4B'$ about $c_0$ lies inside the volume. A scalar voltage $\phi$ is zero through radius $2r$, one from $M_0r$ to $2M_0r$, zero from $M_0^2r/4$ on, with interpolation linear in log radius on each intervening interval. Then
+\[
+ \E{\mathcal{E}}_S(\phi)
+ \le \frac{10^{10}(d_n^\circ+1)}{\log M_0}+10^{10}M_0^4(B')^{-2}.                 \tag{14}
+\]
+
+\textbf{Corollary 9.} Put $D_*=\mathscr B_0^{100}$. For all $m>n$,
+\[
+ d_m^\circ\le d_n^\circ+10^6 b_n(1+d_n^\circ),\qquad 0\le d_n^\circ\le D_* .          \tag{15}
+\]
+\end{statement}
+\begin{proof}
+\noindent\textbf{Proof of Lemma 8.}
+\step{1}{1} Lemma 7 (\nref{oc-screening}) bounds the expected tail beyond $B'/2$ by
+$\sum_{k\ge B'/2}100k^3 \ee^{-k/D_2}\le(B')^{-100}$.
+\pf For example $\ee^{-x}\le200!/x^{200}$, and $B'\ge D_2^{1000}$. Nearer terms use unit row mass and at most two ports per site. Compare the inner block of radius $B'/2$ to the cut at $2B'$ by Lemma 7 in the common belt from $3B'/4$ to $7B'/4$. For this comparison at a general bulk site, center the cut at that site, retain the existing grid and keep just the whole tiles within the cut. Where the site is not a tile center, its outgoing contribution after removing the probes is zero. Even after multiplication by $100(B')^5$ the expected cutting error is below $(B')^{-100}$ by (9).
+\step{1}{2} In that local square, except with probability at most $(B')^{-90}$, no label has height $>B'$ and the true inverse has norm at most $(B')^{100}$.
+\pf Indeed union-bound the heights by $2(5B')^2 2^{-(B')^3}$. For the inverse, the mean of the $q$'s is Gaussian independent of their centered differences, with density at most $5B'$ by the site count and $w\ge2$. It shifts all eigenvalues equally, so the failure probability is at most $2(5B')^3(B')^{-100}$. On this event the inverse with cell ports and without probes has norm at most $(B')^{300}$. For unit forcing and solution $u$, absorption gives $\|Y^{\mathsf t}u\|\le\sqrt{\|u\|}$, and the true inverse gives
+\[
+ \|u\|\le (B')^{100}\{1+((B')^{16}+2)\sqrt{\|u\|}\}.
+\]
+This proves the claim by separating $\|u\|\le1$ and its complement. Adding the probe diagonal now changes the old inverse by at most $2\lambda (B')^{600}$ by a Neumann series. Between old ports the scattering difference is bounded by $4\lambda(B')^{600}$. Entries involving a new port, omitting the identity, are bounded by $4\sqrt\lambda(B')^{300}$. Since $S'\ge(B')^{10^6}$, these bounds with $\big||a|^2-|b|^2\big|\le2|a-b|$ for contractions allow the claimed errors even with $100(B')^5$ as multiplier and unitarity on failure. The truncated comparison only needs intact rows in the common belt and interior. This proves (a).
+\step{1}{3} Sum (a) in the large square.
+\pf Within $4B'$ of its boundary use at most $20NB'$ site contributions of size $(B')^3$ and the corresponding omitted bulk scores (bounded by $64^2(B')^2$ per center). Inside use the mean absolute comparison, including the tail. This gives (12). In the deep square, the number $m'$ of centers lies between $r^2/(10\cdot64^2)$ and $r^2/64^2$. Each $X_i\le (B')^2$, and the local copies are independent when the two centers are more than $5B'$ apart. Hence the variance of their average is at most $200(B')^6/m'$ by summing covariances. The chance of a deviation exceeding $10^{-2000}/4$ is at most $3200\cdot10^{4000}(B')^6/m'$. The mean absolute comparison costs a further $4\cdot10^{2000}(B')^{-20}$ by Markov at the same tolerance. Their sum is below $0.01$. Restoring the factor $64^2m'/r^2$ gives (b).
+\step{1}{4} By symmetry one may count outgoing terms from the support twice.
+\pf A square of radius $r$ contains at most $9r^2$ sites, with at most $100 r B'$ in the four edge layers of the ambient rectangle (this covers a narrow rectangle). Part (a) gives (13). For (14) first discard jumps longer than $B'/2$ at cost at most $20 M_0^4(B')^{-100}$ using the global Lipschitz bound $2/r$. For the rest with starting radius $s'$, the difference is bounded by
+\[
+ 10 |a-i|_2/(\max(r,s')\log M_0).
+\]
+This follows from the slopes of the logarithmic ramps, $\log(M_0/8)\ge(\log M_0)/2$, and $B'<r$. At most $8s'$ sites have integer radius $s'\ge1$. Summing $\max(r,s')^{-2}$ over the support gives at most $50\log M_0$ by integral comparison. Part (a) proves (14).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ prove (a) (the report ends step $\langle1\rangle2$ with ``This proves (a).''), step $\langle1\rangle3$ gives (12) and the second assertion of (b), step $\langle1\rangle4$ gives (13) and (14) by part (a).
+
+\medskip\noindent\textbf{Proof of Corollary 9.}
+\step{1}{1} Use (12) in a square of side divisible by 64 exceeding $S_m^\circ$ and apply (8) to the entire square with affine data.
+\pf Each tile has oscillation at most 100. The two errors in (12) are below $b_n$, since the indices in (9) increase. This proves the first inequality. Apply it directly from 0, with $d_0^\circ\le\mathscr B_0^2$, to obtain the second.
+\qedstep{1}
+\pf Step $\langle1\rangle1$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) $d_n^\circ$ is a finite number defined on a finite open square of radius $2\mathscr B_n$ about a tile center in the wide square tiling, at stage $n$, without artificial probes; there is no infinite-volume limit (the report's heading); by the formula (11), $0\le X_i\le\mathscr B_n^2$ (REVIEW56 line 124). All statements are uniform in $w\in[2,3]$ and $\abs E\le4096$. (ii) Part (b) is for a square of side $N\ge S'$ divisible by $64$ with whole tiles and no probes; the second half of (b) needs $d_n^\circ\ge10^{-2000}$. (iii) $M_0$ in part (c) is any number $\ge100$ with $r\ge S'M_0^{100}$; it is specialised in section 7 of the report. (iv) The referee's answer to question 1 (REVIEW56 lines 52 to 60) records that (14) is the first step at which the argument uses dimension two: in $\Z^d$ the logarithmic ramp of (14) has energy $O(1/\log M_0)$ only for $d=2$; sections 1 to 5, part (a), part (b) and (13) and Corollary 9 survive in $\Z^3$ with $N^{-3}$ and $r^3$ scaling. This is the referee's reading; the node states only the planar case. (v) REVIEW56b (round 2, lines 14 to 28) finds that for the magnetic Hamiltonian $H_\phi$, $\phi\notin\pi\Z$, Corollary 9 (display (15)) fails in an essential way (through \nref{oc-tiles}, display (8), and so through step $\langle1\rangle3$ of \nref{oc-ports} (a)), and lists Lemma 8 among the parts that survive for $H_\phi$ after explicit modifications; this node states nothing for $H_\phi$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Read analytically, not computed. REVIEW56 component row Lemma 8 and Corollary 9 (line 35): ``Wide and narrow cases checked; planar logarithmic cutoff (14) verified.'' REVIEW56 question 4 (line 124): $d_n^\circ=\E X_i$ is defined with every symbol defined before use, uniformly in $w\in[2,3]$ and $\abs E\le4096$; Corollary 9 compares $N^{-2}\E\mathcal E_S(f)$ at stages $n$ and $m$ on a square of side $N\ge S_m^\circ$ through (12) and \nref{oc-tiles}~(8), giving $d_m^\circ\le d_n^\circ+10^6b_n(1+d_n^\circ)$ and $0\le d_n^\circ\le\mathscr B_0^{100}=D_*$. REVIEW56 question 1 (lines 53 to 55): the sum $\sum_{s'=r}^{M_0^2r/4}8s'\cdot100/(s'\log M_0)^2$ that underlies (14) is $O(1/\log M_0)$ uniformly in $r$.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} As for \nref{oc-screening}: the report (section 14) says that its sections 5 to 7 use finite bounds on minors and a finite list in place of a limiting energy density; the unrefereed OpenAI manuscript of September 23, 2026 is a source of ideas only.
+\end{remark}
+\begin{remark}
+\emph{Notation.} The report's $d_n^\circ$ keeps its letter: it is a density of squared jumps, not the distance $d=R+1$ of the dictionary; the circle marks it. $B'=\mathscr B_n$ and $S'=S_n^\circ$ are the report's abbreviations ``below'' in this section: $S'$ is here a length; in section 7 of the report $S'$ is a scattering matrix and does not use the abbreviation. $X_i$, $i$ (a site) and $\mathcal E_S$ are as in \nref{oc-ports}; $M_0$ in (c) is a local parameter (not the reserved $M=\norm\rho_\infty$); $D_*=\mathscr B_0^{100}$ is a number and $b_n=L_n^{-10}$ as in \nref{oc-tiles}; $\lambda\in[0,r^{-1/2}]$ is the artificial strength. See \texttt{consolidation/rename/oc.md}.
+\end{remark}

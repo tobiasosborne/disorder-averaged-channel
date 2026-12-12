@@ -259,6 +259,51 @@ stretches of the marked unit vector through $j$ columns (\texttt{tp-shear}); and
 the statistic of energy cells of width $\mathsf w$ with a random offset (\texttt{tp-criteria}).
 \end{description}
 
+\dictsection{The lattice in a magnetic field}
+The nodes of the prefixes \texttt{mf}, \texttt{mp}, \texttt{md}, \texttt{mc}, \texttt{me}, \texttt{mk}, \texttt{mt} and \texttt{mw} (reports 57 and 58)
+share the following. Everything in the earlier sections keeps its meaning; the letters $A$ and $H$ stay
+reserved for the lattice without field, and the objects with field carry the index $\phi$.
+\begin{description}
+\item[Flux, $\phi$, $\alpha$.] $\phi\in\R$ is the flux through every plaquette and $\alpha=\phi/2\pi$ the number of
+flux quanta per plaquette. Zero flux means $\phi\in2\pi\Z$, half flux $\phi\in\pi+2\pi\Z$.
+\item[Hopping with field, $A_\phi$, $a_{ji}$.] On $\ell^2(\Z^2)$, in the Landau gauge,
+$\langle x+e_1|A_\phi|x\rangle=1$ and $\langle x+e_2|A_\phi|x\rangle=\ee^{\ii\phi x_1}$, with the adjoint
+entries on the reversed bonds and zero elsewhere; $a_{ji}=\langle j|A_\phi|i\rangle$ is the phase of the hop
+from $i$ to $j$, and $a(P)$ the product of the phases along a path $P$ in the order of traversal. $A_0=A$.
+On a patch the phases are those of the plane restricted to the induced bonds, also around holes.
+\item[Hamiltonian with field.] $H_\phi=-JA_\phi+\sigma\,\diag(v)$ and $\widetilde H_\phi=H_\phi/\sigma$. The
+averaged channel $\Phi_t$, the populations $p_t$, $\pbar_T$, the plateau $\Pi_{xo}$ and the escape $P_R$ are those of
+the section \emph{The averaged channel and its observables} with $H_\phi$ in place of $H$; where two fluxes are
+compared the flux is written as an argument, as in $p_t(x;\phi)$. A node that states a result for arbitrary
+link phases of modulus one says so.
+\item[Change of gauge.] Site phases $D=\diag(D_x)$, $\abs{D_x}=1$, act by $a_{ji}\mapsto D_ja_{ji}\overline{D_i}$
+together with the conjugation of operators, inputs, outputs and tests by $D$. Populations, bond currents, the
+products $a(P)$ around closed paths, spectra and norms do not change.
+\item[Bond current.] In a state $B$, $j_{i\to j}=-2J\,\Im[a_{ji}B_{ij}]$ for neighbours $i,j$ (\texttt{mf-symmetry}).
+\item[Magnetic translations, covariance, trace per site.] $U_a\lvert x\rangle=\ee^{\ii\phi a_1x_2}\lvert x+a\rangle$,
+$a\in\Z^2$, commutes with $A_\phi$ and translates the potential. A random operator is \emph{covariant} if
+conjugation by $U_a$ equals translation of the field by $a$. For a covariant $B$ the trace per site is
+$\mathcal T(B)=\E B_{oo}$ (\texttt{me-spectral}).
+\item[$K_\phi$, $\lambda$, $u$.] The nodes \texttt{me}, \texttt{mk}, \texttt{mt}, \texttt{mw} use units of $J$:
+$K_\phi=H_\phi/J=K_{\phi,0}+\lambda V$ with $K_{\phi,0}=-A_\phi$ the \emph{clean} operator, $V=\diag(v)$ and
+$\lambda=\sigma/J=1/h$; $u=Jt$. This $\lambda$ carries no argument and is not the function $\lambda(\tau)$ of the
+time law. A node may drop the index $\phi$ on $K$ after saying so in its statement.
+\item[Spectral projections and atoms.] $\mathsf P_I$ is the spectral projection of the operator of the node on a
+Borel set $I$, $\mathsf P_{\{E\}}$ the projection on the eigenspace at $E$, $\mathsf P_{\mathrm{pp}}$ the projection on the
+pure point subspace, $\omega_{xy}(I)=\langle x|\mathsf P_I|y\rangle$ and $\mu_y=\omega_{yy}$. The plateau is
+$\Pi_{xo}=\E\sum_E\abs{\mathsf P_{\{E\}}(x,o)}^2$, and $\sum_x\Pi_{xo}=\mathcal T(\mathsf P_{\mathrm{pp}})$. \emph{Full mass} means
+$\sum_x\Pi_{xo}=1$.
+\item[Escape from an energy window, $D_R(I)$.] $D_R(I)=\mathcal T(\mathsf P_I)-\sum_{x\in B_R}\Pi_I(x,o)$ with
+$\Pi_I(x,o)=\E\sum_{E\in I}\abs{\mathsf P_{\{E\}}(x,o)}^2$; $D_R(\R)=P_R(\infty)$ (\texttt{me-spectral}). It counts the
+continuous part in $I$ as escaped.
+\item[Second moment, $m_2$.] $m_2(t)=\sum_x\abs{x}_2^2\,p_t(x)$.
+\item[Marker, $\mathfrak c(P)$.] For a covariant projection $P$ with $\E\abs{P(x,y)}\le C\ee^{-w\abs{x-y}_1}$, $w>0$:
+$\mathfrak c(P)=2\pi\ii\,\mathcal T(P[\partial_1P,\partial_2P])$, $\partial_jB=[X_j,B]$ with $X_j$ the multiplication by
+the $j$th coordinate; an integer (\texttt{mk-marker}). The literature calls it the Chern number of $P$.
+\item[Magnetic benchmark cell.] $\alpha=1/3$ and $\sigma/J=1/5$ (fixed on 12 December 2026). The benchmark cell of
+the section \emph{Model and units} is the one without field.
+\end{description}
+
 \dictsection{Status words}
 \begin{description}
 \item[accepted.] The proof in the source report was read by a referee model different from the author model

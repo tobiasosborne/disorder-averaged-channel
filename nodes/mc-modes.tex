@@ -1,0 +1,79 @@
+\nodehead{mc-modes}{Fourth moment with flux, sample reciprocity, the clock kernel, and a failure at flux pi over twelve}{accepted}{\nref{df-queries}, \nref{mf-estimates}, dictionary}
+\units{physical units for (i); hopping units ($J=1$) in the construction of (iv), the resulting statement holding for every $\sigma>0$}
+\provenance{REPORT57 \S8C: step $\langle1\rangle3$ sub-step $\langle2\rangle1$ (display (8.2), here (1)), step $\langle1\rangle5$ (reciprocity, $P^*P\le\Re P$), step $\langle1\rangle6$ with $\langle2\rangle1$, $\langle2\rangle2$ (the five-cycle)}{REVIEW57 \S3 (\S8: ``Verified in full'': (8.2), 8C $\langle1\rangle5$ reciprocity, 8C $\langle1\rangle6$ clock bound); verdict row of the table of \S2.2, ``df'': ``(8.2), the failure of reciprocity, the failure of the two-diagonal bound and the surviving inequality $P^*P\le\Re P$: CORRECT''; statement A14 of \S7 (the final wording)}{recomputed by the referee with exact or symbolic algebra and deterministic floating point (\texttt{formula\_checks.py} [A], [B], [C]): (1) at six pairs $(q,\phi)$ to $3\cdot10^{-14}$; the $t^5$ coefficient symbolically; the five-cycle Fourier coefficient $-0.42533\ii$ by both formulas and the signs of $p_d-p_0$ (see the remark \emph{Check})}
+\begin{statement}
+\emph{Setting.} The plane $\Z^2$, $H=H_\phi=-JA_\phi+\sigma\diag(v)$ with independent standard Gaussians, link phases $a_{ji}$, flux $\phi\in\R$, $J,\sigma>0$. For $q\in\R^2$ let $D_q\lvert x\rangle=\ee^{\ii q\cdot x}\lvert x\rangle$ and $\beta_i=1-\cos q_i$. For a real potential $V$ let $H_V=-JA_\phi+\diag(V)$ and $p_t(x\to y;V)=\lvert\langle y\rvert\ee^{-\ii tH_V}\lvert x\rangle\rvert^2$; $e_1,e_2$ are the unit vectors and $o$ the origin.
+\begin{enumerate}
+\item[(i)] (Fourth moment.) For every site $x$, $\E\norm{[H,[H,D_q]]\delta_x}^2=m_4^\phi$ with
+\begin{equation*}
+ \begin{split}m_4^\phi={}&24J^4(\beta_1^2+\beta_2^2)+96J^4\beta_1\beta_2+2\sigma^2m_2+16J^4(1-\cos\phi)(\beta_1+\beta_2-3\beta_1\beta_2),\\
+ &m_2=4J^2(\beta_1+\beta_2). \end{split} \tag{1}
+\end{equation*}
+For $\cos\phi\ne1$, $q_2=0\ne q_1$, $m_4^\phi$ exceeds its zero-flux value $m_4^0$ by $16J^4(1-\cos\phi)\beta_1>0$.
+\item[(ii)] (Sample reciprocity fails.) For $\sin\phi\ne0$ the coefficient of $V_{e_2}t^5$ in $p_t(o\to e_1;V)-p_t(e_1\to o;V)$ is $\pm J^4\sin\phi/6$ (the sign is the orientation sign).
+\item[(iii)] (The clock kernel.) Let $\lambda>0$, $\mathcal L=[H,\,\cdot\,]$ on the Hilbert--Schmidt space, $I:\ell^2(\Z^2)\to$ Hilbert--Schmidt operators the embedding of a site vector as a diagonal operator, $Q=\lambda(\lambda+\ii\mathcal L)^{-1}$ and $P=I^\ast QI$. For every flux and every sample, $P^\ast P\le\Re P$; hence $\sum_xP_{xo}^2\le P_{oo}$.
+\item[(iv)] (A failure of the two-diagonal clock inequality.) Let $\phi=\pi/12$. For every $\sigma>0$ there are a clock rate $\lambda>0$, a boundary site $x=z_{2d}$ of the rectangle $[0,2]\times[0,3]$ (its ten boundary sites $z_0=o,\dots,z_9$ in positive cyclic order) and a set of potentials of positive Gaussian probability (an open cylinder set of fields) on which the inequality $P_{xo}\le\sqrt{P_{oo}P_{xx}}$ of \nref{df-queries} (a), (1), for the matrix $P=P^\lambda_V$ of \nref{df-queries}, fails strictly. The mechanism is a ten-site boundary of $[0,2]\times[0,3]$ that reduces to a five-cycle with flux $\pi/2$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\step{1}{1} Part (i): the fourth moment (1) and its comparison with the zero-flux value.
+\pf Here is an actual failure of the zero-field upper fourth moment in (c). Set $\beta_i=1-\cos q_i$. The exact fourth moment is
+\[
+ \begin{split}m_4^\phi={}&24J^4(\beta_1^2+\beta_2^2)+96J^4\beta_1\beta_2+\\
+ {}&2\sigma^2 m_2+16J^4(1-\cos\phi)(\beta_1+\beta_2-3\beta_1\beta_2),
+ \\ &\qquad m_2=4J^2(\beta_1+\beta_2).\end{split}                                    \tag{1}
+\]
+Indeed the second commutator square gives the fourth moment, with centred field variance term $2\sigma^2m_2$ as there. Only the four diagonal two-step displacements have interference in the clean double commutator (backtracks have phase one). Put $A=e^{\pm iq_1}$, $B=e^{\pm iq_2}$. The amplitudes divided by $J^2$ and a common phase are $1+AB-2A$ and $1+AB-2B$, with a relative factor $e^{\pm i\phi}$ set by orientation. The real part of their product with one conjugated is $4\beta_1\beta_2-|B-A|^2$, by taking sum and difference. Imaginary cross terms cancel between opposite displacements, which reverse both step signs and preserve the area sign. Summing the change gives the last term of (1), the zero-field value coming from averaging the fourth power of the sum of the two clean sine differences. It is larger than the old bound when $q_2=0,q_1\ne0$ and the field is nonzero.
+
+\step{1}{2} Part (ii): the coefficient of $V_{e_2}t^5$.
+\pf \nref{df-queries} (a) fails as a symmetry statement at $\sin\phi\ne0$. At the horizontal launch bond the coefficient of $V_{e_2}t^5$ in the probability difference for opposite directions is $\pm J^4\sin\phi/6$ in magnitude with orientation sign. Indeed the direct amplitude $iJt$ pairs with the fourth-order upper bypass with one dwell, giving $2J^4\sin\phi/24$ one way. The reverse flips its sign. The second-order amplitude uses only endpoint potentials and has no such coefficient with the third-order term, and all retracings have real relative phase. Take a bounded field supported on that single upper site to obtain a nonzero short-time difference.
+
+\step{1}{3} Part (iii): $P^\ast P\le\Re P$ and $\sum_xP_{xo}^2\le P_{oo}$.
+\pf Let $I$ embed a site vector as a diagonal Hilbert--Schmidt operator and let $\mathcal{L}=[H,\cdot]$ denote the conjugation generator. With $Q=\lambda(\lambda+i\mathcal{L})^{-1}$ and $P=I^*QI$,
+\[
+ P^*P\le I^*Q^*QI=I^*(\Re Q)I=\Re P .
+\]
+Thus $\sum_x P_{xo}^2\le P_{oo}$ (and $P_{xo}\le\sqrt{P_{oo}}$), without reciprocity.
+
+\step{1}{4} Part (iv): the five-cycle with flux $\pi/2$ and the failure of $P_{xo}\le\sqrt{P_{oo}P_{xx}}$.
+\pf \emph{Failure of the two-diagonal clock inequality on the plane.} Work in hopping units, take $\phi=\pi/12$, the rectangle $[0,2]\times[0,3]$ and its ten boundary sites $z_0=o,\ldots,z_9$ in positive cyclic order. Set the physical diagonal energies to zero on the even-indexed boundary sites, $n$ on the odd-indexed ones and $n^3$ on \emph{all} other sites, including the two interior sites. These are bounded deterministic completions for each $n$. On the five even sites the scaled generator $nH$ converges in compressed resolvents to
+\[
+ B=-2I-A_{\rm cyc},
+\]
+where the length-five cycle has link phases given by the ordered pairs of boundary links, total flux $\Phi=6\phi=\pi/2$. Indeed the low block is zero, the off-block is $-n$ times an attachment matrix of norm at most four, and the complementary block divided by $n^2$ has diagonals $1,n^2$ and hopping norm at most $4/n$. Its inverse after subtracting $z/n^2$ for fixed nonreal $z$ tends in norm to projection onto the odd boundary sites (Neumann series with error $\le2(4/n+|z|/n^2)+n^{-2}$ when $4/n+|z|/n^2\le1/2$). Schur inversion gives the asserted matrix, two returns and one through route per adjacent pair. Resolvent convergence on each low vector gives weak convergence of the scalar spectral probabilities since the limiting measure has full mass. Explicitly the imaginary parts give Poisson convolutions, hence convergence on compactly supported continuous tests by uniform Poisson approximation, then tightness by full mass. Polarise to obtain fixed-time amplitudes. The bounded clock integral at rate $\lambda/n$ for $H$ therefore tends to that at rate $\lambda$ for $B$.
+
+\step{2}{1} The clock kernel of the limiting cycle has a nonzero odd derivative in the displacement.
+\pf Gauge the effective cycle uniformly. Its energies are $E_k=-2-2\cos(q_k-\Phi/5)$, $q_k=2\pi k/5$, all distinct. Its clock kernel from zero at displacement $d$ is
+\[
+ p_d(\lambda)=\frac{1}{25}\sum_{k,l=0}^4 e^{i(q_k-q_l)d}
+           \frac{\lambda}{\lambda+i(E_k-E_l)} .
+\]
+It has limit $1/5$ and real odd derivative in $d$ at $\lambda=0$ by pairing terms. This derivative is nonzero as a vector. Its unnormalised Fourier coefficient at $2\pi/5$ is
+\[
+ -\frac i5\sum_k\frac1{E_k-E_{k-1}}
+ =\frac{-i}{4\sin(\pi/5)\sin\Phi}.
+\]
+Indeed $E_k-E_{k-1}=4\sin(\pi/5)\sin((2k-1)\pi/5-\Phi/5)$ and $\sum_{k=0}^4\csc(x+2\pi k/5)=5\csc(5x)$. For the identity subtract the cotangent sums for $x/2$ and $x$, obtained by logarithmic differentiation of the sine product (the residues $2k$ permute the classes modulo five). Choose a positive derivative. Then $p_d(\lambda)>p_0(\lambda)$ for all sufficiently small positive $\lambda$, while the two diagonal probabilities both equal $p_0(\lambda)$ by translation.
+
+\step{2}{2} The failure persists at a fixed finite $n$ and positive rate on an open cylinder of potentials.
+\pf Fix such a rate and take $n$ large. Strict failure of $P_{z_{2d},o}\le\sqrt{P_{oo}P_{z_{2d},z_{2d}}}$ persists by convergence of the three entries. At this fixed finite $n$ and positive rate, entrywise continuity under coordinatewise convergence of the disorder follows by \S~2A (\nref{mf-estimates})'s core argument, unitarity and bounded clock integration. An open cylinder of strictly positive Gaussian probability at \emph{every} $\sigma>0$ thus violates the old bound. This counterexample uses an induced rectangle in the full plane and its exterior.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$ with the construction of step $\langle1\rangle4$.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$ give (i) to (iv).
+
+\end{proof}
+\begin{remark}
+\emph{Not refereed.} The referee verified exactly the four parts of A14 and no more of step 8C (REVIEW57 \S3: 8C $\langle1\rangle1$--$\langle1\rangle4$ ``not verified step by step'', and the finite-query obstruction $\langle2\rangle1$--$\langle2\rangle2$ ``new arguments read only''). The sentences of the report's 8C that stand next to the four parts but are not in A14 are not in the statement and are recorded in \nref{mc-fibres} as claims: (a) in the paragraph of (1), ``To see equality in the volume limit, the sixth moments are \ldots{} This proves uniform integrability'' and ``Use (1) in the Cauchy--Schwarz clock and cosine inequalities (2) there. The old cosine upper bound itself fails near zero time in this example by Taylor expansion through fourth order''; (b) in step $\langle1\rangle5$, ``The Laplace transform for large clock rate preserves the first nonzero coefficient multiplied by the corresponding factorial by integrating the Taylor remainder and bounding the tail'' and, after $P^\ast P\le\Re P$, ``The symmetric positive contraction is $\Re P$, giving $P_{xo}\le2\sqrt{P_{xx}P_{oo}}$ since $P_{ox}\ge0$ \ldots{} giving exactly (b)''; (c) at the end of step $\langle2\rangle2$ of $\langle1\rangle6$, the sentences from ``It also shows why the equality of a collision with $(P^2)_{oo}$ cannot be kept in general'' on.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) is the fourth moment of the commutator per site; its equality with the fourth moment of the density gap law in the volume limit is part of the report's step (a) of the remark above and is not in A14. In (ii) the statement is about a sample potential $V$ and the probability of landing, for a clock-free time; the consequence for the Abel landing matrix of \nref{df-queries} (a) (symmetry of $P^\lambda_V$) is the sentence of (b) above and is not part of the statement. In (iv) $n$ is the strength of the deterministic completion in the report's construction (energies $0$ on the even boundary sites, $n$ on the odd boundary sites, $n^3$ on all other sites); the open cylinder is in the product topology of the fields and has positive Gaussian probability at every $\sigma>0$; the rate $\lambda$ is fixed (it depends on the sign choice below) and the inequality fails for the clock kernel, not for the plateau. The failure is on the plane (an induced rectangle of the plane and its exterior).
+\end{remark}
+\begin{remark}
+\emph{Reading.} (a) $P_{xo}=\langle\delta_x,P\delta_o\rangle$; since $\ee^{-\ii s\mathcal L}B=\ee^{-\ii sH}B\ee^{\ii sH}$, this equals $\int_0^\infty\lambda\ee^{-\lambda s}\lvert\langle x\rvert\ee^{-\ii sH}\lvert o\rangle\rvert^2\dd s$, the matrix $P^\lambda_V$ of \nref{df-queries}; the transcriber states this to fix the meaning of $P$. (b) In step $\langle1\rangle3$ the first inequality $P^\ast P\le I^\ast Q^\ast QI$ is written by the report without reason; the tacit reason is that $I$ is an isometry of $\ell^2$ into the Hilbert--Schmidt space, so $II^\ast$ is a projection and $II^\ast\le1$; and $Q^\ast Q=\lambda^2(\lambda^2+\mathcal L^2)^{-1}=\Re Q$ (the transcriber's reading, not stated by the report or the referee beyond ``$Q^\ast Q=\Re Q$ for $Q=\lambda(\lambda+\ii\mathcal L)^{-1}$''). (c) In step $\langle2\rangle1$ ``Choose a positive derivative'' is read as: the derivative in $d$ is nonzero as a vector, hence positive for some $d\in\{1,\dots,4\}$ (with the orientation of the cycle fixed); the report does not say which $d$ (the referee's numbers: $p_d-p_0=+0.00095,+0.00192,-0.00207,-0.00105$ for $d=1,\dots,4$ at $\lambda=10^{-2}$ in the hopping units of the cycle). (d) ``Per site'' in (i): the magnetic translations $T_z$ of \nref{mc-fibres} commute with $H$ up to the translation of the field, so the left side does not depend on $x$; the report and the referee state ``per site'' only.
+\end{remark}
+\begin{remark}
+\emph{Check.} Reproduced by the referee, deterministic, not sampled: (1) and the squared norm $\lVert[A_\phi,[A_\phi,D_q]]\rVert^2=24(\beta_1^2+\beta_2^2)+96\beta_1\beta_2+16(1-\cos\phi)(\beta_1+\beta_2-3\beta_1\beta_2)$ per site, to $3\cdot10^{-14}$ at six pairs $(q,\phi)$ (script \texttt{formula\_checks.py} [A]; the field term is $2\sigma^2m_2$ because $\E(v_y-v_x)^2=2$ and the cross term has zero mean). On the plaquette with one potential $V$ at $e_2$, $p_t(o\to e_1)-p_t(e_1\to o)=J^4V\sin\phi\,t^5/6+O(t^6)$ exactly, symbolic computation (script [B]); on the plane the same term is the only one carrying $V_{e_2}$ at this order. $Q^\ast Q=\Re Q$ for $Q=\lambda(\lambda+\ii\mathcal L)^{-1}$ (hand proof). The five even boundary sites of $[0,2]\times[0,3]$ are pairwise nonadjacent and each odd boundary site joins two consecutive even ones, so the second-order Schur complement is $-2I-A_{\mathrm{cyc}}$ with total flux $6\phi$; for $\Phi=\pi/2$ the Fourier coefficient $-0.42533\ii$ agrees with the closed form $-\ii/(4\sin(\pi/5)\sin\Phi)$; $p_d-p_0=+0.00095,+0.00192,-0.00207,-0.00105$ for $d=1,\dots,4$ at $\lambda=10^{-2}$, with the same signs at $10^{-1}$ and $10^{-3}$, and the kernel computed directly from the cycle matrix agrees (script [C]). The five-cycle is a check of a formula on the minimal support that carries the obstruction; the statement (iv) is for the plane and rests on the limit $n\to\infty$ in step $\langle2\rangle2$ of $\langle1\rangle4$, not on the five-site computation.
+\end{remark}

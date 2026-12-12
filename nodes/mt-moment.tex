@@ -1,0 +1,40 @@
+\nodehead{mt-moment}{Finite second plateau moment forces a zero marker}{accepted}{\nref{me-spectral}, \nref{me-moments}, \nref{mk-marker}}
+\units{units of $J$ for energies: $K=H_\phi/J=-A_\phi+\lambda V$ with $\lambda=\sigma/J$; no time variable enters}
+\provenance{REPORT58 \S6C (``Independent check of the qualitative implication'', steps $\langle1\rangle1$ to $\langle1\rangle3$); the statement is statement A11 of REVIEW58 \S6}{REVIEW58 \S2 (\S6C): ``correct. Verified in full''; \S6, statement A11, with ``Uses: A1, A3, A5''; no repair (\S3: ``None is required'')}{none (analytic)}
+\begin{statement}
+\emph{Setting.} Let the flux $\phi\in\R$ be arbitrary and $\lambda=\sigma/J>0$. On $\ell^2(\Z^2)$ let $A_\phi$ be the hopping with field of the dictionary ($A_\phi(x+e_1,x)=1$, $A_\phi(x+e_2,x)=\ee^{\ii\phi x_1}$), $V=\diag(v)$ with the $v_x$ independent standard Gaussians, and $K=K_\phi=-A_\phi+\lambda V$ (the index $\phi$ on $K$ is dropped). $\mathcal T(B)=\E B_{oo}$ is the trace per site; $X_1=X$ and $X_2=Y$ are the multiplications by the two coordinates, $\partial_jB=[X_j,B]$; $\abs{y}_2$ is the Euclidean norm; $\Sp_{\{E\}}$ is the eigenprojection of $K$ at $E$, $\Sp_{\mathrm{pp}}$ the projection on the pure point subspace, and
+\[
+ \Pi_{xo}=\E\sum_E\abs{\Sp_{\{E\}}(x,o)}^2 ,\qquad
+ \mathfrak c(\Sp)=2\pi\ii\,\mathcal T\bigl(\Sp[\partial_1\Sp,\partial_2\Sp]\bigr)
+\]
+(the marker of \nref{mk-marker}). Let $\Sp=\Sp_I$ be the spectral projection of $K$ on a bounded interval or a half-line $I$ such that, for some constants $C$ and $w>0$, $\E\abs{\Sp(x,y)}\le C\ee^{-w\abs{x-y}_1}$ for all $x,y$ (the envelope of \nref{mk-marker}).
+
+\emph{Statement.} If the site plateau has full mass, $\sum_x\Pi_{xo}=1$, and has a finite second moment, $\sum_y\abs{y}_2^2\,\Pi_{yo}<\infty$, then $\mathfrak c(\Sp)=0$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Almost surely every eigenvector has a finite position second moment, and, with $\mathsf a(f)$ the centre of the eigenvector $f$ defined in the proof,
+\[
+ 2\,\E\sum_{\mathsf a(f)=o}\bigl(\Var_f X+\Var_f Y\bigr)=\sum_y\abs{y}_2^2\,\Pi_{yo}<\infty .\tag{1}
+\]
+\pf Full mass implies $\Sp_{\mathrm{pp}}=1$ almost surely by \nref{me-spectral}, positivity and translation to all sites. Use \nref{me-moments} (the simplicity and measurability of its \S2B step 3) for simplicity and measurability. For each eigenvector $f$ choose the lexicographically first maximum of $\abs{f(x)}$ as centre $\mathsf a(f)$. A nonzero square-summable vector attains its positive supremum on a finite set since there are finitely many sites above half its supremum. The centre is measurable by countably many comparisons, covariant under translation and independent of phase. Send from each $x$ to each centre the mass $\sum_y\abs{x-y}_2^2\abs{f(x)}^2\abs{f(y)}^2$, summed over vectors with that centre. The mean sent from zero is the second moment. By \nref{me-spectral} the mean received is finite. Thus every vector at every centre almost surely has finite two-copy moment, hence finite position second moment by fixing one $x$ of positive mass. Expansion gives (1).
+\step{1}{2} With $B_j'=(\partial_j\Sp)\Sp$,
+\[
+ \mathcal T\bigl((B_1')^*B_2'\bigr)=
+ \E\sum_{\mathsf a(f)=o,\ \Sp f=f}\ip{(1-\Sp)Xf}{(1-\Sp)Yf},\tag{2}
+\]
+and the first curvature term of $\mathfrak c(\Sp)$ is $-\mathcal T((B_1')^*B_2')$.
+\pf The loop bound (\nref{mk-marker}) gives square-summable rows of $\partial_j\Sp$ almost surely and finite expected squared norm at zero, also for the rows after multiplication by $\Sp$. The first curvature term is $-\mathcal T((B_1')^*B_2')$ by skew adjoints and cyclicity. Translate column products into row products with the first factor conjugated. Apply row Parseval in the eigenbasis and then send each term from that row site to its eigenvector centre. The sum of absolute values in expectation is bounded by the geometric mean of the two expected squared row norms before sending. On occupied vectors $B_j'f=(1-\Sp)X_jf$ by the entry formula and finite second moment, and on the rest it is zero. Translation adds only a constant multiple of $f$ before $1-\Sp$, so the transported product is invariant. Consequently (2) holds.
+\step{1}{3} $\mathfrak c(\Sp)=0$.
+\pf Take the imaginary part \emph{before} averaging any uncentred coordinate terms. The full $\ip{Xf}{Yf}$ and the same-vector term of the occupied expansion are real. For distinct occupied vectors $f,g$, the remaining terms $\ip{Xf}{g}\ip{g}{Yf}$ reverse to their conjugates. For fixed $f$ the absolute sum over $g\ne f$ is at most $\sqrt{\Var_fX\,\Var_fY}$ by subtracting coordinate means, Cauchy--Schwarz and Bessel. This is integrable over centred $f$ by step $\langle1\rangle1$. Transport from $\mathsf a(f)$ to $\mathsf a(g)$ therefore pairs the imaginary parts with their negatives, including pairs sharing a centre. This proves zero marker. No assumption on the mean absolute position of a randomly chosen centre is involved.
+\qedstep{1}
+\pf Step $\langle1\rangle3$, which rests on $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Scope.} The statement is for the lattice with field, at every flux and every $\lambda>0$ of the setting of \nref{me-spectral} and \nref{me-moments}; section 6C of the report does not restate the range of $\phi$ and $\lambda$, and the proof uses simplicity, which the report proves for every positive disorder. The report notes that for bounded intervals the conclusion already follows from section 6A (the node \nref{mk-escape}), and that the direct proof above spells out the eigenvector argument also for a half-line; this is a comparison and is not used in the proof. Nothing is asserted when the site plateau has a defect or an infinite second moment.
+\end{remark}
+\begin{remark}
+\emph{Reading.} A band projection means $\Sp_I$ for a bounded interval or half-line $I$. A cut projection is $\mathbf 1_{(-\infty,\gamma]}(K)$ or $\mathbf 1_{(-\infty,\gamma)}(K)$; the two agree almost surely because no fixed energy carries spectral projection almost surely (REVIEW58 \S3, remark 4: ``The node should say which is meant''). The statement holds for either. The symbols $\mathsf a(f)$ (centre) and $\Sp$ are the transcriber's notation (see the rename file); $X_1,X_2$ in the display of step $\langle1\rangle2$ are the report's $X,Y$.
+\end{remark}
+\begin{remark}
+\emph{Context.} REVIEW58 \S5 records, as the referee's own knowledge and reading (abstracts fetched, not a literature search), the closest prior results on the implication ``localised basis implies zero marker'': Monaco--Panati--Pisante--Teufel (arXiv:1612.09552; cited by the report at the level of the abstract), in the periodic case a nonzero Chern number forces an infinite second moment of any composite Wannier basis; Lu--Stubbs (arXiv:2107.10699; abstract fetched by the referee, not cited by the report), for non-periodic gapped systems a basis with finite $2+\varepsilon$ moment forces the Chern marker to vanish. Section 6C is the analogue for the random eigenbasis under full mass and a finite second plateau moment.
+\end{remark}

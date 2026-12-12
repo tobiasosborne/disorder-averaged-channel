@@ -1,0 +1,121 @@
+\nodehead{mc-third}{No confinement at flux one third and weak disorder}{accepted}{\nref{mf-symmetry}, \nref{mf-estimates}, \nref{mf-convergence}, \nref{mc-channel}, dictionary}
+\units{units of $J$ (the supplement of the report sets $J=1$ and $\lambda=\sigma/J$); the range is on the ratio $\sigma/J$}
+\provenance{REPORT57 \S9 (the paragraph 9A, display (9.1)) and its supplement, steps $\langle1\rangle1$ to $\langle1\rangle4$ with sub-steps, displays (9.2) to (9.4) (here (2) to (4)), without the paragraph on the energy cover (it is in \nref{mc-open})}{REVIEW57 \S3 (``\S9 and its supplement: correct''), \S4 repair R5 (record (9.1) with its range and the two means; the energy-cover paragraph and the tail estimate at the end of $\langle1\rangle4$ are not recorded as proved); \S6 (novelty); statement A12 of \S7 (the final wording)}{recomputed by the referee: characteristic polynomial $E^3-6E+2\cos k+2\cos3l$, band edges, lattice Chern number of the lowest band $-1.0000000000000002$ and the real-space marker $0.99999897$ on a $36\times36$ torus (script \texttt{chern\_check.py}, floating point); the weighted row sum $524289.4<10^7$ and the sum $6.57\cdot10^{19}$ of step $\langle2\rangle3$ of $\langle1\rangle2$ (see the remark \emph{Check})}
+\begin{statement}
+\emph{Setting.} The plane $\Z^2$, $H=-JA_\phi+\sigma\diag(v)$ with independent standard Gaussians $v_x$, flux $\phi=2\pi/3$ or $\phi=-2\pi/3$ (that is $\alpha=\pm1/3$), $J>0$ and $0<\sigma/J\le10^{-700}$. Here $\lambda$ stands for $\sigma/J$, as in the report. $p_t$, $\Pi_{xo}$, $P_R$ are those of the dictionary with $H_\phi$ ($P_R(\infty)=1-\sum_{x\in B_R}\Pi_{xo}$, $\lvert x\rvert_\infty$ the maximum norm).
+\begin{enumerate}
+\item[(a)] $\displaystyle\sum_{R\ge0}(2R+1)P_R(\infty)=\infty$. Equivalently, either $\sum_x\Pi_{xo}<1$ (the atomic plateau has a mass defect) or $\sum_x\lvert x\rvert_\infty^2\Pi_{xo}=\infty$.
+\item[(b)] $\displaystyle\lim_{t\to\infty}\sum_x\lvert x\rvert_\infty^2p_t(x)=+\infty$; the second moment also diverges to $+\infty$ in the ordinary mean $T^{-1}\int_0^T\cdot\,\dd t$ and in the Abel mean $T^{-1}\int_0^\infty\ee^{-t/T}\cdot\,\dd t$ as $T\to\infty$. Both are display (1):
+\begin{equation*}
+ \sum_{R\ge0}(2R+1)P_R(\infty)=\infty,\qquad
+ \lim_{t\to\infty}\sum_x\lvert x\rvert_\infty^2p_t(x)=+\infty . \tag{1}
+\end{equation*}
+\item[(c)] In particular no bound $P_R(\infty)\le C\theta^R$ with $C<\infty$, $\theta<1$ holds there. No exponent and no spectral type are asserted.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\noindent\emph{Setting of the proof} (the report's opening paragraph of the supplement).
+Use $J=1$, positive flux $2\pi/3$ (the other sign follows by \S~1A (\nref{mf-symmetry})), $H_\lambda=-A_\phi+\lambda V$, $V=\mathrm{diag}(v)$, $P_\lambda=\mathbb{1}_{(-\infty,\gamma)}(H_\lambda)$, $\gamma=-7/5$. Let $X,Y$ be lattice coordinates and $\mathcal{T}(B)=\mathbb{E} B_{00}$ the trace per site on magnetically covariant families. The only invariant needed is the scalar
+\[
+ \mathfrak{c}(P)=2\pi i\,\mathcal{T}\big(P[[X,P],[Y,P]]\big).              \tag{2}
+\]
+For exponentially decaying mean matrix elements of a projection the series is absolutely integrable. Indeed entries have modulus at most one, so a triple product in absolute mean is bounded by the geometric mean of its three individual first moments by H\"older. The same argument for any fixed length gives cyclicity by translating the intermediate origin, since the phases cancel on each closed product. We will not invoke quantisation for the disordered projection.
+
+\step{1}{1} The clean value of the marker is nonzero: $\lvert\mathfrak c(P_0)\rvert\ge1$.
+\pf \emph{Nonzero clean value.} Write $x=3m+r$, $r=0,1,2$ for the horizontal coordinate. Fourier transform in $m,y$ with phases $e^{-i(km+ly)}$. The clean matrix is
+\[
+ -S(k)-S(k)^*-\mathrm{diag}_r(2\cos(l-2\pi r/3)),
+\]
+where $S$ shifts the three sites forward, with $e^{-ik}$ on wrap. Expanding its characteristic determinant gives $E^3-6E+2\cos k+2\cos3l$. The first band ends at $-2$ and the second begins at $1-\sqrt3$, by solving the cubic at the two extrema of the cosine sum. Thus the cut has distance $>1/2$ from the spectrum and the fibre projection $P$ has rank one. It is smooth by contour integration. In (2) the trace per site becomes one third of the Haar-averaged matrix trace by magnetic covariance, $X=3i\partial_k+\mathrm{diag}(r)$, $Y=i\partial_l$. The extra diagonal term integrates to zero since $\mathrm{tr}\,P[[r,P],\partial_lP]=-\partial_l\mathrm{tr}(rP)$ by $P(\partial_lP)P=0$. Hence (2) equals $(2\pi i)^{-1}\int\mathrm{tr}\,P[\partial_kP,\partial_lP]\,dk\,dl$ on the ordinary $2\pi$ torus.
+
+\step{2}{1} A smooth unit section on the strips gives a winding number, hence $\lvert\mathfrak c(P_0)\rvert\ge1$.
+\pf On the first strip $0\le l\le2\pi/3$ take a smooth unit section $u$ periodic in $k$. Construct on the bottom by solving $u'=[P',P]u$ and cancelling its constant end phase by a linear phase in $k$, then solve the same equation vertically. The equation preserves norm and range by differentiation. Since $P(k,l+2\pi/3)=S P(k,l)S^*$, at the top $u_{\rm top}=f(k) S(k) u_{\rm bottom}$ for a periodic smooth unit phase $f$. Extend to consecutive strips by $f S$ successively. These sections match continuously along the seams with matching tangential derivatives. At the final top the mismatch from the bottom is $f^3e^{-ik}$ of winding $3\,\mathrm{wind}(f)-1$. In each strip the integrand is $\partial_k\langle u,\partial_lu\rangle-\partial_l\langle u,\partial_ku\rangle$ by differentiating $P=uu^*$. Integrating and cancelling seams gives minus the winding, in particular $|\mathfrak{c}(P_0)|\ge1$. This uses the spectral gap of the clean problem only.
+
+\qedstep{2}
+\pf Step $\langle2\rangle1$.
+
+\step{1}{2} Uniform decay at the cut, and $\lvert\mathfrak c(P_\lambda)-\mathfrak c(P_0)\rvert\le10^{100}\lambda^{1/6}<1$ for $\lambda\le10^{-700}$, hence $\mathfrak c(P_\lambda)\ne0$.
+\pf \emph{Uniform decay at the cut.} For $z=\gamma+it$, $t\ne0$, let $G_\lambda=(H_\lambda-z)^{-1}$. Write $r=|x-y|_1$. Conjugate by a truncated distance exponential of exponent $1/64$. The hopping-norm change is at most $4(e^{1/64}-1)<1/4$ by row and column sums. The inverse Neumann series and removal of truncation give
+\[
+ |G_0(x,y)|\le4e^{-r/64},\qquad
+ |G_\lambda(x,y)|,|G_0(x,y)|\le(4/|t|)e^{-r/64}\quad(|t|\ge1).
+\]
+The clean bound also holds on a rectangle enclosing its first band with vertical sides $-6,\gamma$ and imaginary parts $\pm1$ on the other sides, giving $|P_0(x,y)|\le20e^{-r/64}$.
+
+\step{2}{1} For a standard Gaussian $v$ and every complex $z'$, $\mathbb E\lvert v\rvert^{1/2}\lvert v-z'\rvert^{-1/2}\le100\,\mathbb E\lvert v-z'\rvert^{-1/2}$.
+\pf For a standard Gaussian $v$ and every complex $z'$,
+\[
+ \mathbb{E} |v|^{1/2}|v-z'|^{-1/2}\le100\,\mathbb{E} |v-z'|^{-1/2}.
+\]
+
+\step{2}{2} $\mathbb E\lvert(G_\lambda-G_0)(x,y)\rvert^{1/2}\le10^{17}\sqrt\lambda\,\ee^{-r/256}$, and the first-moment bounds for $\lvert t\rvert\le1$ and $\lvert t\rvert\ge1$.
+\pf Set $K_{xy}=|G_0(x,y)|^{1/2}$ and $\mathsf{F}_{xy}=\mathbb{E}|G_\lambda(x,y)|^{1/2}$. The resolvent identity $G_\lambda=G_0-\lambda G_0VG_\lambda$ holds on every column since $G_\lambda$ takes values in the multiplication domain for $\lambda>0$. Hence $\mathsf{F}\le K+100\sqrt\lambda K\mathsf{F}$ entrywise, with the second term alone bounding the half moment of the difference. The weighted row sum of $K$ with weight $e^{r/256}$ is below $10^7$ by $2(1+4\sum_{n\ge1}n e^{-n/256})$. For $\lambda\le10^{-24}$ the weighted iteration contracts by at most $.001$. The remainder vanishes entrywise since $\mathsf{F}\le |t|^{-1/2}$ in unweighted sup norm for fixed $t$. Consequently
+\[
+ \mathbb{E} |(G_\lambda-G_0)(x,y)|^{1/2}\le 10^{17}\sqrt\lambda\,e^{-r/256}.
+\]
+For $|t|\le1$ multiply by $\sqrt{2/|t|}$ to bound the first moment. For $|t|\ge1$ use the two deterministic weighted bounds and the same resolvent identity with $\mathbb{E}|v|\le1$ to get $10^8\lambda |t|^{-2} e^{-r/128}$ (sum $16\sum_x e^{-|x|_1/128}$).
+
+\step{2}{3} $\mathbb E\lvert(P_\lambda-P_0)_{xy}\rvert\le10^{20}\sqrt\lambda\,\ee^{-r/256}$, and the difference of the markers.
+\pf Integrate along the vertical line. The scalar symmetric integral of $(a-it)^{-1}$ from $-T$ to $T$ tends to $\pi\,\mathrm{sgn}(a)$ with modulus bounded by $\pi$. The cut carries no atom by single-site averaging for $\lambda>0$, and none in the clean gap. The spectral theorem and the integrable difference bounds give
+\[
+ \mathbb{E} |(P_\lambda-P_0)_{xy}|\le10^{20}\sqrt\lambda\,e^{-r/256}.
+\]
+Thus both individual mean envelopes are at most $10^{21}e^{-r/256}$. Telescope the three projection factors of (2), using the geometric mean bound with an extra factor two for the difference. With $a=|x|_1,b=|y|_1$ the coordinate products are at most $(a+b)^2$. Dropping the middle exponential gives
+\[
+ |\mathfrak{c}(P_\lambda)-\mathfrak{c}(P_0)|
+ \le10^{24}\lambda^{1/6}\sum_{a,b\ge0}(4a+1)(4b+1)(a+b)^2 e^{-(a+b)/768}
+ \le10^{100}\lambda^{1/6}.
+\]
+For instance group by $k=a+b$ and use $25(k+1)^5\le3000\binom{k+5}{5}$ and $1-e^{-1/768}>1/1536$. This proves nonvanishing at the stated threshold.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ together with step $\langle1\rangle1$: $\lvert\mathfrak c(P_\lambda)\rvert\ge1-6.6\cdot10^{43}\lambda^{1/6}>0$ for $\lambda\le10^{-700}$ (the report states $10^{100}\lambda^{1/6}<1$).
+
+\step{1}{3} If the first sum of (1) is finite, then $\mathfrak c(P_\lambda)=0$: a contradiction with step $\langle1\rangle2$.
+\pf \emph{Why a finite second plateau moment with full mass forces zero.} Suppose the first sum of (1) finite. Then $P_R(\infty)\to0$, hence pure point type by \S~4A (\nref{mf-convergence}), and $\sum_x |x|_\infty^2\Pi_{xo}<\infty$ by tail summation. The eigenvectors are simple by 7A (\nref{mc-channel}). Attach to each its translation-covariant centre given by the lexicographically first maximal-modulus site (there are finitely many maxima). All formulas use moduli or projection products and so have no dependence on vector phases. For any nonnegative translation-covariant transport from a site to another, expected total sent from zero equals expected total received at zero, by translating each summand and summing. Send from each $x$ to each eigenvector's centre the weight $\sum_y |x-y|_\infty^2 |u(x)|^2 |u(y)|^2$. Thus
+\[
+ \mathbb{E}\sum_{u:\,c(u)=0}\sum_{x,y}|x-y|_\infty^2|u(x)|^2|u(y)|^2<\infty .    \tag{3}
+\]
+Every eigenvector consequently has finite coordinate second moments almost surely, by translation and countability, and the mean of the sum of its two coordinate variances over centres at zero is finite by the two-copy formula for variance.
+
+\step{2}{1} The marker is expressed through the eigenvectors, (4).
+\pf Write $P=P_\lambda$, $C=[X,P],D=[Y,P]$. Both have square summable rows and columns almost surely, with finite mean square at zero by step 2. In (2),
+$\mathcal{T}(PCD)=-\mathcal{T}((CP)^*DP)$ by cyclicity, $P^2=P$ and skew adjoints. To evaluate the latter scalar one can first sum the inner products of \emph{rows} at zero instead of columns, by translation. Parseval in the eigenbasis and then transport from that row site to the eigenvector centres give
+\[
+ \mathcal{T}((CP)^*DP)
+ =\mathbb{E}\sum_{u:\,c(u)=0,\ E_u<\gamma}
+       \langle (1-P)Xu,(1-P)Yu\rangle .                              \tag{4}
+\]
+For precision, each row of $CP$ is a square summable row of $C$ times a bounded projection, so evaluation on the eigenbasis is legitimate and kills unoccupied vectors. On an occupied vector $Cu=Xu-PXu$ entrywise by square summability and its finite moment. The product in the row Parseval sum is absolutely summable in expectation by Cauchy--Schwarz on the two row norms. The vectors transform covariantly up to phase since $(1-P)$ kills the added constant times $u$ under translation. This justifies transport and (4) without assuming a bounded position commutator.
+
+\step{2}{2} The imaginary part of (4) vanishes, so the commutator difference in (2) is zero.
+\pf The imaginary part of (4) vanishes. The full $\langle Xu,Yu\rangle$ is real. For the subtracted occupied sum discard the real same-vector term before taking the expectation. For distinct occupied $u,v$ the terms $\langle Xu,v\rangle\langle v,Yu\rangle$ and their reversed versions are conjugates. Their absolute sum over $v\ne u$ is bounded by the geometric mean of the two variances of $u$ by subtracting its own coordinate means and using Bessel. This is integrable over centred $u$ by (3). Transport from the centre of $u$ to the centre of $v$ now pairs the mean with its complex conjugate. No finiteness of the mean absolute position of the centres was needed. Thus the commutator difference in (2) is zero, contradicting step 2.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{4} The second moment of the instantaneous population diverges, also for the two windows.
+\pf Finally $P_R(t)\to P_R(\infty)$ at each fixed $R$ by \S~4A (\nref{mf-convergence}). Apply this to arbitrary finite partial sums in the tail formula for the second moment and increase the partial sums. This gives divergence to infinity, also for the two windows.
+
+\qedstep{1}
+\pf Step $\langle1\rangle3$ with step $\langle1\rangle2$ gives the first part of (1) by contradiction; step $\langle1\rangle4$ gives the second part and the two means; the equivalence in (a) and part (c) are as in the paragraph of the report quoted in the remark \emph{Source summary}.
+
+\end{proof}
+\begin{remark}
+\emph{Repair.} Repair R5 of REVIEW57 \S4 (wording): (1) is recorded with its range $0<\sigma/J\le10^{-700}$ and its two means; the paragraph of the report headed ``What is known and what this implies about energies'' (the energy cover) and the last two sentences of step $\langle1\rangle4$ (the tail estimate on the energy cover) are not part of this node: they are in \nref{mc-open}, because they rest on the unrefereed transfer of \nref{s-energy} in \nref{mc-transfers}.
+\end{remark}
+\begin{remark}
+\emph{Literature (the referee's attribution).} REVIEW57 \S6 states: the mechanism is classical, a nonzero Chern number of a Fermi projection is incompatible with localisation having a finite second moment (Bellissard, van Elst and Schulz-Baldes 1994; Aizenman and Graf 1998; for dynamical delocalisation in random Landau Hamiltonians, Germinet, Klein and Schenker 2007). The report does not claim the mechanism; it cites Aizenman--Graf, Becker--Han and Germinet--Klein--Mandy (and says that none is used to infer (1)) and omits the other two. REVIEW57 adds: ``It should be described in the record as an adaptation of a known obstruction, with those three references added''; what is specific here is the statement for a single-site launch in the project's objects ($P_R(\infty)$ and the instantaneous second moment, the latter through \nref{mf-convergence}), for unbounded Gaussian disorder where the clean gap is filled, with an explicit very small range. This attribution is the referee's: ``I did not run a literature search in this round; the attribution above is from the standard literature''. It was not checked against the literature by a search, either by the report's author (who read only sections of Aizenman--Graf, excerpts of Becker--Han, the abstract of Germinet--Klein--Mandy) or for this record.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement gives no exponent, no spectral type and nothing for fluxes other than $\pm2\pi/3$; the range $10^{-700}$ is the report's and is not sharp even within the proof (REVIEW57: the sum of step $\langle2\rangle3$ of $\langle1\rangle2$ is $6.57\cdot10^{19}$, the report's own chain gives $3000\cdot1536^6=3.9\cdot10^{22}$, so the difference of the markers is at most $6.6\cdot10^{43}\lambda^{1/6}$, below the stated $10^{100}\lambda^{1/6}$). The marker of the random projection is defined by an absolutely convergent series; it is not claimed to be an integer, and nothing needs it to be. Only $\lvert\mathfrak c(P_0)\rvert\ge1$ is used, and the sign of the clean value depends on the orientation convention. The report adds, outside A12: ``The argument works whenever a Fermi projection has exponential decay in expectation and nonzero bulk Chern marker. It supplies neither a transport exponent nor a spectral-type assertion''; and ``The threshold is chosen for elementary absolute estimates.''
+\end{remark}
+\begin{remark}
+\emph{Reading.} (a) The letter $\lambda$ is $\sigma/J$ in this node only (the dictionary allows $\lambda=\sigma/J$ without argument in the nodes \texttt{me}, \texttt{mt}); $P_\lambda$ is the Fermi projection of $H_\lambda$ and not an atomic projection; in steps $\langle1\rangle2$ and $\langle2\rangle3$ the letter $t$ is the imaginary part of $z=\gamma+\ii t$, not the time, and $T$ in $\langle2\rangle3$ of $\langle1\rangle2$ is an integration limit; $\mathsf R$ and $\mathsf F$ replace the report's $R$ and $F$ in steps $\langle2\rangle1$, $\langle2\rangle2$ of $\langle1\rangle2$ ($R$ and $F$ are reserved). (b) The Abel mean is the one of the dictionary, $T^{-1}\int_0^\infty\ee^{-t/T}(\cdot)\,\dd t$; the report says only ``also in ordinary and Abel mean'' and ``also for the two windows''. (c) The equivalence in (a) is by tail summation, $\sum_{R<m}(2R+1)=m^2$, as in step $\langle1\rangle3$ (``$\sum_x\lvert x\rvert_\infty^2\Pi_{xo}<\infty$ by tail summation''); the identity $\sum_x\lvert x\rvert_\infty^2p_t(x)=\sum_R(2R+1)P_R(t)$ of step $\langle1\rangle4$ is the report's ``tail formula'' (REVIEW57 \S3, $\langle1\rangle4$). (d) In step $\langle1\rangle3$ the report refers to ``step 2'' for the finiteness of the mean square at zero and, in $\langle2\rangle2$, to ``step 2'' for the contradiction (the nonvanishing of the marker is step $\langle1\rangle2$ above); the references are kept as the report writes them.
+\end{remark}
+\begin{remark}
+\emph{Source summary.} The report's paragraph 9A: ``At $\alpha=1/3$ or $-1/3$ and $0<\lambda=\sigma/J\le10^{-700}$ on the Gaussian plane, (1). In particular exponential confinement fails even for the limiting escape. More precisely either the atomic plateau has a mass defect, or its second moment is infinite. The second assertion holds also in ordinary and Abel mean.'' The report's literature notes of the paragraph (Aizenman--Graf, Theorem 5 of section 5, full-text sections read; Becker--Han, Theorem 2, full-text excerpts read; Germinet--Klein--Mandy, abstract read; Nandkishore--Potter, equations (2)--(3), excerpts read) say that none of them is used to infer (1) and that none gives the critical exponents for the Gaussian lattice.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee recomputed: the characteristic polynomial $E^3-6E+2\cos k+2\cos3l$; the bands $[-2.732,-2]$, $[-0.732,0.732]$, $[2,2.732]$ and the distance $0.6$ of $\gamma=-7/5$ from the spectrum; the Combes--Thomas constant $4(\ee^{1/64}-1)=0.063<1/4$; the weighted row sum of $K$, $2(1+4\sum_{n\ge1}n\ee^{-n/256})=524289.4<10^7$ and the contraction $100\sqrt\lambda\cdot10^7\le.001$ for $\lambda\le10^{-24}$; the sum of step $\langle2\rangle3$ (value $6.57\cdot10^{19}$). Floating-point scripts (\texttt{chern\_check.py}: band edges reproduced, lattice Chern number of the lowest band $-1.0000000000000002$, the real-space expression (2) on a $36\times36$ torus $0.99999897$ at three sites) check identities, not inequalities, and they are not certificates; the sign depends on the orientation convention.
+\end{remark}

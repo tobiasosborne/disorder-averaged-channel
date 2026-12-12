@@ -23,6 +23,7 @@ GROUPS = [
     ("K", "The chain and strips at fixed disorder"),
     ("H", "The channel in diamond norm"),
     ("L", "Every dimension: the hypercubic lattice and graphs of bounded degree"),
+    ("M", "The square lattice in a magnetic field"),
     ("G", "Numerical evidence and the benchmark"),
     ("O", "Other models"),
     ("I", "Inputs from the literature"),

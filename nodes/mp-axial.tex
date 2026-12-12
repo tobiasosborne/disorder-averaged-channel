@@ -1,0 +1,170 @@
+\nodehead{mp-axial}{Nearest axial plateau coefficient in a magnetic field}{accepted}{\nref{mf-estimates}, \nref{mf-windows}, \nref{mf-confinement}}
+\units{dimensionless: $h=J/\sigma$; in the proof energies $E$ and detunings are in $\sigma$-units ($\widetilde H_\phi=H_\phi/\sigma$) and the interior matrix is divided by $h$}
+\provenance{REPORT57 \S5H (opening, displays (5.15) to (5.19), steps $\langle1\rangle1$ to $\langle1\rangle7$), with \S5A items 2 and 4 (the definition of $I_3$ and the constants at $j=2$, $a_0=0$) and \S4B step $\langle1\rangle2$ (the window constants) restated here}{REVIEW57 \S3, ``5H (nearest axial plateau): correct''; \S2.1 row 2e ``(5.15): nearest axial plateau, $\Delta\Pi_{xo}=\pi h^3K_{\rm nn}(\phi)+\mathcal E$, $\lvert\mathcal E\rvert\le h^{3.0001}$; same coefficient for ordinary windows at fixed $\tau>2$: CORRECT''; statement A8 of \S7 (the final wording); no repair of \S4 concerns this node}{$f_c$ against its direct expression on 2000 points (difference $7\cdot10^{-13}$) and quadrature values of $K_{\rm nn}$, $I_3$, by the referee: see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} $J,\sigma>0$, $h=J/\sigma$, $\ell=\log(1/h)$, $\phi\in\R$; $H_\phi=-JA_\phi+\sigma\diag(v)$ on the plane $\Z^2$ with $v$ independent standard Gaussians; $\rho$ is the standard Gaussian density and $M=1/\sqrt{2\pi}$. $\Pi_{xo}(\phi)$ is the plateau at flux $\phi$, and $\bar p_T(x;\phi)$ the ordinary window (Ces\`aro mean over $[0,T]$) of the population $p_t(x;\phi)$ of $x$ for the launch at $o$. $\Delta$ is local to this node: value at flux $\phi$ minus value at zero flux, $\Delta\Pi_{xo}=\Pi_{xo}(\phi)-\Pi_{xo}(0)$ (it is not the site pinching).
+
+\emph{The functions.} Put $c=\cos\phi$, $\delta_c=1-c$ and, for real $u,v$, $\mathsf q=uv$,
+\begin{equation}
+ B_0=(\mathsf q-1)^2+u^2+v^2+3,\quad L_c=\mathsf q^2+2\delta_c(1-\mathsf q),\quad
+ f_c(u,v)=\frac{L_c}{\sqrt{B_0L_c+(u+v)^2(1-c^2)}},\tag{1}
+\end{equation}
+with the continuous value zero at a zero of $L_c$; $f_1$ is $f_c$ at $c=1$. Put $\varpi(E)=\mathrm{PV}\!\int\rho(E+u)\,\dd u/u$,
+\[
+ \mathsf J_{\mathrm c}=\lim_{\mathsf R\to\infty}\int_{[-\mathsf R,\mathsf R]^2}(f_c-f_1)\,\dd u\,\dd v
+\]
+(the symmetric box limit, whose tails are integrable after sign pairing, step $\langle1\rangle6$), and
+\[
+ I_3(\phi)=\int_{\R^3}\rho(E)^3\rho(E+u)\rho(E+v)\bigl(\lvert1/u+\ee^{\ii\phi}/v\rvert-\lvert1/u+1/v\rvert\bigr)\,\dd E\,\dd u\,\dd v .
+\]
+
+\emph{The constants.} Those of the report's \S5A item 4 at $j=2$, $a_0=0$: $L=\lceil64(j+a_0+4)\rceil=384$, $N=(2L+1)^2$, $B=(10^6(N+j+a_0+2))^{100(N+2)^2}$, $\mathsf A=B^2$, and the condition on $\ell$ is $\ell\ge\exp[(10\mathsf A)^{10}]$ (so $h\le1/11.85$). For the window: $s_0=6/7$, $c_{s_0}=2^{-s_0/2}\Gamma((1-s_0)/2)/\sqrt\pi$, $h_0=1/11.85$, $\Lambda=.5464$,
+\begin{equation}
+ \begin{split}
+ &L_h=1-(1-\Lambda)\min\bigl(1,(h/h_0)^{2(1-s_0)}\bigr),\quad \nu=2.693851\,c_{s_0}h^{s_0}L_h,\quad\theta=-\log\nu,\\
+ &S_\ast=\frac{4\cdot3^{51}}{1-\nu},\quad U_h=4ML_h^{-1}S_\ast(4h+1)+4,\quad D_h=(3+16/\theta)^2,\\
+ &\mathfrak b(s)=1+\log(2s),\quad W_1=12\bigl[8h\sqrt{U_h}+2MD_h\bigr].
+ \end{split}\tag{2}
+\end{equation}
+
+\emph{Claims.} Let $x$ be a site with $\abs x_1=1$ and $\ell\ge\exp[(10\mathsf A)^{10}]$.
+
+\textbf{(a)} With
+\begin{equation}
+ \begin{split}
+ K_{\rm nn}(\phi)&=2(c-1)\int\rho^2\varpi^2\,\dd E+2\mathsf J_{\mathrm c}\int\rho^4\,\dd E-8I_3(\phi),\\
+ \Delta\Pi_{xo}&=\pi h^3K_{\rm nn}(\phi)+\mathcal E,\qquad\abs{\mathcal E}\le h^{3+.0001},
+ \end{split}\tag{3}
+\end{equation}
+
+\textbf{(b)} $K_{\rm nn}(\phi)>0$ whenever $0<1-\cos\phi\le\ee^{-10^{14}}$. No sign is proved at other fluxes.
+
+\textbf{(c)} For fixed $\tau>2$ the ordinary window at $JT=h^{-\tau}$ has the same coefficient: with $s=\sigma T=h^{-1-\tau}$,
+\[
+ \bigl\lvert[\bar p_T(x;\phi)-\bar p_T(x;0)]-\pi h^3K_{\rm nn}(\phi)\bigr\rvert\le h^{3+.0001}+2W_1\,[1+\log(2h^{-1-\tau})]^2\,h^{1+\tau}.
+\]
+\end{statement}
+\begin{proof}
+For $\abs x_1=1$ the first field term can be isolated. It has a contribution from \emph{other resonances two steps from an endpoint}, as well as a local term from the two adjacent squares. Use the constants convention of \S5A with $j=2$ and $a_0=0$ as in the statement.
+\step{1}{1} A bounded integral: the plateau population is $\pi h$ times the energy integral of the sea average of $\mathsf F$, and $0\le\mathsf F,\mathsf F^0\le4$.
+\pf Use the reduction of \S5B to its full square patch, cut $\abs E\le\ell$ by \S2A (\nref{mf-estimates}) and gauge the bond to one. In this subsection divide the interior matrix at $E$ by $h$, so it is $D$ with diagonal $t_i=(v_i-E)/h$, off-diagonal entries $-a_{ij}$. Denote the two attachment columns by $\beta_o,\beta_x$ (entries $a_{ij}$), $w_i=D^{-1}\beta_i$, $a_i'=\beta_i^\ast w_i$, $g=1+\beta_x^\ast w_o$, $e=g/\abs g$. The two attachment sets are disjoint. By (2.1) of \nref{mf-estimates} the population is $\pi h$ times the integral in $\dd E$ and the remaining sea law of
+\[
+ \begin{split}
+ \mathsf F&=\frac{\abs g}{\pi}\int
+ \frac{\rho(E+ha_o'+h\abs gr)\,\rho(E+ha_x'+h\abs g/r)}{\mathsf Q(r)}\,\dd r,\\
+ \mathsf Q(r)&=1+r^2+\lVert w_o+erw_x\rVert^2 .
+ \end{split}
+\]
+The superscript $0$ on $\mathsf F$ will replace the density product by $\rho(E)^2$, \emph{holding the scaled matrix fixed}. Write $G=I+\mathsf W^\ast\mathsf W$, $\mathsf W=(w_o,w_x)$, $b=\Re(eG_{ox})$. Then
+\[
+ \mathsf F^0=\rho(E)^2\abs g/\sqrt{G_{oo}G_{xx}-b^2},\qquad 0\le\mathsf F,\mathsf F^0\le4 .
+\]
+Indeed the determinant in the square root is at least $1+\lVert w_o\rVert^2+\lVert w_x\rVert^2$ and $\abs g\le1+2\lVert w_o\rVert$. Use zero at zero coupling. Additional bounds below use $\mathsf Q(r)\ge1+r^2$ and $\int(1+\abs r^{4/5}+\abs r^{-4/5})\,\dd r/(1+r^2)<50$ by splitting at one.
+\step{2}{1} Near and far sites.
+\pf Put $\varkappa=h^{.001}$, $\mathsf R=1/\varkappa$, $\mathsf T_0=100(N+2)^2$. Call a sea site near if $\abs{t_i}\le\mathsf R$. Each costs at most $2h\mathsf R$. Three or more cost at most $8N^3(h\mathsf R)^3$ before multiplying by $4$ and integrating in $E$. Off the near set let $\omega_i=1/t_i$, $\eta=\sum_{\rm far}\abs{\omega_i}$. Use unnormalised independent integrals restricted to $\abs{\omega_i}<\varkappa$. Uniformly in $E$,
+\[
+ \int\abs{\omega_i}\le4h(1+\ell),\quad
+ \int\abs{\omega_i}^2\le2h\varkappa,\quad
+ \int\abs{\omega_i}^\beta\le\frac{3h^\beta}{1-\beta}\ \ (0<\beta<1).
+\]
+These follow by splitting the unscaled detuning at one. Thus $\int\eta^2\le2N^2h\varkappa$, $\int\eta^\beta\le3Nh^\beta/(1-\beta)$ and $\int\sum_{i<j}\abs{\omega_i\omega_j}\le16N^2h^2(1+\ell)^2$. In the estimates through step $\langle1\rangle5$ a bound written $\lesssim$ has multiplier at most $B$ per displayed use (products of the preceding bounds can instead be charged separately). The finite constants needed are small compared even with $B^{1/100}$, as detailed below.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the preceding paragraph.
+\step{1}{2} All far: on $\abs{\omega_i}\le1/\mathsf T_0$,
+\begin{equation}
+ \Bigl\lvert\Delta\mathsf F-\rho(E)^2(c-1)\sum_{\square}\omega_y\omega_z\Bigr\rvert
+ \lesssim(1+\ell)^6(\eta+h^{4/5})\sum_{i<j}\abs{\omega_i\omega_j},\tag{4}
+\end{equation}
+where the two squares use the two interior sites $y,z$ of the three-hop bypass.
+\pf On $\abs{\omega_i}\le1/\mathsf T_0$ all entries extend smoothly to zero by $D^{-1}=(I-\diag(\omega)A_{\rm sea})^{-1}\diag(\omega)$. Zero variables just remove sites. In this region (4) holds. For the proof, with just one nonzero variable the graph is a forest and the difference vanishes. The quadratic part of the difference of $\mathsf F^0$ comes just from $g$, since $\mathsf W^\ast\mathsf W$ through degree two has phase-independent diagonal and zero off-diagonal. In $g$ a connecting pair is precisely such a bypass. Telescope by adding one variable at a time, subtracting its effect at zero other variables and integrating mixed second derivatives along the preceding coordinates. For the Taylor remainder of $\mathsf F^0$ bound their changes by a third derivative times $\eta$. For $\mathsf F-\mathsf F^0$ use the mixed derivatives themselves.
+\step{2}{1} Derivative details, also used when one site has $\abs t\ge\mathsf T_0$, and the integrated error of (4).
+\pf Through three coordinate derivatives $\mathsf F^0,\mathsf F$ are bounded by $10^{60}(N+2)^{40}(1+\ell)^6$, and for $\mathsf F-\mathsf F^0$ gain a factor $h^{4/5}$. Indeed the Neumann inverse has norm $\le2$ and its first three derivatives are bounded by $j!\,2^{j+1}4^j$ by differentiating the inverse. The coupling has modulus between $1/2$ and $2$. Derivatives of $\abs g,e$ from square root and reciprocal, and the derivatives of $\mathsf Q/(1+r^2)$, are bounded by $10^{30}(N+2)^{12}$ through degree three (for example one may take $10^5(N+2)^3$ to the power $j$ for these derivatives with $j=1,2,3$). The latter normalised denominator is at least one. For a density derivative of order $j=1,2,3$ with argument $E+ha_i'+z$, use $\abs z^j\abs{\rho^{(j)}(E+ha_i'+z)}\le10^5(1+\ell)^3\abs z^{4/5}$ by Gaussian decay and $\abs{ha_i'}\le1$. Each differentiation of its argument gives factors bounded by constants times $h$ or times $\abs z$ where $z=h\abs gr$ or $h\abs g/r$. For zero derivatives of the difference use the bounded Lipschitz estimate to the power $4/5$. These inequalities with step $\langle1\rangle1$ justify differentiation and the stated loose bound by the product rule. Consequently the error in (4) integrates to $\lesssim(1+\ell)^8h^2\varkappa$. Each linear factor integrates to $h[\varpi(E)+O(2h\mathsf R)]$ by subtracting $\rho(E)$ in the symmetric hole and $\abs{\rho'}\le1$. The unused far probabilities differ from one by at most $2Nh\mathsf R$. This gives the first term of $h^2K_{\rm nn}$ before the overall $\pi h$.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the preceding paragraph.
+\step{1}{3} Two near: for fixed scaled diagonals $u,v$ the contribution is $\rho(E)^2(f_c-f_1)$ when the four retained vertices contain a square, and zero otherwise.
+\pf Fix their scaled diagonals $u,v$ and first set the far variables to zero and the endpoint densities to their unshifted values. The difference vanishes unless the four retained vertices contain a square. In the square case the result is $\rho(E)^2(f_c-f_1)$. Indeed gauge both attachments to one. The two-by-two sea inverse has diagonals $v/(uv-1),u/(uv-1)$ and off-diagonal a phase divided by $uv-1$. Thus $\abs g^2=L_c/(uv-1)^2$, $\det G=B_0/(uv-1)^2$ and $(\Im(eG_{ox}))^2=(u+v)^2(1-c^2)/((uv-1)^2L_c)$. Adding this last square to $\det G$ proves the formula. This is a calculation of the two-near part of the full patch integral.
+\step{2}{1} The error of these replacements is $\lesssim h^{.01}$.
+\pf The error of these replacements integrated over $[-\mathsf R,\mathsf R]^2$ and the remaining far law is $\lesssim h^{.01}$. First exclude $\eta>h^{1/2}$ at cost $\le4N(1+\ell)\sqrt h$ in probability. Exclude also $\abs{uv-a}<h^{.03}$, $a=0$ or $1$ according to absence or presence of the connecting link. This costs area $\le8\mathsf Rh^{.015}$ by slicing on $\abs u\ge h^{.015}$ and including the thinner strip. On what remains the near inverse has norm at most $4\mathsf Rh^{-.03}$. The far inverse has norm at most $2\eta$. The Schur correction to the near block is at most $32\eta$, so the changes in $\mathsf W,g,a_i'$ on reattachment are $\le10^6\mathsf R^2h^{-.06}\eta$ by the block inverse. Their sizes in both models are $\le100\mathsf Rh^{-.03}$. In $\mathsf F^0$ the difference in the phase $e$ can be estimated with the smaller coupling as multiplier by $\min(\abs g,\abs{g'})\abs{e-e'}\le2\abs{g-g'}$. Use the explicit polynomial $G_{oo}G_{xx}-b^2\ge1$ and the $1/2$ Lipschitz constant for inverse square root above one. The error is at most $10^{20}(1+\mathsf Rh^{-.03})^7\eta$. For the density replacement, step $\langle1\rangle1$ gives $1000h^{4/5}(1+100\mathsf Rh^{-.03})^2$ by the bounded Lipschitz estimate. Even after multiplying by area $4\mathsf R^2$ these fit the claimed allowance. The two near measures are $h^2\rho(E+hu)\rho(E+hv)\,\dd u\,\dd v$. Replacing their density product by $\rho(E)^2$ and dropping unused far restrictions on the isolated expression costs at most $100(N+1)h\mathsf R^3$ in the scaled integral. Tail removal for the resulting $\mathsf J_{\mathrm c}$ is justified in step $\langle1\rangle6$.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the preceding paragraph.
+\step{1}{4} One near, directly attached: it gives no term at order $h^2$ in the scaled integral.
+\pf In this step and the next its measure is $h\rho(E+ht)\,\dd t$. On $\mathsf T_0\le\abs t\le\mathsf R$ apply step $\langle1\rangle2$ with that site's inverse set to $1/t$, expanding only in the remaining far variables. At zero far variables there is no difference. With the near site $y$ the result for the linear terms of $\Delta\mathsf F^0$ is
+\begin{equation}
+ L_y(t)=\rho(E)^2(c-1)\frac{\mathrm{sgn}(t)}{\sqrt{1+t^2}}\sum_{z:\ y,z\ \text{complete a bypass}}\omega_z .\tag{5}
+\end{equation}
+Indeed only a bypass gives a cycle in the derivative with one more site. Differentiate $f_c(t,1/\omega_z)$ at zero $\omega_z$, or use the real derivative of $\abs{1+\ee^{\ii\phi}\omega_z/t}$ divided by $\sqrt{1+1/t^2}$. The denominator's linear variation is independent of the field. The same formula is zero if the near site has no direct attachment. The error on the outer intervals is bounded by
+\begin{equation}
+ \lesssim(1+\ell)^6\Bigl(\sum_{i<j\ \rm far}\abs{\omega_i\omega_j}+\eta^2/\abs t+h^{4/5}\eta\Bigr).\tag{6}
+\end{equation}
+For the quadratic remainder in far variables first subtract the value at $1/t=0$ which obeys (4), including its leading term. In the rest use a third derivative with one derivative in $1/t$, giving $\eta^2/\abs t$. The linear density error is covered by step $\langle1\rangle2$. Thus the integrated cost before the factor $h$ is $\lesssim(1+\ell)^9h\varkappa$ using step $\langle1\rangle1$ and $\int_{\mathsf T_0}^{\mathsf R}\dd t/t\le\ell$. The odd term integrates to at most $4h\mathsf R\eta$ against $\rho(E+ht)$ on any symmetric subset by $\abs{\rho'}\le1$.
+\step{2}{1} The inner region: the pivot decomposition and the strip $\abs t\le\zeta$.
+\pf On $\abs t\le\mathsf T_0$ let $L_{\rm far}$ be the far inverse, $b_y$ the column from $y$ to the far sites, $\beta_{fi}$ the far attachment to $i=o,x$. Put
+\[
+ k=b_y^\ast L_{\rm far}b_y,\quad\upsilon=t-k,\qquad d_i=\beta_{yi}+b_y^\ast L_{\rm far}\beta_{fi} .
+\]
+Then
+\begin{gather*}
+ w_i=(0,L_{\rm far}\beta_{fi})+(1,L_{\rm far}b_y)d_i/\upsilon,\\
+ g=1+\beta_{fx}^\ast L_{\rm far}\beta_{fo}+\bar d_xd_o/\upsilon,\quad
+ a_i'=\beta_{fi}^\ast L_{\rm far}\beta_{fi}+\abs{d_i}^2/\upsilon .
+\end{gather*}
+Here $\lVert L_{\rm far}\rVert\le2\eta$, $\lVert L_{\rm far}-\diag(\omega)\rVert\le8\eta^2$, $\abs k,\abs{d_i-\beta_{yi}}\le8\eta$, $\abs{\beta_{fx}^\ast L_{\rm far}\beta_{fo}}\le32\eta^2$ by disjoint attachments. If $y$ is attached to $o$ then $\abs{d_o}\ge1-8\eta$, $\abs{d_x}\le8\eta$. The case of attachment to $x$ follows by interchanging endpoints, which leaves the integrated formula for the diagonal weight unchanged by (2.1), or by $r\mapsto1/r$ and conjugation of the coupling. Let $\zeta=(h+\eta)^{4/5}$. On $\abs t\le\zeta$ the bound of step $\langle1\rangle1$ improved by $\sqrt{G_{oo}}\ge\abs{d_o/\upsilon}$ gives $\mathsf F,\mathsf F^0\le100(\abs t+\eta)$. Including $L_y$, the integral on this strip is $\le1000\zeta^2$.
+\step{2}{2} On $\zeta<\abs t\le\mathsf T_0$, with $m_t=\min(1,\abs t)$, $\abs{\Delta\mathsf F^0-L_y(t)}\lesssim\eta^2/m_t$.
+\pf To see this take a scalar complex variable $z$ along $\omega\mapsto z\omega/\eta$ for $\eta>0$. In the preceding formulas continue conjugated factors by conjugating the power-series coefficients. For $\abs z\le10^{-6}m_t$, $\abs k\le8\abs z$, $\abs\upsilon\ge\abs t/2$, the two columns differ from their zero-far values by $\le100\abs z/m_t^2$ and $\le100\abs z/m_t$, respectively. The coupling differs from one by $\le100\abs z/m_t$. The determinant $G_{oo}G_{xx}-b^2$ divided by $1+t^{-2}$ differs from one by $\le10^4\abs z/m_t$ by multiplication using these column bounds. Use the square roots near one for both coupling modulus and denominator. Thus the analytic extension of $\mathsf F^0$ has modulus $\le4m_t$ there. Taylor's estimate at $z=\eta<10^{-6}m_t/2$ bounds the remainder by $8\cdot10^{12}\eta^2/m_t$ per field. The linear part is exactly (5) by the same isolated derivative. At $\eta=0$ the difference is zero.
+\step{2}{3} The density replacement, and the conclusion of the step.
+\pf For the density replacement compare $\mathsf F-\mathsf F^0$ to its value at zero far variables, common to the two fields. The column estimates above give $\abs{\mathsf Q-\mathsf Q_{\rm bare}}\le10^4(\eta/m_t)\mathsf Q_{\rm bare}$ with $\mathsf Q_{\rm bare}=1+t^{-2}+r^2$, since the correction to the column combination is $\le100\eta(m_t^{-2}+\abs r/m_t)$, up to doubling for $e$. The two self shifts differ from their bare values by $\le100\eta/m_t^2$. The density products differ by at most $1000(h\eta/m_t^2)^{4/5}(1+\abs r^{4/5}+\abs r^{-4/5})$ by bounded Lipschitz continuity. For the prefactor and denominator differences use the bare deviation of the density product from $\rho(E)^2$, bounded by $10(h/m_t)^{4/5}$ times the same parenthesis. Hence the integrated error in $t$ is
+\[
+ \lesssim(1+\mathsf T_0)h^{4/5}\bigl[\eta^{4/5}\zeta^{-3/5}+\eta\zeta^{-4/5}\bigr].
+\]
+The two powers of $\eta$ left after bounding $\zeta\ge\eta^{4/5}$ are $.32,.36$. By step $\langle1\rangle1$ this costs $\lesssim(1+\mathsf T_0)h^{1.12}$ in expectation. Finally $\int\zeta^2\lesssim h^{1.6}+h\varkappa^{.6}$ by $\eta\le N\varkappa$ and integrating $\abs{\omega_i}^{1.6}$ between $h\mathsf R$ and one in the original detuning (or use the first moment with a factor $(N\varkappa)^{.6}$ and an extra $1+\ell$). The integrated quadratic remainder is bounded by $\lesssim(1+\mathsf T_0+\ell)N^2h\varkappa$. This proves that a single directly attached site gives no term at order $h^2$ in the scaled integral.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ and the preceding paragraph.
+\step{1}{5} One near, without direct attachment: (7) below, whose integral over $t$ gives $-2l$.
+\pf Keep $\abs t\le\mathsf T_0$, the rest already estimated in (6). Now both $\abs{d_i}\le8\eta$. Their first-order parts are $d_i^{(1)}=b_y^\ast\diag(\omega)\beta_{fi}$. At most one of these is nonzero by parity. Call its modulus $l$ (zero if neither). We show that, after subtracting the common value for the isolated bond $\mathsf F_{\rm bond}$ with $\mathsf W=0$, $g=1$, $a_i'=0$, one can use
+\begin{equation}
+ \mathsf F-\mathsf F_{\rm bond}=\rho(E)^2\Bigl[\frac{\abs\upsilon}{\sqrt{\upsilon^2+l^2}}-1\Bigr]+\text{integrable error}.\tag{7}
+\end{equation}
+Specifically the error integrated over $\abs t\le\mathsf T_0$ in absolute value is at most $\lesssim(1+\mathsf T_0)\bigl(\eta^{3/2}+h^{4/5}(\eta+\eta^{4/5})\bigr)$.
+\step{2}{1} The unshifted comparison.
+\pf The region $\abs\upsilon<\eta^{3/2}$ is covered by boundedness. Else $\abs{g-1}\le32\eta^2+512\eta^3/\abs\upsilon$, using the first-order vanishing in one column and the far inverse estimate. In $\mathsf Q$ the near row can be replaced by the one first-order component divided by $\upsilon$. Its error in norm on the vector $(1,er)$ is $\le100(\eta^2/\abs\upsilon)\sqrt{1+r^2}$. The other rows together have norm on this vector at most $100(\eta+\eta^2/\abs\upsilon)\sqrt{1+r^2}$. Since they enter by the squared norm, the relative error in the positive quadratic form is bounded by $10^5(\eta^2+\eta^2/\abs\upsilon)$, using $\eta^2/\abs\upsilon\le\sqrt\eta$. Integrating the new reciprocal gives exactly the factor in (7), whichever column is nonzero. The integral of the errors is bounded by $10^7(1+\mathsf T_0)\eta^{3/2}$ using $\sqrt\eta\,\abs{\log\eta}\le1$. This proves the unshifted comparison.
+\step{2}{2} The density correction, and (7).
+\pf On $\eta^{3/2}\le\abs\upsilon\le\eta$ the coupling and both shifts have modulus at most two, by the formulas of step $\langle1\rangle4$, so step $\langle1\rangle1$ bounds the cost of the density correction by $1000h^{4/5}$ per $t$. For $\abs\upsilon>\eta$ the shifts are $\le100\eta$, the change in coupling $\le600\eta^2$, and the relative change from $1+r^2$ in $\mathsf Q$ is $\le10^4(\eta+\eta/\abs\upsilon)^2$. As in step $\langle1\rangle4$ subtract the isolated-bond density deviation. Its change costs $\lesssim(h\eta)^{4/5}$ per $t$, and the change in its multiplier costs $\lesssim h^{4/5}(\eta+\eta/\abs\upsilon)^2$ by the reciprocal form bound. Integration proves (7). All estimates include $\eta=0$ by direct deletion. Taking expectation uses $\int\eta^{3/2}\le8N^2h\sqrt\varkappa$ by integrating $\abs{v-E}^{-3/2}$ outside $h\mathsf R$ and using $\eta^{3/2}\le\sqrt N\sum\abs{\omega_i}^{3/2}$.
+\step{2}{3} The integral of (7) over $t$ and the count of the sites.
+\pf In (7) replace $\rho(E+ht)$ by $\rho(E)$ and extend the displayed term over the full line. The error is at most $2h\mathsf T_0l+4l^2/\mathsf T_0$ since $\abs k\le8\eta$, the absolute integral of the bracket is $2l$ by its primitive and the tail is bounded by $l^2/\upsilon^2$. The integral of the bracket is therefore $-2l$, independent of the shift. A single two-step route makes no field difference. For two routes the change in $l$ is $h$ times exactly the difference of the moduli in $I_3$. On restoring the missing far holes, the error in its integral after division by $h$ is $\le100Nh\mathsf R(1+\ell)$ by the integrable $2/\max(\abs u,\abs v)$ bound of \S5D. Take $o=(0,0)$, $x=(1,0)$. For the root the eligible nonattached sites with two routes are $(-1,\pm1)$, and for $x$ they are $(2,\pm1)$. The other diagonal sites are directly attached to the opposite endpoint. This gives $4(-2)h^2I_3$ after including the near measure $h\rho(E)\,\dd t$ and the endpoints. This term would be missed by restricting the patch to the adjacent plaquettes.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{6} Integral tails and nonconstancy: the box limit $\mathsf J_{\mathrm c}$ exists, the total error in (2) is as stated, and $K_{\rm nn}(\phi)>0$ for $0<\delta_c\le\ee^{-10^{14}}$.
+\pf Put $D_\ast=(1+u^2)(1+v^2)$, so $D_\ast/2\le B_0\le6D_\ast$. The elementary bounds
+\[
+ 0\le\frac{\sqrt{L_c}}{\sqrt{B_0}}-f_c\le\frac{(u+v)^2(1-c^2)}{2B_0^{3/2}\sqrt{L_c}},\qquad
+ L_c=(\mathsf q-\delta_c)^2+\delta_c(2-\delta_c)
+\]
+hold off the null lines by $1-(1+x)^{-1/2}\le x/2$. For $\abs{\mathsf q}\ge4$ this gives
+\[
+ \Bigl\lvert f_c-f_1+\frac{\delta_c\,\mathrm{sgn}(\mathsf q)}{\sqrt{B_0}}\Bigr\rvert\le\frac{20\delta_c}{\abs{\mathsf q}\sqrt{D_\ast}} .
+\]
+Pair opposite signs of $v$. The sum of the subtracted terms is bounded by $10\delta_c\abs{\mathsf q}/D_\ast^{3/2}$ by the mean value theorem since $B_0$ changes by $4\mathsf q$. This too is at most $10\delta_c/(\abs{\mathsf q}\sqrt{D_\ast})$. On $\abs{\mathsf q}\le4$ a crude bound for the difference is $20/\sqrt{D_\ast}$. Thus the sign-paired tail beyond the box of size $\mathsf R\ge4$ is at most $10^5(1+\log\mathsf R)/\mathsf R$. Indeed for $u>\mathsf R$ first integrate over $0<v<4/u$, then use $\int_{4/u}^\infty\dd v/(v\sqrt{1+v^2})\le1+\log u$ and integrate in $u$, counting both coordinates and signs. This proves existence with the stated symmetric convention.
+\step{2}{1} The total error of (3).
+\pf Collecting steps $\langle1\rangle1$ to $\langle1\rangle5$ and this tail estimate bounds the total error after division by $\pi h^3$ by $B^{30}(1+\ell)^{20}(\sqrt\varkappa+h^{.01})$. Here each placement count is at most $N^3$, the energy length $2\ell$, the largest angular or derivative multiplier needed in the estimates can be taken below $10^{100}(N+2)^{100}$ before the indicated powers of $1+\ell$ and $1+\mathsf T_0$. The energy tails of the limiting coefficients fit the bound by $\abs{\varpi(E)}\le4$, the uniform sign-paired bound $\abs{\mathsf J_{\mathrm c}}\le10^6$ and the double integral bound $\int2\rho(E+u)\rho(E+v)/\max(\abs u,\abs v)\,\dd u\,\dd v\le20$ (split at radius one). The patch error uses \S5B step $\langle1\rangle1$ with $j=2$. This proves the error in (3).
+\step{2}{2} Nonconstancy.
+\pf To show nonconstancy take $0<\delta_c<10^{-8}$ and write $l_0=\log(1/\delta_c)$. In the central square $\abs u,\abs v\le1/10$ the difference is at least $\delta_c/[20(\abs{\mathsf q}+\sqrt{\delta_c})]$. Indeed $\sqrt{L_c}-\abs{\mathsf q}=2\delta_c(1-\mathsf q)/(\sqrt{L_c}+\abs{\mathsf q})$, whereas the correction in step $\langle1\rangle6$ before division by $\sqrt{B_0}$ costs at most $.04\delta_c/(3\sqrt{L_c})$. Integrating just on $10\sqrt{\delta_c}\le u\le.1$, $\sqrt{\delta_c}/u\le v\le.1$ gives at least $\delta_c(l_0/2-\log100)^2/80$. Outside the central square with $\abs{\mathsf q}\le4$ the absolute difference is at most $100\delta_c/((\abs{\mathsf q}+\sqrt{\delta_c})\sqrt{D_\ast})$ since $L_c\ge\mathsf q^2/2+\delta_c$. With $\abs u\ge.1$ integrate in $\mathsf q$ first and use $\int_{.1}^\infty\dd u/(u\sqrt{1+u^2})<4$, also counting the exchanged region. On $\abs{\mathsf q}\ge4$ use the paired estimate, integrating first over $\abs u\ge2$ or exchanging the variables. Consequently
+\[
+ \mathsf J_{\mathrm c}\ge\delta_c(l_0/2-\log100)^2/80-10^5\delta_c(1+l_0).
+\]
+Also $\abs{I_3(\phi)}\le10^5\delta_c(1+l_0)$. For the latter use the energy-integrated Gaussian of \S5D step $\langle1\rangle5$ bounded by $\ee^{-(u^2+v^2)/4}$. The modulus difference is at most $2\delta_c/\abs{u+v}$ by rationalisation and also at most $\sqrt{2\delta_c/\abs{uv}}$. In polar coordinates at radius $r$ the angular set $\abs{u+v}/r\le z\le1/2$ has length at most $8z$ and $\abs{uv}\ge3r^2/8$ there. Use the second bound up to $z=\sqrt{\delta_c}$, the first on successive doubled intervals to $1/2$ and outside, and $\int_0^\infty\ee^{-r^2/4}\,\dd r<2$. Thus the central positive term dominates, for example whenever $l_0\ge10^{14}$ using $\int\rho^4>10^{-2}$. The estimate shows that the nonzero term in (3) is a property of the full-plane coefficient. The large onset bounds here have no intended numerical sharpness.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ gives the error in (3) and step $\langle2\rangle2$ the positivity, with the existence of $\mathsf J_{\mathrm c}$ proved above.
+\step{1}{7} Late ordinary time: (c).
+\pf For the neighbour one may use the very same coefficient at every fixed $\tau>2$ in the ordinary window. The absolute error is then at most $h^{3+.0001}+2W_1[1+\log(2h^{-1-\tau})]^2h^{1+\tau}$, by applying \S4B step $\langle1\rangle2$ (\nref{mf-windows}, with the constants of the $11.85$ row of \nref{mf-confinement}) at both fields. This is $o(h^3)$ since $W_1$ there is bounded as $h\downarrow0$. This argument does not give the full crossover for the neighbour's third-order term.
+\qedstep{1}
+\pf By steps $\langle1\rangle1$ to $\langle1\rangle5$ the plateau population difference is $\pi h$ times the energy integral of the three contributions: the all-far term $2(c-1)\int\rho^2\varpi^2\,\dd E$ (step $\langle1\rangle2$), the two-near term $2\mathsf J_{\mathrm c}\int\rho^4\,\dd E$ (step $\langle1\rangle3$) and the term $-8I_3(\phi)$ of the sites two steps from an endpoint (step $\langle1\rangle5$), while a directly attached near site gives nothing (step $\langle1\rangle4$); step $\langle1\rangle6$ gives the error and the positivity, which are (a) and (b); step $\langle1\rangle7$ gives (c).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The statement is at the plateau and, for $\tau>2$, in the ordinary window; the report states the nearest-neighbour coefficient only for $\abs x_1=1$ and says that for longer axial landings it ``does not have that coefficient'' and that the argument ``does not give the full crossover for the neighbour's third-order term''. (ii) The positivity (b) is about the coefficient: ``fixed small nonzero flux followed by sufficiently small $h$''; ``no all-field sign claim is needed''. The range $\delta_c\le\ee^{-10^{14}}$ is astronomically small (the referee's words: ``that range is astronomically small; the quadrature values below are positive at every tested flux, which is evidence and not a proof''). (iii) The report's \S5A item 4 has a further requirement for finite $\tau$ ($\ell\ge\abs{\tau-q_\ast}^{-3}$ for $q_\ast=0,1$ if $\tau\ne q_\ast$) and takes $a_0=\abs\tau$ there; the referee's statement A8 uses $j=2$, $a_0=0$ for the plateau, and the window part is derived in step $\langle1\rangle7$ from the plateau result and \S4B only; the node follows A8 and states no further requirement. (iv) The relation $K_{\rm nn}=2(c-1)\int\rho^2\varpi^2+\dots$ is as in A8, with $2(c-1)=-2\delta_c$.
+
+\emph{Readings.} The report writes $f_1$ without a definition; the transcriber reads it as $f_c$ at $c=1$ (consistent with $\sqrt{L_c}/\sqrt{B_0}$ at $c=1$ in step $\langle1\rangle6$). ``Use continuous value zero at a zero of $L_c$'' is the report's. The window constants (2) are those of \nref{p-window} (1), (2) at $m=1$ (REPORT57 \S4B step $\langle1\rangle2$, ``with $\nu,U_h$ from the 11.85 row of \S3''), written with the constants of the row $s=6/7$, $h_0=1/11.85$, $\Lambda=.5464$, $2.693851$, $3^{51}$ of \S3 (A4 of the referee); for $0<h\le h_0$ they agree with the formulas (1), (2) of that node. Where the report's $\mathsf F$, $\mathsf W$, $\mathsf Q$, $\mathsf R$, $\mathsf T_0$, $\upsilon$, $\varpi$, $\mathsf q$, $\mathsf J_{\mathrm c}$, $\varkappa$, $L_{\rm far}$ are written differently, the renamings are those of \texttt{consolidation/rename/mp.md}. These readings do not strengthen the statement.
+
+\emph{Definitions placed in \S5A of the report (a section recorded as draft, \texttt{md-law}).} The constants of \S5A item 4 and the function $I_n$ of \S5A item 2 (here $n=3$) are restated in the statement. The proof of 5H uses earlier steps of the report in the following places (line numbers of \texttt{theory/large\_t/REPORT57.md}). Line 588 (step $\langle1\rangle1$): ``the reduction of 5B to its full square patch'', the report's words, which refer to \S5B steps $\langle1\rangle1$ and $\langle1\rangle2$ (lines 283 to 285: the patch $B_L$, the cube of radius $\ell$ with its outer annuli); line 705 (step $\langle2\rangle1$ of $\langle1\rangle6$): ``the patch error uses 5B step 1 with $j=2$''. Line 685 (step $\langle2\rangle3$ of $\langle1\rangle5$): ``the integrable $2/\max(\abs u,\abs v)$ bound of 5D'', that is \S5D steps $\langle1\rangle4$ and $\langle1\rangle5$ (lines 386 to 389); line 711 (step $\langle2\rangle2$ of $\langle1\rangle6$): ``the energy-integrated Gaussian of 5D step 5'', that is the weight $\exp(-(u^2+v^2-(u+v)^2/(n+2))/2)$ of \S5D step $\langle1\rangle5$ (line 389). The referee's account of these sections (REVIEW57 \S3, 5B--5D): he checked ``the label decomposition and the counting bound of 5B $\langle1\rangle3$--$\langle1\rangle4$'', ``the bound $2/\max(\abs u,\abs v)$ and the removal of the ramps in 5D $\langle1\rangle4$'' and ``the properties of $I_n$ in 5D $\langle1\rangle5$''; his itemised lists do not name 5B $\langle1\rangle1$ and $\langle1\rangle2$ separately, and 5B--5D are ``refereed in part''. The steps that he names as not verified (5C $\langle1\rangle4$, 5C $\langle1\rangle5$, 5D $\langle2\rangle1$, 5E $\langle1\rangle3$, $\langle1\rangle5$, $\langle2\rangle1$, 5G $\langle1\rangle3$ to $\langle1\rangle6$) are not cited in the proof of 5H as transcribed.
+
+\emph{Check.} Reproduced by the referee: $f_c$ against the direct expression on 2000 points (\texttt{formula\_checks.py} [D], difference $7\cdot10^{-13}$); the power of $h$ of each error term (with $\varkappa=h^{.001}$, $\mathsf R=1/\varkappa$, every term divided by $\pi h^3$ is at most a power of $1+\ell$ and of the constants times $\sqrt\varkappa+h^{.01}$, which is the collected bound $B^{30}(1+\ell)^{20}(\sqrt\varkappa+h^{.01})$; under the convention of \S5A this is below $h^{.0001}$); the classification of the regions (three near sites, all far, two near on a square, one near attached to an endpoint (odd in $t$), one near at distance two with two routes) and the matching on the overlaps ($f_c-f_1\simeq(c-1)/(uv)$ for large $\abs{uv}$); the positivity argument of step $\langle2\rangle2$ of $\langle1\rangle6$ (with $\int\rho^4=0.0317>10^{-2}$ the sufficient condition $l_0\ge10^{14}$ is correct). Not recomputed one by one: ``the numerical multipliers inside the steps ($10^{60}(N+2)^{40}$ and the like) \ldots{} enter only through $B^{30}$''. Quadrature values of the referee (\texttt{theory/large\_t/review57\_scratch/coefficients.py}; evidence, not a proof): $K_{\rm nn}=+0.00068,+0.0048,+0.0196,+0.066,+0.148,+0.245,+0.435$ at $\phi=0.05,0.2,0.5,1,\pi/2,2\pi/3,\pi$. The rerun: \texttt{UV\_CACHE\_DIR=\$PWD/.uv-cache uv run --quiet --with numpy --with scipy --with sympy --with mpmath python theory/large\_t/review57\_scratch/coefficients.py} from the project root (REVIEW57 \S5). The window part rests on the node \nref{mf-windows}; its constants $\nu,U_h$ were recomputed by the referee at $60$ digits (\texttt{threshold\_check.py}; $\nu(11.85)=.999886168$).
+\end{remark}

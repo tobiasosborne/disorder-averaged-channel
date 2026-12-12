@@ -1,0 +1,60 @@
+\nodehead{mt-times}{Second moment at individual times: divergence, explicit exceptional sets, evaluable bound}{accepted}{\nref{mk-third}, \nref{mk-escape}, \nref{mt-windows}, \nref{mt-gaplaw}}
+\units{both: $u=Jt$ is the time in hopping units and $L$ a dimensionless length of an interval of $u$; the gap law of \nref{mt-gaplaw} is in units of $\sigma$ with $s_t=\sigma t=\lambda u$ and $h=1/\lambda$ (the report's \S8 uses these units in the gap argument only)}
+\provenance{REPORT58 \S8B (displays (8.4), (8.5), steps $\langle1\rangle1$, $\langle1\rangle2$); the statement is statement A14 of REVIEW58 \S6, with $B_{\mathrm p}$, $C_{\mathrm e}$ and $S_R$ written out from the report}{REVIEW58 \S2 (\S8B, 8C): ``correct''; ``(8.4): the difference between $P_R$ and its smoothing is the transform of the inside gap measure times $\min(1,\lambda\abs g/\eta_R)$ \dots\ Example: $n_R\le B_{\mathrm p}R^8$, $\sum_{R\le N}E_R'\le C_{\mathrm e}N^{a_{\mathrm p}}$. (8.5): walk expansion with the Gaussian characteristic function; both truncation errors $<\ee^{-u}$''; \S6, statement A14, ``Uses: A10, A12, A13''; no repair}{none (analytic)}
+\begin{statement}
+\emph{Setting.} That of \nref{mt-windows}: one of the situations (i), (ii), (iii) there, with $b_{\mathrm n}$, the onset $R_*$ (that of \nref{mk-third} in (i) and (ii), $R_0$ of \nref{mk-escape} in (iii)), $c=b_{\mathrm n}c_0$, $c_0=1/3125000$, $\mathcal A_{\mathrm w}=141\,b_\lambda\mathcal B+2b_{\mathrm n}M/\lambda$ and $\eta_R=c/(4\mathcal A_{\mathrm w}R^4)$ as defined there ($b_\lambda=\pi/(2\lambda^2)$, $M=(2\pi)^{-1/2}$, $\lambda=\sigma/J>0$, $h=1/\lambda$), and the constants of \nref{mt-gaplaw}:
+\[
+ \begin{aligned}
+ &b_{\mathrm p}=10^{12},\qquad n_0=\max(2^{56},4h,1/h),\\
+ &C_{\mathrm p}=2^{60}(1+h^2),\qquad D(n)=4\cdot10^6M^2\,n^{b_{\mathrm p}+1}.
+ \end{aligned}
+\]
+$m_2(t)=\sum_x\abs x_2^2p_t(x)$, $u=Jt$. Put $q_R=(2R+1)^2$ and
+\[
+ n_R=\Bigl\lceil\max\Bigl\{n_0,\ 8q_RR^2\bigl(C_{\mathrm p}+\lambda/\eta_R\bigr)/c\Bigr\}\Bigr\rceil,\qquad
+ E_R'=\frac{128\pi}{\lambda c^2}\,q_R^2R^4D(n_R).
+\]
+
+\emph{Statement.} (a) $m_2(t)\to\infty$ as $t\to\infty$ (at individual times).
+
+(b) For $N\ge R_*$, outside a set of $u=Jt$ of Lebesgue measure at most $\sum_{R=R_*}^NE_R'$ on the \emph{whole line},
+\[
+ m_2(t)\ \ge\ c\log\bigl((N+1)/R_*\bigr).\tag{1}
+\]
+
+(c) Put $a_{\mathrm p}=8(b_{\mathrm p}+1)+9$, $B_{\mathrm p}=1+n_0+72\bigl(C_{\mathrm p}+4\lambda\mathcal A_{\mathrm w}/c\bigr)/c$ and $C_{\mathrm e}=128\pi\cdot81\,D(B_{\mathrm p})/(\lambda c^2)$. In any interval of $u=Jt$ of (dimensionless) length $L\ge R_*^{2a_{\mathrm p}}$, except on a set of measure at most $C_{\mathrm e}\sqrt L$, the lower bound $m_2(t)\ge c\log\bigl(L^{1/(2a_{\mathrm p})}/R_*\bigr)$ holds.
+
+(d) For every $t$, with $u=J\abs t$, $a=1+u+\lambda^2u^2$ and $\nu=\lceil32\,\ee\,a\rceil$, let $S_R(u)$ be the real part of the following finite sum. Take ordered pairs $(\gamma,\gamma')$ of nearest-neighbour walks from $o$ to the same $x\in B_R$, of lengths $j,k$ with $j+k\le\nu$. Multiply $\ii^j(-\ii)^k$ by the product of the hopping phases of the first walk and the conjugates of those of the second, and integrate
+\[
+ \sum_{l=0}^{\nu}\frac{\bigl(-\lambda^2\sum_y(\mathsf d_y-\mathsf d_y')^2/2\bigr)^l}{l!}
+\]
+over their two time simplexes. The variables are the $j+1$ and $k+1$ nonnegative dwells, each list summing to $u$, with the last variable eliminated in each, and $\mathsf d_y,\mathsf d_y'$ are their total dwells at site $y$. These integrals are finite sums of monomial integrals $u^{\,j+\sum l_i}\prod l_i!/(j+\sum l_i)!$ and the corresponding second factors, by successive elementary beta integration. Then
+\[
+ m_2(t)\ \ge\sum_{R=R_*}^{\lfloor u\rfloor}(2R+1)\bigl(1-S_R(u)-2\ee^{-u}\bigr)_+ ,\tag{2}
+\]
+and the right-hand side tends to infinity as $u\to\infty$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (a), (b) and (c).
+\step{2}{1} $m_2(t)\to\infty$ at individual times.
+\pf Finite sums in the tail formula converge by (2) of \nref{mt-gaplaw}, the report's (8.3). Increase their length using the report's (6.2), that is part (iii) of \nref{mk-escape}, to get the unconditional individual-time divergence.
+\step{2}{2} (1) holds outside a set of $u$ of measure at most $\sum_{R=R_*}^NE_R'$.
+\pf For the quantitative version subtract the smoothing in (1) of \nref{mt-windows} from $P_R(u/J)$. Up to sign the difference is the Fourier transform at $\lambda u$ of the inside gap measure times $\min(1,\lambda\abs g/\eta_R)$. The atom is killed. Inside $\abs g<1/n_R$ the variation costs at most $q_R\lambda/(n_R\eta_R)$. Outside, the density of the positive return measure can be capped at $D(n_R)$ with excess at most $C_{\mathrm p}/n_R$ by applying (1) of \nref{mt-gaplaw} to the superlevel set. Domination in step $\langle1\rangle5$ of \nref{mt-gaplaw} therefore splits off, including the inner piece, at most $c/(8R^2)$ in variation. The remaining density has norms at most $q_R$ in $L^1$ and $q_RD(n_R)$ in $L^\infty$. Plancherel bounds the squared $L^2(\dd u)$ norm of its transform by $2\pi q_R^2D(n_R)/\lambda$. Hence $P_R(u/J)<c/(2R^2)$ costs measure at most $E_R'$ by Chebyshev and (1) of \nref{mt-windows}. Union and tail summation prove (1).
+\step{2}{3} The example (c).
+\pf Since $n_R\le B_{\mathrm p}R^8$, use $N=\lfloor L^{1/(2a_{\mathrm p})}\rfloor$ to get the example.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$, $\langle2\rangle3$.
+\step{1}{2} (An evaluable bound at every time.) (2) holds and its right-hand side tends to infinity.
+\pf Here is one alternative to a bound involving the unknown translation modulus in (2) of \nref{mt-gaplaw}. The interaction expansion in the diagonal potential has the stated walk factors, with the full exponential by the independent Gaussian characteristic functions. The absolute bound at total length $m$ before Taylor expansion is $(8u)^m/m!$ by the two simplex volumes. The omitted length tail is below $\ee^{-u}$ by $m!\ge(m/\ee)^m$ and the geometric sum with ratio $1/4$. The nonnegative argument of the negative exponential is at most $\lambda^2u^2$ by disjoint-support maximisation. Its Taylor error costs at most $\ee^{8u}(\lambda^2u^2)^{\nu+1}/(\nu+1)!<\ee^{-u}$ by the same factorial bound. This proves (2), and for each fixed $R$ the positive part tends to $P_R(\infty)$. Use finite partial sums again.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} In (b) to (d) the interval of ``dimensionless length $L$'' is an interval of $u=Jt$ (the report writes $u=Jt$ for the Lebesgue measure and, in (c), ``dimensionless length''); $B_{\mathrm p}$ and $C_{\mathrm e}$ are written out from the report's \S8B (REVIEW58 \S6, A14: ``$B_{\mathrm p}$, $C_{\mathrm e}$ as in the report''). The report writes $m_R=(2R+1)^2$, $A_{\mathrm w}$, $d_y$, $d_y'$ and $n=\lceil32\ee a\rceil$; they are renamed $q_R$, $\mathcal A_{\mathrm w}$, $\mathsf d_y$, $\mathsf d_y'$ and $\nu$ (rename file), since $m_2$, $A$, $d$ and $n_R$ are in use. The report describes $S_R(u)$ in words; the description above is its text, and no formula for the integrand beyond the displayed sum is added. The report does not define its ``tail formula'' of step $\langle2\rangle1$; the transcriber reads it as the expansion of the sup-distance second moment in terms of the $P_R$ used in step $\langle1\rangle3$ of \nref{mt-windows}. The limit in (a) is $t\to\infty$; the report states $m_2(t)\to\infty$ ``at individual times''.
+\end{remark}
+\begin{remark}
+\emph{Context.} For means over time windows the lower bounds are in \nref{mt-windows}; the present bounds are pointwise in $t$ outside explicit exceptional sets. REVIEW58 \S5 gives the context of Germinet--Klein--Schenker (arXiv:math-ph/0412070, abstract fetched; as the referee's recollection): ``As I recall, those results give power-law growth of sufficiently high time-averaged moments of energy-filtered states; they do not give the second moment, the plateau tail $R^{-2}$, explicit constants, or the lattice Gaussian model.''
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report says: ``The high power in this estimate is a cost of the proof'' (the exponent $a_{\mathrm p}$ in (c)), ``Finite measure need not imply bounded last exceptional time'', and of (2): ``This computational bound is expensive.'' A simple diverging rate such as a fixed positive multiple of $\log u$ valid at \emph{all} large $u$ is open here (recorded in \nref{mw-open}). The report adds: ``A density-height bound away from zero alone cannot provide a Fourier decay rate, as the densities $\mathbf 1_{[1,2]}(g)(1+\cos(2\pi ng))$ illustrate at frequencies $2\pi n$.''
+\end{remark}

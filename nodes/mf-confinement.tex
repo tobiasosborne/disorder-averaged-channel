@@ -1,0 +1,124 @@
+\nodehead{mf-confinement}{Uniform confinement at every flux for sigma over J at least 11.249903}{checked}{\nref{h-criterion}, \nref{h-certificate}, \nref{z-threshold}, \nref{z-walk}, \nref{h-spatial}, \nref{s-rate}, \nref{s-remainder}, \nref{s-series}, \nref{zb-threshold}, \nref{in-saw2}, \nref{mf-estimates}, dictionary}
+\units{both: energies, resolvents and the hopping $h=J/\sigma$ in $\sigma$-units; the time $t$ of $P_R(t)$ is physical time}
+\provenance{REPORT57 \S3 (statement 3A, steps $\langle1\rangle1$ to $\langle1\rangle6$ with sub-steps $\langle2\rangle1$ to $\langle2\rangle3$ of $\langle1\rangle4$, the table of $\langle1\rangle4$, the remark \emph{Obstruction}), \S10 $\langle1\rangle1$ (reproduction), summary item 4}{REVIEW57 \S2.1 rows 4a, 4b, 4c (``CORRECT (computer-assisted part reproduced)'', ``CORRECT'', ``CORRECT as a conditional statement''); \S3 paragraph ``\S3 Confinement with phases: correct'' (steps $\langle1\rangle1$ to $\langle1\rangle6$, lines 80 to 96); \S5 (reruns); statement A4 of \S7 (line 216, the final wording, including the part conditional on \nref{in-saw2})}{computer-assisted, no sampling in any inequality: \texttt{bash theory/large\_t/scratch57/run.sh} from the project root (programs \texttt{cert.py}, \texttt{gaussian.py}, \texttt{endpoint.py}; outputs the nine \texttt{*.txt} files and \texttt{endpoint.log}; about 13 minutes on one niced core). The referee reran it on a copy (exit 0; the nine final lines and \texttt{endpoint.log} identical), read \texttt{cert.py} (171 lines) line by line against \texttt{scratch42/pivot42.py}, and recomputed $\nu(11.249903)=0.999999945851548$ in 60 digits (\texttt{review57\_scratch/threshold\_check.py}); see the remark \emph{Check}. The walk bounds of \nref{in-saw2} were recomputed by nobody in the project}
+\begin{statement}
+Let $J,\sigma>0$, $h=J/\sigma$, $\phi\in\R$ arbitrary, $H_\phi=-JA_\phi+\sigma\diag(v)$ on $\ell^2(\Z^2)$ with independent standard Gaussians $v_x$, $\widetilde H_\phi=H_\phi/\sigma$, $M=1/\sqrt{2\pi}=\norm\rho_\infty$, $c_s=\E\abs v^{-s}$ for $0<s<1$, $R\ge0$ an integer, $d=R+1$, $B_R=\{x:\abs x_\infty\le R\}$ and $P_R(t)=\E\norm{\one_{B_R^c}\ee^{-\ii tH_\phi}\delta_o}^2$. The field changes none of the thresholds below: they hold for every $\phi$ with the same constants.
+
+\textbf{(a) The row $11.249903$.} Put $s=12/13$, $h_0=1/11.25$, $\Lambda=.333664$ and
+\begin{multline}
+ L_h=1-(1-\Lambda)\min\bigl(1,(h/h_0)^{2(1-s)}\bigr),\quad
+ \alpha_*=c_sh^sL_h,\quad\nu=2.683139\,\alpha_*,\\
+ S_*=\frac{4\cdot3^{54}}{1-\nu},\quad
+ U_h=4ML_h^{-1}S_*(4h+1)+4 .\tag{1}
+\end{multline}
+Then for every $\sigma/J\ge11.249903$ (that is $0<h\le1/11.249903$): $\nu<.999999945852$,
+\[
+ \sup_tP_R(t)\le U_h\,\nu^{d/2}\qquad(R\ge0),\tag{2}
+\]
+and the spectrum of $H_\phi$ is almost surely pure point.
+
+\textbf{(b) Three rows with $s=6/7$.} For $(1/h_0,\Lambda)=(12,.5522)$, $(11.90,.5483)$, $(11.85,.5464)$ and $0<h\le h_0$ put $s=6/7$, $\alpha(h)=c_sh^s[1-(1-\Lambda)(h/h_0)^{2(1-s)}]$, $\Gamma_h=c_sh^s/\alpha(h)$, $\nu=2.693851\,\alpha(h)$, $\theta=-\log\nu$, $S=4\cdot3^{51}/(1-\nu)$ and $C_h=3M+2h\norm{\rho'}_\infty$. Then $\nu\le.999663396$, $.999748440$, $.999886168$ respectively (so $\nu<1$), and for every $\phi$, for $K>4h$, $L\ge0$ and every $\Pi(\mathcal O)$, $\mathcal O$ as in \nref{mf-estimates} (h) (a kernel element, a finite retention or the complementary escape),
+\[
+ \Bigl\lvert\Pi(\mathcal O)-\sum_{S'\subseteq B_L}W_{S'}(\mathcal O)\Bigr\rvert
+ \le4\ee^{-(K-4h)^2/2}+2KC_h\,h^{s/2}\,S\sqrt{2\Gamma_hc_s(8L+4)}\,\ee^{-\theta L/2},\tag{3}
+\]
+and, with $K=4h+\sqrt{2\theta d}$ and $\mathcal U=4\rho(0)\Gamma_hS(4h+1)+4$,
+\[
+ \sup_tP_R(t)\le\mathcal U\,\ee^{-\theta d/2}\qquad(R\ge0).\tag{4}
+\]
+These are the bounds (1), (2) of \nref{h-spatial} with the constants $2.693851$ and $3^{51}$.
+
+\textbf{(c) Two further rows, conditional on the walk bounds of \nref{in-saw2}} (as in \nref{zb-threshold}). If $\mu_{\mathrm{SAW}}\le2.662343$ (\nref{in-saw2} (i)), then for $\sigma/J\ge11.135$; and if $\mu_{\mathrm{SAW}}\le2.6586513$ (\nref{in-saw2} (ii), a preprint), then for $\sigma/J\ge11.110$, for every $R\ge0$,
+\[
+ \sup_tP_R(t)\le\bigl(4+\ee^{80027}\bigr)\,.999975^{d/2}.\tag{5}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} The real scalar criterion of \nref{h-criterion} is replaced by a complex one, and it gives the path bound.
+\pf The report's heading of this step is ``the real scalar criterion needs a change''; the changes are the sub-steps below, and the proof of \nref{h-criterion} otherwise proceeds as there.
+\step{2}{1} A complex numerator. At a real energy the diagonal Schur shift is real and the complex numerator is $\mathcal N=\sum_jY_j$ with $Y_j=ha_{xj}G^{(x)}_{jy}$ for the current graph and source $y$. For $\mathcal N\ne0$,
+\begin{gather*}
+ \abs{\mathcal N}^s\le\sum_{Y_j\ne0}\abs{Y_j}^s\,\Omega(\mathcal N/Y_j),\\
+ \Omega(z)=\abs z^s\min(1,(\re(1/z))_+),\quad\Omega(0)=0 .
+\end{gather*}
+\pf Indeed $\sum\re(Y_j/\mathcal N)=1$, so clipping to $[0,1]$ leaves sum at least one.
+\step{2}{2} $0\le\Omega(z)\le\min(1,\abs z^s,(\re z)_+^{s/2})$, and for real arguments $\Omega$ is the old $\omega$.
+\pf By maximising $\min(r^s,(\re z)_+r^{s-2})$ over radii.
+\step{2}{3} A two-site Schur complement gives
+\[
+ u=v_j-b,\quad\varpi_x=a+h^2\abs k^2/u,\qquad\mathcal N/Y_j=k+\varsigma u ,
+\]
+where $a,b$ are the respective shifts with the other site removed, $k,\varsigma$ are complex and $\varsigma$ is independent of $v_j$.
+\pf With $C$ the doubly deleted resolvent and $b_i$ the coupling columns of \nref{mf-estimates}, the effective $x,j$ link is $K=ha_{xj}+b_x^*Cb_j$. Hence $k=K/(ha_{xj})$ and the remaining constant term in $\mathcal N$ divided by $ha_{xj}\mathcal N_j$ is $\varsigma$, independent of $v_j$. A zero summand can be omitted.
+\step{2}{4} The path bound given the test.
+\pf Require (1) of \nref{h-criterion} with these changes for \emph{complex} $k,\varsigma$ and real shifts. The proof then proceeds by conditioning on the next site with the deleted graph fixed. Each step transfers the weight $f(\varpi_x)\abs{\mathcal N}^s$ to the sum of $f(b)\abs{\mathcal N_j}^s$ with factor $c_sh^sL_h$, until the source, where the numerator is one. The initial density integration costs $c_s$ and $f\ge\mathfrak d$. The real-energy estimate extends above the axis by the subharmonic Poisson majorant as in step 6 there, using only finitely many integrable $\abs{E-E_j}^{-s}$ singularities and decay at infinity. This proves the claimed path bound given the test.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} Scalar losses. Write $k_0=\abs k$, $y=\abs\varsigma u$ for $u>0$, $a_*=k_0^{s/2}$, $w(y)=\min(y^s,y^{s-1})$ ($w(0)=0$). Always the sum of the two multipliers has a deficit at least
+\[
+ \mathfrak H=2-\min(2,\max(1,2a_*)).
+\]
+Moreover, for $k_0\le1$ the sum of the multipliers is at most $\max(2a_*,a_*+w(y))\le2a_*+(1-a_*)w(y)$, and for $k_0\le1/4$ the sharper bounds below hold.
+\step{2}{1} The deficit $\mathfrak H$.
+\pf If both real parts of $k\pm\varsigma u$ are positive, concavity gives the sum of the two multipliers at most $2a_*$. Otherwise at most one contributes. Thus always a deficit at least $\mathfrak H$.
+\step{2}{2} A single contributing multiplier, $k_0\le1$.
+\pf For $k_0\le1$ a single contributing multiplier is at most $k_0^s+w(y)$. For $y\le1$ use the triangle inequality and subadditivity. For $y>1$ a reduction in radius by $k_0$ can increase the radial cap by at most $(1-s)k_0$ on $[1,\infty)$, also if the reduction crosses one. Therefore the sum is at most $\max(2a_*,a_*+w(y))\le2a_*+(1-a_*)w(y)$.
+\step{2}{3} The case $k_0\le1/4$.
+\pf For $k_0\le1/4$ use the sharper two-positive bound $\min(2a_*,2(k_0^s+w(y)))$ for $y\le1$, and $w(y)$ for $y>1$, since $2k_0(y-k_0)^{s-2}\le y^{s-1}$ ($s\ge6/7$). These bounds hold as well when one argument vanishes. The old proof by signs alone would not have justified the numerical tables.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{3} Reduction to positive quadrature. Let $m=1/(1-s)$, $U=.11$, $\mathfrak p=MmU^{1-s}/c_s$, $\mathfrak D=2\mathfrak pU/((m+1)(1-\Lambda))$, $e_b=\exp(-b^2/2-\mathfrak D\abs b)$ and
+\[
+ f=\min\bigl(1,(\mathfrak d-(1-\Lambda)e_b)/\Lambda\bigr).
+\]
+It suffices to find a submeasure of the deficit, for the measure $\rho(u)u^{-s}\dd u/c_s$ on $u>0$, with mass at least $\mathcal L=\max(1-\Lambda,\sup_b(\mathfrak d(b)-\Lambda)/e_b)$ and first moment at most $(1-\Lambda)\mathfrak D$.
+\step{2}{1} Gaussian pairing and unimodality give $e_b\le\mathfrak d\le f\le1$.
+\pf The report states this without further argument (``Gaussian pairing and unimodality give'').
+\step{2}{2} The paired deficit.
+\pf Use an increasing (nonstrict) lower bound $g(x)\le\inf_{\abs v\ge x}(1-f(v))$. Put $\delta=h_0^2k_0^2/u$, $g_1=g(\delta+\abs a)$, $g_2=g(\abs{\delta-\abs a})$. For any certified sum deficit $0\le\Xi\le2$ from step $\langle1\rangle2$, the paired deficit after multiplying by $f$ is at least
+\[
+ W=g_1+g_2+\Xi(1-g_1)+(\Xi-1)_+(g_1-g_2).
+\]
+Allocate the first unit of multiplier deficit to the smaller remaining weight, then the rest to the larger. This is increasing in the three lower bounds when $g_1\ge g_2$.
+\step{2}{3} The submeasure suffices.
+\pf The smaller shifted Gaussian is $\rho(u)\ee^{-b^2/2-\abs bu}$, so Jensen gives loss $\ge e_b\mathcal L$ and verifies both branches of $\Lambda f(b)$. On $(0,U)$ the moment bound is automatic by $W\le2$. Outside it one may still use the remaining budget. The small-coupling preliminary test on $(0,U)$ subtracts $(1-a_*)\mathfrak p\ee^{-s}$ from $2(1-a_*)$ times the positive half-mass. Indeed for $u=Ux^m$ the integral of $w$ in $\dd x$ on $[0,1]$ is bounded by the maximum of $z/m+z\log(1/z)$ for $0<z\le1$ and $1/m$ for $z>1$, with $z=(\abs\varsigma U)^{-1/m}$. This maximum is $\ee^{-s}$.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{1}{4} Computation (computer-assisted). For the six rows of the table the lower losses are at least the required upper losses, and the walk multiplier upper bound is as listed. Entries are in billionths, lower against upper, and split rows give $k_0\le1/4$ then $k_0\ge1/4$. Equality of rounded integers suffices. The common analytic $f$ does not depend on the mesh.
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{rrrrrr}
+$1/h_0$ & $m$ & $\Lambda$ & lower losses & required upper & $\nu$ upper at $h_0$\\\hline
+12 & 7 & .552200 & 447930430 & 447930378 & .999663396\\
+11.90 & 7 & .548300 & 451831697 & 451831644 & .999748440\\
+11.85 & 7 & .546400 & 453732291 & 453732263 & .999886168\\
+11.25 & 13 & .333664 & 666434541, 666423494 & 666432781, 666423494 & .999991987\\
+11.135 & 12 & .355084 & 645021050, 645018109 & 645018109, 645018109 & .999898954\\
+11.110 & 12 & .354854 & 645251734, 645238967 & 645248196, 645238967 & .999923799
+\end{tabular}}\end{center}
+(``$\nu$ upper'' is the report's ``walk multiplier upper at $h_0$ before any extra tilt''.)
+\step{2}{1} The programs and the scalar enclosures.
+\pf The files are \texttt{scratch57/cert.py}, \texttt{gaussian.py}, \texttt{run.sh} and the nine \texttt{*.txt} outputs, plus \texttt{endpoint.py} and \texttt{endpoint.log} for the endpoint multipliers. The verifier adapts \texttt{scratch42/pivot42.py}. The scalar enclosures use the Kummer and even-binomial bounds of \nref{z-threshold} step 6. Specifically $\mathfrak d(b)=\ee^{-t}\sum((1-s)/2)_jt^j/((1/2)_jj!)$, $t=b^2/2$. For $\abs b\le12$ after degree 180 the remainder before the exponential is at most $2t^{181}/181!$. Otherwise use the even binomial terms through order 14 on $\abs v\le4\abs b/5$ with full Gaussian moments and bound the rest by $25\cdot15!!/(9b^{16})$ times $\abs b^{-s}/c_s$. Widen variance to two on the complement, adding $2^{(1-s)/2}\ee^{-4b^2/25}$. Unimodality bounds each radial cell by the value at its left end and $e_b$ by its right end from below (zero at infinity). Take the running minimum from infinity. The required upper test stops once $\mathfrak d\le\Lambda$. The Gamma integral uses exactly integrated degree 256 Taylor on $[0,48]$, first omitted term for the remainder and tail $\le48^{z-1}\ee^{-48}$ at $z=1/(2m)$. Scalar endpoints use 35-place mpmath interval arithmetic with an additional outward unit on conversion.
+\step{2}{2} The cells.
+\pf For $x=i/N_0$, take the right-end Gaussian weight and bound both pole distances over the whole cell. The free shift is parameterised by its resonance quantile, so both distances scale as $k_0^2$ before applying $g$. Round each reciprocal interval outward, saturate at the same cap (this contracts differences), and use distance between the intervals. The last coupling cell covers $[1,\infty)$ by monotonicity of these distances and zero required multiplier loss. Zero coupling uses the preliminary test or the trivial zero pole lower bounds. The slope breakpoint $Y$ in mesh units has $w$ bounded by the smaller of one, the upper increasing power and the upper reciprocal branch. A cell meeting $y=1$ allows the small-$y$ bound for both-positive multipliers because it also dominates $w(y)$ when the upper cap is one or the $2a_*$ bound applies. The code only declares the large-$y$ case when the right integer index exceeds the upper integer breakpoint. Covers test both children, including unbounded end cells. The coarse premature returns can only reject a rectangle.
+\step{2}{3} The extension beyond $U$ and the integer arithmetic.
+\pf The extension beyond $U$ takes enough cells to reach $.55$ in $u$, still below $.70$. If the core test fails, take the floored mass contributions in order up to and including the first cell reaching the required integer. Bound its first moment by charging each whole contribution at its upper $u$ endpoint rounded up. This discrete charging certifies a continuous submeasure by thinning within each cell to its guaranteed mass. The fixed-point scale is $10^9$ for both moments. Products for $W$ fit in $3\cdot10^{18}$, the mass dot product is checked against $2^{63}$ by the total free mass, and the moment dot product uses smaller entries than the mass-times-scale bound. Pole sums fit below $2\cdot10^{15}$, scalar powers and subdivision indices use Python integers. The lower check uses the same $f$ on both grids. The pilot using only the coarser slope estimate failed to cover small couplings (one example was $k_0$ in $[.019466,.019467]$ at $11.110$). It is not a counterexample to the scalar inequality. Step $\langle1\rangle2$ and the moment budget are what the final program uses.
+\qedstep{1}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$ (the program) and the table (its output, rerun as described in the provenance).
+\step{1}{5} Scaling in $h$. For $h=rh_0$, $r\le1$, the edge weight is $\alpha(h)$ with $\alpha$ increasing; for $r\ge1$ the same submeasure serves; and the remaining scalar calculations are those of \nref{z-threshold} step 7, \nref{h-certificate} (4) and \nref{zb-threshold} steps 2 to 4.
+\pf For $h=rh_0$, $r\le1$, scale $u$ by $r^2$, absorbing that factor into the free complex slope. The Gaussian lower bound improves, the loss has factor $r^{2(1-s)}$, and $\mathfrak d\le f$ gives $L_h$. For $r\ge1$ rescale $\abs a$ at reference by $1/r^2$, using monotonicity of both pole lower bounds and the very same submeasure. The derivative of the edge weight for $r\le1$ has sign $s-(2-s)(1-\Lambda)r^{2(1-s)}>0$. Thus the remaining scalar calculations are literally those of \nref{z-threshold} step 7, \nref{h-certificate} (4) and \nref{zb-threshold} steps 2 to 4. In particular use the \emph{unrounded} $c_s$ to extend the $11.25$ row to $11.249903$.
+\step{1}{6} The conclusions (a), (b), (c).
+\pf \nref{z-walk} bounds the path count by $4\cdot3^{54}(2.683139)^j$. Prepending the root hop to a depleted walk gives the extra $1/L_h$ in its tail. In \nref{mf-estimates} (j) (that is \nref{s-rate} (1) with phases) substitute $X=S_*$ and $D_d=L_h^{-1}S_*\nu^d$, then $K=4h+\sqrt{2d\abs{\log\nu}}$, using $\sqrt{2y}\,\ee^{-y/2}\le1$. This gives (2) with (1), and the same substitution with the earlier count (the constants $2.693851$ and $3^{51}$) gives (3), (4), that is the bounds of \nref{h-spatial} (1), (2) including its box error ((3) is (6) of \nref{s-remainder} with these constants and the sums $W_{S'}$ of \nref{s-series} (b)), in the three $s=6/7$ rows. Let $R\to\infty$ after taking the atomic limit. The mean missing mass is zero, hence all site measures are almost surely atomic, which is the pure point spectrum of (a). The two conditional rows use the walk constants $2.662343$ and $2.6586513$ respectively, with the finite prefactor $\mu^2\ee^{\delta+4/\delta}/(1-\ee^{-\delta/2})$ from the geometric unfolding in \nref{zb-threshold} step 3, $\delta=.00005$. The same substitution gives $(4+\ee^{80027})\,.999975^{d/2}$ on the two stated half-lines. The report says: ``I have not independently recomputed those literature walk bounds''. The value $\nu<.999999945852$ at $\sigma/J\ge11.249903$ is the row $11.25$ with the unrounded $c_s$ (step $\langle1\rangle5$).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+\emph{Check.} This node is computer-assisted. The program and its command are in the provenance (\texttt{bash theory/large\_t/scratch57/run.sh}, from the project root). What the referee did (REVIEW57 \S3 lines 86 to 94, \S5): (i) reran the verifier on a copy, exit $0$, the nine final lines identical to the report's table (lower/required $453732291/453732263$, $451831697/451831644$, $447930430/447930378$, $666434541/666432781$, $666423494/666423494$, $645251734/645248196$, $645238967/645238967$, $645021050/645018109$, $645018109/645018109$; $q_{\mathrm{upper}}$ $999886168$, $999748440$, $999663396$, $999991987$, $999923799$, $999898954$) and \texttt{endpoint.log} identical; (ii) read \texttt{cert.py} line by line against \texttt{scratch42/pivot42.py} (weights, \texttt{utop}, \texttt{budget}, the lookup grid, \texttt{need}, \texttt{small}, \texttt{H}, \texttt{slope}, \texttt{byslope}, the coverage of $k_0\in[0,1]$ and of $[1,\infty)$ by the last cell, the slope cover up to $8N$ and then infinity, the integer overflow bounds) and found no unsoundness; (iii) checked that the Gamma enclosure of \texttt{gaussian.py} (degree 256 Taylor on $[0,48]$, tail $48^{z-1}\ee^{-48}$) is valid; (iv) recomputed in 60 digits (\texttt{threshold\_check.py}) $c_{12/13}=10.4313047216301$, $c_{6/7}=5.65452741089516$, $c_{11/12}=9.63445250507641$, $\nu(11.249903)=0.999999945851548<.999999945852$, $\nu(11.249902)=1.0000000279>1$, the root of $\nu=1$ at $11.2499023400714$, and $\nu(11.25)=.999991987$, $\nu(12)=.999663396$, $\nu(11.90)=.999748439$, $\nu(11.85)=.999886168$, $\nu(11.135)=.999898954$, $\nu(11.110)=.999923799$, $U_h=2.78\cdot10^{34}$ at the endpoint, and the conditional rows' $(4+\ee^{80027})\,.999975^{d/2}$; so the threshold is $11.249903$ as stated and not improvable within this certificate beyond the seventh decimal; (v) rederived the complex bounds of step $\langle1\rangle2$ (the single-multiplier bound, the case $y>1$, the two-positive bound for $k_0\le1/4$) and verified the scaling of step $\langle1\rangle5$. A floating-point search for a counterexample to the complex scalar inequality (\texttt{complex\_criterion\_search.py}, fixed seeds; it decides nothing and is not a certificate) found the largest ratio (required loss)/(actual loss) $0.99937$ for the row $11.25$ and $0.98287$ for the row $11.85$, both at $a\approx b\approx0$, $k\approx1$, $\varsigma\approx0$. Not traced by the referee: which line of the program caps the printed \texttt{loss\_lower} at the requirement in the three runs of the b rows where the printed lower equals the required upper (the acceptance test at every leaf is $\ge$, so equality passes). The walk bounds of \nref{in-saw2} are literature inputs; the report says it did not recompute them and the project has not recomputed them.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Parts (a) and (b) are unconditional; the walk bound used in them is the exact certified count of \nref{z-walk} ($\mu=2.683139$ for the row $11.249903$) and, for the $s=6/7$ rows, the count of \nref{h-spatial} (constant $3^{51}$ and $\mu=2.693851$). Part (c) is conditional on \nref{in-saw2} (i) resp.\ (ii), which has status \texttt{input}; it cannot carry an unconditional result, exactly as \nref{zb-threshold}. For the two conditional rows the report states only the bound (5); the pure point conclusion that \nref{zb-threshold} draws for them is not part of statement A4 and is not claimed here. The thresholds are sufficient, upward-rounded thresholds of this certificate; no necessity for localisation follows, and nothing is said about the true localisation length.
+\end{remark}
+\begin{remark}
+\emph{Obstruction.} The certificate tests every complex slope and coupling and every real shift and counts the same walks; consequently its feasible set is independent of $\phi$ exactly. Even a test restricted to real direct links cannot assume a strict reduction of the effective hopping on all deletions at a favourable field: the deleted graph may be a tree, with $k=1$ on a cut edge and slope zero when the source lies across it. This says nothing about the monotonicity of the actual localisation length. (REPORT57 \S3, remark \emph{Obstruction}; REVIEW57 line 96: ``correct as stated: the feasible set of this test does not depend on $\phi$. It says nothing about the true localisation length.'')
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's $\xi_x$ is written $\varpi_x$ and the deficit $H$ of step $\langle1\rangle2$ is written $\mathfrak H$, because $\xi$ and $H$ are reserved. (ii) The report's statement 3A names ``the spatial bounds of \texttt{h-spatial} (1), (2) on all three original half-lines''; the node writes them out as (3), (4) for the three $s=6/7$ rows with the data of A4; the hypothesis $h\le h_0$ is that of \nref{h-certificate} (a). (iii) In (b), $\nu\le.999663396,\ .999748440,\ .999886168$ are the upper values of the report's table at $h_0$ (the value of $\nu$ is increasing in $h$ on $(0,h_0]$ by \nref{h-certificate} (a)). (iv) In (c) the pairing of the two walk bounds with the two half-lines is the report's ``respectively'' (rows $11.135$, $11.110$, in the order of the table).
+\end{remark}

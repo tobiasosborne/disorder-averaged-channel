@@ -1,0 +1,88 @@
+\nodehead{el-theorem}{Full-spectrum effective localisation of the correlator at moderate disorder}{accepted}{\nref{el-central}, \nref{oc-planar}, \nref{oc-screening}, dictionary}
+\units{$J$-units for the Green function and the energies in Lemma 16 ($E$ in units of $J$, $w=\sigma/J$, $q_j=wv_j-E$); the bound (2) is dimensionless; $\kappa$ is a rate per lattice step in the Manhattan norm}
+\provenance{REPORT56 summary item 1 and the block ``All inputs to the rate''; \S10 (Lemma 16 with display (32) and its proof steps 1 to 3; Theorem 17 with display (33) and its proof steps 1 and 2); \S11 ``Additional check on the spatial interpretation''}{REVIEW56 verdict row 1 (CORRECT: ``Every step of \S\S1--10 \dots verified line by line; all constants, limits, measurability, independence, and changes of measure hold''), component row ``Lemma 16 \& Theorem 17'' (CORRECT), Statement 1 of its \S4 (the wording of parts (b) and (c) below); REVIEW56b final verdict table (Theorem 17 CORRECT at $\phi=0$, $2\le\sigma/J\le3$); no repair required}{referee: constants and thresholds recomputed (Lemma 16 tail ratio $1.5\times10^{-50597}<3/8$; (1) verified numerically for $a'\ge4$); nothing sampled; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} $H=-JA+\sigma\diag(v)$ with independent standard Gaussian $v_x$, on $\Z^2$ or on any finite open rectangle (induced subgraph), $2\le w=\sigma/J\le3$; the benchmark $w=2309/1000$ is included. $\mu_{xy}$ is the complex spectral measure of $H$ at the pair of sites $x,y$ ($\langle x|f(H)|y\rangle=\int f\,d\mu_{xy}$) and $\norm{\mu_{xy}}_{\mathrm{TV}}$ its total variation. In (a), $E$ is a real energy in units of $J$, $q_j=wv_j-E$, $G^0=(\diag q-A)^{-1}$, and $E_{\mathrm{phys}}$ is the physical energy.
+
+(a) (\emph{Lemma 16.}) On every finite rectangle, for all sites $x,y$, with $s'=1/2$ and $\abs E\ge4096$,
+\[
+ \E\abs{G^0_{xy}(E)}^{s'}\le5\bigl(12/\sqrt{\abs E}\bigr)^{\abs{x-y}_1},\qquad
+ \E\abs{\mu_{xy}}\bigl(\{\abs{E_{\mathrm{phys}}}\ge4096J\}\bigr)\le10^7\,2^{-\abs{x-y}_1}.\tag{1}
+\]
+
+(b) (\emph{Theorem 17.}) Define the integers (here $Q(j)$ is an integer, not the half-plane population $Q_d$, and $\mathscr B_j$, $S_j^\circ$, $M_0$, $D_*$ are those of \nref{oc-screening} and \nref{oc-planar})
+\[
+\begin{gathered}
+ L_j=2^j10^{10^{13}},\qquad Q(j)=2^{100L_j^3},\qquad
+ \mathscr B_j=2^{Q(j)^{1000}},\qquad S_j^\circ=2^{Q(j)^{10000}},\\
+ D_*=\mathscr B_0^{100},\qquad M_0=2^{D_*^{20}},\qquad
+ n_0=2^{4M_0^{1000}},\qquad j_*=2D_*n_0,\\
+ n_{a+1}=S_{n_a}^\circ M_0^{1000}\quad(0\le a<j_*),\qquad
+ r_*=L_{n_{j_*}}^{100},
+\end{gathered}
+\]
+and put
+\[
+ \mathsf A_*=10^{10}r_*^{1/4},\qquad k_*=1/(32r_*),\qquad
+ \boxed{C=2,\qquad \kappa=k_*\,\frac{\log2}{\log\mathsf A_*}} .\tag{2}
+\]
+Then, on $\Z^2$ and on every finite open rectangle, uniformly for $2\le\sigma/J\le3$ and for all sites $x,y$,
+\[
+ \E\sup_{t\in\R}\abs{\langle x|\ee^{-\ii tH}|y\rangle}
+ \ \le\ \E\norm{\mu_{xy}}_{\mathrm{TV}}
+ \ \le\ \min\bigl(1,\mathsf A_*\ee^{-k_*\abs{x-y}_1}\bigr)\ \le\ C\ee^{-\kappa\abs{x-y}_1}.
+\]
+
+(c) (\emph{Consequences on $\Z^2$.}) For every integer $a_{\mathrm d}\ge1$ the expected supremum over $t\in\R$ of the probability at Manhattan distance at least $a_{\mathrm d}$ from a site launch,
+$\E\sup_{t\in\R}\sum_{\abs{x-o}_1\ge a_{\mathrm d}}\abs{\langle x|\ee^{-\ii tH}|o\rangle}^2$, is at most
+\[
+ 8\,\ee^{-\kappa a_{\mathrm d}}\left(\frac{a_{\mathrm d}}{1-\ee^{-\kappa}}+\frac{\ee^{-\kappa}}{(1-\ee^{-\kappa})^2}\right),
+\]
+and $H$ has almost surely pure point spectrum, for every $2\le\sigma/J\le3$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Uniformly for $b\in\R $, under weighting of $\rho_w(a)$ by $|a-b|^{-1/2}$ and normalising, $|a|\le |E|/2$ has probability at least $1/2$.
+\pf The normalisation is at least $(3/4)(6+|b|)^{-1/2}$ as before. For $|a|> |E|/2$,
+$\rho_w(a)\le\sqrt2 \ee^{-E^2/144}\rho_{\sqrt2 w}(a)$.
+For $|b|\le100$, the inverse square-root integral against the wider density is at most 5. For $|b|>100$, split at $|a|=|b|/2$, obtaining an upper bound
+$(2/|b|)^{1/2}+5\sqrt2 \ee^{-b^2/288}$
+by repeating the density comparison. Thus the wider integral is at most $100(6+|b|)^{-1/2}$ (for the second term use decreasing $\sqrt{6+|b|}\ee^{-b^2/288}$ beyond 100). This proves the claimed half.
+\step{1}{2} The first inequality of (1) holds.
+\pf In any row $x$ the entry is a numerator independent of the potential at $x$, divided by $wv_x-b$. Thus multiplication by $|wv_x-E|^{1/2}$ inside its half-moment increases the conditional integral by a factor at least $\sqrt{|E|/2}/2$. For $x\ne y$ the row equation and subadditivity now give
+\[
+ \E |G^0_{xy}|^{1/2}\le(12/\sqrt{|E|})\max_{j\sim x}\E |G^0_{jy}|^{1/2},
+\]
+using four neighbors and $8\sqrt2<12$, with an empty maximum zero. The diagonal is bounded by 5 by one-site integration. The maximum over $x$ in the finite graph, finite by the two-coordinate calculation of Lemma 14 (\nref{el-central}), cannot exceed 5 by the strict contraction. Iterate for $|x-y|_1$ steps.
+\step{1}{3} The second inequality of (1) holds.
+\pf The comparison (30) of Lemma 15 (display (3) of \nref{el-central}) also holds for exponent $1/2$, since $(6+|b|)^{1/2} \ee^{-b^2/18}$ is at most $\sqrt{12}$ for $|b|\le6$ and decreases beyond. Repeat Lemma 15 steps 2 and 3 (steps $\langle1\rangle4$ and $\langle1\rangle5$ of \nref{el-central}). For $a'=|x-y|_1\ge4$, the bound after both energy tails is
+\[
+ 200\,\frac{4096}{a'/2-1}(12/64)^{a'}\le 10^7\,2^{-a'} .
+\]
+For $a'<4$ use the total variation bound one, which follows by orthogonality and Cauchy--Schwarz on every spectral partition.
+\step{1}{4} For finite rectangles the chain of inequalities in (2) holds.
+\pf Display (2) of \nref{el-central} (the report's (29)) and display (1) above (the report's (1)) give the middle bound for finite rectangles. The outer exponential follows from $\min(1,z)\le z^{\log2/\log \mathsf A_*}$ for $z>0$. The spectral theorem gives the first inequality pathwise, and continuity in $t$ allows the supremum over rationals.
+\step{1}{5} The bound passes from finite rectangles to $\Z^2$.
+\pf Couple expanding open squares to the same infinite field. The real multiplication operator on the plane is self-adjoint on its maximal domain with finitely supported vectors a core by truncation. Adding the bounded symmetric hopping gives a self-adjoint sum on the same domain, still with the finite vectors as a core. Subtract the bounded term in the adjoint test and compare the two graph norms by the triangle inequality. Extend each open-square operator with the outside diagonal and no other hopping. The difference from the full operator is bounded by $8J$ and converges strongly to zero, first on finite vectors and then by density. The inverse difference identity with nonreal $z$ proves strong resolvent convergence since each resolvent norm is at most $1/|\operatorname{Im}z|$. For completeness this implies convergence against compactly supported continuous scalar functions. Convolve such a function with the Poisson kernel of width $\epsilon>0$, use the imaginary parts of the resolvents, bounded convergence in the compact integration variable and then uniform approximation as $\epsilon\downarrow0$ (split the kernel at a fixed small distance and use uniform continuity). Thus $\mu_{xy}$ is the vague limit. Its total variation norm is at most the liminf of the norms, by taking the supremum over continuous compactly supported tests of modulus at most one. This characterisation follows by approximating the polar phase by simple functions, then using disjoint compact cores of the finitely many sets up to arbitrarily small variation and continuous cutoffs with disjoint supports. A countable dense family on integer compact intervals suffices for measurability. Fatou proves the bound on the plane. No assertion about prior spectral type is used.
+\step{1}{6} The shell bound (c) holds on $\Z^2$ and $H$ has almost surely pure point spectrum.
+\pf Bound the squared amplitude by its modulus, use Theorem 17 (display (2) above) and sum $4j$ sites per Manhattan shell using the derivative of the geometric series. On the plane this also implies pure point spectrum almost surely. For every finite landing set the averaged time limit is the expected sum over atoms of the squared norms of the restricted spectral projections applied to the launch vector, by the product-measure argument of step 2 above (see the remark \emph{Reading}). Increase the landing sets to the lattice. The tail bound forces the expected sum of the atomic masses of the launch spectral measure to equal one by monotone convergence. This gives mass one almost surely for each of the countably many launch sites, hence the eigenvectors span.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle3$ prove (a). Steps $\langle1\rangle4$ and $\langle1\rangle5$ prove (b), the first from (2) of \nref{el-central} and (1) above, the second by approximation. Step $\langle1\rangle6$ proves (c) from (b).
+\end{proof}
+\begin{remark}
+\emph{Numbering.} Steps $\langle1\rangle1$ to $\langle1\rangle3$ are steps 1 to 3 of the report's proof of Lemma 16, steps $\langle1\rangle4$ and $\langle1\rangle5$ are steps 1 and 2 of its proof of Theorem 17, step $\langle1\rangle6$ is the one step of the report's ``Additional check on the spatial interpretation'' (placed in \S11 after Corollary 18; it uses only Theorem 17 and so belongs here). Displays (1) and (2) are the report's (32) and (33). The recursion in (b) is the block ``All inputs to the rate'' of the report's summary, in the wording of Statement 1 of REVIEW56 \S4; it is the integer recursion of the report's displays (9) and (24) of \S\S5 and 7 (see \nref{oc-screening}, \nref{oc-planar}), with $n_0=2^{4M_0^{1000}}=\delta_*^{-1}$ and $j_*=2D_*n_0=2D_*/\delta_*$ since $\delta_*=a_*^4$ and $a_*=2^{-M_0^{1000}}$ there. The letter $\mathsf A_*$ is the report's $A_*$.
+\end{remark}
+\begin{remark}
+\emph{Dependencies.} Statement 1 of REVIEW56 \S4 lists ``\texttt{dictionary} only'' (``self-contained; uses no earlier localisation nodes''). The proof of Theorem 17 uses the integer $r_*$ of Corollary 11 and display (24) of \nref{oc-planar}, display (9) of \nref{oc-screening}, and Lemma 15 and display (29) of \nref{el-central} (which in turn rest on \nref{el-rectangle}); these are the nodes holding the report's sections 1 to 9, which the referee does not count as ``earlier localisation nodes''. They are cited here as the proof cites them.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report does not define $\mu_{xy}$ in its text; the definition in the statement is that of BRIEF56. (ii) In (c), the report's phrase ``the expected supremum of the probability at Manhattan distance at least $a_{\mathrm d}$ from a site launch'' is read as $\E\sup_t\sum_{\abs{x-o}_1\ge a_{\mathrm d}}\abs{\langle x|\ee^{-\ii tH}|o\rangle}^2$; the proof (``bound the squared amplitude by its modulus, \dots sum $4j$ sites per Manhattan shell'') is of that quantity. (iii) In step $\langle1\rangle6$ the report says ``by the product-measure argument of step 2 above''. Which step is meant is not stated; the argument named in the report is the one of step $\langle1\rangle2$ of the proof of Corollary 18 (\nref{el-window}): ``the window limit equals the plateau by bounded convergence on each product of finite spectral measures''. \nref{el-window} depends on the present node, so this dependence is not declared in the head. (iv) In (c) $a_{\mathrm d}$ is the report's $a_d$. None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The recursion makes $r_*$ an astronomically large integer and $\kappa<1/(32L_0^{100})$ (see \nref{el-obstructions}); the statement is an effective bound, not a practical one at any computable distance. The report states that the shell bound of (c) is vacuous at radius $10$ and does not improve the all-time escape ceiling $0.999944565749$ of \nref{z-table}. The proof of (b) uses no assertion about the spectral type of $H$ on $\Z^2$ in advance. The statement is for real symmetric hopping: for a magnetic field the first step that fails is described in \nref{el-field}.
+\end{remark}
+\begin{remark}
+\emph{Comparison.} The report remarks: This argument also appears in \nref{h-spatial} (c) in the strong disorder setting. The new shell bound alone is vacuous at radius 10. For the supremum taken after averaging, \nref{z-table} already gives the upper bound $0.999944565749$ at the benchmark by a different estimate.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 verified, by exact or high-precision arithmetic and without sampling, the threshold inequalities of Lemma 16 (tail ratio $1.5\times10^{-50597}<3/8$; (1) for $a'\ge4$, where $200\,\frac{4096}{a'/2-1}(12/64)^{a'}\le10^72^{-a'}$) and the strict contraction in step $\langle1\rangle2$ (``Inducting on $n\ge0$ that $\E\abs{G^0_{xy}}^{1/2}\le5(12/\sqrt{\abs E})^n$ whenever $\abs{x-y}_1\ge n$ makes the iteration in Step 2 completely explicit'': an expository clarification the referee suggests, not a required repair). It verified the strong resolvent convergence and the Fatou lower semicontinuity of step $\langle1\rangle5$ analytically. The addition of the two ranges of energy in step $\langle1\rangle4$ ($10^9r_*^{1/4}+10^7\le10^{10}r_*^{1/4}$, and $k_*<\log2$) is one sentence in the report and is recorded as verified (REVIEW56 Question 5 item 7).
+\end{remark}

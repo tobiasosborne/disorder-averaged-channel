@@ -1,0 +1,54 @@
+\nodehead{oc-tiles}{Independent tile decisions and the energy cost of successive closures}{accepted}{\nref{oc-ports}, \nref{oc-interface}, \nref{oc-cells}}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J\in[2,3]$, $\abs E\le4096$); tiles and stages as in the report's section 4}
+\provenance{REPORT56 section 4 (lines 263 to 293): Lemma 5 with display (8)}{REVIEW56 section 1, component row Lemma 5 (CORRECT: preserves the true product Gaussian law; conditioning and $\lambda\le L_m^{-32}\le L_{j+1}^{-32}$ verified); section 2 question 3 items 1 and 2; REVIEW56b section 5 item 3; no repair required (REVIEW56 section 4)}{none (the referee read the proof analytically); no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Setting (section 4 of the report).} On each eligible tile draw the true Gaussian field, then give the tile a label $j\ge0$ with conditional probability $p(L_j)$ times the density ratio of its branch law in \nref{oc-cells} (section~3 of REPORT56) to the true law. Otherwise leave it unlabeled. One independent uniform per tile implements this rule. Use the same labels throughout. At stage $n$, open the roots with $j\ge n$. A pass on a specified collection of tiles from $n$ to $m>n$ closes labels $n,\ldots,m-1$ there in order, restoring the true value. When a pass is local, other tiles may still be at stage $n$ or already at stage $m$.
+
+\textbf{Lemma 5.} These decisions exist independently on disjoint tiles and preserve the true product field. Given that label $j$ occurs, the tile has exactly the branch law. For site data $f$ fixed independently of this field and decisions let $\omega_D$ be its oscillation on each tile $D$. Put
+\[
+ b_n=L_n^{-10}.
+\]
+Suppose the artificial strength $\lambda\le L_m^{-32}$. For a pass as above, and data $f'$ chosen at its start with $|f'_i-f'_j|\le c_f |f_i-f_j|$, the estimate is
+\[
+ \E{\mathcal{E}}_{\mathrm{end}}(f')\le \E{\mathcal{E}}_{\mathrm{start}}(f')
+   +c_f^2 b_n\left(\E{\mathcal{E}}_{\mathrm{start}}(f)+\sum_D\omega_D^2\right).          \tag{8}
+\]
+The sum may run over all tiles. The pass region and artificial mask are fixed independently of the tile decisions and disorder. The data $f'$ may use the start-of-pass open matrix, labels, external independent randomness and information that leaves each pending hidden root law unchanged given the rest of the physical variables and labels. They may not inspect those hidden variables, their numerical acceptance uniforms or the pass interpolation marks. Only increments matter, so one may anchor the data at a fixed site before taking expectations.
+\end{statement}
+\begin{proof}
+\step{1}{1} On the branch support the true $q$ density at each changed site is at least $10^{-1}\exp(-10L^2)$, since $2\le w\le3$, $|E|\le4096$ and $|q|\le2L$.
+\pf The joint auxiliary density is bounded by $2L^{32}$, by the triple Jacobian, the interval lengths, mixture in $r$, and the root cutoff. Its ratio is at most $2^{L^3/2}$ since there are at most 6000 affected sites. Summing $2^{-L_j^3/2}$ gives less than one. Integrating the conditional assignment rule proves the claimed law. In particular with labels and other sites fixed the root shift law is exactly Lemma 1 (\nref{oc-ports}), provided the numerical acceptance uniform is not revealed. This remains true with other labels restored or left open and with a fixed artificial mask.
+\step{1}{2} At the current height $L$ retain each scheduled active root independently with probability $\theta$ from 1 down to 0.
+\pf Put $\mathscr E(\theta)=\E{\mathcal{E}}_{\mathrm{current}}(f)$. The expectation of either energy is a polynomial in $\theta$. Differentiating the Bernoulli products in the direction of removal sums expected single removals, or equivalently sums over current retained roots and divides by $\theta>0$. Lemma 1 and step 1 apply to each such removal. After domination by $c_f^2$ times squared increments of $f$, within-tile terms cost at most $2\cdot10^5 c_f^2 p(L)\sum_D\omega_D^2$ in the derivative, by unit row mass. For exterior terms let $Z_L(\theta)$ be the expectation of the sum of $m_a(f)$ over scheduled retained roots, restricted to ports outside the corresponding tile. Condition on its label and all exterior variables. An exterior source in that sum is outside $V\cup B$. Any unused parts of the tile can be frozen since their true law is independent. Lemma 4 (\nref{oc-cells}) gives a derivative cost at most $2c_f^2 L^{-15}Z_L(\theta)/\theta$.
+\step{1}{3} We have
+\[
+ Z_L(\theta)\le2\mathscr E(\theta)\min\{1,\theta B_*^2 p(L)/p(2L)\}.
+\]
+\pf The first bound is by inclusion. For the other, leave the label of the tested tile free. For the same fixed exterior, each oriented transmission from its retained label at height $L$ is bounded in expectation by $\theta B_*^2p(L)/p(2L)$ times the contribution from its label at height $2L$, using (5) twice. This latter label is open throughout this interpolation because the tile is in this pass. Its root location is identical. Sum the comparisons, without repeating any oriented higher-label entry. This avoids any comparison of two different cut geometries.
+\step{1}{4} The integral of $\min(1/\theta,K)$ from zero to one is $1+\log K$ for $K\ge1$.
+\pf With the $K$ of step 3 this is at most $10L^3$. Summing levels gives for any prefix a cost at most
+\[
+ c_f^2\left(100L_n^{-12}\sup_{\mathrm{prefixes}}\E{\mathcal{E}}_{\mathrm{current}}(f)
+             +10^6p(L_n)\sum_D\omega_D^2\right).
+\]
+Applying first to $f$ with factor one bounds the supremum by twice the sum in parentheses in (8), using $100L_n^{-12}<1/2$. Substitution gives (8). This also works for a second pass in a complementary set of tiles. The comparison with a different label is made only after the random increments have been eliminated from the error bound.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle4$: step $\langle1\rangle1$ gives the independence and the law of the decisions, steps $\langle1\rangle2$ to $\langle1\rangle4$ the estimate (8) (the report ends step $\langle1\rangle4$ with ``Substitution gives (8).'').
+\end{proof}
+\begin{remark}
+\emph{Reading.} The report's statement uses the symbols $\mathcal E_{\mathrm{start}}$ and $\mathcal E_{\mathrm{end}}$ without defining them. They are read as the scattering energy $\mathcal E_S(\cdot)$ of \nref{oc-ports} for the scattering matrix of the open system at the start, respectively at the end, of the pass (the pass closes the labels $n,\ldots,m-1$ on the specified tiles). This is the transcriber's reading; it adds no hypothesis. ``An eligible tile'' is a tile of the tiling of \nref{oc-interface}; the report does not define eligibility further.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The pass region and the artificial mask are fixed independently of the tile decisions and the disorder; the data $f'$ may use the start-of-pass open matrix, the labels, external independent randomness and information that leaves each pending hidden root law unchanged given the rest of the physical variables and labels, and may not inspect those hidden variables, their numerical acceptance uniforms or the pass interpolation marks (all as in the statement). (ii) The artificial strength satisfies $\lambda\le L_m^{-32}$. (iii) The range $2\le w\le3$, $\abs E\le4096$ enters in step $\langle1\rangle1$ (REVIEW56 section 2 question 2, item 1, lines 66 to 68). (iv) REVIEW56b (round 2, lines 14 to 28) finds that for the magnetic Hamiltonian $H_\phi$, $\phi\notin\pi\Z$, the estimate (8) fails in an essential way (through step $\langle1\rangle3$ of \nref{oc-ports} (a)); REVIEW56b section 5 item 3 (line 195) re-audits steps $\langle1\rangle2$ and $\langle1\rangle3$ at $\phi=0$ and confirms them. This node states nothing for $H_\phi$.
+\end{remark}
+\begin{remark}
+\emph{Check.} Read analytically, not computed: REVIEW56 component row Lemma 5 (line 32) says that the preservation of the true product Gaussian law, the conditioning and the inequality $\lambda\le L_m^{-32}\le L_{j+1}^{-32}$ were verified; REVIEW56 section 2 question 3 items 1 and 2 (lines 85 to 100) check the construction of the labels in disjoint slots of length $2^{-L_j^3/2}$ (with $\sum_{j\ge0}2^{-L_j^3/2}<1$), the density bound $g_j\le2L_j^{32}$, the ratio $p(L_j)g_j/g_{\mathrm{true}}\le2^{-L_j^3/2}$ on the branch support, and, for the second pass of the planar proposition, that at every single-root closure the conditional law of the root variable given everything else is still the law of \nref{oc-ports} (a), so that the adaptive data disappear before \nref{oc-cells} and the same-tile comparison of label $j$ with label $j+1$ are used. No numerical or symbolic computation concerns this node.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} As for \nref{oc-cells}: the report (section 14) says that its sections 3 and 4 use increasing potential heights on a fixed tile, a cofactor coefficient for transmission and same-tile alternatives, and lists the comparison along thinnings among the ideas taken from the OpenAI manuscript of September 23, 2026 (unrefereed; used as a source of ideas only, not as an input).
+\end{remark}
+\begin{remark}
+\emph{Notation.} $b_n=L_n^{-10}$ is a local number (the reserved base is $\base$); $\omega_D$ is the oscillation of $f$ on the tile $D$; $\mathscr E(\theta)$, $Z_L(\theta)$ are local (the latter is not a slab norm), $\theta\in[0,1]$ is the retention probability of step $\langle1\rangle2$ and not the pair $(\theta_1,\theta_2)$ of \nref{oc-interface}; $c_f$ is a constant of the data; $B_*$ is the constant of \nref{oc-cells}; $p(L)=2^{-L^3}$ is a function of the height and not the population $p_t$. See \texttt{consolidation/rename/oc.md}.
+\end{remark}

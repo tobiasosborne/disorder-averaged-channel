@@ -1,0 +1,38 @@
+\nodehead{el-numerics}{Sampled correlator diagnostic on four open squares of side 89}{numerics}{dictionary}
+\units{$J=1$, $\sigma=2.309$ (floating point; the exact benchmark is $\sigma/J=2309/1000$); distances are Manhattan distances in lattice steps; the correlator is the sum $\sum_j\abs{u_j(x)u_j(y)}$ over the eigenvectors of one square}
+\provenance{REPORT56 \S13 (``Sampled numerical diagnostic (floating point only)'': purpose, protocol, script, table, reading) and the sampled part of summary item 4; script \texttt{theory/large\_t/scratch56/efc.py}, raw outputs \texttt{theory/large\_t/scratch56/efc-89-56001.txt} to \texttt{efc-89-56004.txt}}{REVIEW56 verdict row 4 (``Properly labelled (not a proved claim)'': ``Properly marked as CONJECTURE and sampled float64 diagnostic; raw log files \texttt{scratch56/efc-89-56001.txt}--\texttt{56004.txt} match the table and residual bounds in \S13''); the referee read \texttt{efc.py} for consistency with \S13 and did not rerun it (REVIEW56, header note)}{sampled throughout: float64 eigendecompositions of four seeded fields; the figures were not recomputed by the referee; see the remark \emph{Check}}
+\begin{statement}
+\textbf{This node records sampled floating-point numbers for four particular fields at one disorder strength. It is evidence, never a proof and never a certificate. Every number below is sampled.}
+
+\textbf{Purpose} (the report's). Check the size of the full correlator itself, as distinct from the block test of an earlier report, near the first distances where $100\ee^{-a/30}$ falls below $1$. This concerns the \emph{practical} target only. The proof of \nref{el-theorem} uses no random simulation, floating-point enclosure or experimental extrapolation.
+
+\textbf{Protocol.} Open squares of side $89$ with independent standard Gaussian site variables, $J=1$, $\sigma=2.309$, seeds $56001$ through $56004$ (one field per seed). On each square the full symmetric band matrix is diagonalised and $\sum_j\abs{u_j(x)u_j(y)}$ is formed. For each $k=10,20,\ldots,80$ the average is taken over all translates of both displacements $(k,k)$ and $(k,-k)$ that fit in the square. The Manhattan distance is $2k$ and there are $2(89-k)^2$ strongly dependent pairs within a field. Distance $140$ is the first tested one with a nontrivial proposed envelope. Only four fields are used.
+
+\textbf{Script and rerun.} The script is \texttt{scratch56/efc.py} (under \texttt{theory/large\_t/} of the project). NumPy was 1.26.4 and SciPy 1.11.4; the original jobs were each pinned to one core, with at most four concurrent, at niceness $10$; the system BLAS and LAPACK were the reference libraries 3.12.0 and each process used about 1.5 GB. A serial rerun, from any directory, with \texttt{script} set to the path of \texttt{efc.py}, is, for each \texttt{seed} in \texttt{56001 56002 56003 56004},
+\par\smallskip\noindent\texttt{nice -n 10 taskset -c 2 env OPENBLAS\_NUM\_THREADS=1 MKL\_NUM\_THREADS=1 OMP\_NUM\_THREADS=1 python3 -B "\$script" 89 "\$seed"}.
+\par\smallskip The output for each seed gives the root mean squared eigenvector residual norm, then distance, pair count, pair mean and pair maximum, then elapsed seconds. The residual is a consistency check only.
+
+\textbf{Result (sampled float64).} The four seed columns give the means within each field. The last column equally weights those four means. The pair count is per field. Values are rounded from the logged outputs.
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{rrrrrrr}
+Distance & Pairs & 56001 & 56002 & 56003 & 56004 & Mean\\\hline
+20 & 12482 & 0.1425828 & 0.1485004 & 0.1428244 & 0.1469822 & 0.1452225\\
+40 & 9522 & 0.064936 & 0.06985947 & 0.06305952 & 0.06757505 & 0.06635751\\
+60 & 6962 & 0.03357625 & 0.03707964 & 0.03138339 & 0.03466769 & 0.03417674\\
+80 & 4802 & 0.01826314 & 0.02084296 & 0.01659921 & 0.01859291 & 0.01857456\\
+100 & 3042 & 0.009867567 & 0.01177664 & 0.009123703 & 0.01082397 & 0.01039797\\
+120 & 1682 & 0.005672316 & 0.006715844 & 0.005318548 & 0.006235694 & 0.005985601\\
+140 & 722 & 0.003172056 & 0.004075547 & 0.002672756 & 0.003669751 & 0.003397528\\
+160 & 162 & 0.001046804 & 0.002240157 & 0.001264655 & 0.001504459 & 0.001514019\\
+\end{tabular}}\end{center}
+Raw outputs are \texttt{scratch56/efc-89-56001.txt} through \texttt{scratch56/efc-89-56004.txt}, including the maxima. The four elapsed times in seed order were $1231.278$, $1239.990$, $1242.423$ and $1241.740$ seconds. The root mean squared residual norms ranged from $5.92\cdot10^{-14}$ to $6.83\cdot10^{-14}$ with bounds rounded out.
+
+\textbf{Reading (the report's).} At $140$ and $160$ the proposed envelopes are about $0.94036$ and $0.48279$, much larger than these measured means. The decay rate is a different question. Writing $m_a'$ for the last column, the secant $\log(m_{60}'/m_{120}')/60$ is about $0.0290$, below $1/30$. The corresponding secant from $20$ to $60$ is $0.0362$.
+
+\textbf{What the data do not show.} The longest separations select sites near opposite corners, and all the pairs reuse the eigenbasis of one of just four fields. This experiment supplies neither a bulk asymptotic rate nor a uniform estimate on individual pairs or rare events. It decides nothing about \nref{el-conjecture}.
+\end{statement}
+\begin{remark}
+\emph{Scope.} The ``proposed envelope'' is the function $100\ee^{-a/30}$ of the conjecture \nref{el-conjecture} (the report's ``$C=100$, $\kappa=1/30$''), $a$ the Manhattan distance. The squares have side $89$, so they are two-dimensional patches (rule 5 of the project), but they are one field each at four seeds and are not evidence about the lattice beyond the stated range. The script path in the rerun command is given relative to the project; the report writes it as an absolute path.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee compared the raw logs with the table and the residual bounds and found them to match (REVIEW56 verdict row 4); it did not rerun \texttt{efc.py} (``sampled floating-point evidence decides nothing''). The transcriber compared the table with the four log files and recomputed the last column as the mean of the four seed columns: it agrees to the digits shown.
+\end{remark}

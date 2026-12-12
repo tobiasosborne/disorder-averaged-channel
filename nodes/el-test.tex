@@ -1,0 +1,44 @@
+\nodehead{el-test}{A finite-box test that replaces the scale bound at the benchmark}{accepted}{\nref{el-theorem}, \nref{el-rectangle}, \nref{el-central}, \nref{oc-jumps}, \nref{oc-planar}, dictionary}
+\units{$J$-units: $w=\sigma/J=2309/1000$, energies $E$ in units of $J$ with $\abs E\le4096$, radii $r$ in lattice steps in the maximum norm}
+\provenance{REPORT56 summary item 3; \S11 Corollary 19 (statement and proof steps 1 and 2)}{REVIEW56 verdict row 3 (CORRECT: ``Checked for all $r\ge10^6$ (including Lemma 12 steps 3--5 and $r_{10000}>2r$), for narrow/clipped subrectangles, and for the convergence of the interval-arithmetic specification'') and Statement 3 of its \S4 (the final wording); no repair required}{none computed: the test is a specification and the report runs no program; the referee verified the thresholds analytically (multiplier $2.38\times10^{-6}<10^{-5}$); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} Fix $w=\sigma/J=2309/1000$. Give a nonempty finite list of integers $r\ge10^6$. For each listed $r$ and each real $E$ with $\abs E\le4096$ (units of $J$), consider every subrectangle $\Lambda\subset[-4r,4r]^2$ containing $0$, with the true Gaussian field and every mask of ports of strength $\lambda=10^6/r$ on sites of $\Lambda$ with $\abs i_\infty<2r$ (at most one port per site); fill
+\[
+ \mathcal C=\{i\in\Lambda:2r\le\abs i_\infty\le4r\}
+\]
+with ports (of strength $\lambda$), the annulus of \nref{el-rectangle} centred at $0$; let $X$ be the set of all present ports within radius $r$ ($\abs i_\infty\le r$), and $U=\norm{S_{\mathcal CX}}_2$ with $S$ the scattering matrix of the filled system. Let $\mathsf F_{\mathrm{test}}(r,E)$ be the maximum of $\E U^2$ over these finitely many choices of $\Lambda$ and of the mask.
+
+(a) If
+\[
+ \max_{\abs E\le4096}\ \min_{r\ \mathrm{listed}}\ \mathsf F_{\mathrm{test}}(r,E)<10^{-160},
+\]
+then Theorem 17 (\nref{el-theorem}, (b)) holds at $w=2309/1000$ with $r_*$ replaced by the largest listed radius.
+
+(b) The list $\{L_{n_1}^{100},\dots,L_{n_{j_*}}^{100}\}$ of (24) of \nref{oc-planar} passes the test, in the sense that for each energy some listed value gives $\mathsf F_{\mathrm{test}}\le10^{-1900}$.
+
+(c) The strict inequality in (a) can be verified by a finite computation, in rational interval arithmetic, whenever it holds.
+\end{statement}
+\begin{proof}
+\step{1}{1} If the test holds, then Theorem 17 holds at $w=2309/1000$ with $r_*$ replaced by the largest listed radius.
+\pf Fix an energy and a passing radius. Cut the rectangle about $x$ at $4r$ with the filled mask. A subset of the input columns gives no greater squared norm. With cutoff one through $2r$ and zero from $3r$ on, the cut solutions give $U\le2U_\mathrm{cut}$ by (21) of \nref{oc-planar} as in Lemma 12 step 2 (step $\langle1\rangle2$ of \nref{el-rectangle}). Thus $\E U^2\le4\cdot10^{-160}$. Lemma 12 steps 3--5 (steps $\langle1\rangle3$ to $\langle1\rangle5$ of \nref{el-rectangle}) now use only $r\ge10^6$ and this estimate, giving coefficient at most
+$10^{14}[2^{-2500}+2(4\cdot10^{-160})^{1/8}]<10^{-5}$.
+This suffices for the contraction by $1/2$ in Lemma 13 (step $\langle1\rangle6$ of \nref{el-rectangle}). The remainder of \S \S 9--10 is unchanged (\nref{el-central}, \nref{el-theorem}).
+\step{1}{2} The list from (24) of \nref{oc-planar} passes the test: for each energy some listed value gives $\mathsf F_\mathrm{test}\le10^{-1900}$.
+\pf For the original list, apply Lemma 12 steps 1--2 (steps $\langle1\rangle1$ and $\langle1\rangle2$ of \nref{el-rectangle}) directly to the test rectangles with the index of Corollary 11 of \nref{oc-planar}. These steps do not need $y$. With the possible short sides, one can instead justify the size assumption as follows. In Lemma 8(a),(c) (\nref{oc-jumps}) it suffices that the longer side be at least the radius used in (13) of \nref{oc-jumps}. If the annulus is nonempty that side has length at least $2r+1$, enough for the voltage of radius $2r$. Otherwise $U=0$. Hence for each energy some listed value gives $\mathsf F_\mathrm{test}\le10^{-1900}$.
+\step{1}{3} The strict test can be verified by a finite computation whenever it holds.
+\pf For a rectangle with $n'$ sites the integrand in the $q$ variables is rational off a null polynomial zero set and bounded by $n'$ by unitarity, with the density shifted by $E$. The integral is Lipschitz in $E$ with constant $(n')^2$, by differentiating the product density whose $L^1$ derivative is bounded by $n'\E |v_x|/w$. Use $n'\le(8\max r+1)^2$ for the maximum and minimum. On the energy mesh of spacing $2^{-k}$ use that error times the spacing. For mesh-point integrals cut to $[-4096-k,4096+k]^{n'}$ at cost at most $2(n')^2 \ee^{-k^2/18}$. On unit cubes subdivided at spacing $2^{-k}$, use rational interval arithmetic on determinants and cofactors, falling back to $[0,n']$ on the integrand if division is undecided, and intersecting with this interval otherwise. Bound the Gaussian density by endpoint extrema of the squared arguments on each cube. For its scalar values enclose $\pi$ by the alternating series for $4\arctan(1)$, square roots by bisection and exponentials of nonnegative arguments by the Taylor series with twice the next term bounding the remainder once the successive ratio is below $1/2$, using reciprocals for negative arguments. Refine each endpoint density product to absolute error $2^{-k}(8192+2k)^{-n'}$. The rounding contribution after integration vanishes. On each fixed compact set the rational interval widths tend to zero almost everywhere, and the density bounds converge uniformly there for all indicated energies. Outside fixed compact sets the density upper bounds for mesh at most one are dominated by the integrable product of $\exp[-((|q_j|-4097)_+)^2/18]$. Bounded convergence on compact sets and this tail estimate give vanishing errors uniformly over the mesh, hence eventual verification of a strict inequality. This is a specification of a test, with no numerical execution needed for the original list.
+\qedstep{1}
+\pf Step $\langle1\rangle1$ proves (a), step $\langle1\rangle2$ proves (b), step $\langle1\rangle3$ proves (c).
+\end{proof}
+\begin{remark}
+\emph{Numbering.} Steps $\langle1\rangle1$ and $\langle1\rangle2$ are the two halves of step 1 of the report's proof of Corollary 19 (the report's sentence ``For the original list, \dots'' begins step $\langle1\rangle2$), step $\langle1\rangle3$ is its step 2. The proof has no display of its own.
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report writes ``arbitrary masks of strength $10^6/r$ inside radius $2r$ (strict), filling the annulus from $2r$ to $4r$ inclusive''; the node reads the mask sites as those of $\Lambda$ with $\abs i_\infty<2r$, the filled ports as of the same strength $\lambda$ (as in \nref{el-rectangle}), and ``the maximum \dots over these finite choices'' as the maximum over the subrectangles $\Lambda$ and the masks. The wording of (a) to (c) is that of Statement 3 of REVIEW56 \S4. These readings do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report claims no smaller list than the one of (24) of \nref{oc-planar}; (b) is the statement that this list passes, by the proof of \nref{el-rectangle} steps $\langle1\rangle1$ and $\langle1\rangle2$ and not by computation. The conclusion (a) is at the one disorder $w=2309/1000$. The report notes that the test ``still forces a large radius by its choice of strength'' ($\lambda=10^6/r$ with $r\ge10^6$) and that it isolates the common-shift comparison of \S8 even without the rare labels of \S3. The report states that (c) is ``a specification of a test, with no numerical execution needed for the original list''; no program was run and nothing in this node is numerical.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 checked, for every $r\ge10^6$: $\lambda=10^6/r\le1$, $l'=\lceil8r/10^6\rceil\le9r/10^6$, $r_{10000}\ge3.91\,r>2r$, the multiplier of Lemma 12 steps 3 to 5 below $10^{-5}$ (recomputed value $2.38\times10^{-6}$, so $100\cdot10^{-5}<1/2$ in Lemma 13), and Lemma 14 with $(2\lambda)^{-1}\le r$; for the original list, that a nonempty annulus forces a longer side of length at least $2r+1$ (even for narrow rectangles down to width one), and $U=0$ otherwise; for (c), that $\E U^2$ is Lipschitz in $E$ with constant $(n')^2$ (since $\E\abs v/w=\sqrt{2/\pi}/w<1$), that the cut at $[-4096-k,4096+k]^{n'}$ costs at most $2(n')^2\ee^{-k^2/18}$, and that the density upper bounds are dominated uniformly for $\abs E\le4096$ by the integrable product $\prod_x\exp(-((\abs{q_x}-4097)_+)^2/18)$. These are checks of constants and of arguments, not a run of the test.
+\end{remark}

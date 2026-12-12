@@ -4754,6 +4754,215 @@
    "checks": "none (analytic)"
   },
   {
+   "id": "oc-ports",
+   "group": "F",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [],
+   "statement": "Ports on a finite graph, S=I+2iYᵗGY symmetric unitary; closing ports gives S(z)=D+T_c z(I−zB_c)⁻¹T_cᵗ, z=(u+i)/(u−i); cutoff-Cauchy closing (a₀≤10⁻⁶) raises the scattering energy by ≤2∣μ∣m_a(f), ∣μ∣≤10⁵ (≤10⁵√a₀ if ∣g∣>√a₀); circle moments of order ≤1/2 ≤10⁴; ∫tr Im inverse ≤kπ.",
+   "source": "REPORT56 §1, Lemmas 1, 2, averaging convention, (1), (2)",
+   "referee": "REVIEW56 §1 rows Lemma 1, Lemma 2, Averaging convention CORRECT; REVIEW56b §5 item 1; no repair",
+   "checks": "exact Gaussian rationals and 60-digit identities by the referee's scripts (verify_identities.py, verify_extra.py); no sampling"
+  },
+  {
+   "id": "oc-interface",
+   "group": "F",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [
+    "oc-ports"
+   ],
+   "statement": "On a 64×64 tile with 40×40 window, boundary set B (rank P<300) and auxiliary uniform law of q on B (triples, Jacobian 3√3): E_B[W_b 1{‖PD⁻¹P‖≤K_b}] ≥ ½E_B W_b for every fixed complex symmetric passive D and vector k, W_b=‖P(D−iP)⁻¹k‖², K_b=10^100000.",
+   "source": "REPORT56 §2, Lemma 3, (3)",
+   "referee": "REVIEW56 §1 row Lemma 3 CORRECT; no repair",
+   "checks": "exact symbolic identities (sympy) by the referee's script; inequalities read"
+  },
+  {
+   "id": "oc-cells",
+   "group": "F",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [
+    "oc-ports",
+    "oc-interface"
+   ],
+   "statement": "At barrier height L=2^j·10^(10^13), ∣E∣≤4096, w∈[2,3], p(L)=2^(−L³), a₀=L⁻³²: for frozen exterior, B_*⁻¹W_ext ≤ E∣S_{j'a}∣² ≤ B_*W_ext (B_*=10^(10^10)) and E[∣μ∣∣S_{j'a}∣²] ≤ L⁻¹⁵E∣S_{j'a}∣², also with artificial ports λ≤a₀.",
+   "source": "REPORT56 §3, Lemma 4, (5), (6), (7)",
+   "referee": "REVIEW56 §1 row Lemma 4 CORRECT; REVIEW56b §5 item 2; no repair",
+   "checks": "60-digit and exact symbolic checks of (6), (7) and the monomial extraction on miniature planar tiles (referee's scripts)"
+  },
+  {
+   "id": "oc-tiles",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-interface",
+    "oc-cells"
+   ],
+   "statement": "Independent tile labels j≥0 with probability p(L_j) preserve the true Gaussian field; for a pass closing labels n..m−1 with λ≤L_m⁻³²: Eℰ_end(f') ≤ Eℰ_start(f') + c_f² b_n(Eℰ_start(f)+Σ_D ω_D²), b_n=L_n⁻¹⁰, for data with ∣f'_i−f'_j∣≤c_f∣f_i−f_j∣.",
+   "source": "REPORT56 §4, Lemma 5, (8)",
+   "referee": "REVIEW56 §1 row Lemma 5 CORRECT; REVIEW56 Q3; REVIEW56b §5 item 3; no repair",
+   "checks": "none (read analytically)"
+  },
+  {
+   "id": "oc-screening",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-interface",
+    "oc-cells",
+    "oc-tiles"
+   ],
+   "statement": "Scales Q=2^(100L³), D₁=2^(Q^20), D₂=2^(Q^100), 𝓑_n, S_n° (9). Good cores (failure ≤2^(−10⁹)) give ‖ΞᵗGΞ‖≤D₁ (10); decay 2D₁exp(−a/(100D₁)); belt comparison 100D₁²exp(−a/(500D₁)); mean-square entry ≤e^(−r/D₂) for r≥D₂ at full stage.",
+   "source": "REPORT56 §5, Lemmas 6, 7, (9), (10)",
+   "referee": "REVIEW56 §1 rows Lemma 6, Lemma 7 CORRECT (note on a=6); no repair",
+   "checks": "none (read analytically)"
+  },
+  {
+   "id": "oc-jumps",
+   "group": "F",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-interface",
+    "oc-cells",
+    "oc-tiles",
+    "oc-screening"
+   ],
+   "statement": "Jump density d_n°=E X_i (11), finite, at stage n on the square of radius 2𝓑_n. ∣N⁻²Eℰ_S(f)−d_n°∣≤𝓑_n⁻² (12); energy ≤10⁷K²(d_n°+𝓑_n⁻²) (13); log-ramp energy (14); d_m° ≤ d_n°+10⁶b_n(1+d_n°), 0≤d_n°≤D_*=𝓑_0^100 (15).",
+   "source": "REPORT56 §6, Lemma 8, Corollary 9, (11)–(15)",
+   "referee": "REVIEW56 §1 row Lemma 8 and Corollary 9 CORRECT; no repair",
+   "checks": "none (read analytically)"
+  },
+  {
+   "id": "oc-planar",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-cells",
+    "oc-tiles",
+    "oc-screening",
+    "oc-jumps"
+   ],
+   "statement": "u_*=10^(−2000), M₀=2^(D_*^20), a_*=2^(−M₀^1000), δ_*=a_*⁴. If L_n≥δ_*⁻¹, m>n, L_m≥S_n°M₀^1000: d_n°≥u_* ⇒ d_m°<d_n°−δ_* (16). Hence for every ∣E∣≤4096, w∈[2,3] some n_j, j<j_*=2D_*/δ_*, has d_n°<u_*, and r=L_m^100≤r_* (24).",
+   "source": "REPORT56 §7, Proposition 10, Corollary 11, (16)–(24)",
+   "referee": "REVIEW56 §1 row Proposition 10 and Corollary 11 CORRECT; REVIEW56 Q4; REVIEW56b §5 item 4; no repair",
+   "checks": "exact symbolic identities on 3×3 and 4×2 patches (referee's scripts); inequalities read"
+  },
+  {
+   "id": "el-rectangle",
+   "group": "F",
+   "kind": "lemma",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-tiles",
+    "oc-screening",
+    "oc-jumps",
+    "oc-planar"
+   ],
+   "statement": "Lemma 12: at r≥10^6, λ=C₀/r, s=1/4, E U² ≤ 10^{-1900} and E‖S^old_{Y'X}‖₂^s ≤ 10^{-10}E(V')^s. Lemma 13: E‖S_{Y'X}‖₂^{1/4} ≤ 100 r^{1/4} exp(−\\|x−y\\|_∞/(8r)); constants as in the report.",
+   "source": "REPORT56 §8 (Lemmas 12, 13)",
+   "referee": "REVIEW56 §1 component table, Lemma 12/13 CORRECT; §5 item 5 of REVIEW56b",
+   "checks": "referee reproduced constants (4.47e-224, 10^{-8}<1/2, 3.91r>2r); no sampling"
+  },
+  {
+   "id": "el-central",
+   "group": "F",
+   "kind": "lemma",
+   "status": "checked",
+   "deps": [
+    "el-rectangle",
+    "oc-planar"
+   ],
+   "statement": "Lemma 14: central real-energy fractional moment of the Green function bounded by r_*-dependent constants uniformly in \\|E\\|≤4096, display (28). Lemma 15: spectral averaging, E‖μ_xy‖_TV ≤ 10^9 r_*^{1/4} … (displays (29) to (31)).",
+   "source": "REPORT56 §9 (Lemmas 14, 15)",
+   "referee": "REVIEW56 §1 component table, Lemma 14/15 CORRECT",
+   "checks": "two-site identity in exact Gaussian rationals; spectral averaging to 45 digits on a 3x3 patch (checks of formulas on small systems)"
+  },
+  {
+   "id": "el-theorem",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "el-central",
+    "oc-planar",
+    "oc-screening"
+   ],
+   "statement": "Lemma 16: large-energy tail (\\|E\\|≥4096) of E\\|G_xy\\|^{1/2}. Theorem 17: E sup_t\\|⟨x\\|e^{-itH}\\|y⟩\\| ≤ E‖μ_xy‖_TV ≤ min(1,𝖠_* e^{-k_*\\|x−y\\|₁}) ≤ 2e^{-κ\\|x−y\\|₁}, 𝖠_*=10^{10}r_*^{1/4}, k_*=1/(32 r_*), κ=k_*log2/log𝖠_*, for 2≤σ/J≤3; shell bound; a.s. pure point spectrum on Z².",
+   "source": "REPORT56 §10, §11 additional check; summary item 1",
+   "referee": "REVIEW56 §1 verdict row 1 CORRECT; §4 Statement 1; REVIEW56b CORRECT at φ=0",
+   "checks": "tail ratio 1.5e-50597<3/8; numeric integral for all a'≥4"
+  },
+  {
+   "id": "el-window",
+   "group": "F",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "el-theorem",
+    "f-cut"
+   ],
+   "statement": "Window rate W_m b(JT)²/(JT), W_m=256 m^{3/4}D_win, for any m-site observation projection or its complement; finite-cut plateau error (34); small-gap weight (35) with C_B=16m(2+4W_1). Proves target (1) of f-target (open, not a dependency).",
+   "source": "REPORT56 §11 (Corollary 18); summary item 2",
+   "referee": "REVIEW56 §1 verdict row 2 CORRECT; §4 Statement 2; REVIEW56b §5 item 6",
+   "checks": "dyadic sum 12; 2^{3/2}e^{-2}=0.3828<1/2; max(1+log2+y)²e^{-y/2}=5.049<16"
+  },
+  {
+   "id": "el-test",
+   "group": "F",
+   "kind": "criterion",
+   "status": "accepted",
+   "deps": [
+    "el-theorem",
+    "el-rectangle",
+    "el-central",
+    "oc-jumps",
+    "oc-planar"
+   ],
+   "statement": "Finite-box test at σ/J=2309/1000 with threshold 10^{-160}: a finite statement 𝖥_test about contraction of rectangles implies the hypotheses of el-rectangle, el-central and el-theorem for all r≥10^6; no numerical execution needed for the original list.",
+   "source": "REPORT56 §11 (Corollary 19); summary item 3",
+   "referee": "REVIEW56 §1 verdict row 3 CORRECT; §4 Statement 3; REVIEW56b conditional implication confirmed at φ=0",
+   "checks": "multiplier 2.38e-6<1e-5; tail cut 2(n')²e^{-k²/18}; no program run"
+  },
+  {
+   "id": "el-obstructions",
+   "group": "F",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "oc-ports",
+    "oc-cells",
+    "oc-tiles",
+    "el-theorem"
+   ],
+   "statement": "O1: exact phase averaging by a positive-probability branch; O2: fixed-stage net at scale L_n, failure probability 2(2l+1)²2^{-L_n³}, tail exp(−(L−4096)²/18), and κ<1/(32 L_0^{100}). Obstructions to two shortcuts, with proofs.",
+   "source": "REPORT56 §12",
+   "referee": "REVIEW56 §1 component table O1/O2 CORRECT, 'complete and elementary'; §4 Statement 4",
+   "checks": "elementary proofs read; no numerics"
+  },
+  {
+   "id": "el-conjecture",
+   "group": "F",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [
+    "el-theorem"
+   ],
+   "statement": "Conjecture: at σ/J=2309/1000 the pair C=100, κ=1/30 works: E‖μ_xy‖_TV ≤ 100 e^{-\\|x−y\\|₁/30}. Author's odds 40%; not proved.",
+   "source": "REPORT56 summary item 4, §13",
+   "referee": "REVIEW56 §1 verdict row 4 properly labelled (not a proved claim)",
+   "checks": "none"
+  },
+  {
    "id": "u-transfer",
    "group": "K",
    "kind": "lemma",
@@ -6999,6 +7208,751 @@
    "checks": "none"
   },
   {
+   "id": "el-field",
+   "group": "M",
+   "kind": "obstruction",
+   "status": "draft",
+   "deps": [
+    "oc-ports",
+    "oc-interface",
+    "oc-cells",
+    "oc-tiles",
+    "oc-screening",
+    "oc-jumps",
+    "oc-planar",
+    "el-rectangle",
+    "el-central",
+    "el-theorem",
+    "el-window",
+    "el-test"
+   ],
+   "statement": "With flux φ∉πZ, Lemma 1 step ⟨1⟩3 of REPORT56 is the first step that fails: exact energy-change identity ΔE=−2Re(γΣq*DD*Dp₁)−\\|γ\\|²v_out·v_in; Haar mean −v_out·v_in/(1−\\|S_aa\\|²); downstream failures in Lemma 5, Cor 9, Prop 10, Cor 11, Lemma 12 step 1. Proves no statement false at φ≠0.",
+   "source": "REVIEW56b §1–4 (referee's own finding)",
+   "referee": "not refereed (REVIEW56b is the referee's own report)",
+   "checks": "exact Q(i) and 50–100 digit checks on patches ≤11 and two tori, by the referee's scripts; not rerun"
+  },
+  {
+   "id": "mf-symmetry",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "mf-estimates"
+   ],
+   "statement": "With the flux φ, any induced patch or the plane, J,σ>0, Gaussian disorder: p_t(x;φ)=p_{−t}(x;φ)=p_t(x;−φ) and Π_xo(φ)=Π_xo(−φ); full square symmetry on the plane; bond current j=−2J Im[a_ji B_ij] obeys ṗ_t(j)=Σ j_{i→j}, odd in t, even in φ; every plateau bond current vanishes (opposite-parity plateau entries are zero). Ensemble means only.",
+   "source": "REPORT57 §1 (conventions), §1A, summary item 1",
+   "referee": "REVIEW57 §3 \"§1 Symmetries and currents: correct\"; verdict row 1 CORRECT; statement A1",
+   "checks": "referee's symmetry_check.py (5×5 patch, φ=2π/3): identities to rounding; identities, not a proof"
+  },
+  {
+   "id": "mf-launch",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [],
+   "statement": "For a=Jt>0, 0<h≤1: each of the four launch currents is (Jh/√π)(π𝒥₀(2a)+ϑ₁)+ϑ₂ with \\|ϑ₁\\|≤h+4√h/a, \\|ϑ₂\\|≤256πJh²e^{8a}; every current on a bond not containing o is at most 256πJh²e^{8a}.",
+   "source": "REPORT57 §1B, summary item 1, repair R2",
+   "referee": "REVIEW57 §3 \"1B\", verdict row 1 CORRECT; repair R2; statement A2",
+   "checks": "none (analytic); referee reassembled the constant 256π"
+  },
+  {
+   "id": "mf-estimates",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "s-series",
+    "s-remainder",
+    "s-rate",
+    "s-distance",
+    "g-marked",
+    "mf-launch"
+   ],
+   "statement": "With unit-modulus hopping (arbitrary link phases): atomic identity Π_xo=E Σ\\|P_E(x,o)\\|², P_R(∞)=1−Σ_{B_R}Π; s-series (a)–(d), s-remainder (a), (4), (5), (6), (f) and s-rate (1) with their constants; the two-endpoint integral (2.1), bound min(M,πM²\\|g\\|) and first-mark bound 2M(1+2M/(1−s))\\|g\\|^s.",
+   "source": "REPORT57 §2A, §2B (only the parts of A3)",
+   "referee": "REVIEW57 §2.2 row \"s, l, p-single-time\" (items used: CORRECT); §3 \"2A\", \"2B\"; statement A3",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mf-confinement",
+   "group": "M",
+   "kind": "theorem",
+   "status": "checked",
+   "deps": [
+    "h-criterion",
+    "h-certificate",
+    "z-threshold",
+    "z-walk",
+    "h-spatial",
+    "s-rate",
+    "s-remainder",
+    "s-series",
+    "zb-threshold",
+    "in-saw2",
+    "mf-estimates"
+   ],
+   "statement": "For every flux φ and σ/J ≥ 11.249903 (s=12/13, h₀=1/11.25, Λ=.333664): ν=2.683139c_s h^s L_h < .999999945852, sup_t P_R(t) ≤ U_h ν^{d/2}, spectrum pure point; the h-spatial bounds hold for σ/J ≥ 12, 11.90, 11.85 (s=6/7, 2.693851, 3^51); conditional on in-saw2: sup_t P_R ≤ (4+e^{80027})·.999975^{d/2} for σ/J ≥ 11.135, 11.110.",
+   "source": "REPORT57 §3, §10 step 1, summary item 4",
+   "referee": "REVIEW57 §2.1 rows 4a–4c, §3 \"§3 Confinement with phases: correct\", §5; statement A4",
+   "checks": "computer-assisted: bash theory/large_t/scratch57/run.sh reproduced (9 final lines, endpoint.log); ν(11.249903)=0.999999945851548 recomputed; walk bounds of in-saw2 not recomputed"
+  },
+  {
+   "id": "mf-convergence",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "p-gap-measure",
+    "p-pointwise",
+    "cu-gap",
+    "cu-pointwise",
+    "mf-symmetry",
+    "mf-estimates"
+   ],
+   "statement": "Arbitrary unit link phases, J,σ>0: (a) critical mass ≤ C_*/n on the R4 witness set (n>2^55), (b) R_a(I) ≤ 2C_*/n+52M²n\\|I\\|/k(n), (c) R_a absolutely continuous off zero, D_xa=Π_xa δ₀+ψ dg with ψ real even in L¹, (d) \\|p_t(x)−Π_xo\\| ≤ ½‖ψ(·+π/s)−ψ‖₁→0 and P_R(t)→P_R(∞) at every h; full mass iff pure point.",
+   "source": "REPORT57 §4A, repair R4",
+   "referee": "REVIEW57 §2.2 row \"p-gap-measure, p-pointwise, cu-gap, cu-pointwise\"; §3 \"§4A: correct\"; repair R4; statement A5",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mf-windows",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "f-cut",
+    "p-window",
+    "p-rate",
+    "h-spatial",
+    "mf-symmetry",
+    "mf-confinement",
+    "mf-convergence"
+   ],
+   "statement": "f-cut (1), (2) unchanged; expectation of the absolute sample window error holds with twice the stated bound, ensemble mean with the stated constant; f-cut (3) for ensemble means on the plane and centred squares; p-window (a)–(c) and p-rate (1)–(5) for every φ and σ/J ≥ 11.85, rate exponent 1/[64(100·32^7+10)].",
+   "source": "REPORT57 §4B",
+   "referee": "REVIEW57 §2.2 row \"f-cut, p-window, p-rate\" CORRECT; §3 \"§4B: correct\"; statement A6",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mp-hopping",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "At fixed a=Jt>0 the flux difference of populations is Δp_t(x)=h^b[Ξ_x(a,φ)+O(h)], b=n+1 (nonaxial), n+2 (axial); of square escape h^{d+2}[Ξ_out+O(h)]; Ξ = sum (5.10) over walk pairs with union of exactly b+1 sites; larger supports ≤2·4^{b+1}(2π)^{(b+1)/2}(b+2)e^{8a}h^{b+1}; Taylor terms (5.11) in a, nonzero for cos φ≠1; h↓0 first.",
+   "source": "REPORT57 §5F, displays (5.10), (5.11)",
+   "referee": "REVIEW57 §3 \"5F: correct\", row 2f CORRECT; accepted statement A7",
+   "checks": "referee's quadrature on one plaquette (fixed_time_check.py): ratios to first Taylor term 0.967, 0.837 at a=.2, .4; formula check only"
+  },
+  {
+   "id": "mp-axial",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "mf-estimates",
+    "mf-windows",
+    "mf-confinement"
+   ],
+   "statement": "Plane, ‖x‖₁=1, ℓ≥exp[(10A)^10] (A=B², 5A item 4 at j=2, a₀=0): Π_xo(φ)−Π_xo(0)=πh³K_nn(φ)+𝓔 of modulus ≤h^{3.0001}, K_nn=2(cosφ−1)∫ρ²ϖ²+2J_c∫ρ⁴−8I₃(φ); K_nn>0 if 0<1−cosφ≤e^{−10^14}; for fixed τ>2 the ordinary window at JT=h^{−τ} has the same coefficient, error h^{3.0001}+2W₁[1+log(2h^{−1−τ})]²h^{1+τ}.",
+   "source": "REPORT57 §5H, display (5.15), with §5A items 2, 4 and §4B step ⟨1⟩2 restated",
+   "referee": "REVIEW57 §3 \"5H: correct\", row 2e CORRECT; accepted statement A8",
+   "checks": "f_c vs direct expression on 2000 points (7e−13); quadrature K_nn>0 at tested fluxes (evidence only)"
+  },
+  {
+   "id": "md-law",
+   "group": "M",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "mf-symmetry",
+    "mf-estimates",
+    "mf-launch",
+    "l-volume",
+    "l-axial",
+    "s-coefficient",
+    "f-expansion",
+    "g-path",
+    "w-congruence"
+   ],
+   "statement": "DRAFT, not refereed. Plane with flux φ, h=J/σ, ℓ=log(1/h): for n=\\|x\\|₁≥2, plateau and ordinary average F_x(τ)=hⁿℓⁿ⁻¹[C(n,\\|x₁\\|)kₙVₙ(τ)+O(ℓ^{-1/8})] (plateau error O(ℓ^{-1/4}), escape coefficient 4k_dV_d); first field term for nonaxial landings ΔF_x=hⁿℓⁿ⁻²[2ⁿ⁻²π Iₙ(φ)Σ W_{n,s}(τ)+O(ℓ^{-1/10})] with the polytope (5.2); constants B, 𝔄=B², ℓ≥exp[(10𝔄)^10].",
+   "source": "REPORT57 §5A items 1, 2, 4 with proofs 5B, 5C, 5D",
+   "referee": "REVIEW57 §2.1 rows 2a, 2b, §3 (5B–5D refereed in part), §8 rows 1, 2, §9 items 1–4: not accepted; 5C ⟨1⟩4–⟨1⟩5 and the exponents −1/8, −1/4, −1/10 not verified; polytope (5.2) for n≥3 and finite τ and the crossover H(z) at n=2, τ=1 not verified; n=2 plateau coefficient confirmed",
+   "checks": "referee: I₂, I₃ by quadrature and the two-level formula for n=2 rederived; one sampled one-plaquette comparison (evidence only)"
+  },
+  {
+   "id": "md-axis",
+   "group": "M",
+   "kind": "bound",
+   "status": "draft",
+   "deps": [
+    "md-law",
+    "mf-estimates",
+    "w-congruence"
+   ],
+   "statement": "DRAFT, not refereed. In the range of md-law (c): for axial x, \\|ΔF_x\\|≤h^{n+1.01} (plateau and ordinary averages); square escape ΔF_out=h^{d+1}ℓ^{d-1}[b_d 2^{d-1}π I_{d+1}(φ)Σ_{s=1}^d W_{d+1,s}(τ)+O(ℓ^{-1/10})], b₁=4, b_{d>1}=8, ordinary averages at finite τ; first relative effect on escape of order h.",
+   "source": "REPORT57 §5A items 2 (last paragraph), 3, 4 with proof 5E",
+   "referee": "REVIEW57 §2.1 row 2d, §3 (5E refereed in part), §8 row 4, §9 item 5: not accepted; 5E ⟨1⟩3, ⟨1⟩5, ⟨2⟩1 not verified; strategy, arithmetic h^{n+1.0395}→h^{n+1.01} and the counts b₁=4, b_{d>1}=8 confirmed",
+   "checks": "none"
+  },
+  {
+   "id": "md-instant",
+   "group": "M",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "md-law",
+    "mf-estimates",
+    "g-path"
+   ],
+   "statement": "DRAFT, not refereed. Instantaneous p_T(x): the same leading formula as md-law (1) holds, and the first field term (5.3) holds for nonaxial landings with cos in place of sinc in the crossover kernel at n=2, τ=1; no gain of a power of h for axial instantaneous landings. Proof 5G: rank-one comparison (5.14) of the bare cosine matrix elements.",
+   "source": "REPORT57 §5G and the instantaneous sentences of §5A",
+   "referee": "REVIEW57 §2.1 row 2c, §3 (5G read, not verified), §8 rows 1, 3, §9 item 6: not accepted; 5G ⟨1⟩3–⟨1⟩6 not verified; the instantaneous (5.1) has no separate proof; identity (5.12) confirmed",
+   "checks": "none"
+  },
+  {
+   "id": "mc-channel",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-structure",
+    "mf-confinement",
+    "mf-convergence",
+    "mf-estimates",
+    "mf-symmetry"
+   ],
+   "statement": "Plateau channel Ψ = E Σ P_λ ϱ P_λ, any flux, σ>0: windows and Φ_t converge entrywise; atoms a.s. simple; normal, CP, entanglement breaking; channel iff spectrum a.s. pure point; Choi kernel (1), 0 ≤ C ≤ I, bound min(1, √U_h ν^{n/4}) for σ/J ≥ 11.249903; infinite Kraus rank, antidegradable, not degradable; fixed observables scalars.",
+   "source": "REPORT57 §7A (A9, R3)",
+   "referee": "REVIEW57 §3, §4 R3, §7 A9: correct after repair R3",
+   "checks": "hand recomputation of two coefficients (σJ²deg(i), σJ³ sin φ); no program"
+  },
+  {
+   "id": "mc-diamond",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "d-four-site",
+    "d-plateau",
+    "d-structure",
+    "mc-channel",
+    "mf-confinement",
+    "mf-estimates",
+    "s-distance",
+    "s-remainder"
+   ],
+   "statement": "For 0 < h ≤ 2⁻⁶⁴, any φ, plane or patch, p = √π h/2: ‖Ψ − Δ − pΣ_e(X_e·X_e − Z_e·Z_e)‖_◇ ≤ D(h) ≤ h/100 for h ≤ 2⁻⁵¹²; ‖Ψ−Δ‖_◇ = 4√π h ± D(h); matchings weights 2p; four-moment bounds for Choi entries; frame-dependent separation p\\|sin(φ−φ′)\\| within D(h) (R1).",
+   "source": "REPORT57 §7B, §7C ⟨1⟩1 (A10, R1)",
+   "referee": "REVIEW57 §2.1 rows 3a, 3b, §3 7B, §4 R1, §7 A10: correct",
+   "checks": "D(h)/h < 2·10⁻¹⁷ at h = 2⁻⁵¹² by hand; K_* = 53.28"
+  },
+  {
+   "id": "mc-chiral",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "mc-channel",
+    "mc-diamond",
+    "mf-estimates"
+   ],
+   "statement": "For h ≤ 2⁻⁶⁴, plane, a = e₁, b = e₂, c = e₁+e₂: conj(t_ab) Ψ(P_o)_ab = e^{iφ} π h²/(6√3) + ε, \\|ε\\| ≤ 10³⁰(1+ℓ)⁴h^{2.1}; quadrature test separates acceptance probabilities by (π/(3√3))h²\\|sin φ\\| for (φ,−φ) and h²\\|sin(φ/2)\\| for (φ,0), within 2·10³⁰(1+ℓ)⁴h^{2.1}.",
+   "source": "REPORT57 §7C (A11)",
+   "referee": "REVIEW57 §2.1 row 3c, §3 7C, §7 A11: correct",
+   "checks": "quadrature of ∫ρ𝒜² = π/(6√3) = 0.302299894 (numerical, deterministic); error constants by hand"
+  },
+  {
+   "id": "mc-third",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "mc-channel",
+    "mf-convergence",
+    "mf-estimates",
+    "mf-symmetry"
+   ],
+   "statement": "Flux ±2π/3, 0 < σ/J ≤ 10⁻⁷⁰⁰, plane: Σ_R (2R+1) P_R(∞) = ∞; either Σ_x Π_xo < 1 or Σ_x \\|x\\|²_∞ Π_xo = ∞; Σ_x \\|x\\|²_∞ p_t(x) → ∞ in ordinary and Abel mean; no bound C θ^R holds. No exponent, no spectral type. Mechanism: nonzero Chern marker (Bellissard–van Elst–Schulz-Baldes; Aizenman–Graf).",
+   "source": "REPORT57 §9 and supplement (A12, R5)",
+   "referee": "REVIEW57 §2.1 rows 5a, 5b, §3 §9, §4 R5, §7 A12: correct",
+   "checks": "characteristic polynomial and Chern number of lowest band, floating point; sum 6.57·10¹⁹ recomputed; Combes–Thomas constant by hand"
+  },
+  {
+   "id": "mc-times",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "fc-curve"
+   ],
+   "statement": "Any φ, J, σ > 0: E Σ_x x₁² \\|⟨x\\|e^{−itH}\\|o⟩\\|² ≤ 2(Jt)². At σ/J = 2.309, P₁₀(t;φ) ≤ min{1, (√U(T) + √2 δ_φ T²)²} for \\|Jt\\| ≤ T; P₁₀ < .01 for \\|Jt\\| ≤ 4.7 when δ_φ ≤ 6·10⁻⁶ (with U(4.7) = .009961368).",
+   "source": "REPORT57 §8A ⟨1⟩3, ⟨1⟩4 (A13)",
+   "referee": "REVIEW57 §3 §8 (verified in full), §2.2, §7 A13: correct",
+   "checks": "arithmetic (√U + √2·6·10⁻⁶·4.7²)² = .0099988 < .01"
+  },
+  {
+   "id": "mc-modes",
+   "group": "M",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "df-queries",
+    "mf-estimates"
+   ],
+   "statement": "(i) per-site E‖[H,[H,D_q]]δ_x‖² = m₄^φ of (1), m₂ = 4J²(β₁+β₂), exceeds zero-flux value; (ii) sample reciprocity fails: coefficient of V_{e₂}t⁵ is ±J⁴ sin φ/6; (iii) clock kernel P*P ≤ Re P, Σ_x P_xo² ≤ P_oo; (iv) P_xo ≤ √(P_oo P_xx) fails at φ = π/12 on positive probability, every σ > 0.",
+   "source": "REPORT57 §8C (A14)",
+   "referee": "REVIEW57 §3 §8 (verified in full), §2.2, §7 A14: correct",
+   "checks": "formula_checks.py [A] to 3·10⁻¹⁴, [B] symbolic, [C] five-cycle signs; floating point"
+  },
+  {
+   "id": "mc-transfers",
+   "group": "M",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "a-abel-rate",
+    "a-slab",
+    "a-width",
+    "b-criteria",
+    "b-soft",
+    "b-walk",
+    "jc-enclosure",
+    "js-enclosure",
+    "l-alltime",
+    "l-bridge",
+    "l-propagation",
+    "l-sqrt",
+    "l-two",
+    "l-volume",
+    "m-geometry",
+    "m-joint",
+    "m-marks",
+    "m-soft",
+    "md-law",
+    "mf-confinement",
+    "mf-estimates",
+    "mf-symmetry",
+    "mf-windows",
+    "p-single-time",
+    "r-floor",
+    "r-switch",
+    "r-upper",
+    "s-cesaro",
+    "s-cofactor",
+    "s-cone",
+    "s-distance",
+    "s-energy",
+    "s-rate",
+    "s-remainder",
+    "s-threshold",
+    "sr-window",
+    "w-brackets",
+    "w-congruence",
+    "w-correction",
+    "w-crossing",
+    "w-gluing",
+    "w-retained",
+    "w-upper",
+    "w-volume",
+    "w-window"
+   ],
+   "statement": "Claimed, not proved: results of s-threshold, s-cofactor, s-distance (a),(c)–(f), s-rate lower bound, the w-*, m-*, l-* families, s-energy, s-cesaro, s-cone, p-single-time, a-abel-rate and js-enclosure carry over to phased hopping, with the phases tracked; report 6B ⟨1⟩3 is a new outline.",
+   "source": "REPORT57 §2 (not in A3), §6A, §6B",
+   "referee": "REVIEW57 §8 table rows and §9: draft (transfer claimed); no second round",
+   "checks": "none"
+  },
+  {
+   "id": "mc-fibres",
+   "group": "M",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "cp-plateau",
+    "d-hopping",
+    "df-clock",
+    "df-existence",
+    "df-floors",
+    "df-gap",
+    "df-grid",
+    "df-queries",
+    "df-strong",
+    "df-transfer",
+    "fb-beam",
+    "fb-bridge",
+    "fb-coherent",
+    "fb-diamond",
+    "fb-enclosure",
+    "fb-fibres",
+    "fb-majorant",
+    "fb-plateau",
+    "fb-strong",
+    "fb-temporal",
+    "fc-budget",
+    "ft-certificate",
+    "mc-channel",
+    "mc-diamond",
+    "mc-modes",
+    "mf-confinement",
+    "mf-convergence",
+    "mf-estimates",
+    "mf-launch",
+    "mf-symmetry"
+   ],
+   "statement": "Claimed, not proved: finite-time certificate on real and imaginary coordinates (8A ⟨1⟩1–⟨1⟩2); Fourier fibres, bounded-operator fibres, plateau fibre bound and coherent estimates (8B, magnetic translation T_z); density-mode transfers df-transfer, df-gap, df-existence, df-strong, df-floors, df-clock and the finite-query obstruction (8C).",
+   "source": "REPORT57 §8A ⟨1⟩1–⟨1⟩2, §8B, §8C remainder",
+   "referee": "REVIEW57 §8 table rows and §9: draft (transfer claimed); no second round",
+   "checks": "only 8B ⟨1⟩1 (T_z commutes with A_φ) checked by hand"
+  },
+  {
+   "id": "mc-open",
+   "group": "M",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "mc-fibres",
+    "mc-modes",
+    "mc-third",
+    "mc-transfers",
+    "md-axis",
+    "md-instant",
+    "md-law",
+    "mf-confinement",
+    "mp-axial",
+    "mp-hopping"
+   ],
+   "statement": "Open: the exponent at flux one third; the axial plateau coefficient for n ≥ 2; the instantaneous square correction; the next coefficient at the zero of I_n (φ = 2.155 for n = 2); magnetic replacements for frozen numerical tables; the energy-cover remark of §9; report §11 odds, the author's subjective estimate. No proof.",
+   "source": "REPORT57 summary 5, §9 (energy cover, literature), §10, §11",
+   "referee": "REVIEW57 §8 last paragraph, §9: open as the report says",
+   "checks": "none"
+  },
+  {
+   "id": "me-spectral",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [],
+   "statement": "Any flux, any λ>0, lattice with Peierls phases: open restrictions → plane in strong resolvent sense; ordinary and Abel time means of p_t(x) → Π_xo = E Σ_E ∣P_{E}(x,o)∣²; Σ_xΠ_xo = 𝒯(P_pp); D_R(I) = 𝒯(P_I) − Σ_{B_R}Π_I(x,o) ≥ 0, additive, P_R(∞) = D_R(ℝ); E_{v_y}μ_y(I) ≤ M∣I∣/λ (also for null sets depending on other potentials); magnetic shifts give a cyclic trace per site.",
+   "source": "REPORT58 §1, §1A steps ⟨1⟩1–4",
+   "referee": "REVIEW58 §2 (§1A): correct; accepted statement A1",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "me-gap",
+   "group": "M",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "me-spectral"
+   ],
+   "statement": "If dist(E, spec K_0) ≥ δ, 0<δ≤2, 0≤λ≤λ_g(δ)=.9δ/√(2 log(10000/δ^{4/3})), s=2/3, w=δ/1000: Σ_x e^{w∣x−y∣₁} E∣G_xy(E+iη)∣^s ≤ 16000/δ² for every η≠0, y, any flux; at distance one and λ≤.206: w=.002, B=18000; λ_g(2)=.4422, λ_g(1)=.2097. Proof via Gaussian overflow (2.2), clipped column (2.3), absorption under (2.4).",
+   "source": "REPORT58 §2A, (2.1)–(2.4), steps ⟨1⟩1–4; §6B step ⟨1⟩1",
+   "referee": "REVIEW58 §2 (§2A): correct; §4; accepted statement A2 (reproduced)",
+   "checks": "referee recomputed 2.550≤2.56, 3.279≤3.32, g>.0412δ, K_c<7330δ⁻², K_cβ_*<.424, λ_g(2), λ_g(1)"
+  },
+  {
+   "id": "me-moments",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral"
+   ],
+   "statement": "From the bound Σ_x e^{w∣x−y∣₁}E∣G_xy∣^{2/3} ≤ B (B≥1, 0<w≤.1): at a cut γ, E∣P_γ(x,y)∣ ≤ (B+4)e^{−w∣x−y∣₁}; on a Borel set I (λ>0) a.s. P_I = P_I P_pp and E∣ω_xy∣(I) ≤ 2Mλ^{−1/3}∣I∣B e^{−w∣x−y∣₁}; at every flux and λ>0 a.s. every eigenvalue is simple.",
+   "source": "REPORT58 §2B, (2.5), (2.6), steps ⟨1⟩1–4",
+   "referee": "REVIEW58 §2 (§2B): correct; accepted statement A3",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "me-certificate",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-gap"
+   ],
+   "statement": "Flux ±1/3, cut γ=±(1+√3)/2, Δ=(3−√3)/2, bands [−1−√3,−2],[1−√3,√3−1],[2,1+√3]: the bound of me-gap holds for ∣Re z−γ∣≤ε, 0≤λ≤λ_*, with (λ_*,ε,w,B) = (.201,.003,.002,100000), (.206,.00005,.00005,250000); certified: tail list 93…8 percent for j/8, j=4..23, E min(v²,24)≤3, overflow coefficient <2.49, four-direction sum <.02614, K_av<8700, 9300, absorption <.90, .96.",
+   "source": "REPORT58 §3A–3C, (3.1)–(3.5), 3B tail list",
+   "referee": "REVIEW58 §2 (§3A–3C): correct, computer-assisted; §0 limit 2; accepted statement A4",
+   "checks": "bash theory/large_t/scratch58/run.sh (integer/rational); referee recomputed branch.py and constants.py independently; tail list, capped moment and 2.49 rest on finer.py, overflow.py (read, spot-tested on 120 cells, not recomputed)"
+  },
+  {
+   "id": "mk-marker",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-gap",
+    "me-moments",
+    "me-certificate"
+   ],
+   "statement": "Covariant projection P with E∣P(x,y)∣ ≤ C e^{−w∣x−y∣₁}: marker 𝔠(P) = 2πi 𝒯(P[∂₁P,∂₂P]) is an integer, equal a.s. to Tr(P − ϖ_a P ϖ_a*)³; constant along parameter intervals with uniform bound; additive on orthogonal projections; no gap needed; at a cut where the fractional-moment bound holds along the coupling path, 𝔠(Σ_γ(K_λ)) = 𝔠(Σ_γ(K₀)).",
+   "source": "REPORT58 §4A, display (4.1)",
+   "referee": "REVIEW58 §2 (§4A) correct; statement A5; no repair",
+   "checks": "floating check of normalisation and sign of (4.1) (ref_41.py)"
+  },
+  {
+   "id": "mk-clean",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-gap",
+    "me-moments",
+    "mk-marker",
+    "in-tenmartini"
+   ],
+   "statement": "Clean magnetic spectrum: internal gap at every reduced p/q, q ≥ 3; at a cut with m bands below p𝔠 ≡ m (mod q), so 𝔠 ≠ 0; Hausdorff distance of spectra at fluxes φ, φ′ ≤ 4√(2/n) + 2n∣φ−φ′∣ for every n ≥ 1; irrational flux: every internal gap has 𝔠 ≠ 0, gaps exist by Ten Martini; none at α = 0, 1/2; persistence of the clean marker for 0 < λ ≤ λ_g(δ) = .9δ/√(2 log(10000/δ^{4/3})), δ ≤ 2.",
+   "source": "REPORT58 §4B, display (4.2)",
+   "referee": "REVIEW58 §2 (§4B) correct; statement A6; no repair",
+   "checks": "floating lattice checks of the congruence at eight fluxes (ref_clean.py)"
+  },
+  {
+   "id": "mk-small",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "mk-clean"
+   ],
+   "statement": "For 0 < θ = 2π dist(α,ℤ) ≤ 10⁻⁸ the clean operator has no spectrum in [−4+1.5θ, −4+2.5θ] and has spectrum below and above; γ = −4+2θ, δ = θ/2 usable in mk-clean (vi); every clean gap closes as θ → 0 (by the flux comparison with n = ⌈θ^{−2/3}⌉).",
+   "source": "REPORT58 §4C",
+   "referee": "REVIEW58 §2 (§4C) correct; statement A7; no repair",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mk-test",
+   "group": "M",
+   "kind": "criterion",
+   "status": "checked",
+   "deps": [
+    "me-spectral",
+    "mk-marker"
+   ],
+   "statement": "Finite-distance test: P covariant, E∣P(x,y)∣ ≤ C e^{−w∣x−y∣₁}, C ≥ 1, ∣𝔠(P)∣ ≥ 1, m ≥ R ≥ R₀(C,w) = max(1, ⌈(4/w) log(100√(24C)/(1−e^{−w/2})²)⌉): 1/(83m)² ≤ 𝒯(P) − 𝒯(Q) + 4ℒ_W + 2π²ℰ_W; if W*W = Q the bound is 𝒯(P) − 𝒯(Q) + (π²/2)ℰ_W.",
+   "source": "REPORT58 §5A, §5B, display (5.1)",
+   "referee": "REVIEW58 §2 (§5A, 5B) correct; statement A8 (reproduced)",
+   "checks": "20π(.124)² = .9661 < 1 and 3π/83 + .01 < .124 recomputed; trilinear bounds sampled on finite matrices (algebra check)"
+  },
+  {
+   "id": "mk-escape",
+   "group": "M",
+   "kind": "theorem",
+   "status": "checked",
+   "deps": [
+    "me-spectral",
+    "me-moments",
+    "mk-test"
+   ],
+   "statement": "λ > 0, I bounded interval with Σ_I of nonzero marker and the envelope of mk-test: E det(P_j on two sites) ≤ π a²/(2λ²); partition bound ℒ_R ≥ 1/(3125000 R²) − 132 (π/(2λ²)) R² Σ∣I_j∣² for R ≥ R₀; P_R(∞) ≥ D_R(I) ≥ 1/(35000 max(R,R₀)²) for all R ≥ 0, counting the continuous part in I; no localisation assumed.",
+   "source": "REPORT58 §6A, displays (6.1) to (6.3)",
+   "referee": "REVIEW58 §2 (§6A) correct; statement A9 (reproduced)",
+   "checks": "83²π²/2 = 33995.9 < 35000, 2+8+4π² < 50, 6561/50 < 132 recomputed; double integral of the rank estimate tested numerically (formula check)"
+  },
+  {
+   "id": "mk-third",
+   "group": "M",
+   "kind": "theorem",
+   "status": "checked",
+   "deps": [
+    "me-spectral",
+    "me-gap",
+    "me-moments",
+    "me-certificate",
+    "mk-marker",
+    "mk-clean",
+    "mk-test",
+    "mk-escape"
+   ],
+   "statement": "α = ±1/3, 0 < σ/J ≤ .206: P_R(∞) ≥ 3/(35000 max(R,R_*)²) for all R ≥ 0, and Σ_{R≤N}(2R+1)P_R(∞) ≥ (3 + 6 log((N+1)/R_*))/35000 for N ≥ R_*, R_* = 55000 (λ ≤ .201), 3000000 (above); a tail bound CR^{−a} needs a ≤ 2; any flux with an internal gap of half-width δ: factor 2 (and 4); infinite plane, time limit first, missing atomic mass counted as escape.",
+   "source": "REPORT58 §6B, displays (6.4), (6.5), summary item 1",
+   "referee": "REVIEW58 §2 (§6B) correct; statement A10 (main theorem, reproduced)",
+   "checks": "both onsets R₀(200008, .002) = 52228 and R₀(500008, .00005) = 2715895 recomputed; inner certificate computer-assisted (two of four programs independently recomputed)"
+  },
+  {
+   "id": "mt-moment",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-moments",
+    "mk-marker"
+   ],
+   "statement": "Every flux, λ > 0: if the site plateau has full mass and Σ_y \\|y\\|²Π_yo < ∞, every band projection of K (bounded interval or half-line) with an exponential envelope has marker 𝔠 = 0 (direct eigenvector-centre argument).",
+   "source": "REPORT58 §6C",
+   "referee": "REVIEW58 §2 (§6C) correct; statement A11",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mt-windows",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "mk-escape",
+    "mk-third"
+   ],
+   "statement": "At α = ±1/3, λ ≤ .206 (three windows), at any flux with a clean gap and λ ≤ λ_g(δ) (two windows), or for one interval as in mk-escape: with c = b_n/3125000, 𝒜_w = 141(π/2λ²)𝓑 + 2b_nM/λ, η_R = c/(4𝒜_wR⁴), L_w = 256𝒜_w/(πc²), R ≥ R_*, L ≥ L_wR⁶: smoothed mean of P_R ≥ 3c/(4R²), window mean ≥ c/(4R²); ordinary mean of m₂ ≥ (c/12)log(JT/(L_wR_*⁶)), Abel mean that over e−1; m₂ ≤ 8u².",
+   "source": "REPORT58 §7A (7.1)–(7.3)",
+   "referee": "REVIEW58 §2 (§7A) correct; statement A12",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mt-gaplaw",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral"
+   ],
+   "statement": "σ-units, every flux, λ > 0, h = 1/λ: for n ≥ max(2⁵⁶,4h,1/h), 𝓡_a(I') ≤ C_p/n + D(n)\\|I'\\| on {\\|g\\| ≥ 1/n}, C_p = 2⁶⁰(1+h²), D(n) = 4·10⁶M²n^{10¹²+1}; mixed products a.c. off zero; gap law of E(ω_xo⊗ω̄_xo) = Π_xo δ₀ + ψ_xo dg (real, even, L¹); \\|p_t(x) − Π_xo\\| ≤ ½‖ψ_xo(·+π/σt) − ψ_xo‖₁ → 0.",
+   "source": "REPORT58 §8A (8.1)–(8.3)",
+   "referee": "REVIEW58 §2 (§8A) correct; statement A13",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mt-times",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "mk-third",
+    "mk-escape",
+    "mt-windows",
+    "mt-gaplaw"
+   ],
+   "statement": "In the setting of mt-windows, m₂(t) → ∞; m₂(t) ≥ c log((N+1)/R_*) off a set of u = Jt of measure ≤ Σ_{R=R_*}^N E_R' on the whole line; in any interval of length L ≥ R_*^{2a_p}, a_p = 8(10¹²+1)+9, off measure C_e√L, m₂ ≥ c log(L^{1/(2a_p)}/R_*); at every t, m₂(t) ≥ Σ_{R=R_*}^{⌊u⌋}(2R+1)(1 − S_R(u) − 2e^{−u})_+ (finite walk sums S_R).",
+   "source": "REPORT58 §8B (8.4), (8.5)",
+   "referee": "REVIEW58 §2 (§8B) correct; statement A14",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mt-channel",
+   "group": "M",
+   "kind": "theorem",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-moments",
+    "mt-gaplaw"
+   ],
+   "statement": "Every flux, positive disorder: Φ_t(ϱ) → Ψ(ϱ) = E Σ_E P_E ϱ P_E against compact tests on trace-class inputs, at individual times and in both means; Ψ is CP, trace-nonincreasing, entanglement-breaking. Equivalent on the plane: full site mass; P_pp = 1 a.s.; Ψ trace preserving; trace-norm convergence on every input. With a defect, even weak trace-class convergence fails at \\|o⟩⟨o\\|.",
+   "source": "REPORT58 §8C, summary item 3",
+   "referee": "REVIEW58 §2 (§8C) correct; statement A15",
+   "checks": "none (analytic)"
+  },
+  {
+   "id": "mw-obstruction",
+   "group": "M",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "mk-test",
+    "mk-escape"
+   ],
+   "statement": "At flux 1/3 two auxiliary covariant operators, outside the nearest-neighbour Gaussian family, share the clean band projections (hence exponential bounds and nonzero markers) and the density of states: one pure point, simple, plateau tail between 1/(4π²(250R)²) (R ≥ max(10¹⁰,R₀)) and 10¹⁹/R²; the other the clean operator with defect one. So band data neither decide full mass nor allow an exponent below two.",
+   "source": "REPORT58 §9A",
+   "referee": "REVIEW58 §2 (§9A correct with its stated scope), A16; accepted",
+   "checks": "none (floating formula checks of the determinant modulus and of the tail of the basis only)"
+  },
+  {
+   "id": "mw-weight",
+   "group": "M",
+   "kind": "bound",
+   "status": "accepted",
+   "deps": [
+    "me-spectral",
+    "me-gap",
+    "me-moments",
+    "me-certificate",
+    "mk-escape"
+   ],
+   "statement": "Under the fractional-moment bound with constants B_loc, w' on I_loc (λ ≤ λ_g(2)): E∣ω_xy∣(I_loc) ≤ C_loc e^{−w'n/2}, D_R(I_loc) ≤ C_tail e^{−w'(R+1)/4}; remaining windows in [−b,b]: 𝒯(P_Iwin) ≤ min{M∣I_win∣/λ, 1−p_b}, P_R(∞) ≤ 1−p_b + C_tail e^{−w'(R+1)/4}; each window of ±1/3 has mean launch mass ≥ (1/3)(1−λ²/(Δ−ε)²).",
+   "source": "REPORT58 §10A",
+   "referee": "REVIEW58 §2 (§10A, 10B correct), A17; accepted",
+   "checks": "none"
+  },
+  {
+   "id": "mw-short",
+   "group": "M",
+   "kind": "bound",
+   "status": "checked",
+   "deps": [
+    "me-spectral",
+    "me-moments"
+   ],
+   "statement": "At α = ±1/3, 0 < λ ≤ .206: P₀(∞) ≥ 1 − (√((1−q')/3) + √(2q'/3))², q' = (λ/Δ)²; P_R(∞) ≥ 10⁻⁴ for 1 ≤ R ≤ 1/(375λ); √p_t({∣x₂∣>3R}) ≤ 3√P_R(∞) for R ≥ 1 and every t.",
+   "source": "REPORT58 §10B",
+   "referee": "REVIEW58 §2 (§10A, 10B correct), A18; checked",
+   "checks": "referee re-derived v₂ ≥ 6(1/36+2/289) > .45², the .11 and .08 comparisons; floating formula checks"
+  },
+  {
+   "id": "mw-drift",
+   "group": "M",
+   "kind": "obstruction",
+   "status": "accepted",
+   "deps": [
+    "mt-gaplaw",
+    "mt-times"
+   ],
+   "statement": "For a launch at a wall site of the half-plane (and on a patch symmetric about the perpendicular through the launch), p_t is even in x₁ at every time, flux and disorder, first moments finite, so the signed mean drift parallel to the wall is zero; the same for every mixture of site launches. The conjectured drift is refuted.",
+   "source": "REPORT58 §12A",
+   "referee": "REVIEW58 §2 (§12A correct), A19; accepted",
+   "checks": "referee: samplewise symmetry check on a 9×6 wall patch to 1e−15 (formula check)"
+  },
+  {
+   "id": "mw-wall",
+   "group": "M",
+   "kind": "theorem",
+   "status": "draft",
+   "deps": [
+    "me-spectral",
+    "me-gap",
+    "me-moments",
+    "me-certificate",
+    "mk-marker"
+   ],
+   "statement": "If Theorem 1.1 of Becker–Yang (arXiv:2609.25000v1) holds as stated: at α = ±1/3 in the open lower strip of the certificate the Dirichlet half-plane has a.c. spectrum of multiplicity ≥ 1 a.e. and a wall launch has positive mean continuous mass (a wall plateau defect), no size and no velocity. Draft, conditional.",
+   "source": "REPORT58 §12B",
+   "referee": "REVIEW58 §2 (§12B not acceptable as a result), §7 row 1; draft (conditional), not refereed",
+   "checks": "none; the preprint's proof is unaudited"
+  },
+  {
+   "id": "mw-packet",
+   "group": "M",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "deps": [],
+   "statement": "Conjecture (author gpt-6.3-astra): at (α,σ/J) = (1/3,1/5) on the half-plane some fixed packet ψ on the first two rows with ∣x₁∣ ≤ 16 and some s' ∈ {−1,1} satisfy s'(Tr XΦ_t^wall(∣ψ⟩⟨ψ∣) − ⟨ψ,Xψ⟩) ≥ 10⁻⁶Jt − 10³ for t ≥ 0; the author's odds 35% (inequality), 10% (proof next campaign).",
+   "source": "REPORT58 §12 (Rung 3 target)",
+   "referee": "REVIEW58 §7 row 2: conjecture, no proof, constants are proposed targets",
+   "checks": "none"
+  },
+  {
+   "id": "mw-open",
+   "group": "M",
+   "kind": "open",
+   "status": "open",
+   "deps": [
+    "mw-weight",
+    "mw-obstruction",
+    "mk-third",
+    "mk-clean",
+    "mt-windows",
+    "mt-times",
+    "mt-channel"
+   ],
+   "statement": "Open: full mass of the site plateau at α = ±1/3, λ ≤ .206; a positive lower bound on a decay exponent of P_R(∞); an exponent strictly below two; a logarithmic lower bound for m₂(t) at all large times; a disorder threshold uniform over irrational fluxes. 11B conditional reduction in a remark; 11C opinion, not recorded.",
+   "source": "REPORT58 §11 and the open items of its summary",
+   "referee": "REVIEW58 §7 rows 3 to 9, §8",
+   "checks": "none"
+  },
+  {
    "id": "x-td-numerics",
    "group": "G",
    "kind": "numerics",
@@ -7347,6 +8301,17 @@
    "checks": "referee replayed 48 side-41 fields (max discrepancy 3.3e−10), 32 continuum fields of one cell, 8 stopping sweeps"
   },
   {
+   "id": "el-numerics",
+   "group": "G",
+   "kind": "numerics",
+   "status": "numerics",
+   "deps": [],
+   "statement": "Sampled float64 diagnostic of E\\|⟨x\\|e^{-itH}\\|y⟩\\|-type correlator on four open 89×89 squares (seeds 56001–56004) at σ/J=2309/1000; table of means at distances up to 160 and residual bounds; sampled, not a result.",
+   "source": "REPORT56 §13",
+   "referee": "REVIEW56 §1 verdict row 4 properly labelled",
+   "checks": "logs match the table; script read, not rerun by the referee"
+  },
+  {
    "id": "x-ic-xxz",
    "group": "O",
    "kind": "theorem",
@@ -7665,6 +8630,17 @@
    "source": "bennett1996; houqi2011",
    "referee": "input; not refereed",
    "checks": "statements and relevant protocol and proof passages read in full text by the referee of REPORT26; proofs not verified"
+  },
+  {
+   "id": "in-tenmartini",
+   "group": "I",
+   "kind": "input",
+   "status": "input",
+   "deps": [],
+   "statement": "Avila–Jitomirskaya (2009), Main Theorem: the spectrum of the almost Mathieu operator is a Cantor set for every irrational frequency and every nonzero coupling. Used by mk-clean (iv), at coupling one, only for the existence of an internal clean gap at irrational flux.",
+   "source": "avila2009",
+   "referee": "input; not refereed",
+   "checks": "Main Theorem and introduction read in full text by the author of REPORT58; abstract fetched and compared by its referee (REVIEW58 section 2, 4B ⟨1⟩3); the proof was not read"
   }
  ],
  "cross_group": {
@@ -7673,6 +8649,7 @@
   "A->D": 19,
   "A->E": 6,
   "A->G": 11,
+  "A->M": 8,
   "A->O": 1,
   "B->A": 10,
   "B->C": 32,
@@ -7683,6 +8660,7 @@
   "B->H": 16,
   "B->K": 15,
   "B->L": 7,
+  "B->M": 16,
   "C->A": 10,
   "C->B": 9,
   "C->D": 7,
@@ -7692,31 +8670,36 @@
   "C->H": 1,
   "C->K": 3,
   "C->L": 6,
+  "C->M": 13,
   "D->A": 26,
   "D->B": 2,
   "D->C": 9,
   "D->E": 2,
-  "D->F": 9,
+  "D->F": 10,
   "D->G": 9,
   "D->H": 6,
   "D->K": 1,
   "D->L": 4,
+  "D->M": 18,
   "E->A": 1,
   "E->D": 1,
   "E->F": 22,
   "E->G": 3,
   "E->K": 45,
   "E->L": 28,
+  "E->M": 23,
   "F->A": 4,
   "F->E": 14,
   "F->K": 9,
   "F->L": 11,
+  "F->M": 26,
   "G->A": 3,
   "G->C": 1,
   "H->A": 6,
   "H->C": 1,
   "H->D": 1,
   "H->L": 5,
+  "H->M": 6,
   "I->A": 12,
   "I->B": 4,
   "I->C": 9,
@@ -7726,11 +8709,13 @@
   "I->H": 6,
   "I->K": 4,
   "I->L": 2,
+  "I->M": 2,
   "I->O": 2,
   "K->A": 4,
   "K->F": 8,
   "K->G": 8,
   "L->A": 1,
-  "L->D": 1
+  "L->D": 1,
+  "L->M": 2
  }
 }

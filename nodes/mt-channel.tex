@@ -1,0 +1,54 @@
+\nodehead{mt-channel}{The limiting channel: atomic pinching and the equivalent conditions for full mass}{accepted}{\nref{me-spectral}, \nref{me-moments}, \nref{mt-gaplaw}}
+\units{both: the statement concerns the eigenprojections of $H_\phi$ (the same projections as for $K=H_\phi/J$ and $\widetilde H=H_\phi/\sigma$) and the limit $t\to\infty$; no constant enters}
+\provenance{REPORT58 \S8C (steps $\langle1\rangle1$, $\langle1\rangle2$) and summary item 3; the statement is statement A15 of REVIEW58 \S6}{REVIEW58 \S2 (\S8B, 8C): ``8C: complete positivity, entanglement breaking, the four equivalences, and the failure of weak convergence in the defect case. All re-derived''; \S1 rows 3a, 3b: \textbf{CORRECT}; \S6, statement A15, ``Uses: A1, A3, A13''; no repair}{none (analytic)}
+\begin{statement}
+\emph{Setting.} Every flux $\phi$ and every $J,\sigma>0$ ($\lambda=\sigma/J>0$); $H=H_\phi=-JA_\phi+\sigma\diag(v)$ on $\ell^2(\Z^2)$ with the $v_x$ independent standard Gaussians; $U_t=\ee^{-\ii tH}$ and $\Phi_t(\varrho)=\E\,U_t\varrho U_t^*$ for trace-class $\varrho$; $\Sp_{\{E\}}$ is the eigenprojection of $H$ at the eigenvalue $E$, $\Sp_{\mathrm{pp}}$ the projection on the pure point subspace, and $\Pi_{xo}=\E\sum_E\abs{\Sp_{\{E\}}(x,o)}^2$. The ordinary and Abel means of $\Phi_t$ are $T^{-1}\int_0^T\Phi_t\,\dd t$ and $\int_0^\infty\ee^{-t/T}\Phi_t\,\dd t/T$. Put
+\[
+ \Psi(\varrho)=\E\sum_E\Sp_{\{E\}}\,\varrho\,\Sp_{\{E\}} .
+\]
+
+\emph{Statement.} (a) On trace-class inputs $\varrho$, the instantaneous channel $\Phi_t$ converges against compact tests (that is, $\Tr(D\,\Phi_t(\varrho))\to\Tr(D\,\Psi(\varrho))$ for every compact operator $D$ as $t\to\infty$) to $\Psi(\varrho)$, and likewise in both means (as $T\to\infty$). $\Psi$ is a completely positive, trace-nonincreasing, entanglement-breaking operation.
+
+(b) The following conditions are equivalent on the plane:
+\begin{itemize}
+\item[(i)] the site plateau has full mass, $\sum_x\Pi_{xo}=1$;
+\item[(ii)] the operator is almost surely pure point in the sense $\Sp_{\mathrm{pp}}=1$;
+\item[(iii)] $\Psi$ preserves trace;
+\item[(iv)] the convergence of (a) is in trace norm on every fixed input.
+\end{itemize}
+
+(c) If the site plateau has a mass defect, $\sum_x\Pi_{xo}<1$, then even weak convergence in the trace class fails on the site input $\varrho=\lvert o\rangle\langle o\rvert$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (a): the limit, complete positivity, trace-nonincreasing and entanglement breaking.
+\step{2}{1} The sum defining $\Psi$ converges and $\Psi$ is trace-nonincreasing.
+\pf For a positive input the defining sum converges in trace norm with trace $\Tr(\varrho\,\Sp_{\mathrm{pp}})$ samplewise. Measurability and simplicity were proved in \nref{me-moments} (section 2B of the report).
+\step{2}{2} $\Psi$ is completely positive and entanglement breaking.
+\pf A rank-one projection on the system of a positive system-reference input gives a positive product with the corresponding reference block, hence the averaged sum belongs to the closed separable cone. Complete positivity follows by the same amplified formula.
+\step{2}{3} The maps are trace-norm contractions.
+\pf The maps are trace-norm contractions, also on nonpositive inputs by testing with bounded operators (the sample pinching has dual norm at most one by orthogonal blocks).
+\step{2}{4} Convergence against compact tests, at individual times and in the means.
+\pf Thus finite matrix units and finite-rank tests suffice by approximation of inputs in trace norm and compact tests in operator norm. Use \nref{mt-gaplaw} and \nref{me-spectral} respectively for instantaneous times and windows.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle4$.
+\step{1}{2} (b) and (c).
+\step{2}{1} (i), (ii) and (iii) are equivalent.
+\pf Full site mass implies that $1-\Sp_{\mathrm{pp}}$ kills the origin almost surely and then every site, by positivity and translation. The trace formula gives the equivalence with trace preservation.
+\step{2}{2} (iii) implies (iv).
+\pf If trace is preserved in the limit, truncate a positive output to a fixed finite coordinate set containing all but a small trace of its limit. Its complementary trace is then small for large times by convergence inside. Each off-block trace norm is bounded by the geometric mean of the two diagonal traces by factoring through the positive square root. Finite-dimensional convergence, then increasing sets, proves trace norm convergence. Extend by linearity.
+\step{2}{3} (c), and hence (iv) implies (i).
+\pf In the opposite case even weak convergence in the trace class fails on the site input. Matrix units force the only possible limit to be $\Psi(\lvert o\rangle\langle o\rvert)$ while testing with the identity would give trace one.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} (1) ``Converges against compact tests'' is read as the convergence $\Tr(D\,\Phi_t(\varrho))\to\Tr(D\,\Psi(\varrho))$ for compact $D$; the report uses ``compact tests in operator norm'' and ``finite-rank tests'' in step $\langle2\rangle4$. (2) The report writes ``The convergence is in trace norm on every fixed input'' after stating the convergence of (a) at individual times and in both means; (iv) is the transcriber's wording of that sentence. The report's argument in step $\langle2\rangle2$ of $\langle1\rangle2$ uses only the convergence against compact tests (``convergence inside'') and the trace formula. (3) The failure in (c) is of the weak topology of the trace class, tested against bounded operators (the report's ``testing with the identity''); the argument of step $\langle2\rangle3$ does not distinguish individual times from means. (4) The step ``(iv) implies (i)'' is the contrapositive of (c): the report writes it as ``In the opposite case even weak convergence in the trace class fails''. (5) ``Trace-nonincreasing'' is the report's: the trace of $\Psi(\varrho)$ for $\varrho\ge0$ is $\Tr(\varrho\Sp_{\mathrm{pp}})$ samplewise, averaged.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The report says: ``These topologies concern fixed inputs, with no assertion of a channel norm rate or convergence on arbitrary infinite co-infinite site sets in the defect case.'' The statement does not assert that full mass holds; full mass and any positive lower bound on a decay exponent of $P_R(\infty)$ are recorded as open in \nref{mw-open}. The equivalences are stated on the plane (the infinite lattice); the convergence of (a) holds at every flux and every positive disorder.
+\end{remark}
+\begin{remark}
+\emph{Comparison.} For zero flux, convergence of the site populations and of the escape from a fixed finite set at individual times is the content of \nref{p-pointwise} and \nref{cu-pointwise}; \nref{mt-gaplaw} reproves it on the magnetic plane. These nodes are not used here.
+\end{remark}

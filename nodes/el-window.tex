@@ -1,0 +1,57 @@
+\nodehead{el-window}{Window rate, finite-cut plateau error and small-gap weight from the correlator bound}{accepted}{\nref{el-theorem}, \nref{f-cut}, dictionary}
+\units{$J$-units for times and gaps: $s=JT$, $v=Jt$, $\delta/J$ dimensionless; $\kappa$ is the rate of \nref{el-theorem}; for the benchmark application $\sigma=2.309\,J$}
+\provenance{REPORT56 summary item 2; \S11 Corollary 18 (displays (34), (35) and its proof steps 1 to 4)}{REVIEW56 verdict row 2 (CORRECT: ``Uses only Theorem 17 and the \texttt{accepted} node \texttt{f-cut} (d), (4); all constants recomputed and verified''), its Question 6 (the checks against \texttt{f-cut}, \texttt{p-window}, \texttt{f-target}, \texttt{h-spatial}, \texttt{z-table}) and Statement 2 of its \S4 (the final wording); REVIEW56b \S5 item 6; no repair required}{referee: all constants recomputed (the dyadic sum $\sum_{j\ge0}(j+1)^22^{-j}=12$, $2^{3/2}\ee^{-2}\approx0.3828<1/2$, $\max_{s\ge1}b(s)^2/\sqrt s=16\sqrt2\,\ee^{-3/2}\approx5.049<16$); nothing sampled; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} Take the hypotheses of \nref{el-theorem} (b): $H=-JA+\sigma\diag(v)$, $2\le\sigma/J\le3$, on $\Z^2$ or on a finite open rectangle (the \emph{ambient volume}) containing the launch site $o$, and $\kappa>0$ the rate of (2) there. Put
+\[
+ D_{\mathrm{win}}=(3+4/\kappa)^2,\quad W_m=256\,m^{3/4}D_{\mathrm{win}},\quad
+ b(s)=1+\log(2s),\quad D_{\mathrm{gap}}=2+4W_1 .
+\]
+Let $B$ be a set of $m\ge1$ sites of the ambient volume and $\mathsf Q$ the projection $\one_B$ on it or its complement $1-\one_B$. The ordinary window average is $\bar p_T(\mathsf Q)=T^{-1}\int_0^T\E\langle \ee^{-\ii tH}o,\mathsf Q\,\ee^{-\ii tH}o\rangle\,dt$, and the \emph{plateau} $\Pi(\mathsf Q)$ is its limit as $T\to\infty$ (step $\langle1\rangle2$), in the same ambient volume.
+
+(a) (\emph{Window rate.}) For $JT\ge1$,
+\[
+ \abs{\bar p_T(\mathsf Q)-\Pi(\mathsf Q)}\le W_m\,b(JT)^2/(JT).
+\]
+
+(b) (\emph{Finite-cut plateau error.}) Restrict the ambient volume to its intersection with the square $\{x:\abs{x-o}_\infty\le l\}$ (with $\mathsf Q$ compressed to it). For every integer $l\ge0$ the two plateaux differ by at most
+\[
+ 32\,m^{3/8}(l+1)^{3/2}\ee^{-\kappa l/2}.\tag{1}
+\]
+More generally, if a correlator bound $\E\norm{\mu_{xy}}_{\mathrm{TV}}\le C'\ee^{-\nu\abs{x-y}_1}$ with $C'\ge1$, $\nu>0$ is used instead of \nref{el-theorem}, the same comparison gives (1) with $\nu$ in place of $\kappa$ and an extra factor $\sqrt{C'/2}$, that is $32\sqrt{C'/2}\,m^{3/8}(l+1)^{3/2}\ee^{-\nu l/2}$.
+
+(c) (\emph{Small-gap weight.}) In every finite box (finite open rectangle containing $o$), with eigenvalues $E_i$ and real normalised eigenvectors $u_i$, for all $0<\delta\le J$,
+\[
+ \E\sum_{0<\abs{E_i-E_j}\le\delta}\abs{u_i(o)\,u_j(o)\,\langle u_i,\mathsf Q\,u_j\rangle}
+ \ \le\ m\,D_{\mathrm{gap}}\,(\delta/J)\,b(J/\delta)^2\ \le\ 16\,m\,D_{\mathrm{gap}}\sqrt{\delta/J}.\tag{2}
+\]
+In particular, at $\sigma=2.309\,J$ and $B=\{x:\abs{x-o}_\infty\le10\}$ ($m=441$), the estimate (2) holds for every box containing $B$, which is the estimate (1) of \nref{f-target} (the same sum, with $\alpha=1/2$ and the volume-independent constant $C_B=16\cdot441\cdot(2+4W_1)$).
+\end{statement}
+\begin{proof}
+\step{1}{1} Cutting at margin $l$ costs at most $2Jt(8l+4)\ee^{-\kappa l}$ in expected norm at time $t\ge0$.
+\pf On cutting at $l$, Duhamel's formula with the cut evolution on the launch side bounds the expected norm difference at time $t\ge0$ by $2Jt(8l+4)\ee^{-\kappa l}$. Indeed each of the at most $8l+4$ outward bonds carries a cut amplitude at Manhattan distance at least $l$, and the other evolution is unitary. The cut is a rectangle and the estimate follows by Theorem 17 (\nref{el-theorem}) and the triangle inequality. The identity also holds on the plane by differentiating the product on the common domain, since the cut perturbation is bounded. An observation probability differs by at most twice the norm error for unit vectors by subtracting quadratic forms.
+\step{1}{2} The window bound (a) holds, and the cut plateaux converge as $l\to\infty$ with an explicit error.
+\pf Write $s=JT\ge1$, $l=\lceil2\log(2s)/\kappa\rceil$, so $(2l+1)^2\le D_\mathrm{win}b(s)^2$. For the windows $s,2s$ in these time units the cut comparison costs at most $2(8l+4)/s$ each. The two cut-window errors from the same cut plateau cost at most $2(2l+1)^2m^{3/4}/s$ together by \nref{f-cut} (d), display (4), since $M/w\le1$. An empty compressed observation has zero error. Thus the difference of the ambient windows is bounded by $18D_\mathrm{win}m^{3/4} b(s)^2/s$, using $8l+4=4(2l+1)$. Telescope at $2^js$ and use $\sum_{j\ge0}2^{-j}(j+1)^2=12$ by differentiating the geometric series and $b(2^js)\le(j+1)b(s)$. The window limit equals the plateau by bounded convergence on each product of finite spectral measures, and conservation handles complements. This proves the window bound. Using it in both volumes with $s=\ee^{\kappa l/2}$ and step $\langle1\rangle1$ proves convergence of the cut plateaux as $l\to\infty$, with error at most $[2W_m b(\ee^{\kappa l/2})^2+4(8l+4)]\ee^{-\kappa l/2}$.
+\step{1}{3} The plateau comparison (1) holds.
+\pf To sharpen the prefactor, first compare cuts with margins $l$ and $2l+1$. Step $\langle1\rangle1$, averaged in time, bounds their window difference by $2s(8l+4)\ee^{-\kappa l}$. Their two finite-window errors sum to at most
+\[
+ [(2l+1)^2+(4l+3)^2]\,m^{3/4}(M/w)/s\le4(l+1)^2m^{3/4}/s
+\]
+by \nref{f-cut} (d), display (4) and $M/w\le1/5$. Set $s=\tfrac12 m^{3/8}\sqrt{l+1}\,\ee^{\kappa l/2}$. The two bounds add to at most $16m^{3/8}(l+1)^{3/2}\ee^{-\kappa l/2}$. Replacing $l$ successively by $2l+1$ multiplies this last bound by $2^{3/2}\ee^{-\kappa(l+1)/2}<1/2$ if $\kappa(l+1)\ge4$. Sum and use the convergence just proved. For smaller $\kappa(l+1)$ the right side of (1) exceeds one. This proves (1). More generally if a correlator bound $C'\ee^{-\nu |x-y|_1}$ with $C'\ge1,\nu>0$ is used instead, the same comparison gives (1) with $\nu$ and an extra factor $\sqrt{C'/2}$. Indeed multiply the first window comparison by $C'/2$ with the changed exponent and divide the chosen $s$ by $\sqrt{C'/2}$. For convergence take $s=\ee^{\nu l/2}$ with the existing window bound. The finite-patch estimate holds for every positive window.
+\step{1}{4} The small-gap bound (2) holds.
+\pf On a finite box the return averaged with triangular density $2(1-v/s)/s$ for $0\le v=Jt\le s$ is the sum of the return pair weights $|u_i(x)u_j(x)|^2$ multiplied by $\operatorname{sinc}^2((E_i-E_j)s/(2J))$, by integration. This is nonnegative term by term and at least half the weight for $0<|E_i-E_j|\le J/s$, since $\sin z/z\ge1-z^2/6$ for $|z|\le1/2$. The excess over the return plateau is at most $s^{-2}+2 W_1 b(s)^2/s$ by integrating ordinary window errors against $2v/s^2$ and using the trivial bound for $v\le1$. Thus the selected ordered return weight is bounded by $D_\mathrm{gap} b(s)^2/s$. For each observation site use Cauchy--Schwarz over disorder and selected pairs on the two return weights, one at the launch and one at that site. Sum over the $m$ sites, and put $s=J/\delta$. Finally $b(s)^2/\sqrt{s}\le16$ by maximising in $\log s$. This proves (2).
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ prove (a), step $\langle1\rangle3$ proves (b), step $\langle1\rangle4$ proves (c); the last sentence of (c) is (2) with $m=441$.
+\end{proof}
+\begin{remark}
+\emph{Numbering.} Steps $\langle1\rangle1$ to $\langle1\rangle4$ are steps 1 to 4 of the report's proof of Corollary 18; displays (1) and (2) are the report's (34) and (35). The final wording of (a) to (c) is Statement 2 of REVIEW56 \S4; the report writes the projection as ``the projection on any $m\ge1$ sites, or its complement'' and uses $Q$ for it in the referee's wording, here $\mathsf Q$ (the letter $Q$ without index is not reserved, but $Q_d$ is).
+\end{remark}
+\begin{remark}
+\emph{Scope.} Part (c) proves the target (1) of \nref{f-target} (an \texttt{open} node of the record, not used here) at $\sigma=2.309\,J$ with $\alpha=1/2$ and $C_B=16\cdot441\cdot(2+4W_1)$: the referee writes that ``Equation (35) of Corollary 18 proves this inequality (for all finite open rectangles containing $o$, all $2\le\sigma/J\le3$, and $0<\delta\le J$)''. The report's proof of (2) in step $\langle1\rangle4$ is written for the $m$ observation sites; the referee's Statement 2 words (c) for $\mathsf Q$ either $\one_B$ or $1-\one_B$, and the node follows the referee. The report states that Theorem 17 does not rely on this corollary. The constant $W_m$ and the bounds are effective but, through $\kappa$ of \nref{el-theorem}, astronomically large (\nref{el-obstructions}).
+\end{remark}
+\begin{remark}
+\emph{Comparison.} The report says that the corollary uses the fixed-patch estimate \nref{f-cut} (d), display (4), and the dyadic and triangular window argument of \nref{p-window} adapted to the present setting; \nref{p-window} is proved there for $\sigma/J\ge11.85$ and is not an input of the present node, the argument being written out in the proof above (REVIEW56 Question 6). The report's ``Additional check on the spatial interpretation'' (the shell bound and the pure point spectrum, compared with \nref{h-spatial} (c) and with \nref{z-table}) follows from Theorem 17 alone and is stated and proved in \nref{el-theorem} (c), because the row of the node map that lists it with this node would make the two nodes depend on each other.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 recomputed the constants of the corollary against \texttt{nodes/f-cut.tex} ($M/w=1/(w\sqrt{2\pi})<0.1995<1/5$ for $w\ge2$, as used in steps $\langle1\rangle2$ and $\langle1\rangle3$): $2l+1\le3+(4/\kappa)\log(2s)\le\sqrt{D_{\mathrm{win}}}\,b(s)$; the cut comparison for the windows $s$ and $2s$ at most $2(8l+4)/s$ each; the two \nref{f-cut} errors at most $2(2l+1)^2m^{3/4}/s$; the combination $18D_{\mathrm{win}}m^{3/4}b(s)^2/s$; the dyadic sum $\sum_{j\ge0}(j+1)^22^{-j}=12$ giving $216\,m^{3/4}D_{\mathrm{win}}b(s)^2/s\le W_mb(s)^2/s$; $[(2l+1)^2+(4l+3)^2](M/w)\le4(l+1)^2$ for all $l\ge0$; the ratio $2^{3/2}\ee^{-2}\approx0.3828<1/2$ for $\kappa(l+1)\ge4$, and the right side of (1) at least $32\ee^{-2}\approx4.33>1$ for $\kappa(l+1)<4$; $\max_{s\ge1}b(s)^2/\sqrt s=16\sqrt2\,\ee^{-3/2}\approx5.049<16$. These are checks of constants by exact or high-precision arithmetic, not of the inequalities (a) to (c) themselves.
+\end{remark}

@@ -1,0 +1,90 @@
+\nodehead{oc-interface}{Fixed interface and weighted regularity estimate on a tile}{checked}{\nref{oc-ports}}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J$); the statement is for a fixed complex symmetric passive matrix and the auxiliary law of $q$ on $B$}
+\provenance{REPORT56 section 2 (lines 107 to 173): Lemma 3 with displays (3) and (4)}{REVIEW56 section 1, component row Lemma 3 (CORRECT; all three regimes (steps $\langle1\rangle3$ to $\langle1\rangle5$) and the triple parametrisation checked; exact symbolic check of the block elimination, the Schur complement and the derivative $\partial_se_r$); section 2 question 7; no repair required (REVIEW56 section 4)}{exact symbolic checks by the referee's program \texttt{verify\_identities.py}; no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Setting (section 2 of the report).} Tile the physical rectangle with disjoint $64\times64$ squares from a fixed grid, retaining only whole tiles. If the shorter side is less than 128 use instead successive whole length-64 intervals along the long axis, spanning the entire short side. For the square grid use any fixed origin, including when a boundary cuts a tile. In the narrow case align one interval endpoint with the end of the rectangle. Use the site at offset 32 in length 64 and a middle row transversally for a narrow tile.
+
+In a square tile take $V=[-20,20]^2$ about the center with the four corner sites omitted, and in a narrow tile take $[-20,20]$ times all rows. Write $B$ for the adjacent \emph{physical} exterior sites of $V$, $Z$ for the sites of $V$ touching $B$, and $Z^+$ for $Z$ and its neighbors inside $V$. Let $M_b:\R^B\to\R^V$ be the adjacency across the cut and $P$ the orthogonal projection onto its row space. In a narrow tile $P=I$ and $M_b$ maps the two end columns isometrically onto $Z$. In the square case each corner has the block
+$\left(\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right)$
+using the two outward neighbors of the adjacent side ends and the omitted corner. The remaining rows on $Z$ have a single private neighbor. Thus on $P$ the singular values are in $[1,2]$. In each triple put
+\[
+ n=(-1,-1,1)/\sqrt3,\quad b_1=(1,-1,0)/\sqrt2,\quad b_2=(1,1,2)/\sqrt6.
+\]
+Only $n$ is omitted. All physical counts $ |V|+|B| $ are less than 6000, $\operatorname{rank}P<300$.
+
+On $B$ use the following auxiliary distribution of $q$. Single coordinates are independent uniform on $[0,1]$. On each triple use
+$sI+\theta_1\operatorname{diag}(b_1/n)+\theta_2\operatorname{diag}(b_2/n)$
+as diagonal, with coordinatewise division and independent $s,\theta_1,\theta_2$ uniform on $[0,1]$, independent between triples and from the singles. Set $\theta=(\theta_1,\theta_2)$. The Jacobian has modulus $3\sqrt3$ since multiplication by $\operatorname{diag} n$ gives the orthonormal columns $n,b_1,b_2$.
+
+\textbf{Lemma 3.} Let $D$ be an arbitrary fixed complex symmetric passive matrix on $B$ plus the random real diagonal just specified. Let $k$ be any fixed complex vector there. Put
+\[
+ W_b=\|P(D-\ii P)^{-1}k\|^2,\qquad K_b=10^{100000}.
+\]
+Then
+\[
+ \E_B[W_b\,\one_{\{\|PD^{-1}P\|\le K_b\}}]\ \ge\ \tfrac12\E_B W_b .    \tag{3}
+\]
+The same bound thus applies in the presence of arbitrary fixed nonnegative diagonal absorptions. The weight is integrable by the averaging convention, since it is at most $\|k\|^2\operatorname{tr}\operatorname{Im}(D-\ii P)^{-1}$, and each triple or singleton has an independent common shift. Inverses here exist almost everywhere by the diagonal polynomial argument. On the omitted subspace the four common shifts play the same role.
+\end{statement}
+\begin{proof}
+\step{1}{1} Put $\eta=K_b^{-1}$, $G_\eta=(D-\ii \eta P)^{-1}$.
+\pf If $\|PG_\eta P\|<1/(2\eta)$, inverse difference and a Neumann series give the desired bound on $PD^{-1}P$. Otherwise
+$\eta\operatorname{tr}P\operatorname{Im}G_\eta\ge\eta^2\|PG_\eta P\|_2^2\ge1/4$.
+Test the basis of singles and plane vectors $b_j$ for
+\[
+ {\mathcal{B}}_b=\{\eta\operatorname{Im}b^{\mathsf t}G_\eta b\ge10^{-4}\}.
+\]
+Their union covers the exception. Each conditional unweighted probability is at most $10^6\eta$ upon averaging its common shift, by the averaging convention. A bounded change $P\Delta P$ between two matrices with absorption at least $P$ changes their squared projected response to $k$ by a factor at most $(1+\|\Delta\|)^2$ in either direction, by inverse difference and Lemma 1 (\nref{oc-ports}). Hence on single coordinates the weighted exceptional fraction is at most $4\cdot10^6\eta$.
+\step{1}{2} Freeze everything outside one triple.
+\pf In $D-\ii P$ freeze only the real \emph{variation} of its plane-plane block at zero. This costs a factor at most 100 either way in the weight. Delete $n$ in this modified matrix and denote the remaining inverse by $G_a$, independent of the three variables. It exists almost surely in the other variables since any kernel lies on the other omitted directions by absorption, with independent common shifts there. The column to $n$ is $p=p_0+\theta_1b_1+\theta_2b_2$. The scalar Schur denominator is $s-e(\theta)$, $e=e_0+p^{\mathsf t}G_a p$. For $k_a$ the remaining vector, put
+\[
+ a=PG_a k_a,\quad u=PG_a p,\quad \beta=p^{\mathsf t}G_a k_a-k_n,\quad
+ W=\frac{\|N\|^2}{|s-e|^2},\qquad N=a(s-e)+u\beta .
+\]
+This is the modified weight by block elimination. The Schur extension of $n$ gives $\operatorname{Im}e\ge\|u\|^2$. The derivatives in $\theta_j$ of $u,\beta,e$ are bounded by $1,\|a\|,2\|u\|$ using $PG_aP$ contractive. Write $U_b=\max_\theta\|u\|$.
+\step{1}{3} We use the elementary polynomial estimate
+$\max_{[0,1]^j}\|N\|^2\le 9^j\int\|N\|^2$
+for degree at most two in each variable.
+\pf Expand in tensor products of $1,\sqrt3(2x-1),\sqrt5(6x^2-6x+1)$, orthonormal by direct integration, and use Cauchy--Schwarz. This applies also on rescaled intervals with probability measure. If $|s-e|\ge1$ throughout, its largest and smallest moduli differ by at most $1+4U_b$, and the smallest is at least $\max(1,(U_b-2)_+^2)$. The ratio is at most 30. The polynomial estimate and the unweighted exceptional probability therefore bound $\E[W\one_{{\mathcal{B}}_b}]$ by $10^{13}\eta\E W$.
+\step{1}{4} Suppose some modulus is below one and $U_b\ge\eta^{1/100}$.
+\pf Then $U_b\le3,\ \max |s-e|\le 20$. Put $N_*=\max\|N\|$. We have $\E W\ge10^{-6}N_*^2$, $\|a\|\le2N_*$ by differencing in $s$, and $\max|\beta|\le100N_*/U_b$ by evaluating $u\beta$ at a maximiser of $\|u\|$ and using the derivative bound on $\beta$. Put $\varsigma=\eta^{1/8}$. The set $\|u\|\le \varsigma$ has area at most $10 \varsigma/U_b$. If this set is nonempty, take a real linear functional of norm one attaining $U_b$ on the vector at a maximiser of $\|u\|$ over the entire square. The change between a small value and that maximum forces a slope at least $U_b/4$ in one coordinate. Slice in that coordinate. For every $\theta$, integrating in $s$ gives
+\[
+ \int W\,ds\le 2\|a\|^2+2\pi|\beta|^2
+\]
+since $\|u\|^2\le\operatorname{Im}e$. Off that small set, $W\le N_*^2/\varsigma^4$. Using the unweighted exceptional probability there gives the bound
+$10^{15}(\varsigma/U_b^3+\eta/\varsigma^4)\E W$
+for the weighted exception.
+\step{1}{5} Suppose $U_b<\eta^{1/100}$.
+\pf For the tested $b=b_j$, $\|PG_a b\|\le 2U_b$ by the unit variation in $\theta_j$. Write $G_r$ for the inverse with $n$ deleted in the actual $D-\ii \eta P$, $u_r=PG_rp$, $s-e_r$ its Schur denominator. The difference of the two remaining matrices is supported on $P$, of norm at most 10. Consequently
+\[
+ \eta |b^{\mathsf t}G_rb|\le22U_b,\qquad
+ |b^{\mathsf t}u_r|\le\|u\|+20U_b\|u_r\|.
+\]
+For the first inequality use inverse difference with $PG_a b$ on the left and $\|PG_r P\|\le1/\eta$ on the right, and for the second apply the same identity to $p$. On the test exception this forces
+\[
+ \begin{gathered}
+ \eta |b^{\mathsf t}u_r|^2/|s-e_r|\ge 10^{-5},\quad
+ \eta\|u_r\|^2\le |s-e_r|,\\
+ \|u_r\|\le 1000\|u\|,\quad |s-e_r|\le 10^{11}\eta\|u\|^2 .
+ \end{gathered}\tag{4}
+\]
+For the first inequality use $b^{\mathsf t}G_\eta b=b^{\mathsf t}G_rb+(b^{\mathsf t}u_r)^2/(s-e_r)$ and subtract $22U_b$ from the test threshold. The second inequality is absorption on the Schur extension, the third follows by absorbing $20\sqrt{10^5}U_b$, and the fourth then follows from the first. Since $s$ changes $G_r^{-1}$ only on the tested plane, $|\partial_s e_r|\le\|u_r\|^2<1/2$ on the exception. There are fewer than 100 interval components of the test on each generic $s$-slice, including splitting at poles. Only three rows carry $s$ in the full matrix, so determinants and cofactors have degree at most three, and clearing the squared denominator gives degree at most six. Deleted inverses have no more poles than their degrees. Identically zero test polynomials give the full slice away from poles. By (4) and the derivative lower bound for $\operatorname{Re}(s-e_r)$ the exceptional length is at most $10^{14}\eta\|u(\theta)\|^2$. When $u=0$ the exception is empty off poles. Otherwise on an interval of length $\|u\|^2$ in the slice containing a maximiser of $W$, $|s-e|$ is at most twice its value at that maximiser since $\operatorname{Im}e\ge\|u\|^2$. Step 3 gives $\max_s W\le36\int W\,ds/\|u\|^2$. This proves the needed fractional bound $10^{16}\eta$ even for arbitrarily small nonzero coupling.
+\step{1}{6} Multiply the triple bounds by $10^4$ to undo both comparisons.
+\pf Since $\eta=10^{-100000}$, the sum of all 300 upper bounds is less than $1/2$, proving (3).
+\qedstep{1}
+\pf Step $\langle1\rangle6$ combines the triple bounds of steps $\langle1\rangle1$ to $\langle1\rangle5$ and proves (3).
+\end{proof}
+\begin{remark}
+\emph{Scope.} (i) The tile, the sets $V,B,Z,Z^+$, the matrix $M_b$ and the auxiliary law of $q$ on $B$ are those of the report's section 2 for the planar lattice; the absolute constants ($64\times64$ tiles, $\abs V+\abs B<6000$, $\operatorname{rank}P<300$, $K_b=10^{100000}$) are the report's. (ii) $D$ is an arbitrary fixed complex symmetric passive matrix on $B$ plus the random real diagonal, and $k$ an arbitrary fixed complex vector; (3) is an inequality between expectations over the auxiliary law of $q$ on $B$ only. (iii) The referee's answer to question 1 (REVIEW56 section 2, lines 50 to 51) says that sections 2 and 3 of the report adapt to a fixed-size $64^3$ tile in $\Z^3$; this node states only the planar case. (iv) REVIEW56b (round 2) found that the failure of the proof for the magnetic Hamiltonian $H_\phi$, $\phi\notin\pi\Z$, begins at step $\langle1\rangle3$ of \nref{oc-ports} (a) and lists Lemma 3 among the parts that survive for $H_\phi$ after explicit modifications (lines 14 to 28); this node states nothing for $H_\phi$.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 section 2 question 7 (lines 192 to 211): exact \texttt{sympy} verification (referee's program \texttt{review56\_gemini\_scratch/verify\_identities.py}, run with \texttt{nice -n 10 python3 -B <path>}, no sampling) of the triple singular values $\{1,\sqrt3\}$, the Jacobian $3\sqrt3$, the matrix of the triple quadratic form in the basis $(b_1,b_2,n)$, the block elimination formula of step $\langle1\rangle2$, the Schur identity $b^{\mathsf t}G_\eta b=b^{\mathsf t}G_rb+(b^{\mathsf t}u_r)^2/(s-e_r)$ of step $\langle1\rangle5$, and $\partial_se_r=-(P_{\mathrm{plane}}G_rp)^{\mathsf t}(P_{\mathrm{plane}}G_rp)$ identically; the Legendre constant $9$ of step $\langle1\rangle3$ ($\max\norm N^2\le9^j\int\norm N^2$). The referee's component row (REVIEW56 line 30) states that all three regimes (steps $\langle1\rangle3$ to $\langle1\rangle5$) were checked. Identities were checked exactly; the inequalities of steps $\langle1\rangle3$ to $\langle1\rangle5$ were checked by reading, not by computation.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} The report (section 14) says that (3) ``is a fixed-dimensional, constant-absorption version of its weighted interface argument'', where ``its'' is the OpenAI manuscript of September 23, 2026 (unrefereed; read by the author directly in the sections named in the report, used as an unverified source of ideas, not as an input; REVIEW56 line 221 finds the attribution accurate).
+\end{remark}
+\begin{remark}
+\emph{Notation.} The report's $b_*=\eta^{1/8}$ in step $\langle1\rangle4$ is written $\varsigma$, because $b_*$ is the reserved base $\base=4Mh\ell$; $\varsigma$ is local to step $\langle1\rangle4$. The report's $P$ (the orthogonal projection onto the row space of $M_b$), $K_b$, $W_b$, $U_b$, $N$, $a$, $u$, $e$, $s$, $\theta$ are local; $P$ is not the escape probability $P_R$ and $e$ in $e=e_0+p^{\mathsf t}G_ap$ is a scalar (not the Euler number, written $\ee$). $\Delta$ in ``$P\Delta P$'' is a matrix. $B$ is the set of adjacent physical exterior sites, not the square $B_R$; $M_b$ is a matrix, not the reserved $M=\norm\rho_\infty$. See \texttt{consolidation/rename/oc.md}.
+\end{remark}

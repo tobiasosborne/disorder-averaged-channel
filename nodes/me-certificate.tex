@@ -1,0 +1,202 @@
+\nodehead{me-certificate}{Fractional-moment certificate at the lower cut for flux one third}{accepted}{\nref{me-spectral}, \nref{me-gap}}
+\units{$J$-units: $K=H_\phi/J=K_0+\lambda V$, $\lambda=\sigma/J$, energies and the strip half-width $\epsilon$ in units of $J$}
+\provenance{REPORT58 \S3A, \S3B, \S3C (statements, displays (3.1) to (3.5), the tables of 3A and 3C, the tail list of 3B), computer-assisted}{REVIEW58 \S2 (\S3A--\S3C): ``correct, computer-assisted''; \S0 limit 2; \S4; \S6 statement A4 (final wording), ``Uses: A1, A2 (its steps 1--3)''}{integer and rational programs \texttt{finer.py}, \texttt{branch.py}, \texttt{overflow.py}, \texttt{constants.py}, rerun with \texttt{bash theory/large\_t/scratch58/run.sh}; see the remark \emph{Check} for what the referee recomputed independently and what rests on the author's programs}
+\begin{statement}
+\emph{Setting.} Let $\alpha=\pm1/3$, $\phi=2\pi\alpha$, $K_0=K_{\phi,0}=-A_\phi$, $K=K_\phi=K_0+\lambda V$ with $V=\diag(v)$, $v_x$ independent standard Gaussians, $\lambda=\sigma/J\ge0$ (the index $\phi$ is dropped on $K$ in this node), $G=(K-z)^{-1}$, $M=(2\pi)^{-1/2}$, $s=2/3$. Put
+\[
+ \gamma=-(1+\sqrt3)/2\ \text{ or }\ \gamma=+(1+\sqrt3)/2,\qquad \Delta=(3-\sqrt3)/2 .
+\]
+\textbf{(a) Clean data.} With $p(E)=E^3-6E$ the spectrum of $K_0$ is $\{E:\abs{p(E)}\le4\}$, the union of the three bands
+\[
+ [-1-\sqrt3,-2],\quad [1-\sqrt3,\sqrt3-1],\quad [2,1+\sqrt3],
+\]
+and $\Delta$ is the distance of $\gamma$ to the spectrum of $K_0$.
+
+\textbf{(b) The certificate.} For each row of the table below, every real $\lambda$ with $0\le\lambda\le\lambda_*$, every $z\in\C$ with $\im z\ne0$ and $\abs{\re z-\gamma}\le\epsilon$, and every $y\in\Z^2$,
+\[
+ \sum_x\ee^{w\abs{x-y}_1}\,\E\abs{G_{xy}(z)}^{s}\le B .
+\]
+\begin{center}\begin{tabular}{ccccccc}
+$\lambda_*$ & $\epsilon$ & $w$ & $B$ & $k$ & $K_{\rm av}$ upper\\\hline
+$.201$ & $.003$ & $.002$ & $100000$ & $.012$ & $8700$\\
+$.206$ & $.00005$ & $.00005$ & $250000$ & $.010$ & $9300$
+\end{tabular}\end{center}
+Here $k$ is the parameter of the weight in the proof and $K_{\rm av}$ is the number defined in display (6) below; it bounds a column average under the relevant probability tilts at $\abs{\im z}\le.04$.
+
+\textbf{(c) Certified ingredients.} (i) Under every one-site law with density proportional to $\ee^{-v^2/2}\abs{c_1v+c_2}^s/\abs{v-z'}^s$, $c_1,c_2,z'\in\C$ with $c_1v+c_2$ not identically zero, the probabilities of $\abs v>j/8$, $j=4,\dots,23$, are at most, in percent in increasing order of the cut,
+\[
+ 93,89,85,80,76,71,66,61,55,50,45,39,34,29,25,21,17,14,11,8, \tag{1}
+\]
+and $\E\min(v^2,24)\le3$. (ii) For $\Gamma_0=23/8$, every $z'\in\C$, $f(v)=\abs{v-z'}^{-s}$ and every $\Gamma'\ge\Gamma_0$, the right hand side of \nref{me-gap} (3) may be replaced by $M\ee^{-(\Gamma')^2/2}\,2.49\,\Gamma_0^{s-1}$ (the single-site overflow coefficient is $<2.49$). (iii) The four-direction sum of step $\langle1\rangle4$ of the proof is $<.02614$. (iv) $K_{\rm av}<8700$ and $<9300$ for the two rows, and the absorption coefficients of step $\langle1\rangle12$ are $<.90$ and $<.96$ respectively.
+
+\textbf{(d) The other sign.} The same bounds hold at $-\gamma$.
+\end{statement}
+\begin{proof}
+\step{1}{1} [3A.1] \textbf{Two uses of the same polynomial.} The clean spectrum, the distance $\Delta$ and the norms $\mathsf D_0=2.733$, $N_0=.76$ hold, and (2) holds.
+\pf Write $x_1=3m+r$ with $r=0,1,2$ and Fourier phases $\ee^{-\ii(k_1m+k_2x_2)}$. The fibre is $-S-S^*-\diag_r(2\cos(k_2-\phi r))$, $S$ the forward cyclic shift with $\ee^{-\ii k_1}$ on wrap. In $\det(E-K_0)$ the diagonal product is $E^3-3E+2\cos(3k_2)$, the three transpositions give $-3E$, and the two cycles $2\cos k_1$. Thus for $p(E)=E^3-6E$ the spectrum is $\abs{p(E)}\le4$. The three bands are $[-1-\sqrt3,-2]$, $[1-\sqrt3,\sqrt3-1]$, $[2,1+\sqrt3]$. The distance at $\gamma$ is $\Delta$, and $\mathsf D_0=2.733$ suffices. For $b_0=-\gamma$, $L_0=6b_0-b_0^3>5.647$, $S_0=2\cos k_1+2\cos(3k_2)$, the square of the clean inverse column norm at the cut is
+\[
+ \frac13\int\left(\frac{6b_0}{L_0+S_0}
+       +\frac{(3b_0^2-6)^2}{(L_0+S_0)^2}\right)\dd{\rm Haar}<.76^2 .
+\]
+Indeed magnetic translations give the same diagonal everywhere, so use a third of the matrix trace and differentiate the logarithm of the determinant twice with a minus sign. In powers of $S_0/L_0$ odd moments vanish and moment $2n$ is $\binom{2n}{n}^2$ by taking the constant term (sum over the horizontal step count and apply the binomial identity). The checks use terms through $n=20$ and bound subsequent moments by $4^{2n}$. Thus $N_0=.76$.
+
+For a separate clean Fermi projection bound, enclose the lower band by the rectangle with vertical sides $-4,\gamma$ and heights $\pm1$. Its distance to the spectrum is at least $\Delta$. The folded weight of \nref{me-gap} step $\langle1\rangle2$ with $k=.1$ changes the hopping by at most $2.733(\ee^{.1}-1)<.29$, so the weighted resolvent norm on the contour is below three. The contour length is below ten. Integrating gives $\abs{\Sp_\gamma(K_0)(x,y)}\le5\ee^{-.1\abs{x-y}_1}$. For the comparison along the full random coupling path we use \nref{me-moments} (2) with the uniform row of 3C (the table of the statement).
+
+By the fibre identity $p(K_0)=-\sum_{j=1}^2(\mathsf T_{3e_j}+\mathsf T_{-3e_j})$ for ordinary translations. Further,
+\[
+ 4-p(E)=(1+\sqrt3-E)((E-\gamma)^2-\Delta^2).
+\]
+Since $1+\sqrt3-E\le2+2\sqrt3<1/.182$ on the spectrum,
+\[
+ \norm{(K_0-\gamma)f}^2
+ \ge \Delta^2\norm f^2+.182\sum_{\{x,y\}}\abs{f_x+f_y}^2, \tag{2}
+\]
+where from now through step $\langle1\rangle4$ the bonds are steps $\pm3e_j$, counted once. This extra positive form is important at the quoted disorder.
+\step{1}{2} [3A.2] \textbf{Choice of the bounded diagonal.} Write $r_*=\lambda_*/.2$, $b=.575$, $a=.149$, $\Gamma_0=23/8=b/.2$. Call a site high if $\abs{v_x}>\Gamma_0$ and low otherwise. At each low site put $\nu_x=b^2-(.2v_x)^2$, at high sites put $\nu_x=0$. Let $m_x$ count the high neighbours of $x$. Define
+\[
+ L_m(\nu)=\frac{a\nu}{ma+\nu},\quad
+ \mathsf U_x=\nu_x+\sum_{y\sim x:\ y\ {\rm low},\,m_y=0}L_4(\nu_y)
+ \quad(x\ {\rm low},\ m_x\ge1).
+\]
+At a high site $z_0$ put
+\[
+ \varrho_{z_0}=\sum_{x\sim z_0:\ x\ {\rm low}}L_{m_x}(\mathsf U_x).
+\]
+Set $V_c=\lambda v$ at low sites. At high sites clip it with the original sign at $r_*\sqrt{b^2+\varrho_{z_0}}$. For the threshold at $z_0$ decide all counts \textbf{as if that site were high}, independently of $v_{z_0}$. It follows that $\abs{D_{z_0}}=(\lambda\abs{v_{z_0}}-r_*\sqrt{b^2+\varrho_{z_0}})_+$ everywhere, including at a low site.
+\pf Here $D_x=\lambda v_x-V_c(x)$ as in \nref{me-gap} step $\langle1\rangle3$. The step has the following sub-step.
+\step{2}{1} This diagonal satisfies the hypothesis of \nref{me-gap} (4) with $q_0=r_*b/\Delta$, and the two $K_c$ bounds of the table of 3A (remark \emph{Superseded rows}) follow.
+\pf Indeed $.182(b/\Delta)^2>a$. Divide the squared inequality (2) by $r_*^2$. There is at least $\nu_y\abs{f_y}^2$ unused at a low site out of $b^2\abs{f_y}^2$. For sites with $m_y=0$ distribute it in fourths to adjacent low sites $x$ with $m_x\ge1$ using
+\[
+ a\abs{f_y+f_x}^2+(\nu_y/4)\abs{f_y}^2\ge L_4(\nu_y)\abs{f_x}^2
+\]
+by completing a square. Thus those sites $x$ have at least $\mathsf U_x\abs{f_x}^2$ available. Distribute this in $m_x$ equal parts to the high neighbours by the same square completion. No site term or bond has been used twice. This gives exactly the excess allowed at high sites in (2). All thresholds are bounded since $L_m\le a$. The checks with $g=\Delta-r_*b-\epsilon-2.733(\ee^k-1)$ give the two displayed $K_c$ bounds.
+\qedstep{2}
+\pf Step $\langle2\rangle1$ and the definition of $V_c$.
+\step{1}{3} [3A.3] \textbf{Reduction to a local expectation.} The cost in \nref{me-gap} (5) is bounded by (3).
+\pf At fixed $z$ with nonzero imaginary part and fixed row $z_0$ and column $y$, apply \nref{me-gap} (3) first at $z_0$ using \nref{me-spectral} step $\langle1\rangle3$. At $\lambda>0$ the argument $\Gamma'=r_*\sqrt{b^2+\varrho_{z_0}}/\lambda$ is at least $\Gamma_0$ and $(\Gamma')^2/2\ge\Gamma_0^2/2+\varrho_{z_0}/.08$. The decreasing bracket in \nref{me-gap} (3), multiplied by $.2^sM\ee^{-\Gamma_0^2/2}$ at $\Gamma_0$, is less than $.00531$ by the checks. The cost in \nref{me-gap} (5) is therefore at most
+\[
+ .00531\, r_*\,\frac{\E[\ee^{-\varrho_{z_0}/.08}\abs{G_{z_0y}}^s]}
+                        {\E\abs{G_{z_0y}}^s}, \tag{3}
+\]
+since $r_*^s\le r_*$. A zero denominator needs no estimate. Under this probability tilt the one-site conditional densities away from $z_0$ are proportional to
+\[
+ \ee^{-v^2/2}\frac{\abs{c_1v+c_2}^s}{\abs{v-z'}^s},\qquad c_1,c_2,z'\in\C, \tag{4}
+\]
+by solving the single-site block inverse, including for entries away from the varying row and column. The numerator is not identically zero outside a set of tilted measure zero.
+\step{2}{1} The factor $\ee^{-\varrho_{z_0}/.08}$ may be replaced by its expectation under independent upper discretisations of the absolute values of the other site variables.
+\pf The factor $\ee^{-\varrho_{z_0}/.08}$ is increasing in the absolute values of all other site variables. As a modulus increases the site budget decreases, becoming zero at a high site, the counts can only increase, and any newly high site can only remove terms from the two sums. By step $\langle1\rangle5$ replace the absolute values by \textbf{independent upper discretisations}, with cut points $j/8$, $4\le j\le23$, and survival probabilities given there (list (1)). Values between cuts are rounded up and the last class counts as high. Indeed condition on all the other variables under the tilted law. Every conditional tail is bounded by the same numbers, also when conditioning on fewer variables by taking expectations. Integrate an increasing function against the upper distribution at the first site, then against the marginal law at the remaining sites, and iterate. No independence of the original tilted law is required.
+\qedstep{3}
+\pf Display (3), the form (4) and step $\langle2\rangle1$.
+\step{1}{4} [3A.4] \textbf{Four directions.} The finite sum of the check is $<.02614$, and $K_c\beta_*<.94,.97$ for the two rows of the table of 3A.
+\pf Here are the details of the finite sum in the check. Measure positions from $z_0$ in units of three lattice spacings. Fix the four high indicators of its neighbours in cyclic order. Each high one has probability $.08$ and contributes factor one. For each low one integrate its value with the original \textbf{unconditional} low masses, so the low probability is included. This produces a function $f_j$ of second and third shell variables for direction $j$. For the east direction the three outer neighbours are $(2,0),(1,1),(1,-1)$. Their high indicators give $m_x=1+$ their sum. To decide which contribute to $\mathsf U_x$, the additional high indicators are those of
+\[
+ (3,0),(2,1),(2,-1),(1,2),(1,-2)
+\]
+in that order, denoted $z_1,\ldots,z_5$. The three tests are that respectively $z_1+z_2+z_3,\ z_2+z_4+l,\ z_3+z_5+r$ vanish, with $l,r$ the adjacent north and south flags. A high outer neighbour has zero budget anyway. Rotate this description for the other directions. The variables for opposite directions are disjoint after fixing the four first flags. Cauchy--Schwarz between the horizontal and vertical pairs therefore costs the product of $(\E f_j^2)^{1/2}$ over low directions. The check gives upper bounds $.3147407,.3323444,.3323444,.3541186$ in flag order $00,01,10,11$. Summing over the sixteen first flag choices with the high factors gives $<.02614$. Thus $K_c\beta_*<.94,.97$, respectively, by (3). Absorption as in \nref{me-gap} step $\langle1\rangle3$ proves the rows of 3A. At zero disorder omit the perturbation.
+\step{1}{5} [3B.1] The probabilities of exceeding $j/8$, $j=4,\dots,23$, for $\abs v$ under any law (4) are bounded in percent in increasing cut order by (1). A tail inequality reduces to a real numerator root or slope and a real pole.
+\pf A tail inequality is linear in the unnormalised density. Average real projections of the complex affine numerator over the angle. Their absolute $s$-powers average to a positive constant times its modulus to power $s$, by rotation. The inverse denominator is also a positive mixture of real ones. For $z'=\mathsf a'+\ii\mathsf b'$, $\mathsf b'\ne0$, average $\abs{(v-\mathsf a')\cos\theta-\mathsf b'\sin\theta}^{-s}$ over the circle. The finite constant is the average of $\abs{\cos\theta}^{-s}$. Each integrand for almost every angle is a scalar times a real inverse power. Tonelli and the real bounds suffice. Reflect to put the real pole $\mathsf a'\ge0$. Use either $\abs{v-b_{\rm num}}^s$ for a real root $b_{\rm num}$ in $[-8,8]$ or $\abs{1-cv}^s$ with $\abs c\le1/8$, which includes constants.
+\step{1}{6} [3B.2] \textbf{Tail allowance.} For $\mathsf a'\ge16$ the integral over $\abs v\ge8$ is below $10^{-6}$ in unnormalised units.
+\pf For $\mathsf a'\ge16$ include a factor $(\mathsf a')^s$ throughout. On $\abs v\ge8$ the numerator is at most $2\abs v$. In the far-pole case either $\abs{v-\mathsf a'}\ge\mathsf a'/2$ or $\mathsf a'\le2\abs v$. Consequently in both cases the whole integrand is at most
+\[
+ 4v^2\ee^{-v^2/2}\left(1+\one_{\abs{v-\mathsf a'}\le1}\abs{v-\mathsf a'}^{-s}\right).
+\]
+Its integral there is less than $10^{-6}$ by $8+1/8$ times $\ee^{-32}$ for the one-sided Gaussian second-moment tail (integrate by parts), and $6\cdot64\,\ee^{-32}$ for the singular integral before the factor four. This is in unnormalised units.
+\step{1}{7} [3B.3] \textbf{Enclosure in} \texttt{finer.py}. Put $N=128$, $N'=8N$.
+\pf For $\mathsf a'\in[i/N,(i+1)/N]$, $0\le i<16N$, integrate in $w'=v-\mathsf a'$ over cells $[(j-i)/N,(j-i+1)/N]$ with $-N'-1\le j<N'$. These cover $[-8,8]$ in $v$, and $j/N\le v\le(j+2)/N$. Integrate the singular factor exactly up to signed cube-root rounding, using the primitive $3\sqrt[3]{w'}$ and an allowance of two last units per difference at scale $10^5$. For $\mathsf a'\ge16$ use ordinary $v$ cells starting at $j/N$ with $j\ge-N'$ (first padded weight zero). The scaled inverse is between $(16N/(16N+\abs j+1))^s$ and $(16N/(16N-\abs j-1))^s$. Bound the Gaussian over the enclosing interval with Taylor terms $0$ to $160$ of the positive exponential and remainder at most twice term $161$, valid through argument $33$ by the ratio bound. Bound the absolute numerator using endpoint extrema and zero when in range, with numerator-root mesh $1/64$ or slope mesh $1/256$ (four corners for the bilinear expression). Scales are $10^6,10^4$ for Gaussian and numerator. All powers $2/3$ are bounded using integer cube roots of squared rationals after scaling.
+\step{2}{1} The tests $(100-p)O_+\le pI_-$ hold for every pair of mesh cells, and the first twenty resulting integers are the list (1).
+\pf For a cut $m'/N$ keep $-m'\le j<m'-1$ in the inside lower bound, a union wholly inside. All other cells, plus the tail allowance, enter the outside upper bound. Thus boundary uncertainty only enlarges the ratio. With these integers $I_-,O_+$ test $(100-p)O_+\le pI_-$ for every pair of mesh cells. The nonnegative matrix products fit in signed 64 bits by the maximum-entry times maximum-row-sum assertion before summation. The separate assertion on $100(O_++I_-)$ validates the comparisons. The first twenty resulting integers are exactly the list above.
+\qedstep{3}
+\pf Step $\langle2\rangle1$ and the enclosure.
+\step{1}{8} [3B.4] \textbf{Other checks.} The sums of step $\langle1\rangle4$ and the constants are bounded by integer and rational arithmetic.
+\pf In \texttt{branch.py} use $10^7$ units, round the budgets and transfers down, then round the transferred numerator down to a multiple of $100$ units. For $x=i/8000$ the exponential $\ee^{-x}$ is bounded above by $(1+x/2^{20})^{-2^{20}}$, using reciprocal and repeated squarings rounded up at $10^{15}$. Round square roots up. This bounds precisely the sums of step $\langle1\rangle4$, with outer triples enumerated independently and the low sum squared \textbf{after} integration over the first low site. In \texttt{constants.py} all comparisons are rational. The two inverse moments of step $\langle1\rangle1$ use geometric tails with ratio $(4/5.647)^2$ and the differentiated geometric series. The bounds $\abs{3b_0^2-6}<.403$ and $2+2\sqrt3<1/.182$ follow by squaring. For the minorant of the Gaussian exponent use the first $22$ terms of the positive exponential, for an upper bound add twice the next term at arguments less than $5$. All remaining fractional powers in those tests are compared by integer powers.
+\step{1}{9} [3C.1] \textbf{A sharper single-site integral.} In \nref{me-gap} (3) the right hand side may be replaced by
+\[
+ M\ee^{-(\Gamma')^2/2}\,2.49\,\Gamma_0^{s-1},\qquad \Gamma_0=23/8. \tag{5}
+\]
+\pf By the real-mixture argument of step $\langle1\rangle5$ it suffices to take the real pole $z'\ge0$. Put $y=\Gamma'(z'-\Gamma')$. For $y\le0$ the positive-side scaled singular ratio $x^s/\abs{x-y}^s$ is at most one. On the other side its analogue is at most $x^s/(\Gamma')^{2s}$. Jensen as in \nref{me-gap} step $\langle1\rangle1$ gives coefficient at most $(1+1/\Gamma_0^2)^{s/2}(1+\Gamma_0^{-2s})<2.49$. For $y\ge0$ the denominator of \nref{me-gap} (3) is at least $.995(z')^{-s}$. Indeed pair the Gaussian on $[-z',z']$ by convexity and bound the discarded mass by $2M\ee^{-\Gamma_0^2/2}/\Gamma_0<.005$. The substitution of \nref{me-gap} step $\langle1\rangle1$ gives for the required coefficient the upper bound
+\[
+ \frac{(\Gamma_0/\Gamma')^{1/3}}{.995}
+ \left[(1+y/(\Gamma')^2)^s I(\Gamma',y)
+       +\left(\frac{1+y/(\Gamma')^2}{2(\Gamma')^2+y}\right)^s\right],
+\]
+\[
+ I(\Gamma',y)=\int_0^\infty
+     \frac{x^s\ee^{-x-x^2/(2(\Gamma')^2)}}{\abs{x-y}^s}\,\dd x .
+\]
+For $y\ge8$, split at $y/2$ and replace $\ee^{-x}$ on the upper part by $\ee^{-y/4-x/2}$. Scaling and the $2.56$ integral bound of \nref{me-gap} step $\langle1\rangle1$ give $I\le(2/y)^s+5.12\ee^{-y/4}$. After multiplication by $(1+y/\Gamma_0^2)^s$ both terms decrease on that ray. At eight the multiplier is below $1.6$ and the terms are at most $.4$ and $5.12\cdot .136$. Bound the other power by $\Gamma_0^{-2s}<.25$.
+\step{2}{1} For $0\le y\le8$ the coefficient is $<2.49$.
+\pf For $0\le y\le8$ the integer upper sum in \texttt{overflow.py} splits $\Gamma'$ at $13/4$ and $4$. On each interval $[a,b]$ use $b$ in the exponential (drop its quadratic at infinity), $a$ elsewhere. The factors outside $I$ increase in $y$, so use the right endpoints of cells of size $1/N$, $N=256$. If $i/N\le y\le(i+1)/N$, integrate in $x-y$ on cells $[(j-i)/N,(j+1-i)/N]$, $-1\le j<24N$. These cover $0\le x\le24$. Use $x\le(j+2)/N$ for the power, $x\ge\max(0,j/N)$ for the exponential on the positive part. Integrate the singular factor by the signed cube-root primitive of step $\langle1\rangle7$. The tail beyond $24$ costs at most $2\ee^{-24}<2\cdot 10^{-10}$. Use scale $10^8$ for powers, primitives and weights and $10^{20}$ for reciprocal squaring at exponent $2^{28}$ as in step $\langle1\rangle7$, rounding upwards. The integer cube-root iteration starts above the root and decreases to its floor by the arithmetic-geometric mean inequality for $a,a,x/a^2$ followed by flooring (if above the root the next integer is strictly smaller). Zero is handled separately. The resulting coefficient bounds are $2.4812,2.3728,2.2405$. This proves (5).
+\qedstep{9}
+\pf The cases $y\le0$, $y\ge8$ and step $\langle2\rangle1$.
+\step{1}{10} [3C.2] \textbf{Extra tilted moment.} Under any conditional law (4) one has $\E_{\rm tilt}\min(v^2,24)\le3$.
+\pf The last check of \texttt{finer.py} uses the real-mixture reduction and the very same cells as step $\langle1\rangle7$. Round $\min(v^2,24)-3$ upwards to units of $1/32$ at the largest absolute argument in each enclosing interval. Multiply the positive part by upper weights and the negative magnitude by lower weights, reducing the numerator scale by a factor $100$ with outward rounding. The tail allowance for the positive part uses $21\cdot32=672$. The maximum-product assertions again preclude signed overflow. Comparison of the two integer matrices proves the moment bound.
+\step{1}{11} [3C.3] \textbf{Averaging a column only when it is multiplied by the overflow.} Retain precisely the clipping of step $\langle1\rangle2$ with $r_*=\lambda_*/.2$ for the new row. Write $a'$ for the site of the residual, $y'$ for the original launch column, and $\mathcal F'=\abs{D_{a'}G_{a'y'}}^s$. For each $x$ outside the sublattice $a'+3\Z^2$,
+\[
+ \E(\mathcal F' V_c(x)^2)\le r_*^2\, .12\,\E \mathcal F'.
+\]
+\pf Indeed $D_{a'}$ depends only on that sublattice. Conditional on the complement of $x$ the only tilt is (4). Pointwise $V_c(x)^2\le .04 r_*^2\min(v_x^2,24)$ since $b^2+4a<.927<.04\cdot24$. On the sublattice itself we use the deterministic $.927 r_*^2$ bound. This argument does not condition on the value of $V_c$.
+
+For $\abs\eta\le .04$ put $f=(K_0-\gamma-\ii\eta)^{-1}\delta_{a'}$. Its norm is at most $.76$, and its restriction to $a'+3\Z^2$ has norm at most $.05$. Indeed with $z_0'=\gamma+\ii\eta$ the inverse is
+\[
+ (K_0^2+z_0'K_0+(z_0')^2-6)(p(K_0)-p(z_0'))^{-1}.
+\]
+The rightmost factor preserves each sublattice. The compression of the left factor there is $(z_0')^2-2$, of modulus at most $.18$. Since $\re p(z_0')=L_0+3b_0\eta^2$, the squared norm of the rightmost column is bounded by the second inverse moment of step $\langle1\rangle1$, less than $.27^2$ by the checks. Thus
+\[
+ \E \mathcal F'\norm{V_c f}^2
+ \le (.268r_*)^2\E \mathcal F'. \tag{6}
+\]
+\step{2}{1} \textbf{The averaged column.} With $K_c(a')$ the actual sum on the left of \nref{me-gap} (4) for this column,
+\[
+ \E[\mathcal F'K_c(a')]\le K_{\rm av}\E \mathcal F',
+\]
+\[
+ K_{\rm av}=\left(.76+\frac{.268r_*+.76(\epsilon+2.733(\ee^k-1))}{g}\right)^s
+               (1+2/(k-w/s))^{2-s},
+\]
+with $g=\Delta-r_*b-\epsilon-2.733(\ee^k-1)$ (step $\langle1\rangle2$).
+\pf Let $K_c(a')$ denote the actual sum on the left of \nref{me-gap} (4) for this column. The folded conjugated inverse has norm at most $1/g$ by the same factorisation. Apply its resolvent identity \textbf{once} to $f$, the unweighted clean column. The norm of the resulting weighted clipped column is at most
+\[
+ .76+\frac{\norm{V_cf}+.76(\epsilon+2.733(\ee^k-1))}{g}.
+\]
+Only the hopping and the real shift enter besides $V_c$ since the reference already has height $\eta$. Remove the fold. H\"older as in \nref{me-gap} step $\langle1\rangle2$ and concavity in this displayed upper bound under the probability tilt $\mathcal F'/\E \mathcal F'$ give the displayed bound by (6), trivially also at zero tilt mass. For the unmultiplied initial column the same estimate holds in expectation since ordinary Gaussian clipped second moments meet the same bounds.
+\qedstep{11}
+\pf The bound on $\E\mathcal F'V_c(x)^2$ and step $\langle2\rangle1$.
+\step{1}{12} [3C.4] \textbf{Absorption.} The rows of the table of the statement hold.
+\pf In the weighted resolvent summation of \nref{me-gap} step $\langle1\rangle3$ take expectation \textbf{before} bounding the inner clipped column. Use step $\langle1\rangle11$, then bound $\E\mathcal F'$ exactly as in steps $\langle1\rangle3$ and $\langle1\rangle4$ but with (5). The absorption coefficient is at most
+\[
+ K_{\rm av}\cdot .4\cdot .0161\cdot 2.49
+                      (\lambda_*^2/\Gamma_0)^{1/3}\cdot .02614 .
+\]
+The checks give $<.90$ and $<.96$ respectively, with $K_{\rm av}$ below the displayed upper bounds. For $\abs\eta\ge.04$ instead apply the deterministic folded estimate directly to the full operator at $k=.0075$. The bound $(.04-4(\ee^k-1))^{-s}(1+2/(k-w/s))^{2-s}$ is below both applicable $B$'s. This proves (b).
+\step{1}{13} [3A, statement] \textbf{The other sign.} Part (d).
+\pf They apply also at $-\gamma$, since changing $v$ to $-v$ and conjugating by $(-1)^{x_1+x_2}$ gives the negative Hamiltonian.
+\qedstep{1}
+\pf (a) is step $\langle1\rangle1$, (b) is step $\langle1\rangle12$ (with steps $\langle1\rangle2$ to $\langle1\rangle11$), (c)(i) is steps $\langle1\rangle5$ to $\langle1\rangle8$ and $\langle1\rangle10$, (c)(ii) is step $\langle1\rangle9$, (c)(iii) is step $\langle1\rangle4$, (c)(iv) is steps $\langle1\rangle11$ and $\langle1\rangle12$, and (d) is step $\langle1\rangle13$.
+\end{proof}
+\begin{remark}
+\emph{Check.} Computer-assisted. Command: \texttt{bash theory/large\_t/scratch58/run.sh} from the project root (Python 3 and NumPy; the scripts \texttt{finer.py}, \texttt{branch.py}, \texttt{overflow.py}, \texttt{constants.py} run in this order; saved output \texttt{theory/large\_t/scratch58/checks.txt}); the arithmetic is integer, rational and NumPy \texttt{int64} with overflow assertions and outward rounding. In the referee's words (REVIEW58 \S0, limit 2): two of the four programs, \texttt{branch.py} and \texttt{constants.py}, he recomputed rigorously and independently from the text (interval and rational arithmetic); for \texttt{finer.py} and \texttt{overflow.py} he read the source line by line, confirmed that all decisive arithmetic is Python integer, \texttt{Fraction} or NumPy \texttt{int64} with overflow assertions and outward rounding, tested the enclosures against high-precision integrals at random points of $120$ random cells (no violation), and recomputed in floating point what they bound (the floating supremum is below every certified entry); he did not write a second rigorous implementation of those two enclosures. Hence the following rest on the author's integer programs (read and spot-tested, not recomputed): the tail list (1), the capped moment $\E\min(v^2,24)\le3$ and the coefficient $2.49$ of (5) (certified values $2.4812,2.3728,2.2405$). All other constants were recomputed independently. The referee's recomputations (REVIEW58 \S2 and \S4): $\det(E-K_f)=E^3-6E+2\cos k_1+2\cos3k_2$ to $10^{-14}$; $p(K_0)=-\sum_j(\mathsf T_{3e_j}+\mathsf T_{-3e_j})$ on a $9\times9$ torus (a check of the identity); column norm $0.757897<.76$; $\int(L_0+S_0)^{-2}=0.0540779$, root $0.23255<.27$; $.182(b/\Delta)^2=0.149714>a=.149$; $\sqrt{\E f_j^2}=0.314721,0.332324,0.332324,0.354097$ (author's upper bounds $.3147407,.3323444,.3323444,.3541186$) and the sum over the sixteen flag patterns $0.0261315<.02614$ (author $.0261366$); $K_c\beta_*\le.930,.966$; $.00531$ against $0.0052632$; $b^2+4a=.926625<.96$; $\abs{z_0'^2-2}\le.17415$, restriction norm $\le.0405<.05$, $(.12\cdot.76^2+.927\cdot.05^2)^{1/2}=.26764<.268$; and the rows
+\begin{center}\begin{tabular}{ccccccc}
+$\lambda_*$ & $g$ & $K_{\rm av}$ & claimed & abs. & claimed & $K_{\rm av}/(1-q)$\\\hline
+$.201$ & $.020106$ & $8423.9$ & $<8700$ & $.8466$ & $<.90$ & $87000\le100000$\\
+$.206$ & $.014207$ & $9241.0$ & $<9300$ & $.9440$ & $<.96$ & $232500\le250000$
+\end{tabular}\end{center}
+high branch $\abs\eta\ge.04$ at $k=.0075$: $73849\le100000$ and $37950\le250000$. The referee's floating recomputations decide nothing: the suprema of the tails 91.3, 87.6, 83.4, 78.9, 74.0, 69.0, 63.8, 58.6, 53.1, 47.9, 42.6, 37.3, 32.3, 27.7, 23.3, 19.2, 15.4, 12.2, 9.4 and 7.06 percent (each below the certified entry), $\E\min(v^2,24)\approx2.677$ and the overflow coefficient $\approx2.158$. The margin of the second row is about $5\%$ in $K_{\rm av}$ and $1.7\%$ in the absorption coefficient: thin, but certified. The numbers of this remark that are floating-point are not certificates.
+\end{remark}
+\begin{remark}
+\emph{Superseded rows.} Section 3A of the report states, for the same cut and $s=2/3$, the rows
+\begin{center}\begin{tabular}{cccccc}
+$\lambda_*$ & $\epsilon$ & $w$ & $B$ & $k$ & $K_c$ upper\\\hline
+$.200$ & $.0005$ & $.0004$ & $112000$ & $.014$ & $6700$\\
+$.201$ & $.00005$ & $.00005$ & $240000$ & $.0135$ & $6920$
+\end{tabular}\end{center}
+and 3C says that its rows supersede them ``for the applications''. They are not part of the referee's statement A4, which lists the rows of the table of the statement; the referee recomputed $K_c\le6675.6,6901.1$ for them. The steps $\langle1\rangle2$ to $\langle1\rangle4$ are those of 3A and are used by the rows of the statement (3C step 3 retains ``precisely the clipping of 3A''); in step $\langle1\rangle4$ the values $K_c\beta_*<.94,.97$ are for these two rows. The report's heading of 3A is ``PROVED, with exact finite arithmetic in 3B and the checks below''.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is at $\alpha=\pm1/3$ only, for the two cuts $\pm(1+\sqrt3)/2$, for real part within $\epsilon$ of the cut and every nonzero height, on the infinite plane, with unbounded Gaussian disorder: nowhere is the potential replaced by a bounded one (REVIEW58 \S2, last bullet of \S3A to \S3C); the residual $D$ is kept and its correlation with the Green function is handled by the tilt. The strip half-width is $.003$ through $\lambda_*=.201$ and $.00005$ through $.206$. Section 11B of the report (``what limits the argument'') is an account and not a claim (REVIEW58 \S2, \S11). Step $\langle1\rangle1$ records two uses of the clean polynomial; the clean Fermi projection bound $\abs{\Sp_\gamma(K_0)(x,y)}\le5\ee^{-.1\abs{x-y}_1}$ is in that step and is used in the comparison along the coupling path (via \nref{me-moments} (2)), not in the statement.
+\end{remark}
+\begin{remark}
+\emph{Reading.} (i) The report's ``$A'$'' in step 3 of 3A is the argument of \nref{me-gap} (3) at the high site $z_0$; the node writes $\Gamma'$ throughout (rename file). (ii) The sentence ``Absorption as in \S2 proves 3A'' is transcribed as ``Absorption as in \nref{me-gap} step $\langle1\rangle3$ proves the rows of 3A'' (the report's $\S2$ is the section of \nref{me-gap}). (iii) In step $\langle2\rangle1$ of step $\langle1\rangle2$ the report's ``the two displayed $K_c$ bounds'' are read as the last column of the table of 3A ($6700$ and $6920$). None of these readings strengthens the statement.
+\end{remark}
+\begin{remark}
+\emph{Classical ingredients} (REVIEW58 \S5). The estimates are of the fractional-moment (Aizenman--Molchanov) and Combes--Thomas type proved in place in the report. They are named by the referee and were not checked against the literature by the writer of this node.
+\end{remark}

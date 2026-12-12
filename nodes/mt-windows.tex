@@ -1,0 +1,71 @@
+\nodehead{mt-windows}{Time windows, including windows starting arbitrarily late}{accepted}{\nref{me-spectral}, \nref{mk-escape}, \nref{mk-third}}
+\units{units of $J$: energies are those of $K=H_\phi/J$ and the time is $u=Jt$, the window length $L=JT$; the report's \S7 states ``all time integrals in this section use $u=Jt$''}
+\provenance{REPORT58 \S7A (displays (7.1) to (7.3), steps $\langle1\rangle1$ to $\langle1\rangle3$); the statement is statement A12 of REVIEW58 \S6, with the constants of REPORT58 \S6A, \S6B and \S7A written out}{REVIEW58 \S2 (\S7A): ``correct''; \S6, statement A12, ``Uses: A1, A9, A10''; no repair}{none (analytic; the constants $R_*$ and the markers enter only through \nref{mk-third} and \nref{mk-escape})}
+\begin{statement}
+\emph{Setting.} Flux $\phi=2\pi\alpha$ and $\lambda=\sigma/J>0$ as in \nref{mk-escape}; $K=-A_\phi+\lambda V$ (index $\phi$ dropped), $G=(K-z)^{-1}$, $M=(2\pi)^{-1/2}$, $u=Jt$. Put
+\[
+ \begin{aligned}
+ &c_0=\frac1{3125000},\qquad b_\lambda=\frac{\pi^2M^2}{\lambda^2}=\frac{\pi}{2\lambda^2},\\
+ &R_0(C,w)=\max\Bigl(1,\Bigl\lceil\frac4w\log\frac{100\sqrt{24C}}{(1-\ee^{-w/2})^2}\Bigr\rceil\Bigr).
+ \end{aligned}
+\]
+One of the following three situations is given; $b_{\mathrm n}$ is the number of bands (windows) and $R_*$ the onset.
+\begin{itemize}
+\item[(i)] $\alpha=\pm1/3$ and $0<\lambda\le.206$, $b_{\mathrm n}=3$: the three intervals (6.4) of the report (\nref{mk-third}),
+\[
+ [-E_b,-g_0-\epsilon],\qquad[-g_0+\epsilon,g_0-\epsilon],\qquad[g_0+\epsilon,E_b],
+\]
+with $E_b=2+\sqrt3$, $g_0=(1+\sqrt3)/2$ and $\epsilon$ the strip half-width of the certificate at the corresponding disorder ($\epsilon=.003$ for $\lambda\le.201$, $\epsilon=.00005$ for $.201<\lambda\le.206$), and
+$R_*=55000$ for $0<\lambda\le.201$, $R_*=3000000$ for $.201<\lambda\le.206$.
+\item[(ii)] a flux with an internal clean gap of half-width $\delta$ (capped at two) and $0<\lambda\le\lambda_g(\delta)=.9\delta/\sqrt{2\log(10000/\delta^{4/3})}$, $b_{\mathrm n}=2$: the two intervals cut out by the midpoint of the gap and the outer cuts $\pm6$ of \nref{mk-third}, with $B=16000/\delta^2$, $w=\delta/1000$, $C=2(B+4)$ and $R_*=R_0(C,w)$.
+\item[(iii)] $b_{\mathrm n}=1$: a single bounded interval $I$ with $\Sp=\Sp_I$ as in \nref{mk-escape} (covariant, $\E\abs{\Sp(x,y)}\le C\ee^{-w\abs{x-y}_1}$ with $C\ge1$, $\abs{\mathfrak c(\Sp)}\ge1$), and $R_*=R_0=R_0(C,w)$.
+\end{itemize}
+In every situation the $b_{\mathrm n}$ intervals satisfy the hypotheses of \nref{mk-escape} (with the markers and the common $C,w$ recorded there and in \nref{mk-third}). Let $\mathcal B$ be the sum of the lengths of the intervals ($12$ is an upper bound in situations (i) and (ii)) and define
+\[
+ c=b_{\mathrm n}c_0,\qquad
+ \mathcal A_{\mathrm w}=141\,b_\lambda\mathcal B+2b_{\mathrm n}M/\lambda,\qquad
+ \eta_R=\frac{c}{4\mathcal A_{\mathrm w}R^4},\qquad
+ L_{\mathrm w}=\frac{256\,\mathcal A_{\mathrm w}}{\pi c^2}.
+\]
+Let $\mathsf k_\eta(v)=\dfrac{\eta}{2\pi}\sinc^2(\eta v/2)$, with $\sinc(x)=\sin(x)/x$ and value one at zero, and let $P_R(t)=1-\sum_{x\in B_R}p_t(x)$.
+
+\emph{Statement.} (a) For every integer $R\ge R_*$, every real $u_0$ and every $L\ge L_{\mathrm w}R^6$,
+\[
+ \begin{aligned}
+ \int_{\R}\mathsf k_{\eta_R}(v)\,P_R\bigl((u_0+v)/J\bigr)\,\dd v&\ge\frac{3c}{4R^2},\\
+ L^{-1}\int_{u_0}^{u_0+L}P_R(u/J)\,\dd u&\ge\frac{c}{4R^2}.
+ \end{aligned}\tag{1}
+\]
+The first bound has no condition on $L$.
+
+(b) For $L=JT\ge L_{\mathrm w}R_*^6$, the ordinary mean of $m_2$ over any interval of length $T$ (windows of measure $\mathbf 1_{[0,T]}\dd t/T$ translated to the interval), and the Abel mean of $m_2$ (window of measure $\mathbf 1_{[0,\infty)}\ee^{-t/T}\dd t/T$), are bounded below respectively by
+\[
+ \frac{c}{12}\log\frac{L}{L_{\mathrm w}R_*^6},\qquad
+ \frac{c}{12(\ee-1)}\log\frac{L}{L_{\mathrm w}R_*^6}.\tag{2}
+\]
+
+(c) For every $t$, $m_2(t)\le8u^2$ with $u=J\abs t$.
+\end{statement}
+\begin{proof}
+\step{1}{1} (Phase bound inside a narrow cell.) Let $I_j$ be a spectral interval of length at most $\eta$ and $\Sp_j=\Sp_{I_j}$ (the spectral projection of $K$ on $I_j$). Then for every $x$ and every real $u_0$
+\[
+ \abs{\ip{x}{\ee^{-\ii u_0K}\Sp_j\,o}}^2\le\Sp_j(x,x)\Sp_j(o,o)=\abs{\Sp_j(x,o)}^2+\det\bigl(\Sp_j|_{\{x,o\}}\bigr),
+\]
+taking the determinant term as zero for $x=o$, and, for a partition of one of the bands $I$ into such cells, the sum of the mean escaped squared norms of the phase-modulated cell columns is at least $c_0/R^2-141\,b_\lambda R^2\abs I\eta$, for every choice of phases of modulus one in the cell.
+\pf The inequality is Cauchy--Schwarz on the cell. The full column has squared norm $\Sp_j(o,o)$. Subtract the inside bound. For a partition of one of the bands use (6.1) and (6.3) of the report, that is, the escape bound for partitions, part (ii), and the two-site determinant bound, part (i), of \nref{mk-escape}, $\sum_j\abs{I_j}^2\le\abs I\eta$ and $\abs{B_R}\le9R^2$. The sum of the mean escaped squared norms of the phase-modulated cell columns is at least $c_0/R^2-141\,b_\lambda R^2\abs I\eta$. The estimate is independent of the phases in the cell, provided they have modulus one.
+\step{1}{2} (Uniform offset.) For $R\ge R_*$ the original grid of width $\eta$ gives at least $c/R^2-\mathcal A_{\mathrm w}R^2\eta$, and, with $\eta=\eta_R$, the first bound of (1) holds.
+\pf Use the grid of width $\eta$ on the whole real axis, first inserting band endpoints. To return to the original grid discard the lower bound contribution of split cells by subtracting at most their total mean spectral mass. This is at most $2b_{\mathrm n}M\eta/\lambda$ by \nref{me-spectral}, counting endpoints with multiplicity. Contributions from all other non-band cells are nonnegative. Thus the original grid gives at least $c/R^2-\mathcal A_{\mathrm w}R^2\eta$. Now average its offset uniformly over one period. The same-cell probability of two energies is $(1-\abs{E-E'}/\eta)_+$, the Fourier transform of $\mathsf k_\eta$, as follows by convolving the interval of width $\eta$ with its reflection and using Fourier inversion. At each landing the product measures have variation at most one. Integrate first at that landing then sum the nonnegative averages. This proves the first bound of (1).
+\step{1}{3} The second bound of (1), and (b) and (c).
+\pf Average the first bound of (1) with its centre in the middle half of the proposed interval. The tail outside the whole interval costs at most $16/(\pi\eta_RL)$ by $\mathsf k_\eta(v)\le2/(\pi\eta v^2)$. Inside the density is at most $2/L$ by convolution. For the stated $L$ the tail costs at most $c/(4R^2)$, proving the second bound of (1). Sum the second bound of (1) with weights $2R+1$ through $\lfloor(L/L_{\mathrm w})^{1/6}\rfloor$ starting at $R_*$. The sup-distance second moment has exactly that tail expansion when summed over all $R\ge0$, by Tonelli. The Euclidean second moment is finite at finite time, for instance by the pair-walk bound of section 8B of the report with the extra factor of length squared, at cost at most $(8\abs u+64u^2)\ee^{8\abs u}$. In fact each coordinate commutator with $K$ has norm at most two, giving $m_2(t)\le8u^2$ by Duhamel on the two coordinate phase conjugations and evaluation on $\delta_o$. Here phases preserve the multiplication domain and change only bounded hopping terms differentiably in norm. This gives the first of (2). For the second, apply the first on every interval $[jL,(j+1)L]$ and sum the lower density factors $\ee^{-j-1}$. These bounds prove growth of means without asserting growth at a prescribed rate at every instant.
+\qedstep{1}
+\pf Steps $\langle1\rangle2$ and $\langle1\rangle3$ give (1); step $\langle1\rangle3$ gives (2) and $m_2(t)\le8u^2$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} In the statement the situations (i) to (iii) are those of A10 and A9 of REVIEW58 \S6 (``In the setting of A10 ($b_{\mathrm n}=3$ or $2$ windows) or A9 ($b_{\mathrm n}=1$, $R_*=R_0$)''); their constants are written out here from REPORT58 \S6A, \S6B and \S7A. The values of $\epsilon$ in (i) are those of the row of \nref{me-certificate} (REVIEW58 \S6, A4: $(\lambda_*,\epsilon,w,B)=(.201,.003,.002,100000)$ and $(.206,.00005,.00005,250000)$) that the report's \S6B calls ``the corresponding disorder in 3C''; the report does not repeat them in \S7. The formulation ``the ordinary mean over any interval of length $T$'' is REVIEW58's; the report writes ``the first estimate holds on any interval of that length''. The report writes $A_{\mathrm w}$ and $k_\eta$; they are renamed $\mathcal A_{\mathrm w}$ and $\mathsf k_\eta$ (rename file). The mention of section 8B in step $\langle1\rangle3$ is a pointer to the report; the proof of $m_2(t)\le8u^2$ is the one given in the same step and does not use \nref{mt-times}.
+\end{remark}
+\begin{remark}
+\emph{Context.} In the report's own words the first estimate (7.1) has no condition on $L$ and (7.2) holds on any interval of length $L\ge L_{\mathrm w}R^6$, with arbitrary start $u_0$; for one fixed time an explicit bound is the node \nref{mt-times}. REVIEW58 \S5 names the context (Germinet--Klein--Schenker, arXiv:math-ph/0412070, abstract fetched; the report cites the related Germinet--Klein--Mandy at the level of the abstract), as the referee's recollection: ``As I recall, those results give power-law growth of sufficiently high time-averaged moments of energy-filtered states; they do not give the second moment, the plateau tail $R^{-2}$, explicit constants, or the lattice Gaussian model.'' Dynamical delocalisation from a nonzero Hall conductance is established there for random Landau Hamiltonians in the continuum.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The bounds concern means of $m_2$ over windows, not its value at a prescribed instant; the report states that they ``prove growth of means without asserting growth at a prescribed rate at every instant''. A logarithmic lower bound for $m_2(t)$ at all large times is not proved (it is recorded as open in \nref{mw-open}). Nothing is said when the markers or the envelope hypotheses fail. The statements are on the infinite plane.
+\end{remark}

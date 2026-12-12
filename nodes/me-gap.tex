@@ -1,0 +1,66 @@
+\nodehead{me-gap}{Fractional-moment gap estimate at any flux}{checked}{\nref{me-spectral}}
+\units{$J$-units: $K=H_\phi/J=K_0+\lambda V$, $\lambda=\sigma/J$, energies $E$, heights $\eta$ and the half-width $\delta$ in units of $J$}
+\provenance{REPORT58 \S2A (statement, displays (2.1) to (2.4), steps $\langle1\rangle1$ to $\langle1\rangle4$), and step $\langle1\rangle1$ of \S6B (the outer cuts at distance one)}{REVIEW58 \S2 (\S2A): ``correct'' (steps 1 to 4 re-derived); \S4 (the referee's recomputation of the constants); \S6 statement A2 (reproduced), with ``Uses: A1''}{referee recomputed $2.550\le2.56$, $3.279\le3.32$, $g\ge.1\delta-4k/(1-k)>.0412\delta$, $K_c<7330\delta^{-2}$, $K_c\beta_*<.424$, and $\lambda_g(2),\lambda_g(1)$; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} Let $\phi\in\R$, $K_0=K_{\phi,0}=-A_\phi$, $K=K_\phi=K_0+\lambda V$ with $V=\diag(v)$, $v_x$ independent standard Gaussians, $\lambda=\sigma/J\ge0$ (the index $\phi$ is dropped on $K$ in this node), $G=(K-z)^{-1}$, $s=2/3$. Let $E\in\R$ and $0<\delta\le2$ with $\dist(E,\operatorname{spec}K_0)\ge\delta$, and put
+\[
+ \lambda_g(\delta)=\frac{.9\,\delta}{\sqrt{2\log(10000/\delta^{4/3})}}. \tag{1}
+\]
+\textbf{(a)} For $0\le\lambda\le\lambda_g(\delta)$, $w=\delta/1000$, every nonzero real $\eta$ (either sign of the height) and every $y\in\Z^2$,
+\[
+ \sum_x\ee^{w\abs{x-y}_1}\,\E\abs{G_{xy}(E+\ii\eta)}^s\le B,\qquad B=16000/\delta^2. \tag{2}
+\]
+\textbf{(b)} At distance one, that is for $\dist(E,\operatorname{spec}K_0)\ge1$, and $0\le\lambda\le.206$ the bound (2) holds with $w=.002$ and $B=18000$.
+
+\textbf{(c)} $\lambda_g(2)=.4422$ and $\lambda_g(1)=.2097$ (four decimals).
+\end{statement}
+\begin{proof}
+\step{1}{1} \textbf{Gaussian overflow.} For $\Gamma_0\ge23/8$, $z'\in\C$, $f(v)=\abs{v-z'}^{-s}$ and $\Gamma'\ge\Gamma_0$,
+\[
+ \frac{\E (\abs v-\Gamma')_+^s f(v)}{\E f(v)}
+ \le M\ee^{-(\Gamma')^2/2}\left[(\Gamma')^{s-1}
+ \left(2.56+\frac{s(3.32+1.28)}{(\Gamma')^2}\right)+2(\Gamma')^{-1-s}\right]. \tag{3}
+\]
+\pf In fact $\E f\ge(1+\abs{z'}^2)^{-s/2}$ by Jensen. Reflect so $\re z'\ge0$. On $v\le-\Gamma'$ the normalising ratio $\sqrt{1+\abs{z'}^2}/\abs{v-z'}\le1$. On $v\ge\Gamma'$ use $\sqrt{1+\abs{z'}^2}\le \abs{v-z'}+\sqrt{1+v^2}$. Put $\abs v=\Gamma'+x/\Gamma'$, $x\ge0$. The density times the Jacobian is at most $M\ee^{-(\Gamma')^2/2-x}/\Gamma'$. The two terms without a denominator use $\int x^s\ee^{-x}\dd x\le1$ on this half-line by concavity. The remaining term uses $\sqrt{1+v^2}\le \Gamma'+(x+1/2)/\Gamma'$ and $(1+b)^s\le1+sb$. Its singularity is $\abs{x-\Gamma'(z'-\Gamma')}^{-s}$. For $j=s,1+s$ the supremum of its integral against $x^j\ee^{-x}\dd x$ is at most
+\[
+ (2(j/\ee)^j)^s\Gamma(1+j)^{1-s}/(1-s)\le 2.56,\ 3.32
+\]
+respectively. Indeed a density bounded by $D$ of mass $m$ has mass within radius $r$ at most $\min(m,2Dr)$, which integrated against $sr^{-1-s}\dd r$ gives the bound. Here $\Gamma(1+s)\le1$, $\Gamma(2+s)\le1+s$ by integration by parts. This proves (3). All powers multiplying the exponential in (3) decrease.
+\step{1}{2} \textbf{Clipped column.} Let $V_c$ already include the coupling, be real bounded diagonal and obey $\norm{V_cf}\le q_0\norm{(K_0-\gamma)f}$ with $q_0<1$, clean gap distance at least $\delta$ at $\gamma$. Let $N_0\ge\norm{(K_0-\gamma)^{-1}\delta_y}$ uniformly, and $\mathsf D_0\ge\norm{K_0}$. For $\abs{\re z-\gamma}\le\epsilon$ put
+\[
+ g=\delta(1-q_0)-\epsilon-\mathsf D_0(\ee^k-1)>0,\qquad k>w/s .
+\]
+Then $G_c=(K_0+V_c-z)^{-1}$ has
+\[
+ \sum_x\ee^{w\abs{x-y}_1}\abs{G_c(x,y)}^s\le
+ K_c=(\delta N_0/g)^s\left(1+2/(k-w/s)\right)^{2-s}. \tag{4}
+\]
+\pf To see this use the weight $\ee^{k r(x)}$ with $r=\abs{x-y}_1$ folded back at a large height into a nonnegative triangular wave of integer slope $\pm1$, identity up to that height. Every bond has increment $\pm1$. The conjugation changes hopping by $(\cosh k-1)K_0+\sinh k\,\mathsf B_r$ where $\mathsf B_r(x,x')=(r(x)-r(x'))K_0(x,x')$. The latter matrix is a unitary conjugate of $K_0$ times $1/\ii$, using $\ii^{r(x)}$. Thus the change costs at most $\mathsf D_0(\ee^k-1)$, also for the inverse weight. Factor the conjugated resolvent with $(K_0-\gamma-\ii\im z)^{-1}$ on the left. The perturbation times this clean inverse has norm at most $1-g/\delta$, by the relative bound and spectral calculus. The \textbf{row} norm at $y$ is at most $\delta N_0/g$, since the clean row norm decreases with height. Use the adjoint with inverse weight to bound the weighted column and remove the fold by Fatou. H\"older with exponents $2/s$ and $2/(2-s)$ now sums the other weight, since $2s/(2-s)=1$ and $\sum_{n\in\Z}\ee^{-a\abs n}\le1+2/a$.
+\step{1}{3} \textbf{One column, with no independence assumed for the clipped resolvent.} Set $D_x=\lambda v_x-V_c(x)$. Suppose for each $x,y$
+\[
+ \E \abs{D_xG_{xy}}^s\le \beta_*\,\E\abs{G_{xy}}^s . \tag{5}
+\]
+Then (2) holds with $B=K_c/(1-\beta_*K_c)$ whenever $\beta_*K_c<1$.
+\pf On a column the resolvent identity $G=G_c-G_cDG$ is valid since $G$ maps into the multiplication domain. Sum the $s$-power using subadditivity with the bounded weight $\ee^{w\min(\abs{x-y}_1,n)}$. The random inner column sum for $G_c$ costs at most the deterministic $K_c$ by the triangle inequality for the truncated distance. For fixed height the full column has finite unweighted $s$ sum by the folded argument with the full operator as reference and $4(\ee^k-1)<\abs\eta/2$. Consequently absorption and monotone convergence give (2) with $B=K_c/(1-\beta_*K_c)$ whenever $\beta_*K_c<1$.
+\step{1}{4} Part (a).
+\pf For (2) take $\gamma=E$, $\epsilon=0$, clip at $.9\delta$, $q_0=.9$, $N_0=1/\delta$, $\mathsf D_0=4$, $k=\delta/70$. Then $g>.04\delta$, $K_c<8000\delta^{-2}$ by (4), since $\ee^k\le 1+k/(1-k)$ and $25^2(2+2/(1/70-.0015))^4<8000^3$. Use \nref{me-spectral} step $\langle1\rangle3$ (Schur elimination, part (d)) and (3) at $\Gamma'=.9\delta/\lambda\ge23/8$. The bracket there is at most $4(\Gamma')^{s-1}$, since $2.56+s(3.32+1.28)/(23/8)^2+2/(23/8)^{2s}<4$. Multiplying by $\lambda^s$ gives $\beta_*\le .53\,\delta^{2/3}\ee^{-(\Gamma')^2/2}$ and $K_c\beta_*<1/2$. At $\lambda=0$ the clean bound follows directly. This proves (a).
+\step{1}{5} Part (b).
+\pf At the outer cuts one uses part (a) with distance one, since $.9/\sqrt{2\log 10000}>.206$. One can use $w=.002$ with $B=18000$. Indeed in step $\langle1\rangle4$, $25^2(1+2/(1/70-.003))^4<9000^3$ and $9000\cdot .53/10000<1/2$.
+\qedstep{1}
+\pf Part (a) is step $\langle1\rangle4$, part (b) is step $\langle1\rangle5$ and part (c) is the evaluation of (1) at $\delta=2$ and $\delta=1$.
+\end{proof}
+\begin{remark}
+\emph{Reused steps.} Steps $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$ are the steps that section 3 of REPORT58 uses ``with a different clipping''; they are cited by \nref{me-certificate} as (3) (the overflow estimate, in which $\Gamma_0\ge23/8$ is arbitrary), (4) (the clipped column, for any real bounded diagonal $V_c$ with the stated relative bound) and step $\langle1\rangle3$ (absorption given (5)). Display (5) is a hypothesis in step $\langle1\rangle3$; the only probabilistic input is (5), and no independence of $G_c$ from the residual is used (REVIEW58 \S2, \S2A step 3).
+\end{remark}
+\begin{remark}
+\emph{Reading.} In step $\langle1\rangle4$ the report writes ``clip at $.9\delta$'' without a convention. The transcriber's reading is that $V_c(x)=\lambda v_x$ where $\lambda\abs{v_x}\le.9\delta$ and $V_c(x)=.9\delta\operatorname{sgn}(v_x)$ otherwise, so that $\abs{D_x}=(\lambda\abs{v_x}-.9\delta)_+=\lambda(\abs{v_x}-\Gamma')_+$ with $\Gamma'=.9\delta/\lambda$, which is the quantity on the left of (3); section 3A of the report states the same convention (``clip it with the original sign''). The reading does not strengthen the statement. Part (b) is the first sentence of step $\langle1\rangle1$ of REPORT58 \S6B and is stated with the referee's ``at distance one and $\lambda\le.206$ the same holds with $w=.002$ and bound $18000$''; the proof of (b) is the report's, with the one change of the constants $w=.002$ in place of $\delta/1000$ (hence $k>w/s=.003$ in (4), with $k=1/70$ unchanged) and uses $\ee^{-(\Gamma')^2/2}<10^{-4}$ at $\Gamma'=.9/.206$, as the referee's \S2 (\S6B) states.
+\end{remark}
+\begin{remark}
+\emph{Check.} Recomputed by the referee (REVIEW58 \S2, \S2A): step 1, the layer-cake bound $(2(j/\ee)^j)^s\Gamma(1+j)^{1-s}/(1-s)$ gives $2.550\le2.56$ ($j=s$) and $3.279\le3.32$ ($j=1+s$); step 4, $g\ge.1\delta-4k/(1-k)>.0412\delta$, $K_c\le(25/\delta)^{2/3}(158.42/\delta)^{4/3}<7330\,\delta^{-2}$, $\Gamma'=.9\delta/\lambda\ge\sqrt{2\log(10000/\delta^{4/3})}\ge4.07\ge23/8$, bracket $<4(\Gamma')^{s-1}$, $\beta_*\le.53\,\delta^{2/3}\ee^{-(\Gamma')^2/2}$ and $\ee^{-(\Gamma')^2/2}\le\delta^{4/3}/10000$, so $K_c\beta_*<.424$, and $B=16000/\delta^2$. The referee also records that the values $\lambda_g(2)=.4422$ and $\lambda_g(1)=.2097$ are those of (1), and that $\lambda_g$ increases on $(0,2]$ (\S6B of the report, \texttt{constants.py}). These are closed-form or interval computations, not sampling.
+\end{remark}
+\begin{remark}
+\emph{Classical ingredients} (REVIEW58 \S5, the referee asks the nodes to name them). The method is the fractional-moment method of Aizenman and Molchanov (the $s$-th moment of the Green function, $0<s<1$, with spectral averaging in one site) combined with a Combes--Thomas conjugation by an exponential weight (the folded weight of step $\langle1\rangle2$). The report proves each ingredient in place, without citing it; the referee judged each proof in full. Literature is named here in words by author and attribution as the referee makes it, not read by the writer of this node.
+\end{remark}
+\begin{remark}
+\emph{Scope.} Statement (a) is for a real energy $E$ at clean distance at least $\delta\le2$ from the spectrum of $K_0$ at the given flux; it makes no claim at energies inside the clean spectrum or at smaller distance, and the threshold $\lambda_g(\delta)$ of (1) depends on $\delta$ only. It is a statement on the plane with unbounded Gaussian disorder; the clipped diagonal $V_c$ is a device of the proof.
+\end{remark}

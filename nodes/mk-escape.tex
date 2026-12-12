@@ -1,0 +1,73 @@
+\nodehead{mk-escape}{Escape at every scale from a spectral interval of nonzero marker}{checked}{\nref{me-spectral}, \nref{me-moments}, \nref{mk-test}, dictionary}
+\units{hopping units: $K=H_\phi/J=-A_\phi+\lambda V$, $\lambda=\sigma/J$, energies in units of $J$; $b_\lambda=\pi^2M^2/\lambda^2=\pi/(2\lambda^2)$, $M=(2\pi)^{-1/2}$}
+\provenance{REPORT58 \S6A, displays (6.1) to (6.3), steps $\langle1\rangle1$ to $\langle1\rangle5$}{REVIEW58 \S2 (\S6A: ``correct''), \S4, verdict table rows 2a and 2b ``CORRECT''; statement A9 of \S6 (``reproduced: $83^2\pi^2/2<35000$, $2+8+4\pi^2<50$, $6561/50<132$''); no repair}{the constants $2+8+4\pi^2=49.48<50$, $83\cdot3=249<250$, $6561/50<132$, $c_0=1/(50\cdot250^2)=1/3125000$, $83^2\pi^2/2=33995.9<35000$ recomputed by the referee; (1) tested numerically in six random cases (a check of a formula); see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} $\phi\in\R$ (any flux), $\lambda>0$, $K=-A_\phi+\lambda V$ on $\ell^2(\Z^2)$ with $V=\operatorname{diag}(v)$, $v_x$ independent standard Gaussians; $\Sp_I=\Sp_I(K)$; $B_R=\{\abs x_\infty\le R\}$; $\Pi_I(x,o)=\E\sum_{E\in I}\abs{\Sp_{\{E\}}(x,o)}^2$, $D_R(I)=\mathcal T(\Sp_I)-\sum_{x\in B_R}\Pi_I(x,o)$ and $P_R(\infty)=D_R(\R)$ as in the dictionary and \nref{me-spectral}. Let $I$ be a bounded interval such that $P=\Sp_I$ satisfies the hypotheses of \nref{mk-test}: $\E\abs{P(x,y)}\le C\ee^{-w\abs{x-y}_1}$ with $C\ge1$, $w>0$, and $\abs{\mathfrak c(P)}\ge1$. Write $R_0=R_0(C,w)$ of \nref{mk-test}, $c_0=1/3125000$, $c_{\mathrm{at}}=1/35000$. For a finite partition of $I$ into intervals $I_j$ write $P_j=\Sp_{I_j}$ and
+\[
+ \mathcal L_R(\{I_j\})=\E\sum_j\sum_{x\notin B_R}\abs{P_j(x,o)}^2 .
+\]
+
+\textbf{(i) Local rank estimate.} For every interval $I_j$ of length $a>0$ and distinct sites $x,y$, with $P_j|_{\{x,y\}}$ the compression to $\{x,y\}$,
+\[
+ \E\det\bigl(P_j|_{\{x,y\}}\bigr)\le b_\lambda\,a^2=\frac{\pi a^2}{2\lambda^2}.\tag{1}
+\]
+
+\textbf{(ii) Partition estimate.} For every finite partition $\{I_j\}$ of $I$ into intervals and every integer $R\ge R_0$,
+\[
+ \mathcal L_R(\{I_j\})\ \ge\ \frac{c_0}{R^2}-132\,b_\lambda R^2\sum_j\abs{I_j}^2 .\tag{2}
+\]
+
+\textbf{(iii) Escape.} For every integer $R\ge0$,
+\[
+ P_R(\infty)\ \ge\ D_R(I)\ \ge\ \frac{c_{\mathrm{at}}}{\max(R,R_0)^2}.\tag{3}
+\]
+The bound for $D_R(I)$ counts the entire continuous part in $I$. No assumption on the localisation, or even the existence of eigenvectors, in $I$ enters.
+\end{statement}
+\begin{proof}
+\step{1}{1} The local rank estimate (1).
+\pf At distinct sites $x,y$ and an interval $I_j$ of length $a>0$ the claim is (1), where the restriction means compression. Evaluate the resolvent at the midpoint plus $\ii a/2$. Then $\mathbf1_{I_j}(K)\le a\,\Im G$ by scalar comparison, so the determinant is bounded by $a^2$ times the two-site determinant of $\Im G$ by eigenvalue monotonicity. The compressed resolvent is $(\operatorname{diag}(u,v)-Z)^{-1}$ for $u,v$ the two site energies, with $Y'=\Im Z\ge(a/2)1$ independent of both. Its imaginary part has determinant $\det Y'/\abs{\det(\operatorname{diag}(u,v)-Z)}^2$. For fixed $u$, the second denominator after elimination is $v-z_{\mathrm{eff}}$ where $z_{\mathrm{eff}}=Z_{22}+Z_{21}(u-Z_{11})^{-1}Z_{12}$. Its imaginary part as a centre is the $Y'$-form on $((u-Z_{11})^{-1}Z_{12},1)$ by multiplication, hence at least $\det Y'/Y'_{11}$. Integrate first in $v$, costing at most $\pi Y'_{11}/\det Y'$, then in $u$ at cost $\pi/Y'_{11}$. The density bound $(M/\lambda)^2$ gives (1). This works with complex magnetic hopping and infinite exterior.
+\step{1}{2} Choose separated representatives at each energy: a measurable, translation-covariant selection of tiles with the properties below.
+\pf Tile the lattice by squares of $R$ sites on a side, anchoring each at its lower left corner, with tile indices in $\Z^2$. Use distance in sup norm on tile indices. A uniform random grid offset modulo $5R$ in each direction includes a periodic colouring of tile indices modulo five, with the whole construction covariant under translations. For a tile $\mathsf Y$ let $\mathcal N,\mathcal M,\mathcal H$ be the unions of tiles of index distance at most one, two, four from it. In this step for cell $j$ write
+\[
+ a_j(S)=\operatorname{Tr}\chi_SP_j\chi_S,\qquad
+ l_j(S)=\sum_{x\in S}\sum_{\abs{y-x}_\infty>R}\abs{P_j(y,x)}^2 .
+\]
+Here $\chi_S$ is site restriction as a diagonal projection. A tile is eligible if $a_j(\mathcal N)\ge1/2$. Process the 25 colours in a fixed order, selecting all eligible tiles with no previously selected tile within distance four. Tiles of the same colour are separated by at least five. Thus selected $\mathcal M$ are disjoint at fixed $j$, and every eligible tile is covered by some selected $\mathcal H$. This procedure is measurable and uses only finitely many rounds.
+\step{2}{1} In the next two steps take $m=3R$ in \nref{mk-test}. An ineligible tile has $a_j(\mathsf Y)\le2l_j(\mathsf Y)$; for each selected tile the unit top eigenvector $f$ of $\chi_{\mathcal M}P_j\chi_{\mathcal M}$ supported there has eigenvalue $\beta$ with $1-\beta\le2l_j(\mathcal N)$.
+\pf Indeed $a_j(\mathsf Y)=\norm{\chi_{\mathcal N}P_j\chi_{\mathsf Y}}_{\mathrm{HS}}^2+\norm{\chi_{\mathcal N^c}P_j\chi_{\mathsf Y}}_{\mathrm{HS}}^2$. The first term is at most $a_j(\mathcal N)a_j(\mathsf Y)$ by positivity entrywise in two-site minors, and the second at most $l_j(\mathsf Y)$ by geometry. For each selected tile use a unit top eigenvector $f$ of $\chi_{\mathcal M}P_j\chi_{\mathcal M}$ supported there. Its eigenvalue $\beta$ satisfies $1-\beta\le2l_j(\mathcal N)$. Indeed
+\[
+ a_j(\mathcal N)-l_j(\mathcal N)\le\norm{\chi_{\mathcal M}P_j\chi_{\mathcal N}}_{\mathrm{HS}}^2\le\beta\,a_j(\mathcal N)
+\]
+by factoring through $P_j^2=P_j$ and using $\norm{\chi_{\mathcal M}P_j}^2=\beta$.
+\step{2}{2} The labels and the contraction $W$: $\mathcal E_W\le\mathcal L_W\le2\mathcal L_R(\{I_j\})$.
+\pf At the anchor of each selected tile place a label in channel $j$. Their diagonal projection is $Q$. Define the corresponding column of $W$ to be $P_jf$ and all unselected columns zero. Select $f$ by projecting the first site vector with nonzero projection in lexicographic order onto the top eigenspace and normalising. Under magnetic shifts this prescription picks up the phase of that pivot site. To make the column transform with the phase of the \textbf{anchor}, multiply by the hopping phase along a fixed translated path from anchor to pivot, horizontal first. Indeed that transport acquires the pivot phase divided by the anchor phase, whereas the projected pivot column transforms by the magnetic translation times the inverse pivot phase. Thus the labels may carry the ordinary magnetic translations at their anchors. The map is a contraction since the $f$'s for a fixed cell are orthonormal by disjoint supports, while the $P_j$ have orthogonal ranges. The column has squared norm $\beta$, and squared distance from $f$ equal to $1-\beta$. The support of $f$ is within $3R$ of its label. Hence
+\[
+ \mathcal E_W\le\mathcal L_W\le2\mathcal L_R(\{I_j\}).
+\]
+For the last step sum $2l_j(\mathcal N)$ over selected anchors in mean per site. The $\mathcal N$'s are disjoint at fixed $j$. Equivalently send each leakage term to its unique selected anchor if covered and use \nref{me-spectral}.
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ and $\langle2\rangle2$.
+\step{1}{3} Label count: $\mathcal T(P)-\mathcal T(Q)\le2\mathcal L_R(\{I_j\})+6561\,b_\lambda R^2\sum_j\abs{I_j}^2$.
+\pf For $S$ finite and $\mathcal A_S=\chi_SP_j\chi_S$, $a_j(S)\le1+\sum_{x\ne y\in S}\det(P_j|_{\{x,y\}})$. The ordered sum is $a_j(S)^2-\operatorname{Tr}(\mathcal A_S^2)\ge a_j(S)(a_j(S)-1)$, which suffices above one, and all summands are nonnegative. Cover eligible tiles by selected $\mathcal H$, charging the other tiles by step $\langle2\rangle1$ of step $\langle1\rangle2$. Use this last bound on each selected $\mathcal H$ and drop selection in its nonnegative error. By mass transport, or averaging per grid cell of the random offset, this yields
+\[
+ \mathcal T(P)-\mathcal T(Q)\le2\mathcal L_R(\{I_j\})+6561\,b_\lambda R^2\sum_j\abs{I_j}^2 .
+\]
+Indeed there are $1/R^2$ candidate anchors per site and each $\mathcal H$ has $81R^2$ sites. The selection can depend on the potentials since (1) is used only after dropping selection.
+\step{1}{4} Inequality (2), and (3) with $c_0$ in place of $c_{\mathrm{at}}$.
+\pf Insert these estimates into (1) of \nref{mk-test} with $m=3R$, using $83\cdot3<250$. The coefficient of $\mathcal L_R$ is at most $2+8+4\pi^2<50$. Divide by 50 and use $6561/50<132$ to get (2). For partitions of mesh tending to zero, the inside contribution at each landing is the product integral in \nref{me-spectral} with indicator of membership in the same interval. This tends boundedly to the diagonal in $I\times I$. The total over all landings is always $\mathcal T(P)$, so $\mathcal L_R\to D_R(I)$ by subtracting the finite inside sum. Thus (3) already holds with $c_0$ by additivity and monotonicity. This step takes no limit of eigenvector centres, no exchange of conditional series and no infinite-volume spacing limit.
+\step{1}{5} Sharpening just for the plateau: (3) with $c_{\mathrm{at}}$.
+\pf For a normalised eigenvector $f$ in $I$ choose a centre $a(f)$ maximising $\sum_{x\in a(f)+B_R}\abs{f(x)}^2$, resolving ties lexicographically. The maximum exists with finitely many ties since ball masses vanish at infinity. This is measurable and covariant by \nref{me-moments}. At each centre retain at most $L'$ vectors, ordered by decreasing maximal ball mass and then by energy. Indeed the sum of those masses for a fixed centre is at most $\abs{B_R}$ by Bessel, so each positive threshold has a finite list. Use the retained vectors as the columns of $W$, fixing their phases by the first nonzero site in the centred ball and transporting the phase from the centre as in step $\langle2\rangle2$ of step $\langle1\rangle2$. With the corresponding projection $Q$ on at most $L'$ labels per site, $W^*W=Q$. By transport, the expected number of all labels at zero equals $\mathcal T(\Sp_I\Sp_{\mathrm{pp}})$, sending each $\abs{f(x)}^2$ from $x$ to its centre. Thus $\mathcal T(Q)$ increases to that quantity. With $m=R$ the error $\mathcal E_W$ is at most $\sum_{x\notin B_R}\Pi_I(x,o)$. In detail, for each $f$ the tail at its chosen centre is at most the average of its tails at sites $y$ with probabilities $\abs{f(y)}^2$. Send those weighted tails from $y$ to the centre, summing over all $f$ and using nonnegative transport and simplicity. This proves the assertion without moments. Apply \nref{mk-test} (b) and let $L'\to\infty$. The right side is at most $\pi^2D_R(I)/2$ since the trace difference tends to the continuous mass. Now $83^2\pi^2/2<35000$, proving (3) at and above onset. Use monotonicity below onset. This sharpening uses simplicity, proved for the present model at every positive disorder (\nref{me-moments}).
+\step{1}{6} $P_R(\infty)\ge D_R(I)$.
+\pf $P_R(\infty)=D_R(\R)$ and $D_R$ is nonnegative and additive on disjoint Borel sets (\nref{me-spectral}).
+\qedstep{1}
+\pf Step $\langle1\rangle1$ gives (1); step $\langle1\rangle4$ gives (2); steps $\langle1\rangle5$ and $\langle1\rangle6$ give (3).
+\end{proof}
+\begin{remark}
+\emph{Scope: the mass defect.} REPORT58 \S6A: ``If there is a mass defect it is \textbf{not} a lower bound of this size on $\sum_{x\notin B_R}\Pi_I(x,o)$ alone.'' The lower bound in (3) is for $D_R(I)$, which counts the continuous part in $I$ as escaped. It is a statement on the infinite plane with the time limit taken before the radius (dictionary: $P_R(\infty)$ is defined through $\Pi_{xo}$, the limit of the ordinary and Abel time means, \nref{me-spectral}).
+\end{remark}
+\begin{remark}
+\emph{Readings.} In (iii) ``at every $R\ge0$'' uses that $D_R(I)$ is nonincreasing in $R$ below the onset (the report: ``Use monotonicity below onset''). Step $\langle1\rangle6$ is the transcriber's one-line justification of $P_R(\infty)\ge D_R(I)$ in (3) from the definitions of the report's \S1A step 2 (``$D_R$ is nonnegative, counts continuous mass in $I$, and is additive on disjoint pieces''); the report does not write it as a step of \S6A. The marker hypothesis $\abs{\mathfrak c(\Sp_I)}\ge1$ is that of \nref{mk-test}; the hypotheses ``satisfying 5A on the Gaussian plane'' of the report are written out in the setting.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW58 \S2 (\S6A): (1) re-derived (``$\mathbf1_I\le a\Im G(\mathrm{mid}+\ii a/2)$; $\Im(D-Z)^{-1}$ has determinant $\det Y'/\abs{\det(D-Z)}^2$; $\Im z_{\mathrm{eff}}\ge\det Y'/Y'_{11}$; the two integrals give $\pi^2$; so $\E\det\le\pi^2M^2a^2/\lambda^2$''); the selection (two selected tiles are at index distance $\ge5$, so the $\mathcal M$ are disjoint; every eligible tile lies in some selected $\mathcal H$; ineligible: $a_j\le2l_j$; selected: $1-\beta\le2l_j(\mathcal N)$; ``including the geometry'', and covariance of the labels by phase transport); $\mathcal E_W\le\mathcal L_W\le2\mathcal L_R$; the label count and ``count $81^2R^4b_\lambda\abs{I_j}^2/R^2=6561b_\lambda R^2\abs{I_j}^2$''; ``$2+8+4\pi^2=49.48<50$; $83\cdot3=249<250$; $6561/50<132$; $c_0=1/(50\cdot250^2)=1/3125000$''; ``with eigenvector columns $W^*W=Q$; $\mathcal T(Q)\uparrow\mathcal T(\Sp_I\Sp_{\mathrm{pp}})$; $\mathcal E_W\le\sum_{x\notin B_R}\Pi_I(x,o)$ because the centre maximises the ball mass (transport argument re-derived); $83^2\pi^2/2=33995.9<35000$''. Reproduced (A9): the three constants $83^2\pi^2/2<35000$, $2+8+4\pi^2<50$, $6561/50<132$. A numerical test of the double integral behind (1) (\texttt{ref\_algebra.py}, ratio to $\pi^2$ at most $.78$ in six random cases) is a check of a formula and not a proof; it is not evidence about the lattice.
+\end{remark}

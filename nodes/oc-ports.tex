@@ -1,0 +1,109 @@
+\nodehead{oc-ports}{Ports, unitary scattering matrix, closing a port, averaging convention}{checked}{dictionary}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J$); the statements are for finite graphs and do not use $\sigma$-units or physical time}
+\provenance{REPORT56 section 1 (lines 38 to 105): Lemma 1 with displays (1) and (2), Lemma 2, the averaging convention}{REVIEW56 section 1, component rows Lemma 1 (CORRECT; identities of Lemma 1 verified in exact Gaussian rationals, (2) checked analytically and by 50-digit quadrature), Lemma 2 (CORRECT; constant $\le36\cdot2^{1/4}\cdot8<343<10^4$) and Averaging convention (CORRECT; verified analytically and to $10^{-36}$ in 60-digit arithmetic with mixed-sign $D'(u)$); section 2 question 7; REVIEW56b section 5 item 1 (adversarial re-audit of Lemma 1 steps $\langle1\rangle3$, $\langle1\rangle4$: no hidden error at $\phi=0$); no repair required (REVIEW56 section 4)}{identities in exact Gaussian rationals and 60-digit arithmetic by the referee's programs; no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Ports.} We work in finite volume. Attach a port of strength $a>0$ at a site $i$ by including the column $\sqrt a\,e_i$ in $Y$. Allow coincident ports. Write
+\[
+ \mathcal L=\operatorname{diag}q^\#-A-\ii YY^{\mathsf t},\qquad G=\mathcal L^{-1},\qquad
+ S=I+2\ii Y^{\mathsf t}GY.
+\]
+Real reference changes $q^\#-q$ occur only at port sites. Call a complex symmetric matrix passive if its imaginary part is negative semidefinite. For real vector data $f$ on sites, read at each port, set
+\[
+ {\mathcal{E}}_S(f)=\tfrac12\sum_{a,j}|S_{ja}|^2|f_j-f_a|^2,\qquad
+ m_a(f)=\sum_j|S_{ja}|^2|f_j-f_a|^2 .
+\]
+An index on $S$ refers to a port, and its location is used in distances.
+
+\textbf{(a) Lemma 1.} The matrix $S$ is symmetric unitary. If a family of ports is removed and a real increment $u$ times each removed strength is added at its site, the new scattering matrix is
+\[
+ S(z)=D+T_c z(I-zB_c)^{-1}T_c^{\mathsf t},\quad
+ S=\begin{pmatrix}D&T_c\\T_c^{\mathsf t}&B_c\end{pmatrix},\qquad z=(u+\ii)/(u-\ii).       \tag{1}
+\]
+The lower block corresponds to the removed ports. For one removal $a$, write $b=S_{aa}$, $g=(b-1)/(2\ii)$. If the increment in the real diagonal has conditional density proportional to
+\[
+ \chi(v)\,\frac{a_0}{\pi(v^2+a_0^2)},\qquad
+ \chi(v)=\min(1,(2-2|v|)_+),
+\]
+where $a_0\le 10^{-6}$ is its strength and the data and open matrix are fixed, the conditional expected increase in ${\mathcal{E}}$ is at most $2|\mu|m_a(f)$, with
+\[
+ |\mu|\le10^5,\qquad |\mu|\le10^5\sqrt{a_0}\quad\text{if }|g|>\sqrt{a_0}.              \tag{2}
+\]
+
+\textbf{(b) Lemma 2.} For any contraction $B_c$, the moment of order $p$ on the uniform circle of either
+\[
+ \|U(I-zB_c)^{-1}V\|_2,\qquad |\operatorname{tr}D'(I-zB_c)^{-1}|
+\]
+is at most $10^4$ times, respectively, $(\|U\|_2\|V\|_2)^p,\ \|D'\|_{\mathrm{tr}}^p$, for $0<p\le1/2$.
+
+\textbf{(c) Averaging convention.} If the diagonal on a coordinate subspace of rank $k$ in a passive matrix increases by a real scalar $u$, the integral over any interval of the trace of the imaginary part of the inverse on those coordinates is at most $k\pi$. For systems with a varying real diagonal of derivative $D'(u)$ we also use
+\[
+ \partial_u\arg\det\mathcal L=\operatorname{tr}(D'(u)\operatorname{Im}G).
+\]
+For a strictly passive matrix the continuous argument can be chosen in $[-k'\pi,0]$ where $k'$ is its full dimension.
+
+\end{statement}
+\begin{proof}
+\noindent\textbf{Part (a), proof of Lemma 1.}
+\step{1}{1} A kernel vector of $\mathcal L$ vanishes at all ports by taking imaginary parts, so is also in the kernel with the physical real diagonals and no absorption.
+\pf That determinant has leading monomial $\prod q_j$ and vanishes on a null set by slicing in one variable at a time. This covers adaptive choices and all deterministic restrictions in the finite graph. For a general invertible passive $\mathcal L$, writing $D_0=-\operatorname{Im}\mathcal L$,
+\[
+ \operatorname{Im}G=G^*D_0G=GD_0G^*,\qquad
+ \|Y^{\mathsf t}GY\|\le1\quad(D_0\ge YY^{\mathsf t}).
+\]
+Indeed subtract the two inverses and bound the squared output by the imaginary part of the input-output inner product. Expansion of $S^*S$ now gives $I$ for the stated system. Schur complements preserve passivity and any absorption on retained coordinates, by evaluating the quadratic form on the vector extended to solve the eliminated rows.
+\step{1}{2} The change to $\mathcal L$ in (1) is $(u+\ii)Y_cY_c^{\mathsf t}$ with $Y_c$ the removed columns.
+\pf Multiplying out the inverse update and using $2\ii Y_c^{\mathsf t}GY_c=B_c-I$ gives (1). The inverse exists off a finite exceptional set of $u$, since the determinant is nonzero at $-\ii$. As $\|B_c\|\le1$, (1) is analytic in the disk. Its rational entries extend across the circle since their unitary boundary values exclude genuine poles.
+\step{1}{3} For one removal let $p=T_c$, $\gamma=z/(1-bz)$, $\mu=\E\gamma$ if $|b|<1$.
+\pf If $|b|=1$ then $p=0$ and use $\mu=0$. Subtract $f_a$, and for each scalar component form its remaining diagonal matrix $D_f$. Unitarity gives energy $\operatorname{tr}(D_f^2-D_f D D_f D^*)$ before closure. Its change is
+\[
+ -2\operatorname{Re}(\gamma p^{\mathsf t}D_fD^*D_fp)-|\gamma|^2(p^*D_fp)^2.
+\]
+The first coefficient is bounded in modulus by $2\|D_fp\|^2$ and the last term is nonpositive. Add the components.
+\step{1}{4} Without the cutoff, $u=v/a_0$ gives uniform $z=\ee^{\ii\alpha}$ and mean zero by the geometric series.
+\pf The deleted fraction $\mathsf d_0(\alpha)=1-\chi(a_0\cot(\alpha/2))$ is supported on $|\alpha|\le4a_0$ modulo $2\pi$, has Lipschitz bound $10/a_0$ by differentiation on the sloping parts, and the surviving normalisation exceeds $1/2$. On this arc $|1-bz|\ge2|g|-4a_0$, proving the second bound. For the first bound, the sum of absolute Fourier coefficients of $\mathsf d_0$ is at most
+\[
+ \Big(\sum_{k\in\Z}(1+a_0^2k^2)^{-1}\Big)^{1/2}
+ \left(\int (\mathsf d_0^2+a_0^2|\mathsf d_0'|^2)\,\frac{d\alpha}{2\pi}\right)^{1/2}
+ \le (5/a_0)^{1/2}(200a_0)^{1/2}.
+\]
+This follows from Cauchy--Schwarz, Parseval and integral comparison. It bounds the deleted integral by expansion of $\gamma$. This proves (2).
+\qedstep{1}
+\pf Step $\langle1\rangle1$ (unitarity), step $\langle1\rangle2$ (formula (1)), steps $\langle1\rangle3$ and $\langle1\rangle4$ (the energy change and the bounds (2)).
+
+\medskip\noindent\textbf{Part (b), proof of Lemma 2.}
+\step{1}{1} Write $Z=(I-zB_c)^{-1}$.
+\pf The real part of $2Z-I$ is $Z^*(I-|z|^2 B_c^*B_c)Z\ge0$. For any scalar analytic $a$ with positive real part, $\operatorname{Re}a^p\ge\cos(p\pi/2)|a|^p$. Averaging on inner circles, then applying Fatou at the rational boundary values, bounds the moment by $2|a(0)|^p$. This applies to $v^*Zv$ and $\operatorname{tr}D'Z$ for positive $D'$ (zero mass is trivial). Decompose general $D'$ into positive and negative parts of its Hermitian real and imaginary parts, each of trace at most $\|D'\|_{\mathrm{tr}}$. Subadditivity proves the trace assertion, in particular the scalar bilinear estimate with constant 8.
+\step{1}{2} For independent random sign vectors $l,r'$ and any matrix $C'$,
+$\E|l^{\mathsf t}C'r'|^2=\|C'\|_2^2$ and its fourth moment is at most $9\|C'\|_2^4$.
+\pf For a single sign sum of Hilbert vectors the fourth moment is at most three times the squared sum of squared lengths, by expanding and keeping the three pairings. Apply first to $l$, then to the column sum in $r'$. Thus with probability at least $1/36$ the modulus exceeds $\|C'\|_2/\sqrt2$ when the matrix is nonzero, by Cauchy--Schwarz on the upper part of the second moment. Apply this to $UZV$, then the scalar bound of step 1 with vectors $U^*l,Vr'$. Their expected norm powers are bounded by $\|U\|_2^p,\|V\|_2^p$ by Jensen. The constant follows.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$; the report ends step $\langle1\rangle2$ with ``The constant follows.''
+
+\medskip\noindent\textbf{Part (c), the averaging convention.}
+\step{1}{1} The integral over any interval of the trace of the imaginary part of the inverse on those coordinates is at most $k\pi$.
+\pf Add $-\ii \epsilon I$, eliminate the complement and sum the diagonal of the inverse in triangular form. Each eigenvalue contributes a translated Cauchy kernel of integral $\pi$, by strict passivity. Fatou removes the regularisation wherever the inverse exists.
+\step{1}{2} For a strictly passive matrix the continuous argument can be chosen in $[-k'\pi,0]$, and $\partial_u\arg\det\mathcal L=\operatorname{tr}(D'(u)\operatorname{Im}G)$.
+\pf By summing the arguments in the lower half-plane, including multiplicity. Continuity follows from continuity of the multiset of polynomial roots. The derivative follows by differentiating the determinant.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark}
+\emph{Reading.} In the report's statement of Lemma 1 the symbol $\mu$ of (2) and the closing phase $z$ are not tied together: $\mu$ is defined in step $\langle1\rangle3$ of the proof, $\mu=\E\gamma$ with $\gamma=z/(1-bz)$ if $\abs b<1$ and $\mu=0$ if $\abs b=1$, where $z=(u+\ii)/(u-\ii)$ is the phase of (1) and the expectation is over the increment $u=v/a_0$ with the cutoff-Cauchy conditional density of the statement. The statement above leaves the report's wording unchanged; this remark records that reading, which is the transcriber's and adds no hypothesis. In the same way ``the conditional expected increase in $\mathcal E$'' is read as the expected value of $\mathcal E_{S(z)}(f)-\mathcal E_S(f)$ (energy after closure minus energy before; step $\langle1\rangle3$ speaks of ``energy $\operatorname{tr}(D_f^2-D_fDD_fD^*)$ before closure'' and ``its change'').
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The adjacency $A$ is the real symmetric adjacency of a finite graph and the diagonal data are real: the node concerns the lattice without magnetic field. REVIEW56b (round 2, lines 14 to 28), which audited sections 1 to 10 of the report with the magnetic hopping $A_\phi$ in place of $A$ ($\phi\notin\pi\Z$), finds that step $\langle1\rangle3$ of part (a) is the first step that fails there: it uses $S=S^{\mathsf t}$ (reciprocity $\abs{S_{ja}}^2=\abs{S_{aj}}^2$, available for $\phi\in\pi\Z$). Nothing in this node is a statement for $H_\phi$ with $\phi\notin\pi\Z$. (ii) The statements of this node do not mention $w$ or $E$; the hypotheses $2\le w\le3$, $\abs E\le4096$ enter from section 3 of the report on. (iii) The constants of (2) are for $a_0\le10^{-6}$. (iv) Part (c) is an average over a real shift of the diagonal of a passive matrix; it is used with a varying diagonal only through the stated derivative formula.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 section 2 question 7 (lines 192 to 211): the referee's programs \texttt{review56\_gemini\_scratch/verify\_identities.py} and \texttt{verify\_extra.py} (run with \texttt{nice -n 10 python3 -B <path>}; no sampling) verified, on a $3\times3$ patch of the square lattice with five ports including two coincident ports at one site, in exact Gaussian rationals: $S=S^{\mathsf t}$ and $S^*S=I$ identically; formula (1) identically when two ports (one of the two coincident ones) are removed; the before-closure trace identity and the single-removal energy change of step $\langle1\rangle3$ for two-component data. In 60-digit \texttt{mpmath} on the same patch: $\partial_r\arg\det\mathcal L(r)=\operatorname{tr}(D'(r)\operatorname{Im}G(r))$ with both a positive ($+1$) and a negative ($-1/(2+r)^2$) diagonal derivative, to error $7.04\times10^{-37}$. For (2), 50-digit quadrature at $a_0=10^{-6}$: $\abs\mu\le0.5\ll10^5$ for $\abs g\ll\sqrt{a_0}$ and $\abs\mu\le2.21\times10^{-4}\ll100=10^5\sqrt{a_0}$ for $\abs g=2\sqrt{a_0}$. For Lemma 2 the referee's constant is $\le36\cdot2^{1/4}\cdot8<343<10^4$ (REVIEW56 line 28). These are identities and two sample evaluations of (2), not a proof of the inequalities; the proof is the report's.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56b section 5 item 1 (line 193): at $\phi=0$, $S=S^{\mathsf t}$ gives $p^{\mathsf t}D_f\bar p=p^*D_fp\in\R$, so the quadratic term of step $\langle1\rangle3$ is $-\abs\gamma^2(p^*D_fp)^2\le0$ and $\abs{p^{\mathsf t}D_fD^*D_fp}\le\norm{D_f\bar p}\norm{D_fp}=m_a(f)$, giving $2\abs\mu m_a(f)$; the Fourier-norm bound on $\mathsf d_0(\alpha)=1-\chi(a_0\cot(\alpha/2))$ was re-checked (support in $[-4a_0,4a_0]$, $\abs{\mathsf d_0'}\le2/a_0\le10/a_0$, surviving normalisation $>1/2$, bound $<64\ll10^5$).
+\end{remark}
+\begin{remark}
+\emph{Attribution.} The report (its section 14) names the unrefereed manuscript OpenAI, \emph{Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder}, dated September 23, 2026, as the source of the scattering energy, the projected boundary weight, the derivative test for a small root response, the comparison along thinnings, the observation method, the planar first variation, the analytic determinant test and the annular contraction. The author states that the relevant sections of the repository PDF were read directly (Lemmas 3.1 to 3.5, section 4.1, Proposition 5.1 and sections 5.2 to 5.6, Propositions 6.1 and 6.2, Theorem 7.3 and Lemma 7.4, Lemma 8.1 and Proposition 8.2, Proposition 9.1 with its proof, Theorem 10.1 with its annular argument) and that the manuscript was used ``as an unverified source of ideas'': the arguments needed are given in the report, and the author did not verify that manuscript's uniform-disorder theorem or use it as an input. REVIEW56 section 3 (line 221) finds the report's attribution of ideas to the unrefereed 2026 manuscripts, used strictly as inspiration with every required step proved from scratch, accurate; REVIEW56 line 8 says that no unrefereed preprint was used as an input.
+\end{remark}
+\begin{remark}
+\emph{Notation.} The report's $d_0(\alpha)$ is written $\mathsf d_0(\alpha)$ because $d$ is reserved (the dictionary's $d=R+1$); $\mathsf d_0$ is the deleted fraction of the cutoff and is local to this node. The report's $T_c$, $B_c$, $D_f$, $D_0$, $D'$ are local (blocks of $S$, diagonal matrices, a matrix); $t$ without subscript does not occur. The symbol $Y$ is the matrix of port columns, not a landing set; $\mathcal L$, $G$, $S$ are local to this node and to its dependants, and $\mathcal E_S(f)$ is the report's scattering energy, not an expectation. See \texttt{consolidation/rename/oc.md}.
+\end{remark}

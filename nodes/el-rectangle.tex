@@ -1,0 +1,64 @@
+\nodehead{el-rectangle}{Contraction of the block norm in a physical rectangle, and its iteration}{accepted}{\nref{oc-ports}, \nref{oc-tiles}, \nref{oc-screening}, \nref{oc-jumps}, \nref{oc-planar}, dictionary}
+\units{$J$-units: energies and potentials in units of $J$, $w=\sigma/J$, $q_j=wv_j-E$; the matrix to invert is $\diag q-A-\ii YY^{\mathsf t}$ (\nref{oc-ports}); radii and distances in the maximum norm unless a Manhattan norm is written}
+\provenance{REPORT56 \S8 (Lemma 12 with display (25) and its proof steps 1 to 5, display (26); Lemma 13 with display (27) and its proof)}{REVIEW56 component row ``Lemma 12 \& Lemma 13'' (CORRECT: ``Cutoff comparison, Cauchy-shift pointwise domination, 10000-step attenuation, and independent $(U_{\mathrm{in}},V'_{\mathrm{out}})$ decoupling verified''), Question 5 items 1 to 3, and REVIEW56b \S5 item 5 (Lemma 12 step 2 rechecked); no repair required}{referee: Lemma 12 multiplier $4.47\times10^{-224}<10^{-10}$ and the geometric data $r_{10000}\ge3.91\,r>2r$ recomputed; nothing sampled; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} Fix $w=\sigma/J\in[2,3]$ and an energy $E$ with $\abs E\le4096$ (in units of $J$). Ports, the matrix $G$ and the scattering matrix $S=I+2\ii Y^{\mathsf t}GY$ are those of \nref{oc-ports}; $\norm{\cdot}_2$ is the Hilbert--Schmidt norm. Let $n$, $m$, $r$ be chosen as in Corollary 11 of \nref{oc-planar}: $n=n_j$ is one of the indices $n_j$, $0\le j<j_*$, of the list (24) of \nref{oc-planar} with $d_n^\circ<u_*=10^{-2000}$ (the density $d_n^\circ$ of \nref{oc-jumps}), $m=n_{j+1}$ and $r=L_m^{100}$, where $L_k=2^k10^{10^{13}}$; always $r\le r_*$. Put
+\[
+ \mathsf C_0=10^6,\qquad \lambda=\mathsf C_0/r,\qquad s=1/4 .
+\]
+In this node the system is a finite physical rectangle with true Gaussian potentials and a \emph{mask}: a deterministic set of sites of the rectangle each carrying one port of strength $\lambda$ (at most one per site).
+
+(a) (\emph{Lemma 12.}) Let the rectangle contain two sites $x,y$ with $\abs{x-y}_\infty\ge10r$. Let $X$, $Y'$ be arbitrary sets of mask ports within radius $r$ of $x$, $y$ respectively. Fill every unoccupied site of
+\[
+ \mathcal C=\{i\text{ in the rectangle}:2r\le\abs{i-x}_\infty\le4r\}
+\]
+with a port, and let $S$ be the scattering matrix of this filled system; put $U=\norm{S_{\mathcal CX}}_2$, $V'=\norm{S_{\mathcal CY'}}_2$, $D''=\norm{S_{Y'X}}_2$, and let $S^{\mathrm{old}}$ be the scattering matrix of the system with the original mask. Uniformly in the masks,
+\[
+ \E U^2\le10^{-1900},\qquad
+ \E\norm{S^{\mathrm{old}}_{Y'X}}_2^s\le10^{-10}\,\E(V')^s.\tag{1}
+\]
+
+(b) (\emph{Lemma 13.}) For every finite rectangle, any such mask, and sets $X$, $Y'$ of mask ports within radius $r$ about any sites $x$, $y$ (no separation restriction), with $S$ the scattering matrix of the system with the mask,
+\[
+ \E\norm{S_{Y'X}}_2^{1/4}\le100\,r^{1/4}\exp\bigl(-\abs{x-y}_\infty/(8r)\bigr).\tag{2}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} The stage-$m$ block satisfies $\E U_m^2\le10^{-1980}$ for the artificial ports of the filled mask.
+\pf Retain the filled mask in the auxiliary scheme from stage $n$ to $m$. The radial voltage one through $r$, zero from $2r$ on and linear between has Lipschitz bound $1/r$ and support radius $2r$. Use (13) of \nref{oc-jumps} (Lemma 8 (c)) with radius $2r$, and (8) of \nref{oc-tiles} (Lemma 5) on the entire rectangle. Its small-tile oscillation charge is at most $10^8$, since a narrow tile has diameter below 150, at most $(4r+301)^2$ affected tiles occur and each oscillation is at most $150/r$. All size conditions hold since the longer side is at least $10r$, $r\ge S_n^\circ$, and $\lambda\le\min((2r)^{-1/2},L_m^{-32})$. The squared stage-$m$ block $U_m^2$ for the corresponding artificial ports is bounded by the energy. Thus
+$\E U_m^2\le(1+b_n)4\cdot10^7(d_n^\circ+\mathscr B_n^{-2})+10^8b_n\le10^{-1980}$.
+This use of (13) of \nref{oc-jumps} includes narrow rectangles, where the edge contribution alone suffices.
+\step{1}{2} The first inequality of (1) holds: $\E U^2\le10^{-1900}$.
+\pf The probability of any slot at level at least $m$ in a tile touching radius $5r$ is at most $2(10r+301)^2 2^{-L_m^3/2}\le r^{-10}$. Otherwise the stage-$m$ and true systems agree there. Cut off the stage-$m$ fields sourced at $X$ by a multiplier one through $2r$ and zero from $3r$ on, linear in between. By (21) of \nref{oc-planar} the output in $\mathcal C$ in the true system has $U\le(1+4/\mathsf C_0)U_m$. Specifically, the absorbed cutoff fields themselves cost at most $U_m/2$, and the correction costs $4U_m/(2r\lambda)$ before multiplying by 2. On failure $U^2\le(2r+1)^2$ by unitarity. This gives the first inequality in (1).
+\step{1}{3} Inequality (3) holds.
+\pf Close just the newly added ports with one common phase. By (1) of \nref{oc-ports}, Lemma 2 of \nref{oc-ports} and $(a+b)^s\le a^s+b^s$, the mean over that phase of the $s$-power of the resulting block is at most
+$(D'')^s+10^4(UV')^s$.
+The closed system is the old mask with Gaussian variables $q_i$ shifted on the new sites by a common amount $v$ of Cauchy scale $\lambda$. This mixture dominates $1/(10^4 \mathsf C_0)$ times the unshifted law. Indeed at each output point take whichever of $[0,1/(10r)]$ and $[-1/(10r),0]$ makes the linear exponent in the product density ratio nonnegative. The quadratic exponent is at least $-81r^2 v^2/(2w^2)\ge-1$. The chosen interval has probability at least $1/(100 \mathsf C_0)$ by the Cauchy density. Therefore
+\[
+ \E \|S^\mathrm{old}_{Y'X}\|_2^s\le10^8 \mathsf C_0\,\E [(D'')^s+(UV')^s].       \tag{3}
+\]
+\step{1}{4} Deterministically $D''\le2^{-10000}V'$.
+\pf For integer $l'=\lceil 8/\lambda\rceil\le9r/\mathsf C_0$ put $r_j=4r-jl'$, $j=0,\ldots,10000$. For the fields sourced at $Y'$ cut off to one through radius $r_j$, zero from $r_{j-1}$ on, linearly between. The source disappears and (21) of \nref{oc-planar} bounds the norm of the scattering output through $r_j$ by half the norm in the part of $\mathcal C$ through $r_{j-1}$, since $4/(l'\lambda)\le1/2$. The starting norm for the latter is $V'$ and $r_{10000}>2r$. This proves the claim by iteration and transpose symmetry.
+\step{1}{5} The second inequality of (1) holds.
+\pf For $U$ keep the field through radius $3r$ and replace the exterior by fresh independent Gaussians, giving $U_\mathrm{in}$. For $V'$ keep the field strictly outside that radius and replace the rest by a second independent copy, giving $V'_\mathrm{out}$. The mask is unchanged. For $U_\mathrm{in}$ use a cutoff one through $2r$, zero from $3r$ on. For $V'_\mathrm{out}$ use zero through $3r+1$, one from $4r$ on. Correct the two cutoff fields in the original system as in step $\langle1\rangle2$. The slope is at most $2/r$, so $U\le2U_\mathrm{in}, V'\le2V'_\mathrm{out}$. These two comparison variables are independent with the respective original laws, by disjoint use of original variables and fresh copies. Hence
+\[
+ \E (UV')^s\le 4^s(\E U^2)^{s/2}\E (V')^s .
+\]
+The multiplier in (3) is thus at most $10^{14}(2^{-2500}+2\cdot 10^{-1900/8})<10^{-10}$, proving (1).
+\step{1}{6} Inequality (2) holds (the proof of Lemma 13, a single step).
+\pf At distance at least $10r$, partition $\mathcal C$ into at most 100 subsets of diameter at most $r$, by dividing the containing square along each axis into consecutive intervals of at most $r+1$ lattice points. Choose a center in each nonempty subset. Their distances to $y$ are at least $|x-y|_\infty-4r$. The $s$-power of the Hilbert--Schmidt norm $V'$ is bounded by the sum of those powers for the subsets. The filled mask belongs to the same class. Thus the supremum of the moments over masks, sets and centers at distance at least $l'$ is at most half the corresponding supremum at $l'-4r$ when $l'\ge10r$, by (1). The supremum over an empty family is zero. At smaller separations use $(2r+1)^{1/4}$ by rank and unitarity. Iterating and using $\log2>1/2$ gives (2), also if the rectangle is too short to admit the first step.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give the first inequality of (1); steps $\langle1\rangle3$ to $\langle1\rangle5$ give the second, which uses the first; step $\langle1\rangle6$ gives (2) from (1).
+\end{proof}
+\begin{remark}
+\emph{Numbering.} Steps $\langle1\rangle1$ to $\langle1\rangle5$ are steps 1 to 5 of the report's proof of Lemma 12, step $\langle1\rangle6$ is the one step of its proof of Lemma 13. Display (1) is the report's (25), (2) its (27), (3) its (26). Inequality (3), proved in step $\langle1\rangle3$, is the report's display (26); it is an intermediate inequality and does not enter the statement. References to Lemma 1, Lemma 2 and to displays (1), (8), (13), (21) are to the report's numbering; the nodes holding them are named at each use (see \texttt{consolidation/rename/el.md}).
+\end{remark}
+\begin{remark}
+\emph{Reading.} The report says ``fill any unoccupied sites of $\mathcal C$ with a port''. The strength $\lambda$ of the filled ports is the transcriber's reading, from ``any deterministic mask of ports of strength $\lambda$'' in the first paragraph of the section and from the cost $4U_m/(2r\lambda)$ in step $\langle1\rangle2$; it does not strengthen the statement. Likewise the report writes ``within radius $r$'' without saying the norm; the maximum norm is the report's convention (Notation: ``Local geometric radii and distances use the maximum norm unless specified'').
+\end{remark}
+\begin{remark}
+\emph{Scope.} The numbers $n$, $m$, $r$ are those of Corollary 11 of \nref{oc-planar} for the given $(w,E)$; the index $n$ may depend on $E$ and $w$, while $r\le r_*$ uniformly. In step $\langle1\rangle1$ the hypotheses $r\ge S_n^\circ$, $\lambda\le\min((2r)^{-1/2},L_m^{-32})$ and ``longer side at least $10r$'' are those the report lists as ``all size conditions''. The statement (a) is about a rectangle that contains $x$ and $y$ at distance at least $10r$; (b) has no such hypothesis. \nref{el-test} replaces steps $\langle1\rangle1$ and $\langle1\rangle2$ by a finite test.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 verified, with exact symbolic or high-precision arithmetic and without sampling, the parameter hierarchy of Lemma 12 (multiplier $4.47\times10^{-224}<10^{-10}$), the geometry of step $\langle1\rangle4$ ($l'=\lceil8/\lambda\rceil\le9r/\mathsf C_0$ and $r_{10000}\ge3.91\,r>2r$), the pointwise domination $p_{\mathrm{mix}}\ge(10^4\mathsf C_0)^{-1}p_0$ of step $\langle1\rangle3$, and the decoupling of step $\langle1\rangle5$ (for the Lemma 13 step: $\mathcal C$ covered by at most $8\times8=64\le100$ subsquares of side at most $r+1$, contraction by $100\cdot10^{-10}=10^{-8}<1/2$ per step of $4r$). These are checks of constants and of identities, not of the inequalities of (1) and (3) as such.
+\end{remark}

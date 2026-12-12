@@ -1,0 +1,110 @@
+\nodehead{oc-cells}{Fixed-size cells with increasing barrier height: local estimates}{checked}{\nref{oc-ports}, \nref{oc-interface}}
+\units{energies in units of $J$ ($q_j=wv_j-E$, $w=\sigma/J\in[2,3]$, $\abs E\le4096$); local lengths in lattice sites}
+\provenance{REPORT56 section 3 (lines 175 to 261): Lemma 4 with displays (5), (6), (7)}{REVIEW56 section 1, component row Lemma 4 (CORRECT; checked for square and narrow tiles down to short side $1$ and coincident artificial ports $\lambda\le a_0$; formula (7) and the monomial extraction of step $\langle1\rangle5$ verified symbolically and to 48+ digits); REVIEW56b section 5 item 2 (re-audit of step $\langle1\rangle5$); no repair required (REVIEW56 section 4)}{formulas (6), (7) and the monomial extraction by the referee's exact and 60-digit programs on miniature planar tiles; no sampling}
+\begin{statement}
+\emph{Conventions of the report} (its Notation, lines 25 to 34). All logarithms are natural. $w=\sigma/J\in[2,3]$ and energies $E$ are in units of $J$; $q_j=wv_j-E$, so the matrix to invert is $\operatorname{diag}q-A$ (the benchmark means exactly $w=2309/1000$), the $v_j$ being independent standard Gaussians. Local geometric radii and distances use the maximum norm $\abs{i-j}_\infty$ unless specified. $\norm\cdot$, $\norm\cdot_2$, $\norm\cdot_{\mathrm{tr}}$ are the Euclidean or induced operator norm, the Hilbert--Schmidt norm and the trace norm; a transpose is written ${}^{\mathsf t}$, an adjoint ${}^*$. Subscripts naming sets on $A$ denote adjacency restricted to those sets. Indices of ports also denote their locations in geometric formulas. All lattice side lengths count sites. All grids are axis-aligned. The imaginary unit is written $\ii$ (the report writes $i$). All auxiliary randomness is integrated along with the Gaussian variables; the underlying physical variables always have their original product law, and uniform intervals and Cauchy kernels describe auxiliary conditioning of a Gaussian law. Only planar rectangles, including their boundary layers, are used, and all finite-volume claims refer to open boundaries.
+
+\textbf{Setting (section 3 of the report).} Assume $|E|\le4096$ until section~10 of REPORT56. Use integer parameters
+\[
+ B_*=10^{10^{10}},\qquad L_0=10^{10^{13}},\qquad L_j=2^jL_0\quad(j\ge0),\qquad
+ p(L)=2^{-L^3}.
+\]
+Here $L$ denotes a \textbf{barrier height}. At height $L=L_j$ put $e_*=L^{-16}$, $a_0=e_*^2$. Use one root at the tile center. Write $I$ for the nonroot part of $\{|x|_1\le16\}$ in a square tile and of the 33 central columns $\{|x_1|\le16\}$ in a narrow tile, with coordinates relative to the root. Put $O=V\setminus(I\cup\{\text{root}\})$, $\mathsf J_0=I\cup O$. The origin of the column index is the central column.
+
+Use the following auxiliary branch law.
+\begin{itemize}
+\item On $B$ take \nref{oc-interface} (section~2 of REPORT56). On $I$ use independent uniforms on $[L,2L]$, except in the central column of a narrow tile where the nonroot values are uniform on $[10,11]$.
+\item On $O$ take independent uniforms on $[10,11]$ and add a common independent uniform $r\in[0,1]$ on $Z^+\subset O$. All blocks just specified are independent.
+\item Put $A_0=\operatorname{diag}q_{\mathsf J_0}-A_{\mathsf J_0}$, and $p_0$ the vector of root neighbors in $\mathsf J_0$. The reference for the root is $c=p_0^{\mathsf t}A_0^{-1}p_0$. Set the physical $q$ there to $c+v$, using the cutoff law of Lemma 1 (\nref{oc-ports}) at strength $a_0$. All unused sites retain their Gaussian law.
+\end{itemize}
+Since $A_0\ge6I_{\mathrm{id}}$ (here $I_{\mathrm{id}}$ denotes identity), $0\le c\le 2/3$. On opening the branch replace its root by $c$ with strength $a_0$. In addition allow one artificial port of strength $\lambda$ on any prescribed sites, independent of the disorder. In all cell comparisons $0\le\lambda\le a_0$, with zero denoting absence. Such a port survives cell closure.
+
+\textbf{Lemma 4 (local estimates).} Freeze all exterior data beyond $V\cup B$, including other open cells, and a source port $j'$ there. Write $a$ for the active root. For a common nonnegative number $W_{\mathrm{ext}}$ independent of the height, the conditional branch means satisfy
+\[
+ B_*^{-1}W_{\mathrm{ext}}\le\E |S_{j'a}|^2\le B_* W_{\mathrm{ext}},\qquad
+ \E[|\mu|\,|S_{j'a}|^2]\le L^{-15}\E |S_{j'a}|^2.                 \tag{5}
+\]
+Uniformity includes fixed masks and arbitrary exterior volume. The estimates also hold when the only source is an exterior artificial port.
+\end{statement}
+\begin{proof}
+\step{1}{1} Eliminate the exterior, yielding a fixed passive matrix plus the boundary diagonal on $B$, denoted by $D$ as in \nref{oc-interface} (section~2 of REPORT56), and a fixed source $k$ including the source strength factor.
+\pf Schur complements here and in the comparison between heights are legitimate for almost every exterior. In fact the exterior restrictions with real changes only at ports have the null-set property of Lemma 1, and all tile decisions have sublaws absolutely continuous in the true variables. Eliminate $I_{\mathrm{id}}-P$ on $B$, obtaining $\widehat D,\widehat k$ on $P$, so
+\[
+ \widehat D^{-1}=PD^{-1}P,\qquad
+ k_*=(\widehat D-\ii I_{\mathrm{id}})^{-1}\widehat k=P(D-\ii P)^{-1}k,\qquad
+ W_{\mathrm{ext}}=\E_B\|k_*\|^2 .
+\]
+Below $M_b$ denotes its restriction to $P$. The resulting matrix on $V\oplus P$ has cut entries $-M_b,-M_b^{\mathsf t}$. Put $u=\sqrt{a_0}G e_{\mathrm{root}}$ there, $g=\sqrt{a_0}u_{\mathrm{root}}$. Then $|S_{j'a}|=2|\widehat k^{\mathsf t}u_P|$. Explicitly, if the exterior block is $D_e$, its incident column $y_{j'}$ and the matrix from exterior to boundary $C_e$, then $k=-C_eD_\ee^{-1}y_{j'}$. The outgoing pairing with $y_{j'}$ against the root solution is $k^{\mathsf t}u_B$ by transpose symmetry. Eliminating the missing directions replaces that pairing by $\widehat k^{\mathsf t}u_P$. The $Z$-rows have coefficients of modulus at most 13, use only $Z^+$ and $P$, and the smallest singular value of the cut is at least 1. The $P$-rows give $\widehat D u_P=M_b^{\mathsf t}u_Z$. In particular $\|u_P\|\le(13+4)\|u_{Z^+}\|$ by the diagonal and adjacency norms. Thus
+\[
+ |\widehat k^{\mathsf t}u_P|\le \|k_*\|\|(\widehat D-\ii I_{\mathrm{id}})u_P\|
+ \le 30\|k_*\|\|u_{Z^+}\| .                                                     \tag{6}
+\]
+\step{1}{2} The root profile on $Z^+$ obeys $\|(A_0^{-1}p_0)_{Z^+}\|\le10^{30}e_*$.
+\pf For details, denote by $\mathcal D_I$ the undamped inner block, by $C_{OI}$ the positive adjacency from $I$ to $O$, and put $b=C_{OI}\mathcal D_I^{-1}p_0$, restricting $p_0$ to $I$ in such expressions. In the walk series for $\mathcal D_I^{-1}$, each arrival at a vertex divides by its diagonal. The series converges by row sum at most $4/10$. To enter $O$ every contributing walk visits at least 16 high sites, counting repeats. For $m\ge16$ internal visits there are at most $4^{m+1}$ walks starting at the root and taking a last step into $O$, each bounded by $L^{-16}10^{16-m}$. Hence $\|b\|\le10^{15}e_*$. Solving the $O$-rows by the Schur complement of $\mathcal D_I$ (inverse norm at most $1/6$ by compression) proves the stated bound. With artificial absorption, the same walk estimate holds in modulus. The undamped $b$ is nonnegative, supported on the first layer of $O$ (radius 17 in the diamond or columns $\pm17$). On each such site $b\ge10^{-200}e_*$ by one shortest path, using at most 127 central-column steps of weight at least $1/11$ and 16 high visits of weight at least $1/(2L)$.
+\step{1}{3} With the common shift $r$ on $Z^+$, differentiation gives
+\[
+ |c'|=\|(A_0^{-1}p_0)_{Z^+}\|^2,\qquad
+ g'=-u_{Z^+}^{\mathsf t}u_{Z^+}-(c'/a_0)g^2,\qquad |c'|/a_0\le10^{60}.
+\]
+\pf Here $c'\le0$. Ward's identity in Lemma 1 gives $|g|^2\le\operatorname{Im}g\le1$ and
+$\|u_{Z^+}\|^2\le\operatorname{tr}_{Z^+}\operatorname{Im}G$, where the trace is compressed. The phase formula in \nref{oc-ports} (section~1 of REPORT56) integrated on the unit interval gives
+\[
+ \int\operatorname{tr}_{Z^+}\operatorname{Im}G\,dr\le 10^{62}.
+\]
+Indeed the root contribution to the derivative is $c'\operatorname{Im}g/a_0$, and the phase range is at most $6000\pi$. This estimate first holds with extra $-\ii \epsilon I_{\mathrm{id}}$, then by Fatou. The generic inverse for the actual system follows also by restoring the root in a putative kernel and varying the independent physical coordinates. For the complex symmetric matrix, $\operatorname{Im}G=G^*(-\operatorname{Im}G^{-1})G$ is entrywise real. Cauchy--Schwarz for this positive matrix gives
+\[
+ \|(\operatorname{Im}u)_{Z^+}\|^2\le\operatorname{Im}g\,\operatorname{tr}_{Z^+}\operatorname{Im}G .
+\]
+On $|g|\le e_*$, integrate the real part of the formula for $g'$ using
+$\|u_{Z^+}\|^2=\operatorname{Re}(u_{Z^+}^{\mathsf t}u_{Z^+})+2\|(\operatorname{Im}u)_{Z^+}\|^2$.
+There are at most $10^6$ component intervals after removing poles. Indeed $c$ is a quotient of determinants of degree at most 6000, the root row occurs at most once in the full determinant, and clearing that denominator gives degrees at most 12000 in the inverse ratio for $g$. The squared inequality and poles give the stated count, also for an identically saturated inequality. Each endpoint difference costs at most $2e_*$, taking one-sided limits. It follows that
+\[
+ \int_{|g|\le e_*}\|u_{Z^+}\|^2\,dr\le10^{64}e_* .
+\]
+With (6) and (2) this gives the upper bound in (5) with $10^{68}$ and bounds the error mean by $10^{75}e_*W_{\mathrm{ext}}$.
+\step{1}{4} We prove the lower bound without any lower singular-value condition on interior resonant matrices.
+\pf Retain the boundary event in (3). Eliminate $P$ and $I$, writing $\mathcal D_{I,\lambda}$ for the inner block including its prescribed absorptions, $b_\lambda=C_{OI}\mathcal D_{I,\lambda}^{-1}p_0$, $c_{I,\lambda}=p_0^{\mathsf t}\mathcal D_{I,\lambda}^{-1}p_0$. In these formulas the positive hopping adjacency is used in $b_\lambda$. Rescale the root row and column by $e_*^{-1}$, so the incident root vector becomes the unit coordinate. The reduced matrix and the exterior source on $O$ are
+\[
+ {\mathcal{A}}=\begin{pmatrix}
+ (c-c_{I,\lambda}-\ii a_0-\ii \lambda_{\mathrm{root}})/e_*^2 & -b_\lambda^{\mathsf t}/e_*\\
+ -b_\lambda/e_* & D_O
+ \end{pmatrix},\qquad l_b=M_b\widehat D^{-1}\widehat k ,
+\]
+\[
+ D_O=\operatorname{diag}(q_O-\ii \lambda_O)-A_O-
+ C_{OI}\mathcal D_{I,\lambda}^{-1}C_{OI}^{\mathsf t}-M_b\widehat D^{-1}M_b^{\mathsf t}.
+\]
+Here $\lambda_i$ is either 0 or $\lambda$. The source is supported on $Z$, and $\|l_b\|\ge\|k_*\|$ since $k_*=(I_{\mathrm{id}}-\ii \widehat D^{-1})^{-1}\widehat D^{-1}\widehat k$, the inverse factor contractive by $\operatorname{Im}\widehat D^{-1}\ge0$. We have
+\[
+ |\widehat k^{\mathsf t}u_P|=\left|\frac{(b_\lambda/e_*)^{\mathsf t}\operatorname{adj}(D_O)l_b}{\det{\mathcal{A}}}\right|.                       \tag{7}
+\]
+Expand the root cofactor or solve the block equations and clear denominators. In particular \emph{the numerator is independent of the calibrated root diagonal}. All entries have modulus at most $10^{100010}$. For the root entry use $c-c_{I,0}=b^{\mathsf t}(A_{0}/\mathcal D_I)^{-1}b$, with slash denoting the Schur complement, step 2, and $|c_{I,\lambda}-c_{I,0}|\le\lambda$ by inverse difference. Thus $|\det{\mathcal{A}}|\le10^{10^9}$ by the permutation formula.
+\step{1}{5} Condition on $r,I,B$.
+\pf The numerator in (7) is multiaffine in the independent outer variables. Take $y\in Z$ with $|(l_b)_y|$ maximal, at least $\|k_*\|/100$ if nonzero. There is a path from the first layer of $O$ to $y$ whose only $Z$-site is $y$, whose only first-layer site is its start, and whose successive vertices have strictly increasing Manhattan radius in a square. Indeed step inward first along the side normal, then decrease absolute coordinates up to radius 17. In a narrow cell move along the row. Call its vertex set $P_y$. The coefficient of the product of precisely the outer variables off $P_y$, with zero powers on $P_y$, is up to sign
+$(b_\lambda/e_*)_{\mathrm{start}}(l_b)_y$.
+To see this, selecting the outside diagonal variables deletes their rows and columns. On the remaining vertices the two Schur corrections act only at the two respective endpoints, since they are supported on the first layer and $Z$. No nonconsecutive physical edge occurs by the radius or column order. The endpoint cofactor of this tridiagonal chain is the product of its links, of modulus one. This calculation concerns a polynomial coefficient in the full two-dimensional patch. The shift of the interval origins to $10+r\one_{Z^+}$ changes no such coefficient because the endpoint cofactor is independent of every remaining diagonal. Inverse difference gives $\|b_\lambda-b\|\le 2\lambda$, so $|(b_\lambda)_{\mathrm{start}}|/e_*\ge 10^{-200}-2L^{-16}\ge10^{-201}$ by step 2.
+\step{1}{6} For a polynomial multiaffine in $m$ independent uniforms on $[0,1]$, every coefficient in the monomial expansion has squared modulus at most $16^m$ times its mean square.
+\pf Indeed the Gram matrix of $1,x$ has trace $4/3$, determinant $1/12$, smallest eigenvalue at least $1/16$, and tensoring multiplies eigenvalues. Apply this to step 5 in interval coordinates, use (7), then (3). The result is at least
+\[
+ 4\cdot\tfrac12\,16^{-6000}10^{-406}10^{-2\cdot10^9}W_{\mathrm{ext}}
+ \ \ge B_*^{-1}W_{\mathrm{ext}}.
+\]
+Step 3 now gives the relative error since $10^{75}B_*\le L$. A zero weight needs only (6). This proves Lemma 4.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ to $\langle1\rangle6$: step $\langle1\rangle3$ gives the upper bound in (5) and the bound on the error mean, step $\langle1\rangle6$ gives the lower bound and the relative error (the report ends step $\langle1\rangle6$ with ``This proves Lemma 4.'').
+\end{proof}
+\begin{remark}
+\emph{Reading.} (i) The report's statement speaks of ``a common nonnegative number $W_{\mathrm{ext}}$ independent of the height''; the number is identified only in step $\langle1\rangle1$ of the proof, $W_{\mathrm{ext}}=\E_B\norm{k_*}^2$. The statement above keeps the report's wording and this remark records the identification, which is the transcriber's reading and adds no hypothesis. (ii) ``The conditional branch means'' are the expectations over the tile's branch law of the bullet list above, with all exterior data frozen as stated; the report does not write the conditioning out.
+\end{remark}
+\begin{remark}
+\emph{Scope.} (i) The standing assumption is $\abs E\le4096$ (the report: ``until section 10''), $w\in[2,3]$ as in the conventions; the constants are for the integer parameters $B_*$, $L_0$, $p(L)$ displayed in the setting. (ii) $B_*=10^{10^{10}}$ here is a constant and not the reserved base $\base$; $J_0$ of the report is written $\mathsf J_0$ (see the remark \emph{Notation}). (iii) Part of the proof (step $\langle1\rangle6$ and the use of (3)) rests on \nref{oc-interface}, in particular on the boundary event of (3), and on the cutoff-Cauchy law of \nref{oc-ports} (a) for the root. (iv) REVIEW56b (round 2, lines 14 to 28) lists Lemma 4 among the parts that survive for the magnetic Hamiltonian $H_\phi$ after explicit modifications; this node states nothing for $H_\phi$. (v) The referee's answer to question 1 (REVIEW56 lines 50 to 51) says that sections 2 and 3 adapt to a fixed-size tile in $\Z^3$; this node states only the planar case.
+\end{remark}
+\begin{remark}
+\emph{Check.} REVIEW56 section 2 question 7 (lines 199 and 206 to 209) and component row Lemma 4 (line 31): the referee's programs \texttt{review56\_gemini\_scratch/verify\_identities.py} and \texttt{verify\_extra.py} (run with \texttt{nice -n 10 python3 -B <path>}; no sampling) verified, in 60-digit \texttt{mpmath} on a miniature planar tile ($V=[-3,3]^2$ without its four corners, $24$ boundary sites $B$ with four corner triples, $8$ exterior sites, coincident artificial ports $\lambda>0$ on the root, $I$, $O$ and $B$): $k_*=(\widehat D-\ii I)^{-1}\widehat k=P(D-\ii P)^{-1}k$ (error $<10^{-50}$), $\abs{S_{j'a}}=2\abs{\widehat k^{\mathsf t}u_P}$ ($<10^{-50}$), $c'(r)=-\norm{(A_0^{-1}p_0)_{Z^+}}^2$ and $g'(r)=-u_{Z^+}^{\mathsf t}u_{Z^+}-(c'/a_0)g^2$ ($<10^{-30}$), formula (7) ($<10^{-48}$), and the tridiagonal structure with $\abs{\det}=1$ of the endpoint cofactor on the paths $P_y$ for both corner and side sites $y\in Z$ ($<10^{-55}$); in exact \texttt{sympy} on a $2\times3$ outer patch with symbolic shifts $r$, absorptions $\lambda$ and general Schur matrices: the coefficient of $\prod_{x\in O\setminus P_y}t_x$ in the expanded six-variable polynomial $(b_\lambda/e_*)^{\mathsf t}\operatorname{adj}(D_O)l_b$ equals $\pm(b_\lambda/e_*)_{\mathrm{start}}(l_b)_y$ identically with no dependence on $r$ or on the diagonal on $P_y$; the Gram matrix of $1,x$ has smallest eigenvalue $0.065741\ldots>1/16$ (step $\langle1\rangle6$). These miniature systems are checks of formulas and of code, not evidence about the lattice; the inequalities of the proof (the walk estimates of step $\langle1\rangle2$, the integral bounds of step $\langle1\rangle3$) were checked by reading. REVIEW56b section 5 item 2 (line 194) re-audits step $\langle1\rangle5$.
+\end{remark}
+\begin{remark}
+\emph{Attribution.} The report (section 14) says that its sections 3 and 4 ``use increasing potential heights on a fixed tile, a cofactor coefficient for transmission and same-tile alternatives'' in addition to the ideas it takes from the OpenAI manuscript of September 23, 2026 (unrefereed, read by the author as a source of ideas only and not used as an input; see the remark \emph{Attribution} of \nref{oc-ports}).
+\end{remark}
+\begin{remark}
+\emph{Notation.} Reserved letters used locally by the report: $B_*$ (a constant, not $\base$), $M_b$ (a matrix, not $M$), $J_0$ (renamed $\mathsf J_0$, the set $I\cup O$; $J$ is the hopping), $d$ does not occur. $A_0=\operatorname{diag}q_{\mathsf J_0}-A_{\mathsf J_0}$ is the undamped nonroot matrix (the report's convention); $\mathcal D_I$ is the undamped inner block; $c,c',g,g'$ are the root reference, its derivative in the shift $r$, and the scalar $g=\sqrt{a_0}u_{\mathrm{root}}$ of this proof (not the gap variable or the Gaussian $g_x$). $r$ here is the common uniform shift in $[0,1]$ on $Z^+$; $L$ is a barrier height, not a radius; $e_*=L^{-16}$ is a number (not the Euler number $\ee$). See \texttt{consolidation/rename/oc.md}.
+\end{remark}

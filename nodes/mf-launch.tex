@@ -1,0 +1,47 @@
+\nodehead{mf-launch}{Launch currents at fixed hopping time with explicit remainders}{accepted}{dictionary}
+\units{physical units for the currents and the time $t$; $h=J/\sigma$ and the hopping time $a=Jt$ are dimensionless}
+\provenance{REPORT57 \S1B (statement and steps $\langle1\rangle1$, $\langle1\rangle2$) and summary item 1 (launch currents and the bound for the other currents), with the explicit remainder of repair R2}{REVIEW57 \S2.1 row 1 ``CORRECT''; \S3 paragraph ``1B'' (line 68); repair R2 of \S4 (line 170); statement A2 of \S7 (line 212, the final wording)}{analytic; the referee reassembled the constant $256\pi$ and the two-site subseries (line 68); the report's own consistency check with the flux $2Jh\mathfrak g(a)$ is in REPORT57 \S10 $\langle1\rangle2$ and was not rerun}
+\begin{statement}
+Let $J,\sigma>0$, $h=J/\sigma$, $\phi\in\R$, and $H_\phi=-JA_\phi+\sigma\diag(v)$ on $\ell^2(\Z^2)$ with $A_\phi$ the Landau-gauge hopping of the dictionary and $v_x$ independent standard Gaussians. Put $B(t)=\Phi_t(\lvert o\rangle\langle o\rvert)$ and, for neighbours $i,j$, $j_{i\to j}(t)=-2J\,\im[a_{ji}B(t)_{ij}]$ (the bond current of the dictionary). Let $\mathcal J_0$ be the Bessel function of order zero. For $a=Jt>0$ and $0<h\le1$:
+
+\textbf{(a)} each of the four currents out of $o$ (that is $j_{o\to e}(t)$ for the four neighbours $e$ of $o$) equals
+\[
+ \frac{Jh}{\sqrt\pi}\bigl(\pi\mathcal J_0(2a)+\vartheta_1\bigr)+\vartheta_2,\qquad
+ \abs{\vartheta_1}\le h+\frac{4\sqrt h}{a},\qquad
+ \abs{\vartheta_2}\le256\pi Jh^2\ee^{8a};\tag{1}
+\]
+
+\textbf{(b)} every current on a bond that does not contain $o$ is at most $256\pi Jh^2\ee^{8a}$ in modulus.
+\end{statement}
+\begin{proof}
+\step{1}{1} The part of every current coming from pairs of walks whose union has at least three vertices is at most $256\pi Jh^2\ee^{8a}$ in modulus. Every term of a current on a bond that does not contain $o$ is of this kind, which is (b).
+\pf In the interaction expansion a pair of walks of total length $m$ has the factor $(\ii J)^k(-\ii J)^{m-k}a(P)\overline{a(P')}$ times the simplex integral with the factor $\exp[-\sigma^2\|l-l'\|^2/2]$. This follows by averaging the diagonal evolution on each dwell by the Gaussian characteristic function. Absolute summation is bounded by $\exp(8\abs a)$, with the $m$th term bounded by $(8\abs a)^m/m!$. Reaching distance $r$ costs at least $r$ hops. This proves the claimed summability. If the union has at least three vertices, choose two distinct nonroot vertices, one dwell at each on a branch visiting it, eliminating a root dwell on each branch. The two chosen coordinates enter the two differences with slopes $\pm1$ independently. In units $J^{-1}$ the integral in them costs at most $2\pi h^2$. The remaining simplex volumes sum at fixed $m$ over the split of lengths to at most $4(2\abs a)^{m-2}/(m-2)!$ (allow either assignment of branches). Thus the error in a current is at most $256\pi Jh^2\ee^{8\abs a}$. Every term on a bond away from the launch uses such a union.
+\step{1}{2} The remaining terms of a current out of $o$ are the exact subseries of the paths on that launch edge (in the full expansion of the lattice). For $a>0$ they equal $(Jh/\sqrt\pi)(\pi\mathcal J_0(2a)+\vartheta_1)$ with $\abs{\vartheta_1}\le h+4\sqrt h/a$. With step $\langle1\rangle1$ this is (a).
+\step{2}{1} The leading expression of the subseries.
+\pf With $z=(v_j-v_o)/(2h)$, diagonalising the traceless two by two generator gives the transition probability $\sin^2(a\sqrt{1+z^2})/(1+z^2)$. Differentiation gives the outward current on that edge. Thus, including the boundary layer, its leading expression is
+\[
+ \frac{Jh}{\sqrt\pi}\int_{\R}
+ \ee^{-h^2z^2}\frac{\sin(2a\sqrt{1+z^2})}{\sqrt{1+z^2}}\,\dd z .\tag{2}
+\]
+\step{2}{2} For $L\ge1$ each half-line $\{z>L\}$, $\{z<-L\}$ of the integral (2) costs at most $1/(aL)$; the same holds for the integral without the Gaussian factor.
+\pf For $z>L\ge1$ integration by parts in the phase costs $\le1/(aL)$ on each half-line, since the amplitude divided by the phase derivative is $\ee^{-h^2z^2}/(2az)$ (without the Gaussian, $1/(2az)$; repair R2 of the referee counts the two half-lines of the regularised and of the unregularised integral, four tails in all).
+\step{2}{3} On $[-L,L]$ dropping the Gaussian factor costs at most $h^2L^2$.
+\pf This is the report's sentence; repair R2 of the referee writes the cost as $\int h^2\abs z\,\dd z=h^2L^2$.
+\step{2}{4} The unregularised integral $\int_{\R}\sin(2a\sqrt{1+z^2})/\sqrt{1+z^2}\,\dd z$ is $\pi\mathcal J_0(2a)$ for $a>0$.
+\pf Its Laplace transform for real $p>0$ is $\int2/(p^2+4+4z^2)\,\dd z=\pi/\sqrt{p^2+4}$, which is also the transform of $\pi\mathcal J_0(2a)$ by its angular integral. To interchange use truncation and the tail bound with $L=\max(1,1/a)$, giving a majorant $4+2\log(1+2/a)$, then uniqueness and continuity.
+\step{2}{5} Take $L=h^{-1/2}$ for $h\le1$. Then (2) equals $(Jh/\sqrt\pi)(\pi\mathcal J_0(2a)+\vartheta_1)$ with $\abs{\vartheta_1}\le h+4\sqrt h/a$.
+\pf Dropping the Gaussian on $[-L,L]$ costs $h^2L^2=h$ (step $\langle2\rangle3$). Each of the four tails (the two half-lines of the regularised integral and the two half-lines of the unregularised one) costs $1/(aL)=\sqrt h/a$ (step $\langle2\rangle2$). With step $\langle2\rangle4$ this gives the stated coefficient and the explicit error $h+4\sqrt h/a$ on the factor $\pi\mathcal J_0(2a)+\vartheta_1$. (The count of four tails is the referee's: repair R2.)
+\qedstep{2}
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle5$.
+\qedstep{1}
+\pf Step $\langle1\rangle1$ gives (b) and the bound on $\vartheta_2$ in (a); step $\langle1\rangle2$ gives the main term and $\vartheta_1$ in (a).
+\end{proof}
+\begin{remark}
+\emph{Repair.} The report states the current as $Jh\sqrt\pi\,\mathcal J_0(2a)+o(Jh)$ ``and an explicit error on every such subinterval'' without writing the error. REVIEW57 repair R2 (line 170) writes it: for $a>0$, $0<h\le1$ and $L=h^{-1/2}$, dropping the Gaussian on $[-L,L]$ costs $\int h^2\abs z\,\dd z=h^2L^2=h$ and each of the four tails costs $1/(aL)=\sqrt h/a$, so each launch current is $(Jh/\sqrt\pi)(\pi\mathcal J_0(2a)+\vartheta_1)+\vartheta_2$ with $\abs{\vartheta_1}\le h+4\sqrt h/a$ and $\abs{\vartheta_2}\le256\pi Jh^2\ee^{8a}$; the referee notes that the count of four tails is his. Step $\langle2\rangle5$ and display (1) are the repaired form. In step $\langle2\rangle3$ the report says only ``dropping the Gaussian costs at most $h^2L^2$''; the integrand written there is the referee's.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The statement is written for the plane. The referee's model line of \S7 also allows an induced patch with the flux restricted from the plane, and the report's proof of step $\langle1\rangle2$ speaks of ``the full patch expansion''; this node does not state the patch case. The summary of the report also says that the currents are $o(Jh)$ on other bonds, that the pattern at negative times follows by oddness (with a boundary layer at the origin of time) and that the exact current at time zero is zero; none of this is in the referee's statement A2 and none is claimed here. The current and its leading term are gauge invariant; the proof uses the phases only through $a(P)\overline{a(P')}$ and, on the launch edge, through the modulus-one hop.
+\end{remark}
+\begin{remark}
+\emph{Check.} The referee assembled the constant as follows (REVIEW57 line 68): the prefactor $2J$ of the current, the Gaussian integral $2\pi h^2$, and for total length $m$ the $4^m$ walk pairs of each split times the remaining simplex volumes, which sum over the split to at most $4(2a)^{m-2}/(m-2)!$, so $2J\cdot2\pi h^2\sum_m4^m\cdot4(2a)^{m-2}/(m-2)!=2J\cdot2\pi h^2\cdot64\ee^{8a}=256\pi Jh^2\ee^{8a}$. He also rederived the two-site subseries $\sin^2(a\sqrt{1+z^2})/(1+z^2)$ and the integral $\int_{\R}\sin(b\sqrt{1+z^2})/\sqrt{1+z^2}\,\dd z=\pi\mathcal J_0(b)$. No sampling.
+\end{remark}

@@ -1,0 +1,61 @@
+\nodehead{el-central}{Central real energies: fractional moment of the Green function and total variation of the spectral measure}{checked}{\nref{el-rectangle}, \nref{oc-planar}, dictionary}
+\units{$J$-units: energies in units of $J$ (the real energy $E$, $\abs E\le4096$, $w=\sigma/J$, $q_j=wv_j-E$, $G^0=(\diag q-A)^{-1}$), the total variation in $\mu_{xy}$ is taken on the set $J I_0$ of physical energies, $I_0=[-4096,4096]$}
+\provenance{REPORT56 \S9 (Lemma 14 with display (28) and its proof steps 1 and 2; Lemma 15 with displays (29), (30), (31) and its proof steps 1 to 3)}{REVIEW56 component row ``Lemma 14 \& Lemma 15'' (CORRECT: ``Two-site identity verified in exact Gaussian rationals; rank-one spectral averaging verified to 45 digits''), Question 5 items 4 and 5 and Question 7; no repair required}{referee: the two-site identity of step $\langle1\rangle1$ in exact Gaussian rationals on a $3\times3$ patch, a check of a formula; the rank-one spectral averaging at all nine eigenvalues of a $3\times3$ patch to $<10^{-45}$ in high-precision arithmetic; see the remark \emph{Check}}
+\begin{statement}
+\emph{Setting.} Fix $w=\sigma/J\in[2,3]$ and a real energy $E$ with $\abs E\le4096$ (in units of $J$), a finite rectangle with open boundary, $q_j=wv_j-E$ and $G^0=(\diag q-A)^{-1}$ (almost surely defined). Let $r_*=L_{n_{j_*}}^{100}$ be the integer of Corollary 11 of \nref{oc-planar} (display (24)), $L_k=2^k10^{10^{13}}$. The complex spectral measure $\mu_{xy}$ of $H=-JA+\sigma\diag(v)$ at the pair of sites $x,y$ is the one with $\langle x|f(H)|y\rangle=\int f\,d\mu_{xy}$, and $\abs{\mu_{xy}}$ is its total variation measure.
+
+(a) (\emph{Lemma 14.}) For all sites $x,y$ of the rectangle,
+\[
+ \E\abs{G^0_{xy}}^{1/8}\le10^3\,r_*^{1/4}\,e^{-\abs{x-y}_1/(32r_*)}.\tag{1}
+\]
+
+(b) (\emph{Lemma 15.}) With $I_0=[-4096,4096]$ in $J$-units, for all sites $x,y$ of the rectangle,
+\[
+ \E\abs{\mu_{xy}}(JI_0)\le10^9\,r_*^{1/4}\,e^{-\abs{x-y}_1/(32r_*)}.\tag{2}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} $G^0_{xy}=S_{xy}\det(I-\ii\lambda g)/(2\ii\lambda)$ for distinct sites, $\E\abs{\det(I-\ii\lambda g)}^{1/4}\le11$, and the diagonal $1/8$-moment is at most $5$.
+\pf For distinct sites place just the two artificial ports there. With $g$ the two-site compression of $G^0$, its damped version is $(I-\ii\lambda g)^{-1}g$ by inverse subtraction. Direct expansion of that matrix gives
+\[
+ G^0_{xy}=S_{xy}\det(I-\ii\lambda g)/(2\ii\lambda).
+\]
+This is a compression identity in the full patch. Conditional on the remaining variables and the difference of the two potentials, $g^{-1}$ is a fixed real symmetric matrix plus the independent common mean times identity. That mean is Gaussian with variance $w^2/2$, with density at most one. For any translate of such a density the integral of the inverse square root of the modulus is at most $1+2\int_0^1 x^{-1/2}dx=5$. Diagonalising the fixed matrix gives $\E \|g\|^{1/2}\le10$. Hence
+$\E |\det(I-\ii\lambda g)|^{1/4}\le11$.
+The same one-coordinate integration gives a diagonal $1/8$-moment at most 5.
+\step{1}{2} Inequality (1) holds.
+\pf Use Cauchy--Schwarz in step $\langle1\rangle1$ with (2) of \nref{el-rectangle} (the report's (27)), $(2\lambda)^{-1}\le r$, $|x-y|_\infty\ge |x-y|_1/2$, and $r\le r_*$. The bound is uniform even though the choice in (24) of \nref{oc-planar} may depend on the deterministic energy. No integration of a random choice of scales is needed.
+\step{1}{3} For $x\ne y$ the ratio $\mathsf R_{y|x}(E)=G^0_{yx}(E)/G^0_{xx}(E)$ does not involve $v_x$, and (3) holds.
+\pf At a fixed real energy define $\mathsf R_{y|x}(E)=G^0_{yx}(E)/G^0_{xx}(E)$, for $y\ne x$, using the almost sure inverse. By elimination this is the $y$-entry of the inverse with $x$ deleted applied to the neighbor vector of $x$. It does not involve $v_x$. At poles use the deleted formula when it exists, and assign zero at the remaining exceptional energies. Write $G^0_{xx}=1/(wv_x-b)$ with real $b=E+p^{\mathsf t}G^{(x)}p$, $p$ the neighbor vector. At all such $b$,
+\[
+ \rho_w(b)\le10\,\E _{v_x}|wv_x-b|^{-1/8}.                                \tag{3}
+\]
+Indeed the probability of $|wv_x|\le6$ is at least $3/4$ by the variance bound. The resulting lower bound is $(3/4)(6+|b|)^{-1/8}$. The density $\rho_w(b)\le \ee^{-b^2/18}$ is at most 1 for $|b|\le6$. For $|b|\ge6$, $(6+|b|)^{1/8}\ee^{-b^2/18}$ decreases. This proves (3).
+\step{1}{4} The spectral averaging formula (4) holds.
+\pf Conditional spectral averaging at $x$ gives, for any nonnegative measurable $g_0(E)$ independent of $v_x$,
+\[
+ \E _{v_x}\int g_0(E)\,d\mu_{xx}(JE)
+   =\int g_0(E)\rho_w(b(E))\,dE .                                               \tag{4}
+\]
+Indeed diagonalise the deleted operator. Off its eigenvalues $b(E)=E+\sum_j c_j/(e_j-E)$ with $c_j\ge0$, and $b'=1+\sum_j c_j/(e_j-E)^2$. Between successive genuine poles it increases from $-\infty$ to $+\infty$ (using also the two outside intervals). Solving $wv_x=b(E)$ gives the eigenvalues with positive $x$-mass, of weight $1/b'$ by normalising the column with root component one. Any canceled pole is reached by these roots only at a null value of $v_x$. States orthogonal to the coupling there have zero $x$-mass. Changing variables proves (4).
+\step{1}{5} Inequality (2) holds.
+\pf The finite spectrum is simple almost surely since the discriminant polynomial is nonzero for distinct sufficiently separated diagonal values (the hopping norm is at most 4). At an eigenvalue with both endpoint components nonzero its mark in absolute value is bounded by
+\[
+ |u_j(x)|^2|\mathsf R_{y|x}(e_j)|^{1/8}+|u_j(y)|^2|\mathsf R_{x|y}(e_j)|^{1/8}.
+\]
+Indeed use the term based at the larger component, so the modulus of the ratio is at most one and the $1/8$-power dominates it. The ratios at the marked levels agree with the eigenvector ratios by step $\langle1\rangle4$. For a zero mark the upper estimate is automatic. Apply (4), (3) and the equality $G^0_{yx}=\mathsf R_{y|x}G^0_{xx}$ at fixed energy, then integrate (1). The multiplier is bounded by $2\cdot8192\cdot10\cdot10^3<10^9$. The diagonal uses total mass one.
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give (1). Steps $\langle1\rangle3$ to $\langle1\rangle5$ give (2), using (1).
+\end{proof}
+\begin{remark}
+\emph{Numbering.} Steps $\langle1\rangle1$ and $\langle1\rangle2$ are steps 1 and 2 of the report's proof of Lemma 14, steps $\langle1\rangle3$ to $\langle1\rangle5$ are steps 1 to 3 of its proof of Lemma 15. Displays (1), (2), (3), (4) are the report's (28), (29), (30), (31). The report's (27) is display (2) of \nref{el-rectangle}.
+\end{remark}
+\begin{remark}
+\emph{Reading.} In step $\langle1\rangle1$ the report does not define the strength $\lambda$ of the two artificial ports. It is the $\lambda=\mathsf C_0/r=10^6/r$ of \nref{el-rectangle} (the report's \S8), with $r$ the radius of Corollary 11 of \nref{oc-planar} (which may depend on $E$ and $w$); the report's use of $(2\lambda)^{-1}\le r$ in step $\langle1\rangle2$ and the referee's use of $\lambda\le1$ in step $\langle1\rangle1$ are consistent with this. The notation $d\mu_{xx}(JE)$ in (4) is the measure at the physical energy $JE$ with $E$ in units of $J$. The report does not define $\mu_{xy}$ in these sections; the definition above is the one of BRIEF56. These readings do not strengthen the statement.
+\end{remark}
+\begin{remark}
+\emph{Scope.} The bound (1) is at a fixed real energy and uniform in $\abs E\le4096$ because $r\le r_*$ although the choice of the index in the list (24) of \nref{oc-planar} may depend on the energy; the report says that no integration of a random choice of scales is needed. The bounds hold on every finite open rectangle; the extension to $\Z^2$ is in \nref{el-theorem}. Energies $\abs{E_{\mathrm{phys}}}\ge4096J$ are treated in \nref{el-theorem} (Lemma 16).
+\end{remark}
+\begin{remark}
+\emph{Check.} The two-site identity $G^0_{xy}=S_{xy}\det(I-\ii\lambda g)/(2\ii\lambda)$ was verified by the referee in exact Gaussian rationals for four distinct site pairs of a $3\times3$ patch (a check of a formula on a small system, not evidence about the lattice). The rank-one formulas of steps $\langle1\rangle3$ and $\langle1\rangle4$ and the identities $b(e_j)=wv_x$, $\abs{u_j(x)}^2=1/b'(e_j)$, $u_j(y)/u_j(x)=\mathsf R_{y|x}(e_j)$ at all nine eigenvalues of that patch held to $<10^{-45}$ in high-precision arithmetic. The referee also checked (3) with a wide margin ($\max(6+\abs b)^{1/8}\rho_w(b)<0.28<7.5$) and the multiplier $2\cdot10\cdot8192\cdot10^3\,r_*^{1/4}<10^9r_*^{1/4}$. These are checks of identities and constants, not of the inequalities (1) and (2).
+\end{remark}

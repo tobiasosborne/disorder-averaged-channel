@@ -292,6 +292,19 @@ proofs; citations in remarks do not count.
 | js-quarter | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | sp-escape | checked | — | — |
 | sp-annealed | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| oc-ports | checked | — | — |
+| oc-interface | checked | — | — |
+| oc-cells | checked | — | — |
+| oc-tiles | accepted | — | — |
+| oc-screening | accepted | — | — |
+| oc-jumps | accepted | — | — |
+| oc-planar | accepted | — | — |
+| el-rectangle | accepted | — | — |
+| el-central | checked | — | — |
+| el-theorem | accepted | — | — |
+| el-window | accepted | — | in-averaging, in-fm, in-minami, in-rage |
+| el-test | accepted | — | — |
+| el-obstructions | accepted | — | — |
 | u-transfer | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-rate | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
 | u-separation | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
@@ -409,6 +422,39 @@ proofs; citations in remarks do not count.
 | cw-window | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
 | cw-chart | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
 | cw-proportional | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-range, in-saw3 |
+| mf-symmetry | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| mf-launch | accepted | — | — |
+| mf-estimates | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| mf-confinement | checked | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mf-convergence | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| mf-windows | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mp-hopping | accepted | — | — |
+| mp-axial | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mc-channel | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mc-diamond | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mc-chiral | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mc-third | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage, in-saw2 |
+| mc-times | accepted | — | in-averaging, in-fm, in-rage |
+| mc-modes | accepted | — | in-averaging, in-bhk, in-fm, in-minami, in-rage |
+| me-spectral | accepted | — | — |
+| me-gap | checked | — | — |
+| me-moments | accepted | — | — |
+| me-certificate | accepted | — | — |
+| mk-marker | accepted | — | — |
+| mk-clean | accepted | — | in-tenmartini |
+| mk-small | accepted | — | in-tenmartini |
+| mk-test | checked | — | — |
+| mk-escape | checked | — | — |
+| mk-third | checked | — | in-tenmartini |
+| mt-moment | accepted | — | — |
+| mt-windows | accepted | — | in-tenmartini |
+| mt-gaplaw | accepted | — | — |
+| mt-times | accepted | — | in-tenmartini |
+| mt-channel | accepted | — | — |
+| mw-obstruction | accepted | — | — |
+| mw-weight | accepted | — | — |
+| mw-short | checked | — | — |
+| mw-drift | accepted | — | in-tenmartini |
 | e-obstructions | accepted | — | in-ko |
 | x-ic-xxz | accepted | — | in-ko |
 | x-ct-continuum | accepted | — | — |
@@ -421,4 +467,4 @@ proofs; citations in remarks do not count.
 | i-channel | accepted | — | — |
 | i-disjoint | accepted | — | in-aw |
 
-412 refereed results; 0 rest on at least one unproved result; 412 rest only on refereed results and literature inputs.
+458 refereed results; 0 rest on at least one unproved result; 458 rest only on refereed results and literature inputs.
