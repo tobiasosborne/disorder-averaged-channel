@@ -53,3 +53,9 @@ The 18 source attempts are in proofs/. They remain unrefereed. The current compo
 The first new follow-up pairs are [J](briefs/J.md), [K](briefs/K.md) and [L](briefs/L.md). They target the one-site physical criterion, the exact diffusive window, and a possible magnetic phase ambiguity in an energy-conditioned law. The local sign question is substantive because the field prevents a reduction to real eigenfunctions.
 
 The small [H1 symbolic and rational checks](checks/H1/algebra.py) replayed successfully. The prescribed result graph remains at 567 nodes. These checks do not replace a mathematical audit.
+
+## Fixed-energy revision and the first assembled chapters
+
+The proposed implication in [PHASE](proofs/PHASE.md), Theorem 12, now works with arbitrary shrinking widths and two independent Fourier twists. The proof uses phase uniqueness at nonreal flux, two-site transversality, conditioning at the root and a zero-one law. The local assumptions are singularity on disorder fields and infinite norm after tuning. Distinguish both from the spectral type on energies. The proof also needs the separate scalar (12) and (13). A challenge to the singularity and extremality conditions is in [M](briefs/M.md). [N](briefs/N.md) tests whether the spatial or dynamical assumption can force the infinite norm condition.
+
+The first two assembled chapters are [HALL](synthesis/HALL.md) and [FINGERPRINTS](synthesis/FINGERPRINTS.md). HALL §4 proposes an escape coefficient of $2/125$, with the same radius threshold as A10. FINGERPRINTS §§1–3 give pointwise spectral densities at every real energy and a fixed set of probes which work on sets of explicitly bounded below integrated density of states. The latter is not a result at the actual transition energies. Independent challenge notes will be tracked separately. All new derivations remain unrefereed.
