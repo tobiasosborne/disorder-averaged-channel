@@ -33,3 +33,23 @@ Start with the plan. Consult the brief for a given problem, read each saved sour
 Two independent oriented calculations in B give the same cut signs. B1 was selected for the Hall synthesis because it also converts the magnitude of the index into an escape coefficient. B2 keeps a separate diagnostic for the central split and a count based on finite tests. E1 was selected for the common fingerprint argument because its estimates concern sharp spectral intervals, including at a prescribed energy. The analytic smoothing result in E2 has a distinct range of applicability.
 
 A conditional route through an energy pinned at one site is now the focus of [J](briefs/J.md). Its two tasks are the reality of the limit in probability and divergence of the squared column at a *fixed* Hall energy. A separate pair [K](briefs/K.md) attacks the exact diffusive clock after a proposed improvement of the sufficient time window in H2. Read [the scientific adviser's note](ADVISER.md) alongside the attempts for the critical dependencies.
+
+## First round complete
+
+The 18 source attempts are in proofs/. They remain unrefereed. The current composition choices and the main reasons follow.
+
+| Pair | Choice for composition | Reason |
+|---|---|---|
+| A | A2 | Explicit equivalences on finite squares that detect continuous mass. Check the sharper exterior estimates of A1 alongside them. |
+| B | B1 | Exact sign and a quantitative bound charging the absolute size of a Hall change. B2 supplies a separate transport test. |
+| C | C1 | Consequences of saturation for the localisation of individual atomic states and the timing of higher moments. Compare with C2 on resonances. |
+| D | D2 | The fixed-energy change-of-root argument reaches individual times as well as the plateau. D1 adds uniform sharp shells and a finite test. |
+| E | E1 | Pointwise estimates and separation on sets of strictly positive spectral weight. E2 also treats analytic spectral smoothing. |
+| F | F1 | An individual-time rate conditional only on a plateau upper power. Retain the moment transfer arguments of F2 where justified. |
+| G | G2 | Full operator models testing the proposed equality. Incorporate G1's restrictions on what can be reconstructed. |
+| H | H2 for lower bounds, H1 for the independent upper bound | Sparse spectral clusters and the dyadic current drop attack different sides. |
+| I | I1 | Transfer between finite scales and the infinite plane. Combine with positive gap tests in I2. |
+
+The first new follow-up pairs are [J](briefs/J.md), [K](briefs/K.md) and [L](briefs/L.md). They target the one-site physical criterion, the exact diffusive window, and a possible magnetic phase ambiguity in an energy-conditioned law. The local sign question is substantive because the field prevents a reduction to real eigenfunctions.
+
+The small [H1 symbolic and rational checks](checks/H1/algebra.py) replayed successfully. The prescribed result graph remains at 567 nodes. These checks do not replace a mathematical audit.
