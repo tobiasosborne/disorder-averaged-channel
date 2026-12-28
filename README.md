@@ -138,6 +138,7 @@ The paper is typeset from the result files in [`nodes/`](nodes/), unchanged, by
 | [`nodes/`](nodes/), [`dag.md`](dag.md) | One file per result, with its proof, and the table of results with what each depends on. |
 | [`dictionary.tex`](dictionary.tex) | Every definition and notation, each stated once. |
 | [`reviews/`](reviews/) | What the referee said about each result. |
+| [Campaign 6 handoff](docs/handoff.md) | Recovered magnetic-channel drafts, partial internal checks and open questions. All Campaign 6 claims remain unrefereed. |
 | [`theory/large_t/`](theory/large_t/) | The source reports (`REPORT*.md`) and their referee reports (`REVIEW*.md`), unchanged, with the scripts of their checks and the literature notes (`LIT_*.md`). Where a result file and its source differ, the source is authoritative. |
 | [`consolidation/`](consolidation/) | How the record was made: the translation of each report's notation, the transcription audits, the comparison of the prose with the results, the log of changes of status. |
 | [`summary/`](summary/) | The short summary, `summary.pdf`. |

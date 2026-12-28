@@ -1,5 +1,7 @@
 # Campaign log and restart notes
 
+**Recovery, 28 December 2026.** Work stopped at the usage limit. The [handoff](../../../docs/handoff.md) indexes the saved drafts and records where the checks stopped. Treat the plans and suggested follow-ups below as historical. No run was resumed during recovery.
+
 This is a research workspace on top of 8bd291e. Nothing in this directory has been promoted into the graph. Use [the plan](PLAN.md) for the conjecture, [the common brief](briefs/COMMON.md) for the proof standard and [REVIEW58 §6](../REVIEW58.md) for the primary certified inputs. Read [PENDING5](../../../consolidation/audit/PENDING5.md) before relying on transcriptions.
 
 ## First round, 27 December 2026
