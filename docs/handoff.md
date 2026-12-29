@@ -1,3 +1,20 @@
+# Campaigns 7 and 8 handoff
+
+**29 December 2026 · Work stopped at the owner's request.** This checkpoint preserves the research since `515c7c5`. All new arguments are unrefereed. The four main targets remain open. The [result graph](../dag.md), paper and ledger are unchanged.
+
+The [Campaign 8 plan](../theory/large_t/campaign8/PLAN.md) records the assignments and how to compare the results. The four reports are unfinished. Read their scope and stopping notes before using any claims.
+
+| Saved draft | What remains unresolved |
+|---|---|
+| [UPPER](../theory/large_t/campaign8/proofs/UPPER.md) and [clipping checks](../theory/large_t/campaign8/checks/UPPER/clip.py) | Decay of the total plateau inside the remaining windows, including all continuous mass. |
+| [CENTRE](../theory/large_t/campaign8/proofs/CENTRE.md) and [plaquette check](../theory/large_t/campaign8/checks/CENTRE/plaquette.py) | A localisation test at zero. The current and Fermi estimates still have a missing power. |
+| [FOUR](../theory/large_t/campaign8/proofs/FOUR.md) | An upper count that also excludes failures invisible to the Hall jumps. |
+| [RANK](../theory/large_t/campaign8/proofs/RANK.md) | The four independent spectral functionals at the actual energies, their weights, the instantaneous scaling limit and the moment law. |
+
+**Interruption in FOUR.** The saved draft ends at §7. Both polynomial error estimates needed to use its counting test remain open. The last progress report suggested a possible reduction to size $O(R\log R)$ for the pointwise escape test. That lead is unverified. The run was cancelled during shutdown.
+
+The preceding work is indexed in the [Campaign 7 results](../theory/large_t/campaign7/RETURNS.md). The [reading copy](../theory/large_t/campaign7/reading-copy.pdf) covers Campaign 7 only. The [restart plan](attack-plan.md) and [finite tests](finite-window-tests.md) describe the starting point.
+
 # Campaign 6 handoff
 
 **28 December 2026 · Research stopped at the usage limit.** The four-response conjecture remains open for the square lattice with flux $2\pi/3$, nearest-neighbour hopping and iid Gaussian disorder of strength $1/5$. Everything in [Campaign 6](../theory/large_t/campaign6/) is an unrefereed working draft. No claim has been promoted into the [result graph](../dag.md), paper or ledger.

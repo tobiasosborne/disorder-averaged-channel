@@ -1,0 +1,93 @@
+% Separate reading copy for the nine working notes. Uses the project's fonts
+% and the draft colour from paper/proofsheet.cls. No graph or paper input.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=208mm,paperheight=273mm,left=25mm,right=21mm,top=24mm,
+            bottom=23mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{xcolor,amsmath,amssymb,mathtools,fontspec}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\usepackage{fancyhdr,needspace,graphicx,microtype}
+\definecolor{paper}{HTML}{F3F1EB}
+\definecolor{ink}{HTML}{1C1B1A}
+\definecolor{draft}{HTML}{B5214F}
+\definecolor{stripe}{HTML}{EC4A7B}
+\definecolor{rule}{HTML}{B9B4A9}
+\definecolor{muted}{HTML}{4F4B46}
+\pagecolor{paper}
+\setmainfont{Commissioner-var.ttf}[Path=fonts/, Renderer=HarfBuzz,
+  RawFeature={axis={wght=420,FLAR=0,VOLM=0}},
+  BoldFont=Commissioner-var.ttf, BoldFeatures={RawFeature={axis={wght=620,FLAR=0,VOLM=0}}},
+  ItalicFont=Commissioner-var.ttf, ItalicFeatures={RawFeature={axis={wght=420,slnt=-12}}},
+  BoldItalicFont=Commissioner-var.ttf, BoldItalicFeatures={RawFeature={axis={wght=620,slnt=-12}}}]
+\newfontfamily\labeltype{Jost-var.ttf}[Path=fonts/,Renderer=HarfBuzz,
+  RawFeature={axis={wght=540}},LetterSpace=9]
+\newfontfamily\displaytype{Jost-var.ttf}[Path=fonts/,Renderer=HarfBuzz,
+  RawFeature={axis={wght=520}},LetterSpace=-1.2]
+\setmonofont{NotoSansMono-Regular.ttf}[Path=fonts/,Scale=.86]
+\setmathfont{NotoSansMath-Regular.ttf}[Path=fonts/]
+\setmathrm{Commissioner-var.ttf}[Path=fonts/, Renderer=HarfBuzz,RawFeature={axis={wght=410}},
+  BoldFont=Commissioner-var.ttf,BoldFeatures={RawFeature={axis={wght=620}}}]
+\usepackage[unicode,colorlinks=true,linkcolor=draft,urlcolor=draft,
+    pdftitle={Localisation at a single energy and the long-time channel},
+    pdfauthor={Campaign 7 / unrefereed working notes},
+    bookmarksnumbered=false,bookmarksopen=false]{hyperref}
+\usepackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\bodytype}{\fontsize{9.7pt}{13.5pt}\selectfont
+  \abovedisplayskip=5pt plus 1pt \belowdisplayskip=5pt plus 1pt
+  \abovedisplayshortskip=3pt plus 1pt \belowdisplayshortskip=4pt plus 1pt}
+\newcommand{\smallcap}[1]{{\labeltype\fontsize{7.5pt}{9pt}\selectfont\MakeUppercase{#1}}}
+\newcommand{\folio}[1]{{\fontsize{9pt}{11pt}\selectfont\texttt{#1}}}
+\newcommand{\numtwo}[1]{\ifnum#1<10 0\fi#1}
+\newcommand{\pagehead}{Reading guide}
+\newcommand{\hair}{\par\nointerlineskip\noindent\textcolor{rule}{\rule{\linewidth}{.45pt}}\par}
+\newcommand{\inkhair}{\par\nointerlineskip\noindent\textcolor{ink}{\rule{\linewidth}{.5pt}}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hyperlink{map}{\smallcap{Campaign 7}}\quad{\smallcap{\pagehead}}}
+\fancyhead[R]{\textcolor{draft}{\smallcap{Unrefereed draft}}}
+\fancyfoot[L]{\textcolor{muted}{\smallcap{Disorder-averaged channel}\quad
+  \fontsize{8pt}{10pt}\selectfont 29 December 2026}}
+\fancyfoot[R]{\folio{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\startnote}[4]{%
+  \clearpage\hypertarget{ch#1}{}\label{page:#1}%
+  \bookmark[level=0,dest=ch#1]{#1. #2}%
+  \renewcommand{\pagehead}{\numtwo{#1}\quad #2}%
+  {\color{draft}\smallcap{Working note \numtwo{#1}}}\hfill
+  {\color{muted}\fontsize{8.8pt}{11pt}\selectfont\texttt{notes/#4}}\par
+  \vspace{4pt}{\displaytype\fontsize{23pt}{25pt}\selectfont\raggedright #3\par}
+  \vspace{2pt}\inkhair\vspace{2pt}\bodytype
+  \setlength{\parskip}{5pt plus 1pt}%
+  \ifnum#1=3 \setlength{\parskip}{4pt plus 1pt}\baselineskip=13.1pt\fi
+  \ifnum#1=7 \setlength{\parskip}{4.2pt plus 1pt}\baselineskip=13.3pt\fi}
+\newcommand{\heading}[2]{%
+  \par\Needspace{5\baselineskip}\vspace{7pt}
+  \hypertarget{#1}{}\bookmark[level=1,dest=#1]{#2}%
+  {\displaytype\fontsize{15pt}{17pt}\selectfont #2\par}\nobreak}
+\newcommand{\subheading}[2]{%
+  \par\Needspace{4\baselineskip}\vspace{3pt}
+  \hypertarget{#1}{}{\fontsize{10.5pt}{13.5pt}\selectfont\bfseries #2\par}\nobreak}
+\newcommand{\proofstep}[2]{%
+  \par\Needspace{2.6\baselineskip}%
+  \ifnum#1=1 \vspace{2pt}\fi
+  \noindent\llap{\fontsize{8.3pt}{10pt}\selectfont
+  \ifnum#1=1 \color{draft}\else \color{muted}\fi
+  \(\langle #1\rangle #2\)\hspace{2.6mm}}\ignorespaces}
+\newcommand{\itemline}[1]{\par\noindent\hangindent=5mm\makebox[5mm][l]{\textbf{#1}}\ignorespaces}
+\newcommand{\entry}[2]{\par\noindent\hyperlink{ch#1}{\makebox[10mm][l]{\folio{\numtwo{#1}}}%
+  \textcolor{ink}{#2}\hfill\folio{\pageref*{page:#1}}}\par}
+\newcommand{\source}[2]{\par\Needspace{3\baselineskip}{\textbf{#1}}\par\nobreak#2\par}
+\begin{document}
+\color{ink}\bodytype
+\input{guide}
+\input{notes}
+\input{sources}
+\end{document}

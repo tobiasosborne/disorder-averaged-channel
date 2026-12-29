@@ -1,0 +1,9 @@
+# Prover 2 · The four transitions
+
+Follow [COMMON](COMMON.md). Write proofs/HALL.md and optional checks/HALL/ in Campaign 7.
+
+**Demand.** Prove exactly four exceptional energies $-e_2<-e_1<0<e_1<e_2$ with explicit separating intervals, jumps $+1,-1,-1,+1$ in the project orientation, and quantitative exponential dynamical localisation locally off them. Rule out inactive points, extended components and extra cancelling pairs. Seek an explicit power law for the localisation length and four covers of width $C n^{-1/3}$ or sharper for the surviving energies. Derive the best valid power if the target fails.
+
+1. Force central regularity. At one finite integer $n\ge4$ aim for $\Pr(X_n(0)>1/(1024n))\le10^{-8}$, tenfold below the proposed $10^{-7}$ pass probability, or stronger on a whole interval. Check the threshold and how it yields a neighbourhood. Use the actual magnetic Gaussian model with all bands. Try a second route via a necessary lower bound on the central current or a real-space Hall inequality in Campaign 6 HALL §6. A zero cut marker alone is insufficient.
+2. Attack the upper count independently of the central pass. Control the geometry of the nested surviving energy sets, by proving the four shrinking covers or by an independent mechanism. Inspect HALL Theorems 5, 7D and 9 and B1/B2 for dependencies. Do not identify four escape sectors with four critical points. Test the competing single double transition at zero as aggressively as the split. If exactly four fails, prove the strongest actual alternative and identify what forces it.
+3. Seek bounds uniform in energy away from the centres strong enough to supply the scalar tightness input to the channel theorem. Keep the count of points, changes of the index and total variation separate. If the full programme resists, retain any strict advance at the benchmark, even one new regular interval or a stronger necessary transport estimate.

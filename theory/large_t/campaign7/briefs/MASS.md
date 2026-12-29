@@ -1,0 +1,9 @@
+# Prover 1 · The plateau exponent
+
+Follow [COMMON](COMMON.md). Write proofs/MASS.md and optional checks/MASS/ in Campaign 7.
+
+**Demand.** Prove almost sure pure point spectrum and $D(R)=A_*R^{-a}(1+O(R^{-\delta}))$ with $A_*,\delta>0$ and explicit two-sided bounds on $a$. Aim to pin $a$ inside $[1/3,1/2]$ or derive the correct interval if the mathematics points elsewhere. Establish energy-resolved upper bounds and a moving band of matching annular mass. Do this without assuming four centres. As a quantitative milestone demand $D(R)\le C R^{-1/10}$, ten times the exponent of an already meaningful $1/100$ ceiling. Make any positive power effective if the full goal resists.
+
+1. Attack the actual decay of the overlap of suspect energy sets. Audit the sixteen-annulus enlargement and the passage to the spectral mark in the finite tests. Try to prove a positive fractional loss of energy length over a bounded number of enlargements. Estimate the Gaussian score on the threshold layer or the intersection of two translated random energy sets. Explain what happens to broad intervals shared by independent samples.
+2. Independently bypass the maximum over boundary data. Exploit the forced-vector overlap in the Schur complement of added rows or the capped transmission method of Campaign 6 MASS. Seek a quantitative contraction of the integrated dyadic least-norm loss on the three remaining windows. Even summability, or a zero liminf of the overlap on sparse scales, is consequential. Resolve the continuous defect before subtracting it.
+3. For the other side try the finite annular signal with explicit truncation error or a direct entire-filter lower bound from SCALES. Separate bounds on logarithmic exponents, comparable powers and a genuine coefficient. If the upper programme fails, seek an unconditional exponent below two on the escape lower side, or a fixed-model obstruction.
